@@ -1,6 +1,6 @@
 <img align="right" src="https://github.com/leo-arch/clifm/blob/master/images/clifm_300.png">
 
-CliFM is a cli-based, shell-like/non-curses terminal file manager. The project started some 5 years ago as an attempt to add a few features to the shell. Today we have still the same goal: not to replace or hide the shell, but to extend it with new features.
+CliFM is a CLI-based, shell-like/non-curses terminal file manager. The project started some 5 years ago as an attempt to add a few features to the shell. Today we have still the same goal: not to replace or hide the shell, but to extend it with new features.
 
 # Welcome to the CliFM wiki! (Work in progress)
 ---
@@ -14,7 +14,7 @@ CliFM is a cli-based, shell-like/non-curses terminal file manager. The project s
   - Installation
   - Options
   - Commands
-  - First steps and examples
+  - Common operations
 
 - Advanced tricks
   - Icons
