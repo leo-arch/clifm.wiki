@@ -12,21 +12,51 @@ CliFM is a CLI-based, shell-like/non-curses terminal file manager. The project s
   - Should I try CliFM?
   - Main design and goals
   - Installation
-  - Options
+  - Getting help
+  - Interface
+  - Command line options
   - Commands
+  - Keybindings
   - Common operations
+    - Navigation
+    - Basic file operations
+    - Search
+    - Selection
+    - File details
+  - CliFM specifics
+    - Jump database
+    - Resource opener
+    - Actions
+    - Workspaces
+    - Profiles
+    - Expansions and completion
+    - Environment
+    - Files
 
 - Advanced tricks
+  - Wildcards and REGEX
+  - Multiple instances
+  - Stealth mode
+  - File filters
   - Icons
   - Customization
     - Prompt
     - Colors
     - Keybindings
+    - Aliases
+    - Profile and prompt commands
   - Git integration
   - File previews
-  - Extend CliFM via plugins
+  - CD on quit
+  - File picker
+  - Standard input
+  - Bulk rename
+  - Archiving
+  - Plugins
+  - Shell completers
 
 - Developers
   - Coding style
   - Hacking
   - Compilation
+  - Edit this wiki
