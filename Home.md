@@ -29,3 +29,4 @@ CliFM is a CLI-based, shell-like/non-curses terminal file manager. The project s
 - Developers
   - Coding style
   - Hacking
+  - Compilation
