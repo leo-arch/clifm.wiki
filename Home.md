@@ -12,15 +12,20 @@ CliFM is a cli-based, shell-like/non-curses terminal file manager. The project s
   - Should I try CliFM?
   - Main design and goals
   - Installation
-  - First steps and examples
   - Options
   - Commands
+  - First steps and examples
 
 - Advanced tricks
   - Icons
+  - Customization
+    - Prompt
+    - Colors
+    - Keybindings
   - Git integration
   - File previews
   - Extend CliFM via plugins
 
 - Developers
   - Coding style
+  - Hacking
