@@ -18,7 +18,7 @@ CliFM is a CLI-based, shell-like/non-curses terminal file manager. The project s
   - Commands
   - Keybindings
   - Common operations
-    - Navigation
+    - [Navigation](https://github.com/leo-arch/clifm/wiki/Common-Operations#navigation)
     - Basic file operations
     - Search
     - Selection
