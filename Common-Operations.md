@@ -217,4 +217,34 @@ In the case of directories, you can use the `pp` command to include total direct
 
 ## Bookmarks
 
+`bm` (short for `bookmarks`) is the command used to administer user bookmarks. The general syntax for this command is this:
 
+`bm, bookmarks [a, add PATH] [d, del] [edit] [SHORTCUT, NAME]`
+
+With no argument, `bm` opens the bookmarks menu (<kbd>Alt-b</kbd> is also available). Here you can cd into the desired bookmark by entering either its ELN, its shortcut or its name.
+
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/bookmarks.png" /></p>
+
+If we consider the first line of this image, `1` is the ELN, `h` the shortcut, and `home` the name of this bookmark.
+
+In this screen you can also add, remove or edit your bookmarks by simply typing 'e' to edit the bookmarks file (<kbd>F11</kbd> is available as well), which is simply a list of lines with this format:
+
+`[shortcut]name:path`
+
+For example:
+
+`[d]documents:/home/user/documents`
+
+To delete a bookmarks, just remove the corresponding line from the bookmarks file.
+
+If you want to add or remove a bookmark directly from the command line, use the 'a' and 'd' arguments respectivelly. Example:
+
+`bm a /media/misc`
+
+or
+
+`bm d`
+
+You can also open a bookmark by typing `bm shortcut` or `bm name` (in which latter case TAB completion is available).
+
+A handy use for the bookmarks function, provided the expand-bookmarks option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion.
