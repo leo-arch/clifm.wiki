@@ -140,7 +140,7 @@ Glob and regular expressions could be used together. For example: `s ^[r|R].*d$ 
 
 It is important to note that glob expressions are evaluated before regular expressions, in such a way that any pattern that could be understood by both kinds of pattern matching mechanisms will be evaluated first according to the former, that is, as a glob expression. For example, `.*`, as regular expression, should match all files. However, since glob expressions are evaluated first, it will only match hidden files. To select all files using a glob expression, try `.* *'`, or, with a regular expression: `^` or `(.*?)`. The keyboard shortcut `M-a` is also available to perform the same operation.
 
-The Selection Box is accessible to different instances of the program, provided they use the same profile (see the profile command). By default, indeed, each profile keeps a private Selection Box, being thus not accessible to other profiles. You can nonetheless modify this behavior via the `ShareSelbox` option in the configuration file. If the `ShareSelbox` option is enabled, selected files are stored in `/tmp/clifm/username/.selbox`. Otherwise, `/tmp/clifm/username/.selbox_profilename` is used (this is the default).
+The Selection Box is accessible to different instances of the program, provided they use the same profile (see the [profiles]() section). By default, indeed, each profile keeps a private Selection Box, being thus not accessible to other profiles. You can nonetheless modify this behavior via the `ShareSelbox` option in the configuration file. If the `ShareSelbox` option is enabled, selected files are stored in `/tmp/clifm/username/.selbox`. Otherwise, `/tmp/clifm/username/.selbox_profilename` is used (this is the default).
 
 To deselect selected files, use the `ds` command: you'll be prompted to select files to be deselected. To deselect all selected files at once, enter `ds *` or press <kbd>Alt-d</kbd>.
 
@@ -235,7 +235,7 @@ For example:
 
 `[d]documents:/home/user/documents`
 
-To delete a bookmarks, just remove the corresponding line from the bookmarks file.
+To delete a bookmarks, just remove the corresponding line from the bookmarks file (`$XDG_CONFIG_HOME/clifm/profiles/NAME/bookmarks.cfm`).
 
 If you want to add or remove a bookmark directly from the command line, use the 'a' and 'd' arguments respectivelly. Example:
 
