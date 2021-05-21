@@ -141,8 +141,58 @@ It is important to note that glob expressions are evaluated before regular expre
 
 The Selection Box is accessible to different instances of the program, provided they use the same profile (see the profile command). By default, indeed, each profile keeps a private Selection Box, being thus not accessible to other profiles. You can nonetheless modify this behavior via the `ShareSelbox` option in the configuration file. If the `ShareSelbox` option is enabled, selected files are stored in `/tmp/clifm/username/.selbox`. Otherwise, `/tmp/clifm/username/.selbox_profilename` is used (this is the default).
 
-To deselect selected files, use the `ds` command, or the <kbd>Alt-d</kbd> keyboard shortcut.
+To deselect selected files, use the `ds` command: you'll be prompted to select files to be deselected. To deselect all selected files at once, enter `ds *` or press <kbd>Alt-d</kbd>.
 
 Use the `sb` command (or <kbd>Alt-s</kbd>) to show the elements currently contained in the `Selection Box`.
 
 ## Searching
+As usual, files searching is done in CliFM using the slash key (`/`). The general usage of the search function is as follows:
+
+`/PATTERN [-filetype] [-x] [DIR]`
+
+This is the quick search function. Just type `/` followed by a glob or regular (or extended regular) expression, and CliFM will list all matches in the current working directory. For example, both
+
+`/*.pdf` and `/.pdf$`
+
+will list all PDF files in the current working directory, the former using wildcards, and the second a regular expression.
+
+Bear in mind that search patterns are evaluated first as glob expressions, and then, if no matches are found, as regular expressions.
+
+Expressions containing no pattern metacharacter are automatically replaced by '/*EXP*'. For example `/test` becomes `/*test*`.
+
+To search for files in any directory other than the current one, specify the directory name as a further argument. This argument (DIR) could be an absolute path, a relative path, or an ELN. For example, 
+
+`/^A 7`
+
+will search for all files starting with 'A' in the directory corresponding to the ELN 7.
+
+The result of the search could be further filtered by specifying a filter type:
+
+`-d` (directory)
+
+`-r` (regular file)
+
+`-l` (symlink)
+
+`-s` (socket)
+
+`-f` (FIFO/pipe)
+
+`-b` (block device)
+
+`-c` (character device)
+
+For example:
+
+`/[.-].*d$ -d Documents/`
+
+will list all directories containing a dot or a dash and ending with 'd' in the directory named `Documents`.
+
+The quick search function also supports invert search: prepend the exclamation mark (`!`) to negate a given search pattern. For example:
+
+`/!.*s$ -d /etc`
+
+will match all directories in `/etc` **NOT** ending with 's', just as `/!D*` will match all files in the current directory **NOT** starting with 'D'.
+
+To perform a *recursive search* use the `-x` parameter, and, optionally, a search path (`DIR`). The search will be performed using **find**(1) as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory.
+Otherwise, the search starts in `DIR`.
