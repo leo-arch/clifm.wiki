@@ -9,7 +9,7 @@ CliFM is a CLI-based, shell-like/non-curses terminal file manager. The project s
 
 - Basics
   - [What is CliFM?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm)
-  - Should I try CliFM?](https://github.com/leo-arch/clifm/wiki/Introduction#should-i-try-clifm)
+  - [Should I try CliFM?](https://github.com/leo-arch/clifm/wiki/Introduction#should-i-try-clifm)
   - [Main design and goals](https://github.com/leo-arch/clifm/wiki/Introduction#main-design-and-goals)
   - [Installation](https://github.com/leo-arch/clifm#compiling-and-running-clifm)
   - [Getting help](https://github.com/leo-arch/clifm/wiki/Introduction#getting-help)
