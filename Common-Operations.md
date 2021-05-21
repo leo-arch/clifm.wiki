@@ -204,7 +204,7 @@ Otherwise, the search starts in `DIR`.
 
 By default, CliFM only lists filenames. To toggle to detail or long view mode press <kbd>Alt-l</kbd>
 
-To get more detailed information about one or more files, use the `p` command. For example:
+To get more detailed information about one or more files properties, use the `p` command (short for `prop`). For example:
 
 `p5 10`
 
