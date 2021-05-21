@@ -202,13 +202,13 @@ Otherwise, the search starts in `DIR`.
 
 ## File details
 
-By default, CliFM only lists filenames. To toggle to detail or long view mode press <kbd>Alt-l</kbd>
+By default, CliFM only lists filenames. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to that of `ls -l`, though it does not depends on `ls` at all.
 
 To get more detailed information about one or more files properties, use the `p` command (short for `prop`). For example:
 
 `p5 10`
 
-to get information about those files whose ELN's are 5 and 10 (in the case of our image above, `Documents` and `.local` directories)
+to get information about those files whose ELN's are 5 and 10 (in the case of our image above, `Documents` and `.local` directories). The output is based on the `stat` command, but, again, it is completely independent from it.
 
 In the case of directories, you can use the `pp` command to include total directory size as well. Example:
 
