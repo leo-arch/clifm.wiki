@@ -62,3 +62,48 @@
 | Archive selected files | ac sel | Ctrl-Alt-a |
 | Open/change to last selected file | | Ctrl-Alt-g | |
 | Bookmark last selected file | | Ctrl-Alt-b |
+
+## Selection
+Three commands are used to control files selection: `s` (short for `sel`), `ds` (short for `desel`), and `sb` (short for `selbox`).
+
+The syntax of the `s` command is this:
+
+`s, sel ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]`
+
+The `s` command allows you to send one or multiple elements (either files or directories) to the `Selection Box`. `sel` accepts individual elements, range of elements, say 1-6, filenames and paths, just as wildcards (globbing) and regular expressions. Example:
+
+`s 1 4-10 ^r file* filename /path/to/filename`
+
+Just as in the search function, it is also possible to further filter the list of matches indicating the desired filetype. For instance, 
+
+`s ^ -d`
+
+will select all directories in the current working directory. For available filetype filters consult the search function.
+
+By default, the selection function operates on the current working directory. To select files in any other directory use the `:PATH` expression. For example, to select all regular files with a `.conf` extension in the `/etc` directory, the command would be:
+
+s .*\.conf$ -r :/etc`
+
+or using wildcards:
+
+`s *.conf -r :/etc`
+
+Just as in the case of the search function, inverse matching is supported for patterns, either wildcards or regular expressions. To invert or reverse the meaning and action of a pattern, just prepend an exclamation mark (!). E.g., to select all non-hidden regular files in the `Documents` directory, issue this command:
+
+s !^. -r :Documents`
+
+or, to select all directories in `/etc`, except those ending with ".d":
+
+`s !*.d -d :/etc`
+
+Glob and regular expressions could be used together. For example: `s ^[r|R].*d$ /etc/*.conf` will select all files starting with either 'r' or 'R' and ending with 'd' in the current working directory, plus all .conf files in the /etc directory. However, this use is discouraged if both patterns refer to the same directory, since the second one will probably override the result of the first one.
+
+It is important to note that glob expressions are evaluated before regular expressions, in such a way that any pattern that could be understood by both kinds of pattern matching mechanisms will be evaluated first according to the former, that is, as a glob expression. For example, `.*`, as regular expression, should match all files. However, since glob expressions are evaluated first, it will only match hidden files. To select all files using a glob expression, try `.* *'`, or, with a regular expression: `^` or `(.*?)`. The keyboard shortcut `M-a` is also available to perform the same operation.
+
+The Selection Box is accessible to different instances of the program, provided they use the same profile (see the profile command). By default, indeed, each profile keeps a private Selection Box, being thus not accessible to other profiles. You can nonetheless modify this behavior via the `ShareSelbox` option in the configuration file. If the `ShareSelbox` option is enabled, selected files are stored in `/tmp/clifm/username/.selbox`. Otherwise, `/tmp/clifm/username/.selbox_profilename` is used (this is the default).
+
+To deselect selected files, use the `ds` command, or the `M-d` keyboard shortcut.
+
+Use the `sb` command (or `Alt-s`) to show the elements currently contained in the `Selection Box`.
+
+## Searching
