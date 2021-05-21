@@ -208,7 +208,7 @@ To get more detailed information about one or more files properties, use the `p`
 
 `p5 10`
 
-to get information about those files whose ELN's are 5 and 10 (in the case of our image above, `Documents` and `.local` directories). The output is based on the `stat` command, but, again, it is completely independent from it.
+to get information about those files whose ELN's are 5 and 10 (in the case of our image above, `Documents` and `.local` directories). The output format is based on the output of the `stat` shell command, but, again, it is completely independent from it.
 
 In the case of directories, you can use the `pp` command to include total directory size as well. Example:
 
