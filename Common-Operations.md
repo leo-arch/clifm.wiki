@@ -1,5 +1,40 @@
 # Common Operations
 
+# ELN's
+
+The expression `ELN` is crucial for CliFM. It stands for `Entry List Number` and could be used for any operation involving filenames in the current directory. For example, given the following list of files:
+
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons2.png" /></p>
+
+we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its filename or its ELN:
+
+Entering `Documents` is thus equivalent to just `5`; both will `cd` into the `Documents` directory.
+
+Of course, any file operation (be it internal or external) could be used instead. For example:
+
+`s5`, to select the directory
+
+`r5`, to remove the directory
+
+**NOTE**: In the case of internal commands, ELN's could be written **fused** to the command name, as in this case (`s5` indeed is equivalent to `s 5`). However, this does not apply to external commands.
+
+or, using now a shell, external command:
+
+`diff 5 6`, to compare two files, in this case `Documents` and `Downloads` directories.
+
+**ELN ranges** are also understood:
+
+`s1-5 9-12`
+
+`file 3-7`
+
+# Completions
+For both filenames and ELN's TAB completion is available. The procedure is as straightforward as well known:
+
+`5 -> TAB -> Documents`
+
+`Doc -> TAB -> Documents`
+
 ## Navigation
 | Action | Command | Keybinding
 |---|---|---|
