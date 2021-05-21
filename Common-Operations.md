@@ -1,6 +1,6 @@
 # Common Operations
 
-# ELN's
+## ELN's
 
 The expression `ELN` is crucial for CliFM. It stands for `Entry List Number` and could be used for any operation involving filenames in the current directory. For example, given the following list of files:
 
@@ -28,8 +28,8 @@ or, using now a shell, external command:
 
 `file 3-7`
 
-# Completions
-For both filenames and ELN's TAB completion is available. The procedure is as straightforward as well known:
+### Completions
+For both filenames and ELN's **TAB completion** is available. The procedure is as straightforward as well known:
 
 `5 -> TAB -> Documents`
 
@@ -57,7 +57,7 @@ For both filenames and ELN's TAB completion is available. The procedure is as st
 
 **NOTES**
 
-\* Only provided /some/deep/directory has been already visited and is in the jump database. See the jump section for more information.
+\* Only provided that `/some/deep/directory` has been already visited and is in the jump database. See the jump section for more information.
 
 \** Fastback function: Each dot (.) after the first two dots means one more directory to go up. Thus, to go up four directories at once enter 5 dots: .....
 
