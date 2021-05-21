@@ -8,12 +8,12 @@ CliFM is a CLI-based, shell-like/non-curses terminal file manager. The project s
 # Table of contents
 
 - Basics
-  - What is CliFM?
-  - Should I try CliFM?
-  - Main design and goals
+  - [What is CliFM?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm)
+  - Should I try CliFM?](https://github.com/leo-arch/clifm/wiki/Introduction#should-i-try-clifm)
+  - [Main design and goals](https://github.com/leo-arch/clifm/wiki/Introduction#main-design-and-goals)
   - [Installation](https://github.com/leo-arch/clifm#compiling-and-running-clifm)
-  - Getting help
-  - Interface
+  - [Getting help](https://github.com/leo-arch/clifm/wiki/Introduction#getting-help)
+  - [Interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface)
   - Command line options
   - Commands
   - Keybindings
