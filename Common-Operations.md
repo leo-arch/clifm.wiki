@@ -102,6 +102,7 @@ For both filenames and ELN's **TAB completion** is available. The procedure is a
 **NOTES**
 **\*** Files will be opened using the application associated to either the file extension or its MIME filetype. `Lira`, CliFM built-in resource opener, is responsible of storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener]() section.
 
+
 ## Selection
 Three commands are used to control files selection: `s` (short for `sel`), `ds` (short for `desel`), and `sb` (short for `selbox`).
 
@@ -144,6 +145,7 @@ The Selection Box is accessible to different instances of the program, provided 
 To deselect selected files, use the `ds` command: you'll be prompted to select files to be deselected. To deselect all selected files at once, enter `ds *` or press <kbd>Alt-d</kbd>.
 
 Use the `sb` command (or <kbd>Alt-s</kbd>) to show the elements currently contained in the `Selection Box`.
+
 
 ## Searching
 As usual, files searching is done in CliFM using the slash key (`/`). The general usage of the search function is as follows:
@@ -196,3 +198,20 @@ will match all directories in `/etc` **NOT** ending with 's', just as `/!D*` wil
 
 To perform a *recursive search* use the `-x` parameter, and, optionally, a search path (`DIR`). The search will be performed using **find**(1) as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory.
 Otherwise, the search starts in `DIR`.
+
+
+## File details
+
+By default, CliFM only lists filenames. To toggle to detail or long view mode press <kbd>Alt-l</kbd>
+
+To get more detailed information about one or more files, use the `p` command. For example:
+
+`p5 10`
+
+to get information about those files whose ELN's are 5 and 10 (in the case of our image above, `Documents` and `.local` directories)
+
+In the case of directories, you can use the `pp` command to include total directory size as well. Example:
+
+`pp5`
+
+
