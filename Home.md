@@ -57,7 +57,7 @@ CliFM is a CLI-based, shell-like/non-curses terminal file manager. The project s
   - Shell completers
 
 - Developers
-  - Coding style
+  - [Coding style](https://github.com/leo-arch/clifm/blob/master/src/README.md)
   - Hacking
   - Compilation
   - Edit this wiki
