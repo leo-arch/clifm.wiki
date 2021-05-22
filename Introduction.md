@@ -156,9 +156,79 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 | | --no-welcome-message | disable the welcome message |
 | | --only-dirs | list only directories and symbolic links to directories |
 | | --open=FILE | run as a stand-alone resource opener: open FILE and exit |
-| | --opener=APPLICATION | resource opener to use instead of 'lira', CliFM built-in opener |
+| | --opener=APPLICATION | resource opener to use instead of 'lira', CliFM's built-in opener |
 | | --restore-last-path | save last visited directory to be restored in the next session |
 | | --rl-vi-mode | set readline to vi editing mode (defaults to emacs editing mode) |
 | | --share-selbox | make the Selection Box common to different profiles |
 | | --sort-reverse | sort in reverse order, for example: z-a instead of a-z, which is the default order) |
 | | --trash-as-rm | the 'r' command executes 'trash' instead of 'rm' to prevent accidental deletions |
+
+## Commands
+
+| Short | Long |Options | Short description |
+| --- | --- | --- | --- | 
+| | | FILE/DIR | |
+| / | | PATTERN [-filetype] [-x] [DIR] | |
+| `;`, `:` | | [CMD] | |
+| ac, ad | | ELN/FILE ... n | |
+| acd | autocd | [on, off, status] | |
+| | actions | [edit] | |
+| | alias | [import FILE] | |
+| ao | auto-open | [on, off, status] | toggle the auto-open function on/off. If set to on, 'FILE' amounts to 'open FILE'. |
+| b | back | [h, hist] [clear] [!ELN] | |
+| bl | | ELN/FILE ... n | Create symbolic links (in the current directory) for each specified file. |
+| bm | bookmarks | [a, add PATH] [d, del] [edit] [SHORTCUT, NAME] | |
+| br|  bulk | ELN/FILE ... n | |
+|  c, l, m, md, r | | | |
+| cc | colors | | Print the color codes list currently used for files listing. |
+| cd | | [ELN/DIR] | |
+| cl | columns | [on, off] | Toggle columns on/off. |
+| cmd | commands | | Show this list of commands. |
+| cs | colorschemes | [edit] [NAME] | |
+| dc | | [on, off, status] | Toggle the files counter function on/off. |
+| ds | desel | [*, a, all] | Deselect one or more selected elements. |
+| | edit | [gen] [APPLICATION] | Edit the main configuration file |
+| exp | | export | [FILE ...] | Export the list of files in the current working directory to a temporary file. |
+| ext | | [on, off, status] | Toggle external commands on/off. |
+| f |  forth  | [h, hist] [clear] [!ELN] | |
+| fc | filescounter | [on, off, status] |  |
+| ff |  folders-first | [on, off, status] | Toggle list folders first on/off. |
+| fs | | | Print an extract from 'What is Free Software?', written by Richard Stallman. |
+| ft | filter | [unset] [REGEX] | |
+| hf |  hidden | [on, off, status] | Toggle hidden files on/off. |
+| | history | [clear] [-n] | |
+| | icons | [on, off] | Toggle icons on/off |
+| j, jc, jl, jp, jo, je | | | |
+| kb | keybinds | [edit] [default] | |
+| lm | | [on, off] | Toggle the light mode on/off. |
+| | log | [clear] [on, off, status] | |
+| mf | | NUM | List only up to NUM files |
+| mm | mime | [info ELN/FILENAME] [edit] |
+| mp | mountpoints | List available mountpoints and change the current working directory to the selected mountpoint. |
+| msg | messages | [clear] | |
+| n | net | [smb, ftp, sftp]://ADDRESS [OPTIONS] | | Access a remote file system |
+| o | open | ELN/FILE [APPLICATION] | |
+| | opener | [default] [APPLICATION] | |
+| p | pr, prop | ELN/FILE ... n | Print file properties for ELN/FILE. |
+| | path, cwd | print the current working directory. |
+| pf | prof, profile | [ls, list] [set, add, del PROFILE] | |
+| pg | pager | [on, off, status] | Toggle Mas, the built-in pager, on/off. |
+| | pin | [FILE/DIR] | pin a file or directory |
+| q, Q, | quit, exit | Gracefully quit CliFM. |
+| rf | refresh | Refresh the screen, that is, reprint files in the current directory and update the prompt. |
+| rl | reload | Reload all settings, except those passed as command line arguments, from the configuration file. |
+| s | sel | ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH] | Send one or multiple elements (either files or directories) to the Selection Box. |
+| sb | selbox | | Show the elements currently contained in the Selection Box.| 
+| | shell | [SHELL] | Print the current default shell for CliFM or set SHELL as the new default shell. | 
+| | splash | | show the splash screen. |
+| st | sort | [METHOD] [rev] | |
+| t | tr, trash | [ELN/FILE ... n] [ls, list] [clear] [del, rm] | |
+| te | | FILE(s) | Toggle executable bit on FILE(s). |
+| | tips | |  print the list of CliFM tips | 
+| u | undel, untrash | [*, a, all] | |
+| uc | unicode | [on, off, status] | Toggle unicode on/off. |
+| | unpin | | |
+| v | vv, paste | sel [DESTINY] | |
+| ver | version | | Show CliFM version details. |
+| ws | | [NUM, +, -] | |
+| x, X | | [DIR] | open DIR, or the current working directory if DIR is not specified, in a new instance of CliFM (as root if X, as unprivileged user if x). |
