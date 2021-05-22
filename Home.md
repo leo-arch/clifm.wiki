@@ -13,7 +13,7 @@
   - [Getting help](https://github.com/leo-arch/clifm/wiki/Introduction#getting-help)
   - [Interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface)
   - [Command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)
-  - [Commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands)
+  - [Commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary)
   - [Keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings)
   - [Common operations](https://github.com/leo-arch/clifm/wiki/Common-Operations)
     - [Navigation](https://github.com/leo-arch/clifm/wiki/Common-Operations#navigation)
