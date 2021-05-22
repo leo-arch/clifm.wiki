@@ -101,134 +101,137 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 
 | Short | Long | Description |
 | --- | --- | --- |
-| -a | --no-hidden | do not show hidden files (default) |
-| -A | --show-hidden | show hidden files |
-| -b | --bookmarks-file=FILE | specify an alternative bookmarks file |
-| -c | --config-file=FILE | specify an alternative configuration file |
-| -e | --no-eln | do not print ELN (entry list number) at the left of each filename |
-| -f | --no-folders-first | do not list folders first |
-| -F | --folders-first | list folders first (default) |
-| -g | --pager | enable the pager |
-| -G | --no-pager | disable the pager (default) |
-| -h | --help | show this help and exit |
-| -i | --no-case-sensitive | no case-sensitive files listing (default) |
-| -I | --case-sensitive | case-sensitive files listing |
-| -k | --keybindings-file=FILE | specify an alternative keybindings file |
-| -l | --no-long-view | disable long view mode (default) |
-| -L | --long-view | enable long view mode |
-| -m | --dihist-map | enable the directory history map |
-| -o | --no-list-on-the-fly | 'cd' works as the shell 'cd' command |
-| -O | --list-on-the-fly | 'cd' lists files on the fly (default) |
-| -p | --path PATH | use PATH as CliFM starting path |
-| -P | --profile=PROFILE | use (or create) PROFILE as profile |
-| -s | --splash | enable the splash screen |
-| -S | --stealth-mode | leave no trace on the host system. Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
-| -u | --no-unicode | disable unicode |
-| -U | --unicode | enable unicode to correctly list filenames containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
-| -v | --version | show version details and exit |
-| -w | --workspace=NUM | start in workspace NUM |
-| -x | --ext-cmds | allow the use of external commands |
-| -y | --light-mode | enable the light mode |
-| -z | --sort=METHOD | sort files by METHOD, where METHOD could be: 0 = none, 1 = name, 2 = size, 3 = atime, 4 = btime, 5 = ctime, 6 = mtime, 7 = version, 8 = extension, 9 = inode, 10 = owner, 11 = group |
-| | --case-ins-dirjump | consult the jump database ignoring case |
-| | --case-ins-path-comp | TAB complete paths ignoring case |
-| | --cd-on-quit | write last visited path to $XDG_CONFIG_HOME/clifm/.last to be accessed later by a shell function. See the manpage |
-| | --color-scheme=NAME | use color scheme NAME |
-| | --cwd-in-title | print current directory in terminal window title |
-| | --disk-usage | show disk usage (free/total) for the filesystem to which the current directory belongs |
-| | --enable-logs | enable program logs |
-| | --expand-bookmarks | expand bookmark names into the corresponding bookmark paths. TAB completion for bookmark names is also available |
-| | --icons | enable icons |
-| | --icons-use-file-color | icons color follows file color |
-| | --list-and-quit | list files and quit. It may be used in conjunction with -p |
-| | --max-dirhist | maximum number of visited directories to remember |
-| | --max-files=NUM | list only up to NUM files |
-| | --max-path=NUM | set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if \z is used in the prompt |
-| | --no-dir-jumper | disable the directory jumper function |
-| | --no-cd-auto | by default, CliFM changes to directories by just specifying the corresponding ELN (e.g. '12' instead of 'cd 12'). This option forces the use of 'cd' |
-| | --no-classify | Do not append filetype indicators |
-| | --no-clear-screen | do not clear the screen when listing directories |
-| | --no-colors | disable filetype colors for files listing |
-| | --no-columns | disable columned files listing |
-| | --no-files-counter | disable the files counter for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
-| | --no-open-auto | same as no-cd-auto, but for files |
-| | --no-tips | disable startup tips |
-| | --no-welcome-message | disable the welcome message |
-| | --only-dirs | list only directories and symbolic links to directories |
-| | --open=FILE | run as a stand-alone resource opener: open FILE and exit |
-| | --opener=APPLICATION | resource opener to use instead of 'lira', CliFM's built-in opener |
-| | --restore-last-path | save last visited directory to be restored in the next session |
-| | --rl-vi-mode | set readline to vi editing mode (defaults to emacs editing mode) |
-| | --share-selbox | make the Selection Box common to different profiles |
-| | --sort-reverse | sort in reverse order, for example: z-a instead of a-z, which is the default order) |
-| | --trash-as-rm | the 'r' command executes 'trash' instead of 'rm' to prevent accidental deletions |
+| `-a` | `--no-hidden` | Do not show hidden files (default) |
+| `-A` | `--show-hidden` | Show hidden files |
+| `-b` | `--bookmarks-file=FILE` | Specify an alternative bookmarks file |
+| `-c` | `--config-file=FILE` | Specify an alternative configuration file |
+| `-e` | `--no-eln` | Do not print ELN (entry list number) at the left of each filename |
+| `-f` | `--no-folders-first` | Do not list folders first |
+| `-F` | `--folders-first` | List folders first (default) |
+| `-g` | `--pager` | Enable the pager |
+| `-G` | `--no-pager` | Disable the pager (default) |
+| `-h` | `--help` | Show help and exit |
+| `-i` | `--no-case-sensitive` | No case-sensitive files listing (default) |
+| `-I` | `--case-sensitive` | Case-sensitive files listing |
+| `-k` | `--keybindings-file=FILE` | Specify an alternative keybindings file |
+| `-l` | `--no-long-view` | Disable long view mode (default) |
+| `-L` | `--long-view` | Enable long view mode |
+| `-m` | `--dihist-map` | Enable the directory history map |
+| `-o` | `--no-list-on-the-fly` | 'cd' works as the shell 'cd' command |
+| `-O` | `--list-on-the-fly` | 'cd' lists files on the fly (default) |
+| `-p` | `--path=PATH` | Use PATH as CliFM starting path |
+| `-P` | `--profile=PROFILE` | Use (or create) PROFILE as profile |
+| `-s` | `--splash` | Enable the splash screen |
+| `-S` | `--stealth-mode` | Leave no trace on the host system. Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
+| `-u` | `--no-unicode` | Disable unicode |
+| `-U` | `--unicode` | Enable unicode to correctly list filenames containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
+| `-v` | `--version` | Show version details and exit |
+| `-w` | `--workspace=NUM` | Start in workspace NUM |
+| `-x` | `--ext-cmds` | Allow the use of external commands |
+| `-y` | `--light-mode` | Enable the light mode |
+| `-z` | `--sort=METHOD` | Sort files by METHOD, where METHOD could be: 0 = none, 1 = name, 2 = size, 3 = atime, 4 = btime, 5 = ctime, 6 = mtime, 7 = version, 8 = extension, 9 = inode, 10 = owner, 11 = group |
+| | `--case-ins-dirjump` | Consult the jump database ignoring case |
+| | `--case-ins-path-comp` | TAB complete paths ignoring case |
+| | `--cd-on-quit` | Write last visited path to $XDG_CONFIG_HOME/clifm/.last to be accessed later by a shell function. See the manpage |
+| | `--color-scheme=NAME` | Use color scheme NAME |
+| | `--cwd-in-title` | Print current directory in terminal window title |
+| | `--disk-usage` | Show disk usage (free/total) for the filesystem to which the current directory belongs |
+| | `--enable-logs` | Enable program logs |
+| | `--expand-bookmarks` | Expand bookmark names into the corresponding bookmark paths. TAB completion for bookmark names is also available |
+| | `--icons` | Enable icons |
+| | `--icons-use-file-color` | Icons color follows file color |
+| | `--list-and-quit` | List files and quit. It may be used in conjunction with -p |
+| | `--max-dirhist` | Maximum number of visited directories to remember |
+| | `--max-files=NUM` | List only up to NUM files |
+| | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if \z is used in the prompt |
+| | `--no-dir-jumper` | Disable the directory jumper function |
+| | `--no-cd-auto` | By default, CliFM changes to directories by just specifying the corresponding ELN (e.g. '12' instead of 'cd 12'). This option forces the use of 'cd' |
+| | `--no-classify` | Do not append filetype indicators |
+| | `--no-clear-screen` | Do not clear the screen when listing directories |
+| | `--no-colors` | Disable filetype colors for files listing |
+| | `--no-columns` | Disable columned files listing |
+| | `--no-files-counter` | Disable the files counter for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
+| | `--no-open-auto` | Same as no-cd-auto, but for files |
+| | `--no-tips` | Disable startup tips |
+| | `--no-welcome-message` | Disable the welcome message |
+| | `--only-dirs` | List only directories and symbolic links to directories |
+| | `--open=FILE` | Run as a stand-alone resource opener: open FILE and exit |
+| | `--opener=APPLICATION` | Resource opener to use instead of 'lira', CliFM's built-in opener |
+| | `--restore-last-path` | Save last visited directory to be restored in the next session |
+| | `--rl-vi-mode` | Set readline to vi editing mode (defaults to emacs editing mode) |
+| | `--share-selbox` | Make the Selection Box common to different profiles |
+| | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z, which is the default order) |
+| | `--trash-as-rm` | The 'r' command executes 'trash' instead of 'rm' to prevent accidental deletions |
 
 ## Commands
 
+**NOTE**: TAB completion is available for long commands.
+
+**NOTE 2**: Arguments enclosed in square brackets (`[]`) are optional.
+
 | Short | Long |Options | Short description |
 | --- | --- | --- | --- | 
-| | | FILE/DIR | |
-| / | | PATTERN [-filetype] [-x] [DIR] | |
-| `;`, `:` | | [CMD] | |
-| ac, ad | | ELN/FILE ... n | |
-| acd | autocd | [on, off, status] | |
-| | actions | [edit] | |
-| | alias | [import FILE] | |
-| ao | auto-open | [on, off, status] | toggle the auto-open function on/off. If set to on, 'FILE' amounts to 'open FILE'. |
-| b | back | [h, hist] [clear] [!ELN] | |
-| bl | | ELN/FILE ... n | Create symbolic links (in the current directory) for each specified file. |
-| bm | bookmarks | [a, add PATH] [d, del] [edit] [SHORTCUT, NAME] | |
-| br|  bulk | ELN/FILE ... n | |
-|  c, l, m, md, r | | | |
-| cc | colors | | Print the color codes list currently used for files listing. |
-| cd | | [ELN/DIR] | |
-| cl | columns | [on, off] | Toggle columns on/off. |
-| cmd | commands | | Show this list of commands. |
-| cs | colorschemes | [edit] [NAME] | |
-| dc | | [on, off, status] | Toggle the files counter function on/off. |
-| ds | desel | [*, a, all] | Deselect one or more selected elements. |
-| | edit | [gen] [APPLICATION] | Edit the main configuration file |
-| exp | | export | [FILE ...] | Export the list of files in the current working directory to a temporary file. |
-| ext | | [on, off, status] | Toggle external commands on/off. |
-| f |  forth  | [h, hist] [clear] [!ELN] | |
-| fc | filescounter | [on, off, status] |  |
-| ff |  folders-first | [on, off, status] | Toggle list folders first on/off. |
-| fs | | | Print an extract from 'What is Free Software?', written by Richard Stallman. |
-| ft | filter | [unset] [REGEX] | |
-| hf |  hidden | [on, off, status] | Toggle hidden files on/off. |
-| | history | [clear] [-n] | |
-| | icons | [on, off] | Toggle icons on/off |
-| j, jc, jl, jp, jo, je | | | |
-| kb | keybinds | [edit] [default] | |
-| lm | | [on, off] | Toggle the light mode on/off. |
-| | log | [clear] [on, off, status] | |
-| mf | | NUM | List only up to NUM files |
-| mm | mime | [info ELN/FILENAME] [edit] |
-| mp | mountpoints | List available mountpoints and change the current working directory to the selected mountpoint. |
-| msg | messages | [clear] | |
-| n | net | [smb, ftp, sftp]://ADDRESS [OPTIONS] | | Access a remote file system |
-| o | open | ELN/FILE [APPLICATION] | |
-| | opener | [default] [APPLICATION] | |
-| p | pr, prop | ELN/FILE ... n | Print file properties for ELN/FILE. |
-| | path, cwd | print the current working directory. |
-| pf | prof, profile | [ls, list] [set, add, del PROFILE] | |
-| pg | pager | [on, off, status] | Toggle Mas, the built-in pager, on/off. |
-| | pin | [FILE/DIR] | pin a file or directory |
-| q, Q, | quit, exit | Gracefully quit CliFM. |
-| rf | refresh | Refresh the screen, that is, reprint files in the current directory and update the prompt. |
-| rl | reload | Reload all settings, except those passed as command line arguments, from the configuration file. |
-| s | sel | ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH] | Send one or multiple elements (either files or directories) to the Selection Box. |
-| sb | selbox | | Show the elements currently contained in the Selection Box.| 
-| | shell | [SHELL] | Print the current default shell for CliFM or set SHELL as the new default shell. | 
-| | splash | | show the splash screen. |
-| st | sort | [METHOD] [rev] | |
-| t | tr, trash | [ELN/FILE ... n] [ls, list] [clear] [del, rm] | |
-| te | | FILE(s) | Toggle executable bit on FILE(s). |
-| | tips | |  print the list of CliFM tips | 
-| u | undel, untrash | [*, a, all] | |
-| uc | unicode | [on, off, status] | Toggle unicode on/off. |
-| | unpin | | |
-| v | vv, paste | sel [DESTINY] | |
-| ver | version | | Show CliFM version details. |
-| ws | | [NUM, +, -] | |
-| x, X | | [DIR] | open DIR, or the current working directory if DIR is not specified, in a new instance of CliFM (as root if X, as unprivileged user if x). |
+| | | FILE/DIR | Open FILE or change to DIR. `Auto-open` (`ao`) and `autocd` (`acd`) should be set to on (default) |
+| `/` | | PATTERN [-filetype] [-x] [DIR] | Search function |
+| `;`, `:` | | [CMD] | Run CMD via the system shell. If no CMD, just spawn a new system shell |
+| `ac`, `ad` | | ELN/FILE ... n | Archive/compress (`ac`) or dearchive/decompress (`ad`) files |
+| `acd` | `autocd` | [on, off, status] | Toggle autocd on-off |
+| | `actions` | [edit] | List actions or edit the actions file |
+| | `alias` | [import FILE] | List aliases or import them from FILE |
+| `ao` | `auto-open` | [on, off, status] | toggle the auto-open function on/off |
+| `b` | `back` | [h, hist] [clear] [!ELN] | Go back to the previous directory in the directory history list |
+| `bl` | | ELN/FILE ... n | Create symbolic links (in the current directory) for each specified file |
+| `bm` | `bookmarks` | [a, add PATH] [d, del] [edit] [SHORTCUT, NAME] | Manage bookmarks |
+| `br` |  `bulk` | ELN/FILE ... n | Bulk rename |
+|  `c`, `l`, `m`, `md`, `r` | | | Copy, symlink, move/rename, and delete files respectively |
+| `cc` | `colors` | | Print the color codes list currently used for files listing |
+| `cd` | | [ELN/DIR] | Change directory to DIR |
+| `cl` | `columns` | [on, off] | Toggle columns on/off |
+| `cmd` | `commands` | | Show this list of commands |
+| `cs` | `colorschemes` | [edit] [NAME] | List, set or edit color schemes |
+| `ds` | `desel` | [*, a, all] | Deselect one or more selected files |
+| | `edit` | [gen] [APPLICATION] | Edit or generate a new configuration file |
+| `exp` | `export` | [FILE ...] | Export the list of files in the current directory to a temporary file |
+| `ext` | | [on, off, status] | Toggle external commands on/off |
+| `f` |  `forth`  | [h, hist] [clear] [!ELN] | Move forward in the directory history list |
+| `fc` | `filescounter` | [on, off, status] | Toggle the files counter on/off |
+| `ff` |  `folders-first` | [on, off, status] | Toggle list folders first on/off |
+| `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman |
+| `ft` | `filter` | [unset] [REGEX] | Unset or set files filter to REGEX |
+| `hf` |  `hidden` | [on, off, status] | Toggle hidden files on/off |
+| | `history` | [clear] [-n] | List or clear commands history |
+| | `icons` | [on, off] | Toggle icons on/off |
+| `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function |
+| `kb` | `keybinds` | [edit] [default] | Handle keybinds |
+| `lm` | | [on, off] | Toggle the light mode on/off |
+| | `log` | [clear] [on, off, status] | Enable, disable, list or clear command logs |
+| `mf` | | NUM | List only up to NUM files (-1 to unset) |
+| `mm` | `mime` | [info ELN/FILENAME] [edit] | Handle default applications | 
+| `mp` | `mountpoints` | List available mountpoints and change the current working directory to the selected mountpoint. |
+| `msg` | `messages` | [clear] | List or clear program messages |
+| `n` | `net` | [smb, ftp, sftp]://ADDRESS [OPTIONS] | | Access a remote file system |
+| `o` | `open` | ELN/FILE [APPLICATION] | Open FILE |
+| | `opener` | [default] [APPLICATION] | Set opener to APPLICATION (or Lira if `default`) |
+| `p`, `pr` | `prop` | ELN/FILE ... n | Print file properties for ELN/FILE |
+| | `path`, `cwd` | Print the current working directory. |
+| `pf` | `prof`, `profile` | [ls, list] [set, add, del PROFILE] | Handle profiles |
+| `pg` | `pager` | [on, off, status] | Toggle Mas, the built-in pager, on/off |
+| | `pin` | [FILE/DIR] | pin a file or directory |
+| `q`, `Q`, | `quit`, `exit` | Gracefully quit CliFM |
+| `rf` | `refresh` | Refresh the screen, that is, reprint files in the current directory and update the prompt |
+| `rl` | `reload` | Reload all settings, except those passed as command line arguments, from the configuration file |
+| `s` | `sel` | ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH] | Select files |
+| `sb` | `selbox` | | Show the elements currently contained in the Selection Box| 
+| | `shell` | [SHELL] | Print or set default shell for CliFM | 
+| | `splash` | | Show the splash screen |
+| `st` | `sort` | [METHOD] [rev] | Set sort method to METHOD |
+| `t`, `tr` | `trash` | [ELN/FILE ... n] [ls, list] [clear] [del, rm] | Trash files |
+| `te` | | FILE(s) | Toggle executable bit on FILE(s) |
+| | `tips` | |  Print the list of CliFM tips | 
+| `u` | `undel`, `untrash` | [*, a, all] | Undelete/untrash files |
+| `uc` | `unicode` | [on, off, status] | Toggle unicode on/off |
+| | `unpin` | | Unpin pinned directory |
+| `v`, `vv` | `paste` | sel [DESTINY] | Copy or paste (selected) files into DESTINY (current directory if DESTINY is omitted) |
+| `ver` | `version` | | Show CliFM version details |
+| `ws` | | [NUM, +, -] | Switch workspaces |
+| `x`, `X` | | [DIR] | Open DIR, or the current if DIR is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) | 
