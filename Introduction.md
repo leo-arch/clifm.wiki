@@ -42,11 +42,13 @@ But typing could be cumbersome and tricky sometimes, specially when it comes to 
 
 **Customization**: Customization is not really a need, or at least, not a program's need. It is however more like a good and friendly gesture towards the user. The ability of making the program fit my needs and preferences, to adapt it to my own system and environment, the ability to play and tinker with the program, is something that, for very good reasons, users really appreciate. The more a program is "mine", the less alien it is for me. And after all, every piece of (free) software is (or at least should be) devoted to the users.
 
+**Portability**: Portability is also important to us, but for the time being we have devoted much more attention to performance than to portability. Nonetheless, CLiFM is working fine not only on Linux, of course, but also on FreeBSD, and not only on X86_64 architectures, but on i386 and ARM machines as well.
+
 ## Installation
 
 ### Dependencies:
 
-`glibc` and `coreutils`, of course, but also `libcap`, `acl`, `file`, and `readline`. For Archlinux users, all these dependenciess are part of the `core` reposiroty. In Debian systems two packages must be installed before compilation: `libcap-dev` and `libreadline-dev`. In Fedora based systems you need `libcap-devel` and `readline-devel`.
+`glibc` and `coreutils`, of course, but also `libcap`, `acl`, `file`, and `readline`. For Archlinux users, all these dependenciess are part of the `core` repository. In Debian systems two packages must be installed before compilation: `libcap-dev` and `libreadline-dev`. In Fedora based systems you need `libcap-devel` and `readline-devel`.
 
 Optional dependencies: `sshfs`, `curlftpfs`, and `cifs-utils` (for remote filesystems support); `atool`, `archivemount`, `genisoimage`, `p7zip`, and `cdrtools` (for archiving and compression support), and `icons-in-terminal` to enable the icons feature.
 
@@ -84,5 +86,9 @@ $ sudo make install
 
 
 ## Getting help
+
+There are several ways of getting help in CliFM. Once in the program, enter '?' to see a minimal list of options, commands, and keybindings,
+or press <kbd>F1</kbd> to access this manpage, <kbd>F2</kbd> to go to the COMMANDS section of this very manpage, or <kbd>F3</kbd> to go to the KEYBOARD SHORTCUTS section. A convenient way of getting full information about CliFM commands is via the 'ih' action, binded by default to the interactive help plugin (ihelp.sh). Just type 'ih' to run the plugin (it depends on `FZF`) and select the command you want to obtain information about it.
+
 
 ## Interface
