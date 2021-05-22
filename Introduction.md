@@ -96,3 +96,69 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 ## Interface
 
 ![interface](https://github.com/leo-arch/clifm/blob/master/images/interface.png)
+
+## Command line options
+
+| Short | Long | Description |
+| --- | --- | --- |
+| -a | --no-hidden | do not show hidden files (default) |
+| -A | --show-hidden | show hidden files |
+| -b | --bookmarks-file=FILE | specify an alternative bookmarks file |
+| -c | --config-file=FILE | specify an alternative configuration file |
+| -e | --no-eln | do not print ELN (entry list number) at the left of each filename |
+| -f | --no-folders-first | do not list folders first |
+| -F | --folders-first | list folders first (default) |
+| -g | --pager | enable the pager |
+| -G | --no-pager | disable the pager (default) |
+| -h | --help | show this help and exit |
+| -i | --no-case-sensitive | no case-sensitive files listing (default) |
+| -I | --case-sensitive | case-sensitive files listing |
+| -k | --keybindings-file=FILE | specify an alternative keybindings file |
+| -l | --no-long-view | disable long view mode (default) |
+| -L | --long-view | enable long view mode |
+| -m | --dihist-map | enable the directory history map |
+| -o | --no-list-on-the-fly | 'cd' works as the shell 'cd' command |
+| -O | --list-on-the-fly | 'cd' lists files on the fly (default) |
+| -p | --path PATH | use PATH as CliFM starting path |
+| -P | --profile=PROFILE | use (or create) PROFILE as profile |
+| -s | --splash | enable the splash screen |
+| -S | --stealth-mode | leave no trace on the host system. Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
+| -u | --no-unicode | disable unicode |
+| -U | --unicode | enable unicode to correctly list filenames containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
+| -v | --version | show version details and exit |
+| -w | --workspace=NUM | start in workspace NUM |
+| -x | --ext-cmds | allow the use of external commands |
+| -y | --light-mode | enable the light mode |
+| -z | --sort=METHOD | sort files by METHOD, where METHOD could be: 0 = none, 1 = name, 2 = size, 3 = atime, 4 = btime, 5 = ctime, 6 = mtime, 7 = version, 8 = extension, 9 = inode, 10 = owner, 11 = group |
+| | --case-ins-dirjump | consult the jump database ignoring case |
+| | --case-ins-path-comp | TAB complete paths ignoring case |
+| | --cd-on-quit | write last visited path to $XDG_CONFIG_HOME/clifm/.last to be accessed later by a shell function. See the manpage |
+| | --color-scheme=NAME | use color scheme NAME |
+| | --cwd-in-title | print current directory in terminal window title |
+| | --disk-usage | show disk usage (free/total) for the filesystem to which the current directory belongs |
+| | --enable-logs | enable program logs |
+| | --expand-bookmarks | expand bookmark names into the corresponding bookmark paths. TAB completion for bookmark names is also available |
+| | --icons | enable icons |
+| | --icons-use-file-color | icons color follows file color |
+| | --list-and-quit | list files and quit. It may be used in conjunction with -p |
+| | --max-dirhist | maximum number of visited directories to remember |
+| | --max-files=NUM | list only up to NUM files |
+| | --max-path=NUM | set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if \z is used in the prompt |
+| | --no-dir-jumper | disable the directory jumper function |
+| | --no-cd-auto | by default, CliFM changes to directories by just specifying the corresponding ELN (e.g. '12' instead of 'cd 12'). This option forces the use of 'cd' |
+| | --no-classify | Do not append filetype indicators |
+| | --no-clear-screen | do not clear the screen when listing directories |
+| | --no-colors | disable filetype colors for files listing |
+| | --no-columns | disable columned files listing |
+| | --no-files-counter | disable the files counter for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
+| | --no-open-auto | same as no-cd-auto, but for files |
+| | --no-tips | disable startup tips |
+| | --no-welcome-message | disable the welcome message |
+| | --only-dirs | list only directories and symbolic links to directories |
+| | --open=FILE | run as a stand-alone resource opener: open FILE and exit |
+| | --opener=APPLICATION | resource opener to use instead of 'lira', CliFM built-in opener |
+| | --restore-last-path | save last visited directory to be restored in the next session |
+| | --rl-vi-mode | set readline to vi editing mode (defaults to emacs editing mode) |
+| | --share-selbox | make the Selection Box common to different profiles |
+| | --sort-reverse | sort in reverse order, for example: z-a instead of a-z, which is the default order) |
+| | --trash-as-rm | the 'r' command executes 'trash' instead of 'rm' to prevent accidental deletions |
