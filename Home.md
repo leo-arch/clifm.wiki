@@ -12,9 +12,9 @@
   - [Installation](https://github.com/leo-arch/clifm/wiki/Introduction#installation)
   - [Getting help](https://github.com/leo-arch/clifm/wiki/Introduction#getting-help)
   - [Interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface)
-  - Command line options
-  - Commands
-  - Keybindings
+  - [Command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)
+  - [Commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands)
+  - [Keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings)
   - [Common operations](https://github.com/leo-arch/clifm/wiki/Common-Operations)
     - [Navigation](https://github.com/leo-arch/clifm/wiki/Common-Operations#navigation)
     - [Basic file operations](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-operations)
