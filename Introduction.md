@@ -246,34 +246,27 @@ For more information about each command see the [detailed description](https://g
 
 **NOTE 3**: CliFM supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a CliFM command, escape the filename to prevent the split; for example: `s \o12`.
 
-**NOTE 4**: CliFM implements a fastback function, that is to say, the conversion of "... n" or "cmd ... n" into "../.. n" or "cmd ../.. n". In other words, subsequent dots after ".." will be converted each into "/..". For example, if you are in your home directory and type "..." or "cd ...", and since "..." amounts to "../..", you will be taken to the root directory. TAB completion is available for the fastback function: "....bin" -> TAB -> "../../../bin".
+**NOTE 4**: CliFM implements a fastback function, that is to say, the conversion of "... n" or "cmd ... n" into "../.. n" or "cmd ../.. n". In other words, subsequent dots after ".." will be converted each into "/..". For example, if you are in your home directory and type "..." or "cd ...", and since "..." amounts to "../..", you will be taken to the root directory. TAB completion is available for the fastback function: "....bin" -> <kbd>TAB</kbd> -> "../../../bin".
 
-FILE/DIR
-        if the autocd and auto-open functions are enabled, which is the default, open FILE or change directory to DIR. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. Unlike the open function (see below), passing an opening application is not allowed.
+- **FILE/DIR**
 
-       /PATTERN [-filetype] [-x] [DIR]
-              this is the quick search function. Just type '/' followed by a glob or regular (or extended regular) expression, and CliFM will list
-              all matches in the current working directory. For example, both '/*.pdf' and '/.pdf$' expressions will list all PDF files in the
-              current working directory, the former using wildcards, and the second a regular expression.
+If the autocd and auto-open functions are enabled, which is the default, open FILE or change directory to DIR. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. Unlike the open function (see below), passing an opening application is not allowed.
 
-              Bear in mind that search patterns are evaluated first as glob expressions, and then, if no matches are found, as regular expressions.
-              Expressions containing no pattern metacharacter are automatically replaced by '/*EXP*'. For example '/test' becomes '/*test*'.
+- **/PATTERN [-filetype] [-x] [DIR]**
 
-              To search for files in any directory other than the current one, specify the directory name as a further argument. This argument
-              (DIR) could be an absolute path, a relative path, or an ELN. For example, enter '/^A 7' to search for all files starting with 'A' in
-              the directory corresponding to the ELN 7.
+This is the quick search function. Just type `/` followed by a glob or regular (or extended regular) expression, and CliFM will list all matches in the current working directory. For example, both `/*.pdf` and `/.pdf$` expressions will list all PDF files in the current working directory, the former using wildcards, and the second a regular expression.
 
-              The result of the search could be further filtered by specifying a filter type: -d, -r, -l, -s, -f, -b, and -c (directory, regular
-              file, symbolic link, socket, FIFO/pipe, block device, and character device respectively. For example, '/[.-].*d$ -d Documents/' will
-              list all directories containing a dot or a dash and ending with 'd' in the directory named "Documents".
+Bear in mind that search patterns are evaluated first as glob expressions, and then, if no matches are found, as regular expressions.
 
-              The quick search function also supports invert search: prepend the exclamation mark (!) to negate a given search pattern. For
-              example: "!.*s$ -d /etc" will match all directories in /etc NOT ending with 's', just as "!D*" will match all files in the current
-              directory NOT starting with 'D'.
+Expressions containing no pattern metacharacter are automatically replaced by `/*EXP*`. For example `/test` becomes `/*test*`.
 
-              To perform a recursive search use the -x parameter, and, optionally, a search path (DIR). The search will be performed using find as
-              follows: 'find DIR -name PATTERN'. If no search path is provided, the search is executed starting in the current directory.
-              Otherwise, the search starts in DIR.
+To search for files in any directory other than the current one, specify the directory name as a further argument. This argument (DIR) could be an absolute path, a relative path, or an ELN. For example, enter `/^A 7` to search for all files starting with 'A' in the directory corresponding to the ELN 7.
+
+The result of the search could be further filtered by specifying a filter type: `-d, -r, -l, -s, -f, -b`, and `-c` (directory, regular file, symbolic link, socket, FIFO/pipe, block device, and character device respectively. For example, `/[.-].*d$ -d Documents/` will list all directories containing a dot or a dash and ending with 'd' in the directory named "Documents".
+
+The quick search function also supports invert search: prepend the exclamation mark (!) to negate a given search pattern. For example: `!.*s$ -d /etc` will match all directories in /etc NOT ending with 's', just as `!D*` will match all files in the current directory NOT starting with 'D'.
+
+To perform a recursive search use the -x parameter, and, optionally, a search path (DIR). The search will be performed using find as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory. Otherwise, the search starts in DIR.
 
        ;[CMD], :[CMD]
               If no CMD, run the default shell (see below the shell command) in the current working directory. If CMD is specified, skip all CliFM
