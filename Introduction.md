@@ -94,3 +94,5 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 
 
 ## Interface
+
+![interface](https://github.com/leo-arch/clifm/blob/master/images/interface.png)
