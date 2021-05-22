@@ -44,6 +44,8 @@ But typing could be cumbersome and tricky sometimes, specially when it comes to 
 
 **Portability**: Portability is also important to us, but for the time being we have devoted much more attention to performance than to portability. Nonetheless, CLiFM is working fine not only on Linux, of course, but also on FreeBSD, and not only on X86_64 architectures, but on i386 and ARM machines as well.
 
+Needles to say, to build a friendly, collaborative community around CliFM is one of our main aims.
+
 ## Installation
 
 ### Dependencies:
