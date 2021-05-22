@@ -6,6 +6,8 @@ CliFM is, as its very name suggests, a **Command Line Interface File Manager for
 
 Briefly put, CliFM is a full-featured, non-curses terminal FM. And insofar as it is written in C with performance in mind, it is really fast and lightweight.
 
+---
+
 ## Should I try CliFM?
 
 The answer is quite straightforward: it all depends on what you need.
@@ -19,6 +21,8 @@ However, there are a couple of points that deserve consideration:
 Even if you really miss curses, the `fzfnav` plugin (binded by default to the '-' actions (just press '-' and then <kbd>Enter</kbd>); <kbd>Alt+-</kbd>, works as well), allows you to navigate the filesystem via `FZF` (including `file previews` implemented via `Ueberzug`), and thereby using a curses interface. Not even curses is lost!
 
 Users really used to the command line will feel really comfortable with a non-curses FM, for the simple reason that it just sticks to the command line. In fact, the amazing power of Unix comes, not from the GUI, neither from the TUI, but from the CLI, from the command line interface. This is why we strongly believe that Unix lovers, just like us, will really appreciate a non-GUI, non-curses, shell-like or truly command line interface file manager. This is our motto: Stick to the CLI.
+
+---
 
 ## Main design and goals
 
@@ -45,6 +49,8 @@ But typing could be cumbersome and tricky sometimes, specially when it comes to 
 **Portability**: Portability is also important to us, but for the time being we have devoted much more attention to performance than to portability. Nonetheless, CLiFM is working fine not only on Linux, of course, but also on FreeBSD, and not only on X86_64 architectures, but on i386 and ARM machines as well.
 
 Needles to say, to build a friendly, collaborative community around CliFM is one of our main aims.
+
+---
 
 ## Installation
 
@@ -86,16 +92,20 @@ $ cd clifm
 $ sudo make install
 ```
 
+---
 
 ## Getting help
 
 There are several ways of getting help in CliFM. Once in the program, enter `?` to see a minimal list of options, commands, and keybindings,
 or press <kbd>F1</kbd> to access the manpage (you will find the full description/help here), <kbd>F2</kbd> to go to the COMMANDS section of th manpage, or <kbd>F3</kbd> to go to the KEYBOARD SHORTCUTS section. A convenient way of getting full information about CliFM commands is via the `ih` action, binded by default to the interactive help plugin (`ihelp.sh`). Just type `ih` to run the plugin (it depends on `FZF`) and select the command you want to obtain information about it.
 
+---
 
 ## Interface
 
 ![interface](https://github.com/leo-arch/clifm/blob/master/images/interface.png)
+
+---
 
 ## Command line options
 
@@ -162,6 +172,8 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 | | `--share-selbox` | Make the Selection Box common to different profiles |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z, which is the default order) |
 | | `--trash-as-rm` | The 'r' command executes 'trash' instead of 'rm' to prevent accidental deletions |
+
+---
 
 ## Commands: Short summary
 
@@ -247,6 +259,8 @@ For more information about each command see the [detailed description](https://g
 **NOTE 3**: CliFM supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a CliFM command, escape the filename to prevent the split; for example: `s \o12`.
 
 **NOTE 4**: CliFM implements a fastback function, that is to say, the conversion of "... n" or "cmd ... n" into "../.. n" or "cmd ../.. n". In other words, subsequent dots after ".." will be converted each into "/..". For example, if you are in your home directory and type "..." or "cd ...", and since "..." amounts to "../..", you will be taken to the root directory. TAB completion is available for the fastback function: "....bin" -> <kbd>TAB</kbd> -> "../../../bin".
+
+---
 
 - **FILE/DIR**
 
