@@ -38,8 +38,8 @@
   - Stealth mode
   - File filters
   - Icons
-  - Customization
-    - Prompt
+  - [Customization](https://github.com/leo-arch/clifm/wiki/Customization)
+    - [Prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt)
     - Colors
     - Keybindings
     - Aliases
