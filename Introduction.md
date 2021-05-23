@@ -262,13 +262,13 @@ For more information about each command see the [detailed description](https://g
 
 ---
 
-- **FILE/DIR**
+FILE/DIR
 
 If the autocd and auto-open functions are enabled, which is the default, open FILE or change directory to DIR. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. Unlike the open function (see below), passing an opening application is not allowed.
 
 ---
 
-- **/PATTERN [-filetype] [-x] [DIR]**
+/PATTERN [-filetype] [-x] [DIR]
 
 This is the quick search function. Just type `/` followed by a glob or regular (or extended regular) expression, and CliFM will list all matches in the current working directory. For example, both `/*.pdf` and `/.pdf$` expressions will list all PDF files in the current working directory, the former using wildcards, and the second a regular expression.
 
@@ -282,17 +282,17 @@ The result of the search could be further filtered by specifying a filter type: 
 
 The quick search function also supports invert search: prepend the exclamation mark (!) to negate a given search pattern. For example: `!.*s$ -d /etc` will match all directories in /etc NOT ending with 's', just as `!D*` will match all files in the current directory NOT starting with 'D'.
 
-To perform a recursive search use the -x parameter, and, optionally, a search path (DIR). The search will be performed using find as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory. Otherwise, the search starts in DIR.
+To perform a recursive search use the `-x` parameter, and, optionally, a search path (DIR). The search will be performed using find as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory. Otherwise, the search starts in DIR.
 
 ---
 
-**;[CMD], :[CMD]**
+**;**[CMD], **:**[CMD]
 
-If no CMD, run the default shell (see below the shell command) in the current working directory. If CMD is specified, skip all CliFM expansions and run the input string (CMD) as is via the default system shell.
+If no CMD, but just `;` or `:`, run the default shell (see below the `shell` command) in the current working directory. If CMD is specified, skip all CliFM expansions and run the input string (CMD) as is via the default system shell.
 
 ---
 
-**ac, ad ELN/FILE ... n**
+**ac, ad** ELN/FILE ... n
 
 Archive/compress and dearchive/decompress one or multiple files and/or directories. The archiver function brings two modes: `ac`, to generate archives or compressed files, and `ad`, to decompress or dearchive files, either just listing, extracting, recompressing, or mounting their content. In this latter case, the mountpoint used automatically is $HOME/.config/clifm/PROFILE/mounts/ARCHIVE_NAME.
 
@@ -302,13 +302,13 @@ The archive mount function for non ISO files depends on `archivemount`, while th
 
 ---
 
-**acd, autocd [on, off, status]**
+**acd, autocd** [on, off, status]
 
 Toggle the autocd function on/off. If set to on, `DIR` amounts to `cd DIR`.
 
 ---
 
-**actions [edit]**
+**actions** [edit]
 
 With no argument, lists available custom actions (or plugins). Use the 'edit' option to add, remove or modify custom actions. The aim of this function is to allow the user to easily add custom commands and functions to CliFM. In other words, the actions function is a plugins capability.
 
@@ -326,7 +326,7 @@ The plugins provided with CliFM (take a look at the plugins directory) could be 
 
 ---
 
-**alias [import FILE]**
+**alias** [import FILE]
 
 With no argument, it prints the list of available aliases, if any. To write a new alias simply enter `edit` to open the configuration file and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
 
@@ -342,9 +342,11 @@ To create multiple aliases for files at once, this is the recommended procedure:
 
 3) Edit this file to contain only valid alias lines:
 
-               alias a1='file1'
-               alias b1='file2'
-               alias c1='file3'
+```
+alias a1='file1'
+alias b1='file2'
+alias c1='file3'
+```
 
 NOTE: Make sure alias names do not conflict with other commands, either internal or external. To bypass the conflicts check, performed automatically by the `alias import` command, you can just edit the aliases file manually.
 
@@ -352,25 +354,25 @@ NOTE: Make sure alias names do not conflict with other commands, either internal
 
 ---
 
-**ao, auto-open [on, off, status]**
+**ao, auto-open** [on, off, status]
 
 Toggle the auto-open function on/off. If set to on, `FILE` amounts to `open FILE`.
 
 ---
 
-**b, back [h, hist] [clear] [!ELN]**
+**b, back** [h, hist] [clear] [!ELN]
 
 Unlike `cd ..`, which sends you to the parent directory of the current directory, this command (with no argument) sends you back to the previously visited directory.
 
 CliFM keeps a record of all visited directories. You can see this list by typing `b hist`, `b h` or `bh`, and you can access any element in this list by simply passing the corresponding ELN in this list to the back command. Example:
 
 ```
-                      :) > ~ $ bh
-                      1 /home/user
-                      2 /etc
-                      3 /proc
-                      :) > ~ $ b !3
-                      :) > /proc $
+:) > ~ $ bh
+1 /home/user
+2 /etc
+3 /proc
+:) > ~ $ b !3
+:) > /proc $
 ```
 
 NOTE: The line printed in green indicates the current position of the back function in the directory history list.
@@ -381,13 +383,13 @@ The best way of navigating the directory history list, however, is via the direc
 
 ---
 
-**bl ELN/FILE ... n**
+**bl** ELN/FILE ... n
 
 Create symbolic links (in the current directory) for each specified file. The user will be asked to enter a specific suffix for the symlinks. If none is specified, the basename of the corresponding file is used.
 
 ---
 
-**bm, bookmarks [a, add PATH] [d, del] [edit] [SHORTCUT, NAME]**
+**bm, bookmarks** [a, add PATH] [d, del] [edit] [SHORTCUT, NAME]
 
 With no argument, open the bookmarks menu. Here you can cd into the desired bookmark by entering either its ELN, its shortcut or its name. In this screen you can also add, remove or edit your bookmarks by simply typing 'e' to edit the bookmarks file (which is simply a list of lines with this format: `[shortcut]name:path`. Ex: `[d]documents:/home/user/documents`).
 
@@ -397,7 +399,7 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 
 ---
 
-**br, bulk ELN/FILE ... n**
+**br, bulk** ELN/FILE ... n
 
 Rename at once all files passed as arguments to the function. It accepts single and multiple filenames, wildcards, ELN ranges, and the `sel`  keyword. Example: `br myfile 4-10 sel`.
 
@@ -407,7 +409,7 @@ This built-in bulk rename function won't deal with deletions, replacements, file
 
 ---
 
-**c, l [e, edit], m, md, r**
+**c, l** [e, edit], **m, md, r**
 
 Short for the following commands respectively: `cp -iRp`, `ln -sn`, `mv -i`, `mkdir -p`, and `rm -I` (for files) or `rm -dIr` (for directories). To use these commands without any of these arguments, or with any other argument you need, just use the non-abbreviated command, for instance, `cp` instead of `c`.
 
@@ -425,7 +427,7 @@ Print the color codes list currently used for files listing.
 
 ---
 
-**cd [ELN/DIR]**
+**cd** [ELN/DIR]
 
 When used with no argument, it changes the current directory to the default directory ($HOME). Otherwise, cd changes the current directory to the one specified by the first argument. You can use either ELN's or a string to indicate the directory you want. Ex: `cd 12` or `cd ~/media`. If autocd is enabled, `cd 12` and `cd ~/media` can be written as `12` and `~/media` respectively.
 
@@ -433,7 +435,7 @@ Unlike the shell `cd` command, CliFM's built-in cd function not only changes the
 
 ---
 
-**cl, columns [on, off]**
+**cl, columns** [on, off]
 
 Toggle columns on/off.
 
@@ -445,55 +447,55 @@ Show this list of commands. A more convenient way of getting information about C
 
 ---
 
-**cs, colorschemes [edit] [NAME]**
+**cs, colorschemes** [edit] [NAME]
 
 With no arguments, list available color schemes. Use the 'edit' option to open the configuration file of the current color scheme. Otherwise, just switch to the color scheme NAME. TAB completion is available.
 
 ---
 
-**dc [on, off, status]**
+**dc** [on, off, status]
 
 Toggle the files counter function on/off.
 
 ---
 
-**ds, desel [*, a, all]**
+**ds, desel** [*, a, all]
 
 Deselect one or more selected elements. You can also deselect all selected elements at once by passing `*`, `a` or `all` to the function.
 
 ---
 
-**edit [gen] [APPLICATION]**
+**edit** [gen] [APPLICATION]
 
 Edit the main configuration file (<kbd>F10</kbd> key is also available). If an application is specified, it will be used to open the configuration file. Use the 'gen' option to generate a fresh configuration file and make a copy of the old one (named `clifmrc.YYYYMMDD@HH:MM:SS`).
 
 ---
 
-**exp, export [FILE ...]**
+**exp, export** [FILE ...]
 
 Sith no argument, export the list of files in the current working directory to a temporary file. Otherwise, export only those specified as further arguments: they could be directories, filenames, ELN's or some search expression like "*.c".
 
 ---
 
-**ext [on, off, status]**
+**ext** [on, off, status]
 
 Toggle external commands on/off.
 
 ---
 
-**f, forth [h, hist] [clear] [!ELN]**
+**f, forth** [h, hist] [clear] [!ELN]
 
 It works just like the back function, but it goes forward in the history record. Of course, you can use `f hist`, `f h`, `fh`, and `f !ELN`.
 
 ---
 
-**fc, filescounter [on, off, status]**
+**fc, filescounter** [on, off, status]
 
 By default, CliFM prints the amount of files contained by listed directories next to directories name. However, since this is an expensive feature, It might be desirable, for example, when listing files in a remote machine, to disable this feature. Use the `off` option to disable it. To permanently disable it, use the `FilesCounter` option in the configuration file.
 
 ---
 
-**ff, folders-first [on, off, status]**
+**ff, folders-first** [on, off, status]
 
 Toggle list folders first on/off.
 
@@ -505,7 +507,7 @@ Print an extract from 'What is Free Software?', written by Richard Stallman.
 
 ---
 
-**ft, filter [unset] [REGEX]**
+**ft, filter** [unset] [REGEX]
 
 With no argument, print the current filter. To remove the current filter use the `unset` option. To set a new filter enter `ft REGEX`, for example: `ft ^.` to prevent hidden files from being listed, or `ft .*~$` to exclude backup or temporary files.
 
@@ -513,13 +515,13 @@ The filter will be lost at program exit. To permanently set a files filter use t
 
 ---
 
-**hf, hidden [on, off, status]**
+**hf, hidden** [on, off, status]
 
 Toggle hidden files on/off.
 
 ---
 
-**history [clear] [-n]**
+**history** [clear] [-n]
 
 With no arguments, it shows the history list. If `clear` is passed as argument, it will delete all entries in the history file. Finally, `-n` tells the history command to list only the last 'n' commands in the history list.
 
@@ -533,13 +535,14 @@ You can use the exclamation mark (<kbd>!</kbd>) to perform some history commands
 
 ---
 
-**icons [on, off]**
+**icons** [on, off]
 
 Toggle icons on/off
 
 ---
 
-**j, jc, jl, jp [STR ...], jo [NUM], je**
+**j, jc, jl, jp** [STR ...], **jo** [NUM], **je**
+
 `j` is the fastest way of using Kangaroo, a directory jumper function to quickly navigate through the jump database (i.e. a database of visited directories).
 
 With no argument, `j` just lists the entries in the jump database, printing the order number of the corresponding entry, the number of visits, the days since the first visit, the rank value, and the directory name itself (an asterisk next to the rank value means that the corresponding directory is bookmarked). Otherwise, it searches for STR in the database and cd into the best ranked matching entry. Example: `j D` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. For a more detailed description of the matching algorithm see the KANGAROO FREQUENCY ALGORITHM section below.
@@ -548,14 +551,13 @@ Multiple query strings could be passed to the function. For example, `j et mo` w
 
 `j` accepts five modifiers: `e`, `p`, `c`, `o`, and `l`, the first standing for "edit", the second for "parent", the third for "child", the fourth for "order", and the last one for 'list'. Thus, `je` will open the jump database to be edited if needed; `jc` will search for files querying only child directories relative to the current working directory, while 'jp' will do the same but for parent directories. `jo` allows to specify an order number (the left most value in the jump list) instead of a string or a filename, in which case no matching process is performed. Finally, `jl` just prints the matches for the given query string(s), but without changing the current directory. Examples:
 
-              `jp foo` will take you to the most visited parent directory containing the string "foo".
+`jp foo` will take you to the most visited parent directory containing the string "foo".
 
-              `jc bar test` will take you to the most visited child directory containing the strings "bar" and "test".
+`jc bar test` will take you to the most visited child directory containing the strings "bar" and "test".
 
-              `jo 13` will cd into the path corresponding to the order number 13. TAB completion is available to expand order numbers into the
-              corresponding paths.
+`jo 13` will cd into the path corresponding to the order number 13. TAB completion is available to expand order numbers into the corresponding paths.
 
-              `jl foo` will print all entries in the database matching the word "foo".
+`jl foo` will print all entries in the database matching the word "foo".
 
 TAB completion is available for this function.
 
@@ -566,7 +568,7 @@ to the `++` action name), which uses `FZF` to enable fuzzy searches. Just enter 
 
 ---
 
-**kb, keybinds [edit] [default]**
+**kb, keybinds** [edit] [default]
 
 With no argument, prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option. Use the `default` option to set the default values.
 
