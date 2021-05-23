@@ -97,7 +97,7 @@ $ sudo make install
 ## Getting help
 
 There are several ways of getting help in CliFM. Once in the program, enter `?` to see a minimal list of options, commands, and keybindings,
-or press <kbd>F1</kbd> to access the manpage (you will find the full description/help here), <kbd>F2</kbd> to go to the COMMANDS section of th manpage, or <kbd>F3</kbd> to go to the KEYBOARD SHORTCUTS section. A convenient way of getting full information about CliFM commands is via the `ih` action, binded by default to the interactive help plugin (`ihelp.sh`). Just type `ih` to run the plugin (it depends on `FZF`) and select the command you want to obtain information about it.
+or press <kbd>F1</kbd> to access the manpage (you will find the full description/help here), <kbd>F2</kbd> to go to the COMMANDS section of th manpage, or <kbd>F3</kbd> to go to the KEYBOARD SHORTCUTS section. A convenient way of getting full information about CliFM commands is via the `ih` action, binded by default to the interactive help plugin (`ihelp.sh`). Just type `ih` to run the plugin (it depends on `FZF`) and select the command you want to obtain information about.
 
 ---
 
