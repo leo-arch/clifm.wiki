@@ -268,7 +268,7 @@ If the autocd and auto-open functions are enabled, which is the default, open FI
 
 ---
 
-/PATTERN [-filetype] [-x] [DIR]
+/_PATTERN [-filetype] [-x] [DIR]_
 
 This is the quick search function. Just type `/` followed by a glob or regular (or extended regular) expression, and CliFM will list all matches in the current working directory. For example, both `/*.pdf` and `/.pdf$` expressions will list all PDF files in the current working directory, the former using wildcards, and the second a regular expression.
 
@@ -286,13 +286,13 @@ To perform a recursive search use the `-x` parameter, and, optionally, a search 
 
 ---
 
-**;**[CMD], **:**[CMD]
+**;**_[CMD]_, **:**_[CMD]_
 
 If no CMD, but just `;` or `:`, run the default shell (see below the `shell` command) in the current working directory. If CMD is specified, skip all CliFM expansions and run the input string (CMD) as is via the default system shell.
 
 ---
 
-**ac, ad** ELN/FILE ... n
+**ac, ad** _ELN/FILE ... n_
 
 Archive/compress and dearchive/decompress one or multiple files and/or directories. The archiver function brings two modes: `ac`, to generate archives or compressed files, and `ad`, to decompress or dearchive files, either just listing, extracting, recompressing, or mounting their content. In this latter case, the mountpoint used automatically is $HOME/.config/clifm/PROFILE/mounts/ARCHIVE_NAME.
 
@@ -302,13 +302,13 @@ The archive mount function for non ISO files depends on `archivemount`, while th
 
 ---
 
-**acd, autocd** [on, off, status]
+**acd, autocd** _[on, off, status]_
 
 Toggle the autocd function on/off. If set to on, `DIR` amounts to `cd DIR`.
 
 ---
 
-**actions** [edit]
+**actions** _[edit]_
 
 With no argument, lists available custom actions (or plugins). Use the 'edit' option to add, remove or modify custom actions. The aim of this function is to allow the user to easily add custom commands and functions to CliFM. In other words, the actions function is a plugins capability.
 
@@ -326,7 +326,7 @@ The plugins provided with CliFM (take a look at the plugins directory) could be 
 
 ---
 
-**alias** [import FILE]
+**alias** _[import FILE]_
 
 With no argument, it prints the list of available aliases, if any. To write a new alias simply enter `edit` to open the configuration file and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
 
@@ -354,13 +354,13 @@ NOTE: Make sure alias names do not conflict with other commands, either internal
 
 ---
 
-**ao, auto-open** [on, off, status]
+**ao, auto-open** _[on, off, status]_
 
 Toggle the auto-open function on/off. If set to on, `FILE` amounts to `open FILE`.
 
 ---
 
-**b, back** [h, hist] [clear] [!ELN]
+**b, back** _[h, hist] [clear] [!ELN]_
 
 Unlike `cd ..`, which sends you to the parent directory of the current directory, this command (with no argument) sends you back to the previously visited directory.
 
@@ -383,13 +383,13 @@ The best way of navigating the directory history list, however, is via the direc
 
 ---
 
-**bl** ELN/FILE ... n
+**bl** _ELN/FILE ... n_
 
 Create symbolic links (in the current directory) for each specified file. The user will be asked to enter a specific suffix for the symlinks. If none is specified, the basename of the corresponding file is used.
 
 ---
 
-**bm, bookmarks** [a, add PATH] [d, del] [edit] [SHORTCUT, NAME]
+**bm, bookmarks** _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_
 
 With no argument, open the bookmarks menu. Here you can cd into the desired bookmark by entering either its ELN, its shortcut or its name. In this screen you can also add, remove or edit your bookmarks by simply typing 'e' to edit the bookmarks file (which is simply a list of lines with this format: `[shortcut]name:path`. Ex: `[d]documents:/home/user/documents`).
 
@@ -399,7 +399,7 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 
 ---
 
-**br, bulk** ELN/FILE ... n
+**br, bulk** _ELN/FILE ... n_
 
 Rename at once all files passed as arguments to the function. It accepts single and multiple filenames, wildcards, ELN ranges, and the `sel`  keyword. Example: `br myfile 4-10 sel`.
 
@@ -409,7 +409,7 @@ This built-in bulk rename function won't deal with deletions, replacements, file
 
 ---
 
-**c, l** [e, edit], **m, md, r**
+**c, l** _[e, edit]_, **m, md, r**
 
 Short for the following commands respectively: `cp -iRp`, `ln -sn`, `mv -i`, `mkdir -p`, and `rm -I` (for files) or `rm -dIr` (for directories). To use these commands without any of these arguments, or with any other argument you need, just use the non-abbreviated command, for instance, `cp` instead of `c`.
 
@@ -427,7 +427,7 @@ Print the color codes list currently used for files listing.
 
 ---
 
-**cd** [ELN/DIR]
+**cd** _[ELN/DIR]_
 
 When used with no argument, it changes the current directory to the default directory ($HOME). Otherwise, cd changes the current directory to the one specified by the first argument. You can use either ELN's or a string to indicate the directory you want. Ex: `cd 12` or `cd ~/media`. If autocd is enabled, `cd 12` and `cd ~/media` can be written as `12` and `~/media` respectively.
 
@@ -435,7 +435,7 @@ Unlike the shell `cd` command, CliFM's built-in cd function not only changes the
 
 ---
 
-**cl, columns** [on, off]
+**cl, columns** _[on, off]_
 
 Toggle columns on/off.
 
@@ -447,55 +447,55 @@ Show this list of commands. A more convenient way of getting information about C
 
 ---
 
-**cs, colorschemes** [edit] [NAME]
+**cs, colorschemes** _[edit] [NAME]_
 
 With no arguments, list available color schemes. Use the 'edit' option to open the configuration file of the current color scheme. Otherwise, just switch to the color scheme NAME. TAB completion is available.
 
 ---
 
-**dc** [on, off, status]
+**dc** _[on, off, status]_
 
 Toggle the files counter function on/off.
 
 ---
 
-**ds, desel** [*, a, all]
+**ds, desel** _[*, a, all]_
 
 Deselect one or more selected elements. You can also deselect all selected elements at once by passing `*`, `a` or `all` to the function.
 
 ---
 
-**edit** [gen] [APPLICATION]
+**edit** _[gen] [APPLICATION]_
 
 Edit the main configuration file (<kbd>F10</kbd> key is also available). If an application is specified, it will be used to open the configuration file. Use the 'gen' option to generate a fresh configuration file and make a copy of the old one (named `clifmrc.YYYYMMDD@HH:MM:SS`).
 
 ---
 
-**exp, export** [FILE ...]
+**exp, export** _[FILE ...]_
 
 Sith no argument, export the list of files in the current working directory to a temporary file. Otherwise, export only those specified as further arguments: they could be directories, filenames, ELN's or some search expression like "*.c".
 
 ---
 
-**ext** [on, off, status]
+**ext** _[on, off, status]_
 
 Toggle external commands on/off.
 
 ---
 
-**f, forth** [h, hist] [clear] [!ELN]
+**f, forth** _[h, hist] [clear] [!ELN]_
 
 It works just like the back function, but it goes forward in the history record. Of course, you can use `f hist`, `f h`, `fh`, and `f !ELN`.
 
 ---
 
-**fc, filescounter** [on, off, status]
+**fc, filescounter** _[on, off, status]_
 
 By default, CliFM prints the amount of files contained by listed directories next to directories name. However, since this is an expensive feature, It might be desirable, for example, when listing files in a remote machine, to disable this feature. Use the `off` option to disable it. To permanently disable it, use the `FilesCounter` option in the configuration file.
 
 ---
 
-**ff, folders-first** [on, off, status]
+**ff, folders-first** _[on, off, status]_
 
 Toggle list folders first on/off.
 
@@ -507,7 +507,7 @@ Print an extract from 'What is Free Software?', written by Richard Stallman.
 
 ---
 
-**ft, filter** [unset] [REGEX]
+**ft, filter** _[unset] [REGEX]_
 
 With no argument, print the current filter. To remove the current filter use the `unset` option. To set a new filter enter `ft REGEX`, for example: `ft ^.` to prevent hidden files from being listed, or `ft .*~$` to exclude backup or temporary files.
 
@@ -515,33 +515,33 @@ The filter will be lost at program exit. To permanently set a files filter use t
 
 ---
 
-**hf, hidden** [on, off, status]
+**hf, hidden** _[on, off, status]_
 
 Toggle hidden files on/off.
 
 ---
 
-**history** [clear] [-n]
+**history** _[clear] [-n]_
 
 With no arguments, it shows the history list. If `clear` is passed as argument, it will delete all entries in the history file. Finally, `-n` tells the history command to list only the last 'n' commands in the history list.
 
 You can use the exclamation mark (<kbd>!</kbd>) to perform some history commands:
 ```
-                !!: Execute the last command.
-                !n: Execute the command number 'n' in the history list.
-                !-n: Execute the last-n command in the history list.
-                ![STRING]: Execute command starting with STRING. TAB completion is available in this case.
+!!: Execute the last command.
+!n: Execute the command number 'n' in the history list.
+!-n: Execute the last-n command in the history list.
+![STRING]: Execute command starting with STRING. TAB completion is available in this case.
 ```
 
 ---
 
-**icons** [on, off]
+**icons** _[on, off]_
 
 Toggle icons on/off
 
 ---
 
-**j, jc, jl, jp** [STR ...], **jo** [NUM], **je**
+**j, jc, jl, jp** _[STR ...]_, **jo** _[NUM]_, **je**
 
 `j` is the fastest way of using Kangaroo, a directory jumper function to quickly navigate through the jump database (i.e. a database of visited directories).
 
@@ -568,31 +568,31 @@ to the `++` action name), which uses `FZF` to enable fuzzy searches. Just enter 
 
 ---
 
-**kb, keybinds** [edit] [default]
+**kb, keybinds** _[edit] [default]_
 
 With no argument, prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option. Use the `default` option to set the default values.
 
 ---
 
-lm [on, off]
+**lm** _[on, off]_
 
 Toggle the light mode on/off. This option, aimed to make files listing faster than the default mode, is especially useful for really old hardware or when working on remote machines. For more details see the NOTE ON SPEED section below.
 
 ---
 
-**log [clear] [on, off, status]**
+**log** _[clear] [on, off, status]_
 
 With no arguments, it prints the contents of the log file. If `clear` is passed as argument, all the logs will be deleted. `on`, `off`, and `status` enable, disable, and check the status of the log function for the current session.
 
 ---
 
-**mf NUM**
+**mf** _NUM_
 
 List only up to NUM files. Use `-1` to list all files (default). An indicator (listed_files/total_files) will be printed below the list of files whenever some file is excluded from the current list (e.g. 20/310). Note however that though some files are excluded, all of them are loaded anyway, so that you can still perform any valid operation on them. For example, even if only 10 files are listed, you can still search for ALL symbolic links in the corresponding directory using the appropriate command: `/* -l`.
 
 ---
 
-**mm, mime [info ELN/FILENAME] [edit]**
+**mm, mime** _[info ELN/FILENAME] [edit]_
 
 This is `Lira`, CliFM's resource opener. The `info` option prints the MIME information about ELN/FILENAME: its MIME type, its file extension, if any, and the application associated to this MIME type or file extension.
 
@@ -606,14 +606,13 @@ List available mountpoints and change the current working directory to the selec
 
 ---
 
-**msg, messages [clear]**
+**msg, messages** _[clear]_
 
 With no arguments, prints the list of messages in the current session. The `clear` option tells CliFM to empty the messages list.
 
 ---
 
-**n, net [smb, ftp, sftp]://ADDRESS [OPTIONS]**
-
+**n, net** _[smb, ftp, sftp]://ADDRESS [OPTIONS]_
 
 Access a remote file system, either via `SSH`, `FTP`, or `SMB` protocols. To access the file system of a machine via SSH, use the following URI scheme: `sftp://[USER@]HOST:[/REMOTE-DIR] [PORT]`. Bracketed elements are optional. If no user is specified, CliFM will attempt to login using the current local username. If no port is specified, the default port (22, if SSH) will be used.
 
@@ -636,7 +635,7 @@ The underlying programs used here to mount these remote file systems are: **sshf
 
 ---
 
-**o, open ELN/FILE [APPLICATION]**
+**o, open** _ELN/FILE [APPLICATION]_
 
 Open FILE, which can be either a directory, in which case it works just like the cd command (see above), a regular file, or a symbolic link to either of the two. For example: `o 12`, `o filename`, `o /path/to/filename`.
 
@@ -646,13 +645,13 @@ If the file to be opened is an archive/compressed file, the archive function (se
 
 ---
 
-**opener [default] [APPLICATION]**
+**opener** _[default] [APPLICATION]_
 
 With no argument, prints the currently used resource opener (by default, Lira, CliFM's built-in opener). Otherwise, set APPLICATION as opener or, if `default` is passed instead, use Lira.
 
 ---
 
-**p, pr, prop ELN/FILE ... n**
+**p, pr, prop** _ELN/FILE ... n_
 
 Print file properties for ELN/FILE. The output of this function is much like the combined output of `ls -l` and `stat`. By default, directories size is not shown. Use `pp` instead of just p to print directories size as well (it could take longer depending on the directory's content).
 
@@ -664,7 +663,7 @@ Print the current working directory.
 
 ---
 
-**pf, prof, profile [ls, list] [set, add, del PROFILE]**
+**pf, prof, profile** _[ls, list] [set, add, del PROFILE]_
 
 With no arguments, prints the name of the currently used profile. Use the `ls` or `list` option to list available profiles. To switch, add or delete a profile, use the `set`, `add`, and `del` options respectively followed by the corresponding profile name.
 
@@ -672,7 +671,7 @@ Bear in mind that, when switching profiles, command line arguments will be ignor
 
 ---
 
-**pg, pager [on, off, status]**
+**pg, pager** _[on, off, status]_
 
 Toggle Mas, the built-in pager, on/off. Useful to list directories with hundreds or thousands of files, the pager will start working, if set to on, whenever the screen is not enough to list all files.
 
@@ -680,7 +679,7 @@ Once in the pager, press <kbd>Down</kbd>, <kbd>Space</kbd> or <kbd>Enter</kbd> t
 
 ---
 
-**pin [FILE/DIR]**
+**pin** _[FILE/DIR]_
 
 Pin a file or a directory to be accessed later via the period (`,`) keyword. For example, run `pin mydir` and then access "mydir" as follows: `cd ,` where the period is automatically expanded to the pinned file, in this case "mydir". The period keyword could be used with any command, either internal or external, e.g, `ls ,`.
 
@@ -711,7 +710,7 @@ Reload all settings, except those passed as command line arguments, from the con
 
 ---
 
-**s, sel ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]**
+**s, sel** _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_
 
 Send one or multiple elements (either files or directories) to the Selection Box. `sel` accepts individual elements, range of elements, say 1-6, filenames and paths, just as wildcards (globbing) and regular expressions. Example: `s 1 4-10 ^r file* filename /path/to/filename`. To deselect selected files, use the `ds` command (see above), or the <kbd>Alt-d</kbd> keyboard shortcut.
 
@@ -735,7 +734,7 @@ Show the elements currently contained in the Selection Box.
 
 ---
 
-**shell [SHELL]**
+**shell** _[SHELL]_
 
 Print the current default shell for CliFM or set SHELL as the new default shell.
 
@@ -747,7 +746,7 @@ Show the splash screen.
 
 ---
 
-**st, sort [METHOD] [rev]**
+**st, sort** _[METHOD] [rev]_
 
 with no argument, print the current sorting method. Else, set sorting method to METHOD, where METHOD is one of: 0 = none, 1 = name, 2 = size, 3 = atime, 4 = btime (ctime, if btime is not available), 5 = ctime, 6 = mtime, 7 = version (name, if ctime is not available),  8 = extension, and 9 = inode, 10 = owner, and 11 = group. Both numbers and names are allowed. Bear in mind that methods 10 and 11 sort by owner and group ID number, not by owner and group names.
 
@@ -755,7 +754,7 @@ By default, files are sorted from less to more (ex: from 'a' to 'z' if using the
 
 ---
 
-**t, tr, trash [ELN/FILE ... n] [ls, list] [clear] [del, rm]**
+**t, tr, trash** _[ELN/FILE ... n] [ls, list] [clear] [del, rm]_
 
 With no argument (or by passing the `ls` option), it prints a list of currently trashed files. The `clear` option removes all files from the trash can, while the `del` option lists trashed files allowing you to remove one or more of them.
 
@@ -763,7 +762,7 @@ The trash directory is `$XDG_DATA_HOME/Trash`, usually `~/.local/share/Trash`. S
 
 ---
 
-**te FILE(s)**
+**te** _FILE(s)_
 
 Toggle executable bit (on user, group, and others) on FILE(s). It is equivalent to the -x and +x options for the shell **chmod**(1) command.
 
@@ -775,13 +774,13 @@ Print the list of CliFM tips
 
 ---
 
-**u, undel, untrash [*, a, all]**
+**u, undel, untrash** _[*, a, all]_
 
 Print a list of currently trashed files allowing you to choose one or more of these files to be undeleted, that is to say, restored to their original location. You can also undelete all trashed files at once using the `*`, `a` or `all` option.
 
 ---
 
-**uc, unicode [on, off, status]**
+**uc, unicode** _[on, off, status]_
 
 Toggle unicode on/off.
 
@@ -793,7 +792,7 @@ This command takes no argument. It just frees the current pin and, if it exists,
 
 ---
 
-**v, vv, paste sel [DESTINY]**
+**v, vv, paste** _sel [DESTINY]_
 
 The `paste sel` or `v sel` command copies the currently selected files, if any, into the current working directory. To copy these files into another directory, tell `paste` where to copy these files. Ex: `paste sel /path/to/directory`. The copy command (`c`) could be used in the same way: `c sel` indeed copies selected files into the current directory. Use the `vv` command instead of just `v` to copy selected files and rename them at once.
 
@@ -805,7 +804,7 @@ Show CliFM version details.
 
 ---
 
-**ws [NUM, +, -]**
+**ws** _[NUM, +, -]_
 
 CliFM offers up to eight workspaces, each with its own independent path.
 
@@ -815,6 +814,6 @@ Every time an empty workspace is created, it starts in the path of the workspace
 
 ---
 
-**x, X [DIR]**
+**x, X** _[DIR]_
 
 Open DIR, or the current working directory if DIR is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) using the value of TerminalCmd (from the configuration file) as terminal emulator. If this value is not set, `xterm` will be used as fallback terminal emulator. This function is only available for graphical environments.
