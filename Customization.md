@@ -58,48 +58,52 @@ A bold red 'R' at the left of the prompt reminds the user that the program is ru
 Colors are specified using the same format used by **dircolors**(1) and the `LS_COLORS` environment variable, namely, a colon separated list of
 codes with this general format: `filetype=color`. This is the list of filetype codes:
 
-               di = directory
-               ed = empty directory
-               nd = directory with no read permission
-               ne = empty directory with no read permission
-               fi = regular file
-               ef = empty regular file
-               nf = file with no access permission
-               ln = symlink
-               mh = multi-hardlink file
-               or = orphaned or broken symlink
-               bd = block device
-               cd = character device
-               pi = FIFO, pipe
-               so = socket
-               su = SUID file
-               sg = SGID file
-               tw = sticky and other writable directory
-               st = sticky and not other writable directory
-               ow = other writable directory
-               ex = executable file
-               ee = empty executable file
-               ca = file with capabilities
-               no = unknown filetype
-               uf = unaccessible files (fstatat(3) error)
+| Code | Reference |
+| --- | --- |
+| `di`  | directory |
+| `ed` | empty directory |
+| `nd` | directory with no read permission |
+| `ne` | empty directory with no read permission |
+| `fi` | regular file |
+| `ef` | empty regular file |
+| `nf` | file with no access permission |
+| `ln` | symlink |
+| `mh` | multi-hardlink file |
+| `or` | orphaned or broken symlink |
+| `bd` | block device |
+| `cd` | character device |
+| `pi` | FIFO, pipe |
+| `so` | socket |
+| `su` | SUID file |
+| `sg` | SGID file |
+| `tw` | sticky and other writable directory |
+| `st` | sticky and not other writable directory |
+| `ow` | other writable directory |
+| `ex` | executable file |
+| `ee` | empty executable file |
+| `ca` | file with capabilities |
+| `no` | unknown filetype |
+| `uf` | unaccessible files (**fstatat**(3) error) |
 
 The following codes are used for different elements in the CliFM interface:
 
-               bm = bookmarked directory in the bookmarks screen
-               el = ELN color
-               mi = misc indicators color (disk usage, sort method, bulk rename)
-               tx = command line text color
-               df = default color
-               dc = files counter color
-               wc = welcome message color
-               dh = directory history index color
-               dl = dividing line color
-               li = selected files indicator color
-               ti = trash indicator color
-               em = error message indicator color
-               wm = warning message indicator  color
-               nm = notice message indicator color
-               si = stealth mode indicator color
+| Code | Reference |
+| --- | --- |
+| `bm` | bookmarked directory in the bookmarks screen |
+| `el` | ELN color |
+| `mi` | misc indicators color (disk usage, sort method, bulk rename) |
+| `tx` | command line text color |
+| `df` | default color |
+| `dc` | files counter color |
+| `wc` | welcome message color |
+| `dh` | directory history index color |
+| `dl` | dividing line color |
+| `li` | selected files indicator color |
+| `ti` | trash indicator color |
+| `em` | error message indicator color |
+| `wm` | warning message indicator  color |
+| `nm` | notice message indicator color |
+| `si` | stealth mode indicator color |
 
 Color codes are just traditional ANSI color codes less the escape character and the final 'm'. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file: `di=01;34`. If you want ELN's to be red, add this code to the `InterfaceColors` line: `el=00;31`
 
