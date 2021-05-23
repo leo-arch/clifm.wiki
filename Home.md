@@ -22,15 +22,15 @@
     - [Search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching)
     - [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks)
     - [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)
-  - CliFM specifics
-    - Jump database
-    - Resource opener
+  - [CliFM specifics](https://github.com/leo-arch/clifm/wiki/Specifics)
+    - [Jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)
+    - [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)
     - Actions
     - Workspaces
     - Profiles
-    - Expansions and completion
-    - Environment
-    - Files
+    - [Expansions and completions](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions)
+    - [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment)
+    - [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files)
 
 - Advanced tricks
   - Wildcards and REGEX
