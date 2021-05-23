@@ -40,7 +40,7 @@
   - Icons
   - [Customization](https://github.com/leo-arch/clifm/wiki/Customization)
     - [Prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt)
-    - Colors
+    - [Colors](https://github.com/leo-arch/clifm/wiki/Customization#colors)
     - Keybindings
     - Aliases
     - Profile and prompt commands
