@@ -5,7 +5,7 @@
 
 # Table of contents
 
-- Basics
+- [Basics](https://github.com/leo-arch/clifm/wiki/Introduction)
   - [What is CliFM?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm)
   - [Should I try CliFM?](https://github.com/leo-arch/clifm/wiki/Introduction#should-i-try-clifm)
   - [Main design and goals](https://github.com/leo-arch/clifm/wiki/Introduction#main-design-and-goals)
@@ -41,7 +41,7 @@
   - [Customization](https://github.com/leo-arch/clifm/wiki/Customization)
     - [Prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt)
     - [Colors](https://github.com/leo-arch/clifm/wiki/Customization#colors)
-    - Keybindings
+    - [Keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings)
     - Aliases
     - Profile and prompt commands
   - Git integration
