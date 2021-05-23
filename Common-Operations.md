@@ -38,6 +38,8 @@ For both filenames and ELN's **TAB completion** is available. The procedure is a
 ## Navigation
 | Action | Command | Keybinding
 |---|---|---|
+| Create FILE(s) | CMD FILE(s) (ex: touch FILE(s)) | | 
+| Create DIR(s) | md DIR(s) | |
 | Change directory to DIR | DIR | |
 | Change to HOME | cd | <kbd>Alt-e</kbd> / <kbd>Home</kbd> |
 | Change to / | / | <kbd>Alt-r</kbd> |
