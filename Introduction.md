@@ -185,70 +185,70 @@ For more information about each command see the [detailed description](https://g
 
 | Short | Long |Options | Short description |
 | --- | --- | --- | --- | 
-| | | FILE/DIR | Open FILE or change to DIR. Auto-open (`ao`) and autocd (`acd`) should be set to on (default) |
-| `/` | | PATTERN [-filetype] [-x] [DIR] | Search function. Ex: `/*.png` |
-| `;`, `:` | | [CMD] | Run CMD via the system shell. If no CMD, just spawn a new system shell |
-| `ac`, `ad` | | ELN/FILE ... n | Archive/compress (`ac`) or dearchive/decompress (`ad`) files |
-| `acd` | `autocd` | [on, off, status] | Toggle autocd on/off |
-| | `actions` | [edit] | List actions or edit the actions file |
-| | `alias` | [import FILE] | List aliases or import them from FILE |
-| `ao` | `auto-open` | [on, off, status] | Toggle auto-open on/off |
-| `b` | `back` | [h, hist] [clear] [!ELN] | Go back to the previous directory in the directory history list |
-| `bl` | | ELN/FILE ... n | Create symbolic links (in the current directory) for each specified file |
-| `bm` | `bookmarks` | [a, add PATH] [d, del] [edit] [SHORTCUT, NAME] | Manage bookmarks |
-| `br` |  `bulk` | ELN/FILE ... n | Bulk rename files |
+| | | _FILE/DIR_ | Open FILE or change to DIR. Auto-open (`ao`) and autocd (`acd`) should be set to on (default) |
+| `/` | | _PATTERN [-filetype] [-x] [DIR]_ | Search function. Ex: `/*.png` |
+| `;`, `:` | | _[CMD]_ | Run CMD via the system shell. If no CMD, just spawn a new system shell |
+| `ac`, `ad` | | _ELN/FILE ... n_ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files |
+| `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off |
+| | `actions` | _[edit]_ | List actions or edit the actions file |
+| | `alias` | _[import FILE]_ | List aliases or import them from FILE |
+| `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off |
+| `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previous directory in the directory history list |
+| `bl` | | _ELN/FILE ... n_ | Create symbolic links (in the current directory) for each specified file |
+| `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_ | Manage bookmarks |
+| `br` |  `bulk` | _ELN/FILE ... n_ | Bulk rename files |
 |  `c`, `l`, `m`, `md`, `r` | | | Copy, symlink, move/rename, and delete files respectively |
 | `cc` | `colors` | | Print the current list of color codes |
-| `cd` | | [ELN/DIR] | Change directory to DIR |
-| `cl` | `columns` | [on, off] | Toggle columns on/off |
+| `cd` | | _[ELN/DIR]_ | Change directory to DIR |
+| `cl` | `columns` | _[on, off]_ | Toggle columns on/off |
 | `cmd` | `commands` | | Show this list of commands |
-| `cs` | `colorschemes` | [edit] [NAME] | List, set or edit color schemes |
-| `ds` | `desel` | [*, a, all] | Deselect one or more selected files |
-| | `edit` | [gen] [APPLICATION] | Edit or generate a new configuration file |
-| `exp` | `export` | [FILE ...] | Export the current list of files to a temporary file |
-| `ext` | | [on, off, status] | Toggle external commands on/off |
-| `f` |  `forth`  | [h, hist] [clear] [!ELN] | Move forward in the directory history list |
-| `fc` | `filescounter` | [on, off, status] | Toggle the files counter on/off |
-| `ff` |  `folders-first` | [on, off, status] | Toggle list folders first on/off |
+| `cs` | `colorschemes` | _[edit] [NAME]_ | List, set or edit color schemes |
+| `ds` | `desel` | _[*, a, all]_ | Deselect one or more selected files |
+| | `edit` | _[gen] [APPLICATION]_ | Edit or generate a new configuration file |
+| `exp` | `export` | _[FILE ...]_ | Export the current list of files to a temporary file |
+| `ext` | | _[on, off, status]_ | Toggle external commands on/off |
+| `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list |
+| `fc` | `filescounter` | _[on, off, status]_ | Toggle the files counter on/off |
+| `ff` |  `folders-first` | _[on, off, status]_ | Toggle list folders first on/off |
 | `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman |
-| `ft` | `filter` | [unset] [REGEX] | Unset or set files filter to REGEX |
-| `hf` |  `hidden` | [on, off, status] | Toggle hidden files on/off |
-| | `history` | [clear] [-n] | List or clear commands history |
-| | `icons` | [on, off] | Toggle icons on/off |
+| `ft` | `filter` | _[unset] [REGEX]_ | Unset or set files filter to REGEX |
+| `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off |
+| | `history` | _[clear] [-n]_ | List or clear commands history |
+| | `icons` | _[on, off]_ | Toggle icons on/off |
 | `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function |
-| `kb` | `keybinds` | [edit] [default] | Handle keybindings |
-| `lm` | | [on, off] | Toggle the light mode on/off |
-| | `log` | [clear] [on, off, status] | Enable, disable, list or clear command logs |
-| `mf` | | NUM | List only up to NUM files (-1 to unset) |
-| `mm` | `mime` | [info ELN/FILENAME] [edit] | Handle default applications | 
+| `kb` | `keybinds` | _[edit] [default]_ | Handle keybindings |
+| `lm` | | _[on, off]_ | Toggle the light mode on/off |
+| | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs |
+| `mf` | | _NUM_ | List only up to NUM files (-1 to unset) |
+| `mm` | `mime` | _[info ELN/FILENAME] [edit]_ | Handle default applications | 
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint |
-| `msg` | `messages` | [clear] | List or clear program messages |
-| `n` | `net` | [smb, ftp, sftp]://ADDRESS [OPTIONS] | Access a remote file system |
-| `o` | `open` | ELN/FILE [APPLICATION] | Open FILE |
-| | `opener` | [default] [APPLICATION] | Set opener to APPLICATION (or Lira if `default`) |
-| `p`, `pr` | `prop` | ELN/FILE ... n | Print file properties for ELN/FILE |
+| `msg` | `messages` | _[clear]_ | List or clear program messages |
+| `n` | `net` | _[smb, ftp, sftp]://ADDRESS [OPTIONS]_ | Access a remote file system |
+| `o` | `open` | _ELN/FILE [APPLICATION]_ | Open FILE |
+| | `opener` | _[default] [APPLICATION]_ | Set opener to APPLICATION (or Lira if `default`) |
+| `p`, `pr` | `prop` | _ELN/FILE ... n_ | Print file properties for ELN/FILE |
 | | `path`, `cwd` | | Print the current working directory. |
-| `pf` | `prof`, `profile` | [ls, list] [set, add, del PROFILE] | Handle profiles |
-| `pg` | `pager` | [on, off, status] | Toggle Mas, the built-in pager, on/off |
-| | `pin` | [FILE/DIR] | pin a file or directory |
+| `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles |
+| `pg` | `pager` | _[on, off, status]_ | Toggle Mas, the built-in pager, on/off |
+| | `pin` | _[FILE/DIR]_ | pin a file or directory |
 | `q`, `Q`, | `quit`, `exit` | | Gracefully quit CliFM |
 | `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt |
 | `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file |
-| `s` | `sel` | ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH] | Select files |
+| `s` | `sel` | _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_ | Select files |
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box| 
-| | `shell` | [SHELL] | Print or set default shell for CliFM | 
+| | `shell` | _[SHELL]_ | Print or set default shell for CliFM | 
 | | `splash` | | Show the splash screen |
-| `st` | `sort` | [METHOD] [rev] | Set sort method to METHOD |
-| `t`, `tr` | `trash` | [ELN/FILE ... n] [ls, list] [clear] [del, rm] | Trash files |
-| `te` | | FILE(s) | Toggle executable bit on FILE(s) |
+| `st` | `sort` | _[METHOD] [rev]_ | Set sort method to METHOD |
+| `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del, rm]_ | Trash files |
+| `te` | | _FILE(s)_ | Toggle executable bit on FILE(s) |
 | | `tips` | |  Print the list of CliFM tips | 
-| `u` | `undel`, `untrash` | [*, a, all] | Undelete/untrash files |
-| `uc` | `unicode` | [on, off, status] | Toggle unicode on/off |
+| `u` | `undel`, `untrash` | _[*, a, all]_ | Undelete/untrash files |
+| `uc` | `unicode` | _[on, off, status]_ | Toggle unicode on/off |
 | | `unpin` | | Unpin pinned directory |
-| `v`, `vv` | `paste` | sel [DESTINY] | Copy or paste (selected) files into DESTINY (current directory if DESTINY is omitted) |
+| `v`, `vv` | `paste` | _sel [DESTINY]_ | Copy or paste (selected) files into DESTINY (current directory if DESTINY is omitted) |
 | `ver` | `version` | | Show CliFM version details |
-| `ws` | | [NUM, +, -] | Switch workspaces |
-| `x`, `X` | | [DIR] | Open DIR, or the current if DIR is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) | 
+| `ws` | | _[NUM, +, -]_ | Switch workspaces |
+| `x`, `X` | | _[DIR]_ | Open DIR, or the current if DIR is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) | 
 
 ## Commands: Detailed description
 
