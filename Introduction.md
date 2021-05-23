@@ -177,7 +177,7 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 
 ## Commands: Short summary
 
-For more information about each command see the [detailed description](https://github.com/leo-arch/clifm/wiki/Introduction/commands-detailed-description)
+For more information about each command see the [detailed description](https://github.com/leo-arch/clifm/wiki/Introduction#commands-detailed-description)
 
 **NOTE**: TAB completion is available for long commands.
 
