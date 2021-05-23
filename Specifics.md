@@ -136,3 +136,51 @@ Automatic maintenance is done on the database applying a few simple procedures:
 **NOTE**: Directories visited in the last 24 hours will not be removed from the database, no matter what their rank is.
 
 The idea of `frecency` was, as far as I know, first devised and designed by Mozilla. See https://wiki.mozilla.org/User:Mconnor/Past/PlacesFrecency. However, it is also implemented, though using different algorithms, by different projects like `autojump`, `z.lua`, and `zoxide`.
+
+---
+
+## Resource opener
+
+`Lira` is CliFM's built-in resource opener, and is controlled via the mime command (see above). File associations are stored in the MIME list file (see the FILES section below).
+
+When running for the first time, or whenever the MIME list file cannot be found, CliFM will import MIME definitions from the system (from those directories specified by the [Freedesktop XDG MIME Applications specification]()) to try to stick to the user's preferences. However, a generic MIME definitions file is provided by CliFM itself and can be found in `/usr/share/clifm/mimelist.cfm`. You can copy this file to your profile directory and modify it to feet your needs following these simple syntax rules:
+
+Each line in the MIME list file consists of:
+
+**a)** A left value, containing either a file extension or a MIME type to be matched. Regular expressions are supported;
+
+**b)** A right value, a list of semicolon separated commands (and optionally the commands parameters) to be associated to the corresponding left value.
+
+Note that the syntax departs here from the Freedesktop specification in that we do not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
+
+`MIME=CMD ARGS;CMD ARGS; ...`
+
+or, for file extensions:
+
+`E:EXT=CMD ARGS;CMD ARGS; ...`
+
+Examples:
+
+Match single extension:
+
+`E:^txt$:leafpad;nano`
+
+Note the 'E' character: it indicates that this rule is intended to match a file extension and not a MIME type.
+
+Match multiple extensions:
+
+`E:^(sh|c|py|pl)$:geany;leafpad;nano`
+
+Match single mimetype:
+
+`^audio/mp3$=ffplay -nodisp -autoexit;mpv;mplayer`
+
+Match multiple mimetypes:
+
+`^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem`
+
+In case of MIME types, you can also write the entire expression without relying on any regular expression. For example:
+
+`text/plain=nano`
+
+`Lira` will check the file line by line, and if a matching line is found, and if at least one of the specified applications exists, this application will be used to open the corresponding associated file. Else, the next line will be checked. In other words, the precedence order is top to bottom (for lines) and left to right (for applications).
