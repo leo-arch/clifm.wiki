@@ -84,3 +84,55 @@ The messages log file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/messages.cfm`.
 
 `KANGAROO DATABASE`
 The directory jumper database is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/jump.cfm`.
+
+---
+
+## Kangaroo Frecency Algorithm
+
+The directory jumper function is designed to learn the navigation habits of the user. The information is stored in a database (see the FILES section) used to get the best match for a given string provided by the user. In this sense, Kangaroo is like a quick, smart, and evolved cd function.
+
+The information stored in the database, always per directory, is:
+
+**a)** Number of visits
+
+**b)** Date of first visit (seconds since the Unix epoch)
+
+**c)** Date of the last visit
+
+**d)** The full path of each visited directory
+
+With this information it is possible to construct a ranking of directories to offer the user the most accurate matches for each query string. The matching algorithm takes into account mainly two factors: frequency and recency (which is why this kind of algorithm is often called a `frecency` algorithm).
+
+After getting an initial list of matches based on the query string(s) entered by the user, the frequency algorithm is applied on each entry in the list. The algorithm is quite simple: (visits * 100) / days-since-first-visit. As a result, we get the average of visits per day since the day of the first visit (what we call the directory rank).
+
+There are however some further steps in the ranking process: Bonus points.
+
+Extra credits or penalties are assigned based on the directories last access time according to the following simple algorithms:
+
+Within last hour:  rank * 4
+
+Within last day:   rank * 2
+
+Within last week:  rank / 2
+
+More than a week:  rank / 4
+
+If the last query string matches the basename of a directory, the entry for this directory has 300 extra credits. This is done simply because we normally use directory basenames as query strings: they are easier to remember.
+
+In the same way, pinned directories get 1000 extra credits, bookmarked directories 500 credits, and directories currently in a workspace 300 credits.
+
+For example: if the query string is "test", /media/data/test will be matched. Now, if this directory was accessed within the last hour, and its rank was 200, it becomes 800. But, because the search string matches its basename, it gets 300 extra credits, and, if this directory is in addition bookmarked and pinned, it gets 1500 extra credits. In this way the total rank of this directory in the matching process is 2600. In doing this, we have more chances of matching what the user actually wanted to match.
+
+Once all entries in the initial list of matches have been filtered via the above procedure and ranked, we can return the best ranked entry. The higher rank a directory has, the more priority it has over the remaining entries in the initial list of matches.
+
+Automatic maintenance is done on the database applying a few simple procedures:
+
+**a)** Each entry in the database is checked at startup to remove non-existent directories.
+
+**b)** Once the rank of a directory falls below `MinJumpRank` (by default 10), it is forgotten and deleted from the database. The `MinJumpRank` value can be customized in the configuration file. To make non-frequently visited directories disappear quicker from the database, increase this value.
+
+**c)** Once the sum total of ranks reaches `MaxJumpTotalRank` (by default 100000), each individual rank is divided by a dynamic factor so that the total rank becomes less than or equal to `MaxJumpTotalRank`. If some rank falls in the process below `MinJumpRank`, it is removed from the database. `MaxJumpTotalRank` can be modified in the configuration file. The higher the value of `MaxJumpTotalRank`, the more time directories will be kept in the database.
+
+**NOTE**: Directories visited in the last 24 hours will not be removed from the database, no matter what their rank is.
+
+The idea of `frecency` was, as far as I know, first devised and designed by Mozilla. See https://wiki.mozilla.org/User:Mconnor/Past/PlacesFrecency. However, it is also implemented, though using different algorithms, by different projects like `autojump`, `z.lua`, and `zoxide`.
