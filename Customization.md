@@ -39,12 +39,7 @@ By default, for example, CliFM's prompt line is this:
 
 which once decoded should be something like this:
 
-```
-[1] 13:45 user:hostname /my/path
-:) $
-```
-
-with the workspace number and the path printed in cyan and the dollar sign in blue.
+![prompt](https://github.com/leo-arch/clifm/blob/master/images/prompt.png)
 
 A more "classic" prompt could be construed as follows:
 
