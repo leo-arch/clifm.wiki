@@ -816,4 +816,63 @@ Every time an empty workspace is created, it starts in the path of the workspace
 
 **x, X** _[DIR]_
 
-Open DIR, or the current working directory if DIR is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) using the value of TerminalCmd (from the configuration file) as terminal emulator. If this value is not set, `xterm` will be used as fallback terminal emulator. This function is only available for graphical environments.
+Open DIR, or the current working directory if DIR is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) using the value of `TerminalCmd` (from the configuration file) as terminal emulator. If this value is not set, `xterm` will be used as fallback terminal emulator. This function is only available for graphical environments.
+
+---
+
+## Keybindings
+
+**NOTE**: Bear in mind that the following are the default keybindings, but may be freely modified by the user.
+
+| Keyboard shortcut | Action |
+| --- | --- |
+| <kbd>Alt-c</kbd> | Clear the current command line buffer |
+| <kbd>Alt-f</kbd> | Toggle list-folders-first on/off | 
+| <kbd>Ctrl-r</kbd> | Refresh the screen (reprint files in current directory and update prompt) |
+| <kbd>Alt-t</kbd> | Clear program messages |
+| <kbd>Alt-l</kbd> | Toggle long view mode on/off |
+| <kbd>Alt-m</kbd> | List mountpoints |
+| <kbd>Alt-b</kbd> | Launch the Bookmarks Manager |
+| <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> | Toggle hidden files on/off |
+| <kbd>Alt-h</kbd> | Show directory history |
+| <kbd>Alt-s</kbd> | Open the Selection Box |
+| <kbd>Alt-a</kbd> | Select all files in the current working directory |
+| <kbd>Alt-d</kbd> | Deselect all selected files |
+| <kbd>Alt-p</kbd> | Change to pinned directory |
+| <kbd>Alt-1</kbd> | Switch to workspace 1 |
+| <kbd>Alt-2</kbd> | Switch to workspace 2 |
+| <kbd>Alt-3</kbd> | Switch to workspace 3 |
+| <kbd>Alt-4</kbd> | Switch to workspace 4 |
+| <kbd>Alt-r</kbd> | Change to root directory |
+| <kbd>Alt-e</kbd>, <kbd>Home</kbd> | Change to home directory |
+| <kbd>Alt-u</kbd>, <kbd>Shift-Up</kbd> | Change to parent directory |
+| <kbd>Alt-j</kbd>, <kbd>Shift-Left</kbd> | Change to previous visited directory |
+| <kbd>Alt-k</kbd>, <kbd>Shift-Right</kbd> | Change to next visited directory |
+| <kbd>Ctrl-Alt-j</kbd> | Change to first visited directory |
+| <kbd>Ctrl-Alt-k</kbd> | Change to last visited directory |
+| <kbd>Ctrl-Alt-o</kbd> | Switch to previous profile |
+| <kbd>Ctrl-Alt-p</kbd> | Switch to next profile |
+| <kbd>Ctrl-Alt-a</kbd> | Archive selected files |
+| <kbd>Ctrl-Alt-e</kbd> | Export selected files |
+| <kbd>Ctrl-Alt-r</kbd> | Rename selected files |
+| <kbd>Ctrl-Alt-d</kbd> | Remove selected files |
+| <kbd>Ctrl-Alt-t</kbd> | Trash selected files |
+| <kbd>Ctrl-Alt-u</kbd> | Restore trashed files |
+| <kbd>Ctrl-Alt-b</kbd> | Bookmark last selected file/directory |
+| <kbd>Ctrl-Alt-g</kbd> | Open/change-to last selected file/directory |
+| <kbd>Ctrl-Alt-n</kbd> | Move selected files into the current directory |
+| <kbd>Ctrl-Alt-v</kbd> | Copy selected files into the current directory |
+| <kbd>Alt-y</kbd> | Toggle light mode on/off |
+| <kbd>Alt-z</kbd> | Switch to previous sorting method |
+| <kbd>Alt-x</kbd> | Switch to next sorting method |
+| <kbd>Ctrl-x</kbd> | Launch new instance of the program |
+| <kbd>F1</kbd> | Go to the manpage |
+| <kbd>F2</kbd> | List commands |
+| <kbd>F3</kbd> | List keybindings |
+| <kbd>F6</kbd> | Open the MIME list file |
+| <kbd>F7</kbd> | Open the jump database file |
+| <kbd>F8</kbd> | Open the current color scheme file |
+| <kbd>F9</kbd> | Open the keybindings file |
+| <kbd>F10</kbd> | Open the configuration file |
+| <kbd>F11</kbd> | Open the bookmarks file |
+| <kbd>F12</kbd> | Quit |
