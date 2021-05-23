@@ -114,3 +114,59 @@ Though by default CliFM uses only 8 colors, you can use 256 and RGB colors as we
 Filetype and file extension colors, just as interface colors, are specified by the current color scheme and can be modified as you wish (see the [cs]() command).
 
 To see a colored list of the currently used file color codes run `cc` or `colors` in CliFM.
+
+---
+
+## Keybindings
+
+CliFM ships these [keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) by default. However, they can be freely modified using the `kb edit` command (or pressing <kbd>F9</kbd>) or just editing the keybindings file (see the FILES section below) to your liking.
+
+Since CliFM does not depend on the curses library, keybindings are set up via ANSI escape codes, for example, `\[17~` for <kbd>F6</kbd> key. The two main difficulties with ANSI escape codes are: 1) They are not intuitive at all, and 2) They vary depending on the terminal emulator used. This is why we provide a plugin (`kbgen`) to more easily configure your keybindings.
+
+The plugin can be found in the plugins directory as a C source file. The first step, therefore, is to compile this source file to produce a binary file. Compile as follows:
+
+```
+gcc -o kbgen kbgen.c
+```
+
+Now, just run the plugin entering `./kbgen`. Use either octal, hexadecimal codes or symbols. Example: For <kbd>F12</kbd> `kbgen` will print the following lines:
+
+```
+Hex  | Oct  | Symbol
+---- | ---- | ------
+\x1b | \033 | ESC (\e)
+\x5b | \133 | [
+\x32 | \062 | 2
+\x34 | \064 | 4
+\x7e | \176 | ~
+```
+
+In this case, supposing you want to use <kbd>F12</kbd> to open the configuration file, the keybinding would be any of the following:
+
+```
+open-config:\x1b\x5b\x32\x34\x7e (Hex)
+open-config:\033\133\062\064\176 (Oct)
+open-config:\e[24~ (Symbol)
+```
+
+GNU emacs escape sequences are also allowed (ex: `\M-a`, <kbd>Alt-a</kbd> in most keyboards, or `\C-r` for <kbd>Ctrl-r</kbd>). Some codes, especially those involving keys like <kbd>Ctrl</kbd> or the <kbd>arrow keys</kbd>, vary depending on the terminal emulator and the system settings. These keybindings should be set up thus on a per terminal basis. You can also consult the terminfo database via the `infocmp` command. See **terminfo**(5) and **infocmp**(1).
+
+### Readline keybindings
+
+System `readline` keybindings for command line editing, such as <kbd>Ctrl-a</kbd>, to move the cursor to the beginning of the line, or <kbd>Ctrl-e</kbd>, to move it to the end, should work out of the box. Of course, you can modify `readline` keybindings using the `$HOME/.inputrc` file, either globally or for some specific terminal or application. In this latter case, it is possible to set keybindings specifically for CliFM using the `application construct`, that is, telling `readline` that the following keybindings apply only to CliFM. For example, to bind the function `kill-whole-line` to <kbd>Ctrl-b</kbd>, add the following lines to your `.inputrc` file:
+
+```
+$if clifm
+"\C-b": kill-whole-line
+$endif
+```
+
+### Keybindings for plugins
+
+CliFM provides four customizable keybindings for custom plugins. The procedure for setting a keybinding for a plugin is the following:
+
+**1)** Copy your plugin to the plugins directory (or use any of the plugins already in there)
+
+**2)** Link `pluginx` (where `x` is the plugin number `[1-4]`) to your plugin using the `actions edit` command. For example: `plugin1=myplugin.sh`
+
+**3)** Set a keybinding for `pluginx` using the `kb edit` command. For example: `plugin1:\M-7`
