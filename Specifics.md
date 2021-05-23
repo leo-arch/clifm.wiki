@@ -184,3 +184,17 @@ In case of MIME types, you can also write the entire expression without relying 
 `text/plain=nano`
 
 `Lira` will check the file line by line, and if a matching line is found, and if at least one of the specified applications exists, this application will be used to open the corresponding associated file. Else, the next line will be checked. In other words, the precedence order is top to bottom (for lines) and left to right (for applications).
+
+---
+
+## Expansions and completions
+
+Besides the default TAB completion for command names and paths, you can also expand ELN's using the TAB key. Example: type `o 12`, press TAB, and it becomes `o filename`, or, if 12 refers to a directory, `o dir/`. CliFM uses a Bash-style quoting system, so that this filename: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
+
+CliFM will automatically expand the `sel` keyword: `sel` indeed amounts to 'file1 file2 file3 ...' In this way, you can use the `sel` keyword with any command. If you want to set the executable bit on several files, for instance, simply select the files you want and then run this command: `chmod +x sel`. Or, if you want to copy or move several files into some directory: `c sel 12`, or `m sel 12` (provided the ELN 12 corresponds to a directory), respectively. If the destiny directory is omitted, selected files are copied into the current working directory, that is to say, `m sel` amounts to `m sel .`. To trash or remove selected files, simply run `t sel` or `r sel` respectively. The same goes for wildcards and braces: `chmod +x *`, for example, will set the executable bit on all files (excluding hidden files) in the current working directory, while `chmod +x file{1,2,3}` will do it for file1, file2, and file3 respectively.
+
+ELN's and ELN ranges will be also automatically expanded, provided the corresponding ELN's actually exist, that is to say, provided some filename is listed on the screen under those numbers. For example: `diff 1 118` will only expand '1', but not '118', if there is no ELN 118. In the same way, the range 1-118 will only be expanded provided there are 118 or more elements listed on the screen. If this feature somehow conflicts with the command you want to run, say, `chmod 644 ...`, because the current amount of files is equal or larger than 644 (in which case CliFM will expand that number), then you can simply run the command as external: `;chmod 644...`
+
+TAB completion for bookmarks, color schemes, profiles, sort method, and directory history (via the jump command) is also available. To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function.
+
+Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELN's 2, and 23 to 31, into the current working directory.
