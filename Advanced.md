@@ -190,3 +190,32 @@ Use <kbd>Alt-i</kbd> or <kbd>Alt-.</kbd> to toggle hidden files on/off.
 **NOTE**: Only the second procedure provides a permanent files filter.
 
 **c)** Local filter via the Quick search function (supporting both regular expressions, wildcards, and invert matching) to temporarily filter the current list of files. See the [Search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) section for more information.
+
+---
+
+## Standard input
+
+CliFM is able to read and list paths from the input stream (**STDIN**). Each path in the list should be an absolute path, terminated with a new line character (\n) and stripped from extra characters not belonging to the path itself. The size of the input stream buffer is 262MiB (65536
+paths, provided each path takes **PATH_MAX** bytes (4096 by default)).
+
+Each file passed via standard input will be stored as a symbolic link pointing to the original file in a temporary directory (which will be
+deleted at program exit) and listed on startup. Bear in mind that the restore last path function is disabled when listing in this way. Examples:
+
+`ls -Ad /var/* | clifm`
+
+This command will pass all files in `/var` to CliFM
+
+If you need to perform more specific queries, you can use **find**(1) as follows:
+
+`find -maxdepth 1 -size +500k -print0 | tr '\0' '\n' | sed 's/\.\///g' | clifm`
+
+The above command will pass all files in the current directory bigger than 500KiB to CliFM.
+
+You can also use stream redirection:
+
+```
+ls -Ad $PWD/* > list.txt
+clifm < list.txt
+```
+
+All operations performed on these symbolic links (provided the current working directory is the temporary directory where all these files are stored) will be performed on the target files and NOT on the symbolic links themselves.
