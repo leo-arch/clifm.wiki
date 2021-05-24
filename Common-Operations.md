@@ -71,6 +71,7 @@ For both filenames and ELN's **TAB completion** is available. The procedure is a
 
 | Operation | Command | Keybinding
 | --- | --- | --- |
+| Create FILE(s) | n FILE(s) | |
 | Open FILE* | FILE | |
 | Copy FILE1 to FILE2 | c FILE1 FILE2 | |
 | Move FILE2 to FILE2 | m FILE1 FILE2 | |
