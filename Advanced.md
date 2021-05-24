@@ -98,8 +98,8 @@ Image previews are displayed via `ueberzug`, and should thereby work out of the 
 
 However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pistol` instead of `BFG` definitions for files previews. To use `scope`,just edit the `BFG.sh` script and set **USE_SCOPE** to 1 and **SCOPE_FILE** to the correct path of the scope.sh file (normally `$HOME/.config/ranger/scope.sh`). To use `pistol` instead, set **USE_PISTOL** to 1.
 
-### Dependencies for fzfnav preview function
-| Filetype | Dependency |
+### Default dependencies for _fzfnav_ preview function
+| Filetype | Dependencies |
 | --- | --- |
 | archives | atool, bsdtar or tar |
 | images | imagemagick, and ueberzug or viu or catimg or img2txt |
