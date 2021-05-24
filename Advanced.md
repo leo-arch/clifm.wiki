@@ -1,5 +1,8 @@
 # Advanced tricks
 
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/img_viewer.png"></p>
+<h3 align="center">The img_viewer plugin in action</h3>
+
 ## Plugins
 
 Plugins are just scripts or programs (written in any language) able to add, extend or improve CliFM functionalities. Plugins are found in `/usr/share/clifm/plugins` and `$XDG_CONFIG_HOME/clifm/plugins`, though CliFM will only read from the latter directory.
@@ -82,8 +85,13 @@ Plugins can also communicate with CliFM by just editing or modifying CliFM files
 ---
 
 ## Files preview
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/file_preview.png"></p>
 
-The `fzfnav` plugin uses `FZF` to navigate the filesystem and `BFG` (a script similar to Ranger's `scope.sh` script located in the plugins directory) to show previews. Filetype and file extensions associations are defined in `fzfnav.sh` itself and then passed to BFG. Of course, you can easily edit `fzfnav.sh` to set your preferred previewing applications.
+### BFG
+
+The `fzfnav` plugin uses `FZF` to navigate the filesystem and `BFG` (a script similar to Ranger's `scope.sh` located in the plugins directory) to show previews. Filetype and file extensions associations are defined in `fzfnav.sh` itself and then passed to `BFG`. Of course, you can easily edit `fzfnav.sh` to set your preferred previewing applications.
+
+### Replacing BFG
 
 However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pistol` instead of `BFG` definitions for files previews. To use `scope`,just edit the `BFG.sh` script and set **USE_SCOPE** to 1 and **SCOPE_FILE** to the correct path of the scope.sh file (normally `$HOME/.config/ranger/scope.sh`). To use `pistol` instead, set **USE_PISTOL** to 1.
 
