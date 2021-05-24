@@ -127,3 +127,27 @@ Though CliFM natively supports the use of icons, it is not enabled by default. H
 2) Run CliFM with the `--icons` command line option, or, once in the program itself, just enter `icons on`.
 
 That's it.
+
+---
+
+## File filters
+
+CliFM offers three kinds of file filters:
+
+**a)** A dot filter to permanently exclude hidden files from the files list. There are a few ways of setting the hidden files filter:
+
+Via command line parameters:
+
+Use `-A`, `--show-hidden` to enable hidden files, and `-a`, `--no-hidden` to disable them.
+
+Via commands:
+
+Use `icons on` to enable and `icons off` to disable them.
+
+Via keyboard shortcuts:
+
+Use <kbd>Alt-i</kbd> or <kbd>Alt-.</kbd> to toggle hidden files on/off.
+
+**b)** Files filter via regular expressions (using the Filter option in the configuration file or the CLIFM_FILTER environment variable) to permanently exclude certain groups of filenames, for example, backup files or files ending with a tilde (~).
+
+**c)** Local filter via the Quick search function (supporting both regular expressions, wildcards, and invert matching) to temporarily filter the current list of files.
