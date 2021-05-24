@@ -165,6 +165,12 @@ To operate on only some selected files, use the `fzfsel` plugin (invoked via the
 
 The user will be prompted to mark some selected files (via `FZF`), which then will be passed as parameters to the corresponding command, in this case `ls -l`.
 
+If you need to specify a specific position for marked selected files in your command, use the `%f` placeholder as follows:
+
+`* cp %f /misc/docs`
+
+Marked selected files will be inserted in the place of `%f`. If `%f` is not specified, marked files will be inserted at the end of your command.
+
 ## Searching
 As usual, files searching is done in CliFM using the slash key (`/`). The general usage of the search function is as follows:
 
