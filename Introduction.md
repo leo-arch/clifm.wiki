@@ -62,7 +62,7 @@ Needles to say, to build a friendly, collaborative community around CliFM is one
 
 Optional dependencies: `sshfs`, `curlftpfs`, and `cifs-utils` (for remote filesystems support); `atool`, `archivemount`, `genisoimage`, `p7zip`, and `cdrtools` (for archiving and compression support), and `icons-in-terminal` to enable the icons feature.
 
-### Compiling and Running CliFM:
+### Installing CliFM:
 
 #### Arch Linux
 
