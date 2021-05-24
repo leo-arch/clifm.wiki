@@ -113,3 +113,17 @@ After doing this you should see the current git status immediately before each n
 ![git](https://github.com/leo-arch/clifm/blob/master/images/git_integration.png)
 
 Whereas this plugin provides basic Git integration, it could be easily modified (it is just a few lines long) to include whatever git function you might need.
+
+---
+
+## Icons :smirk:
+
+![icons](https://github.com/leo-arch/clifm/blob/master/images/icons.png)
+
+Though CliFM natively supports the use of icons, it is not enabled by default. However, enabling icons is just a two steps away: 
+
+1) Since the icons feature depends on the the [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) project, you need to install it first following the [official instructions](https://github.com/sebastiencs/icons-in-terminal#installation).
+
+2) Run CliFM with the `--icons` command line option, or, once in the program itself, just enter `icons on`.
+
+That's it.
