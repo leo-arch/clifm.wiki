@@ -613,9 +613,9 @@ With no arguments, prints the list of messages in the current session. The `clea
 
 ---
 
-**n, new** _FILE, DIR/ ...n_
+**n, new** _[FILE, DIR/ ...n]_
 
-Create new files and/or directories. Filenames ending with a slash (/) will be taken as directory names and created via the shell command `mkdir -p`. Otherwise, they will be created using the `touch` shell command. Example: `n myfile mydir/`.
+Create new files and/or directories. Filenames ending with a slash (/) will be taken as directory names and created via the shell command `mkdir -p`. Otherwise, they will be created using the `touch` shell command. Example: `n myfile mydir/`. If no filename is specified, the user will be asked to enter one.
 
 ---
 
