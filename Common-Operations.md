@@ -121,7 +121,7 @@ Just as in the search function, it is also possible to further filter the list o
 
 `s ^ -d`
 
-will select all directories in the current working directory. For available filetype filters consult the search function.
+will select all directories in the current working directory. For available filetype filters consult the [search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) section.
 
 By default, the selection function operates on the current working directory. To select files in any other directory use the `:PATH` expression. For example, to select all regular files with a `.conf` extension in the `/etc` directory, the command would be:
 
@@ -131,7 +131,7 @@ or using wildcards:
 
 `s *.conf -r :/etc`
 
-Just as in the case of the search function, inverse matching is supported for patterns, either wildcards or regular expressions. To invert or reverse the meaning and action of a pattern, just prepend an exclamation mark (!). E.g., to select all non-hidden regular files in the `Documents` directory, issue this command:
+Just as in the case of the search function, inverse matching is supported for patterns, either wildcards or regular expressions. To invert or reverse the meaning and action of a pattern, just prepend an exclamation mark (`!`). E.g., to select all non-hidden regular files in the `Documents` directory, issue this command:
 
 s !^. -r :Documents`
 
@@ -149,6 +149,21 @@ To deselect selected files, use the `ds` command: you'll be prompted to select f
 
 Use the `sb` command (or <kbd>Alt-s</kbd>) to show the elements currently contained in the `Selection Box`.
 
+### Operating on selected files
+
+In order to operate on selected files the `sel` keyword is used: inded, `sel` amounts to `all selected files`. In this way, you can use the `sel` keyword with any command, be it internal o external. For example:
+
+`r sel`, to remove all selected files
+
+or
+
+`ls -l sel`, to print the properties of all selected files
+
+To operate on only some selected files, use the `fzfsel` plugin (invoked via the `*` action name) as follows:
+
+`* ls -l`
+
+The user will be prompted to mark some selected files (via `FZF`), which then will be passed as parameters to the corresponding command, in this case `ls -l`.
 
 ## Searching
 As usual, files searching is done in CliFM using the slash key (`/`). The general usage of the search function is as follows:
