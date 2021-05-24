@@ -833,6 +833,7 @@ Open DIR, or the current working directory if DIR is not specified, in a new ins
 
 | Keyboard shortcut | Action |
 | --- | --- |
+| <kbd>Alt-n</kbd> | Create new file or directory |
 | <kbd>Alt-c</kbd> | Clear the current command line buffer |
 | <kbd>Alt-f</kbd> | Toggle list-folders-first on/off | 
 | <kbd>Ctrl-r</kbd> | Refresh the screen (reprint files in current directory and update prompt) |
@@ -841,9 +842,9 @@ Open DIR, or the current working directory if DIR is not specified, in a new ins
 | <kbd>Alt-m</kbd> | List mountpoints |
 | <kbd>Alt-b</kbd> | Launch the Bookmarks Manager |
 | <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> | Toggle hidden files on/off |
+
 | <kbd>Alt-h</kbd> | Show directory history |
 | <kbd>Alt-s</kbd> | Open the Selection Box |
-| <kbd>Alt-n</kbd> | Create new file or directory |
 | <kbd>Alt-a</kbd> | Select all files in the current working directory |
 | <kbd>Alt-d</kbd> | Deselect all selected files |
 | <kbd>Alt-p</kbd> | Change to pinned directory |
