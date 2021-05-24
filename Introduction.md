@@ -223,7 +223,8 @@ For more information about each command see the [detailed description](https://g
 | `mm` | `mime` | _[info ELN/FILENAME] [edit]_ | Handle default applications | 
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint |
 | `msg` | `messages` | _[clear]_ | List or clear program messages |
-| `n` | `net` | _[smb, ftp, sftp]://ADDRESS [OPTIONS]_ | Access a remote file system |
+| `n` | `new` | FILE DIR/ | Create new files and/or directories |
+| | `net` | _[smb, ftp, sftp]://ADDRESS [OPTIONS]_ | Access a remote file system |
 | `o` | `open` | _ELN/FILE [APPLICATION]_ | Open FILE |
 | | `opener` | _[default] [APPLICATION]_ | Set opener to APPLICATION (or Lira if `default`) |
 | `p`, `pr` | `prop` | _ELN/FILE ... n_ | Print file properties for ELN/FILE |
@@ -612,7 +613,13 @@ With no arguments, prints the list of messages in the current session. The `clea
 
 ---
 
-**n, net** _[smb, ftp, sftp]://ADDRESS [OPTIONS]_
+**n, new** _FILE, DIR/ ...n_
+
+Create new files and/or directories. Filenames ending with a slash (/) will be taken as directory names and created via the shell command `mkdir -p`. Otherwise, they will be created using the `touch` shell command. Example: `n myfile mydir/`.
+
+---
+
+**net** _[smb, ftp, sftp]://ADDRESS [OPTIONS]_
 
 Access a remote file system, either via `SSH`, `FTP`, or `SMB` protocols. To access the file system of a machine via SSH, use the following URI scheme: `sftp://[USER@]HOST:[/REMOTE-DIR] [PORT]`. Bracketed elements are optional. If no user is specified, CliFM will attempt to login using the current local username. If no port is specified, the default port (22, if SSH) will be used.
 
