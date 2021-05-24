@@ -18,7 +18,7 @@ However, there are a couple of points that deserve consideration:
 
 2) Nonetheless, **no feature is lost**: whatever can be done in any other file manager can be done in CliFM as well. The plugins system indeed is designed with this purpose in mind: to easily extend (even with simple shell scripts) CliFM functionalities.
 
-Even if you really miss curses, the `fzfnav` plugin (binded by default to the '-' actions (just press '-' and then <kbd>Enter</kbd>); <kbd>Alt+-</kbd>, works as well), allows you to navigate the filesystem via `FZF` (including `file previews` implemented via `Ueberzug`), and thereby using a curses interface. Not even curses is lost!
+Even if you really miss curses, the `fzfnav` plugin (binded by default to the `-` action (just press <kbd>-</kbd> and then <kbd>Enter</kbd>); <kbd>Alt+-</kbd>, works as well), allows you to navigate the filesystem via `FZF` (including `file previews` implemented via `Ueberzug`), and thereby using a curses interface. Not even curses is lost!
 
 Users really used to the command line will feel really comfortable with a non-curses FM, for the simple reason that it just sticks to the command line. In fact, the amazing power of Unix comes, not from the GUI, neither from the TUI, but from the CLI, from the command line interface. This is why we strongly believe that Unix lovers, just like us, will really appreciate a non-GUI, non-curses, shell-like or truly command line interface file manager. This is our motto: Stick to the CLI.
 
@@ -265,13 +265,13 @@ For more information about each command see the [detailed description](https://g
 
 FILE/DIR
 
-If the autocd and auto-open functions are enabled, which is the default, open FILE or change directory to DIR. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. Unlike the open function (see below), passing an opening application is not allowed.
+If the **autocd** and **auto-open** functions are enabled, which is the default, open FILE or change directory to DIR. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. Unlike the `open` function (see below), passing an opening application is not allowed.
 
 ---
 
 /_PATTERN [-filetype] [-x] [DIR]_
 
-This is the quick search function. Just type `/` followed by a glob or regular (or extended regular) expression, and CliFM will list all matches in the current working directory. For example, both `/*.pdf` and `/.pdf$` expressions will list all PDF files in the current working directory, the former using wildcards, and the second a regular expression.
+This is the **quick search** function. Just type `/` followed by a glob or regular (or extended regular) expression, and CliFM will list all matches in the current working directory. For example, both `/*.pdf` and `/.pdf$` expressions will list all PDF files in the current working directory, the former using wildcards, and the second a regular expression.
 
 Bear in mind that search patterns are evaluated first as glob expressions, and then, if no matches are found, as regular expressions.
 
