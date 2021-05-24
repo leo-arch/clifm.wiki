@@ -45,7 +45,7 @@
     - Aliases
     - Profile and prompt commands
   - [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration)
-  - File previews
+  - [Files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)
   - CD on quit
   - File picker
   - Standard input
