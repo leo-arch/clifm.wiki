@@ -5,7 +5,7 @@
 
 ## Plugins
 
-Plugins are just scripts or programs (written in any language) able to add, extend or improve CliFM functionalities. Plugins are found in `/usr/share/clifm/plugins` and `$XDG_CONFIG_HOME/clifm/plugins`, though CliFM will only read from the latter directory.
+Plugins are just POSIX scripts or programs (written in any language) able to add, extend or improve CliFM functionalities. Plugins are found in `/usr/share/clifm/plugins` and `$XDG_CONFIG_HOME/clifm/plugins`, though CliFM will only read from the latter directory.
 
 | Plugin | Default action name | Dependencies |
 | --- | --- | --- | 
@@ -58,6 +58,8 @@ In this way, <kbd>Alt-7</kbd> will now execute `myplugin.sh`.
 
 Though the above plugins are provided at installation time, you can write your owns as you like, with any language you like, and for whatever goal you want. Writing plugins is generally quite easy; but your mileage may vary depending on what you are trying to achieve. A good place to start is examining the provided plugins and reading the `actions` command description, just as the [ENVIRONMENT](https://github.com/leo-arch/clifm/wiki/Specifics#environment) and [FILES](https://github.com/leo-arch/clifm/wiki/Specifics#files) sections.
 
+**NOTE**: If you want to send a pull request with some of your plugins, make sure it is free of errors and warnings (running `shellcheck`) and 100% POSIX compliant. Portability matters.
+
 Here's a general description of the plugins system internals:
 
 **1)** Plugins and CliFM communicate via ENVIRONMENT variables.
@@ -91,6 +93,8 @@ Plugins can also communicate with CliFM by just editing or modifying CliFM files
 ### BFG
 
 The `fzfnav` plugin uses `FZF` to navigate the filesystem and `BFG` (a script -similar to Ranger's `scope.sh`- located in the plugins directory) to show previews. Filetype and file extensions associations are defined in `fzfnav.sh` itself and then passed to `BFG`. Of course, you can easily edit `fzfnav.sh` to set your preferred previewing applications.
+
+Unlike Ranger's scope, `BFG` does not need to check available previewing applications for each highlighted/selected file, since previewing applications are checked only once when `fzfnav` is invoked; then, the list of applications is passed to `BFG`, so that it already knows what to use for each filetype case.
 
 Image previews are displayed via `ueberzug`, and should thereby work out of the box on any terminal emulator.
 
