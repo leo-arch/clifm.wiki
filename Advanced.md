@@ -90,7 +90,7 @@ Plugins can also communicate with CliFM by just editing or modifying CliFM files
 
 ### BFG
 
-The `fzfnav` plugin uses `FZF` to navigate the filesystem and `BFG` (a script similar to Ranger's `scope.sh` located in the plugins directory) to show previews. Filetype and file extensions associations are defined in `fzfnav.sh` itself and then passed to `BFG`. Of course, you can easily edit `fzfnav.sh` to set your preferred previewing applications.
+The `fzfnav` plugin uses `FZF` to navigate the filesystem and `BFG` (a script -similar to Ranger's `scope.sh`- located in the plugins directory) to show previews. Filetype and file extensions associations are defined in `fzfnav.sh` itself and then passed to `BFG`. Of course, you can easily edit `fzfnav.sh` to set your preferred previewing applications.
 
 Image previews are displayed via `ueberzug`, and should thereby work out of the box on any terminal emulator.
 
