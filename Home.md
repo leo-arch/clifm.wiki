@@ -32,7 +32,7 @@
     - [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment)
     - [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files)
 
-- Advanced tricks
+- [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
   - Wildcards and REGEX
   - Multiple instances
   - Stealth mode
@@ -44,14 +44,14 @@
     - [Keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings)
     - Aliases
     - Profile and prompt commands
-  - Git integration
+  - [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration)
   - File previews
   - CD on quit
   - File picker
   - Standard input
   - Bulk rename
   - Archiving
-  - Plugins
+  - [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)
   - Shell completers
 
 - Developers
