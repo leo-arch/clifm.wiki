@@ -2,9 +2,7 @@
 
 ## Plugins
 
-Plugins are just scripts or programs (written in any language) able to add, extend or improve CliFM functionalities. Though several plugins
-are provided at installation time (in the plugins directory), you can write your owns as you like, with any language you like, and for whatever goal you want. Writing plugins is generally quite easy; but your mileage may vary depending on what you are trying to achieve. A good place to start is examining the provided plugins and reading the actions command description, and the ENVIRONMENT and FILES sections below.
-
+Plugins are just scripts or programs (written in any language) able to add, extend or improve CliFM functionalities.
 
 | Plugin | Dependencies |
 | --- | --- |
@@ -47,11 +45,71 @@ are provided at installation time (in the plugins directory), you can write your
 
 **NOTE**: The `fzfnav` plugin uses **fzf**(1) to navigate the filesystem and `BFG` (a script located in the plugins directory) to show previews. However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pistol` instead of `BFG` definitions for files previews. To use `scope`,just edit the `BFG.sh` script and set **USE_SCOPE** to 1 and **SCOPE_FILE** to the correct path of the scope.sh file (normally `$HOME/.config/ranger/scope.sh`). To use `pistol` instead, set **USE_PISTOL** to 1. You can also edit `fzfnav.sh` to set your preferred previewing applications.
 
-**NOTE 2**: The `git_status` plugin is not intended to be used as a normal plugin, that is, executed via an action name, but rather to be executed as a prompt command. Just add the path of the script to the **PROMPT COMMANDS** section in the configuration file:
+Plugins are found in `/usr/share/clifm/plugins` and `$XDG_CONFIG_HOME/clifm/plugins`, though CliFM will only read from the latter directory.
+
+To list available plugins and associated action names just run the `actions` command.
+
+### Keybindings for plugins
+
+CliFM provides four customizable keybindings for custom plugins. The procedure for setting a keybinding for a plugin is the following:
+
+**1)** Copy your plugin to the plugins directory (or use any of the plugins already in there)
+
+**2)** Link `pluginx` (where `x` is the plugin number [1-4]) to your plugin using the `actions edit` command. For example: 
+
+```
+plugin1=myplugin.sh
+```
+
+3) Set a keybinding for `pluginx` using the `kb edit` command. For instance: 
+
+```
+plugin1:\M-7
+```
+
+In this way, <kbd>Alt-7</kbd> will now execute `myplugin.sh`.
+
+### Writing plugins
+
+Though the above plugins are provided at installation time, you can write your owns as you like, with any language you like, and for whatever goal you want. Writing plugins is generally quite easy; but your mileage may vary depending on what you are trying to achieve. A good place to start is examining the provided plugins and reading the `actions` command description, just as the [ENVIRONMENT](https://github.com/leo-arch/clifm/wiki/Specifics#environment) and [FILES](https://github.com/leo-arch/clifm/wiki/Specifics#files) sections.
+
+Here's a general description of the plugins system internals:
+
+**1)** Plugins and CliFM communicate via ENVIRONMENT variables.
+
+**2)** Most of them could be inspected by plugins in order to know some values of the current instance of CliFM:
+
+**CLIFM**: This variable is set to 1 whenever the current process (the plugin) has been spawned by CliFM.
+
+**CLIFM_PROFILE**: Since CliFM works with profiles, it is necessary to know what profile is currently active. This variable contains the currently active profile.
+
+**CLIFM_SELFILE**: The path to the current selection file (containing currently selected files). If the file is not found, there are no selected files.
+
+Once we know these values, almost any other value could be obtained from here: almost everything in CliFM is stored in the corresponding profile directory.
+
+**3)** Finally, plugins communicate with CliFM mainly via a pipe created specifically for this purpose. The path to this pipe can be found in the CLIFM_BUS environment variable.
+
+A plugin can write to this pipe, which, after the plugin's execution, will be read immediately by CliFM. After reading this pipe, if not empty, CliFM could take two possible actions:
+
+a) If the content of the pipe is a directory, it will change to that directory (as if `cd DIR` were executed from within CliFM itself).
+
+b) Else, this content will be taken as a command (just as any command executed in CliFM itsel) and executed as such. For example: "s *".
+
+Plugins can also communicate with CliFM by just editing or modifying CliFM files. For example, to select some files, just add those files to `$CLIFM_SELFILE` (or delete this file to deselect all files).
+
+---
+
+## Git integration
+
+The `git_status.sh` plugin is not intended to be used as a normal plugin, that is, executed via an action name, but rather to be executed as a [prompt command](). Just add the path of the script to the **PROMPT COMMANDS** section in the configuration file as follows:
 
 ```
 # PROMPT COMMANDS
 /usr/share/clifm/plugins/git_status.sh
 ```
+
+After doing this you should see the current git status immediately before each new prompt:
+
+![git](https://github.com/leo-arch/clifm/blob/master/images/git_integration.png)
 
 Whereas this plugin provides basic Git integration, it could be easily modified (it is just a few lines long) to include whatever git function you might need.
