@@ -223,7 +223,7 @@ For more information about each command see the [detailed description](https://g
 | `mm` | `mime` | _[info ELN/FILENAME] [edit]_ | Handle default applications | 
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint |
 | `msg` | `messages` | _[clear]_ | List or clear program messages |
-| `n` | `new` | _FILE DIR/_ | Create new files and/or directories |
+| `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories |
 | | `net` | _[smb, ftp, sftp]://ADDRESS [OPTIONS]_ | Access a remote file system |
 | `o` | `open` | _ELN/FILE [APPLICATION]_ | Open FILE |
 | | `opener` | _[default] [APPLICATION]_ | Set opener to APPLICATION (or Lira if `default`) |
