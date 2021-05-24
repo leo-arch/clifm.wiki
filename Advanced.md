@@ -154,12 +154,14 @@ Use <kbd>Alt-i</kbd> or <kbd>Alt-.</kbd> to toggle hidden files on/off.
 
 `export CLIFM_FILTER=".*\.ext$"`
 
-2) Via the Filter option in the configuration file (do not quote the expression):
+2) Via the **Filter** option in the configuration file (do not quote the expression):
 
 `Filter=.*\.ext$`
 
 3) Via the `ft` command (do not quote the expression):
 
 `ft .*\.ext$`
+
+**NOTE**: Only the second procedure provides a permanent files filter.
 
 **c)** Local filter via the Quick search function (supporting both regular expressions, wildcards, and invert matching) to temporarily filter the current list of files. See the [Search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) section for more information.
