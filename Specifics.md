@@ -198,3 +198,13 @@ ELN's and ELN ranges will be also automatically expanded, provided the correspon
 TAB completion for bookmarks, color schemes, profiles, sort method, and directory history (via the jump command) is also available. To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function.
 
 Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELN's 2, and 23 to 31, into the current working directory.
+
+---
+
+## Actions
+
+`Actions` are just names given to specific plugins, so that we only need to run this "name" just as if it were any other command. So, supposing the action `ab` is linked to the plugin `ab.sh`, you only need to enter `ab` in order to execute `ab.sh`.
+
+To list currently available plugins and associated action names, just enter `actions`.
+
+For more advanced information about actions and plugins, see the [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) section. 
