@@ -1,5 +1,7 @@
 # Introduction
 
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons2.png"></p>
+
 ## What is CliFM?
 
 CliFM is, as its very name suggests, a **Command Line Interface File Manager for the Unix terminal**. And it is it in the strictest sense of the word. Indeed, whenever we think of terminal file managers (FM's), we almost immediately think of curses-based FM's; and the reason is quite simple: because *in fact*, almost all, if not all, terminal FM's happen to be curses-based. But this does not imply at all that they are actually the same thing; terminal FM's need not to be curses-based. And CliFM is the living proof of this: a non-curses terminal FM that, as such, never hides the command line, but works along with it extending the shell capabilities: bookmarks, files selection, files previews, bulk rename, directory jumper, profiles, resource opener, git integration, plugins, and more.
@@ -829,7 +831,7 @@ Open DIR, or the current working directory if DIR is not specified, in a new ins
 
 ## Keybindings
 
-**NOTE**: Bear in mind that the following are the default keybindings, but may be freely modified by the user.
+**NOTE**: Bear in mind that the following are the default keybindings, but they may be freely modified by the user.
 
 | Keyboard shortcut | Action |
 | --- | --- |
@@ -842,7 +844,6 @@ Open DIR, or the current working directory if DIR is not specified, in a new ins
 | <kbd>Alt-m</kbd> | List mountpoints |
 | <kbd>Alt-b</kbd> | Launch the Bookmarks Manager |
 | <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> | Toggle hidden files on/off |
-
 | <kbd>Alt-h</kbd> | Show directory history |
 | <kbd>Alt-s</kbd> | Open the Selection Box |
 | <kbd>Alt-a</kbd> | Select all files in the current working directory |
