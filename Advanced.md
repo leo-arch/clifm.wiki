@@ -148,6 +148,18 @@ Via keyboard shortcuts:
 
 Use <kbd>Alt-i</kbd> or <kbd>Alt-.</kbd> to toggle hidden files on/off.
 
-**b)** Files filter via regular expressions (using the Filter option in the configuration file or the CLIFM_FILTER environment variable) to permanently exclude certain groups of filenames, for example, backup files or files ending with a tilde (~).
+**b)** Files filter via regular expressions to permanently exclude certain groups of filenames, for example, backup files or files ending with a tilde (~). There are three ways of filtering files. Let's suppose you want to exclude files ending with ".ext". In this case, the three possible procedures would be:
 
-**c)** Local filter via the Quick search function (supporting both regular expressions, wildcards, and invert matching) to temporarily filter the current list of files.
+1) Via the **CLIFM_FILTER** environment variable:
+
+`export CLIFM_FILTER=".*\.ext$"`
+
+2) Via the Filter option in the configuration file (do not quote the expression):
+
+`Filter=.*\.ext$`
+
+3) Via the `ft` command (do not quote the expression):
+
+`ft .*\.ext$`
+
+**c)** Local filter via the Quick search function (supporting both regular expressions, wildcards, and invert matching) to temporarily filter the current list of files. See the [Search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) section for more information.
