@@ -36,7 +36,7 @@
   - Wildcards and REGEX
   - Multiple instances
   - Stealth mode
-  - File filters
+  - [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters)
   - [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/_edit#icons-smirk)
   - [Customization](https://github.com/leo-arch/clifm/wiki/Customization)
     - [Prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt)
