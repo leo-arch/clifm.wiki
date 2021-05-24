@@ -129,7 +129,7 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 | `-m` | `--dirhist-map` | Enable the directory history map |
 | `-o` | `--no-list-on-the-fly` | `cd` works as the shell **cd**(1) command |
 | `-O` | `--list-on-the-fly` | `cd` lists files on the fly (default) |
-| `-p` | `--path=PATH` | Use PATH as CliFM starting path |
+| `-p` | `--path=PATH` | Use PATH as CliFM starting path. This option is deprecated: use positional parameters instead. For example: clifm /some/path |
 | `-P` | `--profile=PROFILE` | Use (or create) PROFILE as profile |
 | `-s` | `--splash` | Enable the splash screen |
 | `-S` | `--stealth-mode` | Leave no trace on the host system. Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
