@@ -48,7 +48,7 @@
   - [Files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)
   - CD on quit
   - File picker
-  - Standard input
+  - [Standard input](https://github.com/leo-arch/clifm/wiki/Advanced#standard-input)
   - Bulk rename
   - Archiving
   - [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)
