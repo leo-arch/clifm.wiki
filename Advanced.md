@@ -165,6 +165,8 @@ Though CliFM natively supports the use of icons, it is not enabled by default. H
 
 That's it.
 
+**NOTE**: For the time being there is no option to customize icons. However, if you feel adventurous, you can edit the source code and recompile the program. Icons are defined in the `icons.h` header file in the form of #defs taken from the `icons-in-terminal.h` header file (taken from the [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) project). 
+
 ---
 
 ## File filters
