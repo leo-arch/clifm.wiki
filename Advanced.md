@@ -259,3 +259,13 @@ However, the true power of glob and regular expressions is manifested by the [se
 `/png` or `/*.png` or `/png.*` to list all files in the current directory ending with ".png"
 
 `s .*\.[ch]` to select all C source (.c) and header (.h) files in the current directory.
+
+---
+
+## Multiple instances
+
+Sometimes it is useful to have several open windows each running a terminal, and, in our case, CliFM. Indeed, you can browse files in one instance of the program, pick or select a few files, and then operate on these files using a second (or third) instance, for example, to copy or move selected files into a new directory, or whatever you like.
+
+**NOTE**: An alternative to this procedure would be via the use of [workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces).
+
+**NOTE 2**: Bear in mind that the directory history list is saved at program exit, and this means that the last closed instance of CliFM will override the list produced by the previous ones.
