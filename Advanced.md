@@ -155,8 +155,7 @@ Whereas this plugin provides basic Git integration, it could be easily modified 
 ---
 
 ## Icons :smirk:
-
-![icons](https://github.com/leo-arch/clifm/blob/master/images/icons_rounded.png)
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons_rounded.png"></p>
 
 Though CliFM natively supports the use of icons, it is not enabled by default. However, enabling icons is just a two steps away: 
 
