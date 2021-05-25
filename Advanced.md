@@ -117,21 +117,21 @@ However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pisto
 | Filetype | Dependencies |
 | --- | --- |
 | archives | atool, bsdtar or tar |
-| images | imagemagick, and ueberzug or viu or catimg or img2txt |
-| fonts | fontpreview or fontforge      |
-| docs | libreoffice, catdoc, odt2txt, pandoc |
-| PDF | pdftoppm, pdftotext or mutool |
+| images | imagemagick, and [ueberzug](https://github.com/seebye/ueberzug) or [viu](https://github.com/atanunq/viu) or [catimg](https://github.com/posva/catimg) or [img2txt](https://github.com/hit9/img2txt) |
+| fonts | [fontpreview](https://github.com/sdushantha/fontpreview) or [fontforge](https://github.com/fontforge/fontforge) |
+| docs | libreoffice, [catdoc](https://github.com/petewarden/catdoc), [odt2txt](https://github.com/dstosberg/odt2txt), [pandoc](https://github.com/jgm/pandoc) |
+| PDF | pdftoppm, [pdftotext](https://github.com/jalan/pdftotext) or mutool |
 | epub | epub-thumbnailer |
 | DjVu | djvulibre or djvutxt |
 | Postscript | ghostscript |
-| videos | ffmpegthumbnailer |
+| videos | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
 | audio | ffmpeg, mplayer or mpv |
-| web | w3m, linx, elinks or pandoc |
-| markdown | glow |
-| highlight | bat, highlight or pygmentize |
+| web | w3m, linx, elinks or [pandoc](https://github.com/jgm/pandoc) |
+| markdown | [glow](https://github.com/charmbracelet/glow) |
+| highlight | [bat](https://github.com/sharkdp/bat), highlight or pygmentize |
 | torrent | transmission-cli |
 | json | python or pq |
-| file info | exiftool, mediainfo or file |
+| file info | [exiftool](https://github.com/exiftool/exiftool), [mediainfo](https://github.com/MediaArea/MediaInfo) or file |
 
 ---
 
