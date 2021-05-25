@@ -43,7 +43,7 @@
     - [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases)
     - [Profile and prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands)
   - [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration)
-  - Wildcards and REGEX
+  - [Wildcards and REGEX](https://github.com/leo-arch/clifm/wiki/Advanced#wildcards-and-regex)
   - Multiple instances
   - Stealth mode
   - [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters)
