@@ -115,6 +115,8 @@ Filetype and file extension colors, just as interface colors, are specified by t
 
 To see a colored list of the currently used file color codes run `cc` or `colors` in CliFM.
 
+By default, CliFM ships only one color scheme, but more are provided by [clifm-colors](https://github.com/leo-arch/clifm-colors). For Archlinux users, the package is available in the [AUR](https://aur.archlinux.org/packages/clifm-colors-git).
+
 ---
 
 ## Keybindings
