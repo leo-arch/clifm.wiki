@@ -101,7 +101,7 @@ Plugins can also communicate with CliFM by just editing or modifying CliFM files
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/file_preview.png"></p>
 <h3 align="center">The <i>fzfnav</i> plugin doing its previewing stuff</h3>
 
-### BFG
+### BFG - CliFM's file previewer
 
 The `fzfnav` plugin uses `FZF` to navigate the filesystem and `BFG` (a script -similar to Ranger's `scope.sh`- located in the plugins directory) to show previews. Filetype and file extensions associations are defined in `fzfnav.sh` itself and then passed to `BFG`. Of course, you can easily edit `fzfnav.sh` to set your preferred previewing applications.
 
