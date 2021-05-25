@@ -30,7 +30,13 @@ Plugins are just POSIX scripts or programs (written in any language) able to add
 | [vid_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/vid_viewer.sh) | `vid` | View video thumbnails | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
 | [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | Set image as wallpaper | feh, xloadimage or hsetroot |
 
-**\*** The `kbgen` plugin is a C program, and as such needs to be compiled first. Go to the plugins directory and compile as follows: `gcc -o kbgen kbgen.c`. This will produce the `kbgen` binary file necessary to run the plugin.
+**\*** The `kbgen` plugin is a C program, and as such needs to be compiled first. Go to the plugins directory and compile as follows:
+
+```sh
+gcc -o kbgen kbgen.c
+```
+
+This will produce the `kbgen` binary file necessary to run the plugin.
 <br />
 
 To list available plugins and associated action names just run the `actions` command.
@@ -182,7 +188,9 @@ Use <kbd>Alt-i</kbd> or <kbd>Alt-.</kbd> to toggle hidden files on/off.
 
 1) Via the **CLIFM_FILTER** environment variable:
 
-`export CLIFM_FILTER=".*\.ext$"`
+```sh
+export CLIFM_FILTER=".*\.ext$"`
+```
 
 2) Via the **Filter** option in the configuration file (do not quote the expression):
 
@@ -206,19 +214,23 @@ paths, provided each path takes **PATH_MAX** bytes (4096 by default)).
 Each file passed via standard input will be stored as a symbolic link pointing to the original file in a temporary directory (which will be
 deleted at program exit) and listed on startup. Bear in mind that the restore last path function is disabled when listing in this way. Examples:
 
-`ls -Ad /var/* | clifm`
+```sh
+ls -Ad /var/* | clifm
+```
 
 This command will pass all files in `/var` to CliFM
 
 If you need to perform more specific queries, you can use **find**(1) as follows:
 
-`find -maxdepth 1 -size +500k -print0 | tr '\0' '\n' | sed 's/\.\///g' | clifm`
+```sh
+find -maxdepth 1 -size +500k -print0 | tr '\0' '\n' | sed 's/\.\///g' | clifm
+```
 
 The above command will pass all files in the current directory bigger than 500KiB to CliFM.
 
 You can also use stream redirection:
 
-```
+```sh
 ls -Ad $PWD/* > list.txt
 clifm < list.txt
 ```
