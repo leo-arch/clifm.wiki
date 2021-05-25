@@ -1,6 +1,6 @@
 # Introduction
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons2.png"></p>
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons_rounded.png"></p>
 
 ## What is CliFM?
 
