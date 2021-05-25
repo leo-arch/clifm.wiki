@@ -18,7 +18,7 @@ Plugins are just POSIX scripts or programs (written in any language) able to add
 | [fzfhist.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfhist.sh) | `h` | Fuzzy command history navigation | [fzf](https://github.com/junegunn/fzf) |
 | [fzfnav.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfnav.sh) | `-` | Navigate the filesystem (with files preview capability) | [fzf](https://github.com/junegunn/fzf) |
 | [fzfsel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfsel.sh) | `*` | Fuzzy select files | [fzf](https://github.com/junegunn/fzf) |
-| [ihelp.sh](https://github.com/leo-arch/clifm/tree/master/plugins/ihelp.sh) | `ih` | Interactive manpage navigation | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi |
+| [ihelp.sh](https://github.com/leo-arch/clifm/tree/master/plugins/ihelp.sh) | `ih` | Interactive manpage navigation | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
 | [img_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/img_viewer.sh) | `i` | View images as thumbnails | [sxiv](https://github.com/muennich/sxiv), feh or [lsix](https://github.com/hackerb9/lsix) |
 | [jumper.sh](https://github.com/leo-arch/clifm/tree/master/plugins/jumper.sh) | `++` | Fuzzy directory jumper | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
 | [kbgen](https://github.com/leo-arch/clifm/tree/master/plugins/kbgen.c)* | `kbgen` | Generate escape sequences for keyboard presses to customize CliFM keybindings | |
