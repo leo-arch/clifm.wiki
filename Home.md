@@ -41,7 +41,7 @@
     - [Colors](https://github.com/leo-arch/clifm/wiki/Customization#colors)
     - [Keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings)
     - [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases)
-    - Profile and prompt commands
+    - [Profile and prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands)
   - [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration)
   - Wildcards and REGEX
   - Multiple instances
