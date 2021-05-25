@@ -33,10 +33,8 @@
     - [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files)
 
 - [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
-  - Wildcards and REGEX
-  - Multiple instances
-  - Stealth mode
-  - [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters)
+  - [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)
+  - [Files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)
   - [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk)
   - [Customization](https://github.com/leo-arch/clifm/wiki/Customization)
     - [Prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt)
@@ -45,13 +43,15 @@
     - Aliases
     - Profile and prompt commands
   - [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration)
-  - [Files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)
+  - Wildcards and REGEX
+  - Multiple instances
+  - Stealth mode
+  - [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters)
   - CD on quit
   - File picker
   - [Standard input](https://github.com/leo-arch/clifm/wiki/Advanced#standard-input)
   - Bulk rename
   - Archiving
-  - [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)
   - Shell completers
 
 - Developers
