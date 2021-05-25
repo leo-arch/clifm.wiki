@@ -26,8 +26,8 @@
     - [Jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)
     - [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)
     - [Actions](https://github.com/leo-arch/clifm/wiki/Specifics#actions)
-    - Workspaces
-    - Profiles
+    - [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces)
+    - [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles)
     - [Expansions and completions](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions)
     - [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment)
     - [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files)
