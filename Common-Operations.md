@@ -285,7 +285,7 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 | `md mydir` | Create a new directory named _mydir_ |
 | `/etc` | Change directory to _/etc_ |
 | `5` | Change to a directory in the current directory by ELN (say 5). **TIP**: Press <kbd>TAB</kbd> to make sure 5 is the directory you want |
-| `j xproj` | Jump to _~/media/data/docs/work/mike/xproject_. NOTE: This depends however on the database ranking. For more accuracy: `j mike xproj` |
+| `j xproj` | [Jump](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) to _~/media/data/docs/work/mike/xproject_. NOTE: This depends however on the database ranking. For more accuracy: `j mike xproj` |
 | `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | Go back to the directory you came from. **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go back to the first directory |
 | <kbd>Alt-l</kbd> | Change to detail/long view mode |
 | `p4` | Print the properties of the file whose ELN is 4 |
