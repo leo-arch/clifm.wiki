@@ -242,6 +242,34 @@ Each workspace path is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/.last`
 
 When switching to a new, empty workspace, the current working directory is used as the new workspace path.
 
+---
+
 ## Profiles
 
+A profile is an independent and isolated set of settings for CliFM. Though by default all new profiles are created with the default settings, each profile may have its own color color scheme (useful to clearly distinguish among profiles), its own command and directory history, files and interface settings, and so on.
 
+There is no limit for the number of existent profiles.
+
+Profile data is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE`.
+
+### Creating profiles
+
+To create a new profile you can start CliFM with the `-P`, `--profile` option, specifying the profile name (for instance: `clifm -P new_profile`), or using the `pf` command as follows:
+
+`pf add new_profile`
+
+### Switching profiles
+
+To switch between profiles while running CliFM, issue this command:
+
+`pf set my_profile`
+
+You can also use <kbd>Ctrl-Atl-o</kbd> and <kbd>Ctrl-Atl-p</kbd> to switch to the previous and next profile respectively.
+
+### Deleting a profile
+
+To delete a profile, use, again, the `pf` command:
+
+`pf del my_profile`
+
+**NOTE**: TAB completion is available for profile names.
