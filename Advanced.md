@@ -283,3 +283,31 @@ There is however one drawback: Since no file is read, all those features dependi
 To start CliFM in stealth mode use the `-S`, `--stealth-mode` command line option.
 
 An uppercase `s` (by default bold blue) at the left of the prompt indicates that you are running in stealth mode.
+
+---
+
+## CD on quit
+
+This shell function allows your shell to cd into the last directory visited by CliFM to keep directories in sync. The general procedure is quite simple: run CliFM and, after exit, read the .last file and cd into the path specified there.
+
+1) Customize the below function (you can find it in `/usr/share/clifm/functions/cd_on_quit.sh`) as you need and add copy it or source it from your shell configuration file (e.g., .bashrc, .zshrc, etc):
+
+```sh
+export /usr/share/clifm/functions/cd_on_quit.sh
+```
+
+2) Restart your shell (for changes to take effect)
+3) Run CliFM using the name of the function below instead of the usual `clifm`: `c [OPTIONS] [PATH]`
+
+```sh
+c() {
+	clifm "--cd-on-quit" "$@"
+	dir="$(grep "^\*" "${XDG_CONFIG_HOME:=${HOME}/.config}/clifm/.last" 2>/dev/null | cut -d':' -f2)";
+	if [ -d "$dir" ]; then
+		cd -- "$dir" || return 1
+	else
+		printf "No directory specified\n" >&2
+	fi
+}
+```
+
