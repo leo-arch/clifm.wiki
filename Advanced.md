@@ -236,3 +236,21 @@ clifm < list.txt
 ```
 
 All operations performed on these symbolic links (provided the current working directory is the temporary directory where all these files are stored) will be performed on the target files and NOT on the symbolic links themselves.
+
+---
+
+## Wildcards and REGEX
+
+Wildcards and regular expressions are understood by all CliFM internal commands, though they are mostly useful for searching and selecting files.
+
+You can certainly do something like this:
+
+`cd Do*`
+
+to access a directory called `Documents`.
+
+**NOTE**: If more than one file matches your glob expression, the first one will be used. A better (more secure) alternative in this case would be to use [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions)
+
+However, the true power of glob and regular expressions is manifested in the [search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) and [selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) functions. For example:
+
+`/png` or `/*.png` or `/png.*` to list all files in the current directory ending with ".png"
