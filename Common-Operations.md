@@ -59,13 +59,13 @@ For both filenames and ELN's **TAB completion** is available. The procedure is a
 
 **NOTES**
 
-**\*** Only provided that `/some/deep/directory` has been already visited and is in the jump database. See the [jump]() section for more information.
+**\*** Only provided that `/some/deep/directory` has been already visited and is in the jump database. See the [jump](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) section for more information.
 
 **\*\*** Fastback function: Each dot (.) after the first two dots means one more directory to go up. Thus, to go up four directories at once enter 5 dots: `.....`
 
-**\*\*\*** Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks]() section.
+**\*\*\*** Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) section.
 
-**\*\*\*\*** A directory should be pinned. See the [pin a directory]() section.
+**\*\*\*\*** A directory should be already pinned.
 
 ## File Operations
 
@@ -103,7 +103,7 @@ For both filenames and ELN's **TAB completion** is available. The procedure is a
 | Bookmark last selected file | | <kbd>Ctrl-Alt-b</kbd> |
 
 **NOTES**
-**\*** Files will be opened using the application associated to either the file extension or its MIME filetype. `Lira`, CliFM built-in resource opener, is responsible of storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener]() section.
+**\*** Files will be opened using the application associated to either the file extension or its MIME filetype. `Lira`, CliFM built-in resource opener, is responsible of storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section.
 
 
 ## Selection
