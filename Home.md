@@ -40,7 +40,7 @@
     - [Prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt)
     - [Colors](https://github.com/leo-arch/clifm/wiki/Customization#colors)
     - [Keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings)
-    - Aliases
+    - [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases)
     - Profile and prompt commands
   - [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration)
   - Wildcards and REGEX
