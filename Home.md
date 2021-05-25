@@ -37,7 +37,7 @@
   - Multiple instances
   - Stealth mode
   - [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters)
-  - [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/_edit#icons-smirk)
+  - [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk)
   - [Customization](https://github.com/leo-arch/clifm/wiki/Customization)
     - [Prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt)
     - [Colors](https://github.com/leo-arch/clifm/wiki/Customization#colors)
