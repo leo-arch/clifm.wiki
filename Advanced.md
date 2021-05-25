@@ -103,6 +103,8 @@ Plugins can also communicate with CliFM by just editing or modifying CliFM files
 
 ### BFG - CliFM's file previewer
 
+_If we have a ranger, and a rifle, and a pistol, why not a BFG?_
+
 The `fzfnav` plugin uses `FZF` to navigate the filesystem and `BFG` (a script -similar to Ranger's `scope.sh`- located in the plugins directory) to show previews. Filetype and file extensions associations are defined in `fzfnav.sh` itself and then passed to `BFG`. Of course, you can easily edit `fzfnav.sh` to set your preferred previewing applications.
 
 Unlike Ranger's scope, `BFG` does not need to check available previewing applications for each highlighted/selected file, since previewing applications are checked only once when `fzfnav` is invoked; then, the list of applications is passed to `BFG`, so that it already knows what to use for each filetype case.
