@@ -186,3 +186,41 @@ CliFM provides four customizable keybindings for custom plugins. The procedure f
 **2)** Link `pluginx` (where `x` is the plugin number `[1-4]`) to your plugin using the `actions edit` command. For example: `plugin1=myplugin.sh`
 
 **3)** Set a keybinding for `pluginx` using the `kb edit` command. For example: `plugin1:\M-7`
+
+---
+
+## Aliases
+
+Aliases are another way of customization, though this time we are customizing, not interface, graphical elements, but commands. Much like in traditional shells, CliFM allow you to set aliases for any command, be it internal or external.
+
+To list available aliases just run `aliases`.
+
+To create a new alias, just add it to the configuration file as follows:
+
+1) Open the configuration file, either by entering `edit` or by pressing <kbd>F10</kbd>.
+
+2) Add the new alias using this syntax:
+
+`alias myalias='command arguments'`
+
+or, to alias a file or directory name:
+
+`alias myalias='/path/to/file'`
+
+After saving the file (CliFM automatically updates aliases and settings), you can run your alias as any other command. For example:
+
+`cd myalias` (or just `myalias`)
+
+or
+
+`myalias some_extra_argument`
+
+Bear in mind that when adding arguments to an alias they will be appended to the aliased command.
+
+A nice and neat way of using aliases is aliasing those directories or files you use the most, ideally, using a one character alias:
+
+`alias a='/my/very/important/directory'`
+
+Afterwards, access your top directory by just entering the corresponding alias, in this case, `a`
+
+**NOTE**: When creating aliases always make sure it won't conflict with other commands. Since aliases are evaluated before command names as such, aliases has priority over them. If you set an alias named `c`, you won't be able to use the `c` command.
