@@ -49,73 +49,87 @@ or, using now command substitution:
 
 `$(whoami)@$(hostname) $(pwd)> `
 
+### Prompt notifications
+
 A bold red 'R' at the left of the prompt reminds the user that the program is running as root. A bold green asterisk indicates that there are elements in the Selection Box. In the same way, a yellow 'T' means that there are currently files in the trash can, just as a bold blue 'S' means that the program is running in stealth mode. Finally, CliFM makes use of three kind of messages: errors (a red 'E' at the left of the prompt), warnings (a yellow 'W'), and simple notices (a green 'N').
 
 ---
 
 ## Colors
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/colors.png"></p>
+<h4 align="center">Default colors used by CliFM</h4>
+<br />
 
-Colors are specified using the same format used by **dircolors**(1) and the `LS_COLORS` environment variable, namely, a colon separated list of
-codes with this general format: `filetype=color`. This is the list of filetype codes:
+Colors are specified using the same format used by **dircolors**(1) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `filetype=color`. This is the list of filetype codes:
 
 | Code | Reference |
 | --- | --- |
-| `di`  | directory |
-| `ed` | empty directory |
-| `nd` | directory with no read permission |
-| `ne` | empty directory with no read permission |
-| `fi` | regular file |
-| `ef` | empty regular file |
-| `nf` | file with no access permission |
-| `ln` | symlink |
-| `mh` | multi-hardlink file |
-| `or` | orphaned or broken symlink |
-| `bd` | block device |
-| `cd` | character device |
+| `di`  | Directory |
+| `ed` | Empty directory |
+| `nd` | Directory with no read permission |
+| `ne` | Empty directory with no read permission |
+| `fi` | Regular file |
+| `ef` | Empty regular file |
+| `nf` | File with no access permission |
+| `ln` | Symlink |
+| `mh` | Multi-hardlink file |
+| `or` | Orphaned or broken symlink |
+| `bd` | Block device |
+| `cd` | Character device |
 | `pi` | FIFO, pipe |
-| `so` | socket |
+| `so` | Socket |
 | `su` | SUID file |
 | `sg` | SGID file |
-| `tw` | sticky and other writable directory |
-| `st` | sticky and not other writable directory |
-| `ow` | other writable directory |
-| `ex` | executable file |
-| `ee` | empty executable file |
-| `ca` | file with capabilities |
-| `no` | unknown filetype |
-| `uf` | unaccessible files (**fstatat**(3) error) |
+| `tw` | Sticky and other writable directory |
+| `st` | Sticky and not other writable directory |
+| `ow` | Other writable directory |
+| `ex` | Executable file |
+| `ee` | Empty executable file |
+| `ca` | File with capabilities |
+| `no` | Unknown filetype |
+| `uf` | Unaccessible files (**fstatat**(3) error) |
 
-The following codes are used for different elements in the CliFM interface:
+The following codes are used for different elements of CliFM's interface:
 
 | Code | Reference |
 | --- | --- |
-| `bm` | bookmarked directory in the bookmarks screen |
+| `bm` | Bookmarked directory in the bookmarks screen |
 | `el` | ELN color |
-| `mi` | misc indicators color (disk usage, sort method, bulk rename) |
-| `tx` | command line text color |
-| `df` | default color |
-| `dc` | files counter color |
-| `wc` | welcome message color |
-| `dh` | directory history index color |
-| `dl` | dividing line color |
-| `li` | selected files indicator color |
-| `ti` | trash indicator color |
-| `em` | error message indicator color |
-| `wm` | warning message indicator  color |
-| `nm` | notice message indicator color |
-| `si` | stealth mode indicator color |
+| `mi` | Miscellaneous indicators color (disk usage, sort method, bulk rename) |
+| `tx` | Command line text color |
+| `df` | Default color |
+| `dc` | Files counter color |
+| `wc` | Welcome message color |
+| `dh` | Directory history index color |
+| `dl` | Dividing line color |
+| `li` | Selected files indicator color |
+| `ti` | Trash indicator color |
+| `em` | Error message indicator color |
+| `wm` | Warning message indicator  color |
+| `nm` | Notice message indicator color |
+| `si` | Stealth mode indicator color |
 
-Color codes are just traditional ANSI color codes less the escape character and the final 'm'. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file: `di=01;34`. If you want ELN's to be red, add this code to the `InterfaceColors` line: `el=00;31`
+Color codes are just traditional ANSI color codes less the escape character and the final 'm'. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file: `di=01;34`. If you want ELN's to be red, add this code to the `InterfaceColors` line:
 
-Color codes can be used for file extensions as well using this format: `*.ext=color`. For example, to print C source files in bold green, add this to the `ExtColors` line in the corresponding color scheme file: `*.c=01;32`
+`el=00;31`
 
-Though by default CliFM uses only 8 colors, you can use 256 and RGB colors as well. Example: `fi=04;38;2;245;76;00;48;2;00;00;255` will print regular files underlined and using a bold orange RGB color on a blue background. In this case, just make sure to use a terminal emulator supporting RGB colors. To test your terminal color capabilities use the `colors.sh` script (in the plugins directory).
+Color codes can be used for file extensions as well using this format: `*.ext=color`. For example, to print C source files in bold green, add this to the `ExtColors` line in the corresponding color scheme file:
 
-Filetype and file extension colors, just as interface colors, are specified by the current color scheme and can be modified as you wish (see the [cs]() command).
+`*.c=01;32`
+
+Though by default CliFM uses only 8 colors, you can use 256 and RGB colors as well. For example:
+
+`fi=04;38;2;245;76;00;48;2;00;00;255`
+
+will print regular files underlined and using a bold orange RGB color on a blue background. In this case, just make sure to use a terminal emulator supporting RGB colors. To test your terminal color capabilities use the `colors.sh` script (in the plugins directory).
+
+Filetype and file extension colors, just as interface colors, are specified by the current color scheme and can be modified as you wish (see the `cs` command in the [commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary) section).
 
 To see a colored list of the currently used file color codes run `cc` or `colors` in CliFM.
 
 By default, CliFM ships only one color scheme, but more are provided by [clifm-colors](https://github.com/leo-arch/clifm-colors). For Archlinux users, the package is available in the [AUR](https://aur.archlinux.org/packages/clifm-colors-git).
+
+![colors](https://github.com/leo-arch/clifm/blob/master/images/colors.gif)
 
 ---
 
