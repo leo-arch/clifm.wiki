@@ -255,4 +255,4 @@ However, the true power of glob and regular expressions is manifested by the [se
 
 `/png` or `/*.png` or `/png.*` to list all files in the current directory ending with ".png"
 
-`s .*\.[ch]` to select all C source (.c) and header files (.h) in the current directory.
+`s .*\.[ch]` to select all C source (.c) and header (.h) files in the current directory.
