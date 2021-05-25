@@ -9,26 +9,26 @@ Plugins are just POSIX scripts or programs (written in any language) able to add
 
 | Plugin | Default action name | Dependencies |
 | --- | --- | --- | 
-| clip.sh | clip | xclip |
-| colors.sh | | |
-| dragondrop.sh | dragon | dragon or dragon-drag-and-drop |
-| finder.sh | * | fzf or rofi |
-| git_status.sh | | git |
-| fzfdesel.sh | ** | fzf |
-| fzfhist.sh | h | fzf |
-| fzfnav.sh | - | fzf |
-| fzfsel.sh | * | fzf |
-| ihelp.sh | ih | fzf or rofi |
-| img_viewer.sh | i | sxiv, feh or lsix |
-| jumper.sh | ++ | fzf or rofi |
-| kbgen | kbgen | |
-| mime_list.sh | ml | |
-| music_player.sh | music | mplayer |
-| pdf_viewer.sh | ptot | pdftotext |
-| rgfind.sh | // | fzf and ripgrep |
-| update.sh | update | |
-| vid_viewer.sh | vid | ffmpegthumbnailer |
-| wallpapper_setter.sh | wall | feh, xloadimage or hsetroot |
+| [clip.sh](https://github.com/leo-arch/clifm/tree/master/plugins/clip.sh) | `clip` | xclip |
+| [colors.sh](https://github.com/leo-arch/clifm/tree/master/plugins/colors.sh) | | |
+| [dragondrop.sh](https://github.com/leo-arch/clifm/tree/master/plugins/dragondrop.sh) | `dragon` | [dragon](https://github.com/mwh/dragon) or dragon-drag-and-drop |
+| [finder.sh](https://github.com/leo-arch/clifm/tree/master/plugins/finder.sh) | `*` | [fzf](https://github.com/junegunn/fzf) or rofi |
+| [git_status.sh](https://github.com/leo-arch/clifm/tree/master/plugins/git_status.sh) | | git |
+| [fzfdesel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfdesel.sh) | `**` | [fzf](https://github.com/junegunn/fzf) |
+| [fzfhist.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfhist.sh) | `h` | [fzf](https://github.com/junegunn/fzf) |
+| [fzfnav.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfnav.sh) | `-` | [fzf](https://github.com/junegunn/fzf) |
+| [fzfsel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfsel.sh) | `*` | [fzf](https://github.com/junegunn/fzf) |
+| [ihelp.sh](https://github.com/leo-arch/clifm/tree/master/plugins/ihelp.sh) | `ih` | [fzf](https://github.com/junegunn/fzf) or rofi |
+| [img_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/img_viewer.sh) | `i` | [sxiv](https://github.com/muennich/sxiv), feh or [lsix](https://github.com/hackerb9/lsix) |
+| [jumper.sh](https://github.com/leo-arch/clifm/tree/master/plugins/jumper.sh) | `++` | [fzf](https://github.com/junegunn/fzf) or rofi |
+| [kbgen](https://github.com/leo-arch/clifm/tree/master/plugins/kbgen.c) | `kbgen` | |
+| [mime_list.sh](https://github.com/leo-arch/clifm/tree/master/plugins/mime_list.sh) | `ml` | |
+| [music_player.sh](https://github.com/leo-arch/clifm/tree/master/plugins/music_player.sh) | `music` | mplayer |
+| [pdf_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/pdf_viewer.sh) | `ptot` | [pdftotext](https://github.com/jalan/pdftotext) |
+| [rgfind.sh](https://github.com/leo-arch/clifm/tree/master/plugins/rgfind.sh) | `//` | [fzf](https://github.com/junegunn/fzf) and [ripgrep](https://github.com/BurntSushi/ripgrep) |
+| [update.sh](https://github.com/leo-arch/clifm/tree/master/plugins/update.sh) | `update` | |
+| [vid_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/vid_viewer.sh) | `vid` | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
+| [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | feh, xloadimage or hsetroot |
 
 To list available plugins and associated action names just run the `actions` command.
 
