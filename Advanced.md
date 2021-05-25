@@ -125,7 +125,7 @@ However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pisto
 | DjVu | djvulibre or djvutxt |
 | Postscript | ghostscript |
 | videos | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
-| audio | ffmpeg, mplayer or mpv |
+| audio | ffmpeg, mplayer or [mpv](https://github.com/mpv-player/mpv) |
 | web | w3m, linx, elinks or [pandoc](https://github.com/jgm/pandoc) |
 | markdown | [glow](https://github.com/charmbracelet/glow) |
 | highlight | [bat](https://github.com/sharkdp/bat), highlight or pygmentize |
