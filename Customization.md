@@ -224,3 +224,19 @@ A nice and neat way of using aliases is aliasing those directories or files you 
 Afterwards, access your top directory by just entering the corresponding alias, in this case, `a`
 
 **NOTE**: When creating aliases always make sure it won't conflict with other commands. Since aliases are evaluated before command names as such, aliases has priority over them. If you set an alias named `c`, you won't be able to use the `c` command.
+
+## Profile and prompt commands
+
+CliFM allows you to automatically run shell commands in two different ways:
+
+1) Via profile commands (in which case commands will be executed at startup, even before listing files):
+
+Open the profile file (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`) and add there whatever shell command you want, for example:
+
+`echo "This is a profile command"`
+
+2) Via prompt commands (unlike profile commands, they will executed immediately before each new prompt):
+
+Open the main configuration file (`edit` or <kbd>F10</kbd>) and add your command to the **PROMPT COMMANDS** section.
+
+A nice example of the usage of prompt commands is provided by the [git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration) procedure.
