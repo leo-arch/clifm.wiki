@@ -7,32 +7,36 @@
 
 Plugins are just POSIX scripts or programs (written in any language) able to add, extend or improve CliFM functionalities. Plugins are found in `/usr/share/clifm/plugins` and `$XDG_CONFIG_HOME/clifm/plugins`, though CliFM will only read from the latter directory.
 
-| Plugin | Default action name | Dependencies |
-| --- | --- | --- | 
-| [clip.sh](https://github.com/leo-arch/clifm/tree/master/plugins/clip.sh) | `clip` | xclip |
-| [colors.sh](https://github.com/leo-arch/clifm/tree/master/plugins/colors.sh) | | |
-| [dragondrop.sh](https://github.com/leo-arch/clifm/tree/master/plugins/dragondrop.sh) | `dragon` | [dragon](https://github.com/mwh/dragon) or dragon-drag-and-drop |
-| [finder.sh](https://github.com/leo-arch/clifm/tree/master/plugins/finder.sh) | `*` | [fzf](https://github.com/junegunn/fzf) or rofi |
-| [git_status.sh](https://github.com/leo-arch/clifm/tree/master/plugins/git_status.sh) | | git |
-| [fzfdesel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfdesel.sh) | `**` | [fzf](https://github.com/junegunn/fzf) |
-| [fzfhist.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfhist.sh) | `h` | [fzf](https://github.com/junegunn/fzf) |
-| [fzfnav.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfnav.sh) | `-` | [fzf](https://github.com/junegunn/fzf) |
-| [fzfsel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfsel.sh) | `*` | [fzf](https://github.com/junegunn/fzf) |
-| [ihelp.sh](https://github.com/leo-arch/clifm/tree/master/plugins/ihelp.sh) | `ih` | [fzf](https://github.com/junegunn/fzf) or rofi |
-| [img_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/img_viewer.sh) | `i` | [sxiv](https://github.com/muennich/sxiv), feh or [lsix](https://github.com/hackerb9/lsix) |
-| [jumper.sh](https://github.com/leo-arch/clifm/tree/master/plugins/jumper.sh) | `++` | [fzf](https://github.com/junegunn/fzf) or rofi |
-| [kbgen](https://github.com/leo-arch/clifm/tree/master/plugins/kbgen.c) | `kbgen` | |
-| [mime_list.sh](https://github.com/leo-arch/clifm/tree/master/plugins/mime_list.sh) | `ml` | |
-| [music_player.sh](https://github.com/leo-arch/clifm/tree/master/plugins/music_player.sh) | `music` | mplayer |
-| [pdf_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/pdf_viewer.sh) | `ptot` | [pdftotext](https://github.com/jalan/pdftotext) |
-| [rgfind.sh](https://github.com/leo-arch/clifm/tree/master/plugins/rgfind.sh) | `//` | [fzf](https://github.com/junegunn/fzf) and [ripgrep](https://github.com/BurntSushi/ripgrep) |
-| [update.sh](https://github.com/leo-arch/clifm/tree/master/plugins/update.sh) | `update` | |
-| [vid_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/vid_viewer.sh) | `vid` | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
-| [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | feh, xloadimage or hsetroot |
+| Plugin | Default action name | Brief description | Dependencies |
+| --- | --- | --- | --- |
+| [clip.sh](https://github.com/leo-arch/clifm/tree/master/plugins/clip.sh) | `clip` | Send get files from the primary clipboard | xclip |
+| [colors.sh](https://github.com/leo-arch/clifm/tree/master/plugins/colors.sh) | | Check your terminal color capabilities | |
+| [dragondrop.sh](https://github.com/leo-arch/clifm/tree/master/plugins/dragondrop.sh) | `dragon` | Drag and drop files | [dragon](https://github.com/mwh/dragon) or dragon-drag-and-drop |
+| [finder.sh](https://github.com/leo-arch/clifm/tree/master/plugins/finder.sh) | `*` | Fuzzy files finder | [fzf](https://github.com/junegunn/fzf) or rofi |
+| [git_status.sh](https://github.com/leo-arch/clifm/tree/master/plugins/git_status.sh) | | Print current git repository status | git |
+| [fzfdesel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfdesel.sh) | `**` | Deselect selected files | [fzf](https://github.com/junegunn/fzf) |
+| [fzfhist.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfhist.sh) | `h` | Fuzzy command history navigation | [fzf](https://github.com/junegunn/fzf) |
+| [fzfnav.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfnav.sh) | `-` | Navigate the filesystem (with files preview capability) | [fzf](https://github.com/junegunn/fzf) |
+| [fzfsel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfsel.sh) | `*` | Fuzzy select files | [fzf](https://github.com/junegunn/fzf) |
+| [ihelp.sh](https://github.com/leo-arch/clifm/tree/master/plugins/ihelp.sh) | `ih` | Interactive manpage navigation | [fzf](https://github.com/junegunn/fzf) or rofi |
+| [img_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/img_viewer.sh) | `i` | View images as thumbnails | [sxiv](https://github.com/muennich/sxiv), feh or [lsix](https://github.com/hackerb9/lsix) |
+| [jumper.sh](https://github.com/leo-arch/clifm/tree/master/plugins/jumper.sh) | `++` | Fuzzy directory jumper | [fzf](https://github.com/junegunn/fzf) or rofi |
+| [kbgen](https://github.com/leo-arch/clifm/tree/master/plugins/kbgen.c)* | `kbgen` | Generate escape sequences for keyboard presses to customize CliFM keybindings | |
+| [mime_list.sh](https://github.com/leo-arch/clifm/tree/master/plugins/mime_list.sh) | `ml` | List files by MIME type | |
+| [music_player.sh](https://github.com/leo-arch/clifm/tree/master/plugins/music_player.sh) | `music` | Reproduce music playlists | mplayer |
+| [pdf_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/pdf_viewer.sh) | `ptot` | View PDF files as text | [pdftotext](https://github.com/jalan/pdftotext) |
+| [rgfind.sh](https://github.com/leo-arch/clifm/tree/master/plugins/rgfind.sh) | `//` | Recusivelly search files by content | [fzf](https://github.com/junegunn/fzf) and [ripgrep](https://github.com/BurntSushi/ripgrep) |
+| [update.sh](https://github.com/leo-arch/clifm/tree/master/plugins/update.sh) | `update` | Check for CliFM updates | |
+| [vid_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/vid_viewer.sh) | `vid` | View video thumbnails | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
+| [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | Set image as wallpaper | feh, xloadimage or hsetroot |
+
+**\*** The `kbgen` plugin is a C program, and as such needs to be compiled first. Go to the plugins directory and compile as follows: `gcc -o kbgen kbgen.c`. This will produce the `kbgen` binary file necessary to run the plugin.
+<br />
 
 To list available plugins and associated action names just run the `actions` command.
 
-The `fzfnav` plugin implements a files preview functionality. For more information see the [files preview]() section
+The `fzfnav` plugin implements a files preview functionality. For more information see the [files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) section
+<br />
 
 ### Keybindings for plugins
 
@@ -53,10 +57,11 @@ plugin1:\M-7
 ```
 
 In this way, <kbd>Alt-7</kbd> will now execute `myplugin.sh`.
+<br />
 
 ### Writing plugins
 
-Though the above plugins are provided at installation time, you can write your owns as you like, with any language you like, and for whatever goal you want. Writing plugins is generally quite easy; but your mileage may vary depending on what you are trying to achieve. A good place to start is examining the provided plugins and reading the `actions` command description, just as the [ENVIRONMENT](https://github.com/leo-arch/clifm/wiki/Specifics#environment) and [FILES](https://github.com/leo-arch/clifm/wiki/Specifics#files) sections.
+Though the above plugins are provided at installation time, you can write your owns as you like, with any language you like, and for whatever goal you want. Writing plugins is generally quite easy; but your mileage may vary depending on what you are trying to achieve. A good place to start is examining the provided [plugins](https://github.com/leo-arch/clifm/tree/master/plugins) and reading the `actions` command description, just as the [ENVIRONMENT](https://github.com/leo-arch/clifm/wiki/Specifics#environment) and [FILES](https://github.com/leo-arch/clifm/wiki/Specifics#files) sections.
 
 **NOTE**: If you want to send a pull request with some of your plugins, make sure it is free of errors and warnings (running `shellcheck`) and 100% POSIX compliant. Portability matters.
 
