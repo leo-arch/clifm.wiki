@@ -45,7 +45,7 @@
   - [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration)
   - [Wildcards and REGEX](https://github.com/leo-arch/clifm/wiki/Advanced#wildcards-and-regex)
   - [Multiple instances](https://github.com/leo-arch/clifm/wiki/Advanced#multiple-instances)
-  - Stealth mode
+  - [Stealth mode](https://github.com/leo-arch/clifm/wiki/Advanced#stealth-mode)
   - [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters)
   - CD on quit
   - File picker
