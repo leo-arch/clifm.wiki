@@ -251,6 +251,8 @@ to access a directory called `Documents`.
 
 **NOTE**: If more than one file matches your glob expression, the first one will be used. A better (more secure) alternative in this case would be to use [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions)
 
-However, the true power of glob and regular expressions is manifested in the [search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) and [selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) functions. For example:
+However, the true power of glob and regular expressions is manifested by the [search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) and [selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) functions. For example:
 
 `/png` or `/*.png` or `/png.*` to list all files in the current directory ending with ".png"
+
+`s .*\.[ch]` to select all C source (.c) and header files (.h) in the current directory.
