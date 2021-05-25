@@ -6,7 +6,7 @@ The expression `ELN` is crucial for CliFM. It stands for `Entry List Number` and
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons2.png" /></p>
 
-we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its filename or its ELN:
+we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its filename or its ELN: `Documents` or just `5`
 
 Entering `Documents` is thus equivalent to entering just `5`: both will `cd` into the `Documents` directory.
 
@@ -31,31 +31,31 @@ or, using now a shell, external command:
 ### Completions
 For both filenames and ELN's **TAB completion** is available. The procedure is as straightforward as well known:
 
-`5 -> TAB -> Documents`
+`5` -> <kbd>TAB</kbd> -> `Documents`
 
-`Doc -> TAB -> Documents`
+`Doc` -> <kbd>TAB</kbd> -> `Documents`
 
 ## Navigation
 | Action | Command | Keybinding
 |---|---|---|
-| Create FILE(s) | CMD FILE(s) (ex: touch FILE(s)) | | 
-| Create DIR(s) | md DIR(s) | |
-| Change directory to DIR | DIR | |
-| Change to HOME | cd | <kbd>Alt-e</kbd> / <kbd>Home</kbd> |
-| Change to / | / | <kbd>Alt-r</kbd> |
-| Go back | b | <kbd>Shift-Left</kbd> / <kbd>Alt-j</kbd> |
-| Go forward | f | <kbd>Shift-Right</kbd> / <kbd>Alt-k</kbd> | 
-| Switch workspaces | ws[1-8] | <kbd>Alt-[1-4]</kbd> |
-| Reprint files in current directory | rf | <kbd>Ctrl-r</kbd> |
-| Go to parent directory | .. | <kbd>Shift-up</kbd> / <kbd>Alt-u</kbd> |
-| Jump to /some/deep/directory* | j so dir |
-| Go up 2 directories** | ... | |
-| Bookmarks*** | bm | <kbd>Alt-b</kbd> |
-| Change to pinned directory**** | , | |
-| Change to mountpoint | mp | <kbd>Alt-m</kbd> |
+| Create FILE(s) | `CMD FILE(s)` (ex: touch FILE(s)) | | 
+| Create DIR(s) | `md DIR(s)` | |
+| Change directory to DIR | `DIR` | |
+| Change to HOME | `cd` | <kbd>Alt-e</kbd> / <kbd>Home</kbd> |
+| Change to / | `/` | <kbd>Alt-r</kbd> |
+| Go back | `b` | <kbd>Shift-Left</kbd> / <kbd>Alt-j</kbd> |
+| Go forward | `f` | <kbd>Shift-Right</kbd> / <kbd>Alt-k</kbd> | 
+| Switch workspaces | `ws[1-8]` | <kbd>Alt-[1-4]</kbd> |
+| Reprint files in current directory | `rf` | <kbd>Ctrl-r</kbd> |
+| Go to parent directory | `..` | <kbd>Shift-up</kbd> / <kbd>Alt-u</kbd> |
+| Jump to /some/deep/directory* | `j so dir` |
+| Go up 2 directories** | `...` | |
+| Bookmarks*** | `bm` | <kbd>Alt-b</kbd> |
+| Change to pinned directory**** | `,` | |
+| Change to mountpoint | `mp` | <kbd>Alt-m</kbd> |
 | Change to last visited directory | | <kbd>Ctrl-Alt-j</kbd> |
 | Change to first visited directory | | <kbd>Ctrl-Alt-k</kbd> |
-| Print directory history | bh, fh | <kbd>Alt-h</kbd> |
+| Print directory history | `bh`, `fh` | <kbd>Alt-h</kbd> |
 
 **NOTES**
 
@@ -71,34 +71,34 @@ For both filenames and ELN's **TAB completion** is available. The procedure is a
 
 | Operation | Command | Keybinding
 | --- | --- | --- |
-| Create FILE(s) | n FILE(s) | |
-| Open FILE* | FILE | |
-| Copy FILE1 to FILE2 | c FILE1 FILE2 | |
-| Move FILE2 to FILE2 | m FILE1 FILE2 | |
-| Delete FILE | r FILE | |
-| Rename FILE1 into FILE2 | m FILE1 FILE2 | |
-| Trash FILE(s) | t FILE(s) | |
-| List trashed files | t | |
-| Restore (undelete) trashed files | u |  <kbd>Ctrl-Alt-u</kbd> |
-| Empty the trash can | t clear | |
-| Remove FILE from trash | t del | |
-| Archive/compress FILE(s) | ac FILE(s) | |
-| Dearchive/decompress FILE | ad FILE | |
-| Bulk rename FILE(s) | br FILE(s) | |
-| Toggle executable bit from FILE(s) | te FILE(s) | |
-| Export FILE(s) | exp FILE(s) | |
-| Select FILE(s) | s FILE(s) | |
-| Select all files in the current directory | s * .* | <kbd>Alt-a</kbd> |
-| Deselect all selected files | ds * | <kbd>Alt-d</kbd> |
-| Copy selected files into current directory | c sel | |
-| Copy selected files into DIR | c sel DIR | <kbd>Ctrl-Atl-v</kbd> | 
-| Move selected files into current directory | m sel | <kbd>Ctrl-Alt-n</kbd> |
-| Move selected files into DIR | m sel DIR | |
-| Remove selected files | r sel | <kbd>Ctrl-Alt-d</kbd> |
-| Trash selected files | t sel | <kbd>Ctrl-Alt-t</kbd> | 
-| Bulk rename selected files | br sel | <kbd>Ctrl-Alt-r</kbd> |
-| Export selected files | exp sel | <kbd>Ctrl-Alt-e</kbd> |
-| Archive selected files | ac sel | <kbd>Ctrl-Alt-a</kbd> |
+| Create FILE(s) | `n FILE(s)` | |
+| Open FILE* | `FILE` | |
+| Copy FILE1 to FILE2 | `c FILE1 FILE2` | |
+| Move FILE2 to FILE2 | `m FILE1 FILE2` | |
+| Delete FILE(s) | `r FILE(s)` | |
+| Rename FILE1 into FILE2 | `m FILE1 FILE2` | |
+| Trash FILE(s) | `t FILE(s)` | |
+| List trashed files | `t` | |
+| Restore (undelete) trashed files | `u` |  <kbd>Ctrl-Alt-u</kbd> |
+| Empty the trash can | `t clear` | |
+| Remove FILE from trash | `t del` | |
+| Archive/compress FILE(s) | `ac FILE(s)` | |
+| Dearchive/decompress FILE | `ad FILE` | |
+| Bulk rename FILE(s) | `br FILE(s)` | |
+| Toggle executable bit from FILE(s) | `te FILE(s)` | |
+| Export FILE(s) | `exp FILE(s)` | |
+| Select FILE(s) | `s FILE(s)` | |
+| Select all files in the current directory | `s * .*` | <kbd>Alt-a</kbd> |
+| Deselect all selected files | `ds *` | <kbd>Alt-d</kbd> |
+| Copy selected files into current directory | `c sel` | |
+| Copy selected files into DIR | `c sel DIR` | <kbd>Ctrl-Atl-v</kbd> | 
+| Move selected files into current directory | `m sel` | <kbd>Ctrl-Alt-n</kbd> |
+| Move selected files into DIR | `m sel DIR` | |
+| Remove selected files | `r sel` | <kbd>Ctrl-Alt-d</kbd> |
+| Trash selected files | `t sel` | <kbd>Ctrl-Alt-t</kbd> | 
+| Bulk rename selected files | `br sel` | <kbd>Ctrl-Alt-r</kbd> |
+| Export selected files | `exp sel` | <kbd>Ctrl-Alt-e</kbd> |
+| Archive selected files | `ac sel` | <kbd>Ctrl-Alt-a</kbd> |
 | Open/change to last selected file | | <kbd>Ctrl-Alt-g</kbd> | |
 | Bookmark last selected file | | <kbd>Ctrl-Alt-b</kbd> |
 
