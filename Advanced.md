@@ -12,15 +12,15 @@ Plugins are just POSIX scripts or programs (written in any language) able to add
 | [clip.sh](https://github.com/leo-arch/clifm/tree/master/plugins/clip.sh) | `clip` | Send get files from the primary clipboard | xclip |
 | [colors.sh](https://github.com/leo-arch/clifm/tree/master/plugins/colors.sh) | | Check your terminal color capabilities | |
 | [dragondrop.sh](https://github.com/leo-arch/clifm/tree/master/plugins/dragondrop.sh) | `dragon` | Drag and drop files | [dragon](https://github.com/mwh/dragon) or dragon-drag-and-drop |
-| [finder.sh](https://github.com/leo-arch/clifm/tree/master/plugins/finder.sh) | `*` | Fuzzy files finder | [fzf](https://github.com/junegunn/fzf) or rofi |
+| [finder.sh](https://github.com/leo-arch/clifm/tree/master/plugins/finder.sh) | `*` | Fuzzy files finder | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
 | [git_status.sh](https://github.com/leo-arch/clifm/tree/master/plugins/git_status.sh) | | Print current git repository status | git |
 | [fzfdesel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfdesel.sh) | `**` | Deselect selected files | [fzf](https://github.com/junegunn/fzf) |
 | [fzfhist.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfhist.sh) | `h` | Fuzzy command history navigation | [fzf](https://github.com/junegunn/fzf) |
 | [fzfnav.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfnav.sh) | `-` | Navigate the filesystem (with files preview capability) | [fzf](https://github.com/junegunn/fzf) |
 | [fzfsel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfsel.sh) | `*` | Fuzzy select files | [fzf](https://github.com/junegunn/fzf) |
-| [ihelp.sh](https://github.com/leo-arch/clifm/tree/master/plugins/ihelp.sh) | `ih` | Interactive manpage navigation | [fzf](https://github.com/junegunn/fzf) or rofi |
+| [ihelp.sh](https://github.com/leo-arch/clifm/tree/master/plugins/ihelp.sh) | `ih` | Interactive manpage navigation | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi |
 | [img_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/img_viewer.sh) | `i` | View images as thumbnails | [sxiv](https://github.com/muennich/sxiv), feh or [lsix](https://github.com/hackerb9/lsix) |
-| [jumper.sh](https://github.com/leo-arch/clifm/tree/master/plugins/jumper.sh) | `++` | Fuzzy directory jumper | [fzf](https://github.com/junegunn/fzf) or rofi |
+| [jumper.sh](https://github.com/leo-arch/clifm/tree/master/plugins/jumper.sh) | `++` | Fuzzy directory jumper | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi |
 | [kbgen](https://github.com/leo-arch/clifm/tree/master/plugins/kbgen.c)* | `kbgen` | Generate escape sequences for keyboard presses to customize CliFM keybindings | |
 | [mime_list.sh](https://github.com/leo-arch/clifm/tree/master/plugins/mime_list.sh) | `ml` | List files by MIME type | |
 | [music_player.sh](https://github.com/leo-arch/clifm/tree/master/plugins/music_player.sh) | `music` | Reproduce music playlists | mplayer |
