@@ -284,13 +284,14 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 | `n myfile mydir/` | Create a new file named _myfile_ and a new directory named _mydir_. Since CliFM is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` or `nano myfile` |
 | `md mydir` | Create a new directory named _mydir_ |
 | `/etc` | Change directory to _/etc_ |
-| `5` | Change to a directory in the current directory by ELN (say 5). TIP: Press <kbd>TAB</kbd> to make sure 5 is the directory you want |
+| `5` | Change to a directory in the current directory by ELN (say 5). **TIP**: Press <kbd>TAB</kbd> to make sure 5 is the directory you want |
 | `j xproj` | Jump to _~/media/data/docs/work/mike/xproject_. NOTE: This depends however on the database ranking. For more accuracy: `j mike xproj` |
-| `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | Go back to the directory you came from. NOTE: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go back to the first directory |
+| `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | Go back to the directory you came from. **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go back to the first directory |
 | <kbd>Alt-l</kbd> | Change to detail/long view mode |
 | `p4` | Print the properties of the file whose ELN is 4 |
 | `rf` | Reprint the list of files in the current directory |
-| `s *.c :my_project/` | Select all c files in _my-project/_ |
+| `/png` / `/*.png` / `/.*png$` | Search files ending with .png in the current directory |
+| `s *.c :my_project/` | [Select](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) all c files in _my-project/_ |
 | `s 1-4 8 19-26` | Select multiple files in the current directory by ELN |
 | `sb` | List selected files |
 | `ds` | Deselect a few files |
@@ -298,15 +299,15 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 | `m sel` | Move selected files into the current directory |
 | `r sel` | Remove all selected files |
 | `myfile.txt` | Open _myfile.txt_ (with the default associated application) |
-| `12` | Open the file whose ELN is 12. TIP: Press <kbd>TAB</kbd> to make sure 12 is the file you want |
+| `12` | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> to make sure 12 is the file you want |
 | `o myfile.txt application` / `application myfile.txt` | Open _myfile.txt_ with _application_ |
-| `bm add mydir` | Bookmark _mydir/_ |
+| `bm add mydir` | [Bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) _mydir/_ |
 | `bm` / <kbd>Ctrl-b</kbd> | Open/Change to a bookmarked file |
 | `ws2` / <kbd>Alt-2</kbd> | Switch to workspace 2 |
 | `edit` / <kbd>F10</kbd> | View and/or edit the configuration file |
 | `pf set test` | Change to profile _test_ |
 | `hf on` / <kbd>Alt-.</kbd> | Show hidden files |
-| `actions` | List available actions/plugins |
-| `-` | Want file previews? NOTE: This runs the plugin `fzfnav.sh`. Take a look at the manpage for needed dependencies |
-| `icons on` | Want icons? NOTE: Recall to install `icons-in-terminal` before |
+| `actions` | List available actions/[plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) |
+| `-` | Want [file previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)? |
+| `icons on` | Want [icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk)? |
 | `q` | I'm tired, quit |
