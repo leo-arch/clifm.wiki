@@ -44,7 +44,7 @@
     - [Profile and prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands)
   - [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration)
   - [Wildcards and REGEX](https://github.com/leo-arch/clifm/wiki/Advanced#wildcards-and-regex)
-  - Multiple instances
+  - [Multiple instances](https://github.com/leo-arch/clifm/wiki/Advanced#multiple-instances)
   - Stealth mode
   - [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters)
   - CD on quit
