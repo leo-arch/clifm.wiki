@@ -352,3 +352,21 @@ p() {
 	fi
 }
 ```
+---
+
+## Bulk rename
+
+Let's suppose you have a bunch of files named like this:
+
+```
+abc1
+abc2
+abc3
+...
+```
+
+It is clear that renaming the files one by one with the shell `mv` command is not a great solution. This is where a bulk rename function comes in handy. To invoke this function in CliFM use the `br` command followed by the names of those files to be renamed. Wildcards and regular expressions are allowed. For example:
+
+`br abc*`
+
+Each filename to be renamed will copied into a text file and opened via the default associated application. Here you can modify each filename as you please. Once the file is saved and the editor is closed, CLiFM will ask you for confirmation: if you accept, all files will be renamed at once.
