@@ -22,6 +22,7 @@
     - [Search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching)
     - [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks)
     - [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)
+  - [Basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples)
   - [CliFM specifics](https://github.com/leo-arch/clifm/wiki/Specifics)
     - [Jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)
     - [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)
