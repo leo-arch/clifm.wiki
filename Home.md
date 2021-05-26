@@ -59,5 +59,5 @@
 
   - [Coding style](https://github.com/leo-arch/clifm/blob/master/src/README.md#coding-suggestions-for-clifm)
   - [Hacking](https://github.com/leo-arch/clifm/blob/master/src/README.md#2-general-code-structure)
-  - Compilation
+  - [Compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation)
   - Edit this wiki
