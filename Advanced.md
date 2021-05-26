@@ -354,6 +354,22 @@ p() {
 ```
 ---
 
+## Subshell notification
+
+Since CliFM can spawn a subshell from within itself, it is useful to add a prompt notice to let the user know that this shell has been spawned from CliFM.
+
+To achieve this source this file, `/usr/share/clifm/functions/subshell_notive.sh` from your shell configuration file (say `~/.bashrc`, `~/.zshrc`, etc) and then restart your shell:
+
+`export /usr/share/clifm/functions/file_picker.sh`
+
+Of course, you can just copy the following line to your shell configuration file:
+
+```sh
+[ -n "$CLIFM" ] && PS1="$PS1"'(clifm) '
+```
+
+ ---
+
 ## Bulk rename
 
 Let's suppose you have a bunch of files named like this:
