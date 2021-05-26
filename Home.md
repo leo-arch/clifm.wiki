@@ -50,7 +50,7 @@
   - [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit)
   - [File picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker)
   - [Standard input](https://github.com/leo-arch/clifm/wiki/Advanced#standard-input)
-  - Bulk rename
+  - [Bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-rename)
   - Archiving
   - Shell completers
 
