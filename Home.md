@@ -54,7 +54,6 @@
   - [Standard input](https://github.com/leo-arch/clifm/wiki/Advanced#standard-input)
   - [Bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-rename)
   - [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
-  - Shell completers
 
 - Developers
 
