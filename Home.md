@@ -49,6 +49,7 @@
   - [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters)
   - [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit)
   - [File picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker)
+  - [Subshell notification](https://github.com/leo-arch/clifm/wiki/Advanced#subshell-notification)
   - [Standard input](https://github.com/leo-arch/clifm/wiki/Advanced#standard-input)
   - [Bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-rename)
   - [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
