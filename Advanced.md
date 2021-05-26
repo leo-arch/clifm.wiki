@@ -290,7 +290,7 @@ An uppercase `s` (by default bold blue) at the left of the prompt indicates that
 
 This shell function allows your shell to cd into the last directory visited by CliFM to keep directories in sync. The general procedure is quite simple: run CliFM and, after exit, read the .last file and cd into the path specified there.
 
-1) Customize the below function (you can find it in `/usr/share/clifm/functions/cd_on_quit.sh`) as you need and add copy it or source it from your shell configuration file (e.g., .bashrc, .zshrc, etc):
+1) Customize the below function (you can find it in `/usr/share/clifm/functions/cd_on_quit.sh`) as you need and source the file from your shell configuration file (e.g., `.bashrc`, `.zshrc`, etc):
 
 ```sh
 export /usr/share/clifm/functions/cd_on_quit.sh
@@ -310,4 +310,45 @@ c() {
 	fi
 }
 ```
+---
 
+## File picker
+
+This file picker function allows you to use CliFM as a file selector or picker for another shell command.
+
+**Usage**: p CMD [ARGS ...], where CMD (plus its corresponding parameters) is the command that should pick selected files. For example, `p ls -l`. CliFM will be executed: select the files you need and quit. Finally, selected files will be passed to CMD.
+
+1) Customize the below function (you can find it in `/usr/share/clifm/functions/file_picker.sh`) as you need and source the file from you shell configuration file (`.bashrc`, `.zshrc`, etc):
+
+```sh
+export /usr/share/clifm/functions/cd_on_quit.sh
+```
+
+2) Restart your shell for changes to take effect.
+3) Run the `p` function as specified above in the usage notice.
+
+```sh
+p() {
+
+	if [ -z "$1" ]; then
+		printf "Usage: p CMD [ARGS ...]\n" >&2
+		return
+	fi
+
+	CLIFM_OPTIONS=""
+
+	# shellcheck disable=SC2086
+	clifm $CLIFM_OPTIONS
+	file="$(find "${XDG_CONFIG_HOME:=${HOME}/.config}/clifm" -name 'selbox*')"
+	if [ -z "$file" ]; then
+		file="$(find /tmp/clifm -name 'selbox*')"
+	fi
+
+	if [ -f "$file" ]; then
+		"$@" "$(cat "$file")"
+		rm -- "$file"
+	else
+		printf "No selected files\n" >&2
+	fi
+}
+```
