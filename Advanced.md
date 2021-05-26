@@ -362,7 +362,7 @@ To achieve this source this file, `/usr/share/clifm/functions/subshell_notive.sh
 
 `export /usr/share/clifm/functions/file_picker.sh`
 
-Of course, you can just copy the following line to your shell configuration file:
+Of course, you can just copy the following line to your shell configuration file (after the `PS1` assignment line):
 
 ```sh
 [ -n "$CLIFM" ] && PS1="$PS1"'(clifm) '
