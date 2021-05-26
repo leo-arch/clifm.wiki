@@ -48,7 +48,7 @@
   - [Stealth mode](https://github.com/leo-arch/clifm/wiki/Advanced#stealth-mode)
   - [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters)
   - [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit)
-  - File picker
+  - [File picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker)
   - [Standard input](https://github.com/leo-arch/clifm/wiki/Advanced#standard-input)
   - Bulk rename
   - Archiving
