@@ -370,3 +370,46 @@ It is clear that renaming the files one by one with the shell `mv` command is no
 `br abc*`
 
 Each filename to be renamed will copied into a text file and opened via the default associated application. Here you can modify each filename as you please. Once the file is saved and the editor is closed, CLiFM will ask you for confirmation: if you accept, all files will be renamed at once.
+
+---
+
+## Archives
+
+By invoking some external tools, CliFM provides archiving and compression support. This is the list of dependencies:
+
+
+| Dependecies | Functions |
+| --- | --- |
+| `zstd` | Everything related to Zstandard |
+| `mkisofs` (provided by cdrtools) | Create ISO filesystem |
+| `7z` (provided by `p7zip`) and `mount` | Operate on ISO files | 
+| [archivemount](https://github.com/cybernoid/archivemount) | Mount archives |
+| `atool` | Extraction/decompression, listing, and repacking archives |
+
+The commands used to manage archives are `ac` and `ad`, the former for compression/archiving and the latter for decompression/dearchiving.
+
+### 1. Archiving
+
+Archiving files, via the `ac` command, is quite straghtforward and involves only two steps:
+
+1) Select files to be archived. This can be done either via the [selection function](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) (`s`) or directly telling `ac` what files are to be archived:
+
+`s FILES(s)`, and then `ac sel`
+
+or
+
+`ac FILE(s)`
+
+2) The user will be asked for the archiving/compression type, which must be indicated via the file extension. For example: "filename.xz". If not extension is provided `.tar.gz` is used instead.
+
+### 2. Dearchiving
+
+For dearchiving/decompressing files use the `ad` command as follows:
+
+`ad FILE(s)`
+
+The user will be presented with the following menu:
+
+`[e]xtract [E]xtract-to-dir [l]ist [m]ount [r]epack [q]uit`
+
+Just select the desired operation. That's it.
