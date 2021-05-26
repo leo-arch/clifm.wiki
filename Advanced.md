@@ -356,7 +356,7 @@ p() {
 
 ## Subshell notification
 
-Since CliFM can spawn a subshell from within itself, it is useful to add a prompt notice to let the user know that this shell has been spawned from CliFM.
+Since CliFM can spawn a subshell from within itself (via the `;` or `:` command), it is useful to add a prompt notice to let the user know that this shell has been spawned from CliFM.
 
 To achieve this source this file, `/usr/share/clifm/functions/subshell_notive.sh` from your shell configuration file (say `~/.bashrc`, `~/.zshrc`, etc) and then restart your shell:
 
@@ -397,8 +397,8 @@ By invoking some external tools, CliFM provides archiving and compression suppor
 | Dependecies | Functions |
 | --- | --- |
 | `zstd` | Everything related to Zstandard |
-| `mkisofs` (provided by cdrtools) | Create ISO filesystem |
-| `7z` (provided by `p7zip`) and `mount` | Operate on ISO files | 
+| `mkisofs` (provided by cdrtools) | Create an ISO 9660 file |
+| `7z` (provided by `p7zip`) and `mount` | Operate on ISO 9660 files | 
 | [archivemount](https://github.com/cybernoid/archivemount) | Mount archives |
 | `atool` | Extraction/decompression, listing, and repacking archives |
 
