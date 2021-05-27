@@ -1,5 +1,17 @@
 # Common Operations
 
+## Table of contents
+* [ELN's](#elns)
+* [Navigation](#navigation)
+* [Basic file operations](#basic-file-operations)
+* [Selection](#selection)
+* [Search](#search)
+* [Bookmarks](#bookmarks)
+* [File details](#file-details)
+* [Basic usage examples](#basic-usage-examples)
+
+---
+
 ## ELN's
 
 The expression `ELN` is crucial for CliFM. It stands for `Entry List Number` and could be used for any operation involving filenames in the current directory. For example, given the following list of files:
