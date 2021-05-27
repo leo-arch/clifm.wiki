@@ -3,6 +3,24 @@
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/img_viewer.png"></p>
 <h3 align="center">The <i>img_viewer</i> plugin in action</h3>
 
+## Table of contents
+* [Plugins](#plugins)
+* [Files preview](#files-prewiew)
+* [Git integration](#git-integration)
+* [Icons](#icons)
+* [File filters](#file-filters)
+* [Standard input](#standard-input)
+* [Wildcards and REGEX](#wildcards-and-regex)
+* [Multiple instances](#multiple-instances)
+* [Stealth mode](#stealth-mode)
+* [CD on quit](#cd-on-quit)
+* [File picker](#file-picker)
+* [Subshell notification](#subshell-notification)
+* [Bulk rename](#bulk-rename)
+* [Archives](#archives)
+
+---
+
 ## Plugins
 
 Plugins are just POSIX scripts or programs (written in any language) able to add, extend or improve CliFM functionalities. Plugins are found in `/usr/share/clifm/plugins` and `$XDG_CONFIG_HOME/clifm/plugins`, though CliFM will only read from the latter directory.
