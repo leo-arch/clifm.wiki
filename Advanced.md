@@ -123,9 +123,9 @@ Plugins can also communicate with CliFM by just editing or modifying CliFM files
 
 _If we have a ranger, and a rifle, and a pistol, why not a BFG?_
 
-The `fzfnav` plugin uses `FZF` to navigate the filesystem and `BFG` (a script -similar to Ranger's `scope.sh`- located in the plugins directory) to show previews. Filetype and file extensions associations are defined in `fzfnav.sh` itself and then passed to `BFG`. Of course, you can easily edit `fzfnav.sh` to set your preferred previewing applications.
+The `fzfnav` plugin uses `FZF` to navigate the filesystem and `BFG` (a script -similar to Ranger's `scope.sh`- located in the plugins directory) to show previews. File types and file extensions associations are defined in `fzfnav.sh` itself and then passed to `BFG`. Of course, you can easily edit `fzfnav.sh` to set your preferred previewing applications.
 
-Unlike Ranger's scope, `BFG` does not need to check available previewing applications for each highlighted/selected file, since previewing applications are checked only once when `fzfnav` is invoked; then, the list of applications is passed to `BFG`, so that it already knows what to use for each filetype case.
+Unlike Ranger's scope, `BFG` does not need to check available previewing applications for each highlighted/selected file, since previewing applications are checked only once when `fzfnav` is invoked; then, the list of applications is passed to `BFG`, so that it already knows what to use for each file type case.
 
 Image previews are displayed via `ueberzug`, and should thereby work out of the box on any terminal emulator.
 
@@ -134,7 +134,7 @@ Image previews are displayed via `ueberzug`, and should thereby work out of the 
 However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pistol` instead of `BFG` definitions for files previews. To use `scope`,just edit the `BFG.sh` script and set **USE_SCOPE** to 1 and **SCOPE_FILE** to the correct path of the scope.sh file (normally `$HOME/.config/ranger/scope.sh`). To use `pistol` instead, set **USE_PISTOL** to 1.
 
 ### Default dependencies for _fzfnav_ preview function
-| Filetype | Dependencies |
+| File type | Dependencies |
 | --- | --- |
 | archives | atool, bsdtar or tar |
 | images | imagemagick, and [ueberzug](https://github.com/seebye/ueberzug) or [viu](https://github.com/atanunq/viu) or [catimg](https://github.com/posva/catimg) or [img2txt](https://github.com/hit9/img2txt) |
@@ -205,7 +205,7 @@ Via keyboard shortcuts:
 
 Use <kbd>Alt-i</kbd> or <kbd>Alt-.</kbd> to toggle hidden files on/off.
 
-**b)** Files filter via regular expressions to permanently exclude certain groups of filenames, for example, backup files or files ending with a tilde (~). There are three ways of filtering files. Let's suppose you want to exclude files ending with ".ext". In this case, the three possible procedures would be:
+**b)** Files filter via regular expressions to permanently exclude certain groups of file names, for example, backup files or files ending with a tilde (~). There are three ways of filtering files. Let's suppose you want to exclude files ending with ".ext". In this case, the three possible procedures would be:
 
 1) Via the **CLIFM_FILTER** environment variable:
 
@@ -403,7 +403,7 @@ It is clear that renaming the files one by one with the shell `mv` command is no
 
 `br abc*`
 
-Each filename to be renamed will copied into a text file and opened via the default associated application. Here you can modify each filename as you please. Once the file is saved and the editor is closed, CLiFM will ask you for confirmation: if you accept, all files will be renamed at once.
+Each file name to be renamed will copied into a text file and opened via the default associated application. Here you can modify each file name as you please. Once the file is saved and the editor is closed, CLiFM will ask you for confirmation: if you accept, all files will be renamed at once.
 
 ---
 
