@@ -14,11 +14,11 @@
 
 ## ELN's
 
-The expression `ELN` is crucial for CliFM. It stands for `Entry List Number` and could be used for any operation involving filenames in the current directory. For example, given the following list of files:
+The expression `ELN` is crucial for CliFM. It stands for `Entry List Number` and could be used for any operation involving file names in the current directory. For example, given the following list of files:
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons2.png" /></p>
 
-we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its filename or its ELN: `Documents` or just `5`
+we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its file name or its ELN: `Documents` or just `5`
 
 Entering `Documents` is thus equivalent to entering just `5`: both will `cd` into the `Documents` directory.
 
@@ -41,7 +41,7 @@ or, using now a shell, external command:
 `file 3-7`
 
 ### Completions
-For both filenames and ELN's **TAB completion** is available. The procedure is as straightforward as well known:
+For both file names and ELN's **TAB completion** is available. The procedure is as straightforward as well known:
 
 `5` -> <kbd>TAB</kbd> -> `Documents`
 
@@ -115,7 +115,7 @@ For both filenames and ELN's **TAB completion** is available. The procedure is a
 | Bookmark last selected file | | <kbd>Ctrl-Alt-b</kbd> |
 
 **NOTES**
-**\*** Files will be opened using the application associated to either the file extension or its MIME filetype. `Lira`, CliFM built-in resource opener, is responsible of storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section.
+**\*** Files will be opened using the application associated to either the file extension or its MIME file type. `Lira`, CliFM built-in resource opener, is responsible of storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section.
 
 
 ## Selection
@@ -125,15 +125,15 @@ The syntax of the `s` command is this:
 
 `s, sel ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]`
 
-The `s` command allows you to send one or multiple elements (either files or directories) to the `Selection Box`. `sel` accepts individual elements, range of elements, say 1-6, filenames and paths, just as wildcards (globbing) and regular expressions. Example:
+The `s` command allows you to send one or multiple elements (either files or directories) to the `Selection Box`. `sel` accepts individual elements, range of elements, say 1-6, file names and paths, just as wildcards (globbing) and regular expressions. Example:
 
 `s 1 4-10 ^r file* filename /path/to/filename`
 
-Just as in the search function, it is also possible to further filter the list of matches indicating the desired filetype. For instance, 
+Just as in the search function, it is also possible to further filter the list of matches indicating the desired file type. For instance, 
 
 `s ^ -d`
 
-will select all directories in the current working directory. For available filetype filters consult the [search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) section.
+will select all directories in the current working directory. For available file type filters consult the [search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) section.
 
 By default, the selection function operates on the current working directory. To select files in any other directory use the `:PATH` expression. For example, to select all regular files with a `.conf` extension in the `/etc` directory, the command would be:
 
@@ -238,7 +238,7 @@ Otherwise, the search starts in `DIR`.
 
 ## File details
 
-By default, CliFM only lists filenames. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to that of `ls -l`, though it does not depends on `ls` at all.
+By default, CliFM only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to that of `ls -l`, though it does not depends on `ls` at all.
 
 To get more detailed information about one or more files properties, use the `p` command (short for `prop`). For example:
 
