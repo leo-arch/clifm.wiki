@@ -5,7 +5,7 @@
 ## Table of contents
 * [What is CliFM?](#what-is-clifm)
 * [Should I try CliFM](#should-i-try-clifm)
-* [Main desgin and goal](#main-design-and-goal)
+* [Main design and goal](#main-design-and-goal)
 * [Installation](#installation)
 * [Getting help](#getting-help)
 * [Interface](#interface)
@@ -35,7 +35,7 @@ However, there are a couple of points that deserve consideration:
 
 2) Nonetheless, **no feature is lost**: whatever can be done in any other file manager can be done in CliFM as well. The plugins system indeed is designed with this purpose in mind: to easily extend (even with simple shell scripts) CliFM functionalities.
 
-Even if you really miss curses, the `fzfnav` plugin (binded by default to the `-` action (just press <kbd>-</kbd> and then <kbd>Enter</kbd>); <kbd>Alt+-</kbd>, works as well), allows you to navigate the filesystem via `FZF` (including `file previews` implemented via `Ueberzug`), and thereby using a curses interface. Not even curses is lost!
+Even if you really miss curses, the `fzfnav` plugin (bound by default to the `-` action (just press <kbd>-</kbd> and then <kbd>Enter</kbd>); <kbd>Alt+-</kbd>, works as well), allows you to navigate the filesystem via `FZF` (including `file previews` implemented via `Ueberzug`), and thereby using a curses interface. Not even curses is lost!
 
 Users really used to the command line will feel really comfortable with a non-curses FM, for the simple reason that it just sticks to the command line. In fact, the amazing power of Unix comes, not from the GUI, neither from the TUI, but from the CLI, from the command line interface. This is why we strongly believe that Unix lovers, just like us, will really appreciate a non-GUI, non-curses, shell-like or truly command line interface file manager. This is our motto: Stick to the CLI.
 
@@ -47,11 +47,11 @@ Users really used to the command line will feel really comfortable with a non-cu
 
 The main key to CLiFM's design is, as you can guess, the decision **not to rely on the curses interface**. Do we avoid curses because it is bad? NOT AT ALL. Curses is in fact an amazing library, and curses FM's are just great. We decided to leave curses aside mainly because a non-curses FM deserves to exist. After all, Unix and FLOSS software are the land of freedom, and freedom imply choices, and choices imply alternatives.
 
-So, without curses, the question is: How do we access files? The obvious answer is: "Like in the shell, via filenames". But there's still another option: numbers, that is to say, numbers corresponding to each listed filename: it is easier to type just "1" than an entire filename. This is what we call ELN, namely, "Entry List Number". And thereby, the curses interface was replaced by **a fully command line interface using both filenames and ELN's**.
+So, without curses, the question is: How do we access files? The obvious answer is: "Like in the shell, via file names". But there's still another option: numbers, that is to say, numbers corresponding to each listed file name: it is easier to type just "1" than an entire file name. This is what we call ELN, namely, "Entry List Number". And thereby, the curses interface was replaced by **a fully command line interface using both file names and ELN's**.
 
 In a purely command line environment we can only type commands; and that's what we did. But in order to make our commands easy and fast we needed to implement really **short commands**, ideally one character long (most of them supporting also a long alternative).
 
-But typing could be cumbersome and tricky sometimes, specially when it comes to long filenames or paths. The same goes for numbers, or ELN's: is this number really the number of the file I want? To address this issue, and because this is the traditional command line way, we build a **completion/expansion system** based on **readline**(3). The TAB key is the command line best friend. And do not think we didn't try alternatives to readline. But for better or worse it is the most complete line editing library out there.
+But typing could be cumbersome and tricky sometimes, specially when it comes to long file names or paths. The same goes for numbers, or ELN's: is this number really the number of the file I want? To address this issue, and because this is the traditional command line way, we build a **completion/expansion system** based on **readline**(3). The TAB key is the command line best friend. And do not think we didn't try alternatives to readline. But for better or worse it is the most complete line editing library out there.
 
 ### Goals
 
@@ -114,7 +114,7 @@ $ sudo make install
 ## Getting help
 
 There are several ways of getting help in CliFM. Once in the program, enter `?` to see a minimal list of options, commands, and keybindings,
-or press <kbd>F1</kbd> to access the manpage (you will find the full description/help here), <kbd>F2</kbd> to go to the **COMMANDS** section of the manpage, or <kbd>F3</kbd> to go to the **KEYBOARD SHORTCUTS** section. A convenient way of getting full information about CliFM commands is via the `ih` action, binded by default to the interactive help plugin (`ihelp.sh`). Just type `ih` to run the plugin (it depends on `FZF`) and select the command you want to obtain information about.
+or press <kbd>F1</kbd> to access the manpage (you will find the full description/help here), <kbd>F2</kbd> to go to the **COMMANDS** section of the manpage, or <kbd>F3</kbd> to go to the **KEYBOARD SHORTCUTS** section. A convenient way of getting full information about CliFM commands is via the `ih` action, bound by default to the interactive help plugin (`ihelp.sh`). Just type `ih` to run the plugin (it depends on `FZF`) and select the command you want to obtain information about.
 
 ---
 
@@ -132,7 +132,7 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 | `-A` | `--show-hidden` | Show hidden files |
 | `-b` | `--bookmarks-file=FILE` | Specify an alternative bookmarks file |
 | `-c` | `--config-file=FILE` | Specify an alternative configuration file |
-| `-e` | `--no-eln` | Do not print ELN (entry list number) at the left of each filename |
+| `-e` | `--no-eln` | Do not print ELN (entry list number) at the left of each file name |
 | `-f` | `--no-folders-first` | Do not list folders first |
 | `-F` | `--folders-first` | List folders first (default) |
 | `-g` | `--pager` | Enable the pager |
@@ -146,12 +146,12 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 | `-m` | `--dirhist-map` | Enable the directory history map |
 | `-o` | `--no-list-on-the-fly` | `cd` works as the shell **cd**(1) command |
 | `-O` | `--list-on-the-fly` | `cd` lists files on the fly (default) |
-| `-p` | `--path=PATH` | Use PATH as CliFM starting path. This option is deprecated: use positional parameters instead. For example: clifm /some/path |
+| `-p` | `--path=PATH` | Use PATH as CliFM starting path. This option is deprecated: use positional parameters instead. For example: `clifm /some/path` |
 | `-P` | `--profile=PROFILE` | Use (or create) PROFILE as profile |
 | `-s` | `--splash` | Enable the splash screen |
 | `-S` | `--stealth-mode` | Leave no trace on the host system. Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
 | `-u` | `--no-unicode` | Disable unicode |
-| `-U` | `--unicode` | Enable unicode to correctly list filenames containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
+| `-U` | `--unicode` | Enable unicode to correctly list file names containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
 | `-v` | `--version` | Show version details and exit |
 | `-w` | `--workspace=NUM` | Start in workspace NUM |
 | `-x` | `--ext-cmds` | Allow the use of external, shell commands |
@@ -159,7 +159,7 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 | `-z` | `--sort=METHOD` | Sort files by METHOD, where METHOD could be: 0 = none, 1 = name, 2 = size, 3 = atime, 4 = btime, 5 = ctime, 6 = mtime, 7 = version, 8 = extension, 9 = inode, 10 = owner, 11 = group |
 | | `--case-ins-dirjump` | Consult the jump database ignoring case |
 | | `--case-ins-path-comp` | TAB complete paths ignoring case |
-| | `--cd-on-quit` | Write last visited path to $XDG_CONFIG_HOME/clifm/.last to be accessed later by a shell function. See the manpage |
+| | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be accessed later by a shell function. See the manpage |
 | | `--color-scheme=NAME` | Use color scheme NAME |
 | | `--cwd-in-title` | Print current directory in terminal window title |
 | | `--disk-usage` | Show disk usage (free/total) for the filesystem to which the current directory belongs |
@@ -167,15 +167,15 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 | | `--expand-bookmarks` | Expand bookmark names into the corresponding bookmark paths. TAB completion for bookmark names is also available |
 | | `--icons` | Enable icons |
 | | `--icons-use-file-color` | Icons color follows file color |
-| | `--list-and-quit` | List files and quit. It may be used in conjunction with -p |
+| | `--list-and-quit` | List files and quit. It may be used in conjunction with `-p` |
 | | `--max-dirhist` | Maximum number of visited directories to remember |
 | | `--max-files=NUM` | List only up to NUM files |
-| | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if \z is used in the prompt |
+| | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if `\z` is used in the prompt) |
 | | `--no-dir-jumper` | Disable the directory jumper function |
-| | `--no-cd-auto` | By default, CliFM changes to directories by just specifying the corresponding ELN (e.g. '12' instead of 'cd 12'). This option forces the use of 'cd' |
-| | `--no-classify` | Do not append filetype indicators |
+| | `--no-cd-auto` | By default, CliFM changes to directories by just specifying the corresponding ELN (e.g. `12` instead of `cd 12`). This option forces the use of 'cd' |
+| | `--no-classify` | Do not append file type indicators |
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
-| | `--no-colors` | Disable filetype colors for files listing |
+| | `--no-colors` | Disable file type colors for files listing |
 | | `--no-columns` | Disable columned files listing |
 | | `--no-files-counter` | Disable the files counter for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
 | | `--no-open-auto` | Same as no-cd-auto, but for files |
@@ -183,12 +183,12 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 | | `--no-welcome-message` | Disable the welcome message |
 | | `--only-dirs` | List only directories and symbolic links to directories |
 | | `--open=FILE` | Run as a stand-alone resource opener: open FILE and exit |
-| | `--opener=APPLICATION` | Resource opener to use instead of 'lira', CliFM's built-in opener |
+| | `--opener=APPLICATION` | Resource opener to use instead of `Lira`, CliFM's built-in opener |
 | | `--restore-last-path` | Save last visited directory to be restored in the next session |
 | | `--rl-vi-mode` | Set readline to vi editing mode (defaults to emacs editing mode) |
 | | `--share-selbox` | Make the Selection Box common to different profiles |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z, which is the default order) |
-| | `--trash-as-rm` | The 'r' command executes 'trash' instead of 'rm' to prevent accidental deletions |
+| | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
 
 ---
 
@@ -243,11 +243,11 @@ For more information about each command see the [detailed description](https://g
 | `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories |
 | | `net` | _[smb, ftp, sftp]://ADDRESS [OPTIONS]_ | Access a remote file system |
 | `o` | `open` | _ELN/FILE [APPLICATION]_ | Open FILE |
-| | `opener` | _[default] [APPLICATION]_ | Set opener to APPLICATION (or Lira if `default`) |
-| `p`, `pr` | `prop` | _ELN/FILE ... n_ | Print file properties for ELN/FILE |
+| | `opener` | _[default] [APPLICATION]_ | Set opener to APPLICATION (or `Lira` if `default`) |
+| `p`, `pr` | `prop` | _FILE ... n_ | Print file properties for FILE |
 | | `path`, `cwd` | | Print the current working directory. |
 | `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles |
-| `pg` | `pager` | _[on, off, status]_ | Toggle Mas, the built-in pager, on/off |
+| `pg` | `pager` | _[on, off, status]_ | Toggle _Mas_, the built-in pager, on/off |
 | | `pin` | _[FILE/DIR]_ | pin a file or directory |
 | `q`, `Q`, | `quit`, `exit` | | Gracefully quit CliFM |
 | `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt |
@@ -272,9 +272,9 @@ For more information about each command see the [detailed description](https://g
 
 **NOTE**: ELN = Entry List Number. Example: in the line "12 openbox" (when listing files), 12 is the ELN corresponding to the file named "openbox". The slash followed by a number (/xx) after directories and symbolic links to directories (the files counter) indicates the amount of files contained by the corresponding directory, excluding self and parent directories ("." and ".." Respectively).
 
-**NOTE 2:** In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files and one of them in named "2", then CliFM cannot know in advance if the command refers to the ELN 2 or to the filename "2". In we want the ELN, we just write the ELN number, for example: `s 2`. But if we want the filename, we need to escape the filename using the backlash character: `s \2`.
+**NOTE 2:** In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files and one of them in named "2", then CliFM cannot know in advance if the command refers to the ELN 2 or to the file name "2". In we want the ELN, we just write the ELN number, for example: `s 2`. But if we want the file name, we need to escape the file name using the backlash character: `s \2`.
 
-**NOTE 3**: CliFM supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a CliFM command, escape the filename to prevent the split; for example: `s \o12`.
+**NOTE 3**: CliFM supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a CliFM command, escape the file name to prevent the split; for example: `s \o12`.
 
 **NOTE 4**: CliFM implements a fastback function, that is to say, the conversion of "... n" or "cmd ... n" into "../.. n" or "cmd ../.. n". In other words, subsequent dots after ".." will be converted each into "/..". For example, if you are in your home directory and type "..." or "cd ...", and since "..." amounts to "../..", you will be taken to the root directory. TAB completion is available for the fastback function: "....bin" -> <kbd>TAB</kbd> -> "../../../bin".
 
@@ -314,9 +314,9 @@ If no CMD, but just `;` or `:`, run the default shell (see below the `shell` com
 
 Archive/compress and dearchive/decompress one or multiple files and/or directories. The archiver function brings two modes: `ac`, to generate archives or compressed files, and `ad`, to decompress or dearchive files, either just listing, extracting, recompressing, or mounting their content. In this latter case, the mountpoint used automatically is $HOME/.config/clifm/PROFILE/mounts/ARCHIVE_NAME.
 
-The function accepts single and multiple filenames, wildcards, ELN ranges, and the `sel` keyword. For example: `ac sel`, `ac 4-25 myfile`, or `ad *.tar.gz`. Multiple archive/compression formats are supported, including Zstandard. When it comes to ISO 9660 files only single files are supported.
+The function accepts single and multiple file names, wildcards, ELN ranges, and the `sel` keyword. For example: `ac sel`, `ac 4-25 myfile`, or `ad *.tar.gz`. Multiple archive/compression formats are supported, including Zstandard. When it comes to ISO 9660 files only single files are supported.
 
-The archive mount function for non ISO files depends on `archivemount`, while the remaining functions depend on `atool` and other third-party utilities for achive formats support, for example, p7zip. p7zip is also used to manage most decompressing options for ISO 9660 files, except for `mount`, in which case **mount**(8) is used. Creation of ISO files is done via **genisoimage**(1). For more information consult **atool**(1), **archivemount**(1), **zstd**(1), and **7z**(1).
+The archive mount function for non ISO files depends on `archivemount`, while the remaining functions depend on `atool` and other third-party utilities for archive formats support, for example, p7zip. p7zip is also used to manage most decompressing options for ISO 9660 files, except for `mount`, in which case **mount**(8) is used. Creation of ISO files is done via **genisoimage**(1). For more information consult **atool**(1), **archivemount**(1), **zstd**(1), and **7z**(1).
 
 ---
 
@@ -419,9 +419,9 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 
 **br, bulk** _ELN/FILE ... n_
 
-Rename at once all files passed as arguments to the function. It accepts single and multiple filenames, wildcards, ELN ranges, and the `sel`  keyword. Example: `br myfile 4-10 sel`.
+Rename at once all files passed as arguments to the function. It accepts single and multiple file names, wildcards, ELN ranges, and the `sel`  keyword. Example: `br myfile 4-10 sel`.
 
-Each filename will be copied into a temporary file, which will be opened with the default text editor (via the mime function), letting the user modify it. Once the file has been modified and saved, the modifications are printed on the screen and the user is asked whether to proceed with the actual bulk renaming or not.
+Each file name will be copied into a temporary file, which will be opened with the default text editor (via the mime function), letting the user modify it. Once the file has been modified and saved, the modifications are printed on the screen and the user is asked whether to proceed with the actual bulk renaming or not.
 
 This built-in bulk rename function won't deal with deletions, replacements, file name conflicts and the like. For a smarter alternative use **qmv**(1).
 
@@ -461,7 +461,7 @@ Toggle columns on/off.
 
 **cmd, commands**
 
-Show this list of commands. A more convenient way of getting information about CliFM commands is via the interactive help plugin (depends on `FZF`), by default binded to the `ihelp` action name.
+Show this list of commands. A more convenient way of getting information about CliFM commands is via the interactive help plugin (depends on `FZF`), by default bound to the `ihelp` action name.
 
 ---
 
@@ -491,7 +491,7 @@ Edit the main configuration file (<kbd>F10</kbd> key is also available). If an a
 
 **exp, export** _[FILE ...]_
 
-Sith no argument, export the list of files in the current working directory to a temporary file. Otherwise, export only those specified as further arguments: they could be directories, filenames, ELN's or some search expression like "*.c".
+Sith no argument, export the list of files in the current working directory to a temporary file. Otherwise, export only those specified as further arguments: they could be directories, file names, ELN's or some search expression like "*.c".
 
 ---
 
@@ -567,7 +567,7 @@ With no argument, `j` just lists the entries in the jump database, printing the 
 
 Multiple query strings could be passed to the function. For example, `j et mo` will first check for 'et' in the jump database and then will further filter the search using the second parameter: 'mo'. It will most probably take you (again, provided the directory has been already visited and is the best ranked match) to /etc/modprobe.d directory. Bear in mind that if STR is an actual directory, jump will just cd into it without performing any query.
 
-`j` accepts five modifiers: `e`, `p`, `c`, `o`, and `l`, the first standing for "edit", the second for "parent", the third for "child", the fourth for "order", and the last one for 'list'. Thus, `je` will open the jump database to be edited if needed; `jc` will search for files querying only child directories relative to the current working directory, while 'jp' will do the same but for parent directories. `jo` allows to specify an order number (the left most value in the jump list) instead of a string or a filename, in which case no matching process is performed. Finally, `jl` just prints the matches for the given query string(s), but without changing the current directory. Examples:
+`j` accepts five modifiers: `e`, `p`, `c`, `o`, and `l`, the first standing for "edit", the second for "parent", the third for "child", the fourth for "order", and the last one for 'list'. Thus, `je` will open the jump database to be edited if needed; `jc` will search for files querying only child directories relative to the current working directory, while 'jp' will do the same but for parent directories. `jo` allows to specify an order number (the left most value in the jump list) instead of a string or a file name, in which case no matching process is performed. Finally, `jl` just prints the matches for the given query string(s), but without changing the current directory. Examples:
 
 `jp foo` will take you to the most visited parent directory containing the string "foo".
 
@@ -581,7 +581,7 @@ TAB completion is available for this function.
 
 To reset or modify the jump database as you wish, simply open the jump file using the `je` command, edit whatever needs to be edited, save changes, and close the editor.
 
-An alternative way of navigating the jump database is using the jumper plugin (located in the plugins directory and binded by default
+An alternative way of navigating the jump database is using the jumper plugin (located in the plugins directory and bound by default
 to the `++` action name), which uses `FZF` to enable fuzzy searches. Just enter `++` to perform a fuzzy search over the jump database.
 
 ---
@@ -632,7 +632,7 @@ With no arguments, prints the list of messages in the current session. The `clea
 
 **n, new** _[FILE, DIR/ ...n]_
 
-Create new files and/or directories. Filenames ending with a slash (/) will be taken as directory names and created via the shell command `mkdir -p`. Otherwise, they will be created using the `touch` shell command. Example: `n myfile mydir/`. If no filename is specified, the user will be asked to enter one.
+Create new files and/or directories. File names ending with a slash (/) will be taken as directory names and created via the shell command `mkdir -p`. Otherwise, they will be created using the `touch` shell command. Example: `n myfile mydir/`. If no file name is specified, the user will be asked to enter one.
 
 ---
 
@@ -707,7 +707,7 @@ Once in the pager, press <kbd>Down</kbd>, <kbd>Space</kbd> or <kbd>Enter</kbd> t
 
 Pin a file or a directory to be accessed later via the period (`,`) keyword. For example, run `pin mydir` and then access "mydir" as follows: `cd ,` where the period is automatically expanded to the pinned file, in this case "mydir". The period keyword could be used with any command, either internal or external, e.g, `ls ,`.
 
-With no arguments, the function prints the current pinned file, if any. If an argument is given, it will be taken as a filename to be pinned. Running this command again, frees the previous pin and sets a new one. In other words, only one pin is supported at a time.
+With no arguments, the function prints the current pinned file, if any. If an argument is given, it will be taken as a file name to be pinned. Running this command again, frees the previous pin and sets a new one. In other words, only one pin is supported at a time.
 
 An easy alternative to create as many pins or shortcuts as you want, and how you want, is to use the `alias` function. `Bookmarks` could also be used to achieve a very similar result.
 
@@ -736,9 +736,9 @@ Reload all settings, except those passed as command line arguments, from the con
 
 **s, sel** _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_
 
-Send one or multiple elements (either files or directories) to the Selection Box. `sel` accepts individual elements, range of elements, say 1-6, filenames and paths, just as wildcards (globbing) and regular expressions. Example: `s 1 4-10 ^r file* filename /path/to/filename`. To deselect selected files, use the `ds` command (see above), or the <kbd>Alt-d</kbd> keyboard shortcut.
+Send one or multiple elements (either files or directories) to the Selection Box. `sel` accepts individual elements, range of elements, say 1-6, file names and paths, just as wildcards (globbing) and regular expressions. Example: `s 1 4-10 ^r file* filename /path/to/filename`. To deselect selected files, use the `ds` command (see above), or the <kbd>Alt-d</kbd> keyboard shortcut.
 
-Just as in the search function, it is also possible to further filter the list of matches indicating the desired filetype. For instance, `s ^ -d` will select all directories in the current working directory. For available filetype filters see the search function above.
+Just as in the search function, it is also possible to further filter the list of matches indicating the desired file type. For instance, `s ^ -d` will select all directories in the current working directory. For available file type filters see the search function above.
 
 By default, the selection function operates on the current working directory. To select files in any other directory use the `:PATH` expression. For example, to select all regular files with a .conf extension in the /etc directory, the command would be: `s .*\.conf$ -r :/etc`, or using wildcards: `s *.conf -r :/etc`.
 
