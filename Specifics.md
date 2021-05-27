@@ -1,5 +1,15 @@
 # CliFM Specifics
 
+## Table of contents
+* [Environment](#environment)
+* [Files](#files)
+* [Kangaroo, the jumper](#kangaroo-frecency-algorithm)
+* [Lira, the resource Opener](#resource-opener)
+* [Expansions and completions](expansions-and-completions)
+* [Actions/plugins](#actions)
+* [Workspaces](#workspaces)
+* [Profiles](#profiles)
+
 ---
 
 ## Environment
