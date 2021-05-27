@@ -2,6 +2,21 @@
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons_rounded.png"></p>
 
+## Table of contents
+* [What is CliFM?](#what-is-clifm)
+* [Should I try CliFM](#should-i-try-clifm)
+* [Main desgin and goal](#main-design-and-goal)
+* [Installation](#installation)
+* [Getting help](#getting-help)
+* [Interface](#interface)
+* [Command line options](#command-line-options)
+* [Commands: Short summary](#commands-short-summary)
+* [Commands: Detailed description](#commands-detailed-description)
+* [Keybindings](#keybindings)
+
+
+---
+
 ## What is CliFM?
 
 CliFM is, as its very name suggests, a **Command Line Interface File Manager for the Unix terminal**. And it is it in the strictest sense of the word. Indeed, whenever we think of terminal file managers (FM's), we almost immediately think of curses-based FM's; and the reason is quite simple: because *in fact*, almost all, if not all, terminal FM's happen to be curses-based. But this does not imply at all that they are actually the same thing; terminal FM's need not to be curses-based. And CliFM is the living proof of this: a non-curses terminal FM that, as such, never hides the command line, but works along with it extending the shell capabilities: bookmarks, files selection, files previews, bulk rename, directory jumper, profiles, resource opener, git integration, plugins, and more.
