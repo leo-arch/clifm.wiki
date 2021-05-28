@@ -74,7 +74,7 @@ The file used to define custom actions is `$XDG_CONFIG_HOME/clifm/profiles/PROFI
 
 **MIMELIST FILE**
 
-The mime list file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.cfm`. It is a list of filetypes and file extensions and their associated applications used by `Lira`.
+The mime list file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.cfm`. It is a list of file types and file extensions and their associated applications used by `Lira`.
 
 **BOOKMARKS FILE**
 
@@ -202,7 +202,7 @@ In case of MIME types, you can also write the entire expression without relying 
 
 ### TAB completion
 
-Besides the default TAB completion for command names and paths, you can also expand ELN's using the TAB key. Example: type `o 12`, press <kbd>TAB</kbd>, and it becomes `o filename`, or, if 12 refers to a directory, `o dir/`. CliFM uses a Bash-style quoting system, so that this filename: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
+Besides the default TAB completion for command names and paths, you can also expand ELN's using the TAB key. Example: type `o 12`, press <kbd>TAB</kbd>, and it becomes `o filename`, or, if 12 refers to a directory, `o dir/`. CliFM uses a Bash-style quoting system, so that this file name: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
 
 TAB completion for bookmarks, color schemes, profiles, sort method, and directory history (via the `jump` command) is also available. To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function.
 
@@ -212,7 +212,7 @@ CliFM will automatically expand the `sel` keyword: `sel` indeed amounts to 'file
 
 ### ELN ranges
 
-ELN's and ELN ranges will be also automatically expanded, provided the corresponding ELN's actually exist, that is to say, provided some filename is listed on the screen under those numbers. For example: `diff 1 118` will only expand '1', but not '118', if there is no ELN 118. In the same way, the range 1-118 will only be expanded provided there are 118 or more elements listed on the screen. If this feature somehow conflicts with the command you want to run, say, `chmod 644 ...`, because the current amount of files is equal or larger than 644 (in which case CliFM will expand that number), then you can simply run the command as external: `;chmod 644...`
+ELN's and ELN ranges will be also automatically expanded, provided the corresponding ELN's actually exist, that is to say, provided some file name is listed on the screen under those numbers. For example: `diff 1 118` will only expand '1', but not '118', if there is no ELN 118. In the same way, the range 1-118 will only be expanded provided there are 118 or more elements listed on the screen. If this feature somehow conflicts with the command you want to run, say, `chmod 644 ...`, because the current amount of files is equal or larger than 644 (in which case CliFM will expand that number), then you can simply run the command as external: `;chmod 644...`
 
 Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELN's 2, and 23 to 31, into the current working directory.
 
