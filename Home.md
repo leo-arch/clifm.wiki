@@ -2,6 +2,8 @@
 
 # Welcome to the CliFM wiki! (Work in progress)
 
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/cow.png"></p>
+
 ---
 
 ## Table of contents
