@@ -60,7 +60,7 @@ A bold red 'R' at the left of the prompt reminds the user that the program is ru
 <h4 align="center">Default colors used by CliFM</h4>
 <br />
 
-Colors are specified using the same format used by **dircolors**(1) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `filetype=color`. This is the list of filetype codes:
+Colors are specified using the same format used by **dircolors**(1) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `filetype=color`. This is the list of file type codes:
 
 | Code | Reference |
 | --- | --- |
@@ -86,7 +86,7 @@ Colors are specified using the same format used by **dircolors**(1) and the **LS
 | `ex` | Executable file |
 | `ee` | Empty executable file |
 | `ca` | File with capabilities |
-| `no` | Unknown filetype |
+| `no` | Unknown file type |
 | `uf` | Unaccessible files (**fstatat**(3) error) |
 
 The following codes are used for different elements of CliFM's interface:
@@ -123,7 +123,7 @@ Though by default CliFM uses only 8 colors, you can use 256 and RGB colors as we
 
 will print regular files underlined and using a bold orange RGB color on a blue background. In this case, just make sure to use a terminal emulator supporting RGB colors. To test your terminal color capabilities use the `colors.sh` script (in the plugins directory).
 
-Filetype and file extension colors, just as interface colors, are specified by the current color scheme and can be modified as you wish (see the `cs` command in the [commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary) section).
+File type and file extension colors, just as interface colors, are specified by the current color scheme and can be modified as you wish (see the `cs` command in the [commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary) section).
 
 To see a colored list of the currently used file color codes run `cc` or `colors` in CliFM.
 
