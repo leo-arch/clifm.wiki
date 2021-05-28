@@ -4,8 +4,8 @@
 * [The prompt](#the-prompt)
 * [Colors](#colors)
 * [Keybindings](#keybindings)
-* [Aliases](aliases)
-* [Profile and prompt commands](profile-and-prompt-commands)
+* [Aliases](#aliases)
+* [Profile and prompt commands](#profile-and-prompt-commands)
 
 ---
 
