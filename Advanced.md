@@ -175,7 +175,7 @@ Whereas this plugin provides basic Git integration, it could be easily modified 
 ## Icons :smirk:
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons_rounded.png"></p>
 
-Though CliFM natively supports the use of icons, it is not enabled by default. However, enabling icons is just a two steps away: 
+Though CliFM natively supports the use of icons, it is not enabled by default. However, enabling icons is just two steps away: 
 
 1) Since the icons feature depends on the the [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) project, you need to install it first following the [official instructions](https://github.com/sebastiencs/icons-in-terminal#installation).
 
