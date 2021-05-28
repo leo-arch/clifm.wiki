@@ -4,7 +4,7 @@
 
 ---
 
-# Table of contents
+## Table of contents
 
 - [Basics](https://github.com/leo-arch/clifm/wiki/Introduction)
   - [What is CliFM?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm)
