@@ -1,5 +1,14 @@
 # Customization
 
+## Table of contents
+* [The prompt](#the-prompt)
+* [Colors](#colors)
+* [Keybindings](#keybindings)
+* [Aliases](aliases)
+* [Profile and prompt commands](profile-and-prompt-commands)
+
+---
+
 ## The Prompt
 
 CliFM's prompt is built from the Prompt line in the configuration file following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), string literals, and escape codes can be used to build the prompt line and its colors. This is a list of supported escape codes:
