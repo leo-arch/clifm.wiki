@@ -185,6 +185,9 @@ If you need to specify a specific position for marked selected files in your com
 Marked selected files will be inserted in the place of `%f`. If `%f` is not specified, marked files will be inserted at the end of your command.
 
 ## Searching
+
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/search.gif"></p>
+
 Files searching is done in CliFM using the slash key (`/`). The general usage of the search function is as follows:
 
 `/PATTERN [-filetype] [-x] [DIR]`
