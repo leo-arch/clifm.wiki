@@ -5,7 +5,7 @@
 * [Navigation](#navigation)
 * [Basic file operations](#basic-file-operations)
 * [Selection](#selection)
-* [Search](#search)
+* [Search](#searching)
 * [Bookmarks](#bookmarks)
 * [File details](#file-details)
 * [Basic usage examples](#basic-usage-examples)
@@ -162,8 +162,9 @@ To deselect selected files, use the `ds` command: you'll be prompted to select f
 Use the `sb` command (or <kbd>Alt-s</kbd>) to show the elements currently contained in the `Selection Box`.
 
 ### Operating on selected files
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/sel.gif"></p>
 
-In order to operate on selected files the `sel` keyword is used: inded, `sel` amounts to `all selected files`. In this way, you can use the `sel` keyword with any command, be it internal o external. For example:
+In order to operate on selected files the `sel` keyword is used: indeed, `sel` amounts to `all selected files`. In this way, you can use the `sel` keyword with any command, be it internal o external. For example:
 
 `r sel`, to remove all selected files
 
@@ -171,7 +172,7 @@ or
 
 `ls -l sel`, to print the properties of all selected files
 
-To operate on only some selected files, use the `fzfsel` plugin (invoked via the `*` action name) as follows:
+To operate only on some selected files, use the `fzfsel` plugin (invoked via the `*` action name) as follows:
 
 `* ls -l`
 
@@ -184,11 +185,11 @@ If you need to specify a specific position for marked selected files in your com
 Marked selected files will be inserted in the place of `%f`. If `%f` is not specified, marked files will be inserted at the end of your command.
 
 ## Searching
-As usual, files searching is done in CliFM using the slash key (`/`). The general usage of the search function is as follows:
+Files searching is done in CliFM using the slash key (`/`). The general usage of the search function is as follows:
 
 `/PATTERN [-filetype] [-x] [DIR]`
 
-This is the quick search function. Just type `/` followed by a glob or regular (or extended regular) expression, and CliFM will list all matches in the current working directory. For example, both
+Just type `/` followed by a glob or regular (or extended regular) expression, and CliFM will list all matches in the current working directory. For example, both
 
 `/*.pdf` and `/.pdf$`
 
@@ -196,13 +197,17 @@ will list all PDF files in the current working directory, the former using wildc
 
 Bear in mind that search patterns are evaluated first as glob expressions, and then, if no matches are found, as regular expressions.
 
-Expressions containing no pattern metacharacter are automatically replaced by '/*EXP*'. For example `/test` becomes `/*test*`.
+Expressions containing no pattern metacharacter are automatically replaced by '/*EXP*'. For example, `/test` becomes `/*test*`.
 
 To search for files in any directory other than the current one, specify the directory name as a further argument. This argument (DIR) could be an absolute path, a relative path, or an ELN. For example, 
 
 `/^A 7`
 
-will search for all files starting with 'A' in the directory corresponding to the ELN 7.
+will search for all files starting with 'A' in the directory corresponding to the ELN 7, while
+
+`/*.conf /etc`
+
+will list all .conf files in the directory `/etc`. 
 
 The result of the search could be further filtered by specifying a filter type:
 
@@ -253,13 +258,13 @@ In the case of directories, you can use the `pp` command to include total direct
 
 ## Bookmarks
 
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/bookmark.gif" /></p>
+
 `bm` (short for `bookmarks`) is the command used to administer user bookmarks. The general syntax for this command is this:
 
 `bm, bookmarks [a, add PATH] [d, del] [edit] [SHORTCUT, NAME]`
 
 With no argument, `bm` opens the bookmarks menu (<kbd>Alt-b</kbd> is also available). Here you can cd into the desired bookmark by entering either its ELN, its shortcut or its name.
-
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/bookmarks.png" /></p>
 
 If we consider the first line of this image, `1` is the ELN, `h` the shortcut, and `home` the name of this bookmark.
 
