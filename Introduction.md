@@ -901,3 +901,5 @@ Open DIR, or the current working directory if DIR is not specified, in a new ins
 | <kbd>F10</kbd> | Open the configuration file |
 | <kbd>F11</kbd> | Open the bookmarks file |
 | <kbd>F12</kbd> | Quit |
+
+### Next: [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
