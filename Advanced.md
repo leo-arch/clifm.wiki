@@ -25,6 +25,8 @@
 
 Plugins are just POSIX scripts or programs (written in any language) able to add, extend or improve CliFM functionalities. Plugins are found in `/usr/share/clifm/plugins` and `$XDG_CONFIG_HOME/clifm/plugins`, though CliFM will only read from the latter directory.
 
+**NOTE**: All plugins provide a `--help` parameter for a brief usage description.
+
 | Plugin | Default action name | Brief description | Dependencies |
 | --- | --- | --- | --- |
 | [batch_create.sh](https://github.com/leo-arch/clifm/tree/master/plugins/batch_create.sh) | `bn` | Create multiple files and/or directories at once |
