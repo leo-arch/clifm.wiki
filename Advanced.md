@@ -8,7 +8,7 @@
 * [Files preview](#files-prewiew)
 * [Git integration](#git-integration)
 * [Icons](#icons)
-* [File filters](#file-filters)
+* [Files filters](#files-filters)
 * [Standard input](#standard-input)
 * [Wildcards and REGEX](#wildcards-and-regex)
 * [Multiple instances](#multiple-instances)
@@ -190,43 +190,48 @@ That's it.
 
 ---
 
-## File filters
+## Files filters
 
-CliFM offers three kinds of file filters:
+CliFM offers three kinds of files filters:
 
-**a)** A dot filter to permanently exclude hidden files from the files list. There are a few ways of setting the hidden files filter:
+### 1. Dot filter
+Used to permanently exclude/include hidden files from the files list. There are a few ways of setting the hidden files filter:
 
-Via command line parameters:
+a. Via command line parameters:
 
 Use `-A`, `--show-hidden` to enable hidden files, and `-a`, `--no-hidden` to disable them.
 
-Via commands:
+b. Via commands:
 
-Use `icons on` to enable and `icons off` to disable them.
+Use `hf on` or `hf off` to enable or disable hidden files respectivelly.
 
-Via keyboard shortcuts:
+c. Via keyboard shortcuts:
 
 Use <kbd>Alt-i</kbd> or <kbd>Alt-.</kbd> to toggle hidden files on/off.
 
-**b)** Files filter via regular expressions to permanently exclude certain groups of file names, for example, backup files or files ending with a tilde (~). There are three ways of filtering files. Let's suppose you want to exclude files ending with ".ext". In this case, the three possible procedures would be:
+### 2. Files filter via regular expressions
+Used to filter files according to a given regular expression. Use the exclamation mark (`!`) at the beginning of a pattern to exclude files matching the pattern. Otherwise, only those files matching the pattern will be listed. For example: `^D` will list only files starting with `D`, while `!^D`, on the contrary, will list only those files NOT starting with `D`.
 
-1) Via the **CLIFM_FILTER** environment variable:
+There are three ways of filtering files. Supposing you want to exclude files ending with `.ext`, the three possible procedures would be:
+
+a. Via the **CLIFM_FILTER** environment variable:
 
 ```sh
-export CLIFM_FILTER=".*\.ext$"`
+export CLIFM_FILTER="!.*\.ext$"`
 ```
 
-2) Via the **Filter** option in the configuration file (do not quote the expression):
+b. Via the **Filter** option in the configuration file (do not quote the expression):
 
-`Filter=.*\.ext$`
+`Filter=!.*\.ext$`
 
-3) Via the `ft` command (do not quote the expression):
+c. Via the `ft` command (do not quote the expression):
 
-`ft .*\.ext$`
+`ft !.*\.ext$`
 
 **NOTE**: Only the second procedure provides a permanent files filter.
 
-**c)** Local filter via the Quick search function (supporting both regular expressions, wildcards, and invert matching) to temporarily filter the current list of files. See the [Search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) section for more information.
+### 3. The Quick search function
+Use the quick search function (supporting both regular expressions, wildcards, and invert matching) to temporarily filter the current list of files. See the [Search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) section for more information.
 
 ---
 
