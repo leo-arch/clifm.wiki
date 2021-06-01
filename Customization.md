@@ -151,7 +151,7 @@ Since CliFM does not depend on the curses library, keybindings are set up via AN
 The plugin can be found in the plugins directory as a C source file. The first step, therefore, is to compile this source file to produce a binary file. Compile as follows:
 
 ```
-gcc -o kbgen kbgen.c
+gcc -o kbgen kbgen.c -lcurses
 ```
 
 Now, just run the plugin entering `./kbgen`. Use either octal, hexadecimal codes or symbols. Example: For <kbd>F12</kbd> `kbgen` will print the following lines:
