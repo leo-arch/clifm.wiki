@@ -214,19 +214,15 @@ will list all .conf files in the directory `/etc`.
 
 The result of the search could be further filtered by specifying a filter type:
 
-`-d` (directory)
-
-`-r` (regular file)
-
-`-l` (symlink)
-
-`-s` (socket)
-
-`-f` (FIFO/pipe)
-
-`-b` (block device)
-
-`-c` (character device)
+| Filter | Meaning |
+| --- | --- |
+| `-d` | directory |
+| `-r` | regular file |
+| `-l` | symlink |
+| `-s` | socket |
+| `-f` | FIFO/pipe |
+| `-b` | block device |
+| `-c` | character device |
 
 For example:
 
