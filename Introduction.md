@@ -184,6 +184,7 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 | | `--only-dirs` | List only directories and symbolic links to directories |
 | | `--open=FILE` | Run as a stand-alone resource opener: open FILE and exit |
 | | `--opener=APPLICATION` | Resource opener to use instead of `Lira`, CliFM's built-in opener |
+| | `--print-sel` | Always print the list of selected files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the configuration file (defaults to `-1`, that is, no limit) |
 | | `--restore-last-path` | Save last visited directory to be restored in the next session |
 | | `--rl-vi-mode` | Set readline to vi editing mode (defaults to emacs editing mode) |
 | | `--share-selbox` | Make the Selection Box common to different profiles |
