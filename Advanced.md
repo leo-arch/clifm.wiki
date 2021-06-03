@@ -29,6 +29,7 @@ Plugins are just POSIX scripts or programs (written in any language) able to add
 
 | Plugin | Default action name | Brief description | Dependencies |
 | --- | --- | --- | --- |
+| [batch_copy.sh](https://github.com/leo-arch/clifm/tree/master/plugins/batch_copy.sh) | `bcp` | Copy multiple files and/or directories into multiple files and/or directories at once |
 | [batch_create.sh](https://github.com/leo-arch/clifm/tree/master/plugins/batch_create.sh) | `bn` | Create multiple files and/or directories at once |
 | [clip.sh](https://github.com/leo-arch/clifm/tree/master/plugins/clip.sh) | `clip` | Send/get files from the primary clipboard | xclip |
 | [colors.sh](https://github.com/leo-arch/clifm/tree/master/plugins/colors.sh) | | Check your terminal color capabilities | |
