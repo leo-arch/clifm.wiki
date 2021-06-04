@@ -85,36 +85,52 @@ You'll find the corresponding packages on the AUR: the [stable](https://aur.arch
 
 Of course, you can also clone, build, and install the package using the [PKGBUILD file](https://github.com/leo-arch/clifm/blob/master/misc/PKGBUILD):
 
-```
-$ git clone https://github.com/leo-arch/clifm.git
-$ cd clifm/misc
-$ makepkg -si
+```sh
+git clone https://github.com/leo-arch/clifm.git
+cd clifm/misc
+makepkg -si
 ```
 
-#### Debian-based
-**NEW**: A .deb package (for x86_64) is now available in [Releases](https://github.com/leo-arch/clifm/releases).
+#### Debian/Ubuntu based systems
+A .deb package (for x86_64) is available in [Releases](https://github.com/leo-arch/clifm/releases).
 
-#### Other Linux distributions (or FreeBSD):
+Just download the package and install it as follows:
+
+```sh
+sudo apt install ./clifm-version-architecture.deb
+```
+
+#### Other Linux distributions or FreeBSD:
 
 1. Clone the repository
 
-```
-$ git clone https://github.com/leo-arch/clifm.git
-$ cd clifm
+```sh
+git clone https://github.com/leo-arch/clifm.git
+cd clifm
 ```
 
 2. Run `make` as follows:
 
-```
-$ sudo make install
+```sh
+sudo make install
 ```
 
 ---
 
 ## Getting help
 
-There are several ways of getting help in CliFM. Once in the program, enter `?` to see a minimal list of options, commands, and keybindings,
-or press <kbd>F1</kbd> to access the manpage (you will find the full description/help here), <kbd>F2</kbd> to go to the **COMMANDS** section of the manpage, or <kbd>F3</kbd> to go to the **KEYBOARD SHORTCUTS** section. A convenient way of getting full information about CliFM commands is via the `ih` action, bound by default to the interactive help plugin (`ihelp.sh`). Just type `ih` to run the plugin (it depends on `FZF`) and select the command you want to obtain information about.
+There are several ways of getting help in CliFM.
+
+| Command / Keybinding | Action |
+| --- | --- |
+| `?` | Print a minimal list of options, commands, and keybindings |
+| <kbd>F1</kbd> | Access the manpage (the full description/help is here) |
+| <kbd>F2</kbd> | Jump to the **COMMANDS** section of the manpage |
+| <kbd>F3</kbd> | Jump to the **KEYBOARD SHORTCUTS** section |
+
+A convenient way of getting full information about CliFM commands is via the `ih` action, bound by default to the interactive help plugin ([ihelp.sh](https://github.com/leo-arch/clifm/blob/master/plugins/ihelp.sh)).
+
+Just type `ih` to run the plugin (it depends on `FZF`) and select the command you want to obtain information about.
 
 ---
 
