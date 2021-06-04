@@ -84,7 +84,7 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 | Operation | Command | Keybinding
 | --- | --- | --- |
 | Create FILE(s)/DIR(s) | `n FILE(s) DIR(s)/` | |
-| Open FILE | `FILE` | |
+| Open FILE **(1)** | `FILE` | |
 | Copy FILE1 to FILE2 | `c FILE1 FILE2` | |
 | Move FILE1 to FILE2 | `m FILE1 FILE2` | |
 | Delete FILE(s) | `r FILE(s)` | |
@@ -114,8 +114,7 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 | Open/change to last selected file | | <kbd>Ctrl-Alt-g</kbd> | |
 | Bookmark last selected file | | <kbd>Ctrl-Alt-b</kbd> |
 
-**NOTES**
-**\*** Files will be opened using the application associated to either the file extension or its MIME file type. `Lira`, CliFM built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section.
+**(1)** Files are opened using the application associated to either the file extension or the file's MIME type. `Lira`, CliFM's built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section.
 
 
 ## Selection
