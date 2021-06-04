@@ -175,7 +175,7 @@ Just type `ih` to run the plugin (it depends on `FZF`) and select the command yo
 | `-z` | `--sort=METHOD` | Sort files by METHOD, where METHOD could be: 0 = none, 1 = name, 2 = size, 3 = atime, 4 = btime, 5 = ctime, 6 = mtime, 7 = version, 8 = extension, 9 = inode, 10 = owner, 11 = group |
 | | `--case-ins-dirjump` | Consult the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) ignoring case |
 | | `--case-ins-path-comp` | [TAB complete](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) paths ignoring case |
-| | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be accessed later by a [shell function]() |
+| | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be accessed later by a [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) |
 | | `--color-scheme=NAME` | Use [color scheme](https://github.com/leo-arch/clifm/wiki/Customization#colors) NAME |
 | | `--cwd-in-title` | Print current directory in terminal window title |
 | | `--disk-usage` | Show disk usage (free/total) for the filesystem to which the current directory belongs |
