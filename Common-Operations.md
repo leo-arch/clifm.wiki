@@ -30,7 +30,8 @@ s5
 to select the directory
 
 ```
-r5```
+r5
+```
 to remove the directory
 
 **NOTE**: In the case of internal commands, ELN's could be written **fused** to the command name, as in this case (`s5` indeed is equivalent to `s 5`). However, this does not apply to external commands.
@@ -52,12 +53,16 @@ s1-5 9-12
 file 3-7
 ```
 
+---
+
 ### Completions
 For both file names and ELN's **TAB completion** is available. The procedure is as straightforward as well known:
 
 `5` -> <kbd>TAB</kbd> -> `Documents`
 
 `Doc` -> <kbd>TAB</kbd> -> `Documents`
+
+---
 
 ## Navigation
 | Action | Command | Keybinding
@@ -88,6 +93,8 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 **3.** Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) section.
 
 **4.** A directory should be already pinned.
+
+---
 
 ## File Operations
 
@@ -128,6 +135,7 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 
 **(1)** Files are opened using the application associated to either the file extension or the file's MIME type. `Lira`, CliFM's built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section.
 
+---
 
 ## Selection
 Three commands are used to control files selection: 
@@ -225,6 +233,8 @@ If you need to specify a specific position for marked selected files in your com
 
 Marked selected files will be inserted in the place of `%f`. If `%f` is not specified, marked files will be inserted at the end of your command.
 
+---
+
 ## Searching
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/search.gif"></p>
@@ -292,6 +302,7 @@ will match all directories in `/etc` **NOT** ending with 's', just as `/!D*` wil
 To perform a *recursive search* use the `-x` parameter, and, optionally, a search path (`DIR`). The search will be performed using **find**(1) as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory.
 Otherwise, the search starts in `DIR`.
 
+---
 
 ## File details
 
@@ -310,6 +321,9 @@ In the case of directories, you can use the `pp` command to include total direct
 ```
 pp5
 ```
+
+---
+
 ## Bookmarks
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/bookmark.gif" /></p>
