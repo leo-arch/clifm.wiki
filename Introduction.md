@@ -294,7 +294,7 @@ For more information about each command see the [detailed description](https://g
 
 FILE/DIR
 
-If the **autocd** and **auto-open** functions are enabled, which is the default, open FILE or change directory to DIR. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. Unlike the `open` function (see below), passing an opening application is not allowed.
+If the **autocd** and **auto-open** functions are enabled, which is the default, open FILE or change directory to DIR. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. Unlike the `open` function (see below), passing an opening application is not allowed. See the ^open` and `cd` commands respectivelly.
 
 ---
 
@@ -308,9 +308,31 @@ Expressions containing no pattern metacharacter are automatically replaced by `/
 
 To search for files in any directory other than the current one, specify the directory name as a further argument. This argument (DIR) could be an absolute path, a relative path, or an ELN. For example, enter `/^A 7` to search for all files starting with 'A' in the directory corresponding to the ELN 7.
 
-The result of the search could be further filtered by specifying a filter type: `-d, -r, -l, -s, -f, -b`, and `-c` (directory, regular file, symbolic link, socket, FIFO/pipe, block device, and character device respectively. For example, `/[.-].*d$ -d Documents/` will list all directories containing a dot or a dash and ending with 'd' in the directory named "Documents".
+The result of the search could be further filtered by specifying a filter type: 
 
-The quick search function also supports invert search: prepend the exclamation mark (!) to negate a given search pattern. For example: `!.*s$ -d /etc` will match all directories in /etc NOT ending with 's', just as `!D*` will match all files in the current directory NOT starting with 'D'.
+| Filter | Target |
+| --- | --- |
+|`-d` | Directory |
+|`-r` | Regular file |
+|`-l` | Symbolic link |
+|`-s` | Socket |
+|`-f` | FIFO/pipe |
+|`-b` | Block device |
+|`-c` | Character device | 
+
+For example, 
+
+```
+/[.-].*d$ -d Documents/
+```
+will list all directories containing a dot or a dash and ending with 'd' in the directory named "Documents".
+
+The quick search function also supports invert search: prepend the exclamation mark (!) to negate a given search pattern. For example:
+
+```
+!.*s$ -d /etc
+```
+will match all directories in /etc NOT ending with 's', just as `!D*` will match all files in the current directory NOT starting with 'D'.
 
 To perform a recursive search use the `-x` parameter, and, optionally, a search path (DIR). The search will be performed using find as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory. Otherwise, the search starts in DIR.
 
@@ -340,19 +362,23 @@ Toggle the autocd function on/off. If set to on, `DIR` amounts to `cd DIR`.
 
 **actions** _[edit]_
 
-With no argument, lists available custom actions (or plugins). Use the 'edit' option to add, remove or modify custom actions. The aim of this function is to allow the user to easily add custom commands and functions to CliFM. In other words, the actions function is a plugins capability.
+With no argument, lists available custom actions (_AKA_, plugins). Use the 'edit' option to add, remove or modify custom actions. The aim of this function is to allow the user to easily add custom commands and functions to CliFM. In other words, the actions function is a plugins capability.
 
 The general procedure is quite simple:
 
-**a)** bind a custom action name to an executable file written in any language you want, be it a shell or Python script, a C program or whatever you like (using the `actions.cfm` file located in the configuration directory). Example: `myaction=myscript.sh`.
+**a)** Bind a custom action name to an executable file written in any language you want, be it a shell or a Python script, a C program or whatever you like (using the `actions.cfm` file located in the configuration directory). For example: 
 
-**b)** Now, drop the corresponding script (in our example, `myscript.sh`) into the plugins directory (see the FILES section below).
+```
+myaction=myscript.sh
+```
+
+**b)** Now, drop the corresponding script (in our example, `myscript.sh`) into the plugins directory (see the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section).
 
 **c)** Once this is done, you can call the script using the custom action name defined before as if it were any other command: run `myaction`, and `myscript.sh` will be executed.
 
 All arguments passed to the action command are passed to the script or program as well (which is run via the system shell).
 
-The plugins provided with CliFM (take a look at the plugins directory) could be used as a starting point to create custom plugins.
+The [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) provided with CliFM could be used as a starting point to create custom plugins.
 
 ---
 
@@ -421,7 +447,15 @@ Create symbolic links (in the current directory) for each specified file. The us
 
 **bm, bookmarks** _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_
 
-With no argument, open the bookmarks menu. Here you can cd into the desired bookmark by entering either its ELN, its shortcut or its name. In this screen you can also add, remove or edit your bookmarks by simply typing 'e' to edit the bookmarks file (which is simply a list of lines with this format: `[shortcut]name:path`. Ex: `[d]documents:/home/user/documents`).
+With no argument, open the bookmarks menu. Here you can cd into the desired bookmark by entering either its ELN, its shortcut or its name. In this screen you can also add, remove or edit your bookmarks by simply typing 'e' to edit the bookmarks file, which is simply a list of lines with this format:
+
+```
+[shortcut]name:path
+```
+Example:
+```
+[d]documents:/home/user/documents
+```
 
 If you want to add or remove a bookmark directly from the command line, use the 'a' and 'd' arguments respectively. Example: `bm a /media/misc` or `bm d`. You can also open a bookmark by typing `bm SHORTCUT' or `bm NAME` (in which latter case TAB completion is available).
 
@@ -431,7 +465,11 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 
 **br, bulk** _ELN/FILE ... n_
 
-Rename at once all files passed as arguments to the function. It accepts single and multiple file names, wildcards, ELN ranges, and the `sel`  keyword. Example: `br myfile 4-10 sel`.
+Rename at once all files passed as arguments to the function. It accepts single and multiple file names, wildcards, ELN ranges, and the `sel`  keyword. For example:
+
+```
+br myfile 4-10 sel
+```
 
 Each file name will be copied into a temporary file, which will be opened with the default text editor (via the mime function), letting the user modify it. Once the file has been modified and saved, the modifications are printed on the screen and the user is asked whether to proceed with the actual bulk renaming or not.
 
@@ -447,7 +485,16 @@ CliFM supports `advcp` and `wcp` to copy files (to add a progress bar to `cp`). 
 
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi`.
 
-The `ln` command allows the use of the `e, edit` option to modify the destination of a symbolic link. Example: `l e 12`, or `le 12`, to relink the symbolic link corresponding to the ELN 12.
+The `l` command allows the use of the `e, edit` option to modify the destination of a symbolic link. For example:
+
+```
+l e 12
+```
+or
+```
+le 12
+```
+to relink the symbolic link corresponding to the ELN 12.
 
 ---
 
@@ -539,7 +586,17 @@ Print an extract from 'What is Free Software?', written by Richard Stallman.
 
 **ft, filter** _[unset] [REGEX]_
 
-With no argument, print the current filter. To remove the current filter use the `unset` option. To set a new filter enter `ft REGEX`, for example: `ft ^.` to prevent hidden files from being listed, or `ft .*~$` to exclude backup or temporary files.
+With no argument, print the current filter. To remove the current filter use the `unset` option. To set a new filter enter `ft REGEX`, for example: 
+
+```
+ft ^.
+```
+to prevent hidden files from being listed, or
+
+```
+ft .*~$
+```
+to exclude backup or temporary files.
 
 The filter will be lost at program exit. To permanently set a files filter use the Filter option (in the configuration file). You can also use the `CLIFM_FILTER` environment variable (see below), though the value of this variable will be lost at system shutdown or reboot.
 
@@ -556,12 +613,13 @@ Toggle hidden files on/off.
 With no arguments, it shows the history list. If `clear` is passed as argument, it will delete all entries in the history file. Finally, `-n` tells the history command to list only the last 'n' commands in the history list.
 
 You can use the exclamation mark (<kbd>!</kbd>) to perform some history commands:
-```
-!!: Execute the last command.
-!n: Execute the command number 'n' in the history list.
-!-n: Execute the last-n command in the history list.
-![STRING]: Execute command starting with STRING. TAB completion is available in this case.
-```
+
+| Command | Description |
+| --- | --- |
+| `!!` | Execute the last command |
+| `!n` | Execute the command number 'n' in the history list |
+| `!-n` | Execute the last-n command in the history list |
+| `![STRING]` | Execute command starting with STRING. TAB completion is available in this case |
 
 ---
 
@@ -579,22 +637,40 @@ With no argument, `j` just lists the entries in the jump database, printing the 
 
 Multiple query strings could be passed to the function. For example, `j et mo` will first check for 'et' in the jump database and then will further filter the search using the second parameter: 'mo'. It will most probably take you (again, provided the directory has been already visited and is the best ranked match) to /etc/modprobe.d directory. Bear in mind that if STR is an actual directory, jump will just cd into it without performing any query.
 
-`j` accepts five modifiers: `e`, `p`, `c`, `o`, and `l`, the first standing for "edit", the second for "parent", the third for "child", the fourth for "order", and the last one for 'list'. Thus, `je` will open the jump database to be edited if needed; `jc` will search for files querying only child directories relative to the current working directory, while 'jp' will do the same but for parent directories. `jo` allows to specify an order number (the left most value in the jump list) instead of a string or a file name, in which case no matching process is performed. Finally, `jl` just prints the matches for the given query string(s), but without changing the current directory. Examples:
+`j` accepts five modifiers:
 
-`jp foo` will take you to the most visited parent directory containing the string "foo".
+| Modifier | Description |
+| --- | --- |
+| `e` | Edit |
+| `p` | Parent |
+| `c` | Child |
+| `o` | Order |
+| `l` | List | 
 
-`jc bar test` will take you to the most visited child directory containing the strings "bar" and "test".
+Thus,
 
-`jo 13` will cd into the path corresponding to the order number 13. TAB completion is available to expand order numbers into the corresponding paths.
+`je` will open the jump database to be edited if needed.
 
-`jl foo` will print all entries in the database matching the word "foo".
+`jc` will search for files querying only child directories relative to the current working directory.
+
+'jp' will do the same but for parent directories.
+
+`jo` allows to specify an order number (the left most value in the jump list) instead of a string or a file name, in which case no matching process is performed.
+
+Finally, `jl` just prints the matches for the given query string(s), but without changing the current directory. Examples:
+
+| Command | Description
+| --- | --- |
+| `jp foo` | cd to the most visited parent directory containing the string "foo" |
+| `jc bar test` | cd to the most visited child directory containing the strings "bar" and "test" |
+| `jo 13` | cd into the path corresponding to the order number 13. TAB completion is available to expand order numbers into the corresponding paths |
+| `jl foo` | print all entries in the database matching the word "foo" |
 
 TAB completion is available for this function.
 
 To reset or modify the jump database as you wish, simply open the jump file using the `je` command, edit whatever needs to be edited, save changes, and close the editor.
 
-An alternative way of navigating the jump database is using the jumper plugin (located in the plugins directory and bound by default
-to the `++` action name), which uses `FZF` to enable fuzzy searches. Just enter `++` to perform a fuzzy search over the jump database.
+An alternative way of navigating the jump database is using the [jumper plugin](https://github.com/leo-arch/clifm/blob/master/plugins/jumper.sh) (located in the plugins directory and bound by default to the `++` action name), which uses `FZF` to enable fuzzy searches. Just enter `++` to perform a fuzzy search over the jump database.
 
 ---
 
@@ -748,15 +824,47 @@ Reload all settings, except those passed as command line arguments, from the con
 
 **s, sel** _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_
 
-Send one or multiple elements (either files or directories) to the Selection Box. `sel` accepts individual elements, range of elements, say 1-6, file names and paths, just as wildcards (globbing) and regular expressions. Example: `s 1 4-10 ^r file* filename /path/to/filename`. To deselect selected files, use the `ds` command (see above), or the <kbd>Alt-d</kbd> keyboard shortcut.
+Send one or multiple elements (either files or directories) to the Selection Box. `sel` accepts individual elements, range of elements, say 1-6, file names and paths, just as wildcards (globbing) and regular expressions. Example:
 
-Just as in the search function, it is also possible to further filter the list of matches indicating the desired file type. For instance, `s ^ -d` will select all directories in the current working directory. For available file type filters see the search function above.
+```
+s 1 4-10 ^r file* filename /path/to/filename
+```
 
-By default, the selection function operates on the current working directory. To select files in any other directory use the `:PATH` expression. For example, to select all regular files with a .conf extension in the /etc directory, the command would be: `s .*\.conf$ -r :/etc`, or using wildcards: `s *.conf -r :/etc`.
+To deselect selected files, use the `ds` command, or the <kbd>Alt-d</kbd> keyboard shortcut.
 
-Just as in the case of the search function, inverse matching is supported for patterns, either wildcards or regular expressions. To invert or reverse the meaning and action of a pattern, just prepend an exclamation mark (`!`). E.g., to select all non-hidden regular files in the Documents directory, issue this command: `s !^. -r :Documents`, or, to select all directories in /etc, except those ending with ".d": `s !*.d -d :/etc`.
+Just as in the search function, it is also possible to further filter the list of matches indicating the desired file type. For instance,
 
-Glob and regular expressions could be used together. For example: `s ^[r|R].*d$ /etc/*.conf` will select all files starting with either 'r' or 'R' and ending with 'd' in the current working directory, plus all .conf files in the /etc directory. However, this use is discouraged if both patterns refer to the same directory, since the second one will probably override the result of the first one.
+```
+s ^ -d
+```
+will select all directories in the current working directory. For available file type filters see the search function above.
+
+By default, the selection function operates on the current working directory. To select files in any other directory use the `:PATH` expression. For example, to select all regular files with a .conf extension in the /etc directory, the command would be:
+
+```
+s .*\.conf$ -r :/etc
+```
+or using wildcards:
+```
+s *.conf -r :/etc
+```
+
+Just as in the case of the search function, inverse matching is supported for patterns, either wildcards or regular expressions. To invert or reverse the meaning and action of a pattern, just prepend an exclamation mark (`!`). E.g., to select all non-hidden regular files in the Documents directory, issue this command:
+
+```
+s !^. -r :Documents
+````
+or, to select all directories in /etc, except those ending with ".d":
+```
+s !*.d -d :/etc
+```
+
+Glob and regular expressions could be used together. For example:
+
+```
+s ^[r|R].*d$ /etc/*.conf
+```
+will select all files starting with either 'r' or 'R' and ending with 'd' in the current working directory, plus all .conf files in the /etc directory. However, this use is discouraged if both patterns refer to the same directory, since the second one will probably override the result of the first one.
 
 It is important to note that glob expressions are evaluated before regular expressions, in such a way that any pattern that could be understood by both kinds of pattern matching mechanisms will be evaluated first according to the former, that is, as a glob expression. For example, `.*`, as regular expression, should match all files. However, since glob expressions are evaluated first, it will only match hidden files. To select all files using a glob expression, try `.* *`, or, with a regular expression: `^` or `(.*?)`. <kbd>Alt-a</kbd> is also available to perform the same operation.
 
