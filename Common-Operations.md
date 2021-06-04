@@ -75,10 +75,10 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 | Switch workspaces | `ws[1-8]` | <kbd>Alt-[1-4]</kbd> |
 | Reprint files in current directory | `rf` | <kbd>Ctrl-r</kbd> |
 | Go to parent directory | `..` | <kbd>Shift-up</kbd> / <kbd>Alt-u</kbd> |
-| Jump to /some/deep/directory **(1)** | `j so dir` |
-| Go up 2 directories **(2)** | `...` | |
-| Bookmarks **(3)** | `bm` | <kbd>Alt-b</kbd> |
-| Change to pinned directory **(4)** | `,` | |
+| Jump to /some/deep/directory<sup>1</sup> | `j so dir` |
+| Go up 2 directories<sup>2</sup> | `...` | |
+| Bookmarks<sup>3</sup> | `bm` | <kbd>Alt-b</kbd> |
+| Change to pinned directory<sup>4</sup> | `,` | |
 | Change to mountpoint | `mp` | <kbd>Alt-m</kbd> |
 | Change to first visited directory | | <kbd>Ctrl-Alt-j</kbd> |
 | Change to last visited directory | | <kbd>Ctrl-Alt-k</kbd> |
@@ -86,13 +86,13 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 
 **NOTES**
 
-**1.** Only provided that `/some/deep/directory` has been already visited and is in the jump database. See the [jump](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) section for more information.
+<sup>1</sup> Only provided that `/some/deep/directory` has been already visited and is in the jump database. See the [jump](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) section for more information.
 
-**2.** Fastback function: Each dot (.) after the first two dots means one more directory to go up. Thus, to go up four directories at once enter 5 dots: `.....`
+<sup>2</sup> Fastback function: Each dot (.) after the first two dots means one more directory to go up. Thus, to go up four directories at once enter 5 dots: `.....`
 
-**3.** Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) section.
+<sup>3</sup> Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) section.
 
-**4.** A directory should be already pinned.
+<sup>4</sup> A directory should be already pinned.
 
 ---
 
@@ -103,7 +103,7 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 | Operation | Command | Keybinding
 | --- | --- | --- |
 | Create FILE(s)/DIR(s) | `n FILE(s) DIR(s)/` | |
-| Open FILE **(1)** | `FILE` | |
+| Open FILE<sup>1</sup> | `FILE` | |
 | Copy FILE1 to FILE2 | `c FILE1 FILE2` | |
 | Move FILE1 to FILE2 | `m FILE1 FILE2` | |
 | Delete FILE(s) | `r FILE(s)` | |
@@ -133,7 +133,7 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 | Open/change to last selected file | | <kbd>Ctrl-Alt-g</kbd> | |
 | Bookmark last selected file | | <kbd>Ctrl-Alt-b</kbd> |
 
-**(1)** Files are opened using the application associated to either the file extension or the file's MIME type. `Lira`, CliFM's built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section.
+<sup>1</sup> Files are opened using the application associated to either the file extension or the file's MIME type. `Lira`, CliFM's built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section.
 
 ---
 
