@@ -787,7 +787,7 @@ The underlying programs used here to mount these remote file systems are: **sshf
 
 Open FILE, which can be either a directory, in which case it works just like the cd command (see above), a regular file, or a symbolic link to either of the two. For example: `o 12`, `o filename`, `o /path/to/filename`.
 
-By default, the open function will open files with the default application associated to them via Lira, the built-in resource opener (see the mime command above). However, if you want to open a file with a different application, just add the application name as second argument, e.g. `o 12 leafpad`. If you want to run the program in the background, simply add the ampersand character: `o 12 &`.
+By default, the open function will open files with the default application associated to them via `Lira`, the built-in resource opener (see the `mime` command above). However, if you want to open a file with a different application, just add the application name as second argument, e.g. `o 12 leafpad`. If you want to run the program in the background, simply add the ampersand character: `o 12 &`.
 
 If the file to be opened is an archive/compressed file, the archive function (see the `ad` command above) will be executed instead.
 
@@ -988,7 +988,7 @@ Show CliFM version details.
 
 CliFM offers up to eight workspaces, each with its own independent path.
 
-With no argument, the ws command prints the list of workspaces and its corresponding paths, highlighting the current workspace. Use NUM to switch to workspace NUM, the plus sign (+) to switch to the next workspace, and the minus sign (-) to switch to the previous workspace. Four keyboard shortcuts are available to easily switch to any of the first four workspaces: <kbd>Alt-[1-4]</kbd>.
+With no argument, the `ws` command prints the list of workspaces and its corresponding paths, highlighting the current workspace. Use `NUM` to switch to workspace NUM, the plus sign (`+`) to switch to the next workspace, and the minus sign (`-`) to switch to the previous workspace. Four keyboard shortcuts are available to easily switch to any of the first four workspaces: <kbd>Alt-[1-4]</kbd>.
 
 Every time an empty workspace is created, it starts in the path of the workspace from which it was invoked (in other words, in the current working directory).
 
