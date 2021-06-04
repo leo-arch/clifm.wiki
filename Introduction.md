@@ -982,7 +982,7 @@ Open DIR, or the current working directory if DIR is not specified, in a new ins
 
 ## Keybindings
 
-**NOTE**: Bear in mind that the following are the default keybindings, but they may be freely modified by the user.
+**NOTE**: Bear in mind that the following are the default keybindings, but may be freely modified by the user.
 
 | Keyboard shortcut | Action |
 | --- | --- |
