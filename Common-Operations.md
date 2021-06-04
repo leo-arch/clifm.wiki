@@ -24,21 +24,33 @@ Entering `Documents` is thus equivalent to entering just `5`: both will `cd` int
 
 Of course, any file operation (be it internal or external) could be used instead. For example:
 
-`s5`, to select the directory
+```
+s5
+```
+to select the directory
 
-`r5`, to remove the directory
+```
+r5```
+to remove the directory
 
 **NOTE**: In the case of internal commands, ELN's could be written **fused** to the command name, as in this case (`s5` indeed is equivalent to `s 5`). However, this does not apply to external commands.
 
 or, using now a shell, external command:
 
-`diff 5 6`, to compare two files, in this case `Documents` and `Downloads` directories.
+```
+diff 5 6
+```
+to compare two files, in this case `Documents` and `Downloads` directories.
 
 **ELN ranges** are also understood:
 
-`s1-5 9-12`
+```
+s1-5 9-12
+```
 
-`file 3-7`
+```
+file 3-7
+```
 
 ### Completions
 For both file names and ELN's **TAB completion** is available. The procedure is as straightforward as well known:
@@ -350,7 +362,7 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 
 | Command | Description |
 | --- | --- |
-| `n myfile mydir/` | Create a new file named _myfile_ and a new directory named _mydir_. Since CliFM is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` or `nano myfile` |
+| `n myfile mydir/` | Create a new file named _myfile_ and a new directory named _mydir_ (note the ending slash). Since CliFM is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` or `mkdir dir` (`md` can be used as well) |
 | `md mydir` | Create a new directory named _mydir_ |
 | `/etc` | Change directory to _/etc_ |
 | `5` | Change to a directory in the current directory by ELN (say 5). **TIP**: Press <kbd>TAB</kbd> to make sure 5 is the directory you want |
@@ -364,17 +376,17 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 | `s 1-4 8 19-26` | Select multiple files in the current directory by ELN |
 | `sb` | List selected files |
 | `ds` | Deselect a few files |
-| `md mydir && mydir` | Create a directory named _mydir_ and cd into it |
+| `n mydir/ && mydir` | Create a directory named _mydir_ and cd into it |
 | `m sel` | Move selected files into the current directory |
 | `r sel` | Remove all selected files |
-| `myfile.txt` | Open _myfile.txt_ (with the default associated application) |
+| `myfile.txt` | Open _myfile.txt_ (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)) |
 | `12` | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> to make sure 12 is the file you want |
 | `o myfile.txt application` / `application myfile.txt` | Open _myfile.txt_ with _application_ |
 | `bm add mydir` | [Bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) _mydir/_ |
 | `bm` / <kbd>Ctrl-b</kbd> | Open/Change to a bookmarked file |
-| `ws2` / <kbd>Alt-2</kbd> | Switch to workspace 2 |
-| `edit` / <kbd>F10</kbd> | View and/or edit the configuration file |
-| `pf set test` | Change to profile _test_ |
+| `ws2` / <kbd>Alt-2</kbd> | Switch to [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) 2 |
+| `edit` / <kbd>F10</kbd> | View and/or edit the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#files) |
+| `pf set test` | Change to [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) _test_ |
 | `hf on` / <kbd>Alt-.</kbd> | Show hidden files |
 | `actions` | List available actions/[plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) |
 | `-` | Want [file previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)? |
