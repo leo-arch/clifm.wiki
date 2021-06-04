@@ -649,7 +649,7 @@ Toggle icons on/off
 
 `j` is the fastest way of using Kangaroo, a directory jumper function to quickly navigate through the jump database (i.e. a database of visited directories).
 
-With no argument, `j` just lists the entries in the jump database, printing the order number of the corresponding entry, the number of visits, the days since the first visit, the rank value, and the directory name itself (an asterisk next to the rank value means that the corresponding directory is bookmarked). Otherwise, it searches for STR in the database and cd into the best ranked matching entry. Example: `j D` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. For a more detailed description of the matching algorithm see the KANGAROO FREQUENCY ALGORITHM section below.
+With no argument, `j` just lists the entries in the jump database, printing the order number of the corresponding entry, the number of visits, the days since the first visit, the rank value, and the directory name itself (an asterisk next to the rank value means that the corresponding directory is bookmarked). Otherwise, it searches for STR in the database and cd into the best ranked matching entry. Example: `j D` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. For a more detailed description of the matching algorithm see the [Kangaroo frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) section.
 
 Multiple query strings could be passed to the function. For example, `j et mo` will first check for 'et' in the jump database and then will further filter the search using the second parameter: 'mo'. It will most probably take you (again, provided the directory has been already visited and is the best ranked match) to /etc/modprobe.d directory. Bear in mind that if STR is an actual directory, jump will just cd into it without performing any query.
 
@@ -675,7 +675,7 @@ Thus,
 
 Finally, `jl` just prints the matches for the given query string(s), but without changing the current directory. Examples:
 
-| Command | Description
+| Command | Description |
 | --- | --- |
 | `jp foo` | cd to the most visited parent directory containing the string "foo" |
 | `jc bar test` | cd to the most visited child directory containing the strings "bar" and "test" |
@@ -736,26 +736,46 @@ With no arguments, prints the list of messages in the current session. The `clea
 
 **n, new** _[FILE, DIR/ ...n]_
 
-Create new files and/or directories. File names ending with a slash (/) will be taken as directory names and created via the shell command `mkdir -p`. Otherwise, they will be created using the `touch` shell command. Example: `n myfile mydir/`. If no file name is specified, the user will be asked to enter one.
+Create new files and/or directories. File names ending with a slash (`/`) will be taken as directory names and created via the shell command `mkdir -p`. Otherwise, they will be created using the `touch` shell command. Example:
+
+```
+n myfile mydir/
+```
+
+If no file name is specified, the user will be asked for one.
 
 ---
 
 **net** _[smb, ftp, sftp]://ADDRESS [OPTIONS]_
 
-Access a remote file system, either via `SSH`, `FTP`, or `SMB` protocols. To access the file system of a machine via SSH, use the following URI scheme: `sftp://[USER@]HOST:[/REMOTE-DIR] [PORT]`. Bracketed elements are optional. If no user is specified, CliFM will attempt to login using the current local username. If no port is specified, the default port (22, if SSH) will be used.
-
-To access the remote file system via SMB, this scheme should be used instead: smb://[USER@]HOST[/SHARE][/REMOTE-DIR] [OPTIONS]. The URI scheme for FTP connections is this: `ftp://HOST[:PORT] [OPTIONS]`. Network resources are mounted in `/tmp/clifm/remote_dir`, replacing all slashes in remote_dir by underscores. To disconnect from the remote machine, use `fusermount3 -u` for SSH, `fusermount -u` for FTP, and `umount` for SMB, followed by the corresponding mountpoint. Examples:
+Access a remote file system, either via `SSH`, `FTP`, or `SMB` protocols. To access the file system of a machine via SSH, use the following URI scheme:
 
 ```
-                net sftp://john@192.168.0.25:Documents/misc port=2222
-                fusermount3 -u /tmp/clifm/remote/john@192.168.0.25:Documents_misc
-
-                net smb://192.168.1.34/share username=laura,password=my_pass
-                umount /tmp/clifm/remote/192.168.0.34_share
-
-                net ftp://192.168.0.123:2121 user=me:mypass
-                fusermount -u /tmp/clifm/remote/192.168.0.123:2121
+sftp://[USER@]HOST:[/REMOTE-DIR] [PORT]
 ```
+
+Bracketed elements are optional. If no user is specified, CliFM will attempt to login using the current local username. If no port is specified, the default port (22, if SSH) will be used.
+
+To access the remote file system via SMB, this scheme should be used instead:
+
+```
+smb://[USER@]HOST[/SHARE][/REMOTE-DIR] [OPTIONS]
+```
+
+The URI scheme for FTP connections is this:
+
+```
+ftp://HOST[:PORT] [OPTIONS]
+```
+
+Network resources are mounted in `/tmp/clifm/remote_dir`, replacing all slashes in remote_dir by underscores. To disconnect from the remote machine, use `fusermount3 -u` for SSH, `fusermount -u` for FTP, and `umount` for SMB, followed by the corresponding mountpoint. Examples:
+
+| | Mount command | Unmount command |
+| --- | --- | --- |
+| **SSH** | `net sftp://john@192.168.0.25:Documents/misc port=2222` | `fusermount3 -u /tmp/clifm/remote/john@192.168.0.25:Documents_misc` |
+| **SMB** | `net smb://192.168.1.34/share username=laura,password=my_pass` |`umount /tmp/clifm/remote/192.168.0.34_share` |
+| **FTP** | `net ftp://192.168.0.123:2121 user=me:mypass` | `fusermount -u /tmp/clifm/remote/192.168.0.123:2121` |
+
 
 NOTE: `fusermount3` is Linux-specific. On FreeBSD `umount` should be used instead.
 
@@ -769,13 +789,13 @@ Open FILE, which can be either a directory, in which case it works just like the
 
 By default, the open function will open files with the default application associated to them via Lira, the built-in resource opener (see the mime command above). However, if you want to open a file with a different application, just add the application name as second argument, e.g. `o 12 leafpad`. If you want to run the program in the background, simply add the ampersand character: `o 12 &`.
 
-If the file to be opened is an archive/compressed file, the archive function (see the ad command above) will be executed instead.
+If the file to be opened is an archive/compressed file, the archive function (see the `ad` command above) will be executed instead.
 
 ---
 
 **opener** _[default] [APPLICATION]_
 
-With no argument, prints the currently used resource opener (by default, Lira, CliFM's built-in opener). Otherwise, set APPLICATION as opener or, if `default` is passed instead, use Lira.
+With no argument, prints the currently used resource opener (by default, `Lira`, CliFM's built-in opener). Otherwise, set APPLICATION as opener or, if `default` is passed instead, use `Lira`.
 
 ---
 
