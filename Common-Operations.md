@@ -118,37 +118,57 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 
 
 ## Selection
-Three commands are used to control files selection: `s` (short for `sel`), `ds` (short for `desel`), and `sb` (short for `selbox`).
+Three commands are used to control files selection: 
+
+| Command | Description |
+| --- |--- |
+| `s` / `sel` | Select files |
+| `ds` / `desel` | Deselect files |
+`sb` / `selbox` | Print the content of the Selection Box |
 
 The syntax of the `s` command is this:
 
-`s, sel ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]`
+```
+s, sel ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]
+```
 
 The `s` command allows you to send one or multiple elements (either files or directories) to the `Selection Box`. `sel` accepts individual elements, range of elements, say 1-6, file names and paths, just as wildcards (globbing) and regular expressions. Example:
 
-`s 1 4-10 ^r file* filename /path/to/filename`
+```
+s 1 4-10 ^r file* filename /path/to/filename
+```
 
 Just as in the search function, it is also possible to further filter the list of matches indicating the desired file type. For instance, 
 
-`s ^ -d`
+```
+s ^ -d
+```
 
 will select all directories in the current working directory. For available file type filters consult the [search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) section.
 
 By default, the selection function operates on the current working directory. To select files in any other directory use the `:PATH` expression. For example, to select all regular files with a `.conf` extension in the `/etc` directory, the command would be:
 
-s .*\.conf$ -r :/etc`
+```
+s .*\.conf$ -r :/etc
+```
 
 or using wildcards:
 
-`s *.conf -r :/etc`
+```
+s *.conf -r :/etc
+```
 
 Just as in the case of the search function, inverse matching is supported for patterns, either wildcards or regular expressions. To invert or reverse the meaning and action of a pattern, just prepend an exclamation mark (`!`). E.g., to select all non-hidden regular files in the `Documents` directory, issue this command:
 
-s !^. -r :Documents`
+```
+s !^. -r :Documents
+```
 
 or, to select all directories in `/etc`, except those ending with ".d":
 
-`s !*.d -d :/etc`
+```
+s !*.d -d :/etc
+```
 
 Glob and regular expressions could be used together. For example: `s ^[r|R].*d$ /etc/*.conf` will select all files starting with either 'r' or 'R' and ending with 'd' in the current working directory, plus all .conf files in the /etc directory. However, this use is discouraged if both patterns refer to the same directory, since the second one will probably override the result of the first one.
 
@@ -165,21 +185,31 @@ Use the `sb` command (or <kbd>Alt-s</kbd>) to show the elements currently contai
 
 In order to operate on selected files the `sel` keyword is used: indeed, `sel` amounts to `all selected files`. In this way, you can use the `sel` keyword with any command, be it internal o external. For example:
 
-`r sel`, to remove all selected files
+```
+r sel
+```
+to remove all selected files
 
 or
 
-`ls -l sel`, to print the properties of all selected files
+```
+ls -l sel
+```
+to print the properties of all selected files
 
 To operate only on some selected files, use the `fzfsel` plugin (invoked via the `*` action name) as follows:
 
-`* ls -l`
+```
+* ls -l
+```
 
 The user will be prompted to mark some selected files (via `FZF`), which then will be passed as parameters to the corresponding command, in this case `ls -l`.
 
 If you need to specify a specific position for marked selected files in your command, use the `%f` placeholder as follows:
 
-`* cp %f /misc/docs`
+```
+* cp %f /misc/docs
+```
 
 Marked selected files will be inserted in the place of `%f`. If `%f` is not specified, marked files will be inserted at the end of your command.
 
@@ -189,11 +219,15 @@ Marked selected files will be inserted in the place of `%f`. If `%f` is not spec
 
 Files searching is done in CliFM using the slash key (`/`). The general usage of the search function is as follows:
 
-`/PATTERN [-filetype] [-x] [DIR]`
+```
+/PATTERN [-filetype] [-x] [DIR]
+```
 
 Just type `/` followed by a glob or regular (or extended regular) expression, and CliFM will list all matches in the current working directory. For example, both
 
-`/*.pdf` and `/.pdf$`
+```
+/*.pdf` and `/.pdf$
+```
 
 will list all PDF files in the current working directory, the former using wildcards, and the second a regular expression.
 
@@ -203,11 +237,15 @@ Expressions containing no pattern metacharacter are automatically replaced by '/
 
 To search for files in any directory other than the current one, specify the directory name as a further argument. This argument (DIR) could be an absolute path, a relative path, or an ELN. For example, 
 
-`/^A 7`
+```
+/^A 7
+```
 
 will search for all files starting with 'A' in the directory corresponding to the ELN 7, while
 
-`/*.conf /etc`
+```
+/*.conf /etc
+```
 
 will list all .conf files in the directory `/etc`. 
 
@@ -225,13 +263,17 @@ The result of the search could be further filtered by specifying a filter type:
 
 For example:
 
-`/[.-].*d$ -d Documents/`
+```
+/[.-].*d$ -d Documents/
+```
 
 will list all directories containing a dot or a dash and ending with 'd' in the directory named `Documents`.
 
 The quick search function also supports invert search: prepend the exclamation mark (`!`) to negate a given search pattern. For example:
 
-`/!.*s$ -d /etc`
+```
+/!.*s$ -d /etc
+```
 
 will match all directories in `/etc` **NOT** ending with 's', just as `/!D*` will match all files in the current directory **NOT** starting with 'D'.
 
@@ -245,22 +287,26 @@ By default, CliFM only lists file names. To toggle to detail or long view mode p
 
 To get more detailed information about one or more files properties, use the `p` command (short for `prop`). For example:
 
-`p5 10`
+```
+p5 10
+```
 
 to get information about those files whose ELN's are 5 and 10 (in the case of our image above, `Documents` and `.local` directories). The output format is based on the output of the `stat` shell command, but, again, it is completely independent from it.
 
 In the case of directories, you can use the `pp` command to include total directory size as well. Example:
 
-`pp5`
-
-
+```
+pp5
+```
 ## Bookmarks
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/bookmark.gif" /></p>
 
 `bm` (short for `bookmarks`) is the command used to administer user bookmarks. The general syntax for this command is this:
 
-`bm, bookmarks [a, add PATH] [d, del] [edit] [SHORTCUT, NAME]`
+```
+bm, bookmarks [a, add PATH] [d, del] [edit] [SHORTCUT, NAME]
+```
 
 With no argument, `bm` opens the bookmarks menu (<kbd>Alt-b</kbd> is also available). Here you can cd into the desired bookmark by entering either its ELN, its shortcut or its name.
 
@@ -268,21 +314,29 @@ If we consider the first line of this image, `1` is the ELN, `h` the shortcut, a
 
 In this screen you can also add, remove or edit your bookmarks by simply typing 'e' to edit the bookmarks file (<kbd>F11</kbd> is available as well), which is simply a list of lines with this format:
 
-`[shortcut]name:path`
+```
+[shortcut]name:path
+```
 
 For example:
 
-`[d]documents:/home/user/documents`
+```
+[d]documents:/home/user/documents
+```
 
 To delete a bookmarks, just remove the corresponding line from the bookmarks file (`$XDG_CONFIG_HOME/clifm/profiles/NAME/bookmarks.cfm`).
 
 If you want to add or remove a bookmark directly from the command line, use the 'a' and 'd' arguments respectivelly. Example:
 
-`bm a /media/misc`
+```
+bm a /media/misc
+```
 
 or
 
-`bm d`
+```
+bm d
+```
 
 You can also open a bookmark by typing `bm shortcut` or `bm name` (in which latter case TAB completion is available).
 
