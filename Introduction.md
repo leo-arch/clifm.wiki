@@ -45,11 +45,11 @@ Users really used to the command line will feel really comfortable with a non-cu
 
 ### Design decisions
 
-The main key to CLiFM's design is, as you can guess, the decision **not to rely on the curses interface**. Do we avoid curses because it is bad? NOT AT ALL. Curses is in fact an amazing library, and curses FM's are just great. We decided to leave curses aside mainly because a non-curses FM deserves to exist. After all, Unix and FLOSS software are the land of freedom, and freedom imply choices, and choices imply alternatives.
+The main key to CliFM's design is, as you can guess, the decision **not to rely on the curses interface**. Do we avoid curses because it is bad? NOT AT ALL. Curses is in fact an amazing library, and curses FM's are just great. We decided to leave curses aside mainly because a non-curses FM deserves to exist. After all, Unix and FLOSS software are the land of freedom, and freedom imply choices, and choices imply alternatives.
 
 So, without curses, the question is: How do we access files? The obvious answer is: "Like in the shell, via file names". But there's still another option: numbers, that is to say, numbers corresponding to each listed file name: it is easier to type just "1" than an entire file name. This is what we call ELN, namely, "Entry List Number". And thereby, the curses interface was replaced by **a fully command line interface using both file names and ELN's**.
 
-In a purely command line environment we can only type commands; and that's what we did. But in order to make our commands easy and fast we needed to implement really **short commands**, ideally one character long (most of them supporting also a long alternative).
+In a purely command line environment we can only type commands; and that's what we did. But in order to make our commands easy and fast we needed to implement really **short commands**, ideally one character long (most of them however supporting also a long alternative).
 
 But typing could be cumbersome and tricky sometimes, specially when it comes to long file names or paths. The same goes for numbers, or ELN's: is this number really the number of the file I want? To address this issue, and because this is the traditional command line way, we build a **completion/expansion system** based on **readline**(3). The TAB key is the command line best friend. And do not think we didn't try alternatives to readline. But for better or worse it is the most complete line editing library out there.
 
@@ -63,7 +63,7 @@ But typing could be cumbersome and tricky sometimes, specially when it comes to 
 
 **Customization**: Customization is not really a need, or at least, not a program's need. It is however more like a good and friendly gesture towards the user. The ability of making the program fit my needs and preferences, to adapt it to my own system and environment, the ability to play and tinker with the program, is something that, for very good reasons, users really appreciate. The more a program is "mine", the less alien it is for me. And after all, every piece of (free) software is (or at least should be) devoted to the users.
 
-**Portability**: Portability is also important to us, but for the time being we have devoted much more attention to performance than to portability. Nonetheless, CLiFM is working fine not only on Linux, of course, but also on FreeBSD, and not only on X86_64 architectures, but on i386 and ARM machines as well.
+**Portability**: Portability is also important to us, but for the time being we have devoted much more attention to performance and features than to portability. Nonetheless, CliFM is working fine not only on Linux, of course, but also on FreeBSD, and not only on X86_64 architectures, but on i386 and ARM machines as well.
 
 Needles to say, to build a friendly, collaborative community around CliFM is one of our main aims.
 
@@ -132,7 +132,7 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 | `-A` | `--show-hidden` | Show hidden files |
 | `-b` | `--bookmarks-file=FILE` | Specify an alternative bookmarks file |
 | `-c` | `--config-file=FILE` | Specify an alternative configuration file |
-| `-e` | `--no-eln` | Do not print ELN (entry list number) at the left of each file name |
+| `-e` | `--no-eln` | Do not print [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) at the left of each file name |
 | `-f` | `--no-folders-first` | Do not list folders first |
 | `-F` | `--folders-first` | List folders first (default) |
 | `-g` | `--pager` | Enable the pager |
@@ -140,62 +140,73 @@ or press <kbd>F1</kbd> to access the manpage (you will find the full description
 | `-h` | `--help` | Show help and exit |
 | `-i` | `--no-case-sensitive` | No case-sensitive files listing (default) |
 | `-I` | `--case-sensitive` | Case-sensitive files listing |
-| `-k` | `--keybindings-file=FILE` | Specify an alternative keybindings file |
+| `-k` | `--keybindings-file=FILE` | Specify an alternative [keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) file |
 | `-l` | `--no-long-view` | Disable long view mode (default) |
 | `-L` | `--long-view` | Enable long view mode |
 | `-m` | `--dirhist-map` | Enable the directory history map |
 | `-o` | `--no-list-on-the-fly` | `cd` works as the shell **cd**(1) command |
 | `-O` | `--list-on-the-fly` | `cd` lists files on the fly (default) |
 | `-p` | `--path=PATH` | Use PATH as CliFM starting path. This option is deprecated: use positional parameters instead. For example: `clifm /some/path` |
-| `-P` | `--profile=PROFILE` | Use (or create) PROFILE as profile |
+| `-P` | `--profile=PROFILE` | Use (or create) PROFILE as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) |
 | `-s` | `--splash` | Enable the splash screen |
 | `-S` | `--stealth-mode` | Leave no trace on the host system. Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
 | `-u` | `--no-unicode` | Disable unicode |
 | `-U` | `--unicode` | Enable unicode to correctly list file names containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
 | `-v` | `--version` | Show version details and exit |
-| `-w` | `--workspace=NUM` | Start in workspace NUM |
+| `-w` | `--workspace=NUM` | Start in [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) NUM |
 | `-x` | `--ext-cmds` | Allow the use of external, shell commands |
 | `-y` | `--light-mode` | Enable the light mode |
 | `-z` | `--sort=METHOD` | Sort files by METHOD, where METHOD could be: 0 = none, 1 = name, 2 = size, 3 = atime, 4 = btime, 5 = ctime, 6 = mtime, 7 = version, 8 = extension, 9 = inode, 10 = owner, 11 = group |
-| | `--case-ins-dirjump` | Consult the jump database ignoring case |
-| | `--case-ins-path-comp` | TAB complete paths ignoring case |
-| | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be accessed later by a shell function. See the manpage |
-| | `--color-scheme=NAME` | Use color scheme NAME |
+| | `--case-ins-dirjump` | Consult the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) ignoring case |
+| | `--case-ins-path-comp` | [TAB complete](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) paths ignoring case |
+| | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be accessed later by a [shell function]() |
+| | `--color-scheme=NAME` | Use [color scheme](https://github.com/leo-arch/clifm/wiki/Customization#colors) NAME |
 | | `--cwd-in-title` | Print current directory in terminal window title |
 | | `--disk-usage` | Show disk usage (free/total) for the filesystem to which the current directory belongs |
 | | `--enable-logs` | Enable program logs |
-| | `--expand-bookmarks` | Expand bookmark names into the corresponding bookmark paths. TAB completion for bookmark names is also available |
-| | `--icons` | Enable icons |
+| | `--expand-bookmarks` | Expand [bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) names into the corresponding bookmark paths. TAB completion for bookmark names is also available |
+| | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
 | | `--icons-use-file-color` | Icons color follows file color |
 | | `--list-and-quit` | List files and quit. It may be used in conjunction with `-p` |
 | | `--max-dirhist` | Maximum number of visited directories to remember |
 | | `--max-files=NUM` | List only up to NUM files |
 | | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if `\z` is used in the prompt) |
-| | `--no-dir-jumper` | Disable the directory jumper function |
-| | `--no-cd-auto` | By default, CliFM changes to directories by just specifying the corresponding ELN (e.g. `12` instead of `cd 12`). This option forces the use of 'cd' |
+| | `--no-dir-jumper` | Disable the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) function |
+| | `--no-cd-auto` | By default, CliFM changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) (e.g. `12` instead of `cd 12`). This option forces the use of 'cd' |
 | | `--no-classify` | Do not append file type indicators |
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
-| | `--no-colors` | Disable file type colors for files listing |
+| | `--no-colors` | Disable file [type colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) for files listing **(1)** |
 | | `--no-columns` | Disable columned files listing |
-| | `--no-files-counter` | Disable the files counter for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
+| | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
 | | `--no-open-auto` | Same as no-cd-auto, but for files |
 | | `--no-tips` | Disable startup tips |
 | | `--no-welcome-message` | Disable the welcome message |
 | | `--only-dirs` | List only directories and symbolic links to directories |
-| | `--open=FILE` | Run as a stand-alone resource opener: open FILE and exit |
+| | `--open=FILE` | Run as a stand-alone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open FILE and exit |
 | | `--opener=APPLICATION` | Resource opener to use instead of `Lira`, CliFM's built-in opener |
-| | `--print-sel` | Always print the list of selected files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the configuration file. Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any other positive value |
+| | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the configuration file. Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any other positive value |
 | | `--restore-last-path` | Save last visited directory to be restored in the next session |
-| | `--rl-vi-mode` | Set readline to vi editing mode (defaults to emacs editing mode) |
-| | `--share-selbox` | Make the Selection Box common to different profiles |
+| | `--rl-vi-mode` | Set readline to `vi` editing mode (defaults to `emacs` editing mode) |
+| | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z, which is the default order) |
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
+
+**(1)** When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
+
+| Indicator | File type |
+| --- | --- |
+| `/` | Directory |
+| `@` | Symbolic link |
+| `*` | Executable file |
+| `=` | Socket |
+| `\|` | FIFO/pipe |
+| `?` | Unknown |
 
 ---
 
 ## Commands: Short summary
 
-For more information about each command see the [detailed description](https://github.com/leo-arch/clifm/wiki/Introduction#commands-detailed-description)
+For more information about each command see the [detailed description](https://github.com/leo-arch/clifm/wiki/Introduction#commands-detailed-description).
 
 **NOTE**: TAB completion is available for long commands.
 
