@@ -16,27 +16,34 @@
 
 The following variables are read at initialization time:
 
-**CLIFM_FILE_COLORS**: A colon separated list of file type color codes in the same form specified above in the [colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) section
-
-**CLIFM_EXT_COLORS**: Same as above, but for file extensions
-
-**CLIFM_IFACE_COLORS**: Same as above, but for different element of ClIFM's interface
-
-**CLIFM_FILTER**: Define a file filter. If set, this variable overrides the Filter option in the configuration file
+| Variable name | Description |
+| --- | --- |
+| `CLIFM_FILE_COLORS` | A colon separated list of file type color codes in the same form specified above in the [colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) section |
+| `CLIFM_EXT_COLORS` | Same as above, but for file extensions |
+| `CLIFM_IFACE_COLORS` | Same as above, but for different element of ClIFM's interface |
+| `CLIFM_FILTER` | Define a file filter. If set, this variable overrides the Filter option in the configuration file |
 
 Except when running in stealth mode, CliFM sets the following environment variables:
 
-**CLIFM**: This variable is set to 1 to let other programs know they were spawned by CliFM
+| Variable name | Description |
+| --- | --- |
+| `CLIFM` | This variable is set to `1` to let other programs know they were spawned by CliFM
+| `CLIFM_PROFILE` | This variable is set to the current profile of CliFM (if using two or more instances of CliFM under different profiles, the last one will be used). Specially useful to develop CliFM plugins on a per profile basis |
+| `CLIFM_SELFILE` | The path to the current selection file |
+| `CLIFM_BUS` | This variable contains the path of a pipe by means of which plugins can talk to CliFM. Just write to the pipe and CliFM will hear and handle the message immediately after the plugin's execution. If the message is a path, CliFM will run the open function, changing the current directory to the new path, if a directory, or opening it with the resource opener, if a file. Otherwise, if the message is not a path, it will be taken and executed as a command. |
 
-`CLIFM_PROFILE`: This variable is set to the current profile of CliFM (if using two or more instances of CliFM under different profiles, the last one will be used). Specially useful to develop CliFM plugins on a per profile basis.
+### Writing to CLIFM_BUS
 
-**CLIFM_SELFILE**: The path to the current selection file.
+```sh
+echo "/tmp" > "$CLIFM_BUS"
+```
+tells CliFM to change the current directory to /tmp
 
-**CLIFM_BUS**: This variable contains the path of a pipe by means of which plugins can talk to CliFM. Just write to the pipe and CliFM will hear and handle the message immediately after the plugin's execution. If the message is a path, CliFM will run the open function, changing the current directory to the new path, if a directory, or opening it with the resource opener, if a file. Otherwise, if the message is not a path, it will be taken and executed as a command. Examples:
 
-`echo "/tmp" > "$CLIFM_BUS"` tells CliFM to change the current directory to /tmp
-
-`echo "s *.png" > "$CLIFM_BUS"` makes CliFM select all files in the current directory ending with ".png"
+```sh
+echo "s *.png" > "$CLIFM_BUS"
+```
+makes CliFM select all files in the current directory ending with ".png"
 
 The pipe (`CLIFM_BUS`) is deleted immediately after the execution of its content and recreated before running any other plugin.
 
@@ -104,29 +111,28 @@ The directory jumper function is designed to learn the navigation habits of the 
 
 The information stored in the database, always per directory, is:
 
-**a)** Number of visits
+**a)** `Number of visits`
 
-**b)** Date of first visit (seconds since the Unix epoch)
+**b)** `Date of first visit` (seconds since the Unix epoch)
 
-**c)** Date of the last visit
+**c)** `Date of the last visit`
 
-**d)** The full path of each visited directory
+**d)** `The full path of each visited directory`
 
 With this information it is possible to construct a ranking of directories to offer the user the most accurate matches for each query string. The matching algorithm takes into account mainly two factors: frequency and recency (which is why this kind of algorithm is often called a `frecency` algorithm).
 
 After getting an initial list of matches based on the query string(s) entered by the user, the frequency algorithm is applied on each entry in the list. The algorithm is quite simple: (visits * 100) / days-since-first-visit. As a result, we get the average of visits per day since the day of the first visit (what we call the directory rank).
 
-There are however some further steps in the ranking process: Bonus points.
+There are however some further steps in the ranking process: **Bonus points**.
 
 Extra credits or penalties are assigned based on the directories last access time according to the following simple algorithms:
 
-Within last hour:  rank * 4
-
-Within last day:   rank * 2
-
-Within last week:  rank / 2
-
-More than a week:  rank / 4
+| Time | Algorithm |
+| --- | --- |
+| Within last hour | `rank * 4` |
+| Within last day | `rank * 2` |
+| Within last week | `rank / 2` |
+| More than a week |  `rank / 4` |
 
 If the last query string matches the basename of a directory, the entry for this directory has 300 extra credits. This is done simply because we normally use directory basenames as query strings: they are easier to remember.
 
@@ -164,35 +170,49 @@ Each line in the MIME list file consists of:
 
 Note that the syntax departs here from the Freedesktop specification in that we do not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
 
-`MIME=CMD ARGS;CMD ARGS; ...`
+```
+MIME=CMD ARGS;CMD ARGS; ...
+```
 
 or, for file extensions:
 
-`E:EXT=CMD ARGS;CMD ARGS; ...`
+```
+E:EXT=CMD ARGS;CMD ARGS; ...
+```
 
 Examples:
 
 Match single extension:
 
-`E:^txt$:leafpad;nano`
+```
+E:^txt$:leafpad;nano
+```
 
 Note the 'E' character: it indicates that this rule is intended to match a file extension and not a MIME type.
 
 Match multiple extensions:
 
-`E:^(sh|c|py|pl)$:geany;leafpad;nano`
+```
+E:^(sh|c|py|pl)$:geany;leafpad;nano
+```
 
 Match single mimetype:
 
-`^audio/mp3$=ffplay -nodisp -autoexit;mpv;mplayer`
+```
+^audio/mp3$=ffplay -nodisp -autoexit;mpv;mplayer
+```
 
 Match multiple mimetypes:
 
-`^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem`
+```
+^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem
+```
 
 In case of MIME types, you can also write the entire expression without relying on any regular expression. For example:
 
-`text/plain=nano`
+```
+text/plain=nano
+```
 
 `Lira` will check the file line by line, and if a matching line is found, and if at least one of the specified applications exists, this application will be used to open the corresponding associated file. Else, the next line will be checked. In other words, the precedence order is top to bottom (for lines) and left to right (for applications).
 
@@ -236,7 +256,9 @@ CliFM supports up to eight workspaces (also known as tabs). Each workspace has i
 
 To switch between workspaces you can use the `ws` command or press <kbd>Alt-[1-4]</kbd>. For example, to switch to workspace 3:
 
-`ws3`
+```
+ws3
+```
 
 or 
 
@@ -244,7 +266,9 @@ or
 
 You can also select your starting workspace via command line parameters using the `-w`, `--workspace` option. This option could be used in combination with positional parameters to set the starting path as well. So, to start in `/etc` in the workspace 4, start CliFM as follows:
 
-`clifm -w4 /etc`
+```
+clifm -w4 /etc
+```
 
 By default, the prompt shows the current workspace number enclosed in square brackets, as shown in the picture above.
 
@@ -266,13 +290,17 @@ Profile data is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE`.
 
 To create a new profile you can start CliFM with the `-P`, `--profile` option, specifying the profile name (for instance: `clifm -P new_profile`), or using the `pf` command as follows:
 
-`pf add new_profile`
+```
+pf add new_profile
+```
 
 ### Switching profiles
 
 To switch between profiles while running CliFM, issue this command:
 
-`pf set my_profile`
+```
+pf set my_profile
+```
 
 You can also use <kbd>Ctrl-Atl-o</kbd> and <kbd>Ctrl-Atl-p</kbd> to switch to the previous and next profile respectively.
 
@@ -280,6 +308,8 @@ You can also use <kbd>Ctrl-Atl-o</kbd> and <kbd>Ctrl-Atl-p</kbd> to switch to th
 
 To delete a profile, use, again, the `pf` command:
 
-`pf del my_profile`
+```
+pf del my_profile
+```
 
 **NOTE**: TAB completion is available for profile names.
