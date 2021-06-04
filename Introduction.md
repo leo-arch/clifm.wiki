@@ -150,7 +150,7 @@ Just type `ih` to run the plugin (it depends on `FZF`) and select the command yo
 | `-e` | `--no-eln` | Do not print [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) at the left of each file name |
 | `-f` | `--no-folders-first` | Do not list folders first |
 | `-F` | `--folders-first` | List folders first (default) |
-| `-g` | `--pager` | Enable the pager |
+| `-g` | `--pager` | Enable `Mas`, the files list pager |
 | `-G` | `--no-pager` | Disable the pager (default) |
 | `-h` | `--help` | Show help and exit |
 | `-i` | `--no-case-sensitive` | No case-sensitive files listing (default) |
@@ -164,7 +164,7 @@ Just type `ih` to run the plugin (it depends on `FZF`) and select the command yo
 | `-p` | `--path=PATH` | Use PATH as CliFM starting path. This option is deprecated: use positional parameters instead. For example: `clifm /some/path` |
 | `-P` | `--profile=PROFILE` | Use (or create) PROFILE as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) |
 | `-s` | `--splash` | Enable the splash screen |
-| `-S` | `--stealth-mode` | Leave no trace on the host system. Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
+| `-S` | `--stealth-mode` | [Leave no trace on the host system](https://github.com/leo-arch/clifm/wiki/Advanced/_edit#stealth-mode). Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
 | `-u` | `--no-unicode` | Disable unicode |
 | `-U` | `--unicode` | Enable unicode to correctly list file names containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
 | `-v` | `--version` | Show version details and exit |
