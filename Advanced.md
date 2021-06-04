@@ -43,16 +43,16 @@ Plugins are just POSIX scripts or programs (written in any language) able to add
 | [ihelp.sh](https://github.com/leo-arch/clifm/tree/master/plugins/ihelp.sh) | `ih` | Interactive manpage navigation | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
 | [img_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/img_viewer.sh) | `i` | View images as thumbnails | [sxiv](https://github.com/muennich/sxiv), feh or [lsix](https://github.com/hackerb9/lsix) |
 | [jumper.sh](https://github.com/leo-arch/clifm/tree/master/plugins/jumper.sh) | `++` | Fuzzy directory jumper | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
-| [kbgen](https://github.com/leo-arch/clifm/tree/master/plugins/kbgen.c)* | `kbgen` | Generate escape sequences for keyboard presses to customize CliFM keybindings | |
+| [kbgen](https://github.com/leo-arch/clifm/tree/master/plugins/kbgen.c)<sup>1</sup> | `kbgen` | Generate escape sequences for keyboard presses to customize CliFM keybindings | |
 | [mime_list.sh](https://github.com/leo-arch/clifm/tree/master/plugins/mime_list.sh) | `ml` | List files by MIME type | |
 | [music_player.sh](https://github.com/leo-arch/clifm/tree/master/plugins/music_player.sh) | `music` | Reproduce music playlists | mplayer |
 | [pdf_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/pdf_viewer.sh) | `ptot` | View PDF files as text | [pdftotext](https://github.com/jalan/pdftotext) |
-| [rgfind.sh](https://github.com/leo-arch/clifm/tree/master/plugins/rgfind.sh) | `//` | Recusivelly search files by content | [fzf](https://github.com/junegunn/fzf) and [ripgrep](https://github.com/BurntSushi/ripgrep) |
+| [rgfind.sh](https://github.com/leo-arch/clifm/tree/master/plugins/rgfind.sh) | `//` | Recursively search files by content | [fzf](https://github.com/junegunn/fzf) and [ripgrep](https://github.com/BurntSushi/ripgrep) |
 | [update.sh](https://github.com/leo-arch/clifm/tree/master/plugins/update.sh) | `update` | Check for CliFM updates | |
 | [vid_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/vid_viewer.sh) | `vid` | View video thumbnails | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
 | [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | Set image as wallpaper | feh, xloadimage or hsetroot |
 
-**\*** The `kbgen` plugin is a C program, and as such needs to be compiled first. Go to the plugins directory and compile as follows:
+<sup>1</sup> The `kbgen` plugin is a C program, and as such needs to be compiled first. Go to the plugins directory and compile as follows:
 
 ```sh
 gcc -o kbgen kbgen.c
@@ -223,11 +223,15 @@ export CLIFM_FILTER="!.*\.ext$"`
 
 b. Via the **Filter** option in the configuration file (do not quote the expression):
 
-`Filter=!.*\.ext$`
+```
+Filter=!.*\.ext$
+```
 
 c. Via the `ft` command (do not quote the expression):
 
-`ft !.*\.ext$`
+```
+ft !.*\.ext$
+```
 
 **NOTE**: Only the second procedure provides a permanent files filter.
 
@@ -275,7 +279,9 @@ Wildcards and regular expressions are understood by all CliFM internal commands,
 
 You can certainly do something like this:
 
-`cd Do*`
+```
+cd Do*
+```
 
 to access a directory called `Documents`.
 
@@ -283,9 +289,16 @@ to access a directory called `Documents`.
 
 However, the true power of glob and regular expressions is manifested by the [search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) and [selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) functions. For example:
 
-`/png` or `/*.png` or `/png.*` to list all files in the current directory ending with ".png"
+```
+`/*.png`
+```
 
-`s .*\.[ch]` to select all C source (.c) and header (.h) files in the current directory.
+(`/.*png$` also works) to list all files in the current directory ending with ".png"
+
+```
+s .*\.[ch]
+```
+to select all C source (.c) and header (.h) files in the current directory.
 
 ---
 
@@ -387,7 +400,9 @@ Since CliFM can spawn a subshell from within itself (via the `;` or `:` command)
 
 To achieve this source this file, `/usr/share/clifm/functions/subshell_notive.sh` from your shell configuration file (say `~/.bashrc`, `~/.zshrc`, etc) and then restart your shell:
 
-`export /usr/share/clifm/functions/file_picker.sh`
+```sh
+export /usr/share/clifm/functions/file_picker.sh
+```
 
 Of course, you can just copy the following line to your shell configuration file (after the `PS1` assignment line):
 
@@ -410,7 +425,9 @@ abc3
 
 It is clear that renaming the files one by one with the shell `mv` command is not a great solution. This is where a bulk rename function comes in handy. To invoke this function in CliFM use the `br` command followed by the names of those files to be renamed. Wildcards and regular expressions are allowed. For example:
 
-`br abc*`
+```
+br abc*
+```
 
 Each file name to be renamed will copied into a text file and opened via the default associated application. Here you can modify each file name as you please. Once the file is saved and the editor is closed, CLiFM will ask you for confirmation: if you accept, all files will be renamed at once.
 
@@ -419,7 +436,6 @@ Each file name to be renamed will copied into a text file and opened via the def
 ## Archives
 
 By invoking some external tools, CliFM provides archiving and compression support. This is the list of dependencies:
-
 
 | Dependecies | Functions |
 | --- | --- |
@@ -437,11 +453,19 @@ Archiving files, via the `ac` command, is quite straghtforward and involves only
 
 1) Select files to be archived. This can be done either via the [selection function](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) (`s`) or directly telling `ac` what files are to be archived:
 
-`s FILES(s)`, and then `ac sel`
+```
+s FILES(s)
+```
+and then
+```
+ac sel
+```
 
 or
 
-`ac FILE(s)`
+```
+ac FILE(s)
+```
 
 2) The user will be asked for the archiving/compression type, which must be indicated via the file extension. For example: "filename.xz". If not extension is provided `.tar.gz` is used instead.
 
@@ -449,10 +473,14 @@ or
 
 For dearchiving/decompressing files use the `ad` command as follows:
 
-`ad FILE(s)`
+```
+ad FILE(s)
+```
 
 The user will be presented with the following menu:
 
-`[e]xtract [E]xtract-to-dir [l]ist [m]ount [r]epack [q]uit`
+```
+[e]xtract [E]xtract-to-dir [l]ist [m]ount [r]epack [q]uit
+```
 
 Just select the desired operation. That's it.
