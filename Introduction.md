@@ -169,11 +169,11 @@ Just type `ih` to run the plugin (it depends on `FZF`) and select the command yo
 | `-U` | `--unicode` | Enable unicode to correctly list file names containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
 | `-v` | `--version` | Show version details and exit |
 | `-w` | `--workspace=NUM` | Start in [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) NUM |
-| `-x` | `--ext-cmds` | Allow the use of external, shell commands |
+| `-x` | `--no-ext-cmds` | Disallow the use of external, shell commands |
 | `-y` | `--light-mode` | Enable the light mode |
 | `-z` | `--sort=METHOD` | Sort files by METHOD, where METHOD could be: 0 = none, 1 = name, 2 = size, 3 = atime, 4 = btime, 5 = ctime, 6 = mtime, 7 = version, 8 = extension, 9 = inode, 10 = owner, 11 = group |
-| | `--case-ins-dirjump` | Consult the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) ignoring case |
-| | `--case-ins-path-comp` | [TAB complete](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) paths ignoring case |
+| | `--case-sens-dirjump` | Do not ignore case when consulting the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) |
+| | `--case-sens-path-comp` | Do not ignore case when [completing file names](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) |
 | | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be accessed later by a [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) |
 | | `--color-scheme=NAME` | Use [color scheme](https://github.com/leo-arch/clifm/wiki/Customization#colors) NAME |
 | | `--cwd-in-title` | Print current directory in terminal window title |
