@@ -5,7 +5,7 @@
 * [Files](#files)
 * [_Kangaroo_, the directory jumper](#kangaroo-frecency-algorithm)
 * [_Lira_, the resource opener](#resource-opener)
-* [Expansions and completions](expansions-and-completions)
+* [Expansions and completions](#expansions-and-completions)
 * [Actions/plugins](#actions)
 * [Workspaces](#workspaces)
 * [Profiles](#profiles)
