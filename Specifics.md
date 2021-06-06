@@ -140,7 +140,7 @@ There are however some further steps in the ranking process: **Bonus points**.
 
 Extra credits or penalties are assigned based on the directories last access time according to the following simple algorithms:
 
-| Time | Algorithm |
+| Lapse | Algorithm |
 | --- | --- |
 | Within last hour | `rank * 4` |
 | Within last day | `rank * 2` |
