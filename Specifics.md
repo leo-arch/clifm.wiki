@@ -55,13 +55,26 @@ The pipe (`CLIFM_BUS`) is deleted immediately after the execution of its content
 
 **CONFIGURATION FILE**
 
-The configuration file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`.  Here you can permanently set up CliFM options, add aliases and some prompt commands (which will be executed immediately before each new prompt line). Just recall that in order to use prompt commands you must allow the use of external commands. See the `-x` option and the `ext` command.
+The configuration file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`.  Here you can permanently set up CliFM options, add aliases and some [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just recall that in order to use prompt commands you must allow the use of external commands. See the `-x` [command line option](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and the [ext](https://github.com/leo-arch/clifm/wiki/Introduction#ext-on-off-status) command.
 
 A description for each option in the configuration file can be found in the configuration file itself.
 
 **PROFILE FILE**
 
-The profile file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`.  In this file you can add those commands you want to be executed at startup. You can also permanently set here some custom variables, ex: `dir="/path/to/folder"`. This variable may be used as a shortcut to that folder, for instance: `cd $dir`. Custom variables could also be temporarily defined via the command prompt: Ex: `user@hostname ~ $ var="This is a test"`. Temporary variables will be removed at program exit.
+The profile file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`.  In this file you can add those commands you want to be executed at startup. You can also permanently set here some custom variables. For instance:
+
+```
+dir="/path/to/folder"
+```
+This variable may be used as a shortcut to that folder, for instance: `cd $dir`.
+
+Custom variables could also be temporarily defined via the command prompt:
+
+```
+user@hostname ~ $ var="This is a test"
+```
+
+Temporary variables will be removed at program exit.
 
 **KEYBINDINGS FILE**
 
@@ -69,11 +82,11 @@ The keybindings file is `$XDG_CONFIG_HOME/clifm/keybindings`. This file is used 
 
 **PLUGINS DIRECTORY**
 
-The directory used to store programs or scripts pointed to by actions (in other words, plugins) is `$XDG_CONFIG_HOME/clifm/scripts`.
+The directory used to store programs or scripts pointed to by actions (in other words, [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)) is `$XDG_CONFIG_HOME/clifm/scripts`.
 
 **COLORS DIRECTORY**
 
-This directory, `$XDG_CONFIG_HOME/clifm/colors`, contains available color schemes as files with a `.cfm` extension. You can create as many color schemes as you want by just dropping them in this directory. The default color scheme file (`default.cfm`) could be used as a guide.
+This directory, `$XDG_CONFIG_HOME/clifm/colors`, contains available [color schemes](https://github.com/leo-arch/clifm-colors) as files with a `.cfm` extension. You can create as many color schemes as you want by just dropping them in this directory. The default color scheme file (`default.cfm`) could be used as a guide.
 
 **ACTIONS FILE**
 
@@ -81,15 +94,15 @@ The file used to define custom actions is `$XDG_CONFIG_HOME/clifm/profiles/PROFI
 
 **MIMELIST FILE**
 
-The mime list file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.cfm`. It is a list of file types and file extensions and their associated applications used by `Lira`.
+The [mime list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.cfm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.cfm`. It is a list of file types and file extensions and their associated applications used by `Lira`.
 
 **BOOKMARKS FILE**
 
-The bookmarks file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/bookmarks.cfm`. Just the list of the user's bookmarks used by the bookmarks function.
+The bookmarks file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/bookmarks.cfm`. Just the list of the user's bookmarks used by the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) function.
 
 **HISTORY FILE**
 
-The history file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/history.cfm`.  A list of commands entered by the user and used by the history function.
+The history file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/history.cfm`.  A list of commands entered by the user and used by the [history](https://github.com/leo-arch/clifm/wiki/Introduction#history-clear--n) function.
 
 **COMMANDS LOG FILE**
 
@@ -101,7 +114,7 @@ The messages log file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/messages.cfm`.
 
 **KANGAROO DATABASE**
 
-The directory jumper database is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/jump.cfm`.
+The [directory jumper database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/jump.cfm`.
 
 ---
 
