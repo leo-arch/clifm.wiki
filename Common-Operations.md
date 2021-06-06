@@ -102,7 +102,7 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 
 | Operation | Command | Keybinding
 | --- | --- | --- |
-| Create FILE(s)/DIR(s) | `n FILE(s) DIR(s)/` | |
+| Create FILE(s) and/or DIR(s) | `n FILE(s) DIR(s)/` | |
 | Open FILE<sup>1</sup> | `FILE` | |
 | Copy FILE1 to FILE2 | `c FILE1 FILE2` | |
 | Move FILE1 to FILE2 | `m FILE1 FILE2` | |
