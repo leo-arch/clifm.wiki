@@ -322,7 +322,7 @@ For more information about each command see the [detailed description](https://g
 
 FILE/DIR
 
-If the **autocd** and **auto-open** functions are enabled, which is the default, open FILE or change directory to DIR. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. Unlike the `open` function (see below), passing an opening application is not allowed. See the ^open` and `cd` commands respectivelly.
+If the **autocd** and **auto-open** functions are enabled, which is the default, open FILE or change directory to DIR. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. Unlike the `open` function (see below), passing an opening application is not allowed. See the `open` and `cd` commands respectively.
 
 ---
 
