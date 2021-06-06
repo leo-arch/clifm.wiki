@@ -28,7 +28,7 @@ Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Adv
 | Variable name | Description |
 | --- | --- |
 | `CLIFM` | This variable is set to `1` to let other programs know they were spawned by CliFM
-| `CLIFM_PROFILE` | This variable is set to the current profile of CliFM (if using two or more instances of CliFM under different profiles, the last one will be used). Specially useful to develop CliFM plugins on a per profile basis |
+| `CLIFM_PROFILE` | This variable is set to the current profile of CliFM (if using two or more instances of CliFM under different profiles, the last one will be used). Specially useful to develop CliFM [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) on a per profile basis |
 | `CLIFM_SELFILE` | The path to the current selection file |
 | `CLIFM_BUS` | This variable contains the path of a pipe by means of which plugins can talk to CliFM. Just write to the pipe and CliFM will hear and handle the message immediately after the plugin's execution. If the message is a path, CliFM will run the open function, changing the current directory to the new path, if a directory, or opening it with the resource opener, if a file. Otherwise, if the message is not a path, it will be taken and executed as a command. |
 
