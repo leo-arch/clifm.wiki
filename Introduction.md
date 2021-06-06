@@ -242,7 +242,7 @@ For more information about each command see the [detailed description](https://g
 
 | Short format | Long format |Options | Short description |
 | --- | --- | --- | --- | 
-| | | _FILE/DIR_ | Open _FILE_ or change to _DIR_. Auto-open (`ao`) and autocd (`acd`) should be set to on (default) |
+| | | _FILE/DIR_ | Open _FILE_ or change to _DIR_. Auto-open (`ao`) and autocd (`acd`) must be set to on (default) |
 | `/` | | _PATTERN [-filetype] [-x] [DIR]_ | Search function. Ex: `/*.png` |
 | `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell |
 | `ac`, `ad` | | _ELN/FILE ... n_ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files |
