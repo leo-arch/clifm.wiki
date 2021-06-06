@@ -143,15 +143,15 @@ Just type `ih` to run the plugin (it depends on `FZF`) and select the command yo
 
 ## Command line options
 
-### Positional arguments
+### Positional parameters
 
-The first non-option parameter could be used to specify the starting path. For example: 'clifm /etc'.
+If the first non-option parameter is a directory, CliFM will start in this directory. Otherwise, if not a directory, it will open the file via the default associated application and exit (working thus as a stand-alone resource opener).
 
-If not specified, the first workspace will be used. To start in a different workspace, use the \fI\-w\fR option. For instance:
+For example, by running `clifm /etc/hosts`, the _hosts_ file will be opened and CliFM will immediately exit.
 
-```
-clifm \-w4 /etc
-```
+On the other side, the command `clifm /etc` instructs CliFM to start in the directory _/etc_.
+
+If not specified, the first workspace will be used. To start in a different workspace, use the \fI\-w\fR option. For instance: `clifm \-w4 /etc`.
 
 | Short | Long | Description |
 | --- | --- | --- |
@@ -210,7 +210,7 @@ clifm \-w4 /etc
 | | `--no-tips` | Disable startup tips |
 | | `--no-welcome-message` | Disable the welcome message |
 | | `--only-dirs` | List only directories and symbolic links to directories |
-| | `--open=FILE` | Run as a stand-alone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open _FILE_ and exit |
+| | `--open=FILE` | Run as a stand-alone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open _FILE_ and exit. **This option is deprecated**: use positional parameters instead |
 | | `--opener=APPLICATION` | Resource opener to use instead of `Lira`, CliFM's built-in opener |
 | | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the configuration file. Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any other positive value |
 | | `--restore-last-path` | Save last visited directory to be restored in the next session |
