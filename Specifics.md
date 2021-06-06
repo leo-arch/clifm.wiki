@@ -237,13 +237,13 @@ text/plain=nano
 
 ### TAB completion
 
-Besides the default TAB completion for command names and paths, you can also expand ELN's using the TAB key. For example: 
+Besides the default TAB completion for command names and paths, you can also expand ELN's using the <kbd>TAB</kbd> key. For example: 
 
-`o 12` -> <kbd>TAB</kbd> -> `o filename` (or, if 12 refers to a directory, `o dir/`)
+`s 12` -> <kbd>TAB</kbd> -> `s filename` (or, if 12 refers to a directory, `s dir/`)
 
 CliFM uses a Bash-style quoting system, so that this file name: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
 
-TAB completion for bookmarks, color schemes, profiles, sort method, and directory history (via the `j` command) is also available. To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function.
+TAB completion for bookmarks, color schemes, profiles, sort method, and directory history (via the [j](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) command) is also available. To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function.
 
 By default, path completion via the <kbd>TAB</kbd> key is performed ignoring case. To change this behavior, set `CaseSensPathComp` to `true` in the configuration file, or run CliFM using the `--case-sens-path-comp` command line option.
 
@@ -265,7 +265,7 @@ ELN's and ELN ranges will be also automatically expanded, provided the correspon
 
 For example: `diff 1 118` will only expand '1', but not '118', if there is no ELN 118.
 
-In the same way, the range 1-118 will only be expanded provided there are 118 or more elements listed on the screen.
+In the same way, the range `1-118` will only be expanded provided there are 118 or more elements listed on the screen.
 
 If this feature somehow conflicts with the command you want to run, say, `chmod 644 ...`, because the current amount of files is equal or larger than 644 (in which case CliFM will expand that number), then you can simply run the command as external: `;chmod 644...`
 
@@ -287,7 +287,7 @@ For more information about actions and plugins, see the [plugins](https://github
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/prompt.png"></p>
 
-CliFM supports up to eight workspaces (also known as tabs). Each workspace has its own persistent path (or current directory), though everything else, like profile, settings, and selected files, is shared among workspaces. Workspaces allows the user to easily switch between the most used directories: do one thing in a workspace and then switch to a second or third one to continue working.
+CliFM supports up to eight workspaces (also known as `tabs`). Each workspace has its own persistent path (or current directory), though everything else, like profile, settings, and selected files, is shared among workspaces. Workspaces allows the user to easily switch between the most used directories: do one thing in a workspace and then switch to a second or third one to continue working.
 
 To switch between workspaces you can use the [ws](https://github.com/leo-arch/clifm/wiki/Introduction#ws-num---) command or press <kbd>Alt-[1-4]</kbd>. For example, to switch to workspace 3:
 
