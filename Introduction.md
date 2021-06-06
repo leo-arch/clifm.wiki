@@ -141,6 +141,16 @@ Just type `ih` to run the plugin (it depends on `FZF`) and select the command yo
 
 ## Command line options
 
+### Positional arguments
+
+The first non-option parameter could be used to specify the starting path. For example: 'clifm /etc'.
+
+If not specified, the first workspace will be used. To start in a different workspace, use the \fI\-w\fR option. For instance:
+
+```
+clifm \-w4 /etc
+```
+
 | Short | Long | Description |
 | --- | --- | --- |
 | `-a` | `--no-hidden` | Do not show hidden files (default) |
@@ -829,9 +839,9 @@ Once in the pager, press <kbd>Down</kbd>, <kbd>Space</kbd> or <kbd>Enter</kbd> t
 
 **pin** _[FILE/DIR]_
 
-Pin a file or a directory to be accessed later via the period (`,`) keyword. For example, run `pin mydir` and then access "mydir" as follows: `cd ,` where the period is automatically expanded to the pinned file, in this case "mydir". The period keyword could be used with any command, either internal or external, e.g, `ls ,`.
+Pin a file or a directory to be accessed later via the comma (`,`) keyword. For example, run `pin mydir` and then access "mydir" as follows: `cd ,` where the comma is automatically expanded to the pinned file, in this case "mydir". The comma keyword could be used with any command, either internal or external, e.g, `ls ,`.
 
-With no arguments, the function prints the current pinned file, if any. If an argument is given, it will be taken as a file name to be pinned. Running this command again, frees the previous pin and sets a new one. In other words, only one pin is supported at a time.
+With no arguments, the `pin` command prints the current pinned file, if any. If an argument is given, it will be taken as a file name to be pinned. Running this command again, frees the previous pinned files and sets a new one. In other words, only one pin is supported at a time.
 
 An easy alternative to create as many pins or shortcuts as you want, and how you want, is to use the `alias` function. `Bookmarks` could also be used to achieve a very similar result.
 
