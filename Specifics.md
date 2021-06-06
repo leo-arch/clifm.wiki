@@ -18,7 +18,7 @@ The following variables are read at initialization time:
 
 | Variable name | Description |
 | --- | --- |
-| `CLIFM_FILE_COLORS` | A colon separated list of file type color codes in the same form specified above in the [colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) section |
+| `CLIFM_FILE_COLORS` | A colon separated list of file type color codes in the same form specified in the [colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) section |
 | `CLIFM_EXT_COLORS` | Same as above, but for file extensions |
 | `CLIFM_IFACE_COLORS` | Same as above, but for different element of [ClIFM's interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) |
 | `CLIFM_FILTER` | Define a file filter. If set, this variable overrides the `Filter` option in the configuration file |
