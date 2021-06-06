@@ -70,13 +70,15 @@ Users really used to the command line will feel really comfortable with a non-cu
 
 ## Installation
 
-### Dependencies:
+### Dependencies
 
-`glibc` and `coreutils`, of course, but also `libcap`, `acl`, `file`, and `readline`. For Archlinux users, all these dependencies are part of the `core` repository. In Debian/Ubuntu systems three packages must be installed before compilation: `libcap-dev`, `libacl1-dev` and `libreadline-dev`. In Fedora based systems you need `libcap-devel`, `libacl-devel`, and `readline-devel`.
+`glibc` and `coreutils`, of course, but also `libcap`, `acl`, and `readline`. For Archlinux users, all these dependencies are part of the `core` repository. In Debian/Ubuntu systems three packages must be installed before compilation: `libcap-dev`, `libacl1-dev` and `libreadline-dev`. In Fedora based systems you need `libcap-devel`, `libacl-devel`, and `readline-devel`.
 
-Optional dependencies: `sshfs`, `curlftpfs`, and `cifs-utils` (for remote filesystems support); `atool`, `archivemount`, `genisoimage`, `p7zip`, and `cdrtools` (for archiving and compression support), and `icons-in-terminal` to enable the icons feature.
+### Optional dependencies
 
-### Installing CliFM:
+`file` (used by `Lira`, the resource opener), `sshfs`, `curlftpfs`, and `cifs-utils` (for remote filesystems support); `atool`, `archivemount`, `genisoimage`, `p7zip`, and `cdrtools` (for archiving and compression support), and `icons-in-terminal` to enable the icons feature.
+
+### Installation
 
 #### Arch Linux
 
@@ -172,7 +174,7 @@ clifm \-w4 /etc
 | `-m` | `--dirhist-map` | Enable the directory history map |
 | `-o` | `--no-list-on-the-fly` | `cd` works as the shell **cd**(1) command |
 | `-O` | `--list-on-the-fly` | `cd` lists files on the fly (default) |
-| `-p` | `--path=PATH` | Use PATH as CliFM starting path. This option is deprecated: use positional parameters instead. For example: `clifm /some/path` |
+| `-p` | `--path=PATH` | Use PATH as CliFM starting path. **This option is deprecated**: use positional parameters instead. For example: `clifm /some/path` |
 | `-P` | `--profile=PROFILE` | Use (or create) PROFILE as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) |
 | `-s` | `--splash` | Enable the splash screen |
 | `-S` | `--stealth-mode` | [Leave no trace on the host system](https://github.com/leo-arch/clifm/wiki/Advanced/_edit#stealth-mode). Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
