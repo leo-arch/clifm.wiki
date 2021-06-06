@@ -174,7 +174,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-m` | `--dirhist-map` | Enable the directory history map |
 | `-o` | `--no-list-on-the-fly` | `cd` works as the shell **cd**(1) command |
 | `-O` | `--list-on-the-fly` | `cd` lists files on the fly (default) |
-| `-p` | `--path=PATH` | Use _PATH_ as CliFM starting path. **This option is deprecated**: use positional parameters instead. For example: `clifm /some/path` |
+| `-p` | `--path=DIR` | Use _DIR_ as CliFM starting path. **This option is deprecated**: use positional parameters instead. For example: `clifm /some/dir` |
 | `-P` | `--profile=PROFILE` | Use (or create) _PROFILE_ as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) |
 | `-s` | `--splash` | Enable the splash screen |
 | `-S` | `--stealth-mode` | [Leave no trace on the host system](https://github.com/leo-arch/clifm/wiki/Advanced/_edit#stealth-mode). Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
@@ -210,7 +210,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-tips` | Disable startup tips |
 | | `--no-welcome-message` | Disable the welcome message |
 | | `--only-dirs` | List only directories and symbolic links to directories |
-| | `--open=FILE` | Run as a stand-alone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open _FILE_ and exit. **This option is deprecated**: use positional parameters instead |
+| | `--open=FILE` | Run as a stand-alone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open _FILE_ and exit. **This option is deprecated**: use positional parameters instead. Ex: `clifm /some/file` |
 | | `--opener=APPLICATION` | Resource opener to use instead of `Lira`, CliFM's built-in opener |
 | | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the configuration file. Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any other positive value |
 | | `--restore-last-path` | Save last visited directory to be restored in the next session |
