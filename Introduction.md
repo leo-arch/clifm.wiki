@@ -147,6 +147,7 @@ Just type `ih` to run the plugin (it depends on `FZF`) and select the command yo
 | `-A` | `--show-hidden` | Show hidden files |
 | `-b` | `--bookmarks-file=FILE` | Specify an alternative bookmarks file |
 | `-c` | `--config-file=FILE` | Specify an alternative configuration file |
+| `-D` | `--config-dir=DIR` | Use `DIR/clifm` as an alternative configuration directory. Everything will be created anew in DIR |
 | `-e` | `--no-eln` | Do not print [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) at the left of each file name |
 | `-f` | `--no-folders-first` | Do not list folders first |
 | `-F` | `--folders-first` | List folders first (default) |
