@@ -159,7 +159,7 @@ clifm \-w4 /etc
 | `-A` | `--show-hidden` | Show hidden files |
 | `-b` | `--bookmarks-file=FILE` | Specify an alternative bookmarks file |
 | `-c` | `--config-file=FILE` | Specify an alternative configuration file |
-| `-D` | `--config-dir=DIR` | Use `DIR/clifm` as an alternative configuration directory. Everything will be created anew in DIR |
+| `-D` | `--config-dir=DIR` | Use `DIR/clifm` as an alternative configuration directory. Everything will be created anew in _DIR_ |
 | `-e` | `--no-eln` | Do not print [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) at the left of each file name |
 | `-f` | `--no-folders-first` | Do not list folders first |
 | `-F` | `--folders-first` | List folders first (default) |
@@ -174,17 +174,17 @@ clifm \-w4 /etc
 | `-m` | `--dirhist-map` | Enable the directory history map |
 | `-o` | `--no-list-on-the-fly` | `cd` works as the shell **cd**(1) command |
 | `-O` | `--list-on-the-fly` | `cd` lists files on the fly (default) |
-| `-p` | `--path=PATH` | Use PATH as CliFM starting path. **This option is deprecated**: use positional parameters instead. For example: `clifm /some/path` |
-| `-P` | `--profile=PROFILE` | Use (or create) PROFILE as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) |
+| `-p` | `--path=PATH` | Use _PATH_ as CliFM starting path. **This option is deprecated**: use positional parameters instead. For example: `clifm /some/path` |
+| `-P` | `--profile=PROFILE` | Use (or create) _PROFILE_ as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) |
 | `-s` | `--splash` | Enable the splash screen |
 | `-S` | `--stealth-mode` | [Leave no trace on the host system](https://github.com/leo-arch/clifm/wiki/Advanced/_edit#stealth-mode). Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
 | `-u` | `--no-unicode` | Disable unicode |
 | `-U` | `--unicode` | Enable unicode to correctly list file names containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
 | `-v` | `--version` | Show version details and exit |
-| `-w` | `--workspace=NUM` | Start in [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) NUM |
+| `-w` | `--workspace=NUM` | Start in [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) _NUM_ |
 | `-x` | `--no-ext-cmds` | Disallow the use of external, shell commands |
 | `-y` | `--light-mode` | Enable the light mode |
-| `-z` | `--sort=METHOD` | Sort files by METHOD, where METHOD could be: 0 = none, 1 = name, 2 = size, 3 = atime, 4 = btime, 5 = ctime, 6 = mtime, 7 = version, 8 = extension, 9 = inode, 10 = owner, 11 = group |
+| `-z` | `--sort=METHOD` | Sort files by _METHOD_, where _METHOD_ could be: `0 = none`, `1 = name`, `2 = size`, `3 = atime`, `4 = btime`, `5 = ctime`, `6 = mtime`, `7 = version`, `8 = extension`, `9 = inode`, `10 = owner`, `11 = group` |
 | | `--case-sens-dirjump` | Do not ignore case when consulting the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) |
 | | `--case-sens-path-comp` | Do not ignore case when [completing file names](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) |
 | | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be accessed later by a [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) |
@@ -197,26 +197,26 @@ clifm \-w4 /etc
 | | `--icons-use-file-color` | Icons color follows file color |
 | | `--list-and-quit` | List files and quit. It may be used in conjunction with `-p` |
 | | `--max-dirhist` | Maximum number of visited directories to remember |
-| | `--max-files=NUM` | List only up to NUM files |
+| | `--max-files=NUM` | List only up to _NUM_ files |
 | | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if `\z` is used in the prompt) |
 | | `--no-dir-jumper` | Disable the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) function |
-| | `--no-cd-auto` | By default, CliFM changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) (e.g. `12` instead of `cd 12`). This option forces the use of 'cd' |
+| | `--no-cd-auto` | By default, CliFM changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
 | | `--no-classify` | Do not append file type indicators |
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
 | | `--no-colors` | Disable file [type colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) for files listing <sup>1</sup> |
 | | `--no-columns` | Disable columned files listing |
 | | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
-| | `--no-open-auto` | Same as no-cd-auto, but for files |
+| | `--no-open-auto` | Same as `no-cd-auto`, but for files |
 | | `--no-tips` | Disable startup tips |
 | | `--no-welcome-message` | Disable the welcome message |
 | | `--only-dirs` | List only directories and symbolic links to directories |
-| | `--open=FILE` | Run as a stand-alone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open FILE and exit |
+| | `--open=FILE` | Run as a stand-alone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open _FILE_ and exit |
 | | `--opener=APPLICATION` | Resource opener to use instead of `Lira`, CliFM's built-in opener |
 | | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the configuration file. Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any other positive value |
 | | `--restore-last-path` | Save last visited directory to be restored in the next session |
 | | `--rl-vi-mode` | Set readline to `vi` editing mode (defaults to `emacs` editing mode) |
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
-| | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z, which is the default order) |
+| | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
 
 <sup>1</sup> When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
@@ -242,9 +242,9 @@ For more information about each command see the [detailed description](https://g
 
 | Short format | Long format |Options | Short description |
 | --- | --- | --- | --- | 
-| | | _FILE/DIR_ | Open FILE or change to DIR. Auto-open (`ao`) and autocd (`acd`) should be set to on (default) |
+| | | _FILE/DIR_ | Open _FILE_ or change to _DIR_. Auto-open (`ao`) and autocd (`acd`) should be set to on (default) |
 | `/` | | _PATTERN [-filetype] [-x] [DIR]_ | Search function. Ex: `/*.png` |
-| `;`, `:` | | _[CMD]_ | Run CMD via the system shell. If no CMD, just spawn a new system shell |
+| `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell |
 | `ac`, `ad` | | _ELN/FILE ... n_ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files |
 | `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off |
 | | `actions` | _[edit]_ | List actions or edit the actions file |
@@ -254,9 +254,9 @@ For more information about each command see the [detailed description](https://g
 | `bl` | | _ELN/FILE ... n_ | Create symbolic links (in the current directory) for each specified file |
 | `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_ | Manage bookmarks |
 | `br` |  `bulk` | _ELN/FILE ... n_ | Bulk rename files |
-|  `c`, `l`, `m`, `md`, `r` | | | Copy, symlink, move/rename, and delete files respectively |
+|  `c`, `l`, `m`, `md`, `r` | | | Copy, create a symlink, move/rename, and delete files respectively |
 | `cc` | `colors` | | Print the current list of color codes |
-| `cd` | | _[ELN/DIR]_ | Change directory to DIR |
+| `cd` | | _[ELN/DIR]_ | Change directory to _DIR_ |
 | `cl` | `columns` | _[on, off]_ | Toggle columns on/off |
 | `cmd` | `commands` | | Show this list of commands |
 | `cs` | `colorschemes` | _[edit] [NAME]_ | List, set or edit color schemes |
@@ -268,7 +268,7 @@ For more information about each command see the [detailed description](https://g
 | `fc` | `filescounter` | _[on, off, status]_ | Toggle the files counter on/off |
 | `ff` |  `folders-first` | _[on, off, status]_ | Toggle list folders first on/off |
 | `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman |
-| `ft` | `filter` | _[unset] [REGEX]_ | Unset or set files filter to REGEX |
+| `ft` | `filter` | _[unset] [REGEX]_ | Unset or set files filter to _REGEX_ |
 | `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off |
 | | `history` | _[clear] [-n]_ | List or clear commands history |
 | | `icons` | _[on, off]_ | Toggle icons on/off |
@@ -282,9 +282,9 @@ For more information about each command see the [detailed description](https://g
 | `msg` | `messages` | _[clear]_ | List or clear program messages |
 | `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories |
 | | `net` | _[smb, ftp, sftp]://ADDRESS [OPTIONS]_ | Access a remote file system |
-| `o` | `open` | _ELN/FILE [APPLICATION]_ | Open FILE |
-| | `opener` | _[default] [APPLICATION]_ | Set opener to APPLICATION (or `Lira` if `default`) |
-| `p`, `pr` | `prop` | _FILE ... n_ | Print file properties for FILE |
+| `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ |
+| | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) |
+| `p`, `pr` | `prop` | _FILE ... n_ | Print file properties for _FILE_ |
 | | `path`, `cwd` | | Print the current working directory. |
 | `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles |
 | `pg` | `pager` | _[on, off, status]_ | Toggle _Mas_, the built-in pager, on/off |
@@ -296,17 +296,17 @@ For more information about each command see the [detailed description](https://g
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box| 
 | | `shell` | _[SHELL]_ | Print or set default shell for CliFM | 
 | | `splash` | | Show the splash screen |
-| `st` | `sort` | _[METHOD] [rev]_ | Set sort method to METHOD |
+| `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ |
 | `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del, rm]_ | Trash files |
-| `te` | | _FILE(s)_ | Toggle executable bit on FILE(s) |
+| `te` | | _FILE(s)_ | Toggle executable bit on _FILE(s)_ |
 | | `tips` | |  Print the list of CliFM tips | 
 | `u` | `undel`, `untrash` | _[*, a, all]_ | Undelete/untrash files |
 | `uc` | `unicode` | _[on, off, status]_ | Toggle unicode on/off |
 | | `unpin` | | Unpin pinned directory |
-| `v`, `vv` | `paste` | _sel [DESTINY]_ | Copy or paste (selected) files into DESTINY (current directory if DESTINY is omitted) |
+| `v`, `vv` | `paste` | _sel [DESTINY]_ | Copy or paste (selected) files into _DESTINY_ (current directory if _DESTINY_ is omitted) |
 | `ver` | `version` | | Show CliFM version details |
 | `ws` | | _[NUM, +, -]_ | Switch workspaces |
-| `x`, `X` | | _[DIR]_ | Open DIR, or the current if DIR is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) | 
+| `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) |
 
 ## Commands: Detailed description
 
