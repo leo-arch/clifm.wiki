@@ -20,10 +20,10 @@ The following variables are read at initialization time:
 | --- | --- |
 | `CLIFM_FILE_COLORS` | A colon separated list of file type color codes in the same form specified above in the [colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) section |
 | `CLIFM_EXT_COLORS` | Same as above, but for file extensions |
-| `CLIFM_IFACE_COLORS` | Same as above, but for different element of ClIFM's interface |
-| `CLIFM_FILTER` | Define a file filter. If set, this variable overrides the Filter option in the configuration file |
+| `CLIFM_IFACE_COLORS` | Same as above, but for different element of [ClIFM's interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) |
+| `CLIFM_FILTER` | Define a file filter. If set, this variable overrides the `Filter` option in the configuration file |
 
-Except when running in stealth mode, CliFM sets the following environment variables:
+Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Advanced#stealth-mode), CliFM sets the following environment variables:
 
 | Variable name | Description |
 | --- | --- |
@@ -37,7 +37,7 @@ Except when running in stealth mode, CliFM sets the following environment variab
 ```sh
 echo "/tmp" > "$CLIFM_BUS"
 ```
-tells CliFM to change the current directory to /tmp
+tells CliFM to change the current directory to `/tmp`
 
 
 ```sh
