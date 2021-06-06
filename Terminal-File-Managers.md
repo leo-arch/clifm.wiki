@@ -1,4 +1,4 @@
-# List of resources on terminal file managers
+# List of resources about terminal file managers
 
 https://www.tecmint.com/linux-terminal-file-managers/
 
