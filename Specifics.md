@@ -21,7 +21,7 @@ The following variables are read at initialization time:
 | `CLIFM_FILE_COLORS` | A colon separated list of file type color codes in the same form specified in the [colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) section |
 | `CLIFM_EXT_COLORS` | Same as above, but for file extensions |
 | `CLIFM_IFACE_COLORS` | Same as above, but for different element of [ClIFM's interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) |
-| `CLIFM_FILTER` | Define a file filter. If set, this variable overrides the `Filter` option in the configuration file |
+| `CLIFM_FILTER` | Define a file filter. If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
 
 Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Advanced#stealth-mode), CliFM sets the following environment variables:
 
@@ -237,7 +237,7 @@ Automatic maintenance is done on the database applying a few simple procedures:
 
 **a)** Each entry in the database is checked at startup to remove non-existent directories.
 
-**b)** Once the rank of a directory falls below `MinJumpRank` (by default 10), it is forgotten and deleted from the database. The `MinJumpRank` value can be customized in the configuration file. To make non-frequently visited directories disappear quicker from the database, increase this value.
+**b)** Once the rank of a directory falls below `MinJumpRank` (by default 10), it is forgotten and deleted from the database. The `MinJumpRank` value can be customized in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). To make non-frequently visited directories disappear quicker from the database, increase this value.
 
 **c)** Once the sum total of ranks reaches `MaxJumpTotalRank` (by default 100000), each individual rank is divided by a dynamic factor so that the total rank becomes less than or equal to `MaxJumpTotalRank`. If some rank falls in the process below `MinJumpRank`, it is removed from the database. `MaxJumpTotalRank` can be modified in the configuration file. The higher the value of `MaxJumpTotalRank`, the more time directories will be kept in the database.
 
@@ -323,7 +323,7 @@ CliFM uses a Bash-style quoting system, so that this file name: `this is a test@
 
 TAB completion for bookmarks, color schemes, profiles, sort method, and directory history (via the [j](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) command) is also available. To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function.
 
-By default, path completion via the <kbd>TAB</kbd> key is performed ignoring case. To change this behavior, set `CaseSensPathComp` to `true` in the configuration file, or run CliFM using the `--case-sens-path-comp` command line option.
+By default, path completion via the <kbd>TAB</kbd> key is performed ignoring case. To change this behavior, set `CaseSensPathComp` to `true` in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or run CliFM using the `--case-sens-path-comp` command line option.
 
 ### The _sel_ keyword
 
