@@ -323,7 +323,7 @@ For more information about each command see the [detailed description](https://g
 
 #### _FILE/DIR_
 
-If the **autocd** and **auto-open** functions are enabled, which is the default, open FILE or change directory to DIR. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. Unlike the `open` function (see below), passing an opening application is not allowed. See the `open` and `cd` commands respectively.
+If the **autocd** and **auto-open** functions are enabled, which is the default, open _FILE_ or change directory to _DIR_. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. Unlike the `open` function, passing an opening application is not allowed. See the [open](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application) and [cd](https://github.com/leo-arch/clifm/wiki/Introduction#cd-elndir) commands respectively.
 
 ---
 
@@ -363,19 +363,19 @@ The quick search function also supports invert search: prepend the exclamation m
 ```
 will match all directories in /etc NOT ending with 's', just as `!D*` will match all files in the current directory NOT starting with 'D'.
 
-To perform a recursive search use the `-x` parameter, and, optionally, a search path (DIR). The search will be performed using find as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory. Otherwise, the search starts in DIR.
+To perform a recursive search use the `-x` parameter, and, optionally, a search path (_DIR_). The search will be performed using find as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory. Otherwise, the search starts in _DIR_.
 
 ---
 
 #### **;**_[CMD]_, **:**_[CMD]_
 
-If no CMD, but just `;` or `:`, run the default shell (see below the `shell` command) in the current working directory. If CMD is specified, skip all CliFM expansions and run the input string (CMD) as is via the default system shell.
+If no _CMD_, but just `;` or `:`, run the default shell (see below the `shell` command) in the current working directory. If _CMD_ is specified, skip all CliFM expansions and run the input string (_CMD_) as is via the default system shell.
 
 ---
 
 #### **ac, ad** _ELN/FILE ... n_
 
-Archive/compress and dearchive/decompress one or multiple files and/or directories. The archiver function brings two modes: `ac`, to generate archives or compressed files, and `ad`, to decompress or dearchive files, either just listing, extracting, recompressing, or mounting their content. In this latter case, the mountpoint used automatically is $HOME/.config/clifm/PROFILE/mounts/ARCHIVE_NAME.
+Archive/compress and dearchive/decompress one or multiple files and/or directories. The archiver function brings two modes: `ac`, to generate archives or compressed files, and `ad`, to decompress or dearchive files, either just listing, extracting, recompressing, or mounting their content. In this latter case, the mountpoint used automatically is `$HOME/.config/clifm/PROFILE/mounts/ARCHIVE_NAME`.
 
 The function accepts single and multiple file names, wildcards, ELN ranges, and the `sel` keyword. For example: `ac sel`, `ac 4-25 myfile`, or `ad *.tar.gz`. Multiple archive/compression formats are supported, including Zstandard. When it comes to ISO 9660 files only single files are supported.
 
