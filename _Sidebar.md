@@ -5,6 +5,7 @@
   - [Installation](https://github.com/leo-arch/clifm/wiki/Introduction#installation)
   - [Getting help](https://github.com/leo-arch/clifm/wiki/Introduction#getting-help)
   - [Interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface)
+  - [Configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)
   - [Command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)
   - [Commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary)
   - [Keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings)
