@@ -660,11 +660,11 @@ Toggle icons on/off
 
 #### **j, jc, jl, jp** _[STR ...]_, **jo** _[NUM]_, **je**
 
-`j` is the fastest way of using Kangaroo, a directory jumper function to quickly navigate through the jump database (i.e. a database of visited directories).
+`j` is the fastest way of using _Kangaroo_, a directory jumper function to quickly navigate through the jump database (i.e. a database of visited directories).
 
 With no argument, `j` just lists the entries in the jump database, printing the order number of the corresponding entry, the number of visits, the days since the first visit, the rank value, and the directory name itself (an asterisk next to the rank value means that the corresponding directory is bookmarked). Otherwise, it searches for STR in the database and cd into the best ranked matching entry. Example: `j D` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. For a more detailed description of the matching algorithm see the [Kangaroo frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) section.
 
-Multiple query strings could be passed to the function. For example, `j et mo` will first check for 'et' in the jump database and then will further filter the search using the second parameter: 'mo'. It will most probably take you (again, provided the directory has been already visited and is the best ranked match) to /etc/modprobe.d directory. Bear in mind that if STR is an actual directory, jump will just cd into it without performing any query.
+Multiple query strings could be passed to the function. For example, `j et mo` will first check for `et` in the jump database and then will further filter the search using the second parameter: `mo`. It will most probably take you (again, provided the directory has been already visited and is the best ranked match) to `/etc/modprobe.d` directory. Bear in mind that if STR is an actual directory, jump will just cd into it without performing any query.
 
 `j` accepts five modifiers:
 
@@ -723,13 +723,13 @@ With no arguments, it prints the contents of the log file. If `clear` is passed 
 
 #### **mf** _NUM_
 
-List only up to NUM files. Use `-1` to list all files (default). An indicator (listed_files/total_files) will be printed below the list of files whenever some file is excluded from the current list (e.g. 20/310). Note however that though some files are excluded, all of them are loaded anyway, so that you can still perform any valid operation on them. For example, even if only 10 files are listed, you can still search for ALL symbolic links in the corresponding directory using the appropriate command: `/* -l`.
+List only up to _NUM_ files. Use `-1` to list all files (default). An indicator (listed_files/total_files) will be printed below the list of files whenever some file is excluded from the current list (e.g. 20/310). Note however that though some files are excluded, all of them are loaded anyway, so that you can still perform any valid operation on them. For example, even if only 10 files are listed, you can still search for ALL symbolic links in the corresponding directory using the appropriate command: `/* -l`.
 
 ---
 
 #### **mm, mime** _[info ELN/FILENAME] [edit]_
 
-This is `Lira`, CliFM's resource opener. The `info` option prints the MIME information about ELN/FILENAME: its MIME type, its file extension, if any, and the application associated to this MIME type or file extension.
+This is `Lira`, CliFM's resource opener. The `info` option prints the MIME information about _ELN/FILENAME_: its MIME type, its file extension, if any, and the application associated to this MIME type or file extension.
 
 The `edit` option allows you to edit and customize the MIME list file. So, if a file has no default associated application, first get its MIME info or its file extension (running 'mm info FILE'), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). Check the RESOURCE OPENER section below for information about the mimelist file syntax.
 
@@ -761,7 +761,9 @@ If no file name is specified, the user will be asked for one.
 
 * **net** _[smb, ftp, sftp]://ADDRESS [OPTIONS]_
 
-Access a remote file system, either via `SSH`, `FTP`, or `SMB` protocols. To access the file system of a machine via SSH, use the following URI scheme:
+Access a remote file system, either via `SSH`, `FTP`, or `SMB` protocols.
+
+To access the file system of a machine via SSH, use the following URI scheme:
 
 ```
 sftp://[USER@]HOST:[/REMOTE-DIR] [PORT]
@@ -793,6 +795,15 @@ Network resources are mounted in `/tmp/clifm/remote_dir`, replacing all slashes 
 NOTE: `fusermount3` is Linux-specific. On FreeBSD `umount` should be used instead.
 
 The underlying programs used here to mount these remote file systems are: **sshfs**(1) for SFTP, **mount.cifs**(8) for SMB, and **curlftpfs**(1) for FTP. For more information regarding the options supported by each of them, consult the corresponding documentation.
+
+The best way of easily handle remote connections is via [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases). Edit the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and set two aliases, one to connect and another one to disconnect from the remote. For example:
+
+```
+alias work="net sftp://john@192.168.0.25:Documents/misc port=2222"
+alias work_off="fusermount3 -u /tmp/clifm/remote/john@192.168.0.25:Documents_misc"
+```
+
+Then just issue `work` and `work_off` to connect and disconnect respectively.
 
 ---
 
