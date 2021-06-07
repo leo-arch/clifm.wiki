@@ -127,11 +127,19 @@ Plugins can also communicate with CliFM by just editing or modifying CliFM files
 
 _If we have a ranger, and a rifle, and a pistol, why not a BFG?_
 
-The `fzfnav` plugin uses `FZF` to navigate the filesystem and `BFG` (a script -similar to Ranger's `scope.sh`- located in the plugins directory) to show previews. File types and file extensions associations are defined in `fzfnav.sh` itself and then passed to `BFG`. Of course, you can easily edit `fzfnav.sh` to set your preferred previewing applications.
+The `fzfnav` plugin uses `FZF` to navigate the filesystem and [BFG](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.sh) (a script -similar to Ranger's `scope.sh`- located in the plugins directory) to show previews. A configuration file (in the plugins directory itself) is available to customize BFG ([BFG.cfg](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.cfg)).
 
-Unlike Ranger's scope, `BFG` does not need to check available previewing applications for each highlighted/selected file, since previewing applications are checked only once when `fzfnav` is invoked; then, the list of applications is passed to `BFG`, so that it already knows what to use for each file type case.
+Unlike Ranger's scope, `BFG` does not need to check for available previewing applications for each highlighted/selected file, since previewing applications are checked only once when `fzfnav` is invoked; then, the list of applications is passed to `BFG`, so that it already knows what to use for each file type case.
 
-Image previews are displayed via `ueberzug`, and should thereby work out of the box on any terminal emulator.
+It is highly recommended nonetheless to edit `BFG` configuration file and set your preferred/installed previewing applications, preventing thus `fzfnav` from performing these checks itself, and thereby, improving performance.
+
+For a list of supported applications take a look at `BFG.cfg` (of course, you can also edit both `fzfnav` and `BFG` scripts to your liking).
+
+Image previews are displayed via `ueberzug` (if installed), and should thereby work out of the box on any terminal emulator.
+
+For those file types that need to be converted into images before being displayed (GIF's, PDF's, Videos, Postscript files, office documents, and so on), the corresponding images are cached (in `${XDG_CACHE_HOME:-$HOME/.cache}/clifm/previews`) to avoid the process of converting files once and again. If possible, preview images will be loaded from the cache directory for better performance.
+
+Cached images are stored using MD5 hashes instead of the original file names to uniquely identify files.
 
 ### Replacing BFG
 
