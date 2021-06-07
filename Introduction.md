@@ -164,7 +164,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-e` | `--no-eln` | Do not print [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) at the left of each file name |
 | `-f` | `--no-folders-first` | Do not list folders first |
 | `-F` | `--folders-first` | List folders first (default) |
-| `-g` | `--pager` | Enable `Mas`, the files list pager |
+| `-g` | `--pager` | Enable [Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status), the files list pager |
 | `-G` | `--no-pager` | Disable the pager (default) |
 | `-h` | `--help` | Show help and exit |
 | `-i` | `--no-case-sensitive` | No case-sensitive files listing (default) |
@@ -185,7 +185,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-w` | `--workspace=NUM` | Start in [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) _NUM_ |
 | `-x` | `--no-ext-cmds` | Disallow the use of external, shell commands |
 | `-y` | `--light-mode` | Enable the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) |
-| `-z` | `--sort=METHOD` | Sort files by _METHOD_, where _METHOD_ could be: `0 = none`, `1 = name`, `2 = size`, `3 = atime`, `4 = btime`, `5 = ctime`, `6 = mtime`, `7 = version`, `8 = extension`, `9 = inode`, `10 = owner`, `11 = group` |
+| `-z` | `--sort=METHOD` | Sort files by _[METHOD](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)_ |
 | | `--case-sens-dirjump` | Do not ignore case when consulting the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) |
 | | `--case-sens-path-comp` | Do not ignore case when [completing file names](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) |
 | | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be accessed later by a [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) |
