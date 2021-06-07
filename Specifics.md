@@ -9,6 +9,7 @@
 * [Actions/plugins](#actions)
 * [Workspaces](#workspaces)
 * [Profiles](#profiles)
+* [Speed and performance](speed-and-performance)
 
 ---
 
@@ -426,3 +427,17 @@ pf del my_profile
 ```
 
 **NOTE**: TAB completion is available for profile names.
+
+## Speed and Performance
+
+CliFM is by itself quite fast by default, but if speed is still an issue, it is possible to get some extra performance.
+
+The two most time consuming features are:
+
+ 1. The files counter, used to print the amount of files contained by listed directories. Disabling this option produces a nice performance boost.
+
+ 2. In default mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) and [access(3)](https://www.man7.org/linux/man-pages/man3/access.3p.html) are used to gather information about listed files. Since these functions, especially when executed hundreds (and even thousands) of times, are quite time consuming, the **light mode** was implemented as an alternative listing process omitting all calls to these functions. When running in light mode, however, only basic file classification is performed, namely, those provided by the `d_type` field of a `dirent` struct (see [readdir(3)](https://linux.die.net/man/3/readdir)).
+
+Besides these two features, a few more things can be disabled to get some extra speed (though perhaps unnoticeable): icons (if enabled), columns, colors, and, if already running without colors, file type indicators. Because listing lots of files could be expensive and time consuming, you can also try to limit the amount of files printed for each visited directory (see the [mf](https://github.com/leo-arch/clifm/wiki/Introduction#mf-num) command).
+
+Despite the above, however, it is important to bear in mind that listing speed does not only depend on the program's code and enabled features, but also on the terminal emulator used. Old, basic terminal emulators like `Xterm`, `Aterm`, and the `kernel built-in console` are really slow compared to more modern ones like `Urxvt`, `Lxterminal`, `ST`, and `Terminator`, to name just a few.
