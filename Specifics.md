@@ -9,7 +9,7 @@
 * [Actions/plugins](#actions)
 * [Workspaces](#workspaces)
 * [Profiles](#profiles)
-* [Speed and performance](speed-and-performance)
+* [Speed and performance](#speed-and-performance)
 
 ---
 
