@@ -157,8 +157,8 @@ If not specified, the first workspace will be used. To start in a different work
 | --- | --- | --- |
 | `-a` | `--no-hidden` | Do not show hidden files (default) |
 | `-A` | `--show-hidden` | Show hidden files |
-| `-b` | `--bookmarks-file=FILE` | Specify an alternative bookmarks file |
-| `-c` | `--config-file=FILE` | Specify an alternative configuration file |
+| `-b` | `--bookmarks-file=FILE` | Specify an alternative [bookmarks file](https://github.com/leo-arch/clifm/wiki/Specifics#bookmarks-file) |
+| `-c` | `--config-file=FILE` | Specify an alternative [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
 | `-D` | `--config-dir=DIR` | Use `DIR/clifm` as an alternative configuration directory. Everything will be created anew in _DIR_ |
 | `-e` | `--no-eln` | Do not print [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) at the left of each file name |
 | `-f` | `--no-folders-first` | Do not list folders first |
@@ -212,7 +212,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--only-dirs` | List only directories and symbolic links to directories |
 | | `--open=FILE` | Run as a stand-alone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open _FILE_ and exit. **This option is deprecated**: use positional parameters instead. Ex: `clifm /some/file` |
 | | `--opener=APPLICATION` | Resource opener to use instead of `Lira`, CliFM's built-in opener |
-| | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the configuration file. Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any other positive value |
+| | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any other positive value |
 | | `--restore-last-path` | Save last visited directory to be restored in the next session |
 | | `--rl-vi-mode` | Set readline to `vi` editing mode (defaults to `emacs` editing mode) |
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
@@ -412,7 +412,7 @@ The [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) provided 
 
 #### **alias** _[import FILE]_
 
-With no argument, it prints the list of available aliases, if any. To write a new alias simply enter `edit` to open the configuration file and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
+With no argument, it prints the list of available aliases, if any. To write a new alias simply enter `edit` to open the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
 
 To import aliases from a file, provided it contains aliases in the specified form, use the 'import' option. Aliases conflicting with some of the internal commands won't be imported.
 
@@ -509,7 +509,7 @@ This built-in bulk rename function won't deal with deletions, replacements, file
 
 Short for the following commands respectively: `cp -iRp`, `ln -sn`, `mv -i`, `mkdir -p`, and `rm -I` (for files) or `rm -dIr` (for directories). To use these commands without any of these arguments, or with any other argument you need, just use the non-abbreviated command, for instance, `cp` instead of `c`.
 
-CliFM supports `advcp` and `wcp` to copy files (to add a progress bar to `cp`). To use them instead of `cp` set the corresponding option (`cpCmd`) in the configuration file. If `advcp` is selected, the command used is `advcp -giRp`. `wcp` takes no argument.
+CliFM supports `advcp` and `wcp` to copy files (to add a progress bar to `cp`). To use them instead of `cp` set the corresponding option (`cpCmd`) in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). If `advcp` is selected, the command used is `advcp -giRp`. `wcp` takes no argument.
 
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi`.
 
@@ -572,7 +572,7 @@ Deselect one or more selected elements. You can also deselect all selected eleme
 
 #### **edit** _[gen] [APPLICATION]_
 
-Edit the main configuration file (<kbd>F10</kbd> key is also available). If an application is specified, it will be used to open the configuration file. Use the 'gen' option to generate a fresh configuration file and make a copy of the old one (named `clifmrc.YYYYMMDD@HH:MM:SS`).
+Edit the main [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) (<kbd>F10</kbd> key is also available). If an application is specified, it will be used to open the configuration file. Use the 'gen' option to generate a fresh configuration file and make a copy of the old one (named `clifmrc.YYYYMMDD@HH:MM:SS`).
 
 ---
 
@@ -596,7 +596,7 @@ It works just like the back function, but it goes forward in the history record.
 
 #### **fc, filescounter** _[on, off, status]_
 
-By default, CliFM prints the amount of files contained by listed directories next to directories name. However, since this is an expensive feature, It might be desirable, for example, when listing files in a remote machine, to disable this feature. Use the `off` option to disable it. To permanently disable it, use the `FilesCounter` option in the configuration file.
+By default, CliFM prints the amount of files contained by listed directories next to directories name. However, since this is an expensive feature, It might be desirable, for example, when listing files in a remote machine, to disable this feature. Use the `off` option to disable it. To permanently disable it, use the `FilesCounter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file).
 
 ---
 
@@ -626,7 +626,7 @@ ft .*~$
 ```
 to exclude backup or temporary files.
 
-The filter will be lost at program exit. To permanently set a files filter use the Filter option (in the configuration file). You can also use the `CLIFM_FILTER` environment variable (see below), though the value of this variable will be lost at system shutdown or reboot.
+The filter will be lost at program exit. To permanently set a files filter use the `Filter` option (in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)). You can also use the `CLIFM_FILTER` environment variable (see below), though the value of this variable will be lost at system shutdown or reboot.
 
 ---
 
@@ -866,7 +866,7 @@ Refresh the screen, that is, reprint files in the current directory and update t
 #### **rl, reload**
 
 
-Reload all settings, except those passed as command line arguments, from the configuration file.
+Reload all settings, except those passed as command line arguments, from the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file).
 
 ---
 
@@ -916,7 +916,7 @@ will select all files starting with either 'r' or 'R' and ending with 'd' in the
 
 It is important to note that glob expressions are evaluated before regular expressions, in such a way that any pattern that could be understood by both kinds of pattern matching mechanisms will be evaluated first according to the former, that is, as a glob expression. For example, `.*`, as regular expression, should match all files. However, since glob expressions are evaluated first, it will only match hidden files. To select all files using a glob expression, try `.* *`, or, with a regular expression: `^` or `(.*?)`. <kbd>Alt-a</kbd> is also available to perform the same operation.
 
-The Selection Box is accessible to different instances of the program, provided they use the same profile (see the profile command below). By default, indeed, each profile keeps a private Selection Box, being thus not accessible to other profiles. You can nonetheless modify this behavior via the `ShareSelbox` option in the configuration file. If the `ShareSelbox` option is enabled (see the configuration file), selected files are stored in `/tmp/clifm/username/.selbox`. Otherwise, `/tmp/clifm/username/.selbox_profilename` is used (this is the default).
+The Selection Box is accessible to different instances of the program, provided they use the same profile (see the profile command below). By default, indeed, each profile keeps a private Selection Box, being thus not accessible to other profiles. You can nonetheless modify this behavior via the `ShareSelbox` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). If the `ShareSelbox` option is enabled, selected files are stored in `/tmp/clifm/username/.selbox`. Otherwise, `/tmp/clifm/username/.selbox_profilename` is used (this is the default).
 
 ---
 
@@ -1023,7 +1023,7 @@ Every time an empty workspace is created, it starts in the path of the workspace
 
 #### **x, X** _[DIR]_
 
-Open DIR, or the current working directory if DIR is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) using the value of `TerminalCmd` (from the configuration file) as terminal emulator. If this value is not set, `xterm` will be used as fallback terminal emulator. This function is only available for graphical environments.
+Open DIR, or the current working directory if DIR is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) using the value of `TerminalCmd` (from the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)) as terminal emulator. If this value is not set, `xterm` will be used as fallback terminal emulator. This function is only available for graphical environments.
 
 ---
 
