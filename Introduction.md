@@ -152,7 +152,7 @@ For example, by running `clifm /etc/hosts`, the _hosts_ file will be opened and 
 
 On the other side, the command `clifm /etc` instructs CliFM to start in the directory _/etc_.
 
-If not specified, the first workspace will be used. To start in a different workspace, use the `-w` option. For instance: `clifm \-w4 /etc`.
+If not specified, the first workspace will be used. To start in a different workspace, use the `-w` option. For instance: `clifm -w4 /etc`.
 
 | Short | Long | Description |
 | --- | --- | --- |
