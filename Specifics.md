@@ -101,7 +101,7 @@ The following is the list of options you'll find in the configuration file:
 | `RlEditMode` | _1_ | Set readline editing mode: 0 for `vi` and 1 for `emacs` |
 | `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
 | `ShowHiddenFiles` | _false_ | |
-| `Sort` | _1_ | Choose sorting method._<sup>2</sup>_ |
+| `Sort` | _1_ | Choose [sorting method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev). Only numbers are allowed |
 | `SortReverse` | _false_ | By default, CliFM sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [st](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) command) | 
 | `SplashScreen` | _false_ | Print CliFM's logo screen at startup |
 | `StartingPath` | | Specify CliFM starting path. If not specified, `StartingPath` defaults to the current working directory |
@@ -121,22 +121,6 @@ The following is the list of options you'll find in the configuration file:
 |`\|` | FIFO/pipes |
 |`*` | Executable files |
 |`?` | Unknown file types |
-
-**<sup>2</sup>** Available sorting methods:
-| Number | Reference |
-| --- | --- |
-| 0 | `none` |
-| 1 | `name` |
-| 2 | `size` |
-| 3 | `atime` |
-| 4 | `btime` (`ctime` if not available) |
-| 5 | `ctime` |
-| 6 | `mtime` |
-| 7 | `version` (`name` if not available) |
-| 8 | `extension` |
-| 9 | `inode` |
-| 10 | `owner` |
-| 11 | `group` |
 
 #### PROFILE FILE
 
