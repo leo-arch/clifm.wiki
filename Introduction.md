@@ -170,11 +170,11 @@ If not specified, the first workspace will be used. To start in a different work
 | `-i` | `--no-case-sensitive` | No case-sensitive files listing (default) |
 | `-I` | `--case-sensitive` | Case-sensitive files listing |
 | `-k` | `--keybindings-file=FILE` | Specify an alternative [keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) file |
-| `-l` | `--no-long-view` | Disable long view mode (default) |
-| `-L` | `--long-view` | Enable long view mode |
+| `-l` | `--no-long-view` | Disable long/detailed view mode (default) |
+| `-L` | `--long-view` | Enable long/detailed view mode |
 | `-m` | `--dirhist-map` | Enable the directory history map |
 | `-o` | `--no-list-on-the-fly` | `cd` works as the shell **cd**(1) command |
-| `-O` | `--list-on-the-fly` | `cd` lists files on the fly (default) |
+| `-O` | `--list-on-the-fly` | `cd` lists files automatically (default) |
 | `-p` | `--path=DIR` | Use _DIR_ as CliFM starting path. **This option is deprecated**: use positional parameters instead. For example: `clifm /some/dir` |
 | `-P` | `--profile=PROFILE` | Use (or create) _PROFILE_ as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) |
 | `-s` | `--splash` | Enable the splash screen |
@@ -190,13 +190,13 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--case-sens-path-comp` | Do not ignore case when [completing file names](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) |
 | | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be accessed later by a [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) |
 | | `--color-scheme=NAME` | Use [color scheme](https://github.com/leo-arch/clifm/wiki/Customization#colors) NAME |
-| | `--cwd-in-title` | Print current directory in terminal window title |
-| | `--disk-usage` | Show disk usage (free/total) for the filesystem to which the current directory belongs |
+| | `--cwd-in-title` | Print the current directory in terminal window title |
+| | `--disk-usage` | Show disk usage (free/total) for the filesystem the current directory belongs to |
 | | `--enable-logs` | Enable program logs |
 | | `--expand-bookmarks` | Expand [bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) names into the corresponding bookmark paths. TAB completion for bookmark names is also available |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
-| | `--icons-use-file-color` | Icons color follows file color |
-| | `--list-and-quit` | List files and quit. It may be used in conjunction with `-p` |
+| | `--icons-use-file-color` | Icons color follow the corresponding file color |
+| | `--list-and-quit` | List files and quit. Example: `clifm --list-and-quit /media` |
 | | `--max-dirhist` | Maximum number of visited directories to remember |
 | | `--max-files=NUM` | List only up to _NUM_ files |
 | | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if `\z` is used in the prompt) |
