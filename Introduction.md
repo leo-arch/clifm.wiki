@@ -184,7 +184,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-v` | `--version` | Show version details and exit |
 | `-w` | `--workspace=NUM` | Start in [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) _NUM_ |
 | `-x` | `--no-ext-cmds` | Disallow the use of external, shell commands |
-| `-y` | `--light-mode` | Enable the light mode |
+| `-y` | `--light-mode` | Enable the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) |
 | `-z` | `--sort=METHOD` | Sort files by _METHOD_, where _METHOD_ could be: `0 = none`, `1 = name`, `2 = size`, `3 = atime`, `4 = btime`, `5 = ctime`, `6 = mtime`, `7 = version`, `8 = extension`, `9 = inode`, `10 = owner`, `11 = group` |
 | | `--case-sens-dirjump` | Do not ignore case when consulting the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) |
 | | `--case-sens-path-comp` | Do not ignore case when [completing file names](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) |
@@ -275,7 +275,7 @@ For more information about each command see the [detailed description](https://g
 | | `icons` | _[on, off]_ | Toggle icons on/off |
 | `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function |
 | `kb` | `keybinds` | _[edit] [default]_ | Handle keybindings |
-| `lm` | | _[on, off]_ | Toggle the light mode on/off |
+| `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off |
 | | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs |
 | `mf` | | _NUM_ | List only up to NUM files (-1 to unset) |
 | `mm` | `mime` | _[info ELN/FILENAME] [edit]_ | Handle default applications | 
@@ -711,7 +711,7 @@ With no argument, prints the current keyboard codes and their associated functio
 
 #### **lm** _[on, off]_
 
-Toggle the light mode on/off. This option, aimed to make files listing faster than the default mode, is especially useful for really old hardware or when working on remote machines. For more details see the NOTE ON SPEED section below.
+Toggle the light mode on/off. This option, aimed to make files listing faster than the default mode, is especially useful for really old hardware or when working on remote machines. For more details see the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section.
 
 ---
 
