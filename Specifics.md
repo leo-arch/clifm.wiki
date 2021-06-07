@@ -53,20 +53,98 @@ The pipe (`CLIFM_BUS`) is deleted immediately after the execution of its content
 
 **NOTE**: If `$XDG_CONFIG_HOME` is not set, `$HOME/.config/` is used instead.
 
-**CONFIGURATION FILE**
+#### CONFIGURATION FILE
 
-The configuration file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`.  Here you can permanently set up CliFM options, add aliases and some [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just recall that in order to use prompt commands you must allow the use of external commands. See the `-x` [command line option](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and the [ext](https://github.com/leo-arch/clifm/wiki/Introduction#ext-on-off-status) command.
+The configuration file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`.  Here you can permanently set up CliFM options, add [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) and some [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just recall that in order to use prompt commands you must allow the use of external commands. See the `-x` [command line option](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and the [ext](https://github.com/leo-arch/clifm/wiki/Introduction#ext-on-off-status) command.
 
-A description for each option in the configuration file can be found in the configuration file itself.
+The following is the list of options you'll find in the configuration file:
 
-**PROFILE FILE**
+| Option | Default value | Description |
+| --- | --- | --- |
+| `Autocd` | _true_ | If set to _true_, a command name that is the name of a directory is executed as if it were the argument to the the `cd` command: `cd DIR` works the same as just `DIR` |
+| `AutoOpen` | _true_ | If set to _true_, a command name that is the name of a file is executed as if it were the argument to the the `o` command: `o FILE` works the same as just `FILE` |
+| `ExpandBookmarks` | _false_ | If set to _true_, expand bookmark names into the corresponding bookmark path: if the bookmark is `name=/path`, `name` will be interpreted as `/path`. TAB completion is also available for bookmark names |
+| `CaseSensitiveList` | _false_ | Enable case sensitive listing for files in the current directory |
+| `CaseSensitiveDirJump` | _false_ | Enable case sensitive lookup for the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) function (via the [j](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) command) |
+| `CaseSensitivePathComp` | _false_ | Enable case sensitive completion for file names |
+| `CdListsAutomatically` | _true_ | Should files be listed automatically when changing to a directory? |
+| `CdOnQuit` | _false_ | Write the last visited directory to `$XDG_CONFIG_HOME/clifm/.last` to be later accessed by the corresponding [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) at program exit |
+| `Classify` | _true_ | If running with colors, append directory indicator and files counter to directories. If running without colors (via the `--no-colors` command line option), append file type indicator at the end of file names._<sup>1</sup>_ Bear in mind that when running in light mode the check for executable files won't be performed, and thereby no indicator will be added to executable files |
+| `ClearScreen` | _true_ | If set to _true_, clear the screen before listing files |
+| `ColorScheme` | _default_ | [Color schemes](https://github.com/leo-arch/clifm/wiki/Customization#colors) are stored in the colors directory. By default, the `default` color scheme is used. Visit https://github.com/leo-arch/clifm-colors to get a few more |
+| `cpCmd` | _0_ | Set the default copy command. Available options are: `0 = cp`, `1 = advcp`, and `2 = wcp`. Both 1 and 2 add a progress bar to `cp` |
+| `DividingLineChar` | _'-'_ | The character used to construct the line dividing the list of files and the prompt (see the [interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) section). `DividingLineChar` accepts both literal characters (in single quotes) and decimal numbers |
+| `DirhistMap` | _false_ | If set to _true_, print a map of the current position in the directory history list, showing previous, current, and next entries |
+| `DiskUsage` | _false_ | Print the disk usage of the file system the current directory belongs to |
+| `ExternalCommands` | _true_ | Should CliFM be allowed to run external, shell commands? |
+| `FilesCounter` | _true_ | The amount of files contained by a directory is informed next to the directory name (see the [interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) section). However, this feature might slow things down when, for example, listing files on a remote server. The files counter can be disabled here, via the `--no-files-counter` option, or using the [fc](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status) command while in the program itself |
+| `Filter` | | Use a regular expression to [filter file names](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files. Do not quote the regular expression |
+| `LightMode` | _false_ | In light mode, extra file type checks (except those provided by the `d_type` field of the `dirent` structure (see [readdir(3)](https://linux.die.net/man/3/readdir)) are disabled to speed up the listing process. [stat(3)](https://linux.die.net/man/3/stat) and [access(3)](https://linux.die.net/man/3/access) are not executed at all, so that we cannot know in advance if a file is readable by the current user, if it is executable, SUID, SGID, if a symlink is broken, and so on. The file extension check is ignored as well, so that the color per extension feature is disabled |
+| `ListFoldersFirst` | _true_ | |
+| `LongViewMode` | _false_ | List files properties next to file names instead of just file names |
+| `LogCmds` | _false_ | Keep a record of both external commands and internal commands able to modify the files system (e.g. `r`, `c`, `m`, and so on) |
+| `MaxDirhist` | _100_ | |
+| `MaxHistory` | _1000_ | |
+| `MaxLog` | _500_ | |
+| `MaxPrintSelfiles` | _0_ | See description for `PrintSelfiles` below | 
+| `mvCmd` | _0_ | Set the default move command. Available options are: `0 = mv`, and `1 = advmv`. 1 adds a progress bar to `mv` |
+| `MaxJumpTotalRank` | _100000_ | When the sum of all ranks in the jump database reaches `MaxJumpTotalRank`, all ranks will be reduced 10%, and those falling below `MinJumpRank` will be deleted (exception made of directories in workspaces, bookmarked and pinned directories) |
+| `MaxPath` | _40_ | `MaxPath` is only used for the `/p` option of the prompt: the current working directory will be abbreviated to its basename (everything after last slash) whenever the current path is longer than `MaxPath` | 
+| `MinFilenameTrim` | _20_ | Minimum length at which a file name can be trimmed in long view mode (including ELN length and spaces) |
+| `MinJumpRank` | _10_ | When a directory rank in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) falls below `MinJumpRank`, it will be forgotten (exception made of directories in workspaces, bookmarked and pinned directories) |
+| `Opener` | | Choose the resource opener to open files with their default associated application. If not set, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CLiFM's built-in opener, is used |
+| `Pager` | _false_ | Enable `Mas`, the files list pager |
+| `PrintSelfiles` | _false_ | If set to _true_, always print the list of selected files. Since this list could become quite extensive, you can limit the number of printed entries using the `MaxPrintSelfiles` option (`-1 = no limit`, `0 = auto` (never print more than half terminal height), or any custom value) |
+| `Prompt` | `"\[\e[0;37m\][\[\e[0;36m\]\S\[\e[0;37m\]]\l \A \u:\H \[\e[00;36m\]\w\n\[\e[0;37m\]\z\[\e[0;34m\] \$\[\e[0m\] "` | For details see the [prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) section |
+| `RestoreLastPath` | _false_ | If set to _true_, start CliFM in the last visited directory (and in the last used workspace). This option overrides `StartingPath` |
+| `RlEditMode` | _1_ | Set readline editing mode: 0 for `vi` and 1 for `emacs` |
+| `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
+| `ShowHiddenFiles` | _false_ | |
+| `Sort` | _1_ | Choose sorting method._<sup>2</sup>_ |
+| `SortReverse` | _false_ | By default, CliFM sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [st](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) command) | 
+| `SplashScreen` | _false_ | Print CliFM's logo screen at startup |
+| `StartingPath` | | Specify CliFM starting path. If not specified, `StartingPath` defaults to the current working directory |
+| `SystemShell` | | Set the shell to be used when running external commands. Defaults to the user's shell as specified in `/etc/passwd` |
+| `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new CliFM instance (with the `x` command), this option specifies the command to be used to launch a terminal emulator to run CliFM on it |
+| `Tips` | _true_ | Print a usage tip at startup |
+| `TrashAsRm` | _false_ | If set to _true_, the `r` command executes `trash` instead of the `rm` shell command to prevent accidental deletions |
+| `Unicode` | _true_ | |
+| `WelcomeMessage` | _true_ | Print a welcome message at program startup |
 
-The profile file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`.  In this file you can add those commands you want to be executed at startup. You can also permanently set here some custom variables. For instance:
+**<sup>1</sup>** List of file type indicators:
+| Indicator | File type |
+| --- | --- |
+|`/` | Directories |
+|`@` | Symbolic links |
+|`=` | Sockets |
+|`\|` | FIFO/pipes |
+|`*` | Executable files |
+|`?` | Unknown file types |
+
+**<sup>2</sup>** Available sorting methods:
+| Number | Reference |
+| --- | --- |
+| 0 | `none` |
+| 1 | `name` |
+| 2 | `size` |
+| 3 | `atime` |
+| 4 | `btime` (`ctime` if not available) |
+| 5 | `ctime` |
+| 6 | `mtime` |
+| 7 | `version` (`name` if not available) |
+| 8 | `extension` |
+| 9 | `inode` |
+| 10 | `owner` |
+| 11 | `group` |
+
+#### PROFILE FILE
+
+The profile file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`.  In this file you can add those commands you want to be executed at startup, even before files listing. You can also permanently set here some custom variables. For instance:
 
 ```
 dir="/path/to/folder"
 ```
-This variable may be used as a shortcut to that folder, for instance: `cd $dir`.
+This variable may be used as a shortcut to the specified folder, for instance: `cd $dir`.
 
 Custom variables could also be temporarily defined via the command prompt:
 
@@ -74,45 +152,45 @@ Custom variables could also be temporarily defined via the command prompt:
 user@hostname ~ $ var="This is a test"
 ```
 
-Temporary variables will be removed at program exit.
+These temporary variables, unlike those defined in the profile file, will be removed at program exit.
 
-**KEYBINDINGS FILE**
+#### KEYBINDINGS FILE
 
 The keybindings file is `$XDG_CONFIG_HOME/clifm/keybindings`. This file is used to specify the keyboard shortcuts used for some ClifM's functions. The format for each keybinding is always `keyseq:function`, where `keyseq` is an escape sequence in GNU emacs style. A more detailed explanation can be found in the keybindings file itself.
 
-**PLUGINS DIRECTORY**
+#### PLUGINS DIRECTORY
 
 The directory used to store programs or scripts pointed to by actions (in other words, [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)) is `$XDG_CONFIG_HOME/clifm/scripts`.
 
-**COLORS DIRECTORY**
+#### COLORS DIRECTORY
 
 This directory, `$XDG_CONFIG_HOME/clifm/colors`, contains available [color schemes](https://github.com/leo-arch/clifm-colors) as files with a `.cfm` extension. You can create as many color schemes as you want by just dropping them in this directory. The default color scheme file (`default.cfm`) could be used as a guide.
 
-**ACTIONS FILE**
+#### ACTIONS FILE
 
 The file used to define custom actions is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/actions.cfm`.
 
-**MIMELIST FILE**
+#### MIMELIST FILE
 
 The [mime list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.cfm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.cfm`. It is a list of file types and file extensions and their associated applications used by `Lira`.
 
-**BOOKMARKS FILE**
+#### BOOKMARKS FILE
 
 The bookmarks file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/bookmarks.cfm`. Just the list of the user's bookmarks used by the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) function.
 
-**HISTORY FILE**
+#### HISTORY FILE
 
 The history file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/history.cfm`.  A list of commands entered by the user and used by the [history](https://github.com/leo-arch/clifm/wiki/Introduction#history-clear--n) function.
 
-**COMMANDS LOG FILE**
+#### COMMANDS LOG FILE
 
 The commands logs file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/log.cfm`. The file contains a series of fields separated by a colon in the following way: `date:user:current_dir:command`. All commands executed as external will be logged.
 
-**MESSAGES LOG FILE**
+#### MESSAGES LOG FILE
 
 The messages log file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/messages.cfm`. A file containing a list of system messages, either errors, warnings, or simple notices. The messages log format is: `[date] message`.
 
-**KANGAROO DATABASE**
+#### KANGAROO DATABASE
 
 The [directory jumper database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/jump.cfm`.
 
