@@ -941,7 +941,24 @@ Show the splash screen.
 
 #### **st, sort** _[METHOD] [rev]_
 
-with no argument, print the current sorting method. Else, set sorting method to METHOD, where METHOD is one of: 0 = none, 1 = name, 2 = size, 3 = atime, 4 = btime (ctime, if btime is not available), 5 = ctime, 6 = mtime, 7 = version (name, if ctime is not available),  8 = extension, and 9 = inode, 10 = owner, and 11 = group. Both numbers and names are allowed. Bear in mind that methods 10 and 11 sort by owner and group ID number, not by owner and group names.
+with no argument, print the current sorting method. Else, set sorting method to _METHOD_, where _METHOD_ could be: 
+
+| Number | Reference |
+| --- | --- |
+| 0 | `none` |
+| 1 | `name` |
+| 2 | `size` |
+| 3 | `atime` |
+| 4 | `btime` (`ctime` if not available) |
+| 5 | `ctime` |
+| 6 | `mtime` |
+| 7 | `version` (`name` if not available) |
+| 8 | `extension` |
+| 9 | `inode` |
+| 10 | `owner` |
+| 11 | `group` |
+
+Both numbers and names are allowed. Bear in mind that methods 10 and 11 sort by owner and group ID number, not by owner and group names.
 
 By default, files are sorted from less to more (ex: from 'a' to 'z' if using the "name" method). Use the `rev` option to invert this order. Ex: `st rev` or `st 3 rev`. Switch back to the previous ordering running `st rev` again.
 
