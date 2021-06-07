@@ -442,5 +442,6 @@ Besides these two features, a few more things can be disabled to get some extra 
 
 Despite the above, however, it is important to bear in mind that listing speed does not only depend on the program's code and enabled features, but also on the terminal emulator used. Old, basic terminal emulators like `Xterm`, `Aterm`, and the `kernel built-in console` are really slow compared to more modern ones like `Urxvt`, `Lxterminal`, `ST`, and `Terminator`, to name just a few.
 
-_<sup>1</sup>_ Disable the files counter either via the `--no-files-counter` command line option, the `FilesCounter` option in the configuration file or via the [fc](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status) command.
-_<sup>2</sup>_ Enable the light mode using the `-y, --light-mode` command line option, the LightMode option in the configuration file or the [lm](https://github.com/leo-arch/clifm/wiki/Introduction#lm-on-off) command.
+_<sup>1</sup>_ Disable the files counter either via the `--no-files-counter` command line option, the `FilesCounter` option in the configuration file or the [fc](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status) command.
+
+_<sup>2</sup>_ Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file or the [lm](https://github.com/leo-arch/clifm/wiki/Introduction#lm-on-off) command.
