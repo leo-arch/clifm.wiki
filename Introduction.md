@@ -311,13 +311,19 @@ For more information about each command see the [detailed description](https://g
 
 ## Commands: Detailed description
 
-**NOTE**: `ELN` = `Entry List Number`. For example: in the line "12 openbox" (when listing files), 12 is the ELN corresponding to the file named "openbox". The slash followed by a number (`/xx`) after directories and symbolic links to directories (the files counter) indicates the amount of files contained by the corresponding directory, excluding self and parent directories (`.` and `..` Respectively).
+### Preliminary notes:
 
-**NOTE 2:** In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files and one of them in named "2", then CliFM cannot know in advance if the command refers to the ELN 2 or to the file named "2". In we want the ELN, we just write the ELN number, for example: `s 2`. But if we want the file name, we need to escape the file name using the backlash character: `s \2`.
+#### ELN
+`ELN` stands for `Entry List Number`. For example: in the line "12 openbox" (when listing files), 12 is the ELN corresponding to the file named "openbox". The slash followed by a number (`/xx`) after directories and symbolic links to directories (the files counter) indicates the amount of files contained by the corresponding directory, excluding self and parent directories (`.` and `..` Respectively).
 
-**NOTE 3**: CliFM supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a CliFM command, escape the file name to prevent the split; for example: `s \o12`.
+#### ELN-filename conflict
+In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files and one of them in named "2", then CliFM cannot know in advance if the command refers to the ELN 2 or to the file named "2". In we want the ELN, we just write the ELN number, for example: `s 2`. But if we want the file name, we need to escape the file name using the backlash character: `s \2`.
 
-**NOTE 4**: CliFM implements a fastback function, that is to say, the conversion of `... n` or `cmd ... n` into `../.. n` or `cmd ../.. n`. In other words, subsequent dots after `..` will be converted each into `/..`. For example, if you are in your home directory and type `...` or `cd ...`, and since `...` amounts to `../..`, you will be taken to the root directory. TAB completion is available for the fastback function: `....bin` -> <kbd>TAB</kbd> -> `../../../bin`.
+#### Fused parameters
+CliFM supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a CliFM command, escape the file name to prevent the split; for example: `s \o12`.
+
+#### Fastback function
+CliFM implements a fastback function, that is to say, the conversion of `... n` or `cmd ... n` into `../.. n` or `cmd ../.. n`. In other words, subsequent dots after `..` will be converted each into `/..`. For example, if you are in your home directory and type `...` or `cd ...`, and since `...` amounts to `../..`, you will be taken to the root directory. TAB completion is available for the fastback function: `....bin` -> <kbd>TAB</kbd> -> `../../../bin`.
 
 ---
 
