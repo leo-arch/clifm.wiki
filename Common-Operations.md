@@ -141,7 +141,7 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 ## Trashing files
 CliFM implements a built-in and [Freedesktop compliant](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html) trashing system.
 
-Only two commands are involved: `t` (standing for `trash`) and `u` (standing for `undelete` or `untrash`)
+Only two commands are involved: [t](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash-elnfile--n-ls-list-clear-del-rm) (standing for `trash`) and [u](https://github.com/leo-arch/clifm/wiki/Introduction#u-undel-untrash--a-all) (standing for `undelete` or `untrash`)
 
 | Action | Command |
 | --- | --- |
@@ -157,6 +157,8 @@ Only two commands are involved: `t` (standing for `trash`) and `u` (standing for
 **<sup>2<sup>** The user will be presented with a screen to chose files to be removed from the trash can.
 
 **<sup>3<sup>** The user will be presented with a screen to chose files to be restored to their original location.
+
+**NOTE**: In order to prevent accidental deletions, the remove command ([r](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r)) could be instructed to always trash files instead of simply remove them. TO achieve this use the `--trash-as-rm` command line option or the `TrashAsRm` option in the configuration file.
 
 ## Selection
 Three commands are used to control files selection: 
