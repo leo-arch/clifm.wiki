@@ -1058,13 +1058,13 @@ Every time an empty workspace is created, it starts in the path of the workspace
 
 #### **x, X** _[DIR]_
 
-Open DIR, or the current working directory if DIR is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) using the value of `TerminalCmd` (from the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)) as terminal emulator. If this value is not set, `xterm` will be used as fallback terminal emulator. This function is only available for graphical environments.
+Open _DIR_, or the current working directory if _DIR_ is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) using the value of `TerminalCmd` (from the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)) as terminal emulator. If this value is not set, `xterm` will be used as fallback terminal emulator. This function is only available for graphical environments.
 
 ---
 
 ## Keybindings
 
-**NOTE**: Bear in mind that the following are the default keybindings, but may be freely modified by the user.
+**NOTE**: Bear in mind that the following are the default keybindings, but may be freely [modified](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) by the user.
 
 | Keyboard shortcut | Action |
 | --- | --- |
