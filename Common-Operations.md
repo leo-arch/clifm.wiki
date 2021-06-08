@@ -68,7 +68,7 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 | Action | Command | Keybinding
 |---|---|---|
 | Change directory to DIR | `DIR` / `ELN` | |
-| Change to HOME | `cd` | <kbd>Alt-e</kbd> / <kbd>Home</kbd> |
+| Change to HOME | `cd` / `~` | <kbd>Alt-e</kbd> / <kbd>Home</kbd> |
 | Change to / | `/` | <kbd>Alt-r</kbd> |
 | Go back | `b` | <kbd>Shift-Left</kbd> / <kbd>Alt-j</kbd> |
 | Go forward | `f` | <kbd>Shift-Right</kbd> / <kbd>Alt-k</kbd> | 
@@ -88,7 +88,7 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 
 <sup>1</sup> Only provided that `/some/deep/directory` has been already visited and is in the jump database. See the [jump](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) section for more information.
 
-<sup>2</sup> Fastback function: Each dot (.) after the first two dots means one more directory to go up. Thus, to go up four directories at once enter 5 dots: `.....`
+<sup>2</sup> Fastback function: Each dot (`.`) after the first two dots means one more directory to go up. Thus, to go up four directories at once enter 5 dots: `.....`
 
 <sup>3</sup> Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) section.
 
