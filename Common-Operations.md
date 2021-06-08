@@ -92,7 +92,7 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 
 <sup>3</sup> Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) section.
 
-<sup>4</sup> A directory should be already pinned.
+<sup>4</sup> A directory should be already [pinned](https://github.com/leo-arch/clifm/wiki/Introduction#pin-filedir).
 
 ---
 
