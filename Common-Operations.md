@@ -158,7 +158,7 @@ Only two commands are involved: [t](https://github.com/leo-arch/clifm/wiki/Intro
 
 **<sup>3<sup>** The user will be presented with a screen to chose files to be restored to their original location.
 
-**NOTE**: In order to prevent accidental deletions, the remove command ([r](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r)) could be instructed to always trash files instead of simply remove them. TO achieve this use the `--trash-as-rm` command line option or the `TrashAsRm` option in the configuration file.
+**NOTE**: In order to prevent accidental deletions, the remove command ([r](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r)) could be instructed to always trash files instead of simply remove them. To achieve this use the `--trash-as-rm` command line option or the `TrashAsRm` option in the configuration file.
 
 ## Selection
 Three commands are used to control files selection: 
