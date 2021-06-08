@@ -165,8 +165,8 @@ If not specified, the first workspace will be used. To start in a different work
 | `-f` | `--no-folders-first` | Do not list folders first |
 | `-F` | `--folders-first` | List folders first (default) |
 | `-g` | `--pager` | Enable [Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status), the files list pager |
-| `-G` | `--no-pager` | Disable the pager (default) |
-| `-h` | `--help` | Show help and exit |
+| `-G` | `--no-pager` | Disable the [pager](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status) (default) |
+| `-h` | `--help` | Print a help summary and exit. For the complete help consult the manpage |
 | `-i` | `--no-case-sensitive` | No case-sensitive files listing (default) |
 | `-I` | `--case-sensitive` | Case-sensitive files listing |
 | `-k` | `--keybindings-file=FILE` | Specify an alternative [keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) file |
