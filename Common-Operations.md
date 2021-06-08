@@ -92,7 +92,7 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 
 <sup>3</sup> Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) section.
 
-<sup>4</sup> A directory should be already [pinned](https://github.com/leo-arch/clifm/wiki/Introduction#pin-filedir).
+<sup>4</sup> A directory must be already [pinned](https://github.com/leo-arch/clifm/wiki/Introduction#pin-filedir).
 
 ---
 
@@ -113,11 +113,11 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 | List trashed files | `t` | |
 | Restore (undelete) trashed files | `u` |  <kbd>Ctrl-Alt-u</kbd> |
 | Empty the trash can | `t clear` | |
-| Remove FILE from trash | `t del` | |
+| Remove FILE from trash | `t rm` / `t del` | |
 | Archive/compress FILE(s) | `ac FILE(s)` | |
 | Dearchive/decompress FILE | `ad FILE` | |
 | Bulk rename FILE(s) | `br FILE(s)` | |
-| Toggle executable bit from FILE(s) | `te FILE(s)` | |
+| Toggle executable bit on FILE(s) | `te FILE(s)` | |
 | Export FILE(s) | `exp FILE(s)` | |
 | Select FILE(s) | `s FILE(s)` | |
 | Select all files in the current directory | `s * .*` | <kbd>Alt-a</kbd> |
