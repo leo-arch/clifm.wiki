@@ -204,7 +204,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-cd-auto` | By default, CliFM changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
 | | `--no-classify` | Do not append file type indicators |
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
-| | `--no-colors` | Disable file [type colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) for files listing <sup>1</sup> |
+| | `--no-colors` | Disable [file type colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) for files listing <sup>1</sup> |
 | | `--no-columns` | Disable columned files listing |
 | | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
 | | `--no-open-auto` | Same as `no-cd-auto`, but for files |
@@ -256,14 +256,14 @@ For more information about each command see the [detailed description](https://g
 | `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_ | Manage bookmarks |
 | `br` |  `bulk` | _ELN/FILE ... n_ | Bulk rename files |
 |  `c`, `l`, `m`, `md`, `r` | | | Copy, create a symlink, move/rename, and delete files respectively |
-| `cc` | `colors` | | Print the current list of color codes |
+| `cc` | `colors` | | Print the list of currently used color codes |
 | `cd` | | _[ELN/DIR]_ | Change directory to _DIR_ |
 | `cl` | `columns` | _[on, off]_ | Toggle columns on/off |
-| `cmd` | `commands` | | Show this list of commands |
+| `cmd` | `commands` | | Jump to the COMMANDS section in the manpage |
 | `cs` | `colorschemes` | _[edit] [NAME]_ | List, set or edit color schemes |
 | `ds` | `desel` | _[*, a, all]_ | Deselect one or more selected files |
 | | `edit` | _[gen] [APPLICATION]_ | Edit or generate a new configuration file |
-| `exp` | `export` | _[FILE ...]_ | Export the current list of files to a temporary file |
+| `exp` | `export` | _[FILE ...]_ | Export _FILE(s)_ to a temporary file |
 | `ext` | | _[on, off, status]_ | Toggle external commands on/off |
 | `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list |
 | `fc` | `filescounter` | _[on, off, status]_ | Toggle the files counter on/off |
@@ -288,10 +288,10 @@ For more information about each command see the [detailed description](https://g
 | `p`, `pr` | `prop` | _FILE ... n_ | Print file properties for _FILE_ |
 | | `path`, `cwd` | | Print the current working directory. |
 | `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles |
-| `pg` | `pager` | _[on, off, status]_ | Toggle _Mas_, the built-in pager, on/off |
+| `pg` | `pager` | _[on, off, status]_ | Toggle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager, on/off |
 | | `pin` | _[FILE/DIR]_ | Pin a file or directory |
-| `q`, `Q`, | `quit`, `exit` | | Gracefully quit CliFM |
-| `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt |
+| `q`, `Q`, | `quit`, `exit` | | Gracefully quit CliFM. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality |
+| `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` |
 | `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file |
 | `s` | `sel` | _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_ | Select files |
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box| 
