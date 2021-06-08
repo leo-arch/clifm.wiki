@@ -3,7 +3,7 @@
 ## Table of contents
 * [ELN's](#elns)
 * [Navigation](#navigation)
-* [Basic file operations](#basic-file-operations)
+* [Basic file operations](#file-operations)
 * [Selection](#selection)
 * [Search](#searching)
 * [Bookmarks](#bookmarks)
