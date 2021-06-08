@@ -470,7 +470,7 @@ NOTE: The line printed in green indicates the current position of the back funct
 
 Finally, you can also clear this history list by typing `b clear`.
 
-The best way of navigating the directory history list, however, is via the directory jumper function. See the `j` command below.
+The best way of navigating the directory history list, however, is via the [directory jumper function](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) using the [j](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) command.
 
 ---
 
@@ -561,7 +561,7 @@ Show this list of commands. A more convenient way of getting information about C
 
 #### **cs, colorschemes** _[edit] [NAME]_
 
-With no arguments, list available color schemes. Use the 'edit' option to open the configuration file of the current color scheme. Otherwise, just switch to the color scheme NAME. TAB completion is available.
+With no arguments, list available color schemes. Use the `edit` option to open the configuration file of the current color scheme. Otherwise, just switch to the color scheme _NAME_. TAB completion is available for this function.
 
 ---
 
@@ -668,7 +668,7 @@ Toggle icons on/off
 
 `j` is the fastest way of using _Kangaroo_, a directory jumper function to quickly navigate through the jump database (i.e. a database of visited directories).
 
-With no argument, `j` just lists the entries in the jump database, printing the order number of the corresponding entry, the number of visits, the days since the first visit, the rank value, and the directory name itself (an asterisk next to the rank value means that the corresponding directory is bookmarked). Otherwise, it searches for STR in the database and cd into the best ranked matching entry. Example: `j D` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. For a more detailed description of the matching algorithm see the [Kangaroo frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) section.
+With no argument, `j` just lists the entries in the jump database, printing the order number of the corresponding entry, the number of visits, the days since the first visit, the rank value, and the directory name itself (an asterisk next to the rank value means that the corresponding directory is bookmarked). Otherwise, it searches for _STR_ in the database and cd into the best ranked matching entry. Example: `j D` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. For a more detailed description of the matching algorithm see the [Kangaroo frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) section.
 
 Multiple query strings could be passed to the function. For example, `j et mo` will first check for `et` in the jump database and then will further filter the search using the second parameter: `mo`. It will most probably take you (again, provided the directory has been already visited and is the best ranked match) to `/etc/modprobe.d` directory. Bear in mind that if STR is an actual directory, jump will just cd into it without performing any query.
 
@@ -815,7 +815,7 @@ Then just issue `work` and `work_off` to connect and disconnect respectively.
 
 #### **o, open** _ELN/FILE [APPLICATION]_
 
-Open FILE, which can be either a directory, in which case it works just like the cd command (see above), a regular file, or a symbolic link to either of the two. For example: `o 12`, `o filename`, `o /path/to/filename`.
+Open _FILE_, which can be either a directory, in which case it works just like the cd command, a regular file, or a symbolic link to either of the two. For example: `o 12`, `o filename`, `o /path/to/filename`.
 
 By default, the open function will open files with the default application associated to them via `Lira`, the built-in resource opener (see the `mime` command above). However, if you want to open a file with a different application, just add the application name as second argument, e.g. `o 12 leafpad`. If you want to run the program in the background, simply add the ampersand character: `o 12 &`.
 
@@ -825,13 +825,13 @@ If the file to be opened is an archive/compressed file, the archive function (se
 
 #### **opener** _[default] [APPLICATION]_
 
-With no argument, prints the currently used resource opener (by default, `Lira`, CliFM's built-in opener). Otherwise, set APPLICATION as opener or, if `default` is passed instead, use `Lira`.
+With no argument, prints the currently used resource opener (by default, `Lira`, CliFM's built-in opener). Otherwise, set _APPLICATION_ as opener or, if `default` is passed instead, use `Lira`.
 
 ---
 
 #### **p, pr, prop** _ELN/FILE ... n_
 
-Print file properties for ELN/FILE. The output of this function is much like the combined output of `ls -l` and `stat`. By default, directories size is not shown. Use `pp` instead of just p to print directories size as well (it could take longer depending on the directory's content).
+Print file properties for _ELN/FILE_. The output of this function is much like the combined output of `ls -l` and `stat`. By default, directories size is not shown. Use `pp` instead of just p to print directories size as well (it could take longer depending on the directory's content).
 
 ---
 
@@ -863,7 +863,7 @@ Pin a file or a directory to be accessed later via the comma (`,`) keyword. For 
 
 With no arguments, the `pin` command prints the current pinned file, if any. If an argument is given, it will be taken as a file name to be pinned. Running this command again, frees the previous pinned files and sets a new one. In other words, only one pin is supported at a time.
 
-An easy alternative to create as many pins or shortcuts as you want, and how you want, is to use the `alias` function. `Bookmarks` could also be used to achieve a very similar result.
+An easy alternative to create as many pins or shortcuts as you want, and how you want, is to use the [alias](https://github.com/leo-arch/clifm/wiki/Customization#aliases) function. [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) could also be used to achieve a very similar result.
 
 At program exit, the pinned file is written to a file in the configuration directory (as `.pin`) to be loaded in the next session.
 
@@ -946,7 +946,7 @@ Show the elements currently contained in the Selection Box.
 
 #### **shell** _[SHELL]_
 
-Print the current default shell for CliFM or set SHELL as the new default shell.
+Print the current default shell for CliFM or set _SHELL_ as the new default shell.
 
 ---
 
@@ -991,7 +991,7 @@ The trash directory is `$XDG_DATA_HOME/Trash`, usually `~/.local/share/Trash`. S
 
 #### **te** _FILE(s)_
 
-Toggle executable bit (on user, group, and others) on FILE(s). It is equivalent to the -x and +x options for the shell **chmod**(1) command.
+Toggle executable bit (on user, group, and others) on _FILE(s)_. It is equivalent to the -x and +x options for the shell **chmod**(1) command.
 
 ---
 
@@ -1015,7 +1015,7 @@ Toggle unicode on/off.
 
 #### **unpin**
 
-This command takes no argument. It just frees the current pin and, if it exists, deletes the .pin file generated by the pin command.
+This command takes no argument. It just frees the current pin and, if it exists, deletes the `.pin` file generated by the pin command.
 
 ---
 
@@ -1050,7 +1050,7 @@ Show CliFM version details.
 
 CliFM offers up to eight workspaces, each with its own independent path.
 
-With no argument, the `ws` command prints the list of workspaces and its corresponding paths, highlighting the current workspace. Use `NUM` to switch to workspace NUM, the plus sign (`+`) to switch to the next workspace, and the minus sign (`-`) to switch to the previous workspace. Four keyboard shortcuts are available to easily switch to any of the first four workspaces: <kbd>Alt-[1-4]</kbd>.
+With no argument, the `ws` command prints the list of workspaces and its corresponding paths, highlighting the current workspace. Use `NUM` to switch to workspace _NUM_, the plus sign (`+`) to switch to the next workspace, and the minus sign (`-`) to switch to the previous workspace. Four keyboard shortcuts are available to easily switch to any of the first four workspaces: <kbd>Alt-[1-4]</kbd>.
 
 Every time an empty workspace is created, it starts in the path of the workspace from which it was invoked (in other words, in the current working directory).
 
