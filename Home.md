@@ -1,7 +1,7 @@
 <img align="left" src="https://github.com/leo-arch/clifm/blob/master/images/logo/256x256c.png" alt="CliFM logo" width="80" height="80">
 
 # Welcome to the CliFM wiki!
-Simplicity is the ultimate sophistication (Leo Da Vinci)
+"Simplicity is the ultimate sophistication" (Leo Da Vinci)
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/cow.png"></p>
 
 ---
