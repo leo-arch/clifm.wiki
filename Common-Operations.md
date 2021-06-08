@@ -73,7 +73,7 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 | Go back | `b` | <kbd>Shift-Left</kbd> / <kbd>Alt-j</kbd> |
 | Go forward | `f` | <kbd>Shift-Right</kbd> / <kbd>Alt-k</kbd> | 
 | Switch workspaces | `ws[1-8]` | <kbd>Alt-[1-4]</kbd> |
-| Reprint files in current directory | `rf` | <kbd>Ctrl-r</kbd> |
+| Reprint files in current directory | `rf` / `.` | <kbd>Ctrl-r</kbd> |
 | Go to parent directory | `..` | <kbd>Shift-up</kbd> / <kbd>Alt-u</kbd> |
 | Jump to /some/deep/directory<sup>1</sup> | `j so dir` |
 | Go up 2 directories<sup>2</sup> | `...` | |
