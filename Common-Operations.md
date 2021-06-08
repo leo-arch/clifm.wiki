@@ -138,6 +138,26 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 
 ---
 
+## Trashing files
+CliFM implements a built-in and [Freedesktop compliant](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html) trashing system.
+
+Only two commands are involved: `t` (standing for `trash`) and `u` (standing for `undelete` or `untrash`)
+
+| Action | Command |
+| --- | --- |
+| Trash FILE(s)<sup>1</sup> | `t FILE(s)`. Ex: `t 1 file2 *.txt sel` |
+| List trashed files | `t` |
+| Permanently remove some trashed files<sup>2</sup> | `t rm` | 
+| Restore (undelete) all trashed files | <kbd>Ctrl-Alt-u</kbd> |
+| Restore (undelete) some trashed files<sup>3</sup> | `u`
+| Empty the trash can | `t clear` |
+
+**<sup>1<sup>** Trashed files are stored in `${XDG_DATA_HOME:-$HOME/.local/share}/Trash`
+
+**<sup>2<sup>** The user will be presented with a screen to chose files to be removed from the trash can.
+
+**<sup>3<sup>** The user will be presented with a screen to chose files to be restored to their original location.
+
 ## Selection
 Three commands are used to control files selection: 
 
