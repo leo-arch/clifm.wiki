@@ -108,6 +108,7 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 | Move FILE1 to FILE2 | `m FILE1 FILE2` | |
 | Delete FILE(s) | `r FILE(s)` | |
 | Rename FILE1 into FILE2 | `m FILE1 FILE2` | |
+| Symlink FILE1 to FILE2 | `l FILE1 FILE2` | |
 | Trash FILE(s) | `t FILE(s)` | |
 | List trashed files | `t` | |
 | Restore (undelete) trashed files | `u` |  <kbd>Ctrl-Alt-u</kbd> |
