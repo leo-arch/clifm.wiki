@@ -44,7 +44,9 @@ CliFM's prompt is built from the Prompt line in the configuration file following
 
 By default, for example, CliFM's prompt line is this: 
 
-`[\[\e[0;36m\]\S\[\e[0m\]]\l \A \u:\H \[\e[0;36m\]\w\n\[\e[0m\]\z\[\e[0;34m\] \$\[\e[0m\]`
+```
+[\[\e[0;36m\]\S\[\e[0m\]]\l \A \u:\H \[\e[0;36m\]\w\n\[\e[0m\]\z\[\e[0;34m\] \$\[\e[0m\]
+```
 
 which once decoded should be something like this:
 
@@ -52,11 +54,15 @@ which once decoded should be something like this:
 
 A more "classic" prompt could be construed as follows:
 
-`\u@\U \w> `
+```
+\u@\U \w> 
+```
 
 or, using now command substitution:
 
-`$(whoami)@$(hostname) $(pwd)> `
+```
+$(whoami)@$(hostname) $(pwd)> 
+```
 
 ### Prompt notifications
 
@@ -120,15 +126,21 @@ The following codes are used for different elements of CliFM's interface:
 
 Color codes are just traditional ANSI color codes less the escape character and the final 'm'. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file: `di=01;34`. If you want ELN's to be red, add this code to the `InterfaceColors` line:
 
-`el=00;31`
+```
+el=00;31
+```
 
 Color codes can be used for file extensions as well using this format: `*.ext=color`. For example, to print C source files in bold green, add this to the `ExtColors` line in the corresponding color scheme file:
 
-`*.c=01;32`
+```
+*.c=01;32
+```
 
 Though by default CliFM uses only 8 colors, you can use 256 and RGB colors as well. For example:
 
-`fi=04;38;2;245;76;00;48;2;00;00;255`
+```
+fi=04;38;2;245;76;00;48;2;00;00;255
+```
 
 will print regular files underlined and using a bold orange RGB color on a blue background. In this case, just make sure to use a terminal emulator supporting RGB colors. To test your terminal color capabilities use the `colors.sh` script (in the plugins directory).
 
@@ -192,7 +204,11 @@ CliFM provides four customizable keybindings for custom plugins. The procedure f
 
 **1)** Copy your plugin to the plugins directory (or use any of the plugins already in there)
 
-**2)** Link `pluginx` (where `x` is the plugin number `[1-4]`) to your plugin using the `actions edit` command. For example: `plugin1=myplugin.sh`
+**2)** Link `pluginx` (where `x` is the plugin number `[1-4]`) to your plugin using the `actions edit` command. For example: 
+
+```
+plugin1=myplugin.sh
+```
 
 **3)** Set a keybinding for `pluginx` using the `kb edit` command. For example: `plugin1:\M-7`
 
