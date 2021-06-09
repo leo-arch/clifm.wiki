@@ -150,7 +150,7 @@ Since CliFM does not depend on the curses library, keybindings are set up via AN
 
 The plugin can be found in the plugins directory as a C source file. The first step, therefore, is to compile this source file to produce a binary file. Compile as follows:
 
-```
+```sh
 gcc -o kbgen kbgen.c -lcurses
 ```
 
@@ -210,25 +210,35 @@ To create a new alias, just add it to the configuration file as follows:
 
 2) Add the new alias using this syntax:
 
-`alias myalias='command arguments'`
+```
+alias myalias='command arguments'
+```
 
 or, to alias a file or directory name:
 
-`alias myalias='/path/to/file'`
+```
+alias myalias='/path/to/file'
+```
 
 After saving the file (CliFM automatically updates aliases and settings), you can run your alias as any other command. For example:
 
-`cd myalias` (or just `myalias`)
+```
+cd myalias` (or just `myalias`)
+```
 
 or
 
-`myalias some_extra_argument`
+```
+myalias some_extra_argument
+```
 
 Bear in mind that when adding arguments to an alias they will be appended to the aliased command.
 
 A nice and neat way of using aliases is aliasing those directories or files you use the most, ideally, using a one character alias:
 
-`alias a='/my/very/important/directory'`
+```
+alias a='/my/very/important/directory'
+```
 
 Afterwards, access your top directory by just entering the corresponding alias, in this case, `a`
 
@@ -242,7 +252,9 @@ CliFM allows you to automatically run shell commands in two different ways:
 
 Open the profile file (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`) and add there whatever shell command you want, for example:
 
-`echo "This is a profile command"`
+```
+echo "This is a profile command"
+```
 
 2) Via prompt commands (unlike profile commands, they will executed immediately before each new prompt):
 
