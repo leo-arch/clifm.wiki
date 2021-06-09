@@ -403,12 +403,12 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 | `md mydir` | Create a new directory named _mydir_ |
 | `/etc` | Change directory to _/etc_ |
 | `5` | Change to a directory in the current directory by ELN (say 5). **TIP**: Press <kbd>TAB</kbd> to make sure 5 is the directory you want |
-| `j xproj` | [Jump](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) to _~/media/data/docs/work/mike/xproject_. NOTE: This depends however on the database ranking. For more accuracy: `j mike xproj` |
+| `j xproj` | [Jump](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) to _~/media/data/docs/work/mike/xproject_. **NOTE**: This depends however on the database ranking. For more accuracy: `j mike xproj` |
 | `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | Go back to the directory you came from. **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go back to the first directory |
 | <kbd>Alt-l</kbd> | Change to detail/long view mode |
 | `p4` | Print the properties of the file whose ELN is 4 |
-| `rf` | Reprint the list of files in the current directory |
-| `/png` / `/*.png` / `/.*png$` | Search files ending with .png in the current directory |
+| `rf` / `.` | Reprint the list of files in the current directory |
+| `/png` / `/*.png` / `/.*png$` | Search files ending with `.png` in the current directory |
 | `s *.c :my_project/` | [Select](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) all c files in _my-project/_ |
 | `s 1-4 8 19-26` | Select multiple files in the current directory by ELN |
 | `sb` | List selected files |
