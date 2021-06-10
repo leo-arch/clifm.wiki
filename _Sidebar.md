@@ -1,3 +1,7 @@
+<img align="left" src="https://github.com/leo-arch/clifm/blob/master/images/logo/256x256c.png" alt="CliFM logo" width="80" height="80">
+
+# CliFM
+
 ---
 ## Basics
 [What is CliFM?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm) \
