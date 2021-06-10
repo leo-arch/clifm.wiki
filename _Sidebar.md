@@ -1,4 +1,3 @@
-[[[https://github.com/leo-arch/clifm/blob/master/images/logo/256x256c.png|alt=clifm home]]](Home)
 - [Basics](https://github.com/leo-arch/clifm/wiki/Introduction)
   - [What is CliFM?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm)
   - [Should I try it?](https://github.com/leo-arch/clifm/wiki/Introduction#should-i-try-clifm)
