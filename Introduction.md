@@ -73,11 +73,17 @@ However, this imposed us a challenge: how to remain fast and simple and, at the 
 
 ### Dependencies
 
-`glibc` and `coreutils`, of course, but also `libcap`, `acl`, and `readline`. For Archlinux users, all these dependencies are part of the `core` repository. In Debian/Ubuntu systems three packages must be installed before compilation: `libcap-dev`, `libacl1-dev` and `libreadline-dev`. In Fedora based systems you need `libcap-devel`, `libacl-devel`, and `readline-devel`.
-
-### Optional dependencies
-
-`file` (used by `Lira`, the resource opener), `sshfs`, `curlftpfs`, and `cifs-utils` (for remote filesystems support); `atool`, `archivemount`, `genisoimage`, `p7zip`, and `cdrtools` (for archiving and compression support), and `icons-in-terminal` to enable the icons feature.
+| Package(s) | Operating system | Install reason |  Description |
+| --- | --- | --- | --- |
+| `git`, `make`, `gcc` / `clang` | | Compilation | |
+| `coreutils` | | Base | Basic file operation commands |
+| `libcap`, `acl`, `readline` | _Archlinux_ | Base | |
+| `libcap-dev`, `libacl1-dev`, `libreadline-dev` | _Debian/Ubuntu_-based | Base | |
+| `libcap-devel`, `libacl-devel`, `readline-devel` | _Fedora_-based | Base | |
+| `file` | | Optional | automatically open files via `Lira` |
+| `sshfs`, `curlftps`, `cifs-utils` | | Optional | Remote filesystems support |
+|  `atool`, `archivemount`, `geinsoimage`, `p7zip`, `cdrtools` | | Optional | Archiving and compression support |
+| `icons-in-terminal` | | Optional | Icons support |
 
 ### Installation
 
