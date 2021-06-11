@@ -75,7 +75,7 @@ However, this imposed us a challenge: how to remain fast and simple and, at the 
 
 | Package(s) | Operating system | Install reason |  Description |
 | --- | --- | --- | --- |
-| `git`, `make`, `gcc` / `clang` | | Compilation | |
+| `git`, `make`, `gcc` / `clang` / `tcc` | | Compilation | |
 | `coreutils` | | Base | Basic file operation commands |
 | `libcap`, `acl`, `readline` | _Arch Linux_ | Base | |
 | `libcap-dev`, `libacl1-dev`, `libreadline-dev` | _Debian/Ubuntu_-based | Base | |
