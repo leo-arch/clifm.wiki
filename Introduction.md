@@ -77,10 +77,10 @@ However, this imposed us a challenge: how to remain fast and simple and, at the 
 | --- | --- | --- | --- |
 | `git`, `make`, `gcc` / `clang` | | Compilation | |
 | `coreutils` | | Base | Basic file operation commands |
-| `libcap`, `acl`, `readline` | _Archlinux_ | Base | |
+| `libcap`, `acl`, `readline` | _Arch Linux_ | Base | |
 | `libcap-dev`, `libacl1-dev`, `libreadline-dev` | _Debian/Ubuntu_-based | Base | |
 | `libcap-devel`, `libacl-devel`, `readline-devel` | _Fedora_-based | Base | |
-| `file` | | Optional | automatically open files via `Lira` |
+| `file` | | Optional | Automatically open files via `Lira` |
 | `sshfs`, `curlftps`, `cifs-utils` | | Optional | Remote filesystems support |
 |  `atool`, `archivemount`, `geinsoimage`, `p7zip`, `cdrtools` | | Optional | Archiving and compression support |
 | `icons-in-terminal` | | Optional | Icons support |
