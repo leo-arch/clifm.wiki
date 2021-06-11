@@ -1,3 +1,3 @@
-[Top](https://github.com/leo-arch/clifm/wiki#) \
-[Wiki Home](https://github.com/leo-arch/clifm/wiki) \
-[CliFM Home](https://github.com/leo-arch/clifm)
+:arrow_up:[Top](https://github.com/leo-arch/clifm/wiki#) \
+:house:[Wiki Home](https://github.com/leo-arch/clifm/wiki) \
+:zap:[CliFM Home](https://github.com/leo-arch/clifm)
