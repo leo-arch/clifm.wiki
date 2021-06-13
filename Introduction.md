@@ -578,7 +578,7 @@ With no arguments, list available color schemes. Use the `edit` option to open t
 
 #### d, dup _SOURCE [DEST]_
 
-Create a duplicate of _SOURCE_ named _DEST_, where _SOURCE_ could be either a directory or a file. If _DEST_ is omitted, ".copy" will be appended to the basename of _SOURCE_ and used as destination file. For example: `d /my/file` will duplicate `/my/file` in the current directory as `file.copy`.
+Create a duplicate of _SOURCE_ named _DEST_, where _SOURCE_ could be either a directory or a file. If _DEST_ is omitted, ".copy" will be appended to the basename of _SOURCE_ and used as destination file. For example: `d /my/file` will duplicate `/my/file` in the current directory as `file.copy`. If `file.copy` already exists, a suffix with the current date and time will be added: `file.copy.YYYYMMDDHHMMSS`.
 
 If **rsync**(1) is found, it will be used as follows: `rsync -aczvAXHS --progress`. Else, **cp**(1) will be used: `cp -a`.
 
