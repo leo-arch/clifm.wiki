@@ -288,7 +288,7 @@ For more information about each command see the [detailed description](https://g
 | `kb` | `keybinds` | _[edit] [default]_ | Handle keybindings |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off |
 | | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs |
-| `mf` | | _NUM_ | List only up to NUM files (-1 to unset) |
+| `mf` | | _NUM_ | List only up to _NUM_ files (_-1_ to unset) |
 | `mm` | `mime` | _[info ELN/FILENAME] [edit]_ | Handle default applications | 
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint |
 | `msg` | `messages` | _[clear]_ | List or clear program messages |
