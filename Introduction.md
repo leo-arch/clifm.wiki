@@ -271,6 +271,7 @@ For more information about each command see the [detailed description](https://g
 | `cl` | `columns` | _[on, off]_ | Toggle columns on/off |
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage |
 | `cs` | `colorschemes` | _[edit] [NAME]_ | List, set or edit color schemes |
+| `d` | `dup` | _SOURCE [DEST]_ | Duplicate file |
 | `ds` | `desel` | _[*, a, all]_ | Deselect one or more selected files |
 | | `edit` | _[gen] [APPLICATION]_ | Edit or generate a new configuration file |
 | `exp` | `export` | _[FILE ...]_ | Export _FILE(s)_ to a temporary file |
@@ -572,6 +573,14 @@ Show this list of commands. A more convenient way of getting information about C
 #### **cs, colorschemes** _[edit] [NAME]_
 
 With no arguments, list available color schemes. Use the `edit` option to open the configuration file of the current color scheme. Otherwise, just switch to the color scheme _NAME_. TAB completion is available for this function.
+
+---
+
+#### d, dup _SOURCE [DEST]_
+
+Create a duplicate of _SOURCE_ named _DEST_, where _SOURCE_ could be either a directory or a file. If _DEST_ is omitted, _SOURCE_ will be duplicated in the current directory as _SOURCE_.
+
+If **rsync**(1) is found, it will be used as follows: `rsync -aczvAXHS --progress`. Else, **cp**(1) will be used: `cp -a`.
 
 ---
 
