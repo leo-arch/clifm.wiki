@@ -98,7 +98,7 @@ If you prefer to compile the package yourself (it should take less than a minute
 | --- | --- | --- | --- |
 | `git`, `make`, `gcc` / `clang` / `tcc` | | Compilation | |
 | `coreutils` | | Base | Basic file operation commands |
-| `libcap`, `acl`, `readline` | _Arch Linux_ | Base | |
+| `libcap`, `acl`, `readline` | _Archlinux_-based | Base | |
 | `libcap-dev`, `libacl1-dev`, `libreadline-dev` | _Debian/Ubuntu_-based | Base | |
 | `libcap-devel`, `libacl-devel`, `readline-devel` | _Fedora_-based | Base | |
 | `file` | | Optional | Automatically open files via `Lira` |
