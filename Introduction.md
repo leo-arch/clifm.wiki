@@ -75,7 +75,7 @@ However, this imposed us a challenge: how to remain fast and simple and, at the 
 
 ## Installation
 
-Binary packages for some of the major Linux distributions are available via the [OpenSUSE Build System](https://download.opensuse.org/repositories/home:/archcrack/). 
+Binary packages for some of the major Linux distributions are available via the [OpenSUSE Build System](https://software.opensuse.org//download.html?project=home%3Aarchcrack&package=clifm). 
 
 This is the list of currently available packages per distribution:
 
