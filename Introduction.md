@@ -88,7 +88,7 @@ Ubuntu
 
 For Archlinux users, the last released (stable) version is available on the [AUR](https://aur.archlinux.org/packages/clifm).
 
-For FreeBSD users, there is a package available in the [FreeBSD Ports Collection](https://www.freshports.org/misc/clifm).
+FreeBSD users can find the package on the [FreeBSD Freesh Ports Collection](https://www.freshports.org/misc/clifm).
 
 ## Compiling and Installing CliFM
 
