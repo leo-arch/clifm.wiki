@@ -100,10 +100,11 @@ If you prefer to compile the package yourself (it should take less than a minute
 | `coreutils` | | Base | Basic file operation commands |
 | `libcap`, `acl`, `readline` | _Archlinux_-based | Base | |
 | `libcap-dev`, `libacl1-dev`, `libreadline-dev` | _Debian/Ubuntu_-based | Base | |
-| `libcap-devel`, `libacl-devel`, `readline-devel` | _Fedora_-based | Base | |
+| `libcap-devel`, `libacl-devel`, `readline-devel` | _Fedora_ / _RHEL_ / _CentOS_ | Base | |
+| `libcap-devel`, `acl-devel`, `readline-devel` | _OpenSUSE_ | Base | |
 | `file` | | Optional | Automatically open files via `Lira` |
 | `sshfs`, `curlftps`, `cifs-utils` | | Optional | Remote filesystems support |
-|  `atool`, `archivemount`, `geinsoimage`, `p7zip`, `cdrtools` | | Optional | Archiving and compression support |
+|  `atool`, `archivemount`, `p7zip`, `cdrtools` \| `cdrkit` | | Optional | Archiving and compression support |
 | `icons-in-terminal` | | Optional | Icons support |
 
 ### 2. Compile and install
@@ -118,15 +119,6 @@ Of course, you can also clone, build, and install the package using the [PKGBUIL
 git clone https://github.com/leo-arch/clifm.git
 cd clifm/misc
 makepkg -si
-```
-
-#### Debian/Ubuntu based systems
-A .deb package (for x86_64) is available in [Releases](https://github.com/leo-arch/clifm/releases).
-
-Just download the package and install it as follows:
-
-```sh
-sudo apt install ./clifm-version-architecture.deb
 ```
 
 #### Other Linux distributions or FreeBSD:
