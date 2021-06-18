@@ -92,7 +92,7 @@ For Archlinux users, the last released (stable) version is available on the [AUR
 
 If you prefer to compile the package yourself (it should take less than a minute), or if you want to try the latest version, or if there is no binary package available for your distribution, follow these steps.
 
-​### Dependencies
+### 1. Satisfy dependencies
 
 | Package(s) | Operating system | Install reason |  Description |
 | --- | --- | --- | --- |
@@ -106,7 +106,7 @@ If you prefer to compile the package yourself (it should take less than a minute
 |  `atool`, `archivemount`, `geinsoimage`, `p7zip`, `cdrtools` | | Optional | Archiving and compression support |
 | `icons-in-terminal` | | Optional | Icons support |
 
-### Installation
+### 2. Compile and install
 
 #### Arch Linux
 
