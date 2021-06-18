@@ -75,7 +75,24 @@ However, this imposed us a challenge: how to remain fast and simple and, at the 
 
 ## Installation
 
-### Dependencies
+Binary packages for some of the major Linux distributions are available via the [OpenSUSE Build System](https://download.opensuse.org/repositories/home:/archcrack/). 
+
+This is the list of currently avaialable packages per ditribution:
+
+Archlinux \
+CentOS \
+Debian \
+Fedora \
+OpenSUSE \
+Ubuntu
+
+For Archlinux users, the last released (stable) version is avaialble on the [AUR](https://aur.archlinux.org/packages/clifm).
+
+## Compiling and Installing CliFM
+
+If you prefer to compile the package yourself (it should take less than a minute), or if you want to try the latest version, or if there is no binary package available for your distribution, follow these steps.
+
+​### Dependencies
 
 | Package(s) | Operating system | Install reason |  Description |
 | --- | --- | --- | --- |
