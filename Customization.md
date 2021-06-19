@@ -142,7 +142,7 @@ Though by default CliFM uses only 8 colors, you can use 256 and RGB colors as we
 fi=04;38;2;245;76;00;48;2;00;00;255
 ```
 
-will print regular files underlined and using a bold orange RGB color on a blue background. In this case, just make sure to use a terminal emulator supporting RGB colors. To test your terminal color capabilities use the `colors.sh` script (in the plugins directory).
+will print regular files underlined and using a bold orange RGB color on a blue background. In this case, just make sure to use a terminal emulator supporting RGB colors. To test your terminal color capabilities use the [colors](https://github.com/leo-arch/clifm/blob/master/plugins/colors.sh) script (in the plugins directory).
 
 File type and file extension colors, just as interface colors, are specified by the current color scheme and can be modified as you wish using the above codes (see the [cs](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name) command).
 
