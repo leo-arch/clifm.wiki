@@ -137,6 +137,11 @@ cd clifm
 ```sh
 sudo make install
 ```
+To uninstall the package just run
+
+```sh
+sudo make uninstall
+```
 
 ---
 
