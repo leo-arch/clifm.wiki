@@ -104,6 +104,7 @@ If you prefer to compile the package yourself (it should take less than a minute
 | `libcap-dev`, `libacl1-dev`, `libreadline-dev` | _Debian/Ubuntu_-based | Base | |
 | `libcap-devel`, `libacl-devel`, `readline-devel` | _Fedora_ / _RHEL_ / _CentOS_ | Base | |
 | `libcap-devel`, `acl-devel`, `readline-devel` | _OpenSUSE_ | Base | |
+|  `devel/gettext-runtime`, `devel/readline` | _FreeBSD_ | Base ||
 | `file` | | Optional | Automatically open files via `Lira` |
 | `sshfs`, `curlftps`, `cifs-utils` | | Optional | Remote filesystems support |
 |  `atool`, `archivemount`, `p7zip`, `cdrtools` \| `cdrkit` | | Optional | Archiving and compression support |
