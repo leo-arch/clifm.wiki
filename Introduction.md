@@ -143,6 +143,12 @@ To uninstall the package just run
 sudo make uninstall
 ```
 
+**NOTE**: FreeBSD sets `CFLAGS` by default to `-O2 -pipe`, and the program won't compile. To fix this, run `make` setting `CFLAGS` as follows:
+
+```sh
+make CFLAGS="-O2 -pipe -I/usr/local/include -fstack-protector-strong -march=native -Wall" install
+```
+
 ---
 
 ## Getting help
