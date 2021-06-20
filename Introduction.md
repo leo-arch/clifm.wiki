@@ -3,8 +3,8 @@
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons_rounded.png"></p>
 
 ## Table of contents
-* [What is CliFM?](#what-is-clifm)
-* [Should I try CliFM](#should-i-try-clifm)
+* [What is _CliFM_?](#what-is-clifm)
+* [Should I try _CliFM_](#should-i-try-clifm)
 * [Main design and goal](#main-design-and-goal)
 * [Installation](#installation)
 * [Getting help](#getting-help)
@@ -16,7 +16,7 @@
 
 ---
 
-## What is CliFM?
+## What is _CliFM_?
 
 CliFM is, as its very name suggests, a **Command Line Interface File Manager for the Unix terminal**. And it is it in the strictest sense of the word.
 
@@ -28,7 +28,7 @@ It works flawlessly on Linux and FreeBSD, on x86 and ARM architechtures.
 
 ---
 
-## Should I try CliFM?
+## Should I try _CliFM_?
 
 The answer is quite straightforward: it all depends on what you need.
 
