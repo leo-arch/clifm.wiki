@@ -158,7 +158,7 @@ Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/share/clifm
 
 ## Keybindings
 
-CliFM ships these [keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) by default. However, they can be freely modified using the `kb edit` command (or pressing <kbd>F9</kbd>) or just editing the keybindings file to your liking. See the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section.
+CliFM ships [these keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) by default. However, they can be freely modified using the `kb edit` command (or pressing <kbd>F9</kbd>) or just editing the keybindings file to your liking. See the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section.
 
 Since CliFM does not depend on the curses library, keybindings are set up via ANSI escape codes, for example, `\[17~` for <kbd>F6</kbd> key. The two main difficulties with ANSI escape codes are: 1) They are not intuitive at all, and 2) They vary depending on the terminal emulator used. This is why we provide a plugin (`kbgen`) to more easily configure your keybindings.
 
