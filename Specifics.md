@@ -236,9 +236,7 @@ The idea of `frecency` was, as far as I know, first devised and designed by Mozi
 
 `Lira` is CliFM's built-in resource opener, and is controlled via the [mime](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit) command. File associations are stored in the MIME list file (see the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section).
 
-When running for the first time, or whenever the MIME list file cannot be found, CliFM will import MIME definitions from the system (from those directories specified by the [Freedesktop XDG MIME Applications specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)) to try to stick to the user's preferences.
-
-However, a generic [MIME definitions file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.cfm) is provided by CliFM itself and can be found in `/usr/share/clifm/mimelist.cfm`. You can copy this file to your profile directory and modify it to fit your needs following these simple syntax rules:
+When running for the first time, or whenever the MIME list file cannot be found, CliFM will copy the MIME definitions file from the DATADIR system directory (usually `/usr/share/clifm/mimelist.cfm`). These file follows these simple syntax rules:
 
 Each line in the MIME list file consists of:
 
