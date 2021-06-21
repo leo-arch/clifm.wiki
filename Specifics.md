@@ -141,15 +141,15 @@ These temporary variables, unlike those defined in the profile file, will be rem
 
 #### KEYBINDINGS FILE
 
-The keybindings file is `$XDG_CONFIG_HOME/clifm/keybindings`. This file is used to specify the keyboard shortcuts used for some ClifM's functions. The format for each keybinding is always `keyseq:function`, where `keyseq` is an escape sequence in GNU emacs style. A more detailed explanation can be found in the keybindings file itself.
+The keybindings file is `$XDG_CONFIG_HOME/clifm/keybindings`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`), and if not found, it will be created anew with default values. This file is used to specify the keyboard shortcuts used for some ClifM's functions. The format for each keybinding is always `keyseq:function`, where `keyseq` is an escape sequence in GNU emacs style. A more detailed explanation can be found in the keybindings file itself.
 
 #### PLUGINS DIRECTORY
 
-The directory used to store programs or scripts pointed to by actions (in other words, [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)) is `$XDG_CONFIG_HOME/clifm/scripts`.
+The directory used to store programs or scripts pointed to by actions (in other words, [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)) is `DATADIR/clifm/plugins` (usually `/usr/share/clifm/plugins`). To modify one of these plugins, copy the corresponding plugin to the local plugins directory (`$XDG_CONFIG_HOME/clifm/plugins`) and edit it to your liking. This local plugins directory takes precedence over the system-wide one.
 
 #### COLORS DIRECTORY
 
-This directory, `$XDG_CONFIG_HOME/clifm/colors`, contains available [color schemes](https://github.com/leo-arch/clifm-colors) as files with a `.cfm` extension. You can create as many color schemes as you want by just dropping them in this directory. The default color scheme file (`default.cfm`) could be used as a guide.
+This directory, `DATADIR/clifm/colors` (usually `/usr/share/clifm/colors`), contains available [color schemes](https://github.com/leo-arch/clifm-colors) as files with a `.cfm` extension. You can create as many color schemes as you want by just dropping them in this directory. The default color scheme file (`default.cfm`) could be used as a guide. Color schemes could be copied to `$XDG_CONFIG_HOME/clifm/colors`: this local directory takes precedence over the system-wide one.
 
 #### ACTIONS FILE
 
@@ -157,7 +157,7 @@ The file used to define custom actions is `$XDG_CONFIG_HOME/clifm/profiles/PROFI
 
 #### MIMELIST FILE
 
-The [mime list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.cfm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.cfm`. It is a list of file types and file extensions and their associated applications used by `Lira`.
+The [mime list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.cfm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.cfm`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`). This file, used by [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), is just a list of file types and file extensions and their associated applications. Regular expressions are allowed.
 
 #### BOOKMARKS FILE
 
