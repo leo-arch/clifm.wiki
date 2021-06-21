@@ -141,7 +141,7 @@ These temporary variables, unlike those defined in the profile file, will be rem
 
 #### KEYBINDINGS FILE
 
-The keybindings file is `$XDG_CONFIG_HOME/clifm/keybindings`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`), and if not found, it will be created anew with default values. This file is used to specify the keyboard shortcuts used for some ClifM's functions. The format for each keybinding is always `keyseq:function`, where `keyseq` is an escape sequence in GNU emacs style. A more detailed explanation can be found in the keybindings file itself.
+The keybindings file is `$XDG_CONFIG_HOME/clifm/keybindings.cfm`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`), and if not found, it will be created anew with default values. This file is used to specify the keyboard shortcuts used for some ClifM's functions. The format for each keybinding is always `keyseq:function`, where `keyseq` is an escape sequence in GNU emacs style. A more detailed explanation can be found in the keybindings file itself.
 
 #### PLUGINS DIRECTORY
 
