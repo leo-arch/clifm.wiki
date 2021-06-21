@@ -153,7 +153,7 @@ This directory, `DATADIR/clifm/colors` (usually `/usr/share/clifm/colors`), cont
 
 #### ACTIONS FILE
 
-The file used to define custom actions is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/actions.cfm`.
+The file used to define custom actions is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/actions.cfm`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`), and if not found, it will be created anew with default values.
 
 #### MIMELIST FILE
 
