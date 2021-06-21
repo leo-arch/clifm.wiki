@@ -56,7 +56,7 @@ The pipe (`CLIFM_BUS`) is deleted immediately after the execution of its content
 
 #### CONFIGURATION FILE
 
-The configuration file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`.  Here you can permanently set up CliFM options, add [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) and some [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just recall that in order to use prompt commands you must allow the use of external commands. See the `-x` [command line option](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and the [ext](https://github.com/leo-arch/clifm/wiki/Introduction#ext-on-off-status) command.
+The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`), and if not found, it will be created anew with default values. In this file you can permanently set up CliFM options, add [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) and some [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just recall that in order to use prompt commands you must allow the use of external commands. See the `-x` [command line option](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and the [ext](https://github.com/leo-arch/clifm/wiki/Introduction#ext-on-off-status) command.
 
 The following is the list of options you'll find in the configuration file:
 
