@@ -236,24 +236,32 @@ The idea of `frecency` was, as far as I know, first devised and designed by Mozi
 
 `Lira` is CliFM's built-in resource opener, and is controlled via the [mime](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit) command. File associations are stored in the MIME list file (see the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section).
 
-When running for the first time, or whenever the MIME list file cannot be found, CliFM will copy the MIME definitions file from the DATADIR system directory (usually `/usr/share/clifm/mimelist.cfm`). These file follows these simple syntax rules:
+When running for the first time, or whenever the MIME list file cannot be found, CliFM will copy the MIME definitions file from the DATADIR system directory (usually `/usr/share/clifm/mimelist.cfm`). This file follows these simple syntax rules:
 
 Each line in the MIME list file consists of:
 
-**a)** A left value, containing either a file extension or a MIME type to be matched. Regular expressions are supported;
+**a)** `X` or `!X`, to specify either a graphical or a non-graphical environment respectively.
 
-**b)** A right value, a list of semicolon separated commands (and optionally the commands parameters) to be associated to the corresponding left value.
+**b)** A left value, containing either a file extension or a MIME type to be matched. Regular expressions are supported;
+
+**c)** A right value, a list of semicolon separated commands (and optionally the commands parameters) to be associated to the corresponding left value.
 
 Note that the syntax departs here from the Freedesktop specification in that `Lira` does not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
 
 ```
-MIME=CMD ARGS;CMD ARGS; ...
+X:MIME=CMD ARGS;CMD ARGS; ...
 ```
 
 or, for file extensions:
 
 ```
-E:EXT=CMD ARGS;CMD ARGS; ...
+X:E:EXT=CMD ARGS;CMD ARGS; ...
+```
+
+To specify applications for non-graphical environments, negate `X` as follows:
+
+```
+!X:E:EXT=CMD ARGS;CMD ARGS; ...
 ```
 
 Examples:
@@ -261,33 +269,34 @@ Examples:
 Match single extension:
 
 ```
-E:^txt$:leafpad;nano
+X:E:^txt$:leafpad;mousepad;kate;gedit
+!X:E:^txt$:nano;vim;vi;emacs
 ```
 
-Note the 'E' character: it indicates that this rule is intended to match a file extension and not a MIME type.
+Note the `E` character: it indicates that this rule is intended to match a file extension and not a MIME type, just as `X` means that this rule applies to graphical environments, and `!X` that it applies to non-graphical environments only.
 
 Match multiple extensions:
 
 ```
-E:^(sh|c|py|pl)$:geany;leafpad;nano
+X:E:^(sh|c|py|pl)$:geany;leafpad;nano
 ```
 
 Match single mimetype:
 
 ```
-^audio/mp3$=ffplay -nodisp -autoexit;mpv;mplayer
+X:^audio/mp3$=ffplay -nodisp -autoexit;mpv;mplayer
 ```
 
 Match multiple mimetypes:
 
 ```
-^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem
+X:^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem
 ```
 
 In case of MIME types, you can also write the entire expression without relying on any regular expression. For example:
 
 ```
-text/plain=nano
+X:text/plain=nano
 ```
 
 `Lira` will check the file line by line, and if a matching line is found, and if at least one of the specified applications exists, this application will be used to open the corresponding associated file. Else, the next line will be checked. In other words, the precedence order is top to bottom (for lines) and left to right (for applications).
