@@ -234,7 +234,7 @@ The idea of `frecency` was, as far as I know, first devised and designed by Mozi
 
 ## Resource opener
 
-`Lira` is CliFM's built-in resource opener, and is controlled via the [mime](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit) command. File associations are stored in the MIME list file (see the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section).
+`Lira` is CliFM's built-in resource opener, and is controlled via the [mime](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import) command. File associations are stored in the MIME list file (see the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section).
 
 When running for the first time, or whenever the MIME list file cannot be found, CliFM will copy the MIME definitions file from the DATADIR system directory (usually `/usr/share/clifm/mimelist.cfm`). This file follows these simple syntax rules:
 
