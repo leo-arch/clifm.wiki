@@ -775,7 +775,7 @@ List only up to _NUM_ files. Use `-1` to list all files (default). An indicator 
 
 ---
 
-#### **mm, mime** _[info ELN/FILENAME] [edit]_
+#### **mm, mime** _[info ELN/FILENAME] [edit] [import]_
 
 This is `Lira`, CliFM's resource opener. The `info` option prints the MIME information about _ELN/FILENAME_: its MIME type, its file extension, if any, and the application associated to this MIME type or file extension.
 
