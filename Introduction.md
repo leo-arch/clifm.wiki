@@ -312,7 +312,7 @@ For more information about each command see the [detailed description](https://g
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off |
 | | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs |
 | `mf` | | _NUM_ | List only up to _NUM_ files (_-1_ to unset) |
-| `mm` | `mime` | _[info ELN/FILENAME] [edit]_ | Handle default applications | 
+| `mm` | `mime` | _[info ELN/FILENAME] [edit] [import]_ | Handle default applications | 
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint |
 | `msg` | `messages` | _[clear]_ | List or clear program messages |
 | `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories |
@@ -779,7 +779,9 @@ List only up to _NUM_ files. Use `-1` to list all files (default). An indicator 
 
 This is `Lira`, CliFM's resource opener. The `info` option prints the MIME information about _ELN/FILENAME_: its MIME type, its file extension, if any, and the application associated to this MIME type or file extension.
 
-The `edit` option allows you to edit and customize the MIME list file. So, if a file has no default associated application, first get its MIME info or its file extension (running 'mm info FILE'), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). Check the RESOURCE OPENER section below for information about the mimelist file syntax.
+The `edit` option allows you to edit and customize the MIME list file. So, if a file has no default associated application, first get its MIME info or its file extension (running 'mm info FILE'), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section for information about the mimelist file syntax.
+
+Finally, via the `import` option CliFM will try to import MIME defintions from the system (checking those paths specified by the [Freedesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)). If at least one defintion is successfully imported, a backup of the current mimelist file will be stored as `mimelist.cfm.YYYYMMDDHHMMSS`. Otherwise, no change will be made. 
 
 ---
 
