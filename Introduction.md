@@ -105,6 +105,7 @@ If you prefer to compile the package yourself (it should take less than a minute
 | `libcap-devel`, `libacl-devel`, `readline-devel` | _Fedora_ / _RHEL_ / _CentOS_ | Base | |
 | `libcap-devel`, `acl-devel`, `readline-devel` | _OpenSUSE_ | Base | |
 |  `devel/gettext-runtime`, `devel/readline` | _FreeBSD_ | Base ||
+|  `gettext`, `readline7`, `readline7_devel` | _Haiku_ | Base ||
 | `file` | | Optional | Automatically open files via `Lira` |
 | `sshfs`, `curlftps`, `cifs-utils` | | Optional | Remote filesystems support |
 |  `atool`, `archivemount`, `p7zip`, `cdrtools` \| `cdrkit` | | Optional | Archiving and compression support |
@@ -124,7 +125,7 @@ cd clifm/misc
 makepkg -si
 ```
 
-#### Other Linux distributions or FreeBSD:
+#### Other Linux distributions and FreeBSD:
 
 1. Clone the repository
 
@@ -149,6 +150,16 @@ sudo make uninstall
 ```sh
 make CFLAGS="-O2 -pipe -I/usr/local/include -fstack-protector-strong -march=native -Wall" install
 ```
+
+#### Haiku
+
+1. Clone the repository, as above.
+2. Cd to `clifm` and copy `misc/haiku/Makefile` to the repository's root directory:
+```sh
+cd clifm
+cp misc/haiku/Makefile .
+```
+3. Run `make`, as above.
 
 ---
 
@@ -242,12 +253,12 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
 | | `--no-open-auto` | Same as `no-cd-auto`, but for files |
 | | `--no-tips` | Disable startup tips |
+| | `--no-restore-last-path` | By default, CliFM saves the last visited directory to be restored in the next session. Use this option to disable this feature |
 | | `--no-welcome-message` | Disable the welcome message |
 | | `--only-dirs` | List only directories and symbolic links to directories |
 | | `--open=FILE` | Run as a stand-alone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open _FILE_ and exit. **This option is deprecated**: use positional parameters instead. Ex: `clifm /some/file` |
 | | `--opener=APPLICATION` | Resource opener to use instead of `Lira`, CliFM's built-in opener |
 | | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any other positive value |
-| | `--restore-last-path` | Save last visited directory to be restored in the next session |
 | | `--rl-vi-mode` | Set readline to `vi` editing mode (defaults to `emacs` editing mode) |
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
