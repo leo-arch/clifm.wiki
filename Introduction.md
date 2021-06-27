@@ -127,18 +127,14 @@ makepkg -si
 
 #### Other Linux distributions and FreeBSD:
 
-1. Clone the repository
+Clone the repository, cd to `clifm` directory, and run `make`:
 
 ```sh
 git clone https://github.com/leo-arch/clifm.git
 cd clifm
-```
-
-2. Run `make` as follows:
-
-```sh
 sudo make install
 ```
+
 To uninstall the package just run
 
 ```sh
@@ -147,15 +143,18 @@ sudo make uninstall
 
 #### Haiku
 
-1. Clone the repository.
-2. Cd to `clifm` and copy `misc/haiku/Makefile` to the repository's root directory.
-3. Run `make`.
+Clone the repository, cd to `clifm` directory, and run `make`.
 
 ```sh
 git clone https://github.com/leo-arch/clifm.git
 cd clifm
-cp misc/haiku/Makefile .
-make install
+make misc/haiku/Makefile install
+```
+
+To uninstall the package just run
+
+```sh
+make misc/haiku/Makefile uninstall
 ```
 
 ---
