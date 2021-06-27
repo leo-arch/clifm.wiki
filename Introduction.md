@@ -148,13 +148,13 @@ Clone the repository, cd to `clifm` directory, and run `make`.
 ```sh
 git clone https://github.com/leo-arch/clifm.git
 cd clifm
-make misc/haiku/Makefile install
+make -f misc/haiku/Makefile install
 ```
 
 To uninstall the package just run
 
 ```sh
-make misc/haiku/Makefile uninstall
+make -f misc/haiku/Makefile uninstall
 ```
 
 ---
