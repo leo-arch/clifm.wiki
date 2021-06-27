@@ -62,6 +62,13 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 gcc -o kbgen kbgen.c
 ```
 
+If running on Haiku, first install `ncurses6_devel` and then compile the program:
+
+```sh
+pkgman install ncurses6_devel
+gcc -o kbgen kbgen.c -lncurses
+```
+
 This will produce the `kbgen` binary file necessary to run the plugin.
 <br />
 
