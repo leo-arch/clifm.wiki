@@ -113,7 +113,7 @@ If you prefer to compile the package yourself (it should take less than a minute
 
 ### 2. Compile and install
 
-#### Arch Linux
+#### a. Arch Linux
 
 You'll find the corresponding packages on the AUR: the [stable](https://aur.archlinux.org/packages/clifm) and the [development](https://aur.archlinux.org/packages/clifm-git) version. 
 
@@ -125,7 +125,7 @@ cd clifm/misc
 makepkg -si
 ```
 
-#### Other Linux distributions and FreeBSD:
+#### b. Other Linux distributions and FreeBSD
 
 Clone the repository, cd to `clifm` directory, and run `make`:
 
@@ -141,9 +141,9 @@ To uninstall the package just run
 sudo make uninstall
 ```
 
-#### Haiku
+#### c. Haiku
 
-Clone the repository, cd to `clifm` directory, and run `make`.
+Clone the repository, cd to `clifm` directory, and run `make`:
 
 ```sh
 git clone https://github.com/leo-arch/clifm.git
