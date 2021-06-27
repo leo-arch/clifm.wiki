@@ -145,21 +145,18 @@ To uninstall the package just run
 sudo make uninstall
 ```
 
-**NOTE**: FreeBSD sets `CFLAGS` by default to `-O2 -pipe`, and the program won't compile. To fix this, run `make` setting `CFLAGS` as follows:
-
-```sh
-make CFLAGS="-O2 -pipe -I/usr/local/include -fstack-protector-strong -march=native -Wall" install
-```
-
 #### Haiku
 
-1. Clone the repository, as above.
-2. Cd to `clifm` and copy `misc/haiku/Makefile` to the repository's root directory:
+1. Clone the repository.
+2. Cd to `clifm` and copy `misc/haiku/Makefile` to the repository's root directory.
+3. Run `make`.
+
 ```sh
+git clone https://github.com/leo-arch/clifm.git
 cd clifm
 cp misc/haiku/Makefile .
+make install
 ```
-3. Run `make`, as above.
 
 ---
 
