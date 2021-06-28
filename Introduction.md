@@ -105,6 +105,7 @@ If you prefer to compile the package yourself (it should take less than a minute
 | `libcap-devel`, `libacl-devel`, `readline-devel` | _Fedora_ / _RHEL_ / _CentOS_ | Base | |
 | `libcap-devel`, `acl-devel`, `readline-devel` | _OpenSUSE_ | Base | |
 |  `devel/gettext-runtime`, `devel/readline` | _FreeBSD_ | Base ||
+|  `gettext`, `readline` | _NetBSD_ | Base ||
 |  `gettext`, `readline7`, `readline7_devel` | _Haiku_ | Base ||
 | `file` | | Optional | Automatically open files via `Lira` |
 | `sshfs`, `curlftps`, `cifs-utils` | | Optional | Remote filesystems support |
@@ -125,7 +126,7 @@ cd clifm/misc
 makepkg -si
 ```
 
-#### b. Other Linux distributions and FreeBSD
+#### b. Other Linux distributions, FreeBSD and NetBSD
 
 Clone the repository, cd to `clifm` directory, and run `make`:
 
