@@ -24,7 +24,7 @@ Whenever we think of terminal file managers (FM's), we almost immediately think 
 
 Briefly put, **CliFM is a full-featured, non-curses terminal FM**. And insofar as it is written in C with performance in mind, it is really fast and lightweight.
 
-It works flawlessly on Linux and FreeBSD, on x86 and ARM architechtures.
+It works flawlessly on Linux, FreeBSD, NetBSD, and Haiku, on x86 and ARM architectures.
 
 ---
 
