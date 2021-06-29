@@ -29,7 +29,7 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 
 **NOTE**: All plugins provide a `--help` parameter for a brief usage description.
 
-**NOTE 2**: Whereas some distributions have a packaged version of `fzf`, it could be a bit outdated (as of today, for example, Debian's is 0.24.3, whereas the last released version is 0.27.2). Since some options were renamed and/or modified in new releases, this might cause some plugins not to work. It is recommended thereby to install the latest version directly from the Github repository by downloading the [executable tarball](https://github.com/junegunn/fzf/releases), decompressing it, and copying the executalbe file somewhere in your PATH (e.g., `/usr/local/bin`).
+**NOTE 2**: Whereas some distributions have a packaged version of `fzf`, it could be a bit outdated. Since some options were renamed and/or modified in newer releases, this might cause some plugins not to work. It is recommended thereby to install the latest version directly from the Github repository by downloading the [executable tarball](https://github.com/junegunn/fzf/releases), decompressing it, and copying the executable file somewhere in your PATH (e.g., `/usr/local/bin`).
 
 | Plugin | Default action name | Brief description | Dependencies |
 | --- | --- | --- | --- |
