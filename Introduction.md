@@ -558,6 +558,8 @@ This built-in bulk rename function won't deal with deletions, replacements, file
 
 Short for the following commands respectively: `cp -iRp`, `ln -sn`, `mv -i`, `mkdir -p`, and `rm -I` (for files) or `rm -dIr` (for directories). To use these commands without any of these arguments, or with any other argument you need, just use the non-abbreviated command, for instance, `cp` instead of `c`.
 
+**NOTE**: On POSIX compliant systems, like _NetBSD_, the `r` commands amounts to `rm -r` for directories and `rm -f` for files, since the `-I` is not available and `-i` is too intrusive.
+
 CliFM supports `advcp` and `wcp` to copy files (to add a progress bar to `cp`). To use them instead of `cp` set the corresponding option (`cpCmd`) in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). If `advcp` is selected, the command used is `advcp -giRp`. `wcp` takes no argument.
 
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi`.
