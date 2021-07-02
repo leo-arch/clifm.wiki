@@ -24,7 +24,7 @@ Whenever we think of terminal file managers (FM's), we almost immediately think 
 
 Briefly put, **CliFM is a full-featured, non-curses terminal FM**. And insofar as it is written in C with performance in mind, it is really fast and lightweight.
 
-It works flawlessly on Linux, FreeBSD, NetBSD, and Haiku, on x86 and ARM architectures.
+It works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, and Haiku, on x86 and ARM architectures.
 
 ---
 
@@ -106,6 +106,7 @@ If you prefer to compile the package yourself (it should take less than a minute
 | `libcap-devel`, `acl-devel`, `readline-devel` | _OpenSUSE_ | Base | |
 |  `devel/gettext-runtime`, `devel/readline` | _FreeBSD_ | Base ||
 |  `gettext`, `readline` | _NetBSD_ | Base ||
+|  `gettext-runtime`, `readline` | _OpenBSD_ | Base ||
 |  `gettext`, `readline7`, `readline7_devel` | _Haiku_ | Base ||
 | `file` | | Optional | Automatically open files via `Lira` |
 | `sshfs`, `curlftps`, `cifs-utils` | | Optional | Remote filesystems support |
@@ -126,7 +127,7 @@ cd clifm/misc
 makepkg -si
 ```
 
-#### b. Other Linux distributions, FreeBSD and NetBSD
+#### b. Other Linux distributions, FreeBSD, NetBSD, and OpenBSD
 
 Clone the repository, cd to `clifm` directory, and run `make`:
 
