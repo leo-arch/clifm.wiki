@@ -146,7 +146,7 @@ It is highly recommended nonetheless to edit `BFG` configuration file and set yo
 
 For a list of supported applications take a look at `BFG.cfg` (of course, you can also edit both `fzfnav` and `BFG` scripts to your liking).
 
-Image previews are displayed via `ueberzug` (if installed), and should thereby work out of the box on any terminal emulator.
+Image previews are displayed via `ueberzug` (if installed), and should thereby work out of the box on any terminal emulator. The kitty image protocol is also supported. Set your prefered previewing method in `BFG.cfg`.
 
 For those file types that need to be converted into images before being displayed (GIF's, PDF's, Videos, Postscript files, office documents, and so on), the corresponding images are cached (in `${XDG_CACHE_HOME:-$HOME/.cache}/clifm/previews`) to avoid the process of converting files once and again. If possible, preview images will be loaded from the cache directory for better performance.
 
