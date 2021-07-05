@@ -102,7 +102,7 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 
 | Operation | Command | Keybinding
 | --- | --- | --- |
-| Create FILE(s) and/or DIR(s) | `n FILE(s) DIR(s)/` | |
+| Create FILE(s) and/or DIR(s) | `n FILE(s) DIR(s)/` | <kbd>Alt-n</kbd> |
 | Open FILE<sup>1</sup> | `FILE` | |
 | Copy FILE1 to FILE2 | `c FILE1 FILE2` | |
 | Move FILE1 to FILE2 | `m FILE1 FILE2` | |
@@ -420,7 +420,7 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 | `12` | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> to make sure 12 is the file you want |
 | `o myfile.txt application` / `application myfile.txt` | Open _myfile.txt_ with _application_ |
 | `bm add mydir` | [Bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) _mydir/_ |
-| `bm` / <kbd>Ctrl-b</kbd> | Open/Change to a bookmarked file |
+| `bm` / <kbd>Alt-b</kbd> | Open a bookmarked file or cd into a bookmarked directory |
 | `ws2` / <kbd>Alt-2</kbd> | Switch to [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) 2 |
 | `edit` / <kbd>F10</kbd> | View and/or edit the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#files) |
 | `pf set test` | Change to [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) _test_ |
