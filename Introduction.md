@@ -830,20 +830,22 @@ The `net` command manages connections to remote systems via a simple samba-like 
 | `[NAME]` | | `[smb_work]` | A custom name for the remote |
 | `Comment` | A nice descriptive comment | `Comment=Work samba share` | Descriptive and short line describing the remote |
 | `Mountpoint` | `/path/to/mountpoint` | `Mounpoint=~/.config/clifm/mounts/smb_work` | The path where the remote will be mounted |
-| `MountCmd` | `CMD` | `MountCmd=sudo mount.cifs //111.111.111.111/share %m -o ...`<sup>1</sup> | The complete command used to mount the remote |
-| `UnmountCmd` | `CMD` | `UnmountCmd=sudo umount %m`<sup>1</sup> | The complete command used to unmount the remote |
+| `MountCmd` | `CMD` | `MountCmd=sudo mount.cifs //111.111.111.111/share %m -o ...`_<sup>1</sup> <sup>2</sup>_ | The complete command used to mount the remote |
+| `UnmountCmd` | `CMD` | `UnmountCmd=sudo umount %m`_<sup>1</sup> <sup>2</sup>_ | The complete command used to unmount the remote |
 | `AutoMount` | Boolean | `AutoMount=true` | If true, mount this remote at startup |
 | `AutoUnmount` | Boolean | `AutoUnmount=false` | If true, unmount this remote at exit |
 
-<sup>1</sup> `%m` is used as a placeholder for `Mountpoint`.
+_<sup>1</sup>_ `%m` is used as a placeholder for `Mountpoint`.
+
+_<sup>2</sup>_ If running CliFM as a normal, unprivileged user, you will probably need to run the mount and unmount commands as root.
 
 **2. The command syntax**
 
 | Option | Example | Description |
 | --- | --- | --- |
 | | `net` | Without arguments, `net` lists the configuration for each remote available in the configuration file | 
-| `edit` | `net edit` | Edit the remotes configuration file. If no further argument is specified, the file will be opened with the current resource opener. However, you can pass an application as second parameter to open to configuration file. Example `net edit nano`. |
-| `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` in the mounpoint and mount command specified in the confifuration file. `m, mount` could be omitted, so that `net smb_work` amounts to `net m smb_work`. TAB completion is available |
+| `edit` | `net edit` | Edit the remotes configuration file. If no further argument is specified, the file will be opened with the current resource opener. However, you can pass an application as second parameter to open to configuration file. Example `net edit nano` |
+| `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` using the mount command and the mounpoint specified in the confifuration file and automatically cd into the corresponding mountpoint. `m, mount` could be omitted, so that `net smb_work` amounts to `net m smb_work`. TAB completion is available |
 | `u, unmount NAME` | `net u smb_work` | Unmount the remote named `smb_work` usin the unmount command specified in the configuration file. TAB completion is available |
 
 **TIP**: Another way to easily handle remote connections is via [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases). Edit the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and set two aliases, one to connect and another one to disconnect from the remote. For example:
