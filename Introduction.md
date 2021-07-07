@@ -104,12 +104,11 @@ If you prefer to compile the package yourself (it should take less than a minute
 | `libcap-dev`, `libacl1-dev`, `libreadline-dev` | _Debian/Ubuntu_-based | Base | |
 | `libcap-devel`, `libacl-devel`, `readline-devel` | _Fedora_ / _RHEL_ / _CentOS_ | Base | |
 | `libcap-devel`, `acl-devel`, `readline-devel` | _OpenSUSE_ | Base | |
-|  `devel/gettext-runtime`, `devel/readline` | _FreeBSD_ | Base ||
-|  `gettext`, `readline` | _NetBSD_ | Base ||
-|  `gettext-runtime`, `readline` | _OpenBSD_ | Base ||
-|  `gettext`, `readline7`, `readline7_devel` | _Haiku_ | Base ||
+|  `devel/gettext-runtime`, `devel/readline` | _FreeBSD_ | Base | |
+|  `gettext`, `readline` | _NetBSD_ | Base | |
+|  `gettext-runtime`, `readline` | _OpenBSD_ | Base | |
+|  `gettext`, `readline7`, `readline7_devel` | _Haiku_ | Base | |
 | `file` | | Optional | Automatically open files via `Lira` |
-| `sshfs`, `curlftps`, `cifs-utils` | | Optional | Remote filesystems support |
 |  `atool`, `archivemount`, `p7zip`, `cdrtools` \| `cdrkit` | | Optional | Archiving and compression support |
 | `icons-in-terminal` | | Optional | Icons support |
 
@@ -829,22 +828,20 @@ The `net` command manages connections to remote systems via a simple samba-like 
 | Option | Values | Example | Description |
 | --- | --- | --- | --- |
 | `[NAME]` | | `[smb_work]` | A custom name for the remote |
-| `Comment` | Custom comment | Work samba share | Descriptive and short line describing the remote |
-| `Mountpoint` | /path/to/mountpoint | `~/.config/clifm/mounts/smb_work` | The path where the remote will be mounted |
-| `MountCmd` | `CMD` | `sudo mount.cifs //111.111.111.111/share %m -o ...`<sup>1</sup> | The complete command used to mount the remote |
-| `UnmountCmd` | `CMD` | `sudo umount %m`<sup>1</sup> | The complete command used to unmount the remote |
-| `AutoMount` | `true` \| false | | If true, mount this remote at startup |
-| `AutoUnmount` | `true` \| `false` | | If true, unmount this remote at exit |
+| `Comment` | A nice descriptive comment | `Comment=Work samba share` | Descriptive and short line describing the remote |
+| `Mountpoint` | `/path/to/mountpoint` | `Mounpoint=~/.config/clifm/mounts/smb_work` | The path where the remote will be mounted |
+| `MountCmd` | `CMD` | `MountCmd=sudo mount.cifs //111.111.111.111/share %m -o ...`<sup>1</sup> | The complete command used to mount the remote |
+| `UnmountCmd` | `CMD` | `UnmountCmd=sudo umount %m`<sup>1</sup> | The complete command used to unmount the remote |
+| `AutoMount` | Boolean | `AutoMount=true` | If true, mount this remote at startup |
+| `AutoUnmount` | Boolean | `AutoUnmount=false` | If true, unmount this remote at exit |
 
 <sup>1</sup> `%m` is used as a placeholder for `Mountpoint`.
-
-**NOTE**: Except for the remote name, options and values are always separated by an equal sign (`=`) without spaces. Example: `Comment=My comment`.
 
 **2. The command syntax**
 
 | Option | Example | Description |
 | --- | --- | --- |
-| | `net` | Without arguments, `net` will list the configuration for each available remote | 
+| | `net` | Without arguments, `net` lists the configuration for each remote available in the configuration file | 
 | `edit` | `net edit` | Edit the remotes configuration file. If no further argument is specified, the file will be opened with the current resource opener. However, you can pass an application as second parameter to open to configuration file. Example `net edit nano`. |
 | `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` in the mounpoint and mount command specified in the confifuration file. `m, mount` could be omitted, so that `net smb_work` amounts to `net m smb_work`. TAB completion is available |
 | `u, unmount NAME` | `net u smb_work` | Unmount the remote named `smb_work` usin the unmount command specified in the configuration file. TAB completion is available |
