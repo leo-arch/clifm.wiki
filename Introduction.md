@@ -325,7 +325,7 @@ For more information about each command see the [detailed description](https://g
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint |
 | `msg` | `messages` | _[clear]_ | List or clear program messages |
 | `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories |
-| | `net` | _[smb, ftp, sftp]://ADDRESS [OPTIONS]_ | Access a remote file system |
+| | `net` | _[NAME] [edit] [m, mount NAME] [u, unmount NAME]_ | Manage remote file systems |
 | `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ |
 | | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) |
 | `p`, `pr` | `prop` | _FILE ... n_ | Print file properties for _FILE_ |
@@ -820,44 +820,36 @@ If no file name is specified, the user will be asked for one.
 
 ---
 
-* **net** _[smb, ftp, sftp]://ADDRESS [OPTIONS]_
+#### **net** _[NAME] [edit] [m, mount NAME] [u, unmount NAME]_
 
-Access a remote file system, either via `SSH`, `FTP`, or `SMB` protocols.
+**1. The configuration file**
 
-To access the file system of a machine via SSH, use the following URI scheme:
+The `net` command manages connections to remote systems via a simple samba-like configuration file (`$HOME/.config/clifm/profiles/PROFILE/nets.cfm`). Here you can specify multiple remotes and options for each of these remotes. The syntax of this file is as follows:
 
-```
-sftp://[USER@]HOST:[/REMOTE-DIR] [PORT]
-```
+| Option | Values | Example | Description |
+| --- | --- | --- | --- |
+| `[NAME]` | | `[smb_work]` | A custom name for the remote |
+| `Comment` | Custom comment | Work samba share | Descriptive and short line describing the remote |
+| `Mountpoint` | /path/to/mountpoint | `~/.config/clifm/mounts/smb_work` | The path where the remote will be mounted |
+| `MountCmd` | `CMD` | `sudo mount.cifs //111.111.111.111/share %m -o ...`<sup>1</sup> | The complete command used to mount the remote |
+| `UnmountCmd` | `CMD` | `sudo umount %m`<sup>1</sup> | The complete command used to unmount the remote |
+| `AutoMount` | `true` \| false | | If true, mount this remote at startup |
+| `AutoUnmount` | `true` \| `false` | | If true, unmount this remote at exit |
 
-Bracketed elements are optional. If no user is specified, CliFM will attempt to login using the current local username. If no port is specified, the default port (22, if SSH) will be used.
+<sup>1</sup> `%m` is used as a placeholder for `Mountpoint`.
 
-To access the remote file system via SMB, this scheme should be used instead:
+**NOTE**: Except for the remote name, options and values are always separated by an equal sign (`=`) without spaces. Example: `Comment=My comment`.
 
-```
-smb://[USER@]HOST[/SHARE][/REMOTE-DIR] [OPTIONS]
-```
+**2. The command syntax**
 
-The URI scheme for FTP connections is this:
-
-```
-ftp://HOST[:PORT] [OPTIONS]
-```
-
-Network resources are mounted in `/tmp/clifm/remote_dir`, replacing all slashes in remote_dir by underscores. To disconnect from the remote machine, use `fusermount3 -u` for SSH, `fusermount -u` for FTP, and `umount` for SMB, followed by the corresponding mountpoint. Examples:
-
-| | Mount command | Unmount command |
+| Option | Example | Description |
 | --- | --- | --- |
-| **SSH** | `net sftp://john@192.168.0.25:Documents/misc port=2222` | `fusermount3 -u /tmp/clifm/remote/john@192.168.0.25:Documents_misc` |
-| **SMB** | `net smb://192.168.1.34/share username=laura,password=my_pass` |`umount /tmp/clifm/remote/192.168.0.34_share` |
-| **FTP** | `net ftp://192.168.0.123:2121 user=me:mypass` | `fusermount -u /tmp/clifm/remote/192.168.0.123:2121` |
+| | `net` | Without arguments, `net` will list the configuration for each available remote | 
+| `edit` | `net edit` | Edit the remotes configuration file. If no further argument is specified, the file will be opened with the current resource opener. However, you can pass an application as second parameter to open to configuration file. Example `net edit nano`. |
+| `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` in the mounpoint and mount command specified in the confifuration file. `m, mount` could be omitted, so that `net smb_work` amounts to `net m smb_work`. TAB completion is available |
+| `u, unmount NAME` | `net u smb_work` | Unmount the remote named `smb_work` usin the unmount command specified in the configuration file. TAB completion is available |
 
-
-NOTE: `fusermount3` is Linux-specific. On FreeBSD `umount` should be used instead.
-
-The underlying programs used here to mount these remote file systems are: **sshfs**(1) for SFTP, **mount.cifs**(8) for SMB, and **curlftpfs**(1) for FTP. For more information regarding the options supported by each of them, consult the corresponding documentation.
-
-The best way of easily handle remote connections is via [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases). Edit the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and set two aliases, one to connect and another one to disconnect from the remote. For example:
+**TIP**: Another way to easily handle remote connections is via [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases). Edit the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and set two aliases, one to connect and another one to disconnect from the remote. For example:
 
 ```
 alias work="net sftp://john@192.168.0.25:Documents/misc port=2222"
