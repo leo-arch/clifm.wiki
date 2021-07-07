@@ -29,6 +29,7 @@
 ## CliFM specifics
 [Jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) \
 [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) \
+[Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) \
 [Actions](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
 [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
 [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \
