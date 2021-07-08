@@ -823,7 +823,7 @@ If no file name is specified, the user will be asked for one.
 
 **1. The configuration file**
 
-The `net` command manages connections to remote systems via a simple samba-like configuration file (`$HOME/.config/clifm/profiles/PROFILE/nets.cfm`). Here you can specify multiple remotes and options for each of these remotes. The syntax of this file is as follows:
+The `net` command manages connections to remote file systems via a simple samba-like configuration file (`$HOME/.config/clifm/profiles/PROFILE/nets.cfm`). Here you can specify multiple remotes and options for each of these remotes. The syntax of this file is as follows:
 
 | Option | Values | Example | Description |
 | --- | --- | --- | --- |
@@ -835,7 +835,7 @@ The `net` command manages connections to remote systems via a simple samba-like 
 | `AutoMount` | Boolean | `AutoMount=true` | If true, mount this remote at startup |
 | `AutoUnmount` | Boolean | `AutoUnmount=false` | If true, unmount this remote at exit |
 
-_<sup>1</sup>_ `%m` is used as a placeholder for `Mountpoint`.
+_<sup>1</sup>_ `%m` is used as a placeholder for `Mountpoint`. `%m` will be replaced by the value of `Mountpoint`.
 
 _<sup>2</sup>_ If running CliFM as a normal, unprivileged user, you will probably need to run the mount and unmount commands as root.
 
@@ -844,18 +844,18 @@ _<sup>2</sup>_ If running CliFM as a normal, unprivileged user, you will probabl
 | Option | Example | Description |
 | --- | --- | --- |
 | | `net` | Without arguments, `net` lists the configuration for each remote available in the configuration file | 
-| `edit` | `net edit` | Edit the remotes configuration file. If no further argument is specified, the file will be opened with the current resource opener. However, you can pass an application as second parameter to open to configuration file. Example `net edit nano` |
-| `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` using the mount command and the mounpoint specified in the confifuration file and automatically cd into the corresponding mountpoint. `m, mount` could be omitted, so that `net smb_work` amounts to `net m smb_work`. TAB completion is available |
-| `u, unmount NAME` | `net u smb_work` | Unmount the remote named `smb_work` usin the unmount command specified in the configuration file. TAB completion is available |
+| `edit` | `net edit` | Edit the remotes configuration file. If no further argument is specified, the file will be opened with the current resource opener. However, you can pass an application as second parameter to open the configuration file. Example `net edit nano` |
+| `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` using the mount command and the mounpoint specified in the confifuration file, and automatically cd into the corresponding mountpoint. `m, mount` could be omitted, so that `net smb_work` amounts to `net m smb_work`. TAB completion is available for this function |
+| `u, unmount NAME` | `net u smb_work` | Unmount the remote named `smb_work` using the unmount command specified in the configuration file. TAB completion is available for this function too |
 
 **TIP**: Another way to easily handle remote connections is via [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases). Edit the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and set two aliases, one to connect and another one to disconnect from the remote. For example:
 
 ```
-alias work="net sftp://john@192.168.0.25:Documents/misc port=2222"
-alias work_off="fusermount3 -u /tmp/clifm/remote/john@192.168.0.25:Documents_misc"
+alias w_on="net sftp://john@192.168.0.25:Documents/misc port=2222"
+alias w_off="fusermount3 -u /tmp/clifm/remote/john@192.168.0.25:Documents_misc"
 ```
 
-Then just issue `work` and `work_off` to connect and disconnect respectively.
+Then just issue `w_on` and `w_off` to connect and disconnect respectively.
 
 ---
 
