@@ -142,6 +142,8 @@ To uninstall the package just run
 sudo make uninstall
 ```
 
+**NOTE**: If using OpenBSD, just replace `sudo` by `doas`.
+
 #### c. Haiku
 
 Clone the repository, cd to `clifm` directory, and run `make`:
@@ -837,7 +839,7 @@ The `net` command manages connections to remote file systems via a simple samba-
 
 _<sup>1</sup>_ `%m` is used as a placeholder for `Mountpoint`. `%m` will be replaced by the value of `Mountpoint`.
 
-_<sup>2</sup>_ If running CliFM as a normal, unprivileged user, you will probably need to run the mount and unmount commands as root.
+_<sup>2</sup>_ If running CliFM as a normal, unprivileged user, you will probably need to run the mount and unmount commands as root. 
 
 **2. The command syntax**
 
