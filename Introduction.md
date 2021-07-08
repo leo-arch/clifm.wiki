@@ -142,7 +142,7 @@ To uninstall the package just run
 sudo make uninstall
 ```
 
-**NOTE**: If using OpenBSD, just replace `sudo` by `doas`.
+**NOTE**: If using OpenBSD, you probably need to replace `sudo` by `doas`.
 
 #### c. Haiku
 
