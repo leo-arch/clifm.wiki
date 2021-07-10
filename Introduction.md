@@ -1,7 +1,5 @@
 # Introduction
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons_rounded.png"></p>
-
 ## Table of contents
 * [What is _CliFM_?](#what-is-clifm)
 * [Should I try _CliFM_](#should-i-try-clifm)
@@ -18,9 +16,10 @@
 
 ## What is _CliFM_?
 
-<img src="https://github.com/leo-arch/clifm/blob/master/images/cli.png" style="float: left; width: 30%; margin-right: 1%; margin-bottom: 0.5em;">
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/cli.png" style="float: left; width: 30%; margin-right: 1%; margin-bottom: 0.5em;">
 <img src="https://github.com/leo-arch/clifm/blob/master/images/tui.png" style="float: left; width: 30%; margin-right: 1%; margin-bottom: 0.5em;">
-<p style="clear: both;">
+<p style="clear: both;"></p>
+<p align="center">Command line interface (CLI) &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; Text-based user interface (TUI)</p>
 
 CliFM is, as its very name suggests, a **C**ommand **L**ine **I**nterface **F**ile **M**anager for the Unix terminal. And it is it in the strictest sense of the word.
 
@@ -28,7 +27,9 @@ Whenever we think of terminal file managers (FM's), we just do not think of comm
 
 Briefly put, **CliFM is a full-featured, non-curses/CLI terminal FM**. And insofar as it is written in C with performance in mind, it is really fast and lightweight.
 
-It works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, and Haiku, on x86 and ARM architectures.
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons_rounded.png"></p>
+
+CliFM works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, and Haiku, on x86 and ARM architectures.
 
 <sup>1</sup> Take a look at the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#nix-terminal-file-managers) for a few examples of this.
 
