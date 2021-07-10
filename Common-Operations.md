@@ -407,6 +407,7 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 | `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | Go back to the directory you came from. **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go back to the first directory |
 | <kbd>Alt-l</kbd> | Change to detail/long view mode |
 | `p4` | Print the properties of the file whose ELN is 4 |
+| `chmod 644 4` | Change permissions of the file whose ELN is 4 to `644` |
 | `rf` / `.` | Reprint the list of files in the current directory |
 | `/png` / `/*.png` / `/.*png$` | Search files ending with `.png` in the current directory |
 | `s *.c :my_project/` | [Select](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) all c files in _my-project/_ |
@@ -418,7 +419,8 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 | `r sel` | Remove all selected files |
 | `myfile.txt` | Open _myfile.txt_ (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)) |
 | `12` | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> to make sure 12 is the file you want |
-| `o myfile.txt application` / `application myfile.txt` | Open _myfile.txt_ with _application_ |
+| `12&` | Open in the background the file whose ELN is 12 |
+| `o myfile.txt application` / `application myfile.txt` | Open _myfile.txt_ with _application_. Add the ampersand character to open it in the background: `myfile.txt application&` or `12 application&` |
 | `bm add mydir` | [Bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) _mydir/_ |
 | `bm` / <kbd>Alt-b</kbd> | Open a bookmarked file or cd into a bookmarked directory |
 | `ws2` / <kbd>Alt-2</kbd> | Switch to [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) 2 |
