@@ -20,11 +20,13 @@
 
 CliFM is, as its very name suggests, a **Command Line Interface File Manager for the Unix terminal**. And it is it in the strictest sense of the word.
 
-Whenever we think of terminal file managers (FM's), we almost immediately think of [curses-based](https://en.wikipedia.org/wiki/Ncurses) FM's; and the reason is quite simple: because *in fact*, almost all, if not all, terminal FM's happen to be curses-based.[<sup>1</sup>](https://github.com/leo-arch/clifm/wiki/Terminal-File-Managers) But this does not imply at all that they are actually the same thing; terminal FM's need not to be curses-based. And CliFM is the living proof of this: a non-curses terminal FM that, as such, never hides the command line, but works along with it extending the shell capabilities: bookmarks, files selection, files previews, bulk rename, directory jumper, profiles, resource opener, git integration, plugins, and more.
+Whenever we think of terminal file managers (FM's), we almost immediately think of [curses-based](https://en.wikipedia.org/wiki/Ncurses) FM's; and the reason is quite simple: because *in fact*, almost all, if not all, terminal FM's happen to be curses-based.<sup>1</sup> But this does not imply at all that they are actually the same thing; terminal FM's need not to be curses-based. And CliFM is the living proof of this: a non-curses terminal FM that, as such, never hides the command line, but works along with it extending the shell capabilities: bookmarks, files selection, files previews, bulk rename, directory jumper, profiles, resource opener, git integration, plugins, and more.
 
 Briefly put, **CliFM is a full-featured, non-curses terminal FM**. And insofar as it is written in C with performance in mind, it is really fast and lightweight.
 
 It works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, and Haiku, on x86 and ARM architectures.
+
+<sup>1</sup> Take a look at the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#nix-terminal-file-managers) for a few examples of this.
 
 ---
 
