@@ -236,7 +236,7 @@ The idea of `frecency` was, as far as I know, first devised and designed by Mozi
 
 `Lira` is CliFM's built-in resource opener, and is controlled via the [mime](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import) command. File associations are stored in the MIME list file (see the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section).
 
-When running for the first time, or whenever the MIME list file cannot be found, CliFM will copy the MIME definitions file from the DATADIR system directory (usually `/usr/share/clifm/mimelist.cfm`). This file follows these simple syntax rules:
+When running for the first time, or whenever the MIME list file cannot be found, CliFM will copy the MIME definitions file from the DATADIR system directory (usually `/usr/share/clifm/mimelist.cfm`). This file follows a few simple syntax rules:
 
 Each line in the MIME list file consists of:
 
@@ -244,24 +244,24 @@ Each line in the MIME list file consists of:
 
 **b)** A left value, containing either a file extension or a MIME type to be matched. Regular expressions are supported;
 
-**c)** A right value, a list of semicolon separated commands (and optionally the commands parameters) to be associated to the corresponding left value.
+**c)** A right value, a list of semicolon separated commands (and optionally the commands parameters) to be associated to the corresponding left value. You can use the `%f` placeholder to specify the position of the file name to be executed in the command, for example: `mpv %f --terminal=no`. If the placeholder is not specified, the file name will be added to the end of the command.
 
 Note that the syntax departs here from the Freedesktop specification in that `Lira` does not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
 
 ```
-X:MIME=CMD ARGS;CMD ARGS; ...
+X:MIME=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
 ```
 
 or, for file extensions:
 
 ```
-X:E:EXT=CMD ARGS;CMD ARGS; ...
+X:E:EXT=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
 ```
 
 To specify applications for non-graphical environments, negate `X` as follows:
 
 ```
-!X:E:EXT=CMD ARGS;CMD ARGS; ...
+!X:E:EXT=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
 ```
 
 Examples:
@@ -284,13 +284,13 @@ X:E:^(sh|c|py|pl)$:geany;leafpad;nano
 Match single mimetype:
 
 ```
-X:^audio/mp3$=ffplay -nodisp -autoexit;mpv;mplayer
+X:^audio/mp3$=mpv %f --terminal=no;ffplay -nodisp -autoexit;mpv;mplayer
 ```
 
 Match multiple mimetypes:
 
 ```
-X:^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem
+X:^audio/.*=mpv %f --terminal=no;mplayer;mplayer2;vlc;gmplayer;smplayer;totem
 ```
 
 In case of MIME types, you can also write the entire expression without relying on any regular expression. For example:
