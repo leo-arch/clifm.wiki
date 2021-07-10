@@ -41,13 +41,13 @@ The answer is quite straightforward: it all depends on what you need.
 
 However, there are a couple of points that deserve consideration:
 
-* Since CliFM does not rely on curses, **it does not hide the shell**: it is always there just as if you were in your terminal, typing commands as usual. You can type shell commands along with CliFM internal commands, for both are just "typing commands".
+* Since CliFM does not uses a TUI interface, **it does not hide the shell**: it is always there just as if you were in your terminal, typing commands as usual. You can type shell commands along with CliFM internal commands, for both are just "typing commands".
 
 * Nonetheless, **no feature is lost**: whatever can be done in any other file manager can be done in CliFM as well. The [plugins system](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) indeed is designed with this purpose in mind: to easily extend (even with simple shell scripts) CliFM functionalities.
 
-Even if you really miss curses, the [fzfnav](https://github.com/leo-arch/clifm/blob/master/plugins/fzfnav.sh) plugin allows you to navigate the filesystem via `FZF` (including [file previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) implemented via `ueberzug`), and thereby using a curses interface. Not even curses is lost!
+Even if you really miss the TUI interface, the [fzfnav](https://github.com/leo-arch/clifm/blob/master/plugins/fzfnav.sh) plugin allows you to navigate the filesystem via `FZF` (including [file previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) implemented via `ueberzug`), and thereby using a TUI interface. Not even the TUI is lost!
 
-Users really used to the command line will feel really comfortable with a non-curses FM, for the simple reason that it just sticks to the command line. In fact, the amazing power of Unix comes, not from the GUI, neither from the TUI, but from the CLI, from the command line interface. This is why we strongly believe that Unix lovers, just like us, will really appreciate a non-GUI, non-curses, shell-like or truly command line interface file manager. This is our motto: **Stick to the CLI!**
+Users really used to the command line will feel really comfortable with a truly CLI file manager, for the simple reason that it just sticks to the command line. In fact, the amazing power of Unix comes, not from the GUI, neither from the TUI, but from the CLI, from the command line interface. This is why we strongly believe that Unix lovers, just like us, will really appreciate a non-GUI, non-curses, shell-like or truly command line interface file manager. This is our motto: **Stick to the CLI!**
 
 ---
 
