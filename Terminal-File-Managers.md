@@ -1,4 +1,12 @@
-# List of resources about *nix terminal file managers
+# GUI, TUI, and CLI
+https://itsfoss.com/gui-cli-tui/ \
+https://antarjaal.in/en/2020/11/gui-vs-cli-vs-tui/ \
+https://www.reddit.com/r/commandline/comments/gtsgna/when_did_cli_become_tui/ \
+https://en.wikipedia.org/wiki/Text-based_user_interface \
+https://en.wikipedia.org/wiki/Command-line_interface \
+https://en.wikipedia.org/wiki/Graphical_user_interface
+
+# *nix terminal file managers
 
 https://www.tecmint.com/linux-terminal-file-managers/ \
 https://www.fosslinux.com/7413/5-best-linux-console-file-managers.htm \
