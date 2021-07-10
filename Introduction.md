@@ -870,9 +870,11 @@ Then just issue `w_on` and `w_off` to connect and disconnect respectively.
 
 #### **o, open** _ELN/FILE [APPLICATION]_
 
-Open _FILE_, which can be either a directory, in which case it works just like the cd command, a regular file, or a symbolic link to either of the two. For example: `o 12`, `o filename`, `o /path/to/filename`.
+Open _FILE_, which can be either a directory, in which case it works just like the cd command, a regular file, or a symbolic link to either of the two. For example: `o 12` (or just `o12`), `o filename`, `o /path/to/filename`.
 
-By default, the open function will open files with the default application associated to them via `Lira`, the built-in resource opener (see the `mime` command above). However, if you want to open a file with a different application, just add the application name as second argument, e.g. `o 12 leafpad`. If you want to run the program in the background, simply add the ampersand character: `o 12 &`.
+By default, the open function will open files with the default application associated to them via `Lira`, the built-in resource opener (see the `mime` command above). However, if you want to open a file with a different application, just add the application name as second argument, e.g. `o 12 leafpad`.
+
+If you want to run the program in the background, simply add the ampersand character, as usual: `o 12 &`, `o 12&`, `o12&`, or (if auto-open es enabled) just `12&`.
 
 If the file to be opened is an archive/compressed file, the archive function (see the `ad` command above) will be executed instead.
 
