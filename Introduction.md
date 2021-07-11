@@ -16,10 +16,8 @@
 
 ## What is _CliFM_?
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/cli.png" style="float: left; width: 30%; margin-right: 1%; margin-bottom: 0.5em;">
-<img src="https://github.com/leo-arch/clifm/blob/master/images/tui.png" style="float: left; width: 30%; margin-right: 1%; margin-bottom: 0.5em;">
-<p style="clear: both;"></p>
-<p align="center"><i>Command line interface (CLI) &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; Text-based user interface (TUI)</i></p>
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/cli.png"/></p><h4 align=center>Command line interface (CLI)</h4>
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/tui.png"/></p><h4 align=center>Text-based user interface (TUI)</h4>
 
 CliFM is, as its very name suggests, a **C**ommand **L**ine **I**nterface **F**ile **M**anager for the Unix terminal. And it is it in the strictest sense of the word.
 
