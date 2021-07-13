@@ -1125,7 +1125,7 @@ This function is only available for graphical environments.
 
 **NOTE**: Bear in mind that the following are the default keybindings, but may be freely [modified](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) by the user.
 
-**NOTE 2**: Most of these keybindings won't work on the Haiku terminal. To fix this just [set your custom keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings).
+**NOTE 2**: Most of these keybindings won't work on the Haiku terminal, since <kbd>Alt</kbd> plays here the role <kbd>Ctrl</kbd> usually plays in most other systems (see the [Haiku documentation](https://www.haiku-os.org/docs/userguide/en/keyboard-shortcuts.html)). To fix this just [set your custom keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings).
 
 | Keyboard shortcut | Action |
 | --- | --- |
