@@ -1123,6 +1123,8 @@ Open _DIR_, or the current working directory if _DIR_ is not specified, in a new
 
 **NOTE**: Bear in mind that the following are the default keybindings, but may be freely [modified](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) by the user.
 
+**NOTE 2**: Most of these keybindings won't work on the Haiku terminal. To fix this just [set your custom keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings).
+
 | Keyboard shortcut | Action |
 | --- | --- |
 | <kbd>Alt-n</kbd> | Create new file or directory |
