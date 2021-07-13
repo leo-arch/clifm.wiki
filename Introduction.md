@@ -1115,7 +1115,9 @@ Every time an empty workspace is created, it starts in the path of the workspace
 
 #### **x, X** _[DIR]_
 
-Open _DIR_, or the current working directory if _DIR_ is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) using the value of `TerminalCmd` (from the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)) as terminal emulator. If this value is not set, `xterm` will be used as fallback terminal emulator. This function is only available for graphical environments.
+Open _DIR_, or the current working directory if _DIR_ is not specified, in a new instance of CliFM, as root if `X` (uppercase), as unprivileged user if `x` (lowercase). `TerminalCmd` (see the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) will be used to launch the new instance. If it is not set, `xterm` will be used as fallback terminal emulator.
+
+This function is only available for graphical environments.
 
 ---
 
