@@ -289,6 +289,8 @@ For more information about each command see the [detailed description](https://g
 
 **NOTE 2**: Arguments enclosed in square brackets (`[]`) are optional.
 
+**NOTE 3**: When running commands via `sudo` (or `doas`) no CliFM (internal) command will work, for the simple reason that `sudo` (or `doas`) doesn't know anything about these comamnds: they only know about command in `PATH`. However, you can always run CliFM as root (e.g. `sudo clifm`) or run a new instance of the program via the [X](https://github.com/leo-arch/clifm/wiki/Introduction/#x-x-dir) (note the uppercase) command.
+
 | Short format | Long format |Options | Short description |
 | --- | --- | --- | --- | 
 | | | _FILE/DIR_ | Open _FILE_ or change to _DIR_. Auto-open (`ao`) and autocd (`acd`) must be set to on (default) |
