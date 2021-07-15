@@ -5,7 +5,7 @@
 * [Files](#files)
 * [_Kangaroo_, the directory jumper](#kangaroo-frecency-algorithm)
 * [_Lira_, the resource opener](#resource-opener)
-* [Expansions and completions](#expansions-and-completions)
+* [Expansions, completions, and auto-suggestions](#expansions-completions-and-auto-suggestions)
 * [Actions/plugins](#actions)
 * [Workspaces](#workspaces)
 * [Profiles](#profiles)
@@ -64,6 +64,7 @@ The following is the list of options you'll find in the configuration file:
 | --- | --- | --- |
 | `Autocd` | _true_ | If set to _true_, a command name that is the name of a directory is executed as if it were the argument to the the `cd` command: `cd DIR` works the same as just `DIR` |
 | `AutoOpen` | _true_ | If set to _true_, a command name that is the name of a file is executed as if it were the argument to the the `o` command: `o FILE` works the same as just `FILE` |
+| `AutoSuggestions` | _false_ | If set to _true_, enable the ZSH-like auto-suggestions system |
 | `ExpandBookmarks` | _false_ | If set to _true_, expand bookmark names into the corresponding bookmark path: if the bookmark is `name=/path`, `name` will be interpreted as `/path`. TAB completion is also available for bookmark names |
 | `CaseSensitiveList` | _false_ | Enable case sensitive listing for files in the current directory |
 | `CaseSensitiveDirJump` | _false_ | Enable case sensitive lookup for the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) function (via the [j](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) command) |
@@ -303,7 +304,7 @@ X:text/plain=nano
 
 ---
 
-## Expansions and completions
+## Expansions, completions, and auto-suggestions
 
 ### TAB completion
 
@@ -340,6 +341,22 @@ In the same way, the range `1-118` will only be expanded provided there are 118 
 If this feature somehow conflicts with the command you want to run, say, `chmod 644 ...`, because the current amount of files is equal or larger than 644 (in which case CliFM will expand that number), then you can simply run the command as external: `;chmod 644...`
 
 Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELN's 2, and 23 to 31, into the current working directory.
+
+### Auto-suggestions
+
+ClIFM provides a built-in auto-suggestions system (similar to the one provided by the ZSH shell). As you type, CliFM will suggest already used commands, file names, and programs in your `PATH`.
+
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/autosuggestions.png"></p>
+
+The white text before the cursor is what was actually typed so far, while the text after the cursor (by default printed in a dimmed magenta color), is the suggested text. The color of the suggested string could be customized in the [color schemes file](https://github.com/leo-arch/clifm/wiki/Customization#colors) using the appropriate code: `as` (standing for Auto-Suggestions).
+
+To accept the suggestion just press <kbd>Right</kbd>. The whole line will turn white (or whatever is the color you use for the text typed in the command line). Then you can press <kbd>Enter</kbd> as usual to execute the suggested command.
+
+The suggestions check order is the following:
+
+1) Commands in the commands history list (already used commands)
+2) File names in the current working directory
+3) Programs in `PATH`
 
 ---
 
