@@ -79,50 +79,51 @@ Colors are specified using the same format used by **dircolors**(1) and the **LS
 
 | Code | Reference |
 | --- | --- |
+| `bd` | Block device |
+| `ca` | File with capabilities |
+| `cd` | Character device |
 | `di`  | Directory |
+| `ee` | Empty executable file |
 | `ed` | Empty directory |
-| `nd` | Directory with no read permission |
-| `ne` | Empty directory with no read permission |
-| `fi` | Regular file |
 | `ef` | Empty regular file |
-| `nf` | File with no access permission |
+| `ex` | Executable file |
+| `fi` | Regular file |
 | `ln` | Symlink |
 | `mh` | Multi-hardlink file |
+| `nd` | Directory with no read permission |
+| `ne` | Empty directory with no read permission |
+| `nf` | File with no access permission |
+| `no` | Unknown file type |
 | `or` | Orphaned or broken symlink |
-| `bd` | Block device |
-| `cd` | Character device |
+| `ow` | Other writable directory |
 | `pi` | FIFO, pipe |
 | `so` | Socket |
 | `su` | SUID file |
 | `sg` | SGID file |
-| `tw` | Sticky and other writable directory |
 | `st` | Sticky and not other writable directory |
-| `ow` | Other writable directory |
-| `ex` | Executable file |
-| `ee` | Empty executable file |
-| `ca` | File with capabilities |
-| `no` | Unknown file type |
+| `tw` | Sticky and other writable directory |
 | `uf` | Unaccessible files (**fstatat**(3) error) |
 
 The following codes are used for different elements of CliFM's interface:
 
 | Code | Reference |
 | --- | --- |
+| `as` | Auto-suggestions string |
 | `bm` | Bookmarked directory in the bookmarks screen |
-| `el` | ELN color |
-| `mi` | Miscellaneous indicators color (disk usage, sort method, bulk rename) |
-| `tx` | Command line text color |
-| `df` | Default color |
 | `dc` | Files counter color |
-| `wc` | Welcome message color |
+| `df` | Default color |
 | `dh` | Directory history index color |
 | `dl` | Dividing line color |
-| `li` | Selected files indicator color |
-| `ti` | Trash indicator color |
+| `el` | ELN color |
 | `em` | Error message indicator color |
-| `wm` | Warning message indicator  color |
+| `li` | Selected files indicator color |
+| `mi` | Miscellaneous indicators color (disk usage, sort method, bulk rename) |
 | `nm` | Notice message indicator color |
 | `si` | Stealth mode indicator color |
+| `ti` | Trash indicator color |
+| `tx` | Command line text color |
+| `wc` | Welcome message color |
+| `wm` | Warning message indicator  color |
 
 Color codes are just traditional ANSI color codes less the escape character and the final 'm'. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file: `di=01;34`. If you want ELN's to be red, add this code to the `InterfaceColors` line:
 
