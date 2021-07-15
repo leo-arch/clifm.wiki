@@ -64,7 +64,7 @@ The following is the list of options you'll find in the configuration file:
 | --- | --- | --- |
 | `Autocd` | _true_ | If set to _true_, a command name that is the name of a directory is executed as if it were the argument to the the `cd` command: `cd DIR` works the same as just `DIR` |
 | `AutoOpen` | _true_ | If set to _true_, a command name that is the name of a file is executed as if it were the argument to the the `o` command: `o FILE` works the same as just `FILE` |
-| `AutoSuggestions` | _false_ | If set to _true_, enable the ZSH-like auto-suggestions system |
+| `AutoSuggestions` | _false_ | If set to _true_, enable the Fish-like auto-suggestions system |
 | `ExpandBookmarks` | _false_ | If set to _true_, expand bookmark names into the corresponding bookmark path: if the bookmark is `name=/path`, `name` will be interpreted as `/path`. TAB completion is also available for bookmark names |
 | `CaseSensitiveList` | _false_ | Enable case sensitive listing for files in the current directory |
 | `CaseSensitiveDirJump` | _false_ | Enable case sensitive lookup for the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) function (via the [j](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) command) |
@@ -344,7 +344,7 @@ Of course, combinations of all these features is also possible. Example: `c sel 
 
 ### Auto-suggestions
 
-ClIFM provides a built-in auto-suggestions system (similar to the one provided by the ZSH shell). As you type, CliFM will suggest already used commands, file names, and programs in your `PATH`.
+ClIFM provides a built-in auto-suggestions system (similar to the one provided by the Fish shell). As you type, CliFM will suggest already used commands, file names, and programs in your `PATH`.
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/autosuggestions.png"></p>
 
