@@ -348,7 +348,7 @@ ClIFM provides a built-in auto-suggestions system (similar to the one provided b
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/autosuggestions.png"></p>
 
-The white text before the cursor is what was actually typed so far, while the text after the cursor (by default printed in a dimmed magenta color), is the suggested text. The color of the suggested string could be customized in the [color schemes file](https://github.com/leo-arch/clifm/wiki/Customization#colors) using the appropriate code: `as` (standing for Auto-Suggestions).
+The white text before the cursor is what was actually typed so far, while the text after the cursor (by default printed in a dimmed magenta color), is the suggested text.
 
 To accept the suggestion just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> (otherwise, the suggestion is just ignored). The whole line will turn white (or whatever is the color you use for the text typed in the command line) and the cursor will be moved to the end of the line. Then you can press <kbd>Enter</kbd> as usual to execute the suggested command.
 
@@ -357,7 +357,17 @@ The suggestions check order is the following:
 1) Entries in the commands history list (already used commands)
 2) File names in the current working directory
 3) Possible completions 
-4) Programs in `PATH`
+4) Program names in `PATH`
+
+The color of the suggested string could be customized in the [color schemes file](https://github.com/leo-arch/clifm/wiki/Customization#colors) using the appropriate codes: 
+
+| Code | Description |
+| --- | --- |
+| `sh` | history suggestions (_1 above_) |
+| `sf` | file and directory names suggestions (_2 and 3 above_) |
+| `sc` | commands suggestions (program names in `PATH`) (_4 above_) |
+
+Default colors are: `sh = 02;36` (dimmed magenta), `sf = 04;36` (underlined cyan), and `sc = 02;31` (dimmed red).
 
 ---
 
