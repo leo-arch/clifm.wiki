@@ -344,7 +344,7 @@ Of course, combinations of all these features is also possible. Example: `c sel 
 
 ### Auto-suggestions
 
-ClIFM provides a built-in auto-suggestions system (similar to the one provided by the Fish shell). As you type, CliFM will suggest already used commands, file names, and programs in your `PATH`.
+ClIFM provides a built-in auto-suggestions system (similar to the one provided by the Fish shell). As you type, CliFM will suggest already used commands, internal parameters, file names, visited directories, and programs in your `PATH`.
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/autosuggestions.png"></p>
 
