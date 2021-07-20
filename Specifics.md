@@ -354,23 +354,23 @@ To accept the suggestion just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> (other
 
 The suggestions check order is the following:
 
-1) CliFM commands parameters (only if second or more word)
-2) Entries in the commands history list (already used commands)
-3) File names in the current working directory
-4) Directories in the jump database
-5) Possible completions 
-6) Program names in `PATH`
+| Order | Description | When |
+| --- | --- | --- |
+| 1 | CliFM commands parameters (including the `sel` keyword) | Second or more word |
+| 2 | Entries in the commands history list (already used commands) | First word |
+| 3 | File names in the current working directory | Always |
+| 4 | Directories in the jump database | Always |
+| 5 | Possible completions | Always |
+| 6 | Program names in `PATH` | First word |
 
 The color of the suggested string could be customized in the [color schemes file](https://github.com/leo-arch/clifm/wiki/Customization#colors) using the appropriate codes: 
 
-| Code | Description |
-| --- | --- |
-| `sh` | history suggestions (_2 above_) |
-| `sf` | file and directory names suggestions (_3-5 above_) |
-| `sc` | commands suggestions (program names in `PATH`) (_6 above_) |
-| `sx` | suggestions for CliFM internal commands and parameters (program names in `PATH`) (_1 above_) |
-
-Default colors are: `sh = 02;36` (dimmed magenta), `sf = 04;36` (underlined cyan), `sc = 02;31` (dimmed red), and `sx = 02;32` (dimmed green).
+| Code | Description | Default color |
+| --- | --- | --- |
+| `sh` | Command history suggestions (_2 above_) | `02;35` (dimmed magenta) |
+| `sf` | File and directory names suggestions (_3-5 above_) | `04;36` (underlined cyan) |
+| `sc` | Commands suggestions (program names in `PATH`) (_6 above_) | `02;31` (dimmed red) |
+| `sx` | Suggestions for CliFM internal commands and parameters (_1 above_) | `02;32` (dimmed green) |
 
 ---
 
