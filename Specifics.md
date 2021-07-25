@@ -348,7 +348,7 @@ ClIFM provides a built-in suggestions system (similar to the one provided by the
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/autosuggestions.png"></p>
 
-The white text before the cursor is what was actually typed so far, while the text after the cursor (by default printed in a dimmed magenta color), is the suggested text.
+The white text before the cursor is what was actually typed so far, while the text after the cursor (here printed in a dimmed magenta color), is the suggested text.
 
 To accept the suggestion just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> (otherwise, the suggestion is just ignored). The whole line will turn white (or whatever is the color you use for the text typed in the command line) and the cursor will be moved to the end of the line. Then you can press <kbd>Enter</kbd> as usual to execute the suggested command.
 
