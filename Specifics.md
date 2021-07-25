@@ -356,7 +356,7 @@ The suggestions check order is the following:
 
 | Order | Description | When |
 | --- | --- | --- |
-| 1 | CliFM commands parameters (including the `sel` keyword) | Second or more word |
+| 1 | CliFM commands and parameters (including the `sel` keyword) | First word for commands and second or more for parameters |
 | 2 | Entries in the commands history list (already used commands) | First word |
 | 3 | File names in the current working directory | Always |
 | 4 | Directories in the jump database | Always |
