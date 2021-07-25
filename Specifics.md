@@ -328,19 +328,19 @@ If the destiny directory is omitted, selected files are copied into the current 
 
 To trash or remove selected files, simply run `t sel` or `r sel` respectively.
 
-The same goes for wildcards and braces: `chmod +x *`, for example, will set the executable bit on all files (excluding hidden files) in the current working directory, while `chmod +x file{1,2,3}` will do it for file1, file2, and file3 respectively.
+The same goes for wildcards and braces: `chmod +x *`, for example, will set the executable bit on all files (excluding hidden files) in the current working directory, while `chmod +x file{1,2,3}` will do it for `file1`, `file2`, and `file3` respectively.
 
 ### ELN ranges
 
 ELN's and ELN ranges will be also automatically expanded, provided the corresponding ELN's actually exist, that is to say, provided some file name is listed on the screen under those numbers.
 
-For example: `diff 1 118` will only expand '1', but not '118', if there is no ELN 118.
+For example: `diff 1 118` will only expand `1`, but not `118`, if there is no ELN `118`.
 
-In the same way, the range `1-118` will only be expanded provided there are 118 or more elements listed on the screen.
+In the same way, the range `1-118` will only be expanded provided there are 118 or more entries listed on the screen.
 
 If this feature somehow conflicts with the command you want to run, say, `chmod 644 ...`, because the current amount of files is equal or larger than 644 (in which case CliFM will expand that number), then you can simply run the command as external: `;chmod 644...`
 
-Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELN's 2, and 23 to 31, into the current working directory.
+Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELN's `2`, and `23` to `31`, into the current working directory.
 
 ### Auto-suggestions
 
@@ -348,7 +348,7 @@ ClIFM provides a built-in suggestions system (similar to the one provided by the
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/autosuggestions.png"></p>
 
-The white text before the cursor is what was actually typed so far, while the text after the cursor (here printed in a dimmed magenta color), is the suggested text.
+The white text before the cursor is what is actually typed so far, while the text after the cursor (here printed in a dimmed magenta color), is the suggested text.
 
 To accept the suggestion just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> (otherwise, the suggestion is just ignored). The whole line will turn white (or whatever is the color you use for the text typed in the command line) and the cursor will be moved to the end of the line. Then you can press <kbd>Enter</kbd> as usual to execute the suggested command.
 
@@ -358,10 +358,12 @@ The suggestions check order is the following:
 | --- | --- | --- |
 | 1 | CliFM commands and parameters (including the `sel` keyword) | First word for commands and second or more for parameters |
 | 2 | Entries in the commands history list (already used commands) | First word |
-| 3 | File names in the current working directory | Always |
-| 4 | Directories in the jump database | Always |
-| 5 | Possible completions | Always |
+| 3 | File names in the current working directory | Always _<sup>1</sup>_ |
+| 4 | Directories in the jump database | Always _<sup>1</sup>_ |
+| 5 | Possible completions | Always _<sup>1</sup>_ |
 | 6 | Program names in `PATH` | First word |
+
+_<sup>1</sup>_ Only provided `autocd` (for directories) and/or `auto-open` functions are enabled (default). Otherwise, the checks are made only for the second or more words.
 
 The color of the suggested string could be customized in the [color schemes file](https://github.com/leo-arch/clifm/wiki/Customization#colors) using the appropriate codes: 
 
