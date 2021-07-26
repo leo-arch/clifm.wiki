@@ -370,9 +370,11 @@ The color of the suggested string could be customized in the [color schemes file
 | Code | Description | Default color |
 | --- | --- | --- |
 | `sh` | Command history suggestions (_2 above_) | `02;35` (dimmed magenta) |
-| `sf` | File and directory names suggestions (_3-5 above_) | `04;36` (underlined cyan) |
+| `sf` | File and directory names suggestions (_3-5 above_) | `04;36` (underlined cyan)_<sup>1</sup>_ |
 | `sc` | Commands suggestions (program names in `PATH`) (_6 above_) | `02;31` (dimmed red) |
 | `sx` | Suggestions for CliFM internal commands and parameters (_1 above_) | `02;32` (dimmed green) |
+
+_<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest file names using the corresponding file type color instead of the generic one defined by the `sf` code.
 
 ---
 
