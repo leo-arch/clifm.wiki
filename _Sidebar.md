@@ -2,6 +2,8 @@
 
 # CliFM
 
+[Wiki Home](https://github.com/leo-arch/clifm/wiki)
+
 ---
 ## Basics
 [What is CliFM?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm) \
