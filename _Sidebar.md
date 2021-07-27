@@ -2,6 +2,7 @@
 
 # CliFM
 
+---
 [Wiki Home](https://github.com/leo-arch/clifm/wiki)
 
 ---
