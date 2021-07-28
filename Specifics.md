@@ -364,10 +364,11 @@ When looking for suggestions, the following checks are made:
 | 6 | Program names in `PATH` | First word |
 | 7 | Aliases names | Always |
 | 8 | Bookmarks names | Always |
+| 9 | ELN's | Always |
 
 _<sup>1</sup>_ Only provided `autocd` (for directories) and/or `auto-open` functions are enabled (default). Otherwise, the checks are made only for the second or more words.
 
-Bear in mind that suggestions for aliases and bookmarks names do not work as the remaining suggestions: they do not suggest possible completions for the current input, but rather the value pointed to by it. For example, in the following image, the string `ope` is said to point to `/home/_leo08/.config/openbox` because there is a bookmark name (`openbox`) pointing to that directory.
+Bear in mind that suggestions for ELN's, aliases and bookmarks names do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `3` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `3`.
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/suggestion_bm.png"></p>
 
@@ -382,14 +383,15 @@ The order of these checks could be customized via the `SuggestionStrategy` optio
 | `a` | Aliases names |
 | `b` | Bookmarks names |
 | `c` | Possible completions |
+| `e` | ELN's |
 | `f` | Files in the current directory |
 | `h` | Commands history |
 | `j` | The directory jumper database |
 | `-` | Skip a check |
 
-The value taken by `SuggestionStrategy` is a string of six(6) characters containing the above letters. The letters order in this string specifies the order in which the suggestion checks will be performed. For example, to perform all checks in the same order above, the value of the string should be `abcdfhj` (without quotes). Or, if you prefer to run the history check first: `habcfj`. Finally, you can ignore one or more checks using a dash (`-`). So, to ignore the bookmarks and aliases checks, set `SuggestionStrategy` to `h--cfj`. The default value for this option is `hfjbac`.
+The value taken by `SuggestionStrategy` is a string of six(6) characters containing the above letters. The letters order in this string specifies the order in which the suggestion checks will be performed. For example, to perform all checks in the same order above, the value of the string should be `abcedfhj` (without quotes). Or, if you prefer to run the history check first: `habcefj`. Finally, you can ignore one or more checks using a dash (`-`). So, to ignore the bookmarks and aliases checks, set `SuggestionStrategy` to `h--cefj`. The default value for this option is `ehfjbac`.
 
-**Note**: The check for program names in `PATH` is always executed at last, except when the `ExternalCommands` option is disabled, in which case suggestions for them are simply not displayed.
+**Note**: The check for program names in `PATH` is always executed at last, except when the `ExternalCommands` option (see also `--no-ext` or the `ext` command) is disabled, in which case suggestions for them are simply not displayed.
 
 #### Suggestions color
 
@@ -398,7 +400,7 @@ The color of the suggested string could be customized in the [color schemes file
 | Code | Description | Default color |
 | --- | --- | --- |
 | `sh` | Command history suggestions (_2 above_) | `02;35` (dimmed magenta) |
-| `sf` | Bookmarks, file and directory names suggestions (_3-5 above_) | `04;36` (underlined cyan)_<sup>1</sup>_ |
+| `sf` | Bookmarks, file and directory names suggestions (_3-5, and 8-9 above_) | `04;36` (underlined cyan)_<sup>1</sup>_ |
 | `sc` | Aliases and commands suggestions (program names in `PATH`) (_6 above_) | `02;31` (dimmed red) |
 | `sx` | Suggestions for CliFM internal commands and parameters (_1 above_) | `02;32` (dimmed green) |
 
