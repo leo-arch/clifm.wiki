@@ -241,7 +241,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--cwd-in-title` | Print the current directory in terminal window title |
 | | `--disk-usage` | Show disk usage (free/total) for the filesystem the current directory belongs to |
 | | `--enable-logs` | Enable program logs |
-| | `--expand-bookmarks` | Expand [bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) names into the corresponding bookmark paths. TAB completion for bookmark names is also available |
+| | `--expand-bookmarks` | Expand [bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) names into the corresponding bookmark paths. TAB completion and auto-suggestions for bookmark names are also available |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
 | | `--icons-use-file-color` | Icons color follow the corresponding file color |
 | | `--list-and-quit` | List files and quit. Example: `clifm --list-and-quit /media` |
@@ -286,7 +286,7 @@ If not specified, the first workspace will be used. To start in a different work
 
 For more information about each command see the [detailed description](https://github.com/leo-arch/clifm/wiki/Introduction#commands-detailed-description).
 
-**NOTE**: TAB completion is available for long commands.
+**NOTE**: TAB completion and auto-suggestions are available for long commands.
 
 **NOTE 2**: Arguments enclosed in square brackets (`[]`) are optional.
 
@@ -372,7 +372,7 @@ For more information about each command see the [detailed description](https://g
 In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files and one of them in named "2", then CliFM cannot know in advance if the command refers to the ELN 2 or to the file named "2". In we want the ELN, we just write the ELN number, for example: `s 2`. But if we want the file name, we need to escape the file name using the backlash character: `s \2`.
 
 #### Fused parameters
-CliFM supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a CliFM command, escape the file name to prevent the split; for example: `s \o12`.
+CliFM supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion and auto-suggestions for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a CliFM command, escape the file name to prevent the split; for example: `s \o12`.
 
 #### Fastback function
 CliFM implements a fastback function, that is to say, the conversion of `... n` or `cmd ... n` into `../.. n` or `cmd ../.. n`. In other words, subsequent dots after `..` will be converted each into `/..`. For example, if you are in your home directory and type `...` or `cd ...`, and since `...` amounts to `../..`, you will be taken to the root directory. TAB completion is available for the fastback function: `....bin` -> <kbd>TAB</kbd> -> `../../../bin`.
@@ -544,7 +544,7 @@ Example:
 [d]documents:/home/user/documents
 ```
 
-If you want to add or remove a bookmark directly from the command line, use the 'a' and 'd' arguments respectively. Example: `bm a /media/misc` or `bm d`. You can also open a bookmark by typing `bm SHORTCUT' or `bm NAME` (in which latter case TAB completion is available).
+If you want to add or remove a bookmark directly from the command line, use the 'a' and 'd' arguments respectively. Example: `bm a /media/misc` or `bm d`. You can also open a bookmark by typing `bm SHORTCUT' or `bm NAME` (in which latter case TAB completion and auto-suggestions are available).
 
 A handy use for the bookmarks function, provided the expand-bookmarks option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion.
 
