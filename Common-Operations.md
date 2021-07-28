@@ -399,7 +399,7 @@ or
 bm d
 ```
 
-You can also open a bookmark by typing `bm shortcut` or `bm name` (in which latter case TAB completion is available).
+You can also open a bookmark by typing `bm shortcut` or `bm name` (in which latter case TAB completion and auto-suggestions are available).
 
 A handy use for the bookmarks function, provided the expand-bookmarks option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion and the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) system.
 
@@ -414,7 +414,7 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 | `n myfile mydir/` | Create a new file named _myfile_ and a new directory named _mydir_ (note the ending slash). Since CliFM is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` or `mkdir dir` (`md` can be used as well) |
 | `md mydir` | Create a new directory named _mydir_ |
 | `/etc` | Change directory to _/etc_ |
-| `5` | Change to a directory in the current directory by ELN (say 5). **TIP**: Press <kbd>TAB</kbd> to make sure 5 is the directory you want |
+| `5` | Change to a directory in the current directory by ELN (say 5). **TIP**: Press <kbd>TAB</kbd> to make sure 5 is the directory you want.<sup>1</sup> |
 | `j xproj` | [Jump](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) to _~/media/data/docs/work/mike/xproject_. **NOTE**: This depends however on the database ranking. For more accuracy: `j mike xproj` |
 | `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | Go back to the directory you came from. **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go back to the first directory |
 | <kbd>Alt-l</kbd> | Change to detail/long view mode |
@@ -430,7 +430,7 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 | `m sel` | Move selected files into the current directory |
 | `r sel` | Remove all selected files |
 | `myfile.txt` | Open _myfile.txt_ (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)) |
-| `12` | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> to make sure 12 is the file you want |
+| `12` | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> to make sure 12 is the file you want.<sup>1</sup> |
 | `12&` | Open in the background the file whose ELN is 12 |
 | `o myfile.txt application` / `application myfile.txt` | Open _myfile.txt_ with _application_. Add the ampersand character to open it in the background: `myfile.txt application&` or `12 application&` |
 | `bm add mydir` | [Bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) _mydir/_ |
@@ -443,3 +443,5 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 | `-` | Want [file previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)? |
 | `icons on` | Want [icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk)? |
 | `q` | I'm tired, quit |
+
+<sup>1</sup> If the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) is enabled, <kbd>TAB</kbd> is not even neccessary. If the typed number is a valid ELN, the corresponding file name will be printed next to the ELN itself. Just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion: the ELN will be automatically replaced by the given suggestion.
