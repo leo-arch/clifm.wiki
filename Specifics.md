@@ -352,9 +352,9 @@ The white text before the cursor is what is actually typed so far, while the tex
 
 To accept the suggestion just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> (otherwise, the suggestion is just ignored). The whole line will turn white (or whatever is the color you use for the text typed in the command line) and the cursor will be moved to the end of the line. Then you can press <kbd>Enter</kbd> as usual to execute the suggested command.
 
-The suggestions check order is the following:
+When looking for suggestions, the following checks are made:
 
-| Order | Description | When |
+|  | Description | When |
 | --- | --- | --- |
 | 1 | CliFM commands and parameters (including the `sel` keyword) | First word for commands and second or more for parameters |
 | 2 | Entries in the commands history list (already used commands) | First word |
@@ -362,19 +362,47 @@ The suggestions check order is the following:
 | 4 | Directories in the jump database | Always _<sup>1</sup>_ |
 | 5 | Possible completions | Always _<sup>1</sup>_ |
 | 6 | Program names in `PATH` | First word |
+| 7 | Aliases names | Always |
+| 8 | Bookmarks names | Always |
 
 _<sup>1</sup>_ Only provided `autocd` (for directories) and/or `auto-open` functions are enabled (default). Otherwise, the checks are made only for the second or more words.
 
-The color of the suggested string could be customized in the [color schemes file](https://github.com/leo-arch/clifm/wiki/Customization#colors) using the appropriate codes: 
+Bear in mind that suggestions for aliases and bookmarks names do not work as the remaining suggestions: they do not suggest possible completions for the current input, but rather the value pointed to by it. For example, in the following image, the string `ope` is said to point to `/home/_leo08/.config/openbox` because there is a bookmark name (`openbox`) pointing to that directory.
+
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/suggestion_bm.png"></p>
+
+When accepting the suggestion (by pressing <kbd>Right</kbd> or <kbd>Ctrl-f</kbd>), the string typed so far will be replaced by the corresponding suggestion.
+
+#### Suggestion checks order
+
+The order of these checks could be customized via the `SuggestionStrategy` option in the configuration file. Each check is assigned a lowercase letter:
+
+| Letter | Check |
+| --- | --- |
+| `a` | Aliases names |
+| `b` | Bookmarks names |
+| `c` | Possible completions |
+| `f` | Files in the current directory |
+| `h` | Commands history |
+| `j` | The directory jumper database |
+| `-` | Skip a check |
+
+The value taken by `SuggestionStrategy` is a string of six(6) characters containing the above letters. The letters order in this string specifies the order in which the suggestion checks will be performed. For example, to perform all checks in the same order above, the value of the string should be `abcdfhj` (without quotes). Or, if you prefer to run the history check first: `habcfj`. Finally, you can ignore one or more checks using a dash (`-`). So, to ignore the bookmarks and aliases checks, set `SuggestionStrategy` to `h--cfj`. The default value for this option is `hfjbac`.
+
+**Note**: The check for program names in `PATH` is always executed at last, except when the `ExternalCommands` option is disabled, in which case suggestions for them are simply not displayed.
+
+#### Suggestions color
+
+The color of the suggested string could be customized in the [color schemes file](https://github.com/leo-arch/clifm/wiki/Customization#colors) using the appropriate codes:
 
 | Code | Description | Default color |
 | --- | --- | --- |
 | `sh` | Command history suggestions (_2 above_) | `02;35` (dimmed magenta) |
-| `sf` | File and directory names suggestions (_3-5 above_) | `04;36` (underlined cyan)_<sup>1</sup>_ |
-| `sc` | Commands suggestions (program names in `PATH`) (_6 above_) | `02;31` (dimmed red) |
+| `sf` | Bookmarks, file and directory names suggestions (_3-5 above_) | `04;36` (underlined cyan)_<sup>1</sup>_ |
+| `sc` | Aliases and commands suggestions (program names in `PATH`) (_6 above_) | `02;31` (dimmed red) |
 | `sx` | Suggestions for CliFM internal commands and parameters (_1 above_) | `02;32` (dimmed green) |
 
-_<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest file names using the corresponding file type color instead of the generic one defined by the `sf` code.
+_<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest file names using the corresponding file type color instead of the generic one defined by the `sf` code. This applies to checks 3-5 and 8 above.
 
 ---
 
