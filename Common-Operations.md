@@ -62,13 +62,13 @@ For both file names and ELN's **TAB completion** is available. The procedure is 
 
 `Doc` -> <kbd>TAB</kbd> -> `Documents`
 
-If the **auto-suggestions** system is enabled, `Documents` will be automatically printed (by default in a underlined cyan color) next to the current input string as you type. If the typed string refers to a file name, the suggestion will just complete the input string. When it comes to ELN's (like the `5` above), the file name corresponding to this ELN will be printed as follows:
+If the **auto-suggestions** system is enabled, `Documents` will be automatically printed (by default in an underlined cyan color) next to the current input string _as you type_. If the typed string refers to a file name, the suggestion will just complete the input string. When it comes to ELN's (like the `5` above), the file name corresponding to this ELN will be printed as follows:
 
 ```sh
 5_ > Documents
 ```
 
-where the underscore is the current cursor position.
+where the underscore represents the current cursor position.
 
 To accept the given suggestion, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd>: the text typed so far will be automatically replaced by the corresponding suggestion.
 
