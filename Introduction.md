@@ -1181,6 +1181,8 @@ This function is only available for graphical environments.
 | <kbd>F10</kbd> | Open the configuration file |
 | <kbd>F11</kbd> | Open the bookmarks file |
 | <kbd>F12</kbd> | Quit |
-| <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> | Accept suggestion |
+| <kbd>Right</kbd>, <kbd>Ctrl-f</kbd><sup>1</sup> | Accept suggestion |
+
+<sup>1</sup> This keybinding is not customizable.
 
 ### Next: [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
