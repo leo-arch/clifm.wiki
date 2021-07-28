@@ -435,7 +435,7 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 | `o myfile.txt application` / `application myfile.txt` | Open _myfile.txt_ with _application_. Add the ampersand character to open it in the background: `myfile.txt application&` or `12 application&` |
 | `bm add mydir` | [Bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) _mydir/_ |
 | `bm` / <kbd>Alt-b</kbd> | Open a bookmarked file or cd into a bookmarked directory |
-| `ws2` / <kbd>Alt-2</kbd> | Switch to [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) 2 |
+| `ws2` / <kbd>Alt-2</kbd> | Switch to the second [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) |
 | `edit` / <kbd>F10</kbd> | View and/or edit the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#files) |
 | `pf set test` | Change to [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) _test_ |
 | `hf on` / <kbd>Alt-.</kbd> | Show hidden files |
