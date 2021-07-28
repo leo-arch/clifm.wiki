@@ -55,12 +55,24 @@ file 3-7
 
 ---
 
-### Completions
+### Completions and suggestions
 For both file names and ELN's **TAB completion** is available. The procedure is as straightforward as well known:
 
 `5` -> <kbd>TAB</kbd> -> `Documents`
 
 `Doc` -> <kbd>TAB</kbd> -> `Documents`
+
+If the **auto-suggestions** system is enabled, `Documents` will be automatically printed (by default in a underlined cyan color) next to the current input string as you type. If the typed string refers to a file name, the suggestion will just complete the input string. When it comes to ELN's (like the `5` above), the file name corresponding to this ELN will be printed as follows:
+
+```sh
+5_ > Documents
+```
+
+where the underscore is the current cursor position.
+
+To accept the given suggestion, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd>: the text typed so far will be automatically replaced by the corresponding suggestion.
+
+For more information about the suggestions system, consult the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page.
 
 ---
 
@@ -389,7 +401,7 @@ bm d
 
 You can also open a bookmark by typing `bm shortcut` or `bm name` (in which latter case TAB completion is available).
 
-A handy use for the bookmarks function, provided the expand-bookmarks option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion.
+A handy use for the bookmarks function, provided the expand-bookmarks option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion and the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) system.
 
 ---
 
