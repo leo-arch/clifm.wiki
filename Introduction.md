@@ -264,6 +264,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--opener=APPLICATION` | Resource opener to use instead of `Lira`, CliFM's built-in opener |
 | | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any other positive value |
 | | `--rl-vi-mode` | Set readline to `vi` editing mode (defaults to `emacs` editing mode) |
+| | `--suggestions` | Enable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
