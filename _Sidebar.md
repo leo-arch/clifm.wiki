@@ -37,7 +37,7 @@
 [Actions](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
 [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
 [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \
-[Expansions and completions](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) \
+[Expansions, completions, and suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
 [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment) \
 [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files)
 
