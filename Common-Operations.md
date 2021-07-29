@@ -98,12 +98,9 @@ For more information about the suggestions system, consult the [suggestions](htt
 
 **NOTES**
 
-<sup>1</sup> Only provided that `/some/deep/directory` has been already visited and is in the jump database. See the [jump](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) section for more information.
-
-<sup>2</sup> Fastback function: Each dot (`.`) after the first two dots means one more directory to go up. Thus, to go up four directories at once enter 5 dots: `.....`
-
-<sup>3</sup> Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) section.
-
+<sup>1</sup> Only provided that `/some/deep/directory` has been already visited and is in the jump database. See the [jump](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) section for more information. \
+<sup>2</sup> Fastback function: Each dot (`.`) after the first two dots means one more directory to go up. Thus, to go up four directories at once enter 5 dots: `.....` \
+<sup>3</sup> Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) section. \
 <sup>4</sup> A directory must be already [pinned](https://github.com/leo-arch/clifm/wiki/Introduction#pin-filedir).
 
 ---
@@ -164,10 +161,8 @@ Only two commands are involved: [t](https://github.com/leo-arch/clifm/wiki/Intro
 | Restore (undelete) some trashed files<sup>3</sup> | `u`
 | Empty the trash can | `t clear` |
 
-**<sup>1<sup>** Trashed files are stored in `${XDG_DATA_HOME:-$HOME/.local/share}/Trash`
-
-**<sup>2<sup>** The user will be presented with a screen to chose files to be removed from the trash can.
-
+**<sup>1<sup>** Trashed files are stored in `${XDG_DATA_HOME:-$HOME/.local/share}/Trash` \
+**<sup>2<sup>** The user will be presented with a screen to chose files to be removed from the trash can. \
 **<sup>3<sup>** The user will be presented with a screen to chose files to be restored to their original location.
 
 **NOTE**: In order to prevent accidental deletions, the remove command ([r](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r)) could be instructed to always trash files instead of simply remove them. To achieve this use the `--trash-as-rm` command line option or the `TrashAsRm` option in the configuration file.
@@ -444,4 +439,4 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 | `icons on` | Want [icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk)? |
 | `q` | I'm tired, quit |
 
-<sup>1</sup> If the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) is enabled, <kbd>TAB</kbd> is not even neccessary. If the typed number is a valid ELN, the corresponding file name will be printed next to the ELN itself. Just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion: the ELN will be automatically replaced by the given suggestion.
+<sup>1</sup> If the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) is enabled, <kbd>TAB</kbd> is not even necessary. If the typed number is a valid ELN, the corresponding file name will be printed next to the ELN itself. Just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion: the ELN will be automatically replaced by the given suggestion.
