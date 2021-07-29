@@ -1132,7 +1132,7 @@ This function is only available for graphical environments.
 | --- | --- |
 | <kbd>Alt-n</kbd> | Create new file or directory |
 | <kbd>Alt-c</kbd> | Clear the current command line buffer |
-| <kbd>Alt-f</kbd> | Toggle list-folders-first on/off | 
+| <kbd>Alt-f-Alt-f</kbd> | Toggle list-folders-first on/off | 
 | <kbd>Ctrl-r</kbd> | Refresh the screen (reprint files in current directory and update prompt) |
 | <kbd>Alt-t</kbd> | Clear program messages |
 | <kbd>Alt-l</kbd> | Toggle long view mode on/off |
@@ -1181,8 +1181,9 @@ This function is only available for graphical environments.
 | <kbd>F10</kbd> | Open the configuration file |
 | <kbd>F11</kbd> | Open the bookmarks file |
 | <kbd>F12</kbd> | Quit |
-| <kbd>Right</kbd>, <kbd>Ctrl-f</kbd><sup>1</sup> | Accept suggestion |
+| <kbd>Right</kbd>, <kbd>Ctrl-f</kbd><sup>1</sup> | Accept the entire suggestion |
+| <kbd>Alt-Right</kbd>, <kbd>Alt-f</kbd><sup>1</sup> | Accept first suggested word |
 
-<sup>1</sup> This keybinding is not customizable.
+<sup>1</sup> These keybindings are not customizable
 
 ### Next: [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
