@@ -1129,7 +1129,7 @@ This function is only available for graphical environments.
 | <kbd>Alt-Right</kbd>, <kbd>Alt-f</kbd> <sup>1</sup> | Accept the first suggested word only |
 | <kbd>Alt-n</kbd> | Create new file or directory |
 | <kbd>Alt-c</kbd> | Clear the current command line buffer |
-| <kbd>Alt-f-Alt-f</kbd> <sup>2</sup> | Toggle list-folders-first on/off | 
+| <kbd>Alt-g</kbd> | Toggle list-folders-first on/off | 
 | <kbd>Ctrl-r</kbd> | Refresh the screen (reprint files in current directory and update prompt) |
 | <kbd>Alt-t</kbd> | Clear program messages |
 | <kbd>Alt-l</kbd> | Toggle long view mode on/off |
@@ -1180,6 +1180,5 @@ This function is only available for graphical environments.
 | <kbd>F12</kbd> | Quit |
 
 <sup>1</sup> These keybindings are not customizable \
-<sup>2</sup> Keep pressed <kbd>Alt</kbd> and then press <kbd>f</kbd> two times
 
 ### Next: [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
