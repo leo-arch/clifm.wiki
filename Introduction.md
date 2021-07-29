@@ -1179,6 +1179,6 @@ This function is only available for graphical environments.
 | <kbd>F11</kbd> | Open the bookmarks file |
 | <kbd>F12</kbd> | Quit |
 
-<sup>1</sup> These keybindings are not customizable \
+<sup>1</sup> These keybindings are not customizable
 
 ### Next: [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
