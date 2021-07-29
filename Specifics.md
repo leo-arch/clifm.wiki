@@ -344,7 +344,7 @@ Of course, combinations of all these features is also possible. Example: `c sel 
 
 ### Auto-suggestions
 
-ClIFM provides a built-in suggestions system (similar to the one provided by the Fish shell). As you type, CliFM will suggest already used commands, internal parameters, file names, visited directories, and programs in your `PATH`.
+`Gemini` is a built-in auto-suggestions system (similar to the one provided by the Fish shell). As you type, `Gemini` will suggest already used commands, internal parameters, file names, visited directories, bookmarks, aliases, and programs in your `PATH`.
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/autosuggestions.png"></p>
 
@@ -352,7 +352,7 @@ The white text before the cursor is what is actually typed so far, while the tex
 
 To accept the suggestion just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> (otherwise, the suggestion is just ignored). The whole line will turn white (or whatever is the color you use for the text typed in the command line) and the cursor will be moved to the end of the line. Then you can press <kbd>Enter</kbd> as usual to execute the suggested command.
 
-When looking for suggestions, the following checks are made:
+When looking for suggestions, `Gemini` will perform and or more of the following checks:
 
 |  | Description | When |
 | --- | --- | --- |
@@ -391,7 +391,7 @@ The order of these checks could be customized via the `SuggestionStrategy` optio
 
 The value taken by `SuggestionStrategy` is a string of six(6) characters containing the above letters. The letters order in this string specifies the order in which the suggestion checks will be performed. For example, to perform all checks in the same order above, the value of the string should be `abcedfhj` (without quotes). Or, if you prefer to run the history check first: `habcefj`. Finally, you can ignore one or more checks using a dash (`-`). So, to ignore the bookmarks and aliases checks, set `SuggestionStrategy` to `h--cefj`. The default value for this option is `ehfjbac`.
 
-**Note**: The check for program names in `PATH` is always executed at last, except when the `ExternalCommands` option (see also `--no-ext` or the `ext` command) is disabled, in which case suggestions for them are simply not displayed.
+**Note**: The check for program names in `PATH` is always executed at last, except when the `ExternalCommands` option (see also the `--no-ext` command line option or the `ext` command) is disabled, in which case suggestions for them are simply not displayed.
 
 #### Suggestions color
 
