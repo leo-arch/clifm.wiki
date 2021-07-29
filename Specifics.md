@@ -81,14 +81,14 @@ The following is the list of options you'll find in the configuration file:
 | `DiskUsage` | _false_ | Print the disk usage of the file system the current directory belongs to |
 | `ExternalCommands` | _true_ | Should CliFM be allowed to run external, shell commands? |
 | `FilesCounter` | _true_ | The amount of files contained by a directory is informed next to the directory name (see the [interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) section). However, this feature might slow things down when, for example, listing files on a remote server. The files counter can be disabled here, via the `--no-files-counter` option, or using the [fc](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status) command while in the program itself |
-| `Filter` | | Use a regular expression to [filter file names](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files. Do not quote the regular expression |
+| `Filter` | No filter | Use a regular expression to [filter file names](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files. Do not quote the regular expression |
 | `LightMode` | _false_ | Enable the light mode to get some extra performance. See the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section for details |
-| `ListFoldersFirst` | _true_ | |
+| `ListFoldersFirst` | _true_ | Whether to list directories first or not |
 | `LongViewMode` | _false_ | List files properties next to file names instead of just file names |
 | `LogCmds` | _false_ | Keep a record of both external commands and internal commands able to modify the files system (e.g. `r`, `c`, `m`, and so on) |
-| `MaxDirhist` | _100_ | |
-| `MaxHistory` | _1000_ | |
-| `MaxLog` | _500_ | |
+| `MaxDirhist` | _100_ | Maximum amount of visited directories to remember |
+| `MaxHistory` | _1000_ | Maximum amount of commands to remember |
+| `MaxLog` | _500_ | Maximum amount of logs to keep |
 | `MaxPrintSelfiles` | _0_ | See description for `PrintSelfiles` below | 
 | `mvCmd` | _0_ | Set the default move command. Available options are: `0 = mv`, and `1 = advmv`. 1 adds a progress bar to `mv` |
 | `MaxJumpTotalRank` | _100000_ | When the sum of all ranks in the jump database reaches `MaxJumpTotalRank`, all ranks will be reduced 10%, and those falling below `MinJumpRank` will be deleted (exception made of directories in workspaces, bookmarked and pinned directories) |
@@ -106,14 +106,14 @@ The following is the list of options you'll find in the configuration file:
 | `Sort` | _1_ | Choose [sorting method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev). Only numbers are allowed |
 | `SortReverse` | _false_ | By default, CliFM sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [st](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) command) | 
 | `SplashScreen` | _false_ | Print CliFM's logo screen at startup |
-| `StartingPath` | | Specify CliFM starting path. If not specified, `StartingPath` defaults to the current working directory |
+| `StartingPath` | Current working directory | Specify CliFM's starting path |
 | `SuggestFiletypeColor` | _false_ | It set to true, suggest file names using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SuggestionStrategy` | _ehfjbac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
-| `SystemShell` | | Set the shell to be used when running external commands. Defaults to the user's shell as specified in `/etc/passwd` |
+| `SystemShell` | User's shell as specified in `/etc/passwd` | Set the shell to be used when running external commands |
 | `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new CliFM instance (with the `x` command), this option specifies the command to be used to launch a terminal emulator to run CliFM on it |
 | `Tips` | _true_ | Print a usage tip at startup |
 | `TrashAsRm` | _false_ | If set to _true_, the `r` command executes `trash` instead of the `rm` shell command to prevent accidental deletions |
-| `Unicode` | _true_ | |
+| `Unicode` | _true_ | Whether to be Unicode aware or not. If using a 100% ASCII setup (e.g. English), you can turn this off |
 | `WelcomeMessage` | _true_ | Print a welcome message at program startup |
 
 **<sup>1</sup>** List of file type indicators:
