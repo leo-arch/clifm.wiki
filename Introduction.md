@@ -286,10 +286,8 @@ If not specified, the first workspace will be used. To start in a different work
 
 For more information about each command see the [detailed description](https://github.com/leo-arch/clifm/wiki/Introduction#commands-detailed-description).
 
-**NOTE**: TAB completion and auto-suggestions are available for long commands.
-
-**NOTE 2**: Arguments enclosed in square brackets (`[]`) are optional.
-
+**NOTE**: TAB completion and auto-suggestions are available for long commands. \
+**NOTE 2**: Arguments enclosed in square brackets (`[]`) are optional. \
 **NOTE 3**: When running commands via `sudo` (or `doas`) no CliFM (internal) command will work, for the simple reason that `sudo` (or `doas`) doesn't know anything about these comamnds: they only know about command in `PATH`. However, you can always run CliFM as root (e.g. `sudo clifm`) or run a new instance of the program via the [X](https://github.com/leo-arch/clifm/wiki/Introduction/#x-x-dir) (note the uppercase) command.
 
 | Short format | Long format |Options | Short description |
@@ -479,10 +477,8 @@ However, a neat usage for the alias function is not so much to bind short keys t
 
 To create multiple aliases for files at once, this is the recommended procedure:
 
-1) Select all files you want to alias with the `sel` function: `s file1 file2 file3 ...`.
-
-2) Export the selected files into a temporary file running `exp sel`;
-
+1) Select all files you want to alias with the `sel` function: `s file1 file2 file3 ...`. \
+2) Export the selected files into a temporary file running `exp sel`; \
 3) Edit this file to contain only valid alias lines:
 
 ```
@@ -491,7 +487,7 @@ alias b1='file2'
 alias c1='file3'
 ```
 
-NOTE: Make sure alias names do not conflict with other commands, either internal or external. To bypass the conflicts check, performed automatically by the `alias import` command, you can just edit the aliases file manually.
+**NOTE**: Make sure alias names do not conflict with other commands, either internal or external. To bypass the conflicts check, performed automatically by the `alias import` command, you can just edit the aliases file manually.
 
 4) Finally, import this file with the alias function: `alias import tmp_file`. Now, you can access any of these files by entering just a few characters: a1, b1, and c1.
 
@@ -518,7 +514,7 @@ CliFM keeps a record of all visited directories. You can see this list by typing
 :) > /proc $
 ```
 
-NOTE: The line printed in green indicates the current position of the back function in the directory history list.
+**NOTE**: The line printed in green indicates the current position of the back function in the directory history list.
 
 Finally, you can also clear this history list by typing `b clear`.
 
@@ -845,8 +841,7 @@ The `net` command manages connections to remote file systems via a simple samba-
 | `AutoMount` | Boolean | `AutoMount=true` | If true, mount this remote at startup |
 | `AutoUnmount` | Boolean | `AutoUnmount=false` | If true, unmount this remote at exit |
 
-_<sup>1</sup>_ `%m` is used as a placeholder for `Mountpoint`. `%m` will be replaced by the value of `Mountpoint`.
-
+_<sup>1</sup>_ `%m` is used as a placeholder for `Mountpoint`. `%m` will be replaced by the value of `Mountpoint`. \
 _<sup>2</sup>_ If running CliFM as a normal, unprivileged user, you will probably need to run the mount and unmount commands as root. 
 
 **2. The command syntax**
@@ -1130,9 +1125,11 @@ This function is only available for graphical environments.
 
 | Keyboard shortcut | Action |
 | --- | --- |
+| <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> <sup>1</sup> | Accept the entire suggestion |
+| <kbd>Alt-Right</kbd>, <kbd>Alt-f</kbd> <sup>1</sup> | Accept the first suggested word only |
 | <kbd>Alt-n</kbd> | Create new file or directory |
 | <kbd>Alt-c</kbd> | Clear the current command line buffer |
-| <kbd>Alt-f-Alt-f</kbd> | Toggle list-folders-first on/off | 
+| <kbd>Alt-f-Alt-f</kbd> <sup>2</sup> | Toggle list-folders-first on/off | 
 | <kbd>Ctrl-r</kbd> | Refresh the screen (reprint files in current directory and update prompt) |
 | <kbd>Alt-t</kbd> | Clear program messages |
 | <kbd>Alt-l</kbd> | Toggle long view mode on/off |
@@ -1181,9 +1178,8 @@ This function is only available for graphical environments.
 | <kbd>F10</kbd> | Open the configuration file |
 | <kbd>F11</kbd> | Open the bookmarks file |
 | <kbd>F12</kbd> | Quit |
-| <kbd>Right</kbd>, <kbd>Ctrl-f</kbd><sup>1</sup> | Accept the entire suggestion |
-| <kbd>Alt-Right</kbd>, <kbd>Alt-f</kbd><sup>1</sup> | Accept first suggested word |
 
-<sup>1</sup> These keybindings are not customizable
+<sup>1</sup> These keybindings are not customizable \
+<sup>2</sup> Keep pressed <kbd>Alt</kbd> and then press <kbd>f</kbd> two times
 
 ### Next: [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
