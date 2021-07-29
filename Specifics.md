@@ -107,8 +107,8 @@ The following is the list of options you'll find in the configuration file:
 | `SortReverse` | _false_ | By default, CliFM sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [st](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) command) | 
 | `SplashScreen` | _false_ | Print CliFM's logo screen at startup |
 | `StartingPath` | | Specify CliFM starting path. If not specified, `StartingPath` defaults to the current working directory |
-| `SuggestFiletypeColor` | It set to true, suggest file names using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
-| `SuggestionStrategy` | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
+| `SuggestFiletypeColor` | _false_ | It set to true, suggest file names using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
+| `SuggestionStrategy` | _ehfjbac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SystemShell` | | Set the shell to be used when running external commands. Defaults to the user's shell as specified in `/etc/passwd` |
 | `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new CliFM instance (with the `x` command), this option specifies the command to be used to launch a terminal emulator to run CliFM on it |
 | `Tips` | _true_ | Print a usage tip at startup |
@@ -347,7 +347,7 @@ Of course, combinations of all these features is also possible. Example: `c sel 
 
 ### Auto-suggestions
 
-`Gemini` is a built-in auto-suggestions system (similar to the one provided by the Fish shell). As you type, `Gemini` will suggest already used commands, internal parameters, file names, visited directories, bookmarks, aliases, and programs in your `PATH`.
+`Gemini` is a built-in auto-suggestions system (similar to the one provided by the [Fish shell](https://fishshell.com/docs/2.3/index.html#autosuggestions)). As you type, `Gemini` will suggest already used commands, internal parameters, file names, visited directories, bookmarks, aliases, and programs in your `PATH`.
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/autosuggestions.png"></p>
 
