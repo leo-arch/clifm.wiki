@@ -314,7 +314,7 @@ For more information about each command see the [detailed description](https://g
 | `cs` | `colorschemes` | _[edit] [NAME]_ | List, set or edit color schemes |
 | `d` | `dup` | _SOURCE [DEST]_ | Duplicate file |
 | `ds` | `desel` | _[*, a, all]_ | Deselect one or more selected files |
-| | `edit` | _[gen] [APPLICATION]_ | Edit or generate a new configuration file |
+| | `edit` | _[reset] [APPLICATION]_ | Edit or generate a new configuration file |
 | `exp` | `export` | _[FILE ...]_ | Export _FILE(s)_ to a temporary file |
 | `ext` | | _[on, off, status]_ | Toggle external commands on/off |
 | `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list |
@@ -326,7 +326,7 @@ For more information about each command see the [detailed description](https://g
 | | `history` | _[clear] [-n]_ | List or clear commands history |
 | | `icons` | _[on, off]_ | Toggle icons on/off |
 | `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function |
-| `kb` | `keybinds` | _[edit] [default]_ | Handle keybindings |
+| `kb` | `keybinds` | _[edit] [reset] [readline]_ | Handle keybindings |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off |
 | | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs |
 | `mf` | | _NUM_ | List only up to _NUM_ files (_-1_ to unset) |
@@ -639,9 +639,9 @@ Deselect one or more selected elements. You can also deselect all selected eleme
 
 ---
 
-#### **edit** _[gen] [APPLICATION]_
+#### **edit** _[reset] [APPLICATION]_
 
-Edit the main [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) (<kbd>F10</kbd> key is also available). If an application is specified, it will be used to open the configuration file. Use the 'gen' option to generate a fresh configuration file and make a copy of the old one (named `clifmrc.YYYYMMDD@HH:MM:SS`).
+Edit the main [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) (<kbd>F10</kbd> key is also available). If an application is specified, it will be used to open the configuration file. Use the 'reset' option to generate a fresh configuration file and create a backup copy of the old one (named `clifmrc.YYYYMMDD@HH:MM:SS`).
 
 ---
 
@@ -771,9 +771,9 @@ An alternative way of navigating the jump database is using the [jumper plugin](
 
 ---
 
-#### **kb, keybinds** _[edit] [default]_
+#### **kb, keybinds** _[edit] [reset] [readline]_
 
-With no argument, prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option. Use the `default` option to set the default values.
+With no argument, prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option. If you somehow messed up your keybinds, use the `reset` option to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by CliFM, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
 
 ---
 
