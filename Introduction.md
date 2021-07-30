@@ -1168,6 +1168,7 @@ This function is only available for graphical environments.
 | <kbd>Alt-z</kbd> | Switch to previous sorting method |
 | <kbd>Alt-x</kbd> | Switch to next sorting method |
 | <kbd>Ctrl-x</kbd> | Launch new instance of the program |
+| <kbd>Alt-v</kbd> | Prepend `CLIFM_SUDO_CMD` (if not set `sudo` or `doas`) to the current command line |
 | <kbd>F1</kbd> | Go to the manpage |
 | <kbd>F2</kbd> | List commands |
 | <kbd>F3</kbd> | List keybindings |
