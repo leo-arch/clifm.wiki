@@ -24,6 +24,7 @@ The following variables are read at initialization time:
 | `CLIFM_EXT_COLORS` | Same as above, but for file extensions |
 | `CLIFM_IFACE_COLORS` | Same as above, but for different element of [ClIFM's interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) |
 | `CLIFM_FILTER` | Define a file filter. If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
+| `CLIFM_SUDO_CMD` | Define the authentication program to use. If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD) |
 
 Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Advanced#stealth-mode), CliFM sets the following environment variables:
 
