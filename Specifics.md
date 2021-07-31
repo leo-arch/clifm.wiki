@@ -112,6 +112,7 @@ The following is the list of options you'll find in the configuration file:
 | `Pager` | _false_ | Enable `Mas`, the files list pager |
 | `PrintSelfiles` | _false_ | If set to _true_, always print the list of selected files. Since this list could become quite extensive, you can limit the number of printed entries using the `MaxPrintSelfiles` option (`-1 = no limit`, `0 = auto` (never print more than half terminal height), or any custom value) |
 | `Prompt` | `"\[\e[0;37m\][\[\e[0;36m\]\S\[\e[0;37m\]]\l \A \u:\H \[\e[00;36m\]\w\n\[\e[0;37m\]\z\[\e[0;34m\] \$\[\e[0m\] "` | For details see the [prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) section |
+| `PromptStyle` | _default_ | If set to `default`, CliFM state information such as selected and trashed files, system messages, user ID, and stealth mode, are automatically printed to the left of the prompt. If set to `custom`, by contrast, this information is stored in [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) to let the prompt string itself handle it. Setting this option to `custom` is mostly useful to build highly customized prompts |
 | `RestoreLastPath` | _false_ | If set to _true_, start CliFM in the last visited directory (and in the last used workspace). This option overrides `StartingPath` |
 | `RlEditMode` | _1_ | Set readline editing mode: 0 for `vi` and 1 for `emacs` |
 | `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
