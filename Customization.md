@@ -55,7 +55,7 @@ which once decoded should be something like this:
 A more "classic" prompt could be construed as follows:
 
 ```
-\u@\U \w> 
+\u@\h \w> 
 ```
 
 or, using now command substitution:
