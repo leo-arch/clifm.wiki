@@ -44,8 +44,8 @@ If `PromptStyle` is set to `custom` (see the configuration file), the following 
 | `CLIFM_STAT_MSG` | Current amount of system messages |
 | `CLIFM_STAT_WS` | Current workspace number |
 | `CLIFM_STAT_EXIT` | Exit code of the last executed command |
-| `CLIFM_STAT_ROOT` | 1 if user is root (UID = 0), 0 otherwise |
-| `CLIFM_STAT_STEALTH` | 1 if running in stealth mode, 0 otherwise |
+| `CLIFM_STAT_ROOT` | `1` if user is root (UID = 0), `0` otherwise |
+| `CLIFM_STAT_STEALTH` | `1` if running in stealth mode, `0` otherwise |
 
 ### Writing to _CLIFM_BUS_
 
