@@ -109,8 +109,9 @@ The following codes are used for different elements of CliFM's interface:
 | Code | Reference |
 | --- | --- |
 | `sh` | Commands history suggestions |
-| `sf` | Files and directories suggestions |
-| `sc` | Command names suggestions |
+| `sf` | ELN's, bookmark names, files and directories suggestions |
+| `sc` | Aliases and command names suggestions |
+| `sx` | Suggestions for CliFM internal commands and parameters |
 | `bm` | Bookmarked directory in the bookmarks screen |
 | `dc` | Files counter color |
 | `df` | Default color |
