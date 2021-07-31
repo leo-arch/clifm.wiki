@@ -198,17 +198,25 @@ Whereas this plugin provides basic Git integration, it could be easily modified 
 ## Icons :smirk:
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons_rounded.png"></p>
 
-Though CliFM natively supports the use of icons, it is not enabled by default. However, enabling icons is just two steps away: 
+Though CliFM natively supports the use of icons, it is not enabled by default. However, enabling icons is just a few steps away. Both `icons-in-terminal` and `Nerdfont` are supported.
 
-1) Since the icons feature depends on the the [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) project, you need to install it first following the [official instructions](https://github.com/sebastiencs/icons-in-terminal#installation).
+**1)** Get your icons set
 
-2) Run CliFM with the `--icons` command line option, or, once in the program itself, just enter `icons on`.
+1.a) For `icons-in-terminal`, install [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) following the [official instructions](https://github.com/sebastiencs/icons-in-terminal#installation).
 
+1.b) If you prefer to use `Nerdfonts`:
+
+* [Download some patched Nerdfont](https://www.nerdfonts.com/)
+* Install it, normally copying the font file to ~/.fonts, and then running `fc-cache -fvr --really-force ~/.fonts`. Restart your terminal emulator.
+* Change your terminal emulator's font to the patched Nerdfont. Some GUI menu should do the trick. If no GUI is available, you need to rely on the `.Xresources` file.
+* Clone this repository and recompile CliFM passing the `-D_NERD` option to the compiler. Consult the [compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) page for more information.
+
+**2)** Once the icons are set, just run CliFM with the `--icons` command line option, or, once in the program itself, just enter `icons on`. \
 That's it.
 
 **NOTE**: Icons might not work for all terminal emulators. For compatibility issues consult the icons-in-terminal [Github repository](https://github.com/sebastiencs/icons-in-terminal).
 
-**NOTE 2**: For the time being there is no option to customize icons. However, if you feel adventurous, you can edit the source code and [recompile the program](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation). Icons are defined in the [icons.h](https://github.com/leo-arch/clifm/blob/master/src/icons.h) header file in the form of constants taken from the [icons-in-terminal.h](https://github.com/leo-arch/clifm/blob/master/src/icons-in-terminal.h) header file (provided by the [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) project).
+**NOTE 2**: For the time being there is no option to customize icons. However, if you feel adventurous, you can edit the source code and [recompile the program](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation). Icons are defined in the [icons.h](https://github.com/leo-arch/clifm/blob/master/src/icons.h) header file in the form of constants taken from [icons-in-terminal.h](https://github.com/leo-arch/clifm/blob/master/src/icons-in-terminal.h) (provided by the [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) project), and [icons-nerdfont.h](https://github.com/leo-arch/clifm/blob/master/src/icons-nerdfont.h). Changing icons is as simple as replacing the Unicode value (ex: \u1234) for each icon to be changed. 
 
 ---
 
