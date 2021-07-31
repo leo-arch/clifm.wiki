@@ -35,6 +35,18 @@ Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Adv
 | `CLIFM_SELFILE` | The path to the current selection file |
 | `CLIFM_BUS` | This variable contains the path of a pipe by means of which plugins can talk to CliFM. Just write to the pipe and CliFM will hear and handle the message immediately after the plugin's execution. If the message is a path, CliFM will run the open function, changing the current directory to the new path, if a directory, or opening it with the resource opener, if a file. Otherwise, if the message is not a path, it will be taken and executed as a command. |
 
+If `PromptStyle` is set to `custom` (see the configuration file), the following environment variables are set to the corresponding value, allowing the prompt string itself to handle this information:
+
+| Variable name | Description |
+| --- | --- |
+| `CLIFM_STAT_SEL` | Current amount of selected files |
+| `CLIFM_STAT_TRASH` | Current amount of trashed files |
+| `CLIFM_STAT_MSG` | Current amount of system messages |
+| `CLIFM_STAT_WS` | Current workspace number |
+| `CLIFM_STAT_EXIT` | Exit code of the last executed command |
+| `CLIFM_STAT_ROOT` | 1 if user is root (UID = 0), 0 otherwise |
+| `CLIFM_STAT_STEALTH` | 1 if running in stealth mode, 0 otherwise |
+
 ### Writing to _CLIFM_BUS_
 
 ```sh
