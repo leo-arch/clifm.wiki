@@ -100,7 +100,7 @@ _Arctic particles_: \
 _Fireplace_: \
 ![fireplace](https://github.com/leo-arch/clifm/blob/master/images/prompts/fireplace.png)
 
-_Spot_: \
+_Stain_: \
 ![spot](https://github.com/leo-arch/clifm/blob/master/images/prompts/spot.png)
 
 _Green beret_: \
