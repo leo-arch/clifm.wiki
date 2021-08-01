@@ -114,9 +114,21 @@ The code for each of these prompts can be found in the [prompts file](https://gi
 a) Install a patched [Nerdfont](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk). \
 b) Copy the corresponding prompt line to your configuration file.
 
+**Note**: Make sure to set `PromptStyle` in the configuration file to `custom`. In this way, prompt notifications (see below) won't be displayed: the corresponding information will be rather written to [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) to let the prompt line handle them itself (for example, via command substitution and shell commands and/or scripts).
+
 ### Prompt notifications
 
-A bold red 'R' at the left of the prompt reminds the user that the program is running as root. A bold green asterisk indicates that there are elements in the Selection Box. In the same way, a yellow 'T' means that there are currently files in the trash can, just as a bold blue 'S' means that the program is running in stealth mode. Finally, CliFM makes use of three kind of messages: errors (a red 'E' at the left of the prompt), warnings (a yellow 'W'), and simple notices (a green 'N').
+By default, CliFM prints a few notification marks at the left of the prompt:
+
+| Mark | Default Color | Description |
+| --- | --- | --- |
+| `R` | red | CliFM is running as root |
+| `*` | green | There are selected files |
+| `T` | yellow | There are trashed files |
+| `S` | blue | CliFM is running in stealth mode |
+| `E` | red | Error message |
+| `W` | yellow | Warning message |
+| `N` | green | A simple notice |
 
 ---
 
