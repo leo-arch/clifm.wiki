@@ -11,7 +11,7 @@
 
 ## The Prompt
 
-CliFM's prompt is built from the Prompt line in the configuration file following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), string literals, and escape codes can be used to build the prompt line and its colors. This is a list of supported escape codes:
+CliFM's prompt is built from the `Prompt` line in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), string literals, and escape codes can be used to build the prompt line and its colors. This is the list of supported escape codes:
 
 | Escape code | Description |
 | --- | --- |
@@ -63,6 +63,56 @@ or, using now command substitution:
 ```
 $(whoami)@$(hostname) $(pwd)> 
 ```
+
+### Advanced prompt customization
+
+Besides commands substitution, which allows you to include in the prompt any information you like via shell scripts or simple shell commands, the use of Unicode characters allow you to build colorful and modern prompts.
+
+Inserting Unicode characters in the prompt can be made in two ways:
+
+a) Pasting the character itself using a text editor \
+b) Entering the hexadecimal code corresponding to the character. Use `hexdump` as follows to get the appropriate hex code:
+
+```sh
+echo -ne "[paste the char here]" | hexdump -C
+```
+
+The output will be something along these lines:
+
+```sh
+00000000  ef ae 8a                                          |...|
+00000003
+```
+
+In this case, the hex code is: `ef ae 8a`. So, to insert this Unicode character in the prompt, add this code as follows:
+
+```sh
+Prompt="... \xef\xae\x8a ..."
+```
+
+**Note**: Make sure you have installed a font able to display Unicode characters.
+
+A few examples:
+
+_Artic particles_: \
+![artic](https://github.com/leo-arch/clifm/blob/master/images/prompts/artic.png)
+
+_Fireplace_: \
+![fireplace](https://github.com/leo-arch/clifm/blob/master/images/prompts/fireplace.png)
+
+_Spot_: \
+![spot](https://github.com/leo-arch/clifm/blob/master/images/prompts/spot.png)
+
+_Green Beret_: \
+![green-beret](https://github.com/leo-arch/clifm/blob/master/images/prompts/green-beret.png)
+
+_Cold winter_: \
+![cold-winter](https://github.com/leo-arch/clifm/blob/master/images/prompts/cold-winter.png)
+
+The code for each of these prompts can be found in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm). To try some of them: 
+
+a) Install a patched [Nerdfont](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk). \
+b) Copy the corresponding prompt line to your configuration file.
 
 ### Prompt notifications
 
