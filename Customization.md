@@ -94,7 +94,7 @@ Prompt="... \xef\xae\x8a ..."
 
 A few examples:
 
-_Artic particles_: \
+_Arctic particles_: \
 ![artic](https://github.com/leo-arch/clifm/blob/master/images/prompts/artic.png)
 
 _Fireplace_: \
@@ -103,7 +103,7 @@ _Fireplace_: \
 _Spot_: \
 ![spot](https://github.com/leo-arch/clifm/blob/master/images/prompts/spot.png)
 
-_Green Beret_: \
+_Green beret_: \
 ![green-beret](https://github.com/leo-arch/clifm/blob/master/images/prompts/green-beret.png)
 
 _Cold winter_: \
