@@ -66,7 +66,7 @@ $(whoami)@$(hostname) $(pwd)>
 
 ### Advanced prompt customization
 
-Besides commands substitution, which allows you to include in the prompt any information you like via shell scripts or simple shell commands, the use of Unicode characters allow you to build colorful and modern prompts.
+Besides commands substitution, which allows you to include in the prompt any information you like via shell scripts or simple shell commands, the use of Unicode characters allows you to build colorful and modern prompts.
 
 Inserting Unicode characters in the prompt can be made in two ways:
 
