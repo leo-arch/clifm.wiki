@@ -1042,6 +1042,8 @@ With no argument (or by passing the `ls` option), it prints a list of currently 
 
 The trash directory is `$XDG_DATA_HOME/Trash`, usually `~/.local/share/Trash`. Since this trash system follows the Freedesktop specification, it is able to handle files trashed by different Trash implementations.
 
+For a more detailed explanation see the [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) section.
+
 ---
 
 #### **te** _FILE(s)_
