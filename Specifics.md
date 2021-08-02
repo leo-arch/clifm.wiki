@@ -201,7 +201,7 @@ The [directory jumper database](https://github.com/leo-arch/clifm/wiki/Specifics
 
 ## Kangaroo _Frecency_ Algorithm
 
-The directory jumper function is designed to learn the navigation habits of the user. The information is stored in a [database](#kangaroo-database) used to get the best match for a given string provided by the user. In this sense, _Kangaroo_ is like a quick, smart, and evolved cd function.
+The directory jumper function (invoked by the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)) is designed to learn the navigation habits of the user. The information is stored in a [database](#kangaroo-database) used to get the best match for a given string provided by the user. In this sense, `Kangaroo` is like a quick, smart, and evolved cd function.
 
 The information stored in the database, always per directory, is:
 
