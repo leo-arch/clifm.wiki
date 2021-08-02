@@ -732,6 +732,8 @@ Multiple query strings could be passed to the function. For example, `j et mo` w
 
 Since it is not always obvious or easy to know where exactly a query string will take you, CliFM will print, at the right of the cursor, the path matched by _Kangaroo_. If that is the actually intended path, just press <kbd>Right</kbd> to accept the suggestion. Otherwise, it will be ignored.
 
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/jcmd_suggestion.png"></p>
+
 `j` accepts five modifiers:
 
 | Modifier | Description |
