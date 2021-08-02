@@ -402,32 +402,32 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 
 ## Basic usage examples
 
-**NOTE**: Always try <kbd>TAB</kbd>. `TAB completion` is available for many things
+**NOTE**: Two important tips: **1)** Always try <kbd>TAB</kbd>: `TAB completion` is available for many things; **2)** Pay attention to CliFM's suggestions: whenever a possible completion/expansion is available, `Gemini`, the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), will print it next to the current cursor position: if that is what you want, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion: the text typed so far will be automatically replaced by the given suggestion.
 
 | Command | Description |
 | --- | --- |
 | `n myfile mydir/` | Create a new file named _myfile_ and a new directory named _mydir_ (note the ending slash). Since CliFM is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` or `mkdir dir` (`md` can be used as well) |
 | `md mydir` | Create a new directory named _mydir_ |
+| `n mydir/ && mydir` | Create a directory named _mydir_ and cd into it at once |
 | `/etc` | Change directory to _/etc_ |
-| `5` | Change to a directory in the current directory by ELN (say 5). **TIP**: Press <kbd>TAB</kbd> to make sure 5 is the directory you want.<sup>1</sup> |
+| `5` | Change to a directory in the current directory by ELN (say 5). **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure 5 is the directory you want |
+| `12` | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure 12 is the file you want |
+| `12&` | Open in the background the file whose ELN is 12 |
+| `o myfile.txt application` / `application myfile.txt` | Open _myfile.txt_ with _application_. Add the ampersand character to open it in the background: `myfile.txt application&` or `12 application&` |
 | `j xproj` | [Jump](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) to _~/media/data/docs/work/mike/xproject_. **NOTE**: This depends however on the database ranking. For more accuracy: `j mike xproj` |
 | `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | Go back to the directory you came from. **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go back to the first directory |
-| <kbd>Alt-l</kbd> | Change to detail/long view mode |
+| <kbd>Alt-l</kbd> | Toggle detail/long view mode on/off |
 | `p4` | Print the properties of the file whose ELN is 4 |
 | `chmod 644 4` | Change permissions of the file whose ELN is 4 to `644` |
 | `rf` / `.` | Reprint the list of files in the current directory |
 | `/png` / `/*.png` / `/.*png$` | Search files ending with `.png` in the current directory |
-| `s *.c :my_project/` | [Select](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) all c files in _my-project/_ |
+| `s *.c :my_project/` | [Select](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) all C files in _my-project/_ |
 | `s 1-4 8 19-26` | Select multiple files in the current directory by ELN |
 | `sb` | List selected files |
 | `ds` | Deselect a few files |
-| `n mydir/ && mydir` | Create a directory named _mydir_ and cd into it |
 | `m sel` | Move selected files into the current directory |
 | `r sel` | Remove all selected files |
 | `myfile.txt` | Open _myfile.txt_ (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)) |
-| `12` | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> to make sure 12 is the file you want.<sup>1</sup> |
-| `12&` | Open in the background the file whose ELN is 12 |
-| `o myfile.txt application` / `application myfile.txt` | Open _myfile.txt_ with _application_. Add the ampersand character to open it in the background: `myfile.txt application&` or `12 application&` |
 | `bm add mydir` | [Bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) _mydir/_ |
 | `bm` / <kbd>Alt-b</kbd> | Open a bookmarked file or cd into a bookmarked directory |
 | `ws2` / <kbd>Alt-2</kbd> | Switch to the second [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) |
@@ -439,4 +439,4 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 | `icons on` | Want [icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk)? |
 | `q` | I'm tired, quit |
 
-<sup>1</sup> If the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) is enabled, <kbd>TAB</kbd> is not even necessary. If the typed number is a valid ELN, the corresponding file name will be printed next to the ELN itself. Just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion: the ELN will be automatically replaced by the given suggestion.
+For more advanced use cases see the [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced#advanced-tricks) page.
