@@ -583,7 +583,7 @@ to relink the symbolic link corresponding to the ELN 12.
 
 ---
 
-* **cc, colors**
+#### **cc, colors**
 
 Print the color codes list currently used for files listing.
 
@@ -724,7 +724,7 @@ Toggle icons on/off
 
 #### **j, jc, jl, jp** _[STR ...]_, **jo** _[NUM]_, **je**
 
-`j` is the fastest way of using `Kangaroo`, a directory jumper function to quickly navigate through the jump database (i.e. a database of visited directories).
+`j` is the fastest way of using `Kangaroo`, a directory jumper function to quickly navigate through the jump database (_i.e._ a database of visited directories).
 
 With no argument, `j` just lists the entries in the jump database, printing the order number of the corresponding entry, the number of visits, the days since the first visit, the rank value, and the directory name itself (an asterisk next to the rank value means that the corresponding directory is bookmarked, the current working directory in some workspace or pinned). Otherwise, it searches for _STR_ in the database and cd into the best ranked matching entry. Example: `j D` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. For a more detailed description of the matching algorithm see the [Kangaroo frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) section.
 
@@ -1038,7 +1038,7 @@ By default, files are sorted from less to more (ex: from 'a' to 'z' if using the
 
 #### **t, tr, trash** _[ELN/FILE ... n] [ls, list] [clear] [del, rm]_
 
-With no argument (or by passing the `ls` option), it prints a list of currently trashed files. The `clear` option removes all files from the trash can, while the `del` option lists trashed files allowing you to remove one or more of them.
+With no argument (or by passing the `ls` option), it prints a list of currently trashed files. The `clear` option removes all files from the trash can, while the `del` option lists trashed files allowing you to remove one or more of them. To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/_edit#u-undel-untrash--a-all).
 
 The trash directory is `$XDG_DATA_HOME/Trash`, usually `~/.local/share/Trash`. Since this trash system follows the Freedesktop specification, it is able to handle files trashed by different Trash implementations.
 
