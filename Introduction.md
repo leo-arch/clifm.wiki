@@ -724,13 +724,21 @@ Toggle icons on/off
 
 #### **j, jc, jl, jp** _[STR ...]_, **jo** _[NUM]_, **je**
 
-`j` is the fastest way of using `Kangaroo`, a directory jumper function to quickly navigate through the jump database (_i.e._ a database of visited directories).
+`j` is the fastest way of using `Kangaroo`, a directory jumper function to quickly navigate through the jump database (_i.e._ a database of visited directories). 
 
-With no argument, `j` just lists the entries in the jump database, printing the order number of the corresponding entry, the number of visits, the days since the first visit, the rank value, and the directory name itself (an asterisk next to the rank value means that the corresponding directory is bookmarked, the current working directory in some workspace or pinned). Otherwise, it searches for _STR_ in the database and cd into the best ranked matching entry. Example: `j D` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. For a more detailed description of the matching algorithm see the [Kangaroo frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) section.
+Basic usage of the `j` command:
 
-Multiple query strings could be passed to the function. For example, `j et mo` will first check for `et` in the jump database and then will further filter the search using the second parameter: `mo`. It will most probably take you (again, provided the directory has been already visited and is the best ranked match) to `/etc/modprobe.d` directory. Bear in mind that if _STR_ is an actual directory, jump will just cd into it without performing any query.
+| Command | Example | Description |
+| --- | --- | --- |
+| `j` | `j` | List the entries in the jump database, printing the order number of the corresponding entry, the number of visits, the days since the first visit, the hours since the last visit, the rank value, and the directory name itself. An asterisk next to the rank value means that the corresponding directory is bookmarked, the current working directory in some workspace or pinned |
+| `j STR` | `j d` | Search for _STR_ in the database and cd into the best ranked matching entry. `j d` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. For a more detailed description of the matching algorithm see the [Kangaroo frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) section. Bear in mind that if _STR_ is an actual directory, `Kangaroo` will just cd into it without performing any query |
+| `j STR STR` | `j et mo` | Multiple query strings could be passed to the function. `j et mo` will first check for `et` in the jump database and then will further filter the search using the second parameter: `mo`. It will most probably take you (again, provided the directory has been already visited and is the best ranked match) to `/etc/modprobe.d` directory |
+| `j STR/` | `j src/` | Search for an entry in the database whose _last_ path segment contains `STR`. Let's suppose we have two entries matching `src` in the database: `/media/src/images` and `/home/user/Downloads/clifm/src`. If the first entry is better ranked than the second, `j src` will match this first entry. However, if what we really want is the second entry, appending a slash to the query string instructs `Kangaroo` to only match entries having `src` in the _last_ path segment, here `/home/user/Downloads/clifm/src` |
+| `j STR\` | `j src\`<sup>1</sup> | Search for an entry in the database whose _first_ path segment contains `STR` | 
 
-Since it is not always obvious or easy to know where exactly a query string will take you, CliFM will print, at the right of the cursor, the path matched by `Kangaroo`. If that is the actually intended path, just press <kbd>Right</kbd> to accept the suggestion. Otherwise, it will be ignored.
+<sup>1</sup> Both the slash and te backslash could be used together in one command. For example, `j a\ b/` tell `Kangaroo` to search for an entry whose first path segment contains `a` and whose last segment contains `b`.
+
+**NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, CliFM will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion. Otherwise, it will be ignored.
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/jcmd_suggestion.png"></p>
 
@@ -765,7 +773,7 @@ Finally, `jl` just prints the matches for the given query string(s), but without
 
 To reset or modify the jump database as you wish, simply open the jump file using the `je` command, edit whatever needs to be edited, save changes, and close the editor.
 
-An alternative way of navigating the jump database is using the [jumper plugin](https://github.com/leo-arch/clifm/blob/master/plugins/jumper.sh) (located in the plugins directory and bound by default to the `++` action name), which uses `FZF` to enable fuzzy searches. Just enter `++` to perform a fuzzy search over the jump database.
+**NOTE**: An alternative way of navigating the jump database is using the [jumper plugin](https://github.com/leo-arch/clifm/blob/master/plugins/jumper.sh) (located in the plugins directory and bound by default to the `++` action name), which uses `FZF` to enable fuzzy searches. Just enter `++` to perform a fuzzy search over the jump database.
 
 ---
 
