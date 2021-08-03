@@ -284,90 +284,90 @@ If not specified, the first workspace will be used. To start in a different work
 
 ## Commands: Short summary
 
-For more information about each command see the [detailed description](https://github.com/leo-arch/clifm/wiki/Introduction#commands-detailed-description).
+For more information about each command see the [detailed description](https://github.com/leo-arch/clifm/wiki/Introduction#commands-detailed-description). You could also take a look at these few [basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples).
 
 **NOTE**: TAB completion and auto-suggestions are available for long commands. \
 **NOTE 2**: Arguments enclosed in square brackets (`[]`) are optional. \
-**NOTE 3**: When running commands via `sudo` (or `doas`) no CliFM (internal) command will work, for the simple reason that `sudo` (or `doas`) doesn't know anything about these comamnds: they only know about command in `PATH`. However, you can always run CliFM as root (e.g. `sudo clifm`) or run a new instance of the program via the [X](https://github.com/leo-arch/clifm/wiki/Introduction/#x-x-dir) (note the uppercase) command.
+**NOTE 3**: When running commands via `sudo` (or `doas`) no CliFM (internal) command will work, for the simple reason that `sudo` (or `doas`) doesn't know anything about these commands: they only know about command in `PATH`. However, you can always run CliFM as root (e.g. `sudo clifm`) or run a new instance of the program via the [X](https://github.com/leo-arch/clifm/wiki/Introduction/#x-x-dir) (note the uppercase) command.
 
-| Short format | Long format |Options | Short description |
-| --- | --- | --- | --- | 
-| | | _FILE/DIR_ | Open _FILE_ or change to _DIR_. Auto-open (`ao`) and autocd (`acd`) must be set to on (default) |
-| `/` | | _PATTERN [-filetype] [-x] [DIR]_ | Search function. Ex: `/*.png` |
-| `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell |
-| `ac`, `ad` | | _ELN/FILE ... n_ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files |
-| `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off |
-| | `actions` | _[edit]_ | List actions or edit the actions file |
-| | `alias` | _[import FILE]_ | List aliases or import them from FILE |
-| `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off |
-| `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previous directory in the directory history list |
-| `bl` | | _ELN/FILE ... n_ | Create symbolic links (in the current directory) for each specified file |
-| `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_ | Manage bookmarks |
-| `br` |  `bulk` | _ELN/FILE ... n_ | Bulk rename files |
-|  `c`, `l`, `m`, `md`, `r` | | | Copy, create a symlink, move/rename, and delete files respectively |
-| `cc` | `colors` | | Print the list of currently used color codes |
-| `cd` | | _[ELN/DIR]_ | Change directory to _DIR_ |
-| `cl` | `columns` | _[on, off]_ | Toggle columns on/off |
-| `cmd` | `commands` | | Jump to the COMMANDS section in the manpage |
-| `cs` | `colorschemes` | _[edit] [NAME]_ | List, set or edit color schemes |
-| `d` | `dup` | _SOURCE [DEST]_ | Duplicate file |
-| `ds` | `desel` | _[*, a, all]_ | Deselect one or more selected files |
-| | `edit` | _[reset] [APPLICATION]_ | Edit or generate a new configuration file |
-| `exp` | `export` | _[FILE ...]_ | Export _FILE(s)_ to a temporary file |
-| `ext` | | _[on, off, status]_ | Toggle external commands on/off |
-| `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list |
-| `fc` | `filescounter` | _[on, off, status]_ | Toggle the files counter on/off |
-| `ff` |  `folders-first` | _[on, off, status]_ | Toggle list folders first on/off |
-| `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman |
-| `ft` | `filter` | _[unset] [REGEX]_ | Unset or set files filter to _REGEX_ |
-| `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off |
-| | `history` | _[clear] [-n]_ | List or clear commands history |
+| Short format | Long format | Options | Short description | Example |
+| --- | --- | --- | --- | --- |
+| | | _FILE/DIR_ | Open _FILE_ or change to _DIR_. Auto-open (`ao`) and autocd (`acd`) must be set to on (default) | `/media` or `12` (provided `12` is a valid ELN) |
+| `/` | | _PATTERN [-filetype] [-x] [DIR]_ | Search for files | `/*.png` |
+| `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell | `;chmod 644 45` (change permissions of the file whose ELN is 45) |
+| `ac`, `ad` | | _ELN/FILE ... n_ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files) or `ad myfile.tar.gz` (decompress/dearchive this file)  |
+| `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | |
+| | `actions` | _[edit]_ | List actions or edit the actions file | |
+| | `alias` | _[import FILE]_ | List aliases or import them from FILE | |
+| `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | |
+| `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previous directory in the directory history list | |
+| `bl` | | _ELN/FILE ... n_ | Create symbolic links (in the current directory) for each specified file | `bl file dir` | 
+| `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_ | Manage bookmarks | `bm mybookmark` (<kbd>Alt-b</kbd> is also available) |
+| `br` | `bulk` | _ELN/FILE ... n_ | Bulk rename files | `br sel` |
+|  `c`, `l`, `m`, `md`, `r` | | | Copy, create a symlink, move/rename, and delete files respectively | `m 34 2` (move the file whose ELN is `34` to the directory whose ELN is `2`)
+| `cc` | `colors` | | Print the list of currently used color codes | |
+| `cd` | | _[ELN/DIR]_ | Change directory to _DIR_ | `cd 2` or `cd mydir` | 
+| `cl` | `columns` | _[on, off]_ | Toggle columns on/off | |
+| `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | |
+| `cs` | `colorschemes` | _[edit] [NAME]_ | List, set or edit color schemes | `cs green-256` (change to color scheme named `green-256`)
+| `d` | `dup` | _SOURCE [DEST]_ | Duplicate file | `d file1 file1.bk` | 
+| `ds` | `desel` | _[*, a, all]_ | Deselect one or more selected files | `ds *` (<kbd>Alt-d</kbd> is also available) |
+| | `edit` | _[reset] [APPLICATION]_ | Edit or generate a new configuration file | |
+| `exp` | `export` | _[FILE ...]_ | Export _FILE(s)_ to a temporary file | `exp sel` |
+| `ext` | | _[on, off, status]_ | Toggle external commands on/off | |
+| `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | |
+| `fc` | `filescounter` | _[on, off, status]_ | Toggle the files counter on/off | |
+| `ff` |  `folders-first` | _[on, off, status]_ | Toggle list folders first on/off | |
+| `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman | |
+| `ft` | `filter` | _[unset] [REGEX]_ | Unset or set files filter to _REGEX_ | `ft .*\.` (list only hidden files) |
+| `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | |
+| | `history` | _[clear] [-n]_ | List or clear commands history | `history -10` (list last 10 entries) |
 | | `icons` | _[on, off]_ | Toggle icons on/off |
-| `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function |
-| `kb` | `keybinds` | _[edit] [reset] [readline]_ | Handle keybindings |
-| `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off |
-| | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs |
-| `mf` | | _NUM_ | List only up to _NUM_ files (_-1_ to unset) |
-| `mm` | `mime` | _[info ELN/FILENAME] [edit] [import]_ | Handle default applications | 
-| `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint |
-| `msg` | `messages` | _[clear]_ | List or clear program messages |
-| `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories |
-| | `net` | _[NAME] [edit] [m, mount NAME] [u, unmount NAME]_ | Manage remote file systems |
-| `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ |
+| `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`)| 
+| `kb` | `keybinds` | _[edit] [reset] [readline]_ | Handle keybindings | |
+| `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | |
+| | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | |
+| `mf` | | _NUM_ | List only up to _NUM_ files (_-1_ to unset) | `mf 20` |
+| `mm` | `mime` | _[info ELN/FILENAME] [edit] [import]_ | Handle default applications | `mm info 12`, `mm edit` | 
+| `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint | `mp` (<kbd>Alt-m</kbd> is also available) |
+| `msg` | `messages` | _[clear]_ | List or clear program messages | |
+| `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories | `n file` or `n dir/` |
+| | `net` | _[NAME] [edit] [m, mount NAME] [u, unmount NAME]_ | Manage remote file systems | `net mount smb_work` |
+| `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ | `o5` |
 | | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) |
-| `p`, `pr` | `prop` | _FILE ... n_ | Print file properties for _FILE_ |
-| | `path`, `cwd` | | Print the current working directory. |
-| `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles |
-| `pg` | `pager` | _[on, off, status]_ | Toggle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager, on/off |
-| | `pin` | _[FILE/DIR]_ | Pin a file or directory |
-| `q`, `Q`, | `quit`, `exit` | | Gracefully quit CliFM. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality |
-| `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` |
-| `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file |
-| `s` | `sel` | _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_ | Select files |
-| `sb` | `selbox` | | Show the elements currently contained in the Selection Box| 
-| | `shell` | _[SHELL]_ | Print or set default shell for CliFM | 
-| | `splash` | | Show the splash screen |
-| `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ |
-| `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del, rm]_ | Trash files |
-| `te` | | _FILE(s)_ | Toggle executable bit on _FILE(s)_ |
-| | `tips` | |  Print the list of CliFM tips | 
-| `u` | `undel`, `untrash` | _[*, a, all]_ | Undelete/untrash files |
-| `uc` | `unicode` | _[on, off, status]_ | Toggle unicode on/off |
-| | `unpin` | | Unpin pinned directory |
-| `v`, `vv` | `paste` | _sel [DESTINY]_ | Copy or paste (selected) files into _DESTINY_ (current directory if _DESTINY_ is omitted) |
-| `ver` | `version` | | Show CliFM version details |
-| `ws` | | _[NUM, +, -]_ | Switch workspaces |
-| `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) |
+| `p`, `pr` | `prop` | _FILE ... n_ | Print file properties for _FILE_ | `p34` or `p34-36 40` |
+| | `path`, `cwd` | | Print the current working directory. | |
+| `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles | `pf set myprofile` |
+| `pg` | `pager` | _[on, off, status]_ | Toggle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager, on/off | |
+| | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin dir` |
+| `q`, `Q`, | `quit`, `exit` | | Gracefully quit CliFM. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | |
+| `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` | |
+| `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file | |
+| `s` | `sel` | _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` |
+| `sb` | `selbox` | | Show the elements currently contained in the Selection Box| |
+| | `shell` | _[SHELL]_ | Print or set default shell for CliFM | |
+| | `splash` | | Show the splash screen | |
+| `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` |
+| `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del, rm]_ | Trash files | `t34` |
+| `te` | | _FILE(s)_ | Toggle executable bit on _FILE(s)_ | `te45` |
+| | `tips` | |  Print the list of CliFM tips | |
+| `u` | `undel`, `untrash` | _[*, a, all]_ | Undelete/untrash files | `u *` |
+| `uc` | `unicode` | _[on, off, status]_ | Toggle unicode on/off | |
+| | `unpin` | | Unpin pinned directory | |
+| `v`, `vv` | `paste` | _sel [DESTINY]_ | Copy or paste (selected) files into _DESTINY_ (current directory if _DESTINY_ is omitted) | |
+| `ver` | `version` | | Show CliFM version details | |
+| `ws` | | _[NUM, +, -]_ | Switch workspaces | `ws3` |
+| `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) | |
 
 ## Commands: Detailed description
 
 ### Preliminary notes:
 
 #### ELN
-`ELN` stands for `Entry List Number`. For example: in the line "12 openbox" (when listing files), 12 is the ELN corresponding to the file named "openbox". The slash followed by a number (`/xx`) after directories and symbolic links to directories (the files counter) indicates the amount of files contained by the corresponding directory, excluding self and parent directories (`.` and `..` Respectively).
+`ELN` stands for `Entry List Number`. For example: in the line `12 openbox` (when listing files), `12` is the ELN corresponding to the file named `openbox`. The slash followed by a number (`/xx`) after directories and symbolic links to directories (the files counter) indicates the amount of files contained by the corresponding directory, excluding self and parent directories (`.` and `..` respectively).
 
 #### ELN-filename conflict
-In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files and one of them in named "2", then CliFM cannot know in advance if the command refers to the ELN 2 or to the file named "2". In we want the ELN, we just write the ELN number, for example: `s 2`. But if we want the file name, we need to escape the file name using the backlash character: `s \2`.
+In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files, and one of them in named `2`, then CliFM cannot know in advance if the command refers to the ELN `2` or to the file named `2`. In we want the ELN, we just write the ELN number, for example: `s2`. But if we want the file name, we need to escape the file name using the backlash character: `s \2`.
 
 #### Fused parameters
 CliFM supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion and auto-suggestions for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a CliFM command, escape the file name to prevent the split; for example: `s \o12`.
@@ -417,15 +417,15 @@ The quick search function also supports invert search: prepend the exclamation m
 ```
 !.*s$ -d /etc
 ```
-will match all directories in /etc NOT ending with 's', just as `!D*` will match all files in the current directory NOT starting with 'D'.
+will match all directories in `/etc` NOT ending with `s`, just as `!D*` will match all files in the current directory NOT starting with `D`.
 
-To perform a recursive search use the `-x` parameter, and, optionally, a search path (_DIR_). The search will be performed using find as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory. Otherwise, the search starts in _DIR_.
+To perform a recursive search use the `-x` parameter, and, optionally, a search path (_DIR_). The search will be performed using **find**(1) as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory. Otherwise, the search starts in _DIR_.
 
 ---
 
 #### **;**_[CMD]_, **:**_[CMD]_
 
-If no _CMD_, but just `;` or `:`, run the default shell (see below the `shell` command) in the current working directory. If _CMD_ is specified, skip all CliFM expansions and run the input string (_CMD_) as is via the default system shell.
+If no _CMD_, but just `;` or `:`, run the default shell (see below the `shell` command) in the current working directory. If _CMD_ is specified, skip all CliFM expansions and run the input string (_CMD_) as is via the default system shell. For example, `;ls 2` will not expand `2` to the filename whose ELN is `2`, but will pass the entire string to the system shell, say Bash as follows: `sh -c 'ls 2'`.
 
 ---
 
@@ -433,9 +433,9 @@ If no _CMD_, but just `;` or `:`, run the default shell (see below the `shell` c
 
 Archive/compress and dearchive/decompress one or multiple files and/or directories. The archiver function brings two modes: `ac`, to generate archives or compressed files, and `ad`, to decompress or dearchive files, either just listing, extracting, recompressing, or mounting their content. In this latter case, the mountpoint used automatically is `$HOME/.config/clifm/PROFILE/mounts/ARCHIVE_NAME`.
 
-The function accepts single and multiple file names, wildcards, ELN ranges, and the `sel` keyword. For example: `ac sel`, `ac 4-25 myfile`, or `ad *.tar.gz`. Multiple archive/compression formats are supported, including Zstandard. When it comes to ISO 9660 files only single files are supported.
+The function accepts single and multiple file names, wildcards, ELN ranges, and the `sel` keyword. For example: `ac sel`, `ac 4-25 myfile`, or `ad *.tar.gz`. Multiple archive/compression formats are supported, including `Zstandard`. When it comes to `ISO 9660` files only single files are supported.
 
-The archive mount function for non ISO files depends on `archivemount`, while the remaining functions depend on `atool` and other third-party utilities for archive formats support, for example, p7zip. p7zip is also used to manage most decompressing options for ISO 9660 files, except for `mount`, in which case **mount**(8) is used. Creation of ISO files is done via **genisoimage**(1). For more information consult **atool**(1), **archivemount**(1), **zstd**(1), and **7z**(1).
+The archive mount function for non ISO files depends on `archivemount`, while the remaining functions depend on `atool` and other third-party utilities for archive formats support, for example, `p7zip`. `p7zip` is also used to manage most decompressing options for `ISO 9660` files, except for `mount`, in which case **mount**(8) is used. Creation of ISO files is done via **genisoimage**(1). For more information consult **atool**(1), **archivemount**(1), **zstd**(1), and **7z**(1).
 
 ---
 
@@ -469,11 +469,11 @@ The [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) provided 
 
 #### **alias** _[import FILE]_
 
-With no argument, it prints the list of available aliases, if any. To write a new alias simply enter `edit` to open the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
+With no argument, it prints the list of available aliases, if any. To write a new alias simply enter `edit` (or press <kbd>F10</kbd>) to open the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
 
-To import aliases from a file, provided it contains aliases in the specified form, use the 'import' option. Aliases conflicting with some of the internal commands won't be imported.
+To import aliases from a file, provided it contains aliases in the specified form, use the `import` option. Aliases conflicting with some of the internal commands won't be imported.
 
-However, a neat usage for the alias function is not so much to bind short keys to commands, but to files and directories visited regularly. In this way, it is possible to bind as many files or directories, no matter how deep they are in the filesystem, to very short strings, even single characters. For example, `alias w='/some/file/deep/in/the/filesystem'`. Now, no matter where we are, we can just enter `w`, provided autocd and/or auto-open function are enabled, to access the file or directory we want. Theoretically at least, this procedure could be repeated until the system memory is exhausted.
+However, a neat usage for the alias function is not so much to bind short keys to commands, but to files and directories visited regularly. In this way, it is possible to bind as many files or directories, no matter how deep they are in the filesystem, to very short strings, even single characters. For example, `alias w='/some/file/deep/in/the/filesystem'`. Now, no matter where we are, we can just enter `w`, provided **autocd** and/or **auto-open** function are enabled, to access the file or directory we want. Theoretically at least, this procedure could be repeated until the system memory is exhausted.
 
 To create multiple aliases for files at once, this is the recommended procedure:
 
@@ -542,7 +542,7 @@ Example:
 
 If you want to add or remove a bookmark directly from the command line, use the 'a' and 'd' arguments respectively. Example: `bm a /media/misc` or `bm d`. You can also open a bookmark by typing `bm SHORTCUT' or `bm NAME` (in which latter case TAB completion and auto-suggestions are available).
 
-A handy use for the bookmarks function, provided the expand-bookmarks option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion.
+A handy use for the bookmarks function, provided the expand-bookmarks option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion (and auto-suggestions).
 
 ---
 
