@@ -35,7 +35,7 @@
 [Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) \
 [Expansions and completions](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
 [Auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) \
-[Actions](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
+[Actions/plugins](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
 [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
 [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \
 [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment) \
