@@ -173,7 +173,7 @@ There are several ways of getting help in CliFM.
 
 | Command / Keybinding | Action |
 | --- | --- |
-| `?` | Print a minimal list of options, commands, and keybindings |
+| `?` / `help` | Print a minimal list of options, commands, and keybindings |
 | <kbd>F1</kbd> | Access the manpage (the full description/help is here) |
 | <kbd>F2</kbd> | Jump to the **COMMANDS** section of the manpage |
 | <kbd>F3</kbd> | Jump to the **KEYBOARD SHORTCUTS** section |
