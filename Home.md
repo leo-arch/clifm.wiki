@@ -25,7 +25,7 @@
     - [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)
   - [Basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples)
   - [CliFM specifics](https://github.com/leo-arch/clifm/wiki/Specifics)
-    - [Jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)
+    - [Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)
     - [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)
     - [Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name)
     - [Expansions and completions](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions)
