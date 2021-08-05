@@ -1133,64 +1133,65 @@ This function is only available for graphical environments.
 
 **NOTE**: Bear in mind that the following are the default keybindings, but may be freely [modified](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) by the user.
 
-| Keyboard shortcut | Action |
-| --- | --- |
-| <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> <sup>1</sup> | Accept the entire suggestion |
-| <kbd>Alt-Right</kbd>, <kbd>Alt-f</kbd> <sup>1</sup> | Accept the first suggested word only |
-| <kbd>Alt-n</kbd> | Create new file or directory |
-| <kbd>Alt-c</kbd> | Clear the current command line buffer |
-| <kbd>Alt-g</kbd> | Toggle list-folders-first on/off | 
-| <kbd>Ctrl-r</kbd> | Refresh the screen (reprint files in current directory and update prompt) |
-| <kbd>Alt-t</kbd> | Clear program messages |
-| <kbd>Alt-l</kbd> | Toggle long view mode on/off |
-| <kbd>Alt-m</kbd> | List mountpoints |
-| <kbd>Alt-b</kbd> | Launch the Bookmarks Manager |
-| <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> | Toggle hidden files on/off |
-| <kbd>Alt-h</kbd> | Show directory history |
-| <kbd>Alt-s</kbd> | Open the Selection Box |
-| <kbd>Alt-a</kbd> | Select all files in the current working directory |
-| <kbd>Alt-d</kbd> | Deselect all selected files |
-| <kbd>Alt-p</kbd> | Change to pinned directory |
-| <kbd>Alt-1</kbd> | Switch to workspace 1 |
-| <kbd>Alt-2</kbd> | Switch to workspace 2 |
-| <kbd>Alt-3</kbd> | Switch to workspace 3 |
-| <kbd>Alt-4</kbd> | Switch to workspace 4 |
-| <kbd>Alt-r</kbd> | Change to root directory |
-| <kbd>Alt-e</kbd>, <kbd>Home</kbd> | Change to home directory |
-| <kbd>Alt-u</kbd>, <kbd>Shift-Up</kbd> | Change to parent directory |
-| <kbd>Alt-j</kbd>, <kbd>Shift-Left</kbd> | Change to previous visited directory |
-| <kbd>Alt-k</kbd>, <kbd>Shift-Right</kbd> | Change to next visited directory |
-| <kbd>Ctrl-Alt-j</kbd> | Change to first visited directory |
-| <kbd>Ctrl-Alt-k</kbd> | Change to last visited directory |
-| <kbd>Ctrl-Alt-o</kbd> | Switch to previous profile |
-| <kbd>Ctrl-Alt-p</kbd> | Switch to next profile |
-| <kbd>Ctrl-Alt-a</kbd> | Archive selected files |
-| <kbd>Ctrl-Alt-e</kbd> | Export selected files |
-| <kbd>Ctrl-Alt-r</kbd> | Rename selected files |
-| <kbd>Ctrl-Alt-d</kbd> | Remove selected files |
-| <kbd>Ctrl-Alt-t</kbd> | Trash selected files |
-| <kbd>Ctrl-Alt-u</kbd> | Restore trashed files |
-| <kbd>Ctrl-Alt-b</kbd> | Bookmark last selected file/directory |
-| <kbd>Ctrl-Alt-g</kbd> | Open/change-to last selected file/directory |
-| <kbd>Ctrl-Alt-n</kbd> | Move selected files into the current directory |
-| <kbd>Ctrl-Alt-v</kbd> | Copy selected files into the current directory |
-| <kbd>Alt-y</kbd> | Toggle light mode on/off |
-| <kbd>Alt-z</kbd> | Switch to previous sorting method |
-| <kbd>Alt-x</kbd> | Switch to next sorting method |
-| <kbd>Ctrl-x</kbd> | Launch new instance of the program |
-| <kbd>Alt-v</kbd> | Prepend `CLIFM_SUDO_CMD` (if not set `sudo` or `doas`) to the current command line |
-| <kbd>F1</kbd> | Go to the manpage |
-| <kbd>F2</kbd> | List commands |
-| <kbd>F3</kbd> | List keybindings |
-| <kbd>F6</kbd> | Open the MIME list file |
-| <kbd>F7</kbd> | Open the jump database file |
-| <kbd>F8</kbd> | Open the current color scheme file |
-| <kbd>F9</kbd> | Open the keybindings file |
-| <kbd>F10</kbd> | Open the configuration file |
-| <kbd>F11</kbd> | Open the bookmarks file |
-| <kbd>F12</kbd> | Quit |
+| Keyboard shortcut | Action | Name <sup>1</sup> |
+| --- | --- | --- |
+| <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> <sup>2</sup> | Accept the entire suggestion | |
+| <kbd>Alt-Right</kbd>, <kbd>Alt-f</kbd> <sup>2</sup> | Accept the first suggested word only | |
+| <kbd>Alt-n</kbd> | Create new file or directory | `create-file` |
+| <kbd>Alt-c</kbd> | Clear the current command line buffer | `clear-line` |
+| <kbd>Alt-g</kbd> | Toggle list-folders-first on/off | `folders-first` |
+| <kbd>Ctrl-r</kbd> | Refresh the screen (reprint files in current directory and update prompt) | `refresh-screen` |
+| <kbd>Alt-t</kbd> | Clear program messages | `clear-msgs` |
+| <kbd>Alt-l</kbd> | Toggle long view mode on/off | `toggle-long` |
+| <kbd>Alt-m</kbd> | List mountpoints | `mountpoints` |
+| <kbd>Alt-b</kbd> | Launch the Bookmarks Manager | `bookmarks` |
+| <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> | Toggle hidden files on/off | `toggle-hidden` |
+| <kbd>Alt-h</kbd> | Show directory history | `show-dirhist` |
+| <kbd>Alt-s</kbd> | Open the Selection Box | `selbox` |
+| <kbd>Alt-a</kbd> | Select all files in the current working directory | `select-all` |
+| <kbd>Alt-d</kbd> | Deselect all selected files | `deselect-all` |
+| <kbd>Alt-p</kbd> | Change to pinned directory | `pinned-dir` |
+| <kbd>Alt-1</kbd> | Switch to workspace 1 | `workspace1` |
+| <kbd>Alt-2</kbd> | Switch to workspace 2 | `workspace2` |
+| <kbd>Alt-3</kbd> | Switch to workspace 3 | `workspace3` |
+| <kbd>Alt-4</kbd> | Switch to workspace 4 | `workspace4` |
+| <kbd>Alt-r</kbd> | Change to root directory | `root-dir` |
+| <kbd>Alt-e</kbd>, <kbd>Home</kbd> | Change to home directory | `home-dir` |
+| <kbd>Alt-u</kbd>, <kbd>Shift-Up</kbd> | Change to parent directory | `parent-dir` |
+| <kbd>Alt-j</kbd>, <kbd>Shift-Left</kbd> | Change to previous visited directory | `previous-dir` |
+| <kbd>Alt-k</kbd>, <kbd>Shift-Right</kbd> | Change to next visited directory | `next-dir` |
+| <kbd>Ctrl-Alt-j</kbd> | Change to first visited directory | `first-dir` |
+| <kbd>Ctrl-Alt-k</kbd> | Change to last visited directory | `last-dir` |
+| <kbd>Ctrl-Alt-o</kbd> | Switch to previous profile | `previous-profile` |
+| <kbd>Ctrl-Alt-p</kbd> | Switch to next profile | `next-profile` |
+| <kbd>Ctrl-Alt-a</kbd> | Archive selected files | `archive-sel` |
+| <kbd>Ctrl-Alt-e</kbd> | Export selected files | `export-sel` |
+| <kbd>Ctrl-Alt-r</kbd> | Rename selected files | `rename-sel` |
+| <kbd>Ctrl-Alt-d</kbd> | Remove selected files | `remove-sel` |
+| <kbd>Ctrl-Alt-t</kbd> | Trash selected files | `trash-sel` |
+| <kbd>Ctrl-Alt-u</kbd> | Restore trashed files | `untrash-all` |
+| <kbd>Ctrl-Alt-b</kbd> | Bookmark last selected file/directory | `bookmark-sel` |
+| <kbd>Ctrl-Alt-g</kbd> | Open/change-to last selected file/directory | `open-sel` |
+| <kbd>Ctrl-Alt-n</kbd> | Move selected files into the current directory | `move-sel` |
+| <kbd>Ctrl-Alt-v</kbd> | Copy selected files into the current directory | `copy-sel` |
+| <kbd>Alt-y</kbd> | Toggle light mode on/off | `toggle-light` |
+| <kbd>Alt-z</kbd> | Switch to previous sorting method | `sort-previous` |
+| <kbd>Alt-x</kbd> | Switch to next sorting method | `sort-next` |
+| <kbd>Ctrl-x</kbd> | Launch new instance of the program | `new-instance` |
+| <kbd>Alt-v</kbd> <sup>2</sup> | Prepend `CLIFM_SUDO_CMD` (if not set, defaults to `sudo` or `doas`) to the current command line | |
+| <kbd>F1</kbd> | Go to the manpage | `show-manpage` |
+| <kbd>F2</kbd> | List commands | `show-cmds` |
+| <kbd>F3</kbd> | List keybindings | `show-kbinds` |
+| <kbd>F6</kbd> | Open the MIME list file | `open-mime` |
+| <kbd>F7</kbd> | Open the jump database file | `open-jump-db` |
+| <kbd>F8</kbd> | Open the current color scheme file | `edit-color-scheme` |
+| <kbd>F9</kbd> | Open the keybindings file | `open-keybinds` |
+| <kbd>F10</kbd> | Open the configuration file | `open-config` |
+| <kbd>F11</kbd> | Open the bookmarks file | `open-bookmarks` |
+| <kbd>F12</kbd> | Quit | `quit` |
 
-<sup>1</sup> These keybindings are not customizable
+<sup>1</sup> This column refers to the name of the function in the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.cfm) \
+<sup>2</sup> These keybindings are not customizable
 
 ### Keybindings issues
 
@@ -1214,6 +1215,16 @@ Right+Shift	\\E[1;2C
 
 * _Terminology/Yakuake_: <kbd>Shift-Left</kbd> and <kbd>Shift-Right</kbd> are already bound to other functions, so that you only need to unbind them or rebind the corresponding functions to different key sequences.
 
-In case some of these keybindings are already used by your Window Manager, you only need to unbind the key or rebind the corresponding function to another key. Since each Window Manager uses its own mechanisms to set/unset keybindings, you should consult the appropriate manual.
+In case some of these keybindings are already used by your Window Manager, you only need to unbind the key or rebind the corresponding function to another key (either in your Window Manager on in CliFM itself). Since each Window Manager uses its own mechanisms to set/unset keybindings, you should consult the appropriate manual.
+
+### Summarizing
+
+Keybindings might not work for several reasons:
+
+| Cause | Solution/workaround
+| --- | --- |
+| The keybinding is hard-coded (or it isn't convenient to modify) in another application, either the operating system itself (Haiku case), or the terminal/console (kernel console case) | Bind CliFM's corresponding function to some other key/key-sequence or use some of the provided alternative key sequence |
+| The keybinding is not bound by the terminal emulator itself | Bound the keybinding from the terminal emulator settings |
+| The keybinding is already taken by other application (Window Manager or terminal emulator) | Rebind the corresponding key from the application or change CliFM keybinding for that function |
 
 ### Next: [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
