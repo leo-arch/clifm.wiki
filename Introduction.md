@@ -1131,7 +1131,7 @@ This function is only available for graphical environments.
 
 ## Keybindings
 
-**NOTE**: Bear in mind that the following are the default keybindings, but may be freely [modified](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) by the user.
+**NOTE**: Bear in mind that the following are the default keybindings, but may be freely modified by the user. Consult the [keybindings customization page](https://github.com/leo-arch/clifm/wiki/Customization#keybindings).
 
 | Keyboard shortcut | Action | Name <sup>1</sup> |
 | --- | --- | --- |
