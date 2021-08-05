@@ -1133,8 +1133,6 @@ This function is only available for graphical environments.
 
 **NOTE**: Bear in mind that the following are the default keybindings, but may be freely [modified](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) by the user.
 
-**NOTE 2**: Most of these keybindings won't work on the Haiku terminal, since <kbd>Alt</kbd> plays here the role <kbd>Ctrl</kbd> usually plays in most other systems (see the [Haiku documentation](https://www.haiku-os.org/docs/userguide/en/keyboard-shortcuts.html)). To fix this just [set your custom keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings).
-
 | Keyboard shortcut | Action |
 | --- | --- |
 | <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> <sup>1</sup> | Accept the entire suggestion |
@@ -1193,5 +1191,29 @@ This function is only available for graphical environments.
 | <kbd>F12</kbd> | Quit |
 
 <sup>1</sup> These keybindings are not customizable
+
+### Keybindings issues
+
+Some of these keybindings might not work on your terminal emulator, depending on the terminal settings. Some example cases and their workarounds:
+
+#### 1) Default keybindings will just not work:
+
+* _Haiku terminal_: Most of these keybindings won't work on the Haiku terminal, since <kbd>Alt</kbd> plays here the role <kbd>Ctrl</kbd> usually plays in most other systems (see the [Haiku documentation](https://www.haiku-os.org/docs/userguide/en/keyboard-shortcuts.html)). To fix this just [set your custom keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings).
+
+* _Kernel built-in console_: Key sequences involving <kbd>Shift</kbd> (<kbd>Shift-Up</kbd>, <kbd>Shift-Left</kbd>, and <kbd>Shift-Right</kbd> in our case) will just not work. You can either bind the corresponding functions to another keybinding or just use the alternative key sequences instead: <kbd>Alt-u</kbd>, <kbd>Alt-j</kbd>, and <kbd>Alt-k</kbd> respectively
+
+#### 2) Keybindings are not bound by the terminal emulator:
+
+* _Konsole_: <kbd>Shift-Left</kbd> and <kbd>Shift-Right</kbd> are not bound by default, so that you need to bind them manually. Go to Settings -> Edit current profile -> Keyboard -> Default (Xfree4), and add these values:
+```
+Left+Shift	\\E[1;2D
+Right+Shift	\\E[1;2C
+```
+
+#### 3) Keybindings are already used by another application:
+
+* _Terminology/Yakuake_: <kbd>Shift-Left</kbd> and <kbd>Shift-Right</kbd> are already bound to other functions, so that you only need to unbind them or rebind the corresponding functions to different key sequences.
+
+In case some of these keybindings are already used by your Window Manager, you only need to unbind the key or rebind the corresponding function to another key. Since each Window Manager uses its own mechanisms to set/unset keybindings, you should consult the appropriate manual.
 
 ### Next: [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
