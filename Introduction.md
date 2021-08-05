@@ -1195,7 +1195,7 @@ This function is only available for graphical environments.
 
 ### Keybindings issues
 
-Some of these keybindings might not work on your terminal emulator, depending on the terminal settings. Some example cases and their workarounds:
+Some of thea bove keybindings might not work on your terminal emulator, depending on the terminal, window manager and/or operating system settings. Some example cases and their workarounds:
 
 #### 1) Default keybindings will just not work:
 
@@ -1216,6 +1216,14 @@ Right+Shift	\\E[1;2C
 * _Terminology/Yakuake_: <kbd>Shift-Left</kbd> and <kbd>Shift-Right</kbd> are already bound to other functions, so that you only need to unbind them or rebind the corresponding functions to different key sequences.
 
 In case some of these keybindings are already used by your Window Manager, you only need to unbind the key or rebind the corresponding function to another key (either in your Window Manager on in CliFM itself). Since each Window Manager uses its own mechanisms to set/unset keybindings, you should consult the appropriate manual.
+
+#### 4) A very minor issue
+
+For some reason, <kbd>delete</kbd> is not bound in the ST terminal. To fix this, add the following line to [CliFM profile file](https://github.com/leo-arch/clifm/wiki/Specifics#profile-file) and restart CliFM:
+
+```
+tput smkx
+```
 
 ### Summarizing
 
