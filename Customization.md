@@ -190,7 +190,7 @@ The following codes are used for different elements of CliFM's interface:
 | `wc` | Welcome message color |
 | `wm` | Warning message indicator  color |
 
-Color codes are just traditional ANSI color codes less the escape character and the final 'm'. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file: `di=01;34`. If you want ELN's to be red, add this code to the `InterfaceColors` line:
+Color codes are just traditional [ANSI color codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#color-codes) less the escape character and the final `m`. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file: `di=01;34`. If you want ELN's to be red, add this code to the `InterfaceColors` line:
 
 ```
 el=00;31
@@ -202,7 +202,7 @@ Color codes can be used for file extensions as well using this format: `*.ext=co
 *.c=01;32
 ```
 
-Though by default CliFM uses only 8 colors, you can use 256 and RGB colors as well. For example:
+Though by default CliFM uses only 8 colors, you can use 256 and [RGB colors](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) as well. For example:
 
 ```
 fi=04;38;2;245;76;00;48;2;00;00;255
@@ -214,7 +214,7 @@ File type and file extension colors, just as interface colors, are specified by 
 
 To see a colored list of the currently used file color codes run `cc` or `colors` in CliFM.
 
-By default, CliFM ships only one color scheme, but more are provided by [clifm-colors](https://github.com/leo-arch/clifm-colors). For Archlinux users, the package is available on the [AUR](https://aur.archlinux.org/packages/clifm-colors-git).
+By default, CliFM ships only one color scheme, but more are provided by [clifm-colors](https://github.com/leo-arch/clifm-colors) (for Archlinux users, the package is available on the [AUR](https://aur.archlinux.org/packages/clifm-colors-git)).
 
 Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/share/clifm/colors`). To create your own modified and custom versions copy them to `$XDG_CONFIG_HOME/clifm/colors` and edit them to your liking (or create new ones if you like, in which case you can submit your cool theme to the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository).
 
@@ -226,13 +226,15 @@ Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/share/clifm
 
 CliFM ships [these keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) by default. However, they can be freely modified using the `kb edit` command (or pressing <kbd>F9</kbd>) or just editing the keybindings file to your liking. See the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section.
 
-Since CliFM does not depend on the curses library, keybindings are set up via ANSI escape codes, for example, `\[17~` for <kbd>F6</kbd> key. The two main difficulties with ANSI escape codes are: 1) They are not intuitive at all, and 2) They vary depending on the terminal emulator used. This is why we provide a plugin (`kbgen`) to more easily configure your keybindings.
+Since CliFM does not depend on the curses library, keybindings are set up via [ANSI escape codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797), for example, `\[17~` for <kbd>F6</kbd> key. The two main difficulties with ANSI escape codes are: 1) They are not intuitive at all, and 2) They vary depending on the terminal emulator used. This is why we provide a plugin (`kbgen`) to more easily configure your keybindings.
 
 The plugin can be found in the plugins directory as a C source file. The first step, therefore, is to compile this source file to produce a binary file. Compile as follows:
 
 ```sh
 gcc -o kbgen kbgen.c -lcurses
 ```
+
+**Note**: Depending on your system, you might need to compile against the curses library using `lncurses` instead of `lcurses`.
 
 Now, just run the plugin entering `./kbgen`. Use either octal, hexadecimal codes or symbols. Example: For <kbd>F12</kbd> `kbgen` will print the following lines:
 
