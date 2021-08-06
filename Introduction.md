@@ -118,6 +118,8 @@ If you prefer to compile the package yourself (it should take less than a minute
 |  `atool`, `archivemount`, `p7zip`, `cdrtools` \| `cdrkit` | | Optional | Archiving and compression support |
 | `icons-in-terminal` | | Optional | Icons support |
 
+For a list of dependencies for plugins, see the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)
+
 ### 2. Compile and install
 
 #### a. Arch Linux
