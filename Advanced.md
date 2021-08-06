@@ -42,7 +42,7 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 | [git_status.sh](https://github.com/leo-arch/clifm/tree/master/plugins/git_status.sh) | | Print current git repository status | git |
 | [fzfdesel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfdesel.sh) | `**` | Deselect selected files | [fzf](https://github.com/junegunn/fzf) |
 | [fzfhist.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfhist.sh) | `h` | Fuzzy command history navigation | [fzf](https://github.com/junegunn/fzf) |
-| [fzfnav.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfnav.sh) | `-` | Navigate the filesystem (with files preview capability) | [fzf](https://github.com/junegunn/fzf) |
+| [fzfnav.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfnav.sh) | `-` | Navigate the filesystem (with [files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) capability) | [fzf](https://github.com/junegunn/fzf) |
 | [fzfsel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfsel.sh) | `*` | Fuzzy select files | [fzf](https://github.com/junegunn/fzf) |
 | [ihelp.sh](https://github.com/leo-arch/clifm/tree/master/plugins/ihelp.sh) | `ih` | Interactive manpage navigation | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
 | [img_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/img_viewer.sh) | `i` | View images as thumbnails | [sxiv](https://github.com/muennich/sxiv), feh or [lsix](https://github.com/hackerb9/lsix) |
