@@ -61,6 +61,7 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 ```sh
 gcc -o kbgen kbgen.c
 ```
+Depending on your system settings, you might need to add `-lcurses` or `-lncurses` to the above line.
 
 If running on Haiku, first install `ncurses6_devel` and then compile the program:
 
@@ -118,13 +119,13 @@ Here's a general description of the plugins system internals:
 
 Once we know these values, almost any other value could be obtained from here: almost everything in CliFM is stored in the corresponding profile directory.
 
-**3)** Finally, plugins communicate with CliFM mainly via a pipe created specifically for this purpose. The path to this pipe can be found in the CLIFM_BUS environment variable.
+**3)** Finally, plugins communicate with CliFM mainly via a pipe created specifically for this purpose. The path to this pipe can be found in the **CLIFM_BUS** environment variable.
 
 A plugin can write to this pipe, which, after the plugin's execution, will be read immediately by CliFM. After reading this pipe, if not empty, CliFM could take two possible actions:
 
 a) If the content of the pipe is a directory, it will change to that directory (as if `cd DIR` were executed from within CliFM itself).
 
-b) Else, this content will be taken as a command (just as any command executed in CliFM itsel) and executed as such. For example: "s *".
+b) Else, this content will be taken as a command (just as any command executed in CliFM itself) and executed as such. For example: "s *".
 
 Plugins can also communicate with CliFM by just editing or modifying CliFM files. For example, to select some files, just add those files to `$CLIFM_SELFILE` (or delete this file to deselect all files).
 
