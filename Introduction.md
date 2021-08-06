@@ -1203,7 +1203,7 @@ This function is only available for graphical environments.
 | <kbd>F11</kbd> | Open the bookmarks file | `open-bookmarks` |
 | <kbd>F12</kbd> | Quit | `quit` |
 
-<sup>1</sup> This column refers to the name of the function in the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.cfm) \
+<sup>1</sup> This column refers to the name of the function in the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.cfm). These names are used for [keybindings customization](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) \
 <sup>2</sup> These keybindings are not customizable
 
 ### Keybindings issues
