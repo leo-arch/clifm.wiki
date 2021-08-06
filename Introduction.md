@@ -1179,7 +1179,7 @@ This function is only available for graphical environments.
 | <kbd>Alt-z</kbd> | Switch to previous sorting method | `sort-previous` |
 | <kbd>Alt-x</kbd> | Switch to next sorting method | `sort-next` |
 | <kbd>Ctrl-x</kbd> | Launch new instance of the program | `new-instance` |
-| <kbd>Alt-v</kbd> <sup>2</sup> | Prepend `CLIFM_SUDO_CMD` (if not set, defaults to `sudo` or `doas`) to the current command line | |
+| <kbd>Alt-v</kbd> | Prepend `CLIFM_SUDO_CMD` (if not set, defaults to `sudo` or `doas`) to the current command line | `prepend-sudo` |
 | <kbd>F1</kbd> | Go to the manpage | `show-manpage` |
 | <kbd>F2</kbd> | List commands | `show-cmds` |
 | <kbd>F3</kbd> | List keybindings | `show-kbinds` |
