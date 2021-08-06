@@ -1034,7 +1034,7 @@ Show the splash screen.
 
 #### **st, sort** _[METHOD] [rev]_
 
-with no argument, print the current sorting method. Else, set sorting method to _METHOD_, where _METHOD_ could be: 
+With no argument, print the current sorting method. Else, set sorting method to _METHOD_, where _METHOD_ could be: 
 
 | Number | Reference |
 | --- | --- |
