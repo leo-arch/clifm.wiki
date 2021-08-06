@@ -1232,14 +1232,6 @@ Right+Shift	\\E[1;2C
 
 In case some of these keybindings are already used by your Window Manager, you only need to unbind the key or rebind the corresponding function to another key (either in your Window Manager on in CliFM itself). Since each Window Manager uses its own mechanisms to set/unset keybindings, you should consult the appropriate manual.
 
-#### 4) A very minor issue
-
-For some reason, <kbd>delete</kbd> is not bound in the ST terminal. To fix this, add the following line to [CliFM profile file](https://github.com/leo-arch/clifm/wiki/Specifics#profile-file) and restart CliFM:
-
-```
-tput smkx
-```
-
 ### Summarizing
 
 Keybindings might not work for several reasons:
