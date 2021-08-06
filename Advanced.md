@@ -160,21 +160,22 @@ However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pisto
 | File type | Dependencies |
 | --- | --- |
 | archives | atool, bsdtar or tar |
-| images | kitty terminal, imagemagick, and [ueberzug](https://github.com/seebye/ueberzug) or [viu](https://github.com/atanunq/viu) or [catimg](https://github.com/posva/catimg) or [img2txt](https://github.com/hit9/img2txt) |
-| fonts | [fontpreview](https://github.com/sdushantha/fontpreview) or [fontforge](https://github.com/fontforge/fontforge) |
-| docs | libreoffice, [catdoc](https://github.com/petewarden/catdoc), [odt2txt](https://github.com/dstosberg/odt2txt), [pandoc](https://github.com/jgm/pandoc) |
-| PDF | pdftoppm, [pdftotext](https://github.com/jalan/pdftotext) or mutool |
-| epub | epub-thumbnailer |
-| DjVu | djvulibre or djvutxt |
-| Postscript | ghostscript |
-| videos | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
 | audio | ffmpeg, mplayer or [mpv](https://github.com/mpv-player/mpv) |
-| web | w3m, linx, elinks or [pandoc](https://github.com/jgm/pandoc) |
-| markdown | [glow](https://github.com/charmbracelet/glow) |
+| DjVu | djvulibre or djvutxt |
+| directories | ls, tree, [exa](https://github.com/ogham/exa), or [lsd](https://github.com/Peltoche/lsd) | 
+| docs | libreoffice, [catdoc](https://github.com/petewarden/catdoc), [odt2txt](https://github.com/dstosberg/odt2txt), [pandoc](https://github.com/jgm/pandoc) |
+| epub | epub-thumbnailer |
+| files info | [exiftool](https://github.com/exiftool/exiftool), [mediainfo](https://github.com/MediaArea/MediaInfo) or file |
+| fonts | [fontpreview](https://github.com/sdushantha/fontpreview) or [fontforge](https://github.com/fontforge/fontforge) |
 | highlight | [bat](https://github.com/sharkdp/bat), highlight or pygmentize |
-| torrent | transmission-cli |
+| images | kitty terminal, imagemagick, and [ueberzug](https://github.com/seebye/ueberzug) or [viu](https://github.com/atanunq/viu) or [catimg](https://github.com/posva/catimg) or [img2txt](https://github.com/hit9/img2txt) |
 | json | python or pq |
-| file info | [exiftool](https://github.com/exiftool/exiftool), [mediainfo](https://github.com/MediaArea/MediaInfo) or file |
+| markdown | [glow](https://github.com/charmbracelet/glow) |
+| PDF | pdftoppm, [pdftotext](https://github.com/jalan/pdftotext) or mutool |
+| Postscript | ghostscript |
+| torrent | transmission-cli |
+| videos | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
+| web | w3m, linx, elinks or [pandoc](https://github.com/jgm/pandoc) |
 
 ---
 
