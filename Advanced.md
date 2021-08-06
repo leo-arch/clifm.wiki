@@ -161,8 +161,8 @@ However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pisto
 | --- | --- |
 | archives | atool, bsdtar or tar |
 | audio | ffmpeg, mplayer or [mpv](https://github.com/mpv-player/mpv) |
+| directories | ls, tree, [exa](https://github.com/ogham/exa), or [lsd](https://github.com/Peltoche/lsd) |
 | DjVu | djvulibre or djvutxt |
-| directories | ls, tree, [exa](https://github.com/ogham/exa), or [lsd](https://github.com/Peltoche/lsd) | 
 | docs | libreoffice, [catdoc](https://github.com/petewarden/catdoc), [odt2txt](https://github.com/dstosberg/odt2txt), [pandoc](https://github.com/jgm/pandoc) |
 | epub | epub-thumbnailer |
 | files info | [exiftool](https://github.com/exiftool/exiftool), [mediainfo](https://github.com/MediaArea/MediaInfo) or file |
