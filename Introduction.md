@@ -289,7 +289,7 @@ For more information about each command see the [detailed description](https://g
 
 **NOTE**: TAB completion and auto-suggestions are available for long commands. \
 **NOTE 2**: Arguments enclosed in square brackets (`[]`) are optional. \
-**NOTE 3**: When running commands via `sudo` (or `doas`) no CliFM (internal) command will work, for the simple reason that `sudo` (or `doas`) doesn't know anything about these commands: they only know about command in `PATH`. However, you can always run CliFM as root (e.g. `sudo clifm`) or run a new instance of the program via the [X](https://github.com/leo-arch/clifm/wiki/Introduction/#x-x-dir) (note the uppercase) command.
+**NOTE 3**: When running commands via `sudo` (or `doas`) no CliFM (internal) command will work, for the simple reason that `sudo` (or `doas`) doesn't know anything about these commands: they only know about commands in `PATH`. However, you can always run CliFM as root (e.g. `sudo clifm`) or run a new instance of the program via the [X](https://github.com/leo-arch/clifm/wiki/Introduction/#x-x-dir) (note the uppercase) command.
 
 | Short format | Long format | Options | Short description | Example |
 | --- | --- | --- | --- | --- |
@@ -392,7 +392,7 @@ Bear in mind that search patterns are evaluated first as glob expressions, and t
 
 Expressions containing no pattern metacharacter are automatically replaced by `/*EXP*`. For example `/test` becomes `/*test*`.
 
-To search for files in any directory other than the current one, specify the directory name as a further argument. This argument (DIR) could be an absolute path, a relative path, or an ELN. For example, enter `/^A 7` to search for all files starting with 'A' in the directory corresponding to the ELN 7.
+To search for files in any directory other than the current one, specify the directory name as a further argument. This argument (DIR) could be an absolute path, a relative path, or an ELN. For example, enter `/^A 7` to search for all files starting with 'A' in the directory whose ELN is `7`.
 
 The result of the search could be further filtered by specifying a filter type: 
 
