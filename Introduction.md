@@ -563,9 +563,21 @@ This built-in bulk rename function won't deal with deletions, replacements, file
 
 #### **c, l** _[e, edit]_, **m, md, r**
 
-Short for the following commands respectively: `cp -iRp`, `ln -sn`, `mv -i`, `mkdir -p`, and `rm -I` (for files) or `rm -dIr` (for directories). To use these commands without any of these arguments, or with any other argument you need, just use the non-abbreviated command, for instance, `cp` instead of `c`.
+`c`, `l`, `m`, `md`, and `r` commands are wrappers for **cp**(1), **ln**(1), **mv**(1), **mkdir**(1), and **rm**(1) shell commands respectively. The exact shell commands run by each of these internal commands are the following:
 
-**NOTE**: On POSIX compliant systems, like _NetBSD_, the `r` command amounts to `rm -r` for directories and `rm -f` for files, since the `-I` option is not available and `-i` is too intrusive.
+| Internal command | Shell command |
+| --- | --- |
+| `c` | `cp -iRp`<sup>1</sup> |
+| `l` | `ln -sn` |
+| `m` | `mv -i` |
+| `md` | `mkdir -p` |
+| `r` | `rm -I` (for files), and `rm -dIr` (for directories)<sup>2</sup> <sup>3</sup> |
+
+<sup>1</sup> See also the [paste command](https://github.com/leo-arch/clifm/wiki/Introduction#v-vv-paste-sel-destiny) \
+<sup>2</sup> On POSIX compliant systems, like _NetBSD_, the `r` command amounts to `rm -r` for directories and `rm -f` for files, since the `-I` option is not available and `-i` is too intrusive. \
+<sup>3</sup> If the `TrashAsRm` option is set to `true` in the configuration file (or the `--trash-as-rm` option was specified in the command line), `r` amounts to `t` to prevent accidental deletions. See the [trash command](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash-elnfile--n-ls-list-clear-del-rm).
+
+To use these commands without any of these arguments, or with any other argument you need, just use the corresponding shell command, for instance, `cp` instead of `c`.
 
 CliFM supports `advcp` and `wcp` to copy files (to add a progress bar to `cp`). To use them instead of `cp` set the corresponding option (`cpCmd`) in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). If `advcp` is selected, the command used is `advcp -giRp`. `wcp` takes no argument.
 
