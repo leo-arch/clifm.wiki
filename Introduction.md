@@ -1241,7 +1241,7 @@ Right+Shift	\\E[1;2C
 
 * _Terminology/Yakuake_: <kbd>Shift-Left</kbd> and <kbd>Shift-Right</kbd> are already bound to other functions, so that you only need to unbind them or rebind the corresponding functions to different key sequences.
 
-In case some of these keybindings are already used by your Window Manager, you only need to unbind the key or rebind the corresponding function to another key (either in your Window Manager on in CliFM itself). Since each Window Manager uses its own mechanisms to set/unset keybindings, you should consult the appropriate manual.
+* _Window manager_: In case some of these keybindings are already used by your window manager, you only need to unbind the key or rebind the corresponding function to another key (either in your window manager on in CliFM itself). Since each window manager uses its own mechanisms to set/unset keybindings, you should consult the appropriate manual.
 
 ### Summarizing
 
