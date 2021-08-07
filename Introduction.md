@@ -1218,7 +1218,18 @@ Some of thea bove keybindings might not work on your terminal emulator, dependin
 
 * _Kernel built-in console_: Key sequences involving <kbd>Shift</kbd> (<kbd>Shift-Up</kbd>, <kbd>Shift-Left</kbd>, and <kbd>Shift-Right</kbd> in our case) will just not work. You can either bind the corresponding functions to another keybinding or just use the alternative key sequences instead: <kbd>Alt-u</kbd>, <kbd>Alt-j</kbd>, and <kbd>Alt-k</kbd> respectively
 
-#### 2) Keybindings are not bound by the terminal emulator:
+#### 2) Keybindings are not bound/recognized by the console/terminal emulator:
+
+* _NetBSD (wsvt25) and OpenBSD (vt220) kernel consoles_: Key sequences involving <kbd>Alt</kbd> won't work out of the box. Here's how to make it work:
+
+  - On _OpenBSD_:
+  - 1) Copy `/etc/examples/wsconsctl.conf` to `/etc` (if it does not already exist)
+  - 2) Add the `metaesc` flag to your current keyboard enconding. For example `keyboard.encoding=us.metaesc`
+  - You might need to reboot the machine for changes to take effect.
+
+  - On _NetBSD_:
+  - Add the `metaesc` flag to your current encoding in `/etc/wscons.conf`. Example: `encoding us.metaesc`
+  - You might need to reboot the machine for changes to take effect.
 
 * _Konsole_: <kbd>Shift-Left</kbd> and <kbd>Shift-Right</kbd> are not bound by default, so that you need to bind them manually. Go to Settings -> Edit current profile -> Keyboard -> Default (Xfree4), and add these values:
 ```
@@ -1238,8 +1249,8 @@ Keybindings might not work for several reasons:
 
 | Cause | Solution/workaround
 | --- | --- |
-| The keybinding is hard-coded (or it isn't convenient to modify) in another application, either the operating system itself (Haiku case), or the terminal/console (kernel console case) | Bind CliFM's corresponding function to some other key/key-sequence or use some of the provided alternative key sequence |
-| The keybinding is not bound by the terminal emulator itself | Bound the keybinding from the terminal emulator settings |
-| The keybinding is already taken by other application (Window Manager or terminal emulator) | Rebind the corresponding key from the application or change CliFM keybinding for that function |
+| The keybinding is hard-coded (or it isn't convenient to modify) in another application, either the operating system itself (Haiku case), or the terminal/console (kernel console case) | Bind CliFM's corresponding function to some other key/key-sequence or use some of the provided alternative key sequences |
+| The keybinding is not bound/recognized by the console/terminal emulator itself | Bound the keybinding from the console/terminal emulator settings |
+| The keybinding is already taken by other application (Window Manager or console/terminal emulator) | Rebind the corresponding key from the application or change CliFM's keybinding for that function |
 
 ### Next: [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
