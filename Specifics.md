@@ -422,6 +422,19 @@ The color of the suggested string could be customized in the [color schemes file
 
 _<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest file names using the corresponding file type color instead of the generic one defined by the `sf` code. This applies to checks 3-5 and 8 above.
 
+#### Known issues
+
+Suggestions won't work on the default FreeBSD console (`vt`, _AKA_ `Newcons`), since it does not support `ECMA-48` status report commands, necessary to get the current cursor position to print suggestions. As a workaround, you can switch to the `sc` console (_AKA_ `syscons`), which does support `ECMA-48` commands. Edit `/boot/loader.conf` and set `kern.vty` to `sc`:
+
+```
+kern.vty="sc"
+```
+You might need to reboot the computer for changes to take effect.
+
+However, there are two drawbacks with this workaround:
+1) X won't work
+2) <kbd>Alt</kbd> keybindings won't work either. To fix this issue see the [Keybindings section](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings). 
+
 ---
 
 ## Actions
