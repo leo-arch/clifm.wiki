@@ -433,7 +433,7 @@ You might need to reboot the computer for changes to take effect.
 
 However, there are two drawbacks with this workaround:
 1) X won't work
-2) <kbd>Alt</kbd> keybindings won't work either. To fix this issue see the [Keybindings section](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings). 
+2) <kbd>Alt</kbd> keybindings won't work either. To fix this issue see the [Keybindings section](https://github.com/leo-arch/clifm/wiki/Introduction/#keybindings-issues). 
 
 ---
 
