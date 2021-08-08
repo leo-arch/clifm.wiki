@@ -1220,18 +1220,32 @@ Some of thea bove keybindings might not work on your terminal emulator, dependin
 
 #### 2) Keybindings are not bound/recognized by the console/terminal emulator:
 
-* _NetBSD (wsvt25) and OpenBSD (vt220) kernel consoles_: Key sequences involving <kbd>Alt</kbd> won't work out of the box. Here's how to make it work:
+**a)** _FreeBSD_ (_sc_), _NetBSD (wsvt25), and OpenBSD (vt220) kernel consoles_: Key sequences involving <kbd>Alt</kbd> won't work out of the box. Here's how to make it work:
 
-  - On _OpenBSD_:
-  - 1) Copy `/etc/examples/wsconsctl.conf` to `/etc` (if it does not already exist)
-  - 2) Add the `metaesc` flag to your current keyboard enconding. For example `keyboard.encoding=us.metaesc`
-  - You might need to reboot the machine for changes to take effect.
+* On _FreeBSD_:
+You need to create a customized keymap based on your current keymap (here I use `us` as example). First, copy `/usr/share/syscons/keymaps/us.iso.kbd` to `/usr/share/syscons/keymaps/us.clifm.kbd`. Next, edit `us.clifm.kbd` and make the following changes: replace all instances of `lalt` with `meta` (if you want the Right Alt key as well, do the same with `ralt`). Next, remap the Alt key to the Windows key, whose scancode is, in my case, `105` (to find the scancode for a given key, you can use the `misc/kbdscan` port):
 
-  - On _NetBSD_:
-  - Add the `metaesc` flag to your current encoding in `/etc/wscons.conf`. Example: `encoding us.metaesc`
-  - You might need to reboot the machine for changes to take effect.
+```
+105   lalt   lalt   lalt   lalt   lalt   lalt   lalt   lalt    0
+```
 
-* _Konsole_: <kbd>Shift-Left</kbd> and <kbd>Shift-Right</kbd> are not bound by default, so that you need to bind them manually. Go to Settings -> Edit current profile -> Keyboard -> Default (Xfree4), and add these values:
+Finally, add this line to `/etc/rc.conf`:
+
+```
+keymap="us.clifm.kbd"
+```
+**Note**: CliFM provides a copy of [us.clifm.kbd](https://github.com/leo-arch/clifm/blob/master/misc/freebsd/us.clifm.kbd). For other keymaps, you need to manually create the keymap file as described here.
+
+* On _OpenBSD_:
+1) Copy `/etc/examples/wsconsctl.conf` to `/etc` (if it does not already exist)
+2) Add the `metaesc` flag to your current keyboard enconding. For example `keyboard.encoding=us.metaesc`
+You might need to reboot the machine for changes to take effect.
+
+* On _NetBSD_:
+Add the `metaesc` flag to your current encoding in `/etc/wscons.conf`. Example: `encoding us.metaesc`
+You might need to reboot the machine for changes to take effect.
+
+**b)** _Konsole_: <kbd>Shift-Left</kbd> and <kbd>Shift-Right</kbd> are not bound by default, so that you need to bind them manually. Go to Settings -> Edit current profile -> Keyboard -> Default (Xfree4), and add these values:
 ```
 Left+Shift	\\E[1;2D
 Right+Shift	\\E[1;2C
