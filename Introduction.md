@@ -1249,13 +1249,13 @@ You might need to reboot the machine for changes to take effect.
 
 **b)** _Konsole_ terminal emulator: <kbd>Shift-Left</kbd> and <kbd>Shift-Right</kbd> are not bound by default, so that you need to bind them manually. Go to Settings -> Edit current profile -> Keyboard -> Default (Xfree4), and add these values:
 ```
-Left+Shift	\\E[1;2D
-Right+Shift	\\E[1;2C
+Left+Shift	\E[1;2D
+Right+Shift	\E[1;2C
 ```
 
 #### 3) Keybindings are already used by another application:
 
-* _Terminology/Yakuake_ terminal emulators: <kbd>Shift-Left</kbd> and <kbd>Shift-Right</kbd> are already bound to other functions, so that you only need to unbind them or rebind the corresponding functions to different key sequences.
+* _Terminology/Yakuake/Tilix/Mate-terminal_ terminal emulators: Some keybindings are already bound to other functions, so that you only need to unbind them or rebind the corresponding functions to different key sequences.
 
 * _Window manager_: In case some of these keybindings are already used by your window manager, you only need to unbind the key or rebind the corresponding function to another key (either in your window manager on in CliFM itself). Since each window manager uses its own mechanisms to set/unset keybindings, you should consult the appropriate manual.
 
