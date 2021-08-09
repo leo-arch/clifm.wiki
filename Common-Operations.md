@@ -14,7 +14,7 @@
 
 ## ELN's
 
-The expression `ELN` is crucial for CliFM. It stands for `Entry List Number` and could be used for any operation involving file names in the current directory. For example, given the following list of files:
+The expression `ELN` is crucial for CliFM.<sup>1</sup> It stands for `Entry List Number` and could be used for any operation involving file names in the current directory. For example, given the following list of files:
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons2.png" /></p>
 
@@ -52,6 +52,8 @@ s1-5 9-12
 ```
 file 3-7
 ```
+
+<sup>1</sup> As far as I know, the first file manager to implement this notion of `ELN` (though not called as such), was [nffm](https://github.com/mariostg/nffm). The project is sadly no longer maintained.
 
 ---
 
