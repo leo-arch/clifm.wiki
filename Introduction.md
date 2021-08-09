@@ -1223,7 +1223,7 @@ Some of thea bove keybindings might not work on your terminal emulator, dependin
 **a)** _FreeBSD_ (_sc_), _NetBSD (wsvt25), and OpenBSD (vt220) kernel consoles_: Key sequences involving <kbd>Alt</kbd> won't work out of the box. Here's how to make it work:
 
 * On _FreeBSD_:
-You need to create a customized keymap based on your current keymap (here I use `us` as example). First, copy `/usr/share/syscons/keymaps/us.iso.kbd` to `/usr/share/syscons/keymaps/us.clifm.kbd`. Next, edit `us.clifm.kbd` and make the following changes: replace all instances of `lalt` with `meta` (if you want the Right Alt key as well, do the same with `ralt`). Next, remap the Alt key to the Windows key, whose scancode is, in my case, `105` (to find the scancode for a given key, you can use the `misc/kbdscan` port):
+You need to create a customized keymap based on your current keymap (here I use `us` as example). First, copy `/usr/share/syscons/keymaps/us.iso.kbd` to `/usr/share/syscons/keymaps/us.clifm.kbd`. Next, edit `us.clifm.kbd` and replace all instances of `lalt` with `meta` (if you want the Right Alt key as well, do the same for `ralt`). Next, remap the `Alt key` to the `Windows key`, whose scancode is, in my case, `105` (to find the scancode for a given key, you can use the `misc/kbdscan` port):
 
 ```
 105   lalt   lalt   lalt   lalt   lalt   lalt   lalt   lalt    0
@@ -1234,7 +1234,9 @@ Finally, add this line to `/etc/rc.conf`:
 ```
 keymap="us.clifm.kbd"
 ```
-**Note**: CliFM provides a copy of [us.clifm.kbd](https://github.com/leo-arch/clifm/blob/master/misc/freebsd/us.clifm.kbd). For other keymaps, you need to manually create the keymap file as described here.
+**Note**: For more information about this issue, consult [this article](https://www.emacswiki.org/emacs/MetaKeyProblems) from the `EmacsWiki` \
+**Note 2**: CliFM provides a copy of [us.clifm.kbd](https://github.com/leo-arch/clifm/blob/master/misc/freebsd/us.clifm.kbd). For other keymaps, you need to manually create the keymap file as described here. \
+**Note 3**: If you prefer not to go through all this hassle, you can just use <kbd>Esc</kbd> instead of <kbd>Alt</kbd>, for example, <kbd>Esc-.</kbd> instead of <kbd>Alt-.</kbd> to toggle hidden files on-off.
 
 * On _OpenBSD_:
 1) Copy `/etc/examples/wsconsctl.conf` to `/etc` (if it does not already exist)
