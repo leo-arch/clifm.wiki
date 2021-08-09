@@ -1210,7 +1210,7 @@ This function is only available for graphical environments.
 
 ### Keybindings issues
 
-Some of thea bove keybindings might not work on your terminal emulator, depending on the terminal, window manager and/or operating system settings. Some example cases and their workarounds:
+Some of the above keybindings might not work on your console/terminal emulator, depending on the console/terminal, window manager and/or operating system settings. Some example cases and their workarounds:
 
 #### 1) Default keybindings will just not work:
 
