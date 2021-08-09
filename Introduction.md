@@ -1253,6 +1253,12 @@ Left+Shift	\E[1;2D
 Right+Shift	\E[1;2C
 ```
 
+**c)** _Mlterm_: Alt keybindings key do not work by default. To fix this, edit `/etc/mlterm/main` and set the following settings:
+```
+mod_meta_key = alt
+mod_meta_mode = esc
+```
+
 #### 3) Keybindings are already used by another application:
 
 * On some terminal emulators, some keybindings might be already bound to specific terminal functions, so that you only need to unbind them or rebind the corresponding functions to different key sequences.
