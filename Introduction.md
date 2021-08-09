@@ -1255,9 +1255,9 @@ Right+Shift	\E[1;2C
 
 #### 3) Keybindings are already used by another application:
 
-* _Terminology/Yakuake/Tilix/Mate-terminal_ terminal emulators: Some keybindings are already bound to other functions, so that you only need to unbind them or rebind the corresponding functions to different key sequences.
+* On some terminal emulators, some keybindings might be already bound to specific terminal functions, so that you only need to unbind them or rebind the corresponding functions to different key sequences.
 
-* _Window manager_: In case some of these keybindings are already used by your window manager, you only need to unbind the key or rebind the corresponding function to another key (either in your window manager on in CliFM itself). Since each window manager uses its own mechanisms to set/unset keybindings, you should consult the appropriate manual.
+* Window managers: In case some of these keybindings are already used by your window manager, you only need to unbind the key or rebind the corresponding function to another key (either in your window manager on in CliFM itself). Since each window manager uses its own mechanisms to set/unset keybindings, you should consult the appropriate manual.
 
 ### Summarizing
 
