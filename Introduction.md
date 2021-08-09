@@ -1253,7 +1253,7 @@ Left+Shift	\E[1;2D
 Right+Shift	\E[1;2C
 ```
 
-**c)** _Mlterm_: Alt keybindings key do not work by default. To fix this, edit `/etc/mlterm/main` and set the following settings:
+**c)** _Mlterm_: Alt keybindings key do not work by default. To fix this, copy `/etc/mlterm/main` to `~/.mlterm/main` and set the following settings:
 ```
 mod_meta_key = alt
 mod_meta_mode = esc
