@@ -44,13 +44,9 @@ CliFM's prompt is built from the `Prompt` line in the [configuration file](https
 
 By default, for example, CliFM's prompt line is this: 
 
-```
-[\[\e[0;36m\]\S\[\e[0m\]]\l \A \u:\H \[\e[0;36m\]\w\n\[\e[0m\]\z\[\e[0;34m\] \$\[\e[0m\]
-```
-
-which once decoded should be something like this:
-
-![prompt](https://github.com/leo-arch/clifm/blob/master/images/prompt.png)
+| Code string | Look |
+| --- | --- |
+| `[\[\e[0;36m\]\S\[\e[0m\]]\l \A \u:\H \[\e[0;36m\]\w\n\[\e[0m\]\z\[\e[0;34m\] \$\[\e[0m\]` | ![prompt](https://github.com/leo-arch/clifm/blob/master/images/prompt.png) |
 
 A more "classic" prompt could be construed as follows:
 
@@ -94,20 +90,13 @@ Prompt="... \xef\xae\x8a ..."
 
 A few examples:
 
-_Arctic particles_: \
-![artic](https://github.com/leo-arch/clifm/blob/master/images/prompts/artic.png)
-
-_Fireplace_: \
-![fireplace](https://github.com/leo-arch/clifm/blob/master/images/prompts/fireplace.png)
-
-_Stain_: \
-![spot](https://github.com/leo-arch/clifm/blob/master/images/prompts/spot.png)
-
-_Green beret_: \
-![green-beret](https://github.com/leo-arch/clifm/blob/master/images/prompts/green-beret.png)
-
-_Cold winter_: \
-![cold-winter](https://github.com/leo-arch/clifm/blob/master/images/prompts/cold-winter.png)
+| Name | Look |
+| --- | --- |
+| `Arctic particles` | ![artic](https://github.com/leo-arch/clifm/blob/master/images/prompts/artic.png) |
+| `Fireplace` | ![fireplace](https://github.com/leo-arch/clifm/blob/master/images/prompts/fireplace.png) |
+| `Stain` | ![spot](https://github.com/leo-arch/clifm/blob/master/images/prompts/spot.png) |
+| `Green beret` | ![green-beret](https://github.com/leo-arch/clifm/blob/master/images/prompts/green-beret.png) |
+| `Cold winter` | ![cold-winter](https://github.com/leo-arch/clifm/blob/master/images/prompts/cold-winter.png) |
 
 The code for each of these prompts can be found in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm). To try some of them: 
 
@@ -136,7 +125,7 @@ Though not strictly part of the prompt, the line dividing the current list of fi
 
 `DividingLineChar` accepts one or more ASCII or Unicode characters (in both cases you only need to type/paste here the chosen character(s)). If only one character is specified, it will be repeatedly printed to fulfill the current line up to the edge of the screen or terminal window. Otherwise, if multiple characters are specified, they will be printed as is, disregarding the string's length.
 
-By default, the value of `DividingLineChar` is a single dash (`-`), and because it is a single character, the line is fulfilled with dashes. If you don't want the to cover the whole line, just specify three or more characters, in which case only these characters will used as dividing line. For example: `------->`
+By default, the value of `DividingLineChar` is a single dash (`-`), and because it is a single character, the line is fulfilled with dashes. If you don't want the to cover the whole line, just specify three or more characters, in which case only these characters will be used as dividing line. For example: `------->`
 
 The color of this line is set via the `dl` color code in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.cfm). Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
@@ -176,7 +165,7 @@ Colors are specified using the same format used by **dircolors**(1) and the **LS
 | `tw` | Sticky and other writable directory |
 | `uf` | Unaccessible files (**fstatat**(3) error) |
 
-The following codes are used for different elements of CliFM's interface:
+The following codes are used for different elements of [CliFM's interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface):
 
 | Code | Reference |
 | --- | --- |
@@ -270,13 +259,9 @@ GNU emacs escape sequences are also allowed (ex: `\M-a`, <kbd>Alt-a</kbd> in mos
 
 ### Readline keybindings
 
-System `readline` keybindings for command line editing, such as <kbd>Ctrl-a</kbd>, to move the cursor to the beginning of the line, or <kbd>Ctrl-e</kbd>, to move it to the end, should work out of the box. Of course, you can modify `readline` keybindings using the `$HOME/.inputrc` file, either globally or for some specific terminal or application. In this latter case, it is possible to set keybindings specifically for CliFM using the `application construct`, that is, telling `readline` that the following keybindings apply only to CliFM. For example, to bind the function `kill-whole-line` to <kbd>Ctrl-b</kbd>, add the following lines to your `.inputrc` file:
+Keybindings provided by `readline` (e.g. <kbd>Ctrl-a</kbd>, to move the cursor to the beginning of the line, or <kbd>Ctrl-e</kbd>, to move it to the end) are controlled via a custom configuration file to prevent conflicts with CliFM's own keybindings. This file, `readline.cfm`, is located in the main configuration directory (usually, `~/.config/clifm`) and can be customized using the same rules used by readline's `inputrc` file. See http://tiswww.case.edu/php/chet/readline/readline.html#SEC9. 
 
-```
-$if clifm
-"\C-b": kill-whole-line
-$endif
-```
+If this file cannot not be found for any reason, `readline` falls back to `~/.inputrc`, and then to `/etc/inputrc`. 
 
 ### Keybindings for plugins
 
@@ -291,6 +276,8 @@ plugin1=myplugin.sh
 ```
 
 **3)** Set a keybinding for `pluginx` using the `kb edit` command. For example: `plugin1:\M-7`
+
+In case of issues, consult the [keybindings issues section](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings-issues). 
 
 ---
 
