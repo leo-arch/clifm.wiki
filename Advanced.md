@@ -101,7 +101,7 @@ In this way, <kbd>Alt-7</kbd> will now execute `myplugin.sh`.
 
 ### Writing plugins
 
-Though the above plugins are provided at installation time, you can write your owns as you like, with any language you like, and for whatever goal you want. Writing plugins is generally quite easy; but your mileage may vary depending on what you are trying to achieve. A good place to start is examining the provided [plugins](https://github.com/leo-arch/clifm/tree/master/plugins) and reading the `actions` command description, just as the [ENVIRONMENT](https://github.com/leo-arch/clifm/wiki/Specifics#environment) and [FILES](https://github.com/leo-arch/clifm/wiki/Specifics#files) sections.
+Though the above plugins are provided at installation time, you can write your owns as you like, with any language you like, and for whatever goal you want. Writing plugins is generally quite easy; but your mileage may vary depending on what you are trying to achieve. A good place to start is examining the provided [plugins](https://github.com/leo-arch/clifm/tree/master/plugins) and reading the `actions` command description, just as the [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment) and [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files) sections.
 
 **NOTE**: If you want to send a pull request with some of your plugins, make sure it is free of errors and warnings (running `shellcheck`) and 100% POSIX compliant. Portability matters.
 
