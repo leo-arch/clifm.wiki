@@ -130,6 +130,16 @@ By default, CliFM prints a few notification marks at the left of the prompt:
 | `W` | yellow | Warning message |
 | `N` | green | A simple notice |
 
+### The dividing line
+
+Though not strictly part of the prompt, the line dividing the current list of files and the prompt (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)) could be customized, via the `DividingLineChar` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), to fit your prompt design and/or color scheme.
+
+`DividingLineChar` accepts one or more ASCII or Unicode characters (in both cases you only need to type/paste here the chosen character(s)). If only one character is specified, it will be repeatedly printed to fulfill the current line up to the edge of the screen or terminal window. Otherwise, if multiple characters are specified, they will be printed as is, disregarding the string's length.
+
+By default, the value of `DividingLineChar` is a single dash (`-`), and because it is a single character, the line is fulfilled with dashes. If you don't want the to cover the whole line, just specify three or more characters, in which case only these characters will used as dividing line. For example: `------->`
+
+The color of this line is set via the `dl` color code in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.cfm). Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
+
 ---
 
 ## Colors
