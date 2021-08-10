@@ -42,7 +42,7 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 | [git_status.sh](https://github.com/leo-arch/clifm/tree/master/plugins/git_status.sh) | | Print current git repository status | git |
 | [fzfdesel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfdesel.sh) | `**` | Deselect selected files | [fzf](https://github.com/junegunn/fzf) |
 | [fzfhist.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfhist.sh) | `h` | Fuzzy command history navigation | [fzf](https://github.com/junegunn/fzf) |
-| [fzfnav.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfnav.sh) | `-` | Navigate the filesystem (with [files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) capability) | [fzf](https://github.com/junegunn/fzf) |
+| [fzfnav.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfnav.sh) | `-` | Navigate the filesystem (with [files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) capability) | [fzf](https://github.com/junegunn/fzf) and [ueberzug](https://github.com/seebye/ueberzug) (for images preview) |
 | [fzfsel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfsel.sh) | `*` | Fuzzy select files | [fzf](https://github.com/junegunn/fzf) |
 | [ihelp.sh](https://github.com/leo-arch/clifm/tree/master/plugins/ihelp.sh) | `ih` | Interactive manpage navigation | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
 | [img_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/img_viewer.sh) | `i` | View images as thumbnails | [sxiv](https://github.com/muennich/sxiv), feh or [lsix](https://github.com/hackerb9/lsix) |
@@ -59,9 +59,9 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 <sup>1</sup> The `kbgen` plugin is a C program, and as such needs to be compiled first. Go to the plugins directory and compile as follows:
 
 ```sh
-gcc -o kbgen kbgen.c
+gcc -o kbgen kbgen.c -lcurses
 ```
-Depending on your system settings, you might need to add `-lcurses` or `-lncurses` to the above line.
+Depending on your system settings, you might need to replace `-lcurses` by `-lncurses`.
 
 If running on Haiku, first install `ncurses6_devel` and then compile the program:
 
@@ -139,6 +139,8 @@ Plugins can also communicate with CliFM by just editing or modifying CliFM files
 
 _If we have a ranger, and a rifle, and a pistol, why not a BFG?_
 
+**NB**: The `BFG files previewer` depends on [FZF](https://github.com/junegunn/fzf), for the `fzfnav` plugin, and on [ueberzug](https://github.com/seebye/ueberzug), to preview images on the terminal. See below the complete list of optional dependencies.
+
 The `fzfnav` plugin uses `FZF` to navigate the filesystem and [BFG](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.sh) (a script -similar to Ranger's `scope.sh`- located in the plugins directory) to show previews. A configuration file (in the plugins directory itself) is available to customize BFG ([BFG.cfg](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.cfg)).
 
 Unlike Ranger's scope, `BFG` does not need to check for available previewing applications for each highlighted/selected file, since previewing applications are checked only once when `fzfnav` is invoked; then, the list of applications is passed to `BFG`, so that it already knows what to use for each file type case.
@@ -158,7 +160,7 @@ Cached images are stored using MD5 hashes instead of the original file names to 
 However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pistol` instead of `BFG` definitions for files previews. To use `scope`,just edit the `BFG.sh` script and set **USE_SCOPE** to 1 and **SCOPE_FILE** to the correct path of the scope.sh file (normally `$HOME/.config/ranger/scope.sh`). To use `pistol` instead, set **USE_PISTOL** to 1.
 
 ### Default dependencies for _fzfnav_ preview function
-| File type | Dependencies |
+| File type | Dependencies <sup>1</sup> |
 | --- | --- |
 | archives | atool, bsdtar or tar |
 | audio | ffmpeg, mplayer or [mpv](https://github.com/mpv-player/mpv) |
@@ -177,6 +179,8 @@ However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pisto
 | torrent | transmission-cli |
 | videos | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
 | web | w3m, linx, elinks or [pandoc](https://github.com/jgm/pandoc) |
+
+<sup>1</sup> Previewing applications could be customized in the `BGF.cfg` file.
 
 ---
 
