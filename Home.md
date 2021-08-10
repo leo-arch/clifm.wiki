@@ -1,6 +1,8 @@
 "Simplicity is the ultimate sophistication" (Leo Da Vinci)
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/cow.png"></p>
 
+For a very quick introduction to CliFM, take a look at these [basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples).
+
 ---
 
 ## Table of contents
@@ -23,7 +25,6 @@
     - [Search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching)
     - [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks)
     - [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)
-  - [Basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples)
   - [CliFM specifics](https://github.com/leo-arch/clifm/wiki/Specifics)
     - [Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)
     - [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)
