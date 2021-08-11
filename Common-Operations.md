@@ -404,41 +404,46 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 
 ## Basic usage examples
 
-**NOTE**: Two important tips: **1)** Always try <kbd>TAB</kbd>: `TAB completion` is available for many things; **2)** Pay attention to CliFM's suggestions: whenever a possible completion/expansion is available, `Gemini`, the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), will print it next to the current cursor position: if that is what you want, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion: the text typed so far will be automatically replaced by the given suggestion.
+Two important tips before starting:
+
+**1)** Always try <kbd>TAB</kbd>: [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) is available for many things.
+
+**2)** Pay attention to CliFM's `suggestions`: whenever a possible completion/expansion is available, `Gemini`, the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), will print it next to the current cursor position: if that is what you want, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion: the text typed so far will be automatically replaced by the given suggestion. Otherwise, the suggestion will be ignored.
 
 | Command | Description |
 | --- | --- |
-| `n myfile mydir/` | Create a new file named _myfile_ and a new directory named _mydir_ (note the ending slash). Since CliFM is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` or `mkdir dir` (`md` can be used as well) |
-| `md mydir` | Create a new directory named _mydir_ |
-| `n mydir/ && mydir` | Create a directory named _mydir_ and cd into it at once |
-| `/etc` | Change directory to _/etc_ |
-| `5` | Change to a directory in the current directory by ELN (say 5). **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure 5 is the directory you want |
-| `12` | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure 12 is the file you want |
-| `12&` | Open in the background the file whose ELN is 12 |
-| `o myfile.txt application` / `application myfile.txt` | Open _myfile.txt_ with _application_. Add the ampersand character to open it in the background: `myfile.txt application&` or `12 application&` |
-| `j xproj` | [Jump](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) to _~/media/data/docs/work/mike/xproject_. **NOTE**: This depends however on the database ranking. For more accuracy: `j mike xproj` |
-| `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | Go back to the directory you came from. **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go back to the first directory |
+| `n myfile` | Create a new file named _myfile_. Since CliFM is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` |
+| `n mydir/` / `md mydir` | Create a new directory named _mydir_ (note the ending slash in the `n` command). You can also use `mkdir` |
+| `n mydir/ && mydir` | Create a directory named _mydir_ and cd into it at once (provided the first operation was successful) |
+| `/etc` | Change the current directory to _/etc_ |
+| `5` | Change to the directory whose **ELN**<sup>1</sup> is `5`. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `5` is the directory you want |
+| `myfile.txt` | Open _myfile.txt_. The default associated application will be used to open the file. See the [resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) and the [mm command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import) to manage default opening applications |
+| `12` | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `12` is the file you want. Use the ampersand character to open the file in the background. Example: `12&`. File names could be used as well: `myfile.txt` or `myfile.txt&` |
+| `j xproj` | The `j` command allows you to fuzzy jump to already visited directories. In this example, jump to _~/media/data/docs/work/mike/xproject_, provided this directory has been already visited (that is, is in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)). For more accuracy you can try `j mike xproj`. Syggestions are available for this command to make the search easier |
+| `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | Go back in the directory history list (the previously visited directory). **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go forth in the directory history list |
 | <kbd>Alt-l</kbd> | Toggle detail/long view mode on/off |
-| `p4` | Print the properties of the file whose ELN is 4 |
-| `chmod 644 4` | Change permissions of the file whose ELN is 4 to `644` |
+| `p4` | Print the properties of the file whose ELN is `4` |
+| `chmod 644 4` | Change permissions of the file whose ELN is `4` to `644` |
 | `rf` / `.` | Reprint the list of files in the current directory |
-| `/png` / `/*.png` / `/.*png$` | Search files ending with `.png` in the current directory |
+| `/png` / `/*.png` / `/.*png$` | [Search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) for files ending with `.png` in the current directory |
 | `s *.c :my_project/` | [Select](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) all C files in _my-project/_ |
 | `s 1-4 8 19-26` | Select multiple files in the current directory by ELN |
-| `sb` | List selected files |
+| `sb` | List currently selected files |
 | `ds` | Deselect a few files |
+| `c sel` | Copy selected files into the current directory |
 | `m sel` | Move selected files into the current directory |
-| `r sel` | Remove all selected files |
-| `myfile.txt` | Open _myfile.txt_ (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)) |
-| `bm add mydir` | [Bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) _mydir/_ |
-| `bm` / <kbd>Alt-b</kbd> | Open a bookmarked file or cd into a bookmarked directory |
+| `r sel` | Remove all selected files at once |
+| `bm add mydir` | [Bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) the directory named _mydir/_. Regular files can also be bookmarked <sup>2</sup> |
+| `bm` / <kbd>Alt-b</kbd> | Open the bookmarks screen. Here you can select the desired bookmark by just entering the corresponding ELN or shortcut |
 | `ws2` / <kbd>Alt-2</kbd> | Switch to the second [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) |
 | `edit` / <kbd>F10</kbd> | View and/or edit the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#files) |
-| `pf set test` | Change to [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) _test_ |
-| `hf on` / <kbd>Alt-.</kbd> | Show hidden files |
+| `pf set test` | Change to the [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) named _test_ |
+| `hf on` / <kbd>Alt-.</kbd> | Show hidden files. Press <kbd>Alt-.</kbd> to hide hidden files again |
 | `actions` | List available actions/[plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) |
 | `-` | Want [file previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)? |
 | `icons on` | Want [icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk)? |
 | `q` | I'm tired, quit |
 
+<sup>1</sup> `ELN` amounts to `Entry List Number`, that is, the number at the left of each listed file name. Consult the [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) and the [interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) sections for more details. \
+<sup>2</sup> You can also enter `bm edit` or press <kbd>F11</kbd> to open the bookmarks file and manually enter the desired bookmark.
 For more advanced use cases see the [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced#advanced-tricks) page.
