@@ -183,7 +183,7 @@ There are several ways of getting help in CliFM.
 
 A convenient way of getting full information about CliFM commands is via the `ih` action, bound by default to the interactive help plugin ([ihelp.sh](https://github.com/leo-arch/clifm/blob/master/plugins/ihelp.sh)).
 
-Just type `ih` to run the plugin (it depends on `FZF`) and select the command you want to obtain information about.
+Just type `ih` to run the plugin (it depends on [FZF](https://github.com/junegunn/fzf)) and select the command you want to obtain information about.
 
 ---
 
