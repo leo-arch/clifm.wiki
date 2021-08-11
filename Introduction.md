@@ -911,7 +911,7 @@ With no argument, prints the currently used resource opener (by default, `Lira`,
 
 #### **p, pr, prop** _ELN/FILE ... n_
 
-Print file properties for _ELN/FILE_. The output of this function is much like the combined output of `ls -l` and `stat`. By default, directories size is not shown. Use `pp` instead of just p to print directories size as well (it could take longer depending on the directory's content).
+Print file properties for _ELN/FILE_. The output of this function is much like the combined output of `ls -l` and `stat` shell commands. By default, directories size is not shown. Use `pp` instead of just `p` to print directories size as well (it could take longer depending on the directory's content).
 
 ---
 
