@@ -443,7 +443,7 @@ Two important tips before starting:
 | `edit` / <kbd>F10</kbd> | [Configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#files) | View and/or edit the configuration file |
 | `pf set test` | [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) | Change to the profile named _test_. If the profile does not exist, it will be created |
 | `hf on` / <kbd>Alt-.</kbd> | | Show hidden files. Press <kbd>Alt-.</kbd> to hide these files again |
-| `st version rev` | [Sort files](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) | Sort the current list of files by size in reverse order. You can use <kbd>Alt-z</kbd> and <kbd>Alt-x</kbd> to quickly switch sorting methods | 
+| `st size rev` | [Sort files](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) | Sort the current list of files by size in reverse order. You can use <kbd>Alt-z</kbd> and <kbd>Alt-x</kbd> to quickly switch sorting methods | 
 | `actions` | [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) | List available actions/plugins |
 | `-` | [Files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) | Navigate the file system via `fzf`, including files preview<sup>3</sup> |
 | `icons on` | [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) | Enable icons<sup>3</sup> |
@@ -452,5 +452,7 @@ Two important tips before starting:
 <sup>1</sup> `ELN` amounts to `Entry List Number`, that is, the number at the left of each listed file name. Consult the [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) and the [interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) sections for more details. \
 <sup>2</sup> You can also enter `bm edit` or press <kbd>F11</kbd> to open the bookmarks file and manually add/remove/edit the desired bookmark. \
 <sup>3</sup> Both files preview and icons depend on third-party software. See the corresponding links.
+
+**Note**: If you experience any problem with the default keybindings, consult the [Keybindings issues](https://github.com/leo-arch/clifm/wiki/Introduction/#keybindings-issues) section.
 
 For more advanced use cases see the [Common operations](https://github.com/leo-arch/clifm/wiki/Common-Operations#common-operations) and the [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced#advanced-tricks) pages.
