@@ -423,7 +423,7 @@ Two important tips before starting:
 | `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | [Back](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln) / [Forth](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth-h-hist-clear-eln) | Go back in the directory history list (the previously visited directory). **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go forth in the directory history list |
 | <kbd>Alt-l</kbd> | | Toggle detail/long view mode on/off |
 | `p4` | [Files properties](https://github.com/leo-arch/clifm/wiki/Introduction#p-pr-prop-elnfile--n) | Print the properties of the file whose ELN is `4`. To include directories size as well, use the `pp` command: `pp4` |
-| `chmod 644 4` | | Change permissions of the file whose ELN is `4` to `644`. To just change the executable bit of a file, you can use the `te` command: `te4` |
+| `chmod 644 4` | | Change permissions of the file whose ELN is `4` to `644`. To just change the executable bit of a file, you can use the `te` command: `te4`. Any shell command can make use of ELN's. Ex: `diff 1 2` |
 | `rf` / `.` | | Reprint the list of files in the current directory |
 | `/*.png` / `/.*png$` | [Files search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) | Search for files ending with `.png` in the current directory. To just search for files containing `query` in their names, issue `/query` |
 | `s *.c :my_project/` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select all C files in the directory _my_project/_ |
