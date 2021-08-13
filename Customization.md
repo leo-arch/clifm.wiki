@@ -50,13 +50,13 @@ By default, for example, CliFM's prompt line is this:
 
 A more "classic" prompt could be construed as follows:
 
-```
+```sh
 \u@\h \w> 
 ```
 
 or, using now command substitution:
 
-```
+```sh
 $(whoami)@$(hostname) $(pwd)> 
 ```
 
@@ -173,9 +173,9 @@ The following codes are used for different elements of [CliFM's interface](https
 | `sf` | ELN's, bookmark names, files and directories suggestions |
 | `sc` | Aliases and command names suggestions |
 | `sx` | Suggestions for CliFM internal commands and parameters |
-| `bm` | Bookmarked directory in the bookmarks screen |
+| `bm` | Entries in the bookmarks screen |
 | `dc` | Files counter color |
-| `df` | Default color |
+| `df` | Default color<sup>1</sup> |
 | `dh` | Directory history index color |
 | `dl` | Dividing line color |
 | `el` | ELN color |
@@ -189,21 +189,28 @@ The following codes are used for different elements of [CliFM's interface](https
 | `wc` | Welcome message color |
 | `wm` | Warning message indicator  color |
 
-Color codes are just traditional [ANSI color codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#color-codes) less the escape character and the final `m`. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file: `di=01;34`. If you want ELN's to be red, add this code to the `InterfaceColors` line:
+<sup>1</sup> The default color is used when no specific color needs to be used, that is, as the base color of the interface. For example, after printing a file name, the color will be set back to `df`. As a rule of thumb and for consistency reasons, this color should be set to the foreground color of the console/terminal emulator.
 
+Color codes are just traditional [ANSI color codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#color-codes) less the escape character and the final `m`. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file:
+```sh
+di=01;34
 ```
+
+If you want ELN's to be red, add this code to the `InterfaceColors` line:
+
+```sh
 el=00;31
 ```
 
 Color codes can be used for file extensions as well using this format: `*.ext=color`. For example, to print C source files in bold green, add this to the `ExtColors` line in the corresponding color scheme file:
 
-```
+```sh
 *.c=01;32
 ```
 
 Though by default CliFM uses only 8 colors, you can use 256 and [RGB colors](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) as well. For example:
 
-```
+```sh
 fi=04;38;2;245;76;00;48;2;00;00;255
 ```
 
@@ -249,7 +256,7 @@ Hex  | Oct  | Symbol
 
 In this case, supposing you want to use <kbd>F12</kbd> to open the configuration file, the keybinding would be any of the following:
 
-```
+```sh
 open-config:\x1b\x5b\x32\x34\x7e (Hex)
 open-config:\033\133\062\064\176 (Oct)
 open-config:\e[24~ (Symbol)
@@ -271,7 +278,7 @@ CliFM provides four customizable keybindings for custom plugins. The procedure f
 
 **2)** Link `pluginx` (where `x` is the plugin number `[1-4]`) to your plugin using the `actions edit` command. For example: 
 
-```
+```sh
 plugin1=myplugin.sh
 ```
 
@@ -293,25 +300,25 @@ To create a new alias, just add it to the configuration file as follows:
 
 2) Add the new alias using this syntax:
 
-```
+```sh
 alias myalias='command arguments'
 ```
 
 or, to alias a file or directory name:
 
-```
+```sh
 alias myalias='/path/to/file'
 ```
 
 After saving the file (CliFM automatically updates aliases and settings), you can run your alias as any other command. For example:
 
-```
+```sh
 cd myalias` (or just `myalias`)
 ```
 
 or
 
-```
+```sh
 myalias some_extra_argument
 ```
 
@@ -319,7 +326,7 @@ Bear in mind that when adding arguments to an alias they will be appended to the
 
 A nice and neat way of using aliases is aliasing those directories or files you use the most, ideally, using a one character alias:
 
-```
+```sh
 alias a='/my/very/important/directory'
 ```
 
@@ -335,7 +342,7 @@ CliFM allows you to automatically run shell commands in two different ways:
 
 Open the profile file (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`) and add there whatever shell command you want, for example:
 
-```
+```sh
 echo "This is a profile command"
 ```
 
