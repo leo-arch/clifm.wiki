@@ -412,14 +412,14 @@ The result of the search could be further filtered by specifying a filter type:
 
 For example, 
 
-```
+```sh
 /[.-].*d$ -d Documents/
 ```
 will list all directories containing a dot or a dash and ending with 'd' in the directory named "Documents".
 
 The quick search function also supports invert search: prepend the exclamation mark (!) to negate a given search pattern. For example:
 
-```
+```sh
 !.*s$ -d /etc
 ```
 will match all directories in `/etc` NOT ending with `s`, just as `!D*` will match all files in the current directory NOT starting with `D`.
@@ -486,7 +486,7 @@ To create multiple aliases for files at once, this is the recommended procedure:
 2) Export the selected files into a temporary file running `exp sel`; \
 3) Edit this file to contain only valid alias lines:
 
-```
+```sh
 alias a1='file1'
 alias b1='file2'
 alias c1='file3'
@@ -510,7 +510,7 @@ Unlike `cd ..`, which sends you to the parent directory of the current directory
 
 CliFM keeps a record of all visited directories. You can see this list by typing `b hist`, `b h` or `bh`, and you can access any element in this list by simply passing the corresponding ELN in this list to the back command. Example:
 
-```
+```sh
 :) > ~ $ bh
 1 /home/user
 2 /etc
@@ -537,11 +537,11 @@ Create symbolic links (in the current directory) for each specified file. The us
 
 With no argument, open the bookmarks menu. Here you can cd into the desired bookmark by entering either its ELN, its shortcut or its name. In this screen you can also add, remove or edit your bookmarks by simply typing 'e' to edit the bookmarks file, which is simply a list of lines with this format:
 
-```
+```sh
 [shortcut]name:path
 ```
 Example:
-```
+```sh
 [d]documents:/home/user/documents
 ```
 
@@ -555,7 +555,7 @@ A handy use for the bookmarks function, provided the expand-bookmarks option is 
 
 Rename at once all files passed as arguments to the function. It accepts single and multiple file names, wildcards, ELN ranges, and the `sel`  keyword. For example:
 
-```
+```sh
 br myfile 4-10 sel
 ```
 
@@ -589,11 +589,11 @@ CliFM supports `advcp` and `wcp` to copy files (to add a progress bar to `cp`). 
 
 The `l` command allows the use of the `e, edit` option to modify the destination of a symbolic link. For example:
 
-```
+```sh
 l e 12
 ```
 or
-```
+```sh
 le 12
 ```
 to relink the symbolic link corresponding to the ELN 12.
@@ -698,12 +698,12 @@ Print an extract from 'What is Free Software?', written by Richard Stallman.
 
 With no argument, print the current filter. To remove the current filter use the `unset` option. To set a new filter enter `ft REGEX`, for example: 
 
-```
+```sh
 ft ^.
 ```
 to prevent hidden files from being listed, or
 
-```
+```sh
 ft .*~$
 ```
 to exclude backup or temporary files.
@@ -844,7 +844,7 @@ With no arguments, prints the list of messages in the current session. The `clea
 
 Create new files and/or directories. File names ending with a slash (`/`) will be taken as directory names and created via the shell command `mkdir -p`. Otherwise, they will be created using the `touch` shell command. Example:
 
-```
+```sh
 n myfile mydir/
 ```
 
@@ -882,7 +882,7 @@ _<sup>2</sup>_ If running CliFM as a normal, unprivileged user, you will probabl
 
 **TIP**: Another way to easily handle remote connections is via [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases). Edit the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and set two aliases, one to connect and another one to disconnect from the remote. For example:
 
-```
+```sh
 alias w_on="net sftp://john@192.168.0.25:Documents/misc port=2222"
 alias w_off="fusermount3 -u /tmp/clifm/remote/john@192.168.0.25:Documents_misc"
 ```
@@ -972,7 +972,7 @@ Reload all settings, except those passed as command line arguments, from the [co
 
 Send one or multiple elements (either files or directories) to the Selection Box. `sel` accepts individual elements, range of elements, say 1-6, file names and paths, just as wildcards (globbing) and regular expressions. Example:
 
-```
+```sh
 s 1 4-10 ^r file* filename /path/to/filename
 ```
 
@@ -980,34 +980,34 @@ To deselect selected files, use the `ds` command, or the <kbd>Alt-d</kbd> keyboa
 
 Just as in the search function, it is also possible to further filter the list of matches indicating the desired file type. For instance,
 
-```
+```sh
 s ^ -d
 ```
 will select all directories in the current working directory. For available file type filters see the search function above.
 
 By default, the selection function operates on the current working directory. To select files in any other directory use the `:PATH` expression. For example, to select all regular files with a .conf extension in the /etc directory, the command would be:
 
-```
+```sh
 s .*\.conf$ -r :/etc
 ```
 or using wildcards:
-```
+```sh
 s *.conf -r :/etc
 ```
 
 Just as in the case of the search function, inverse matching is supported for patterns, either wildcards or regular expressions. To invert or reverse the meaning and action of a pattern, just prepend an exclamation mark (`!`). E.g., to select all non-hidden regular files in the Documents directory, issue this command:
 
-```
+```sh
 s !^. -r :Documents
 ````
 or, to select all directories in /etc, except those ending with ".d":
-```
+```sh
 s !*.d -d :/etc
 ```
 
 Glob and regular expressions could be used together. For example:
 
-```
+```sh
 s ^[r|R].*d$ /etc/*.conf
 ```
 will select all files starting with either 'r' or 'R' and ending with 'd' in the current working directory, plus all .conf files in the /etc directory. However, this use is discouraged if both patterns refer to the same directory, since the second one will probably override the result of the first one.
@@ -1107,13 +1107,13 @@ The `paste sel` or `v sel` command copies the currently selected files, if any, 
 
 To copy these files into another directory, tell `paste` where to copy these files. Ex:
 
-```
+```sh
 paste sel /path/to/directory
 ```
 
 The copy command (`c`) could be used in the same way:
 
-```
+```sh
 c sel
 ```
 indeed copies selected files into the current directory.
@@ -1233,7 +1233,7 @@ You need to create a customized keymap based on your current keymap (here I use 
 
 Finally, add this line to `/etc/rc.conf`:
 
-```
+```sh
 keymap="us.clifm.kbd"
 ```
 **Note**: For more information about this issue, consult [this article](https://www.emacswiki.org/emacs/MetaKeyProblems) from the `EmacsWiki` \
@@ -1250,13 +1250,13 @@ Add the `metaesc` flag to your current encoding in `/etc/wscons.conf`. Example: 
 You might need to reboot the machine for changes to take effect.
 
 **b)** _Konsole_ terminal emulator: <kbd>Shift-Left</kbd> and <kbd>Shift-Right</kbd> are not bound by default, so that you need to bind them manually. Go to Settings -> Edit current profile -> Keyboard -> Default (Xfree4), and add these values:
-```
+```sh
 Left+Shift	\E[1;2D
 Right+Shift	\E[1;2C
 ```
 
 **c)** _Mlterm_: Alt keybindings key do not work by default. To fix this, copy `/etc/mlterm/main` to `~/.mlterm/main` and set the following settings:
-```
+```sh
 mod_meta_key = alt
 mod_meta_mode = esc
 ```
