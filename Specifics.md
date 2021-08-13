@@ -405,7 +405,7 @@ The order of these checks could be customized via the `SuggestionStrategy` optio
 | `j` | The directory jumper database |
 | `-` | Skip a check |
 
-The value taken by `SuggestionStrategy` is a string of six(6) characters containing the above letters. The letters order in this string specifies the order in which the suggestion checks will be performed. For example, to perform all checks in the same order above, the value of the string should be `abcedfhj` (without quotes). Or, if you prefer to run the history check first: `habcefj`. Finally, you can ignore one or more checks using a dash (`-`). So, to ignore the bookmarks and aliases checks, set `SuggestionStrategy` to `h--cefj`. The default value for this option is `ehfjbac`.
+The value taken by `SuggestionStrategy` is a string of seven characters containing the above letters. The letters order in this string specifies the order in which the suggestion checks will be performed. For example, to perform all checks in the same order above, the value of the string should be `abcefhj` (without quotes). Or, if you prefer to run the history check first: `habcefj`. Finally, you can ignore one or more checks using a dash (`-`). So, to ignore the bookmarks and aliases checks, set `SuggestionStrategy` to `h--cefj`. The default value for this option is `ehfjbac`.
 
 **Note**: The check for program names in `PATH` is always executed at last, except when the `ExternalCommands` option (see also the `--no-ext` command line option or the `ext` command) is disabled, in which case suggestions for them are simply not displayed.
 
@@ -420,7 +420,7 @@ The color of the suggested string could be customized in the [color schemes file
 | `sc` | Aliases and commands suggestions (program names in `PATH`) (_6 above_) | `02;31` (dimmed red) |
 | `sx` | Suggestions for CliFM internal commands and parameters (_1 above_) | `02;32` (dimmed green) |
 
-_<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest file names using the corresponding file type color instead of the generic one defined by the `sf` code. This applies to checks 3-5 and 8 above.
+_<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest file names using the corresponding file type color instead of the generic one defined by the `sf` code. This applies to checks 3-5 and 8-9 above.
 
 #### Known issues
 
@@ -433,7 +433,7 @@ You might need to reboot the computer for changes to take effect.
 
 However, there are two drawbacks with this workaround:
 1) X won't work
-2) <kbd>Alt</kbd> keybindings won't work either. To fix this issue consult the [Keybindings issues section](https://github.com/leo-arch/clifm/wiki/Introduction/#keybindings-issues). 
+2) <kbd>Alt</kbd> keybindings won't work either. To fix this issue consult the [Keybindings issues section](https://github.com/leo-arch/clifm/wiki/Introduction/#keybindings-issues).
 
 ---
 
