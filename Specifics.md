@@ -144,14 +144,14 @@ The following is the list of options you'll find in the configuration file:
 
 The profile file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`.  In this file you can add those commands you want to be executed at startup, even before files listing. You can also permanently set here some custom variables. For instance:
 
-```
+```sh
 dir="/path/to/folder"
 ```
 This variable may be used as a shortcut to the specified folder, for instance: `cd $dir`.
 
 Custom variables could also be temporarily defined via the command prompt:
 
-```
+```sh
 user@hostname ~ $ var="This is a test"
 ```
 
@@ -263,19 +263,19 @@ Each line in the MIME list file consists of:
 
 Note that the syntax departs here from the Freedesktop specification in that `Lira` does not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
 
-```
+```sh
 X:MIME=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
 ```
 
 or, for file extensions:
 
-```
+```sh
 X:E:EXT=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
 ```
 
 To specify applications for non-graphical environments, negate `X` as follows:
 
-```
+```sh
 !X:E:EXT=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
 ```
 
@@ -283,7 +283,7 @@ Examples:
 
 Match single extension:
 
-```
+```sh
 X:E:^txt$:leafpad;mousepad;kate;gedit
 !X:E:^txt$:nano;vim;vi;emacs
 ```
@@ -292,25 +292,25 @@ Note the `E` character: it indicates that this rule is intended to match a file 
 
 Match multiple extensions:
 
-```
+```sh
 X:E:^(sh|c|py|pl)$:geany;leafpad;nano
 ```
 
 Match single mimetype:
 
-```
+```sh
 X:^audio/mp3$=mpv %f --terminal=no;ffplay -nodisp -autoexit;mpv;mplayer
 ```
 
 Match multiple mimetypes:
 
-```
+```sh
 X:^audio/.*=mpv %f --terminal=no;mplayer;mplayer2;vlc;gmplayer;smplayer;totem
 ```
 
 In case of MIME types, you can also write the entire expression without relying on any regular expression. For example:
 
-```
+```sh
 X:text/plain=nano
 ```
 
@@ -426,7 +426,7 @@ _<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration
 
 Suggestions won't work on the default FreeBSD console (`vt`, _AKA_ `Newcons`), since it does not support `ECMA-48` status report commands, necessary to get the current cursor position to print suggestions. As a workaround, you can switch to the `sc` console (_AKA_ `syscons`), which does support `ECMA-48` commands. Edit `/boot/loader.conf` and set `kern.vty` to `sc`:
 
-```
+```sh
 kern.vty="sc"
 ```
 You might need to reboot the computer for changes to take effect.
@@ -455,7 +455,7 @@ CliFM supports up to eight workspaces (also known as `tabs`). Each workspace has
 
 To switch between workspaces you can use the [ws](https://github.com/leo-arch/clifm/wiki/Introduction#ws-num---) command or press <kbd>Alt-[1-4]</kbd>. For example, to switch to workspace 3:
 
-```
+```sh
 ws3
 ```
 
@@ -465,7 +465,7 @@ or
 
 You can also select your starting workspace via command line parameters using the `-w`, `--workspace` option. This option could be used in combination with positional parameters to set the starting path as well. So, to start in `/etc` in the workspace 4, start CliFM as follows:
 
-```
+```sh
 clifm -w4 /etc
 ```
 
