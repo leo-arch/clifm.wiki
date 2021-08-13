@@ -258,13 +258,13 @@ export CLIFM_FILTER="!.*\.ext$"`
 
 b. Via the **Filter** option in the configuration file (do not quote the expression):
 
-```
+```sh
 Filter=!.*\.ext$
 ```
 
 c. Via the `ft` command (do not quote the expression):
 
-```
+```sh
 ft !.*\.ext$
 ```
 
@@ -314,7 +314,7 @@ Wildcards and regular expressions are understood by all CliFM internal commands,
 
 You can certainly do something like this:
 
-```
+```sh
 cd Do*
 ```
 
@@ -324,13 +324,13 @@ to access a directory called `Documents`.
 
 However, the true power of glob and regular expressions is manifested by the [search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) and [selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) functions. For example:
 
-```
+```sh
 `/*.png`
 ```
 
 (`/.*png$` also works) to list all files in the current directory ending with ".png"
 
-```
+```sh
 s .*\.[ch]
 ```
 to select all C source (.c) and header (.h) files in the current directory.
