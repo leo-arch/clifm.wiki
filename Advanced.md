@@ -220,9 +220,20 @@ Though CliFM natively supports the use of icons, it is not enabled by default. H
 **2)** Once the icons are set, just run CliFM with the `--icons` command line option, or, once in the program itself, just enter `icons on`. \
 That's it.
 
-**NOTE**: Icons might not work for all terminal emulators. For compatibility issues consult the icons-in-terminal [Github repository](https://github.com/sebastiencs/icons-in-terminal).
+**NOTE**: For the time being there is no option to customize icons. However, if you feel adventurous, you can edit the source code and [recompile the program](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation). Icons are defined in the [icons.h](https://github.com/leo-arch/clifm/blob/master/src/icons.h) header file in the form of constants taken from [icons-in-terminal.h](https://github.com/leo-arch/clifm/blob/master/src/icons-in-terminal.h) (provided by the [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) project), and [icons-nerdfont.h](https://github.com/leo-arch/clifm/blob/master/src/icons-nerdfont.h). Changing icons is as simple as replacing the Unicode value (ex: `\u1234`) for each icon you want to change.
 
-**NOTE 2**: For the time being there is no option to customize icons. However, if you feel adventurous, you can edit the source code and [recompile the program](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation). Icons are defined in the [icons.h](https://github.com/leo-arch/clifm/blob/master/src/icons.h) header file in the form of constants taken from [icons-in-terminal.h](https://github.com/leo-arch/clifm/blob/master/src/icons-in-terminal.h) (provided by the [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) project), and [icons-nerdfont.h](https://github.com/leo-arch/clifm/blob/master/src/icons-nerdfont.h). Changing icons is as simple as replacing the Unicode value (ex: \u1234) for each icon to be changed. 
+### Issues with icons
+
+If experiencing some issue when trying to enable icons, consider the following suggestions:
+
+1) Make sure a proper font is installed. Consult the [icons section](#Icons)
+2) Check whether your terminal supports wide glyphs.
+3) If using a patched `Nerdfont`, your terminal must be set to use this font, either via the GUI, if available, or the `.Xresources` file. If the latter:
+* List font names: `fc-list | cut -d: -f2 | sort -u`
+* Now, edit `~/.Xresources` and use the chosen font (name) for your terminal (say, `urxvt`):
+```sh
+URxvt*font: xft:NAME:size=12
+```
 
 ---
 
