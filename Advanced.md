@@ -171,7 +171,7 @@ However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pisto
 | files info | [exiftool](https://github.com/exiftool/exiftool), [mediainfo](https://github.com/MediaArea/MediaInfo) or file |
 | fonts | [fontpreview](https://github.com/sdushantha/fontpreview) or [fontforge](https://github.com/fontforge/fontforge) |
 | highlight | [bat](https://github.com/sharkdp/bat), highlight or pygmentize |
-| images | kitty terminal, imagemagick, and [ueberzug](https://github.com/seebye/ueberzug) or [viu](https://github.com/atanunq/viu) or [catimg](https://github.com/posva/catimg) or [img2txt](https://github.com/hit9/img2txt) or [pixterm](https://github.com/eliukblau/pixterm) |
+| images | Either kitty terminal, imagemagick, and [ueberzug](https://github.com/seebye/ueberzug) or [viu](https://github.com/atanunq/viu) or [catimg](https://github.com/posva/catimg) or [img2txt](https://github.com/hit9/img2txt) or [pixterm](https://github.com/eliukblau/pixterm) |
 | json | python or pq |
 | markdown | [glow](https://github.com/charmbracelet/glow) |
 | PDF | pdftoppm, [pdftotext](https://github.com/jalan/pdftotext) or mutool |
