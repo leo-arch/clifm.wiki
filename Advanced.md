@@ -7,7 +7,7 @@
 * [Plugins](#plugins)
 * [Files preview](#files-prewiew)
 * [Git integration](#git-integration)
-* [Icons](#icons)
+* [Icons](#icons-smirk)
 * [Files filters](#files-filters)
 * [Standard input](#standard-input)
 * [Wildcards and REGEX](#wildcards-and-regex)
@@ -226,9 +226,11 @@ That's it.
 
 If experiencing some issue when trying to enable icons, consider the following suggestions:
 
-1) Make sure a proper font is installed. Consult the [icons section](#Icons)
-2) Check whether your terminal supports wide glyphs.
-3) If using a patched `Nerdfont`, your terminal must be set to use this font, either via the GUI, if available, or the `.Xresources` file. If the latter:
+**1)** Make sure a proper font is installed. Consult the [icons section](#icons-smirk). \
+**2)** Check whether your terminal supports Unicode:
+* Issue this command on it: `echo -e '\xe2\x82\xac'`. It should print an euro sign. If not, it most likely do not support Unicode.
+
+**3)** If using a patched `Nerdfont`, your terminal must be set to use this font, either via the GUI, if available, or the `.Xresources` file. If the latter:
 * List font names: `fc-list | cut -d: -f2 | sort -u`
 * Now, edit `~/.Xresources` and use the chosen font (name) for your terminal (say, `urxvt`):
 ```sh
