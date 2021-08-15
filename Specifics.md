@@ -243,7 +243,7 @@ Automatic maintenance is done on the database applying a few simple procedures:
 
 **NOTE**: Directories visited in the last 24 hours, just as bookmarked or pinned directories, and directories currently in use by some workspace, will not be removed from the database, no matter what their rank is. This is why the total rank could be higher than `MaxJumpTotalRank` and nonetheless no entry in the database gets deleted.
 
-The idea of `frecency` was, as far as I know, first devised and designed by Mozilla. See https://wiki.mozilla.org/User:Mconnor/Past/PlacesFrecency. However, it is also implemented, though using different algorithms, by different projects like `autojump`, `z.lua`, and `zoxide`.
+The idea of `frecency` was, as far as I know, first devised and designed by Mozilla. See https://wiki.mozilla.org/User:Mconnor/Past/PlacesFrecency. However, it is also implemented, though using different algorithms, by different projects like [autojump](https://github.com/wting/autojump), [z.lua](https://github.com/skywind3000/z.lua), and [zoxide](https://github.com/ajeetdsouza/zoxide).
 
 ---
 
