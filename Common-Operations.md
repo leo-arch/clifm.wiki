@@ -222,7 +222,7 @@ or, to select all directories in `/etc`, except those ending with ".d":
 s !*.d -d :/etc
 ```
 
-Glob and regular expressions could be used together. For example: `s ^[r|R].*d$ /etc/*.conf` will select all files starting with either 'r' or 'R' and ending with 'd' in the current working directory, plus all .conf files in the /etc directory. However, this use is discouraged if both patterns refer to the same directory, since the second one will probably override the result of the first one.
+Glob and regular expressions could be used together. For example: `s ^[r|R].*d$ /etc/*.conf` will select all files starting with either 'r' or 'R' and ending with 'd' in the current working directory, plus all `.conf` files in the `/etc` directory. However, this use is discouraged if both patterns refer to the same directory, since the second one will probably override the result of the first one.
 
 It is important to note that glob expressions are evaluated before regular expressions, in such a way that any pattern that could be understood by both kinds of pattern matching mechanisms will be evaluated first according to the former, that is, as a glob expression. For example, `.*`, as regular expression, should match all files. However, since glob expressions are evaluated first, it will only match hidden files. To select all files using a glob expression, try `.* *'`, or, with a regular expression: `^` or `(.*?)`. The keyboard shortcut `M-a` is also available to perform the same operation.
 
@@ -230,12 +230,12 @@ The Selection Box is accessible to different instances of the program, provided 
 
 To deselect selected files, use the `ds` command: you'll be prompted to select files to be deselected. To deselect all selected files at once, enter `ds *` or press <kbd>Alt-d</kbd>.
 
-Use the `sb` command (or <kbd>Alt-s</kbd>) to show the elements currently contained in the `Selection Box`.
+Use the `sb` command (or <kbd>Alt-s</kbd>) to show the entries currently contained in the `Selection Box`.
 
 ### Operating on selected files
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/sel.gif"></p>
 
-In order to operate on selected files the `sel` keyword is used: indeed, `sel` amounts to `all selected files`. In this way, you can use the `sel` keyword with any command, be it internal o external. For example:
+In order to operate on selected files the `sel` keyword is used: indeed, `sel` amounts to `all selected files`. In this way, you can use the `sel` keyword with any command, be it internal or external. For example:
 
 ```sh
 r sel
@@ -249,13 +249,13 @@ ls -l sel
 ```
 to print the properties of all selected files
 
-To operate only on some selected files, use the `fzfsel` plugin (invoked via the `*` action name) as follows:
+To operate only on _some_ selected files, use the [fzfsel plugin](https://github.com/leo-arch/clifm/blob/master/plugins/fzfsel.sh) (invoked via the `*` action name) as follows:
 
 ```sh
 * ls -l
 ```
 
-The user will be prompted to mark some selected files (via `FZF`), which then will be passed as parameters to the corresponding command, in this case `ls -l`.
+The user will be prompted to mark some selected files (you need to install `FZF` first), which then will be passed as parameters to the corresponding command, in this case `ls -l`.
 
 If you need to specify a specific position for marked selected files in your command, use the `%f` placeholder as follows:
 
