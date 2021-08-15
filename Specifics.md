@@ -193,7 +193,7 @@ The commands logs file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/log.cfm`. The
 
 The messages log file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/messages.cfm`. A file containing a list of system messages, either errors, warnings, or simple notices. The messages log format is: `[date] message`.
 
-#### KANGAROO's DATABASE
+#### KANGAROO'S DATABASE
 
 The [directory jumper database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/jump.cfm`.
 
