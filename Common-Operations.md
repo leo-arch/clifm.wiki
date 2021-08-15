@@ -74,7 +74,7 @@ where the underscore represents the current cursor position.
 
 To accept the given suggestion, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd>: the text typed so far will be automatically replaced by the corresponding suggestion.
 
-For more information about the suggestions system, consult the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page.
+For more information about the suggestions system, consult the [suggestions page](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions).
 
 ---
 
@@ -102,7 +102,7 @@ For more information about the suggestions system, consult the [suggestions](htt
 
 <sup>1</sup> Only provided that `/some/deep/directory` has been already visited and is in the jump database. See the [jump section](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) for more information. \
 <sup>2</sup> Fastback function: Each dot (`.`) after the first two dots means one more directory to go up. Thus, to go up four directories at once enter 5 dots: `.....` \
-<sup>3</sup> Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) section. \
+<sup>3</sup> Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks  section](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks). \
 <sup>4</sup> A directory must be already [pinned](https://github.com/leo-arch/clifm/wiki/Introduction#pin-filedir).
 
 ---
