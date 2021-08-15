@@ -193,15 +193,15 @@ The commands logs file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/log.cfm`. The
 
 The messages log file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/messages.cfm`. A file containing a list of system messages, either errors, warnings, or simple notices. The messages log format is: `[date] message`.
 
-#### KANGAROO DATABASE
+#### KANGAROO's DATABASE
 
 The [directory jumper database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/jump.cfm`.
 
 ---
 
-## Kangaroo _Frecency_ Algorithm
+## Kangaroo's _Frecency_ Algorithm
 
-`Kangaroo`, the directory jumper (invoked via the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)), is designed to learn the navigation habits of the user. The information is stored in a [database](#kangaroo-database) used to get the best match for a given string provided by the user. In this sense, `Kangaroo` is like a quick, smart, and evolved cd function.
+`Kangaroo`, the directory jumper (invoked via the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)), is designed to learn the navigation habits of the user. The information is stored in a [database](#kangaroos-database) used to get the best match for a given string provided by the user. In this sense, `Kangaroo` is like a quick, smart, and evolved cd function.
 
 The information stored in the database, always per directory, is:
 
@@ -212,7 +212,7 @@ The information stored in the database, always per directory, is:
 
 With this information it is possible to construct a ranking of directories to offer the user the most accurate matches for each query string. The matching algorithm takes into account mainly two factors: frequency and recency (which is why this kind of algorithm is often called a `frecency` algorithm).
 
-After getting an initial list of matches based on the query string(s) entered by the user, the frequency algorithm is applied on each entry in the list. The algorithm is quite simple: `(visits * 100) / days-since-first-visit`. As a result, we get the average of visits per day since the day of the first visit (what we call the directory rank).
+After getting an initial list of matches based on the query string(s) entered by the user, the frecency algorithm is applied on each entry in the list. The algorithm is quite simple: `(visits * 100) / days-since-first-visit`. As a result, we get the average of visits per day since the day of the first visit (what we call the directory rank).
 
 There are however some further steps in the ranking process: **Bonus points**.
 
@@ -225,7 +225,7 @@ Extra credits or penalties are assigned based on the directories last access tim
 | Within last week | `rank / 2` |
 | More than a week |  `rank / 4` |
 
-If the last query string matches the basename of a directory, the entry for this directory has 300 extra credits. This is done simply because we normally use directory basenames as query strings: they are easier to remember.
+If the last query string matches the basename of a directory, the entry for this directory gets 300 extra credits. This is done simply because we normally use directory basenames as query strings: they are easier to remember.
 
 In the same way, pinned directories get 1000 extra credits, bookmarked directories 500 credits, and directories currently in a workspace 300 credits.
 
@@ -237,11 +237,11 @@ Automatic maintenance is done on the database applying a few simple procedures:
 
 **a)** Each entry in the database is checked at startup to remove non-existent directories.
 
-**b)** Once the rank of a directory falls below `MinJumpRank` (by default 10), it is forgotten and deleted from the database. The `MinJumpRank` value can be customized in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). To make non-frequently visited directories disappear quicker from the database, increase this value.
+**b)** Once the rank of a directory falls below `MinJumpRank` (by default `10`), it is forgotten and deleted from the database. The `MinJumpRank` value can be customized in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). To make non-frequently visited directories disappear quicker from the database, increase this value.
 
-**c)** Once the sum total of ranks reaches `MaxJumpTotalRank` (by default 100000), each individual rank is divided by a dynamic factor so that the total rank becomes less than or equal to `MaxJumpTotalRank`. If some rank falls in the process below `MinJumpRank`, it is removed from the database. `MaxJumpTotalRank` can be modified in the configuration file. The higher the value of `MaxJumpTotalRank`, the more time directories will be kept in the database.
+**c)** Once the sum total of ranks reaches `MaxJumpTotalRank` (by default `100000`), each individual rank is divided by a dynamic factor so that the total rank becomes less than or equal to `MaxJumpTotalRank`. If some rank falls in the process below `MinJumpRank`, it is removed from the database. `MaxJumpTotalRank` can be modified in the configuration file. The higher the value of `MaxJumpTotalRank`, the more time directories will be kept in the database.
 
-**NOTE**: Directories visited in the last 24 hours, just as bookmarked and pinned directories, and directories currently in use by some workspace, will not be removed from the database, no matter what their rank is. This is why the total rank could be higher than `MaxJumpTotalRank` and nonetheless no entry in the database gets deleted.
+**NOTE**: Directories visited in the last 24 hours, just as bookmarked or pinned directories, and directories currently in use by some workspace, will not be removed from the database, no matter what their rank is. This is why the total rank could be higher than `MaxJumpTotalRank` and nonetheless no entry in the database gets deleted.
 
 The idea of `frecency` was, as far as I know, first devised and designed by Mozilla. See https://wiki.mozilla.org/User:Mconnor/Past/PlacesFrecency. However, it is also implemented, though using different algorithms, by different projects like `autojump`, `z.lua`, and `zoxide`.
 
