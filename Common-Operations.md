@@ -145,7 +145,7 @@ For more information about the suggestions system, consult the [suggestions page
 | Open/change to last selected file | | <kbd>Ctrl-Alt-g</kbd> | |
 | Bookmark last selected file | | <kbd>Ctrl-Alt-b</kbd> |
 
-<sup>1</sup> Files are opened using the application associated to either the file extension or the file's MIME type. `Lira`, CliFM's built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section.
+<sup>1</sup> Files are opened using the application associated to either the file extension or the file's MIME type. `Lira`, CliFM's built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener).
 
 ---
 
@@ -196,7 +196,7 @@ Just as in the search function, it is also possible to further filter the list o
 s ^ -d
 ```
 
-will select all directories in the current working directory. For available file type filters consult the [search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) section.
+will select all directories in the current working directory. For available file type filters consult the [search section](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching).
 
 By default, the selection function operates on the current working directory. To select files in any other directory use the `:PATH` expression. For example, to select all regular files with a `.conf` extension in the `/etc` directory, the command would be:
 
