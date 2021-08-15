@@ -150,9 +150,9 @@ For more information about the suggestions system, consult the [suggestions](htt
 ---
 
 ## Trashing files
-CliFM implements a built-in and [Freedesktop compliant](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html) trashing system.
+CliFM implements a built-in and [FreeDesktop compliant](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html) trash system.
 
-Only two commands are involved: [t](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash-elnfile--n-ls-list-clear-del-rm) (standing for `trash`) and [u](https://github.com/leo-arch/clifm/wiki/Introduction#u-undel-untrash--a-all) (standing for `undelete` or `untrash`)
+Only two commands are involved: [t (standing for `trash`)](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash-elnfile--n-ls-list-clear-del-rm) and [u (standing for `undelete` or `untrash`)](https://github.com/leo-arch/clifm/wiki/Introduction#u-undel-untrash--a-all).
 
 | Action | Command |
 | --- | --- |
@@ -271,7 +271,7 @@ Marked selected files will be inserted in the place of `%f`. If `%f` is not spec
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/search.gif"></p>
 
-Files searching is done in CliFM using the slash key (`/`). The general usage of the search function is as follows:
+Files searching is done in CliFM using the slash character (`/`). The general usage of the search function is as follows:
 
 ```sh
 /PATTERN [-filetype] [-x] [DIR]
@@ -280,7 +280,12 @@ Files searching is done in CliFM using the slash key (`/`). The general usage of
 Just type `/` followed by a glob or regular (or extended regular) expression, and CliFM will list all matches in the current working directory. For example, both
 
 ```sh
-/*.pdf` and `/.pdf$
+/*.pdf
+```
+
+and
+```sh
+/.pdf$
 ```
 
 will list all PDF files in the current working directory, the former using wildcards, and the second a regular expression.
@@ -301,7 +306,7 @@ will search for all files starting with 'A' in the directory corresponding to th
 /*.conf /etc
 ```
 
-will list all .conf files in the directory `/etc`. 
+will list all `.conf` files in the directory `/etc`. 
 
 The result of the search could be further filtered by specifying a filter type:
 
@@ -338,7 +343,7 @@ Otherwise, the search starts in `DIR`.
 
 ## File details
 
-By default, CliFM only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to that of `ls -l`, though it does not depends on `ls` at all.
+By default, CliFM only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to output of the `ls -l` shell command, though it does not depends on **ls**(1) at all.
 
 To get more detailed information about one or more files properties, use the `p` command (short for `prop`). For example:
 
@@ -348,7 +353,7 @@ p5 10
 
 to get information about those files whose ELN's are 5 and 10 (in the case of our image above, `Documents` and `.local` directories). The output format is based on the output of the `stat` shell command, but, again, it is completely independent from it.
 
-In the case of directories, you can use the `pp` command to include total directory size as well. Example:
+In the case of directories, you can use the `pp` command to include the total directory size as well. Example:
 
 ```sh
 pp5
@@ -382,9 +387,9 @@ For example:
 [d]documents:/home/user/documents
 ```
 
-To delete a bookmarks, just remove the corresponding line from the bookmarks file (`$XDG_CONFIG_HOME/clifm/profiles/NAME/bookmarks.cfm`).
+To delete a bookmark, just remove the corresponding line from the bookmarks file (`$XDG_CONFIG_HOME/clifm/profiles/NAME/bookmarks.cfm`).
 
-If you want to add or remove a bookmark directly from the command line, use the 'a' and 'd' arguments respectivelly. Example:
+If you want to add or remove a bookmark directly from the command line, use the `a` and `d` arguments respectively. Example:
 
 ```sh
 bm a /media/misc
@@ -396,9 +401,9 @@ or
 bm d
 ```
 
-You can also open a bookmark by typing `bm shortcut` or `bm name` (in which latter case TAB completion and auto-suggestions are available).
+You can also open a bookmark by typing `bm SHORTCUT` or `bm NAME` (in which latter case TAB completion and auto-suggestions are available).
 
-A handy use for the bookmarks function, provided the expand-bookmarks option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion and the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) system.
+A handy use for the bookmarks function, provided the `expand-bookmarks` option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion and the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) system.
 
 ---
 
