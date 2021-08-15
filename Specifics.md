@@ -70,18 +70,18 @@ The pipe (`CLIFM_BUS`) is deleted immediately after the execution of its content
 
 #### CONFIGURATION FILE
 
-The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`), and if not found, it will be created anew with default values. In this file you can permanently set up CliFM options, add [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) and some [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just recall that in order to use prompt commands you must allow the use of external commands. See the `-x` [command line option](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and the [ext](https://github.com/leo-arch/clifm/wiki/Introduction#ext-on-off-status) command.
+The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`), and if not found, it will be created anew with default values. In this file you can permanently set up CliFM options, add [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) and some [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just recall that in order to use prompt commands you must allow the use of external commands. See the [-x command line option](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and the [ext command](https://github.com/leo-arch/clifm/wiki/Introduction#ext-on-off-status).
 
 The following is the list of options you'll find in the configuration file:
 
 | Option | Default value | Description |
 | --- | --- | --- |
-| `Autocd` | _true_ | If set to _true_, a command name that is the name of a directory is executed as if it were the argument to the the `cd` command: `cd DIR` works the same as just `DIR` |
-| `AutoOpen` | _true_ | If set to _true_, a command name that is the name of a file is executed as if it were the argument to the the `o` command: `o FILE` works the same as just `FILE` |
+| `Autocd` | _true_ | If set to _true_, a command name that is the name of a directory is executed as if it were the argument to the the [cd command](https://github.com/leo-arch/clifm/wiki/Introduction#cd-elndir): `cd DIR` works the same as just `DIR` |
+| `AutoOpen` | _true_ | If set to _true_, a command name that is the name of a file is executed as if it were the argument to the the [open command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application): `o FILE` works the same as just `FILE` |
 | `AutoSuggestions` | _false_ | If set to _true_, enable the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions). See also the `SuggestFiletypeColor` and `SuggestionStrategy` options |
 | `ExpandBookmarks` | _false_ | If set to _true_, expand bookmark names into the corresponding bookmark path: if the bookmark is `name=/path`, `name` will be interpreted as `/path`. TAB completion is also available for bookmark names |
 | `CaseSensitiveList` | _false_ | Enable case sensitive listing for files in the current directory |
-| `CaseSensitiveDirJump` | _false_ | Enable case sensitive lookup for the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) function (via the [j](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) command) |
+| `CaseSensitiveDirJump` | _false_ | Enable case sensitive lookup for the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function (via the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)) |
 | `CaseSensitivePathComp` | _false_ | Enable case sensitive completion for file names |
 | `CdListsAutomatically` | _true_ | Should files be listed automatically when changing to a directory? |
 | `CdOnQuit` | _false_ | Write the last visited directory to `$XDG_CONFIG_HOME/clifm/.last` to be later accessed by the corresponding [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) at program exit |
@@ -93,7 +93,7 @@ The following is the list of options you'll find in the configuration file:
 | `DirhistMap` | _false_ | If set to _true_, print a map of the current position in the directory history list, showing previous, current, and next entries |
 | `DiskUsage` | _false_ | Print the disk usage of the file system the current directory belongs to |
 | `ExternalCommands` | _true_ | Should CliFM be allowed to run external, shell commands? |
-| `FilesCounter` | _true_ | The amount of files contained by a directory is informed next to the directory name (see the [interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) section). However, this feature might slow things down when, for example, listing files on a remote server. The files counter can be disabled here, via the `--no-files-counter` option, or using the [fc](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status) command while in the program itself |
+| `FilesCounter` | _true_ | The amount of files contained by a directory is informed next to the directory name (see the [interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) section). However, this feature might slow things down when, for example, listing files on a remote server. The files counter can be disabled here, via the `--no-files-counter` option, or using the [fc command](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status) while in the program itself |
 | `Filter` | No filter | Use a regular expression to [filter file names](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files. Do not quote the regular expression |
 | `LightMode` | _false_ | Enable the light mode to get some extra performance. See the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section for details |
 | `ListFoldersFirst` | _true_ | Whether to list directories first or not |
@@ -103,7 +103,7 @@ The following is the list of options you'll find in the configuration file:
 | `MaxHistory` | _1000_ | Maximum amount of commands to remember |
 | `MaxLog` | _500_ | Maximum amount of logs to keep |
 | `MaxPrintSelfiles` | _0_ | See description for `PrintSelfiles` below | 
-| `mvCmd` | _0_ | Set the default move command. Available options are: `0 = mv`, and `1 = advmv`. 1 adds a progress bar to `mv` |
+| `mvCmd` | _0_ | Set the default command to move files. Available options are: `0 = mv`, and `1 = advmv`. 1 adds a progress bar to `mv` |
 | `MaxJumpTotalRank` | _100000_ | When the sum of all ranks in the jump database reaches `MaxJumpTotalRank`, all ranks will be reduced 10%, and those falling below `MinJumpRank` will be deleted (exception made of directories in workspaces, bookmarked and pinned directories) |
 | `MaxPath` | _40_ | `MaxPath` is only used for the `/p` option of the prompt: the current working directory will be abbreviated to its basename (everything after last slash) whenever the current path is longer than `MaxPath` | 
 | `MinFilenameTrim` | _20_ | Minimum length at which a file name can be trimmed in long view mode (including ELN length and spaces) |
@@ -118,15 +118,15 @@ The following is the list of options you'll find in the configuration file:
 | `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
 | `ShowHiddenFiles` | _false_ | |
 | `Sort` | _1_ | Choose [sorting method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev). Only numbers are allowed |
-| `SortReverse` | _false_ | By default, CliFM sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [st](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) command) | 
+| `SortReverse` | _false_ | By default, CliFM sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [st command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)) | 
 | `SplashScreen` | _false_ | Print CliFM's logo screen at startup |
 | `StartingPath` | Current working directory | Specify CliFM's starting path |
 | `SuggestFiletypeColor` | _false_ | It set to true, suggest file names using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SuggestionStrategy` | _ehfjbac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SystemShell` | User's shell as specified in `/etc/passwd` | Set the shell to be used when running external commands |
-| `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new CliFM instance (with the `x` command), this option specifies the command to be used to launch a terminal emulator to run CliFM on it |
+| `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new CliFM instance (with the [x command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x-dir)), this option specifies the command to be used to launch a terminal emulator to run CliFM on it |
 | `Tips` | _true_ | Print a usage tip at startup |
-| `TrashAsRm` | _false_ | If set to _true_, the `r` command executes `trash` instead of the `rm` shell command to prevent accidental deletions |
+| `TrashAsRm` | _false_ | If set to _true_, the [r command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions |
 | `Unicode` | _true_ | Whether to be Unicode aware or not. If using a 100% ASCII setup (e.g. English), you can turn this off |
 | `WelcomeMessage` | _true_ | Print a welcome message at program startup |
 
@@ -249,7 +249,7 @@ The idea of `frecency` was, as far as I know, first devised and designed by Mozi
 
 ## Resource opener
 
-`Lira` is CliFM's built-in resource opener, and is controlled via the [mime](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import) command. File associations are stored in the MIME list file (see the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section).
+`Lira` is CliFM's built-in resource opener, and is controlled via the [mime command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the MIME list file (see the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section).
 
 When running for the first time, or whenever the MIME list file cannot be found, CliFM will copy the MIME definitions file from the DATADIR system directory (usually `/usr/share/clifm/mimelist.cfm`). This file follows a few simple syntax rules:
 
@@ -328,7 +328,7 @@ Besides the default TAB completion for command names and paths, you can also exp
 
 CliFM uses a Bash-style quoting system, so that this file name: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
 
-TAB completion for bookmarks, color schemes, profiles, sort method, and directory history (via the [j](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) command) is also available. To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function.
+TAB completion for bookmarks, color schemes, profiles, sort method, and directory history (via the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)) is also available. To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function.
 
 By default, path completion via the <kbd>TAB</kbd> key is performed ignoring case. To change this behavior, set `CaseSensPathComp` to `true` in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or run CliFM using the `--case-sens-path-comp` command line option.
 
@@ -453,7 +453,7 @@ For more information about actions and plugins, see the [plugins](https://github
 
 CliFM supports up to eight workspaces (also known as `tabs`). Each workspace has its own persistent path (or current directory), though everything else, like profile, settings, and selected files, is shared among workspaces. Workspaces allows the user to easily switch between the most used directories: do one thing in a workspace and then switch to a second or third one to continue working.
 
-To switch between workspaces you can use the [ws](https://github.com/leo-arch/clifm/wiki/Introduction#ws-num---) command or press <kbd>Alt-[1-4]</kbd>. For example, to switch to workspace 3:
+To switch between workspaces you can use the [ws command](https://github.com/leo-arch/clifm/wiki/Introduction#ws-num---) or press <kbd>Alt-[1-4]</kbd>. For example, to switch to workspace 3:
 
 ```sh
 ws3
@@ -523,9 +523,9 @@ The two most time consuming features are:
 
  2. In default mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) and [access(3)](https://www.man7.org/linux/man-pages/man3/access.3p.html) are used to gather information about listed files. Since these functions, especially when executed hundreds (and even thousands) of times, are quite time consuming, the **light mode** was implemented as an alternative listing process omitting all calls to these functions._<sup>2</sup>_ When running in light mode, however, only basic file classification is performed, namely, that provided by the `d_type` field of a `dirent` struct (see [readdir(3)](https://linux.die.net/man/3/readdir)), so that we cannot know in advance if a file is readable by the current user, if it is executable, SUID, SGID, if a symlink is broken, and so on. The file extension check is ignored as well, so that the color per extension feature is disabled.
 
-Besides these two features, a few more things can be disabled to get some extra speed (though perhaps unnoticeable): icons (if enabled), columns, colors, and, if already running without colors, file type indicators. Because listing lots of files could be expensive and time consuming, you can also try to limit the amount of files printed for each visited directory (see the [mf](https://github.com/leo-arch/clifm/wiki/Introduction#mf-num) command).
+Besides these two features, a few more things can be disabled to get some extra speed (though perhaps unnoticeable): icons (if enabled), columns, colors, and, if already running without colors, file type indicators. Because listing lots of files could be expensive and time consuming, you can also try to limit the amount of files printed for each visited directory (see the [mf command](https://github.com/leo-arch/clifm/wiki/Introduction#mf-num)).
 
 Despite the above, however, it is important to bear in mind that listing speed does not only depend on the program's code and enabled features, but also on the terminal emulator used. Old, basic terminal emulators like `Xterm`, `Aterm`, and the `kernel built-in console` are really slow compared to more modern ones like `Urxvt`, `Lxterminal`, `ST`, and `Terminator`, to name just a few.
 
-_<sup>1</sup>_ Disable the files counter either via the `--no-files-counter` command line option, the `FilesCounter` option in the configuration file or the [fc](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status) command. \
-_<sup>2</sup>_ Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file or the [lm](https://github.com/leo-arch/clifm/wiki/Introduction#lm-on-off) command.
+_<sup>1</sup>_ Disable the files counter either via the `--no-files-counter` command line option, the `FilesCounter` option in the configuration file or the [fc command](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status). \
+_<sup>2</sup>_ Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file or the [lm command](https://github.com/leo-arch/clifm/wiki/Introduction#lm-on-off).
