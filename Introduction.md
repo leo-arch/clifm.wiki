@@ -810,6 +810,13 @@ Toggle the light mode on/off. This option, aimed to make files listing faster th
 
 With no arguments, it prints the contents of the log file. If `clear` is passed as argument, all the logs will be deleted. `on`, `off`, and `status` enable, disable, and check the status of the log function for the current session.
 
+If logs are enabled, they are written to the [log file](https://github.com/leo-arch/clifm/wiki/Specifics#commands-log-file). This file contains a series of fields separated by a colon in the following way: `date:user:current_dir:command`.
+
+The following commands will be logged:
+
+1) External commands
+2) Internal commands able to modify the file system (such as `c`, `m`, `r`, `l`, etc.)
+
 ---
 
 #### **mf** _NUM_
