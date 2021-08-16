@@ -20,10 +20,10 @@ The following variables are read at initialization time:
 
 | Variable name | Description |
 | --- | --- |
-| `CLIFM_FILE_COLORS` | A colon separated list of file type color codes in the same form specified in the [colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) section |
+| `CLIFM_FILE_COLORS` | A colon separated list of file type color codes in the same form specified in the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) |
 | `CLIFM_EXT_COLORS` | Same as above, but for file extensions |
-| `CLIFM_IFACE_COLORS` | Same as above, but for different element of [ClIFM's interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) |
-| `CLIFM_FILTER` | Define a file filter. If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
+| `CLIFM_IFACE_COLORS` | Same as above, but for different elements of [ClIFM's interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) |
+| `CLIFM_FILTER` | Define a [files filter](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters). If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
 | `CLIFM_SUDO_CMD` | Define the authentication program to use (mostly used to mount an archive or by the `prepend-sudo` function, by default binded to <kbd>Alt-v</kbd>). If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD) |
 
 Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Advanced#stealth-mode), CliFM sets the following environment variables:
@@ -120,7 +120,7 @@ The following is the list of options you'll find in the configuration file:
 | `Sort` | _1_ | Choose [sorting method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev). Only numbers are allowed |
 | `SortReverse` | _false_ | By default, CliFM sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [st command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)) | 
 | `SplashScreen` | _false_ | Print CliFM's logo screen at startup |
-| `StartingPath` | Current working directory | Specify CliFM's starting path |
+| `StartingPath` | Current working directory | Specify CliFM's starting path. This option is overridden by `RestoreLastPath` |
 | `SuggestFiletypeColor` | _false_ | It set to true, suggest file names using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SuggestionStrategy` | _ehfjbac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SystemShell` | User's shell as specified in `/etc/passwd` | Set the shell to be used when running external commands |
