@@ -164,15 +164,15 @@ A [configuration file](https://github.com/leo-arch/clifm/blob/master/plugins/BFG
 | `PREVIEW_IMAGES` | `0` | Set to `1` to enable image previews |
 | `PLAY_MUSIC` | `0` | Set to `1` to automatically play sound files |
 | `ANIMATE_GIFS` | `0` | Set to `1` to animate GIF's instead of just displaying a static image |
-| `FALLBACK_INFO` | `1` | `BFG` will try to print file information if no previewing application is found. Set to `0` to disable this behaviour |
+| `FALLBACK_INFO` | `1` | `BFG` will try to print file information if no previewing application is found. Set to `0` to disable this behavior |
 
 The `BFG` configuration file also allows you to specify applications to preview different kinds of files. It is highly recommended to set these values to prevent `BFG` from searching the system looking for available applications, and thereby, speeding up the previewing process.
 
-| File type | Supported applications |
+| Option | Possible values |
 | --- | --- |
 | `ARCHIVES` | atool (recommended), bsdtar, tar |
 | `BROWSER` | w3m, linx, elinks, cat |
-| `DDJVU` | ddjvu (preview as image), dhvutxt (preview as text) |
+| `DDJVU` | ddjvu (preview as image), djvutxt (preview as text) |
 | `DIR` | tree, ls, exa, exa-tree, lsd, lsd-tree |
 | `DOC` | libreoffice, text <sup>1</sup> |
 | `EPUB` | epub-thumbnailer |
@@ -187,8 +187,7 @@ The `BFG` configuration file also allows you to specify applications to preview 
 | `TEXT` | bat, highlight, pygmentize, cat |
 | `VIDEO` | ffmpegthumbnailer |
 
-<sup>1</sup> `text` is not itself an application. It instructs BFG to look for an application able to print documents as text. Checks are made for the following applications: catdoc, odt2txt, xls2csv, xls2xcsv, and pandoc.
-
+<sup>1</sup> `text` is not itself an application. It instructs `BFG` to look for an application able to print documents as text. Checks are made for the following applications: catdoc, odt2txt, xls2csv, xls2xcsv, and pandoc.
 
 #### Files previewing default dependencies
 
@@ -232,7 +231,7 @@ However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pisto
 
 ## Git integration
 
-The `git_status.sh` plugin is not intended to be used as a normal plugin, that is, executed via an action name, but rather to be executed as a [prompt command](). Just add the path of the script to the **PROMPT COMMANDS** section in the configuration file as follows:
+The `git_status.sh` plugin is not intended to be used as a normal plugin, that is, executed via an action name, but rather to be executed as a [prompt command](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just add the path of the script to the **PROMPT COMMANDS** section in the configuration file as follows:
 
 ```
 # PROMPT COMMANDS
