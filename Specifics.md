@@ -187,7 +187,7 @@ The history file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/history.cfm`.  A li
 
 #### COMMANDS LOG FILE
 
-The commands logs file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/log.cfm`. For more information see the [log command]()
+The commands logs file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/log.cfm`. For more information see the [log command](https://github.com/leo-arch/clifm/wiki/Introduction/#log-clear-on-off-status)
 
 #### MESSAGES LOG FILE
 
