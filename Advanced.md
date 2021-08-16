@@ -42,7 +42,7 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 | [git_status.sh](https://github.com/leo-arch/clifm/tree/master/plugins/git_status.sh) | | Print current git repository status | git |
 | [fzfdesel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfdesel.sh) | `**` | Deselect selected files | [fzf](https://github.com/junegunn/fzf) |
 | [fzfhist.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfhist.sh) | `h` | Fuzzy command history navigation | [fzf](https://github.com/junegunn/fzf) |
-| [fzfnav.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfnav.sh) | `-` | Navigate the filesystem (with [files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) capability) | [fzf](https://github.com/junegunn/fzf) and [ueberzug](https://github.com/seebye/ueberzug) (for images preview) |
+| [fzfnav.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfnav.sh) | `-` | Navigate the filesystem (with files preview capability) | [fzf](https://github.com/junegunn/fzf). For the list of dependencies of the files preview function see the [files preview section](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) |
 | [fzfsel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfsel.sh) | `*` | Fuzzy select files | [fzf](https://github.com/junegunn/fzf) |
 | [ihelp.sh](https://github.com/leo-arch/clifm/tree/master/plugins/ihelp.sh) | `ih` | Interactive manpage navigation | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
 | [img_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/img_viewer.sh) | `i` | View images as thumbnails | [sxiv](https://github.com/muennich/sxiv), feh or [lsix](https://github.com/hackerb9/lsix) |
@@ -107,15 +107,15 @@ Though the above plugins are provided at installation time, you can write your o
 
 Here's a general description of the plugins system internals:
 
-**1)** Plugins and CliFM communicate via ENVIRONMENT variables.
+**1)** Plugins and CliFM communicate via environment variables.
 
-**2)** Most of them could be inspected by plugins in order to know some values of the current instance of CliFM:
+**2)** Most of them could be inspected by plugins in order to get some state values of the current instance of CliFM:
 
-**CLIFM**: This variable is set to 1 whenever the current process (the plugin) has been spawned by CliFM.
-
-**CLIFM_PROFILE**: Since CliFM works with profiles, it is necessary to know what profile is currently active. This variable contains the currently active profile.
-
-**CLIFM_SELFILE**: The path to the current selection file (containing currently selected files). If the file is not found, there are no selected files.
+| Variable | Description |
+| --- | --- |
+`CLIFM` | This variable is set to `1` whenever the current process (the plugin) has been spawned by CliFM |
+| `CLIFM_PROFILE` | Since CliFM works with profiles, it is necessary to know what profile is currently active. This variable contains the currently active profile |
+| `CLIFM_SELFILE` | The path to the current selection file (containing currently selected files). If the file is not found, there are no selected files |
 
 Once we know these values, almost any other value could be obtained from here: almost everything in CliFM is stored in the corresponding profile directory.
 
@@ -125,9 +125,18 @@ A plugin can write to this pipe, which, after the plugin's execution, will be re
 
 a) If the content of the pipe is a directory, it will change to that directory (as if `cd DIR` were executed from within CliFM itself).
 
-b) Else, this content will be taken as a command (just as any command executed in CliFM itself) and executed as such. For example: "s *".
+b) Else, this content will be taken as a command (just as any command executed in CliFM itself) and executed as such. For example: `s *`.
 
-Plugins can also communicate with CliFM by just editing or modifying CliFM files. For example, to select some files, just add those files to `$CLIFM_SELFILE` (or delete this file to deselect all files).
+Plugins can also communicate with CliFM by just editing or modifying CliFM files. For example, to select some files, just add those files to `CLIFM_SELFILE` (or delete this file to deselect all files). For example:
+
+```sh
+printf "%s" "$files" > "$CLIFM_SELFILE"
+```
+
+or
+```sh
+rm "$CLIFM_SELFILE"
+```
 
 ---
 
@@ -135,32 +144,39 @@ Plugins can also communicate with CliFM by just editing or modifying CliFM files
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/file_preview.png"></p>
 <h3 align="center">The <i>fzfnav</i> plugin doing its previewing stuff</h3>
 
-### BFG - CliFM's file previewer
+### BFG - CliFM's files previewer
 
 _If we have a ranger, and a rifle, and a pistol, why not a BFG?_
 
-**NB**: The `BFG files previewer` depends on [FZF](https://github.com/junegunn/fzf), for the `fzfnav` plugin, and on [ueberzug](https://github.com/seebye/ueberzug), to preview images on the terminal. See below the complete list of optional dependencies.
+The `fzfnav` plugin uses [FZF](https://github.com/junegunn/fzf) to navigate the filesystem and [BFG](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.sh) (a script similar to Ranger's `scope.sh` located in the plugins directory) to show files previews.
 
-The `fzfnav` plugin uses `FZF` to navigate the filesystem and [BFG](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.sh) (a script -similar to Ranger's `scope.sh`- located in the plugins directory) to show previews. A configuration file (in the plugins directory itself) is available to customize BFG ([BFG.cfg](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.cfg)).
+A [configuration file](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.cfg), located in the plugins directory itself, is available to customize `BFG`. This is the list of available options:
 
-Unlike Ranger's scope, `BFG` does not need to check for available previewing applications for each highlighted/selected file, since previewing applications are checked only once when `fzfnav` is invoked; then, the list of applications is passed to `BFG`, so that it already knows what to use for each file type case.
+| Option | Default value | Description |
+| --- | --- | --- |
+| `BFG_FILE` | | |
+| `OPENER` | | |
+| `LS` | | |
+| `PREVIEWDIR` | | |
+| `USE_SCOPE` | | |
+| `USE_PISTOL` | | |
+| `PREVIEW_IMAGES` | | |
+| `PLAY_MUSIC` | | |
+| `ANIMATE_GIFS` | | |
+| `FALLBACK_INFO` | | |
+| `ARCHIVES` | | |
+| `BROWSER` | | |
+| `DDJVU` | | |
+| `DIR` | | |
+| `` | | |
+| `` | | |
+| `` | | |
+| `` | | |
 
-It is highly recommended nonetheless to edit `BFG` configuration file and set your preferred/installed previewing applications, preventing thus `fzfnav` from performing these checks itself, and thereby, improving performance.
 
-For a list of supported applications take a look at `BFG.cfg` (of course, you can also edit both `fzfnav` and `BFG` scripts to your liking).
+#### Files previewing default dependencies
 
-Image previews are displayed via `ueberzug` (if installed), and should thereby work out of the box on any terminal emulator. The kitty image protocol is also supported. Set your prefered previewing method in `BFG.cfg`.
-
-For those file types that need to be converted into images before being displayed (GIF's, PDF's, Videos, Postscript files, office documents, and so on), the corresponding images are cached (in `${XDG_CACHE_HOME:-$HOME/.cache}/clifm/previews`) to avoid the process of converting files once and again. If possible, preview images will be loaded from the cache directory for better performance.
-
-Cached images are stored using MD5 hashes instead of the original file names to uniquely identify files.
-
-### Replacing BFG
-
-However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pistol` instead of `BFG` definitions for files previews. To use `scope`,just edit the `BFG.sh` script and set **USE_SCOPE** to 1 and **SCOPE_FILE** to the correct path of the scope.sh file (normally `$HOME/.config/ranger/scope.sh`). To use `pistol` instead, set **USE_PISTOL** to 1.
-
-### Default dependencies for _fzfnav_ preview function
-| File type | Dependencies <sup>1</sup> |
+| File type | Dependencies<sup>1</sup> |
 | --- | --- |
 | archives | atool, bsdtar or tar |
 | audio | ffmpeg, mplayer or [mpv](https://github.com/mpv-player/mpv) |
@@ -171,7 +187,7 @@ However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pisto
 | files info | [exiftool](https://github.com/exiftool/exiftool), [mediainfo](https://github.com/MediaArea/MediaInfo) or file |
 | fonts | [fontpreview](https://github.com/sdushantha/fontpreview) or [fontforge](https://github.com/fontforge/fontforge) |
 | highlight | [bat](https://github.com/sharkdp/bat), highlight or pygmentize |
-| images | kitty terminal, imagemagick, and [ueberzug](https://github.com/seebye/ueberzug) or [viu](https://github.com/atanunq/viu) or [catimg](https://github.com/posva/catimg) or [img2txt](https://github.com/hit9/img2txt) or [pixterm](https://github.com/eliukblau/pixterm) |
+| images | imagemagick, and either the Kitty terminal, [ueberzug](https://github.com/seebye/ueberzug), or, to display images a text, [viu](https://github.com/atanunq/viu), [catimg](https://github.com/posva/catimg), [img2txt](https://github.com/hit9/img2txt), or [pixterm](https://github.com/eliukblau/pixterm) |
 | json | python or pq |
 | markdown | [glow](https://github.com/charmbracelet/glow) |
 | PDF | pdftoppm, [pdftotext](https://github.com/jalan/pdftotext) or mutool |
@@ -180,7 +196,19 @@ However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pisto
 | videos | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
 | web | w3m, linx, elinks or [pandoc](https://github.com/jgm/pandoc) |
 
-<sup>1</sup> Previewing applications could be customized in the `BGF.cfg` file.
+<sup>1</sup> Previewing applications could be customized in the `BGF.cfg` file. Of course, you can also edit both `fzfnav` and `BFG` scripts to your liking.
+
+Unlike Ranger's scope, `BFG` does not need to check for available previewing applications for each highlighted/selected file, since previewing applications are checked only once when `fzfnav` is invoked; then, the list of applications is passed to `BFG`, so that it already knows what to use for each file type case.
+
+It is highly recommended nonetheless to edit `BFG` configuration file and set your preferred/installed previewing applications, preventing thus `fzfnav` from performing these checks itself, and thereby, improving performance.
+
+For those file types that need to be converted into images before being displayed (GIF's, PDF's, Videos, Postscript files, office documents, and so on), the corresponding images are cached (in `${XDG_CACHE_HOME:-$HOME/.cache}/clifm/previews`) to avoid the process of converting files once and again. If possible, preview images will be loaded from the cache directory for better performance.
+
+Cached images are stored using `MD5` hashes instead of the original file names to uniquely identify files.
+
+### Replacing BFG
+
+However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pistol` instead of `BFG` definitions for files previews. To use `scope`,just edit the `BFG.sh` script and set **USE_SCOPE** to 1 and **SCOPE_FILE** to the correct path of the scope.sh file (normally `$HOME/.config/ranger/scope.sh`). To use `pistol` instead, set **USE_PISTOL** to 1.
 
 ---
 
