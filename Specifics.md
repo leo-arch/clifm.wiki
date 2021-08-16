@@ -187,7 +187,10 @@ The history file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/history.cfm`.  A li
 
 #### COMMANDS LOG FILE
 
-The commands logs file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/log.cfm`. The file contains a series of fields separated by a colon in the following way: `date:user:current_dir:command`. All commands executed as external will be logged.
+The commands logs file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/log.cfm`. The file contains a series of fields separated by a colon in the following way: `date:user:current_dir:command`. The following commands will be logged:
+
+1) External commands
+2) Internal commands able to modify the file system (such as `c`, `m`, `r`, `l`, etc.)
 
 #### MESSAGES LOG FILE
 
