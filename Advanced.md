@@ -266,7 +266,7 @@ There are three ways of filtering files. Supposing you want to exclude files end
 a. Via the **CLIFM_FILTER** environment variable:
 
 ```sh
-export CLIFM_FILTER="!.*\.ext$"`
+export CLIFM_FILTER="!.*\.ext$"
 ```
 
 b. Via the **Filter** option in the configuration file (do not quote the expression):
