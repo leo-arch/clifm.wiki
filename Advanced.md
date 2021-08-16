@@ -154,24 +154,40 @@ A [configuration file](https://github.com/leo-arch/clifm/blob/master/plugins/BFG
 
 | Option | Default value | Description |
 | --- | --- | --- |
-| `BFG_FILE` | | |
-| `OPENER` | | |
-| `LS` | | |
-| `PREVIEWDIR` | | |
-| `USE_SCOPE` | | |
-| `USE_PISTOL` | | |
-| `PREVIEW_IMAGES` | | |
-| `PLAY_MUSIC` | | |
-| `ANIMATE_GIFS` | | |
-| `FALLBACK_INFO` | | |
-| `ARCHIVES` | | |
-| `BROWSER` | | |
-| `DDJVU` | | |
-| `DIR` | | |
-| `` | | |
-| `` | | |
-| `` | | |
-| `` | | |
+| `BFG_FILE` | `${XDG_CONFIG_HOME:-$HOME/.config}/clifm/plugins/BFG.sh` | Location of the `BFG` script |
+| `OPENER` | `clifm` | Resource opener used to open files |
+| `LS` | `posix` | Whether to use the POSIX or the GNU version of **ls**(1) |
+| `PREVIEWDIR` | `${XDG_CACHE_HOME:-$HOME/.cache}/clifm/previews` | `BFG` caches images to speed up the previewing process. Specify here where to store these cached files |
+| `USE_SCOPE` | `0` | Set to `1` to use Ranger's scope previewer |
+| `SCOPE_FILE` | `${XDG_CONFIG_HOME:-$HOME/.config}/ranger/scope.sh` | Location of the `scope.sh` script |
+| `USE_PISTOL` | `0` | Set to `1` to use pistol |
+| `PREVIEW_IMAGES` | `0` | Set to `1` to enable image previews |
+| `PLAY_MUSIC` | `0` | Set to `1` to automatically play sound files |
+| `ANIMATE_GIFS` | `0` | Set to `1` to animate GIF's instead of just displaying a static image |
+| `FALLBACK_INFO` | `1` | `BFG` will try to print file information if no previewing application is found. Set to `0` to disable this behaviour |
+
+the `BFG` configuration file also allows you to specify applications to preview different kinds of files. It is recommended to set these value to prevent BFG from searching the system looking for available applications, and thereby, speeding up the previewing process.
+
+| File type | Supported applications |
+| --- | --- |
+| `ARCHIVES` | atool (recommended), bsdtar, tar |
+| `BROWSER` | w3m, linx, elinks, cat |
+| `DDJVU` | ddjvu (preview as image), dhvutxt (preview as text) |
+| `DIR` | tree, ls, exa, exa-tree, lsd, lsd-tree |
+| `DOC` | libreoffice, text <sup>1</sup> |
+| `EPUB` | epub-thumbnailer |
+| `FILEINFO` | exiftool |
+| `FONTS` | fontpreview, fontimage |
+| `IMG` | ueberzug, kitty, viu, catimg, chafa, img2txt, pixterm |
+| `JSON` | python, jq, cat |
+| `MARKDOWN` | glow |
+| `MEDIAINFO` | mediainfo |
+| `MUSIC` | ffplay, mplayer, mpv |
+| `PDF` | pdftoppm (preview as image), pdftotext (preview as text), mutool |
+| `TEXT` | bat, highlight, pygmentize, cat |
+| `VIDEO` | ffmpegthumbnailer |
+
+<sup>1</sup> `text` is not itself an application. It instructs BFG to look for an application able to print documents as text. Checks are made for the following applications: catdoc, odt2txt, xls2csv, xls2xcsv, and pandoc.
 
 
 #### Files previewing default dependencies
