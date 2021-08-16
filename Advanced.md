@@ -192,6 +192,8 @@ the `BFG` configuration file also allows you to specify applications to preview 
 
 #### Files previewing default dependencies
 
+This is a list of applications needed to preview different file types.
+
 | File type | Dependencies<sup>1</sup> |
 | --- | --- |
 | archives | atool, bsdtar or tar |
