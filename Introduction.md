@@ -880,15 +880,6 @@ _<sup>2</sup>_ If running CliFM as a normal, unprivileged user, you will probabl
 | `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` using the mount command and the mounpoint specified in the confifuration file, and automatically cd into the corresponding mountpoint. `m, mount` could be omitted, so that `net smb_work` amounts to `net m smb_work`. TAB completion is available for this function |
 | `u, unmount NAME` | `net u smb_work` | Unmount the remote named `smb_work` using the unmount command specified in the configuration file. TAB completion is available for this function too |
 
-**TIP**: Another way to easily handle remote connections is via [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases). Edit the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and set two aliases, one to connect and another one to disconnect from the remote. For example:
-
-```sh
-alias w_on="net sftp://john@192.168.0.25:Documents/misc port=2222"
-alias w_off="fusermount3 -u /tmp/clifm/remote/john@192.168.0.25:Documents_misc"
-```
-
-Then just issue `w_on` and `w_off` to connect and disconnect respectively.
-
 ---
 
 #### **o, open** _ELN/FILE [APPLICATION]_
