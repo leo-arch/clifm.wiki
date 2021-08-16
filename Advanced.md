@@ -166,7 +166,7 @@ A [configuration file](https://github.com/leo-arch/clifm/blob/master/plugins/BFG
 | `ANIMATE_GIFS` | `0` | Set to `1` to animate GIF's instead of just displaying a static image |
 | `FALLBACK_INFO` | `1` | `BFG` will try to print file information if no previewing application is found. Set to `0` to disable this behaviour |
 
-the `BFG` configuration file also allows you to specify applications to preview different kinds of files. It is recommended to set these value to prevent BFG from searching the system looking for available applications, and thereby, speeding up the previewing process.
+The `BFG` configuration file also allows you to specify applications to preview different kinds of files. It is recommended to set these value to prevent BFG from searching the system looking for available applications, and thereby, speeding up the previewing process.
 
 | File type | Supported applications |
 | --- | --- |
