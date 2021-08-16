@@ -166,30 +166,14 @@ A [configuration file](https://github.com/leo-arch/clifm/blob/master/plugins/BFG
 | `ANIMATE_GIFS` | `0` | Set to `1` to animate GIF's instead of just displaying a static image |
 | `FALLBACK_INFO` | `1` | `BFG` will try to print file information if no previewing application is found. Set to `0` to disable this behavior |
 
-The `BFG` configuration file also allows you to specify applications to preview different kinds of files. It is highly recommended to set these values to prevent `BFG` from searching the system looking for available applications, and thereby, speeding up the previewing process.
+The `BFG` configuration file also allows you to specify applications to preview different kinds of files. It is highly recommended to set these values to prevent `BFG` from scanning the system looking for available applications. Setting these values will speed up the previewing process. Of course, you can also edit both `fzfnav` and `BFG` scripts to your liking, for example, adding custom previewing applications. If you decide to do this, bear in mind the logical structure of the previewing process:
 
-| Option | Possible values |
-| --- | --- |
-| `ARCHIVES` | atool (recommended), bsdtar, tar |
-| `BROWSER` | w3m, linx, elinks, cat |
-| `DDJVU` | ddjvu (preview as image), djvutxt (preview as text) |
-| `DIR` | tree, ls, exa, exa-tree, lsd, lsd-tree |
-| `DOC` | libreoffice, text <sup>1</sup> |
-| `EPUB` | epub-thumbnailer |
-| `FILEINFO` | exiftool |
-| `FONTS` | fontpreview, fontimage |
-| `IMG` | ueberzug, kitty, viu, catimg, chafa, img2txt, pixterm |
-| `JSON` | python, jq, cat |
-| `MARKDOWN` | glow |
-| `MEDIAINFO` | mediainfo |
-| `MUSIC` | ffplay, mplayer, mpv |
-| `PDF` | pdftoppm (preview as image), pdftotext (preview as text), mutool |
-| `TEXT` | bat, highlight, pygmentize, cat |
-| `VIDEO` | ffmpegthumbnailer |
+1) The `fzfnav` script will first read the configuration file (`BFG.cfg`) looking for user defined values.
+2) If no value was set for a given option, `fzfnav` will scan the system looking for an appropriate application.
+3) Once the application was found (either via `1)` or `2)`), an environment variable will be used to store the corresponding value.
+4) `BFG.sh` will be executed: it will launch the previewing application as specified by the corresponding environment variable.  
 
-<sup>1</sup> `text` is not itself an application. It instructs `BFG` to look for an application able to print documents as text. Checks are made for the following applications: catdoc, odt2txt, xls2csv, xls2xcsv, and pandoc.
-
-#### Files previewing default dependencies
+#### Files previewing dependencies
 
 This is a list of applications needed to preview different file types.
 
@@ -212,8 +196,6 @@ This is a list of applications needed to preview different file types.
 | torrent | transmission-cli |
 | videos | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
 | web | w3m, linx, elinks or [pandoc](https://github.com/jgm/pandoc) |
-
-<sup>1</sup> Previewing applications could be customized in the `BGF.cfg` file. Of course, you can also edit both `fzfnav` and `BFG` scripts to your liking.
 
 Unlike Ranger's scope, `BFG` does not need to check for available previewing applications for each highlighted/selected file, since previewing applications are checked only once when `fzfnav` is invoked; then, the list of applications is passed to `BFG`, so that it already knows what to use for each file type case.
 
