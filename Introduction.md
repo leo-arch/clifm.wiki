@@ -289,7 +289,7 @@ If not specified, the first workspace will be used. To start in a different work
 
 ## Commands: Short summary
 
-For more information about each command see the [detailed description](https://github.com/leo-arch/clifm/wiki/Introduction#commands-detailed-description). You could also take a look at these few [basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples).
+For more information about each of these commands click on the link provided by the `Full description` column. You could also take a look at these few [basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples).
 
 **NOTE**: TAB completion and auto-suggestions are available for long commands. \
 **NOTE 2**: Arguments enclosed in square brackets (`[]`) are optional. \
