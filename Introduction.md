@@ -106,15 +106,14 @@ If you prefer to compile the package yourself (it should take less than a minute
 | --- | --- | --- | --- |
 | `git`, `make`, `gcc` / `clang` / `tcc` | | Compilation | |
 | `coreutils` | | Base | Basic file operation commands |
-| `libcap`, `acl`, `readline` | _Archlinux_-based | Base | |
-| `libcap-dev`, `libacl1-dev`, `libreadline-dev` | _Debian/Ubuntu_-based | Base | |
-| `libcap-devel`, `libacl-devel`, `readline-devel` | _Fedora_ / _RHEL_ / _CentOS_ | Base | |
-| `libcap-devel`, `acl-devel`, `readline-devel` | _OpenSUSE_ | Base | |
-|  `devel/gettext-runtime`, `devel/readline` | _FreeBSD_ | Base | |
-|  `gettext`, `readline` | _NetBSD_ | Base | |
-|  `gettext-runtime`, `readline` | _OpenBSD_ | Base | |
-|  `gettext`, `readline7`, `readline7_devel` | _Haiku_ | Base | |
-| `file` | | Optional | Automatically open files via `Lira` |
+| `libcap`, `acl`, `readline`, `file` | _Archlinux_-based | Base | |
+| `libcap-dev`, `libacl1-dev`, `libreadline-dev`, `file` | _Debian/Ubuntu_-based | Base | |
+| `libcap-devel`, `libacl-devel`, `readline-devel`, `file` | _Fedora_ / _RHEL_ / _CentOS_ | Base | |
+| `libcap-devel`, `acl-devel`, `readline-devel`, `file` | _OpenSUSE_ | Base | |
+|  `devel/gettext-runtime`, `devel/readline`, `file` | _FreeBSD_ | Base | |
+|  `gettext`, `readline`, `file` | _NetBSD_ | Base | |
+|  `gettext-runtime`, `readline`, `file` | _OpenBSD_ | Base | |
+|  `gettext`, `readline7`, `readline7_devel`, `file` | _Haiku_ | Base | |
 |  `atool`, `archivemount`, `p7zip`, `cdrtools` \| `cdrkit` | | Optional | Archiving and compression support |
 | `icons-in-terminal` | | Optional | Icons support |
 
