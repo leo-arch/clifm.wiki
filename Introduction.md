@@ -112,7 +112,7 @@ If you prefer to compile the package yourself (it should take less than a minute
 | `libcap-devel`, `acl-devel`, `readline-devel`, `file-devel` | _OpenSUSE_ | Base | |
 |  `devel/gettext-runtime`, `devel/readline`, `file` | _FreeBSD_ | Base | |
 |  `gettext`, `readline`, `file` | _NetBSD_ | Base | |
-|  `gettext-runtime`, `readline`, `file` | _OpenBSD_ | Base | |
+|  `gettext-runtime`, `readline`, `libmagic` | _OpenBSD_ | Base | |
 |  `gettext`, `readline7`, `readline7_devel`, `file_devel` | _Haiku_ | Base | |
 |  `atool`, `archivemount`, `p7zip`, `cdrtools` / `cdrkit` | | Optional | Archiving and compression support |
 | `icons-in-terminal` | | Optional | Icons support |
