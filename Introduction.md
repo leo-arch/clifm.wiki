@@ -301,39 +301,39 @@ For more information about each command see the [detailed description](https://g
 | `/` | | _PATTERN [-filetype] [-x] [DIR]_ | Search for files | `/*.png` | [Here](#pattern--filetype--x-dir) |
 | `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell | `;chmod 644 45` (change permissions of the file whose ELN is 45) | [Here](#cmd-cmd) |
 | `ac`, `ad` | | _ELN/FILE ... n_ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl-Alt-a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad-elnfile--n) |
-| `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | | [Here](#acd-autocd-on-off-status) |
-| | `actions` | _[edit]_ | List actions or edit the actions file | | [Here](#actions-edit) |
-| | `alias` | _[import FILE]_ | List aliases or import them from FILE | | [Here](#alias-import-file) |
-| `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | | [Here](#ao-auto-open-on-off-status) |
-| `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previous directory in the directory history list | | [Here](#b-back-h-hist-clear-eln) |
-| `bl` | | _ELN/FILE ... n_ | Create symbolic links (in the current directory) for each specified file | `bl file dir` | [Here](#bl-elnfile--n) |
+| `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | `acd off` | [Here](#acd-autocd-on-off-status) |
+| | `actions` | _[edit]_ | List actions or edit the actions file | `actions edit` | [Here](#actions-edit) |
+| | `alias` | _[import FILE]_ | List aliases or import them from FILE | `alias import ~/.bashrc` | [Here](#alias-import-file) |
+| `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open-on-off-status) |
+| `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back-h-hist-clear-eln) |
+| `bl` | | _ELN/FILE ... n_ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl-elnfile--n) |
 | `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_ | Manage bookmarks | `bm mybookmark` - <kbd>Alt-b</kbd> | [Here](#bm-bookmarks-a-add-path-d-del-edit-shortcut-name) |
 | `br` | `bulk` | _ELN/FILE ... n_ | Bulk rename files | `br sel` | [Here](#br-bulk-elnfile--n) |
 |  `c`, `l`, `m`, `md`, `r` | | | Copy, create a symlink, move/rename, and delete files respectively | `m 34 2` (move the file whose ELN is `34` to the directory whose ELN is `2`) | [Here](#c-l-e-edit-m-md-r) |
-| `cc` | `colors` | | Print the list of currently used color codes | | [Here](#cc-colors) |
+| `cc` | `colors` | | Print the list of currently used color codes | `cc` | [Here](#cc-colors) |
 | `cd` | | _[ELN/DIR]_ | Change directory to _DIR_ | `cd 2` or `cd mydir` | [Here](#cd-elndir) |
-| `cl` | `columns` | _[on, off]_ | Toggle columns on/off | | [Here](#cl-columns-on-off) |
-| `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | | [Here](#cmd-commands) |
+| `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns-on-off) |
+| `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
 | `cs` | `colorschemes` | _[edit] [NAME]_ | List, set or edit color schemes | `cs green-256` (change to color scheme named `green-256`) | [Here](#cs-colorschemes-edit-name) |
 | `d` | `dup` | _SOURCE [DEST]_ | Duplicate file | `d file1 file1.bk` | [Here](#d-dup-source-dest) |
 | `ds` | `desel` | _[*, a, all]_ | Deselect one or more selected files | `ds *` - <kbd>Alt-d</kbd> | [Here](#ds-desel--a-all) |
-| | `edit` | _[reset] [APPLICATION]_ | Edit or generate a new configuration file | | [Here](#edit-reset-application) |
+| | `edit` | _[reset] [APPLICATION]_ | Edit or generate a new configuration file | `edit` - <kbd>F10</kbd> | [Here](#edit-reset-application) |
 | `exp` | `export` | _[FILE ...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl-Alt-e</kbd> | [Here](#exp-export-file-) |
-| `ext` | | _[on, off, status]_ | Toggle external commands on/off | | [Here](#ext-on-off-status) |
-| `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | | [Here](#f-forth-h-hist-clear-eln) |
-| `fc` | `filescounter` | _[on, off, status]_ | Toggle the files counter on/off | | [Here](#fc-filescounter-on-off-status) |
+| `ext` | | _[on, off, status]_ | Toggle external commands on/off | `ext off` | [Here](#ext-on-off-status) |
+| `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | `f` - <kbd>Shift-Right</kbd> or <kbd>Alt-k</kbd> | [Here](#f-forth-h-hist-clear-eln) |
+| `fc` | `filescounter` | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt-g</kbd> | [Here](#fc-filescounter-on-off-status) |
 | `ff` |  `folders-first` | _[on, off, status]_ | Toggle list folders first on/off | `ff on` - <kbd>Alt-g</kbd> | [Here](#ff-folders-first-on-off-status) |
-| `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman | | [Here](#fs) |
+| `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman | `fs` | [Here](#fs) |
 | `ft` | `filter` | _[unset] [REGEX]_ | Unset or set files filter to _REGEX_ | `ft .*\.` (list only hidden files) or `ft !.*\.` (list only NON hidden files) | [Here](#ft-filter-unset-regex) |
 | `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hf off` - <kbd>Alt-.</kbd> | [Here](#hf-hidden-on-off-status) |
 | | `history` | _[clear] [-n]_ | List or clear commands history | `history -10` (list last 10 entries) | [Here](#history-clear--n) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons-on-off) |
 | `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-str--jo-num-je) |
-| `kb` | `keybinds` | _[edit] [reset] [readline]_ | Handle keybindings | | [Here](#kb-keybinds-edit-reset-readline) |
+| `kb` | `keybinds` | _[edit] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-reset-readline) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm-on-off) |
-| | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | | [Here](#log-clear-on-off-status) |
+| | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | `log` | [Here](#log-clear-on-off-status) |
 | `mf` | | _NUM_ | List only up to _NUM_ files (_-1_ to unset) | `mf 20` | [Here](#mf-num) |
-| `mm` | `mime` | _[info ELN/FILENAME] [edit] [import]_ | Handle default applications | `mm info 12`, `mm edit` | [Here](#mm-mime-info-elnfilename-edit-import) |
+| `mm` | `mime` | _[info ELN/FILENAME] [edit] [import]_ | Handle default applications | `mm info 12`, `mm edit` - <kbd>F6</kbd> | [Here](#mm-mime-info-elnfilename-edit-import) |
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint | `mp` - <kbd>Alt-m</kbd> | [Here](#mp-mountpoints) |
 | `msg` | `messages` | _[clear]_ | List or clear program messages | `msg clear` - <kbd>Alt-t</kbd> | [Here](#msg-messages-clear) |
 | `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories | `n file` or `n dir/` - <kbd>Alt-n</kbd> | [Here](#n-new-file-dir-n) |
@@ -341,26 +341,26 @@ For more information about each command see the [detailed description](https://g
 | `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ | `o5` | [Here](#o-open-elnfile-application) |
 | | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) | `opener xdg-open` | [Here](#opener-default-application) |
 | `p`, `pr` | `prop` | _FILE ... n_ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-pr-prop-elnfile--n) |
-| | `path`, `cwd` | | Print the current working directory. | | [Here](#path-cwd) |
+| | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
 | `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-prof-profile-ls-list-set-add-del-profile) |
-| `pg` | `pager` | _[on, off, status]_ | Toggle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager, on/off | | [Here](#pg-pager-on-off-status) |
-| | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin dir` | [Here](#pin-filedir) |
+| `pg` | `pager` | _[on, off, status]_ | Toggle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager, on/off | `pg on` | [Here](#pg-pager-on-off-status) |
+| | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin-filedir) |
 | `q`, `Q`, | `quit`, `exit` | | Gracefully quit CliFM. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
 | `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` | `rf` - <kbd>Ctrl-r</kbd> | [Here](#rf-refresh) |
-| `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file | | [Here](#rl-reload) |
+| `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file | `rl` | [Here](#rl-reload) |
 | `s` | `sel` | _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel-elnfile--n-pattern--filetype-path) |
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt-s</kbd> | [Here](#sb-selbox) |
 | | `shell` | _[SHELL]_ | Print or set default shell for CliFM | | [Here](#shell-shell) |
-| | `splash` | | Show the splash screen | | [Here](#splash) |
+| | `splash` | | Show the splash screen | `splash` | [Here](#splash) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort-method-rev) |
 | `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del, rm]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-del-rm) |
 | `te` | | _FILE(s)_ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
-| | `tips` | |  Print the list of CliFM tips | | [Here](#tips) |
+| | `tips` | |  Print the list of CliFM tips | `tips` | [Here](#tips) |
 | `u` | `undel`, `untrash` | _[*, a, all]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all) |
-| `uc` | `unicode` | _[on, off, status]_ | Toggle unicode on/off | | [Here](#uc-unicode-on-off-status) |
-| | `unpin` | | Unpin pinned directory | | [Here](#unpin) |
+| `uc` | `unicode` | _[on, off, status]_ | Toggle unicode on/off | `uc off` | [Here](#uc-unicode-on-off-status) |
+| | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
 | `v`, `vv` | `paste` | _sel [DESTINY]_ | Copy or paste (selected) files into _DESTINY_ (current directory if _DESTINY_ is omitted) | `v sel` - <kbd>Ctrl-Atl-v</kbd> | [Here](#v-vv-paste-sel-destiny) |
-| `ver` | `version` | | Show CliFM version details | | [Here](#ver-version) |
+| `ver` | `version` | | Show CliFM version details | `ver` | [Here](#ver-version) |
 | `ws` | | _[NUM, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt-n</kbd>, where `n` is the workspace number | [Here](#ws-num---) |
 | `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl-x</kbd> | [Here](#x-x-dir) |
 
