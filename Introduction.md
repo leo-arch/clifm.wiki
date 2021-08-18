@@ -667,7 +667,7 @@ Toggle external commands on/off.
 
 #### **f, forth** _[h, hist] [clear] [!ELN]_
 
-It works just like the [back function](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln), but it goes forward in the history record. Of course, you can use `f hist`, `f h`, `fh`, and `f !ELN`.
+The `forth` command works just like the [back function](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln), but it goes forward in the history record. Of course, you can use `f hist`, `f h`, `fh`, and `f !ELN`.
 
 ---
 
