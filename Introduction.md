@@ -381,6 +381,16 @@ CliFM supports fused parameters for internal commands taking an ELN or range of 
 #### Fastback function
 CliFM implements a fastback function, that is to say, the conversion of `... n` or `cmd ... n` into `../.. n` or `cmd ../.. n`. In other words, subsequent dots after `..` will be converted each into `/..`. For example, if you are in your home directory and type `...` or `cd ...`, and since `...` amounts to `../..`, you will be taken to the root directory. TAB completion is available for the fastback function: `....bin` -> <kbd>TAB</kbd> -> `../../../bin`.
 
+#### Commands history
+
+Just like most shells out there, CliFM keeps a record, not only of [visited directories](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln), but also of entered commands. Use the <kbd>Up</kbd> and <kbd>Down</kbd> keys to move backwards and forwards through this list. However, not everything is recorded: there is no need to fullfil this list with useless commands. This is the list of excluded entries:
+
+1) Commands starting with space: usefull when you want to explictly avoid recording your command
+2) A few fixed commands: `rf`, `history`, and `.`
+3) Single ELN's such as `9`, `74` or `75`
+4) History expansion commands (!)
+5) Consequtively equal commands
+
 ---
 
 #### _FILE/DIR_
