@@ -505,7 +505,7 @@ Toggle the auto-open function on/off. If set to on, `FILE` amounts to `open FILE
 
 #### **b, back** _[h, hist] [clear] [!ELN]_
 
-Unlike `cd ..`, which sends you to the parent directory of the current directory, this command (with no argument) sends you back to the previously visited directory.
+Unlike `cd ..`, which sends you to the parent directory of the current directory, the `back` command (with no argument) sends you back to the previously visited directory.
 
 CliFM keeps a record of all visited directories. You can see this list by typing `b hist`, `b h` or `bh`, and you can access any element in this list by simply passing the corresponding ELN in this list (preceded by an exclamation mark) to the back command. Example:
 
