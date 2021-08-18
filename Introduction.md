@@ -560,7 +560,7 @@ Example:
 [d]documents:/home/user/documents
 ```
 
-If you want to add or remove a bookmark directly from the command line, use the 'a' and 'd' arguments respectively. Example: `bm a /media/misc` or `bm d`. You can also open a bookmark by typing `bm SHORTCUT' or `bm NAME` (in which latter case TAB completion and auto-suggestions are available).
+If you want to add or remove a bookmark directly from the command line, use the 'a' and 'd' arguments respectively. Example: `bm a /media/misc` or `bm d`. You can also open a bookmark by typing `bm SHORTCUT` or `bm NAME` (in which latter case TAB completion and auto-suggestions are available).
 
 A handy use for the bookmarks function, provided the expand-bookmarks option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion (and auto-suggestions).
 
@@ -872,7 +872,7 @@ If no file name is specified, the user will be asked for one.
 
 **1. The configuration file**
 
-The `net` command manages connections to remote file systems via a simple samba-like configuration file (`$HOME/.config/clifm/profiles/PROFILE/nets.cfm`). Here you can specify multiple remotes and options for each of these remotes. The syntax of this file is as follows:
+The `net` command manages connections to remote file systems via a simple samba-like configuration file (`$HOME/.config/clifm/profiles/PROFILE/nets.cfm`). Here you can specify multiple remotes and options for each of these remotes.<sup>1</sup> The syntax of this file is as follows:
 
 | Option | Values | Example | Description |
 | --- | --- | --- | --- |
@@ -880,12 +880,13 @@ The `net` command manages connections to remote file systems via a simple samba-
 | `Comment` | A nice descriptive comment | `Comment=Work samba share` | Descriptive and short line describing the remote |
 | `Mountpoint` | `/path/to/mountpoint` | `Mounpoint=~/.config/clifm/mounts/smb_work` | The path where the remote will be mounted |
 | `MountCmd` | `CMD` | `MountCmd=sudo mount.cifs //111.111.111.111/share %m -o ...`_<sup>1</sup> <sup>2</sup>_ | The complete command used to mount the remote |
-| `UnmountCmd` | `CMD` | `UnmountCmd=sudo umount %m`_<sup>1</sup> <sup>2</sup>_ | The complete command used to unmount the remote |
+| `UnmountCmd` | `CMD` | `UnmountCmd=sudo umount %m`_<sup>2</sup> <sup>3</sup>_ | The complete command used to unmount the remote |
 | `AutoMount` | Boolean | `AutoMount=true` | If true, mount this remote at startup |
 | `AutoUnmount` | Boolean | `AutoUnmount=false` | If true, unmount this remote at exit |
 
-_<sup>1</sup>_ `%m` is used as a placeholder for `Mountpoint`. `%m` will be replaced by the value of `Mountpoint`. \
-_<sup>2</sup>_ If running CliFM as a normal, unprivileged user, you will probably need to run the mount and unmount commands as root. 
+_<sup>1</sup>_ Though originally intended to manage remote file systems, `net` can also manage **local file systems**. Just provide the appropriate mount and unmount commands. That is it. \
+_<sup>2</sup>_ `%m` is used as a placeholder for `Mountpoint`. `%m` will be replaced by the value of `Mountpoint`. \
+_<sup>3</sup>_ If running CliFM as a normal, unprivileged user, you will probably need to run the mount and unmount commands as root. 
 
 **2. The command syntax**
 
