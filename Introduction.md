@@ -290,8 +290,10 @@ If not specified, the first workspace will be used. To start in a different work
 
 For more information about each of these commands click on the link provided by the `Full description` column. You could also take a look at these few [basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples).
 
-**NOTE**: TAB completion and auto-suggestions are available for long commands. \
-**NOTE 2**: Arguments enclosed in square brackets (`[]`) are optional. \
+**NOTE**: TAB completion and [auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) are available for long commands.
+
+**NOTE 2**: Arguments enclosed in square brackets (`[]`) are optional.
+
 **NOTE 3**: When running commands via `sudo` (or `doas`) no CliFM (internal) command will work, for the simple reason that `sudo` (or `doas`) doesn't know anything about these commands: they only know about commands in `PATH`. However, you can always run CliFM as root (e.g. `sudo clifm`) or run a new instance of the program via the [X command](https://github.com/leo-arch/clifm/wiki/Introduction/#x-x-dir) (note the uppercase).
 
 | Short format | Long format | Options | Short description | Example | Full description |
