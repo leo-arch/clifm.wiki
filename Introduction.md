@@ -1147,10 +1147,14 @@ This function is only available for graphical environments.
 
 | Keyboard shortcut | Action | Name <sup>1</sup> |
 | --- | --- | --- |
+| <kbd>Ctrl-a</kbd> | Move the cursor to the beginning of the line | |
+| <kbd>Ctrl-e</kbd> | Move the cursor to the end of the line | |
+| <kbd>Alt-c</kbd> | Clear the current command line buffer | `clear-line` |
+| <kbd>Up</kbd> | Move to the previous entry in the commands history | |
+| <kbd>Down</kbd> | Move to the next entry in the commands history | |
 | <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> <sup>2</sup> | Accept the entire suggestion | |
 | <kbd>Alt-Right</kbd>, <kbd>Alt-f</kbd> <sup>2</sup> | Accept the first suggested word only | |
 | <kbd>Alt-n</kbd> | Create new file or directory | `create-file` |
-| <kbd>Alt-c</kbd> | Clear the current command line buffer | `clear-line` |
 | <kbd>Alt-g</kbd> | Toggle list-folders-first on/off | `folders-first` |
 | <kbd>Ctrl-r</kbd> | Refresh the screen (reprint files in current directory and update prompt) | `refresh-screen` |
 | <kbd>Alt-t</kbd> | Clear program messages | `clear-msgs` |
