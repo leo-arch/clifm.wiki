@@ -507,7 +507,7 @@ Toggle the auto-open function on/off. If set to on, `FILE` amounts to `open FILE
 
 Unlike `cd ..`, which sends you to the parent directory of the current directory, this command (with no argument) sends you back to the previously visited directory.
 
-CliFM keeps a record of all visited directories. You can see this list by typing `b hist`, `b h` or `bh`, and you can access any element in this list by simply passing the corresponding ELN in this list to the back command. Example:
+CliFM keeps a record of all visited directories. You can see this list by typing `b hist`, `b h` or `bh`, and you can access any element in this list by simply passing the corresponding ELN in this list (preceded by an exclamation mark) to the back command. Example:
 
 ```sh
 :) > ~ $ bh
@@ -518,11 +518,13 @@ CliFM keeps a record of all visited directories. You can see this list by typing
 :) > /proc $
 ```
 
-**NOTE**: The line printed in green indicates the current position of the back function in the directory history list.
+**NOTE**: The highlighted line indicates the current position of the back function in the directory history list.
 
 Finally, you can also clear this history list by typing `b clear`.
 
-The best way of navigating the directory history list, however, is via the [directory jumper function](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) using the [j](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) command.
+Automatic maintainance is performed on this list: invalid directories are skipped and removed.
+
+The best way of navigating the directory history list, however, is via the [directory jumper function](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) using the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je).
 
 ---
 
@@ -665,7 +667,7 @@ Toggle external commands on/off.
 
 #### **f, forth** _[h, hist] [clear] [!ELN]_
 
-It works just like the back function, but it goes forward in the history record. Of course, you can use `f hist`, `f h`, `fh`, and `f !ELN`.
+It works just like the [back function](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln), but it goes forward in the history record. Of course, you can use `f hist`, `f h`, `fh`, and `f !ELN`.
 
 ---
 
