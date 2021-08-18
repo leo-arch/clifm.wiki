@@ -524,6 +524,8 @@ Finally, you can also clear this history list by typing `b clear`.
 
 Automatic maintainance is performed on this list: invalid directories are skipped and removed.
 
+If you want to go forth, instead of backwards, in the directory history list, just use the [forth command](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth-h-hist-clear-eln).
+
 The best way of navigating the directory history list, however, is via the [directory jumper function](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) using the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je).
 
 ---
