@@ -25,11 +25,11 @@
 
 Plugins are just POSIX scripts or programs (written in any language) able to add, extend or improve CliFM functionalities. Plugins are found in `DATADIR/clifm/plugins` (usually `/usr/share/clifm/plugins` or `/usr/local/share/clifm/plugins`).
 
-You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/clifm/plugins`) and modify them to fit your needs. The local plugins directory takes precedence over the system-wide one. Of course, you can also write new plugins, in which case you can [create a pull request](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) to share your cool plugins. See below the [writing plugins](#writing-plugins) section
+You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/clifm/plugins`) and modify them to fit your needs. The local plugins directory takes precedence over the system-wide one. Of course, you can also write new plugins, in which case you can [create a pull request](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) to share your cool plugins. See below the [writing plugins](#writing-plugins) section.
 
 **NOTE**: All plugins provide a `--help` parameter for a brief usage description.
 
-**NOTE 2**: Whereas some distributions have a packaged version of `fzf`, it could be a bit outdated. Since some options were renamed and/or modified in newer releases, this might cause some plugins not to work. It is recommended thereby to install the latest version directly from the Github repository by downloading the [executable tarball](https://github.com/junegunn/fzf/releases), decompressing it, and copying the executable file somewhere in your PATH (e.g., `/usr/local/bin`).
+**NOTE 2**: Whereas some distributions have a packaged version of `fzf`, it could be a bit outdated. Since some options were renamed and/or modified in newer releases, this might cause some plugins not to work. It is recommended thereby to install the latest version directly from the Github repository by downloading the [executable tarball](https://github.com/junegunn/fzf/releases), decompressing it, and copying the executable file somewhere in your `PATH` (e.g., `/usr/local/bin`).
 
 | Plugin | Default action name | Brief description | Dependencies |
 | --- | --- | --- | --- |
@@ -166,7 +166,7 @@ A [configuration file](https://github.com/leo-arch/clifm/blob/master/plugins/BFG
 | `ANIMATE_GIFS` | `0` | Set to `1` to animate GIF's instead of just displaying a static image |
 | `FALLBACK_INFO` | `1` | `BFG` will try to print file information if no previewing application is found. Set to `0` to disable this behavior |
 
-The `BFG` configuration file also allows you to specify applications to preview different kinds of files. It is highly recommended to set these values to prevent `BFG` from scanning the system looking for available applications. Setting these values will speed up the previewing process. Of course, you can also edit both `fzfnav` and `BFG` scripts to your liking, for example, adding custom previewing applications. If you decide to do this, bear in mind the logical structure of the previewing process:
+The `BFG` configuration file also allows you to specify applications to preview different kinds of files. It is highly recommended to set these values to prevent `BFG` from scanning the system looking for available applications. Setting these values will thus speed up the previewing process. Of course, you can also edit both `fzfnav` and `BFG` scripts to your liking, for example, adding custom previewing applications. If you decide to do this, bear in mind the logical structure of the previewing process:
 
 1) The `fzfnav` script will first read the configuration file (`BFG.cfg`) looking for user defined values.
 2) If no value was set for a given option, `fzfnav` will scan the system looking for an appropriate application.
@@ -240,14 +240,33 @@ Though CliFM natively supports the use of icons, it is not enabled by default. H
 1.b) If you prefer to use `Nerdfonts`:
 
 * [Download some patched Nerdfont](https://www.nerdfonts.com/)
-* Install it, normally copying the font file to ~/.fonts, and then running `fc-cache -fvr --really-force ~/.fonts`. Restart your terminal emulator.
+* Install it, normally copying the font file to `~/.fonts`, and then running `fc-cache -f ~/.fonts`. Restart your terminal emulator.
 * Change your terminal emulator's font to the patched Nerdfont. Some GUI menu should do the trick. If no GUI is available, you need to rely on the `.Xresources` file.
 * Clone this repository and recompile CliFM passing the `-D_NERD` option to the compiler. Consult the [compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) page for more information.
 
 **2)** Once the icons are set, just run CliFM with the `--icons` command line option, or, once in the program itself, just enter `icons on`. \
 That's it.
 
-**NOTE**: For the time being there is no option to customize icons. However, if you feel adventurous, you can edit the source code and [recompile the program](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation). Icons are defined in the [icons.h](https://github.com/leo-arch/clifm/blob/master/src/icons.h) header file in the form of constants taken from [icons-in-terminal.h](https://github.com/leo-arch/clifm/blob/master/src/icons-in-terminal.h) (provided by the [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) project), and [icons-nerdfont.h](https://github.com/leo-arch/clifm/blob/master/src/icons-nerdfont.h). Changing icons is as simple as replacing the Unicode value (ex: `\u1234`) for each icon you want to change.
+**NOTE**: For the time being there is no option to customize icons. However, if you feel adventurous, you can edit the source code and [recompile the program](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation). Icons are defined in the [icons.h](https://github.com/leo-arch/clifm/blob/master/src/icons.h) header file in the form of constants taken from [icons-in-terminal.h](https://github.com/leo-arch/clifm/blob/master/src/icons-in-terminal.h) (provided by the [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) project), and [icons-nerdfont.h](https://github.com/leo-arch/clifm/blob/master/src/icons-nerdfont.h).
+
+Changing icons is as simple as replacing the Unicode value (ex: `\u1234`) for each icon you want to change. For example, the `icons.h` file specifies that (when using `icons-in-terminal` icons) the icon for files ending with `.pdf` is `ICON_PDF`, whose value is set to `FA_FILE_PDF_O`, a macro with value `\ue27a` defined in the file `icons-in-terminal.h`. So, to change the icon for file names ending with `.pdf` you only need to edit the value of `ICON_PDF` in `icons.h`. You can choose one of the following procedures:
+
+1) change the value of `ICON_PDF` to the Unicode code point you want, say `\u1234`:
+```c
+ICON_PDF = "\u1234";
+```
+
+or, 
+
+2) directly assign this value to file extension itself:
+```c
+{"pdf", "\u1234", RED},
+```
+
+As you can see, the icons color could be easily customized in this same file, using macros (here `RED`) for ANSI escape codes, or these escape codes themselves. So, to make PDF icons bold blue, replace `RED` by the appropriate color code:
+```c
+{"pdf", "\u1234", "\x1b[1;34m"},
+```
 
 ### Issues with icons
 
@@ -365,15 +384,15 @@ to access a directory called `Documents`.
 However, the true power of glob and regular expressions is manifested by the [search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) and [selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) functions. For example:
 
 ```sh
-`/*.png`
+/*.png
 ```
 
-(`/.*png$` also works) to list all files in the current directory ending with ".png"
+(`/.*png$` also works) to list all files in the current directory ending with `.png`
 
 ```sh
 s .*\.[ch]
 ```
-to select all C source (.c) and header (.h) files in the current directory.
+to select all C source (`.c`) and header (`.h`) files in the current directory.
 
 ---
 
