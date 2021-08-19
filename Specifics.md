@@ -364,9 +364,9 @@ Of course, combinations of all these features is also possible. Example: `c sel 
 
 The white text before the cursor is what is actually typed so far, while the text after the cursor (here printed in a dimmed magenta color), is the suggested text.
 
-To accept the entire suggestion just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> (otherwise, the suggestion is just ignored). The whole line will turn white (or whatever is the color you use for the text typed in the command line) and the cursor will be moved to the end of the line. Then you can press <kbd>Enter</kbd> as usual to execute the suggested command.
+To accept the entire suggestion just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> (otherwise, keep typing and the suggestion will be ignored). The whole line will turn white (or whatever is the color you use for the text typed in the command line) and the cursor will be moved to the end of the line. Then you can press <kbd>Enter</kbd> as usual to execute the suggested command.
 
-To accept the first suggested word only (up to first slash or space), press <kbd>Alt-Right</kbd> or <kbd>Alt-f</kbd>.
+To accept the _first suggested word only_ (up to first slash or space), press <kbd>Alt-Right</kbd> or <kbd>Alt-f</kbd>.
 
 When looking for suggestions, `Gemini` will perform and or more of the following checks:
 
