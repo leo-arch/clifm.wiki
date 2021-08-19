@@ -561,7 +561,7 @@ or
 ac FILE(s)
 ```
 
-2) The user will be asked for the archiving/compression type, which must be indicated via the file extension. For example: "filename.xz". If not extension is provided `.tar.gz` is used instead.
+2) The user will be asked for the archiving/compression type, which must be indicated via the file extension. For example: `filename.xz`. If not extension is provided `.tar.gz` is used instead.
 
 ### 2. Dearchiving
 
