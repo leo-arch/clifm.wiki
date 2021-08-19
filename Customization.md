@@ -136,7 +136,7 @@ The color of this line is set via the `dl` color code in the [color scheme file]
 <h4 align="center">Default colors used by CliFM</h4>
 <br />
 
-Colors are specified using the same format used by **dircolors**(1) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `filetype=color`. This is the list of file type codes:
+Colors are specified using the same format used by [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `filetype=color`. This is the list of file type codes:
 
 | Code | Reference |
 | --- | --- |
@@ -262,7 +262,7 @@ open-config:\033\133\062\064\176 (Oct)
 open-config:\e[24~ (Symbol)
 ```
 
-GNU emacs escape sequences are also allowed (ex: `\M-a`, <kbd>Alt-a</kbd> in most keyboards, or `\C-r` for <kbd>Ctrl-r</kbd>). Some codes, especially those involving keys like <kbd>Ctrl</kbd> or the <kbd>arrow keys</kbd>, vary depending on the terminal emulator and the system settings. These keybindings should be set up thus on a per terminal basis. You can also consult the terminfo database via the `infocmp` command. See **terminfo**(5) and **infocmp**(1).
+GNU emacs escape sequences are also allowed (ex: `\M-a`, <kbd>Alt-a</kbd> in most keyboards, or `\C-r` for <kbd>Ctrl-r</kbd>). Some codes, especially those involving keys like <kbd>Ctrl</kbd> or the <kbd>arrow keys</kbd>, vary depending on the terminal emulator and the system settings. These keybindings should be set up thus on a per terminal basis. You can also consult the terminfo database via the `infocmp` command. See [**terminfo**(5)](https://www.man7.org/linux/man-pages/man5/terminfo.5.html) and [**infocmp**(1)](https://linux.die.net/man/1/infocmp).
 
 ### Readline keybindings
 
