@@ -47,11 +47,6 @@
 [Files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) \
 [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) \
 [Customization](https://github.com/leo-arch/clifm/wiki/Customization) \
-[Prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) \
-[Colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) \
-[Keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) \
-[Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) \
-[Profile and prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands) \
 [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration) \
 [Wildcards and REGEX](https://github.com/leo-arch/clifm/wiki/Advanced#wildcards-and-regex) \
 [Multiple instances](https://github.com/leo-arch/clifm/wiki/Advanced#multiple-instances) \
