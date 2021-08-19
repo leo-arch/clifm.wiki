@@ -44,6 +44,7 @@
   - [Customization](https://github.com/leo-arch/clifm/wiki/Customization)
     - [Prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt)
     - [Colors](https://github.com/leo-arch/clifm/wiki/Customization#colors)
+    - [Icons](https://github.com/leo-arch/clifm/wiki/Advanced#customizing-icons)
     - [Keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings)
     - [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases)
     - [Profile and prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands)
