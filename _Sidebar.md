@@ -65,8 +65,9 @@
 [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
 
 ---
-## Developers
+## Contributing
 [Coding style](https://github.com/leo-arch/clifm/blob/master/src/README.md#coding-suggestions-for-clifm) \
 [Hacking](https://github.com/leo-arch/clifm/blob/master/src/README.md#2-general-code-structure) \
 [Compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) \
-[Edit this wiki](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages#editing-wiki-pages)
+[Improve this wiki](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages#editing-wiki-pages)
+[Translate CliFM]()
