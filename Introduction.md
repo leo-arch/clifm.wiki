@@ -98,7 +98,7 @@ FreeBSD users can find the package on the [FreeBSD Freesh Ports Collection](http
 
 ## Compiling and Installing CliFM
 
-If you prefer to compile the package yourself (it should take less than a minute), or if you want to try the latest version, or if there is no binary package available for your distribution, follow these steps.
+If you prefer to build and install the package yourself (it should take less than a minute), or if you want to try the latest version, or if there is no binary package available for your distribution, follow these steps.
 
 ### 1. Satisfy dependencies
 
@@ -168,6 +168,8 @@ make -f misc/haiku/Makefile uninstall
 ```
 
 ---
+
+**Note**: If you are a real DIY and prefer to skip the Makefile automation using some compiler like `gcc` or `clang`, take a look at the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation).
 
 ## Getting help
 
