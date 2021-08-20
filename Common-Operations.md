@@ -81,8 +81,8 @@ For more information about the suggestions system, consult the [suggestions page
 ## Navigation
 | Action | Command | Keybinding
 |---|---|---|
-| Change directory to DIR | `DIR` / `ELN` | |
-| Change to HOME | `cd` / `~` | <kbd>Alt-e</kbd> / <kbd>Home</kbd> |
+| Change directory to `DIR` | `DIR` / `ELN` | |
+| Change to `HOME` | `cd` / `~` | <kbd>Alt-e</kbd> / <kbd>Home</kbd> |
 | Change to / | `/` | <kbd>Alt-r</kbd> |
 | Go back | `b` | <kbd>Shift-Left</kbd> / <kbd>Alt-j</kbd> |
 | Go forward | `f` | <kbd>Shift-Right</kbd> / <kbd>Alt-k</kbd> | 
@@ -109,34 +109,34 @@ For more information about the suggestions system, consult the [suggestions page
 
 ## File Operations
 
-**NB**: Whenever files and/or directories in the current directory are involved, they can be replaced by the corresponding [ELN](#elns). So, supposing the ELN for "myfile" is 12, `p myfile` works the same as `p 12` (`p12`, without space, works as well).
+**NB**: Whenever files and/or directories in the current directory are involved, they can be replaced by the corresponding [ELN](#elns). So, supposing the ELN for `myfile` is `12`, `p myfile` works the same as `p 12` (`p12`, without space, works as well).
 
 | Operation | Command | Keybinding
 | --- | --- | --- |
-| Create FILE(s) and/or DIR(s) | `n FILE(s) DIR(s)/` | <kbd>Alt-n</kbd> |
-| Open FILE<sup>1</sup> | `FILE` | |
-| Copy FILE1 to FILE2 | `c FILE1 FILE2` | |
-| Move FILE1 to FILE2 | `m FILE1 FILE2` | |
-| Delete FILE(s) | `r FILE(s)` | |
-| Rename FILE1 into FILE2 | `m FILE1 FILE2` | |
-| Symlink FILE1 to FILE2 | `l FILE1 FILE2` | |
-| Trash FILE(s) | `t FILE(s)` | |
+| Create `FILE`(s) and/or `DIR`(s) | `n FILE(s) DIR(s)/` | <kbd>Alt-n</kbd> |
+| Open `FILE`<sup>1</sup> | `FILE` | |
+| Copy `FILE1` to `FILE2` | `c FILE1 FILE2` | |
+| Move `FILE1` to `FILE2` | `m FILE1 FILE2` | |
+| Delete `FILE`(s) | `r FILE(s)` | |
+| Rename `FILE1` into `FILE2` | `m FILE1 FILE2` | |
+| Symlink `FILE2` to `FILE1` | `l FILE1 FILE2` | |
+| Trash `FILE`(s) | `t FILE(s)` | |
 | List trashed files | `t` | |
 | Restore (undelete) trashed files | `u` |  <kbd>Ctrl-Alt-u</kbd> |
 | Empty the trash can | `t clear` | |
-| Remove FILE from trash | `t rm` / `t del` | |
-| Archive/compress FILE(s) | `ac FILE(s)` | |
-| Dearchive/decompress FILE | `ad FILE` | |
-| Bulk rename FILE(s) | `br FILE(s)` | |
-| Toggle executable bit on FILE(s) | `te FILE(s)` | |
-| Export FILE(s) | `exp FILE(s)` | |
-| Select FILE(s) | `s FILE(s)` | |
+| Remove `FILE` from trash | `t rm` / `t del` | |
+| Archive/compress `FILE`(s) | `ac FILE(s)` | |
+| Dearchive/decompress `FILE` | `ad FILE` | |
+| Bulk rename `FILE`(s) | `br FILE(s)` | |
+| Toggle executable bit on `FILE`(s) | `te FILE(s)` | |
+| Export `FILE`(s) | `exp FILE(s)` | |
+| Select `FILE`(s) | `s FILE(s)` | |
 | Select all files in the current directory | `s * .*` | <kbd>Alt-a</kbd> |
 | Deselect all selected files | `ds *` | <kbd>Alt-d</kbd> |
 | Copy selected files into current directory | `c sel` | |
-| Copy selected files into DIR | `c sel DIR` | <kbd>Ctrl-Atl-v</kbd> | 
+| Copy selected files into `DIR` | `c sel DIR` | <kbd>Ctrl-Atl-v</kbd> | 
 | Move selected files into current directory | `m sel` | <kbd>Ctrl-Alt-n</kbd> |
-| Move selected files into DIR | `m sel DIR` | |
+| Move selected files into `DIR` | `m sel DIR` | |
 | Remove selected files | `r sel` | <kbd>Ctrl-Alt-d</kbd> |
 | Trash selected files | `t sel` | <kbd>Ctrl-Alt-t</kbd> | 
 | Bulk rename selected files | `br sel` | <kbd>Ctrl-Alt-r</kbd> |
@@ -156,7 +156,7 @@ Only two commands are involved: [t (standing for `trash`)](https://github.com/le
 
 | Action | Command |
 | --- | --- |
-| Trash FILE(s)<sup>1</sup> | `t FILE(s)`. Ex: `t 1 file2 *.txt sel` |
+| Trash `FILE`(s)<sup>1</sup> | `t FILE(s)`. Ex: `t 1 file2 *.txt sel` |
 | List trashed files | `t` |
 | Permanently remove some trashed files<sup>2</sup> | `t rm` | 
 | Restore (undelete) all trashed files | <kbd>Ctrl-Alt-u</kbd> |
