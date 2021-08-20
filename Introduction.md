@@ -840,7 +840,7 @@ List only up to _NUM_ files. Use `-1` to list all files (default). An indicator 
 
 This is `Lira`, CliFM's resource opener. The `info` option prints the MIME information about _ELN/FILENAME_: its MIME type, its file extension, if any, and the application associated to this MIME type or file extension.
 
-The `edit` option allows you to edit and customize the MIME list file. So, if a file has no default associated application, first get its MIME info or its file extension (running 'mm info FILE'), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section for information about the mimelist file syntax.
+The `edit` option allows you to edit and customize the MIME list file. So, if a file has no default associated application, first get its MIME info or its file extension (running `mm info FILE`), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section for information about the mimelist file syntax.
 
 Finally, via the `import` option CliFM will try to import MIME defintions from the system (checking those paths specified by the [Freedesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)). If at least one defintion is successfully imported, a backup of the current mimelist file will be stored as `mimelist.cfm.YYYYMMDDHHMMSS`. Otherwise, no change will be made. 
 
@@ -949,11 +949,11 @@ Once in the pager, press <kbd>Down</kbd>, <kbd>Space</kbd> or <kbd>Enter</kbd> t
 
 #### **pin** _[FILE/DIR]_
 
-Pin a file or a directory to be accessed later via the comma (`,`) keyword. For example, run `pin mydir` and then access "mydir" as follows: `cd ,` where the comma is automatically expanded to the pinned file, in this case "mydir". The comma keyword could be used with any command, either internal or external, e.g, `ls ,`.
+Pin a file or a directory to be accessed later via the comma (`,`) keyword. For example, run `pin mydir` and then access `mydir` as follows: `cd ,` where the comma is automatically expanded to the pinned file, in this case `mydir`. The comma keyword could be used with any command, either internal or external, e.g, `ls ,`.
 
 With no arguments, the `pin` command prints the current pinned file, if any. If an argument is given, it will be taken as a file name to be pinned. Running this command again, frees the previous pinned files and sets a new one. In other words, only one pin is supported at a time.
 
-An easy alternative to create as many pins or shortcuts as you want, and how you want, is to use the [alias](https://github.com/leo-arch/clifm/wiki/Customization#aliases) function. [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) could also be used to achieve a very similar result.
+An easy alternative to create as many pins or shortcuts as you want, and how you want, is to use the [alias function](https://github.com/leo-arch/clifm/wiki/Customization#aliases). [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) could also be used to achieve a very similar result.
 
 At program exit, the pinned file is written to a file in the configuration directory (as `.pin`) to be loaded in the next session.
 
