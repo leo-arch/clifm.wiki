@@ -108,7 +108,7 @@ The following is the list of options you'll find in the configuration file:
 | `MaxPath` | _40_ | `MaxPath` is only used for the `/p` option of the prompt: the current working directory will be abbreviated to its basename (everything after last slash) whenever the current path is longer than `MaxPath` | 
 | `MinFilenameTrim` | _20_ | Minimum length at which a file name can be trimmed in long view mode (including ELN length and spaces) |
 | `MinJumpRank` | _10_ | When a directory rank in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) falls below `MinJumpRank`, it will be forgotten (exception made of directories in workspaces, bookmarked and pinned directories) |
-| `Opener` | | Choose the resource opener to open files with their default associated application. If not set, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CLiFM's built-in opener, is used |
+| `Opener` | | Choose the resource opener to open files with their default associated application. If not set, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CliFM's built-in opener, is used |
 | `Pager` | _false_ | Enable `Mas`, the files list pager |
 | `PrintSelfiles` | _false_ | If set to _true_, always print the list of selected files. Since this list could become quite extensive, you can limit the number of printed entries using the `MaxPrintSelfiles` option (`-1 = no limit`, `0 = auto` (never print more than half terminal height), or any custom value) |
 | `Prompt` | `"\[\e[0;37m\][\[\e[0;36m\]\S\[\e[0;37m\]]\l \A \u:\H \[\e[00;36m\]\w\n\[\e[0;37m\]\z\[\e[0;34m\] \$\[\e[0m\] "` | For details see the [prompt section](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) |
