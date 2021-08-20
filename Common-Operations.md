@@ -292,7 +292,7 @@ will list all PDF files in the current working directory, the former using wildc
 
 Bear in mind that search patterns are evaluated first as glob expressions, and then, if no matches are found, as regular expressions.
 
-Expressions containing no pattern metacharacter are automatically replaced by '/*EXP*'. For example, `/test` becomes `/*test*`.
+Expressions containing no pattern metacharacter are automatically replaced by `/*EXP*`. For example, `/test` becomes `/*test*`.
 
 To search for files in any directory other than the current one, specify the directory name as a further argument. This argument (DIR) could be an absolute path, a relative path, or an ELN. For example, 
 
@@ -343,7 +343,7 @@ Otherwise, the search starts in `DIR`.
 
 ## File details
 
-By default, CliFM only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to output of the `ls -l` shell command, though it does not depends on **ls**(1) at all.
+By default, CliFM only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to output of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
 
 To get more detailed information about one or more files properties, use the `p` command (short for `prop`). For example:
 
@@ -351,7 +351,7 @@ To get more detailed information about one or more files properties, use the `p`
 p5 10
 ```
 
-to get information about those files whose ELN's are 5 and 10 (in the case of our image above, `Documents` and `.local` directories). The output format is based on the output of the `stat` shell command, but, again, it is completely independent from it.
+to get information about those files whose ELN's are 5 and 10 (in the case of our image above, `Documents` and `.local` directories). The output format is based on the output of the [stat(1)](https://www.man7.org/linux/man-pages/man1/stat.1.html) shell command, but, again, it is completely independent from it.
 
 In the case of directories, you can use the `pp` command to include the total directory size as well. Example:
 
@@ -403,7 +403,7 @@ bm d
 
 You can also open a bookmark by typing `bm SHORTCUT` or `bm NAME` (in which latter case TAB completion and auto-suggestions are available).
 
-A handy use for the bookmarks function, provided the `expand-bookmarks` option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion and the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) system.
+A handy use for the bookmarks function, provided the `expand-bookmarks` option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion and the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions).
 
 ---
 
@@ -417,21 +417,21 @@ Two important tips before starting:
 
 | Command | Full description | Brief description |
 | --- | --- | --- |
-| `/etc` | [Change directory](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Change the current directory to _/etc_. The `cd` command could be used as well: `cd /etc` |
+| `/etc` | [Change directory](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Change the current directory to `/etc`. The `cd` command could be used as well: `cd /etc` |
 | `5` | [Change directory](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Change to the directory whose **ELN**<sup>1</sup> is `5`. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `5` is the directory you want |
-| `myfile.txt` | [Open files](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Open _myfile.txt_. The default associated application will be used to open the file. See the [resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) and the [mm command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import) to manage default opening applications. The [open command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application) could be used as well: `o myfile.txt` |
+| `myfile.txt` | [Open files](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Open `myfile.txt`. The default associated application will be used to open the file. See the [resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) and the [mm command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import) to manage default opening applications. The [open command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application) could be used as well: `o myfile.txt` |
 | `12` | [Open files](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `12` is the file you want. Use the ampersand character to open the file in the background. Example: `12&` |
-| `n myfile` | [Create files](https://github.com/leo-arch/clifm/wiki/Introduction#n-new-file-dir-n) | Create a new file named _myfile_. Since CliFM is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` |
-| `n mydir/` / `md mydir` | [Create files](https://github.com/leo-arch/clifm/wiki/Introduction#n-new-file-dir-n) | Create a new directory named _mydir_ (note the ending slash in the `n` command). You can also use `mkdir` |
-| `n mydir/ && mydir` | | Create a directory named _mydir_ and cd into it at once (provided the first operation was successful). If the second command does not depend on the success of the first, use the semicolon instead: `cmd1; cmd2` |
-| `j xproj` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | The `j` command allows you to fuzzy jump to already visited directories. In this example, jump to _~/media/data/docs/work/mike/xproject_, provided this directory has been already visited (that is, it is in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)). For more accuracy you can try `j mike xproj`. Suggestions are available for this command to make the search easier |
+| `n myfile` | [Create files](https://github.com/leo-arch/clifm/wiki/Introduction#n-new-file-dir-n) | Create a new file named `myfile`. Since CliFM is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` |
+| `n mydir/` / `md mydir` | [Create files](https://github.com/leo-arch/clifm/wiki/Introduction#n-new-file-dir-n) | Create a new directory named `mydir` (note the ending slash in the `n` command). You can also use `mkdir` |
+| `n mydir/ && mydir` | | Create a directory named `mydir` and cd into it at once (provided the first operation was successful). If the second command does not depend on the success of the first, use the semicolon instead: `cmd1; cmd2` |
+| `j xproj` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | The `j` command allows you to fuzzy jump to already visited directories. In this example, jump to `~/media/data/docs/work/mike/xproject`, provided this directory has been already visited (that is, it is in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)). For more accuracy you can try `j mike xproj`. Suggestions are available for this command to make the search easier |
 | `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | [Back](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln) / [Forth](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth-h-hist-clear-eln) | Go back in the directory history list (the previously visited directory). **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go forth in the directory history list |
 | <kbd>Alt-l</kbd> | | Toggle detail/long view mode on/off |
 | `p4` | [Files properties](https://github.com/leo-arch/clifm/wiki/Introduction#p-pr-prop-elnfile--n) | Print the properties of the file whose ELN is `4`. To include directories size as well, use the `pp` command: `pp4` |
 | `chmod 644 4` | | Change permissions of the file whose ELN is `4` to `644`. To just change the executable bit of a file, you can use the `te` command: `te4`. Any shell command can make use of ELN's. Ex: `diff 1 2` |
 | `rf` / `.` | | Reprint the list of files in the current directory |
 | `/*.png` / `/.*png$` | [Files search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) | Search for files ending with `.png` in the current directory. To just search for files containing `query` in their names, issue `/query` |
-| `s *.c :my_project/` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select all C files in the directory _my_project/_ |
+| `s *.c :my_project/` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select all C files in the directory `my_project/` |
 | `s 1-4 8 19-26` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select multiple files in the current directory by ELN |
 | `sb` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | List currently selected files |
 | `ds` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Deselect a few files |
@@ -443,10 +443,10 @@ Two important tips before starting:
 | `t del` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Select trashed files and remove them permanently |
 | `u` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Undelete trashed files (restore them to their original location)
 | `bm` / <kbd>Alt-b</kbd> | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Open the bookmarks screen. Here you can select the desired bookmark by just entering the corresponding ELN or shortcut<sup>2</sup> |
-| `bm a mydir` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Bookmark the directory named _mydir/_. Regular files can also be bookmarked. To delete a bookmark run `bm d <kbd>TAB</kbd>`<sup>2</sup> |
+| `bm a mydir` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Bookmark the directory named `mydir/`. Regular files can also be bookmarked. To delete a bookmark run `bm d <kbd>TAB</kbd>`<sup>2</sup> |
 | `ws2` / <kbd>Alt-2</kbd> | [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) | Switch to the second workspace. To go back to the first workspace, just replace `2` by `1` |
 | `edit` / <kbd>F10</kbd> | [Configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#files) | View and/or edit the configuration file |
-| `pf set test` | [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) | Change to the profile named _test_. If the profile does not exist, it will be created |
+| `pf set test` | [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) | Change to the profile named `test`. If the profile does not exist, it will be created |
 | `hf on` / <kbd>Alt-.</kbd> | | Show hidden files. Press <kbd>Alt-.</kbd> to hide these files again |
 | `st size rev` | [Sort files](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) | Sort the current list of files by size in reverse order. You can use <kbd>Alt-z</kbd> and <kbd>Alt-x</kbd> to quickly switch sorting methods | 
 | `actions` | [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) | List available actions/plugins |
