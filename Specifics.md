@@ -114,7 +114,7 @@ The following is the list of options you'll find in the configuration file:
 | `Prompt` | `"\[\e[0;37m\][\[\e[0;36m\]\S\[\e[0;37m\]]\l \A \u:\H \[\e[00;36m\]\w\n\[\e[0;37m\]\z\[\e[0;34m\] \$\[\e[0m\] "` | For details see the [prompt section](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) |
 | `PromptStyle` | _default_ | If set to `default`, CliFM state information such as selected and trashed files, system messages, user ID, and stealth mode, are automatically printed to the left of the prompt. If set to `custom`, by contrast, this information is stored in [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) to let the prompt string itself handle it. Setting this option to `custom` is mostly useful to build highly customized prompts |
 | `RestoreLastPath` | _false_ | If set to _true_, start CliFM in the last visited directory (and in the last used workspace). This option overrides `StartingPath` |
-| `RlEditMode` | _1_ | Set readline editing mode: 0 for `vi` and 1 for `emacs` |
+| `RlEditMode` | _1_ | Set readline editing mode: `0` for `vi` and `1` for `emacs` |
 | `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
 | `ShowHiddenFiles` | _false_ | |
 | `Sort` | _1_ | Choose [sorting method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev). Only numbers are allowed |
@@ -358,7 +358,7 @@ Of course, combinations of all these features is also possible. Example: `c sel 
 
 ### Auto-suggestions
 
-`Gemini` is a built-in auto-suggestions system (similar to the one provided by the [Fish shell](https://fishshell.com/docs/2.3/index.html#autosuggestions)). As you type, `Gemini` will suggest already used commands, internal parameters, file names, visited directories, bookmarks, aliases, and programs in your `PATH`.
+`Gemini` is a built-in auto-suggestions system (similar to the one provided by the [Fish shell](https://fishshell.com/docs/2.3/index.html#autosuggestions)). As you type, `Gemini` will suggest already used commands, internal parameters (fixed and non-fixed parameters like profiles, color schemes, and remotes names), file names, visited directories, bookmarks, aliases, and programs in your `PATH`.
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/autosuggestions.png"></p>
 
