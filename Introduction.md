@@ -167,6 +167,8 @@ To uninstall the package just run
 make -f misc/haiku/Makefile uninstall
 ```
 
+To compile features in/out consult the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#compiling-features-inout).
+
 ---
 
 **Note**: If you are a real DIY and prefer to skip the Makefile automation using some compiler like `gcc` or `clang`, take a look at the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation).
