@@ -81,10 +81,22 @@ The output will be something along these lines:
 ```
 
 In this case, the hex code is: `ef ae 8a`. So, to insert this Unicode character in the prompt, add this code as follows:
-
 ```sh
 Prompt="... \xef\xae\x8a ..."
 ```
+
+Octal notation is also supported. Use `hexdump` with the `-c` flag (note it is lowercase now) as follows:
+
+```sh
+echo -ne "[paste the char here]" | hexdump -c
+```
+
+The prompt line would look like this (supposing the octal code is `356 234 256`):
+```sh
+Prompt="... \356\234\256 ..."
+```
+
+
 
 **Note**: Make sure you have installed a font able to display Unicode characters.
 
