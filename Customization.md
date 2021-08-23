@@ -176,20 +176,22 @@ The following codes are used for different elements of [CliFM's interface](https
 | `bm` | Entries in the bookmarks screen |
 | `dc` | Files counter color |
 | `df` | Default color<sup>1</sup> |
-| `dh` | Directory history index color |
-| `dl` | Dividing line color |
-| `el` | ELN color |
-| `em` | Error message indicator color |
-| `li` | Selected files indicator color |
-| `mi` | Miscellaneous indicators color (disk usage, sort method, bulk rename) |
-| `nm` | Notice message indicator color |
-| `si` | Stealth mode indicator color |
-| `ti` | Trash indicator color |
-| `tx` | Command line text color |
-| `wc` | Welcome message color |
-| `wm` | Warning message indicator  color |
+| `dh` | Directory history index |
+| `dl` | Dividing line |
+| `el` | ELN's |
+| `em` | Error message indicator |
+| `li` | Selected files indicator |
+| `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, suggestions<sup>2</sup>) |
+| `nm` | Notice message indicator |
+| `si` | Stealth mode indicator |
+| `ti` | Trash indicator |
+| `tx` | Command line text |
+| `wc` | Welcome message |
+| `wm` | Warning message indicator |
 
 <sup>1</sup> The default color is used when no specific color needs to be used, that is, as the base color of the interface. For example, after printing a file name, the color will be set back to `df`. As a rule of thumb and for consistency reasons, this color should be set to the foreground color of the console/terminal emulator.
+
+<sup>2</sup> In the case of suggestions, `mi` is used for the right arrow (strictly speaking, the greater-than sign (`>`)) used when suggesting ELN's, bookmarks, and aliases names.
 
 Color codes are just traditional [ANSI color codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#color-codes) less the escape character and the final `m`. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file:
 ```sh
