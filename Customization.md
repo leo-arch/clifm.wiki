@@ -15,7 +15,6 @@ CliFM's prompt is built from the `Prompt` line in the [configuration file](https
 
 | Escape code | Description |
 | --- | --- |
-| `\xnn` | The character whose hexadecimal code is `nn`. |
 | `\e` | Escape character |
 | `\h` | The hostname, up to the first dot (.) |
 | `\u` | The username |
