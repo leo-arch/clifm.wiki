@@ -250,6 +250,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--disk-usage` | Show disk usage (free/total) for the filesystem the current directory belongs to |
 | | `--enable-logs` | Enable program logs |
 | | `--expand-bookmarks` | Expand [bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) names into the corresponding bookmark paths. TAB completion and auto-suggestions for bookmark names are also available |
+| | `--highlight` | Enable syntax highlighting |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
 | | `--icons-use-file-color` | Icons color follow the corresponding file color |
 | | `--list-and-quit` | List files and quit. Example: `clifm --list-and-quit /media` |
