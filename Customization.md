@@ -165,12 +165,41 @@ Colors are specified using the same format used by [**dircolors**(1)](https://ww
 
 The following codes are used for different elements of [CliFM's interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface):
 
-| Code | Reference |
+**Syntax highlighting**
+| Code | Description |
 | --- | --- |
-| `sh` | Commands history suggestions |
-| `sf` | ELN's, bookmark names, files and directories suggestions |
+| `hb` | Parenthesis, Brackets: `() [] {}` |
+| `hc` | Comments: `#comment` |
+| `he` | Expansion operators: `* ~` |
+| `hn` | Numbers (including ELN's) |
+| `hp` | Commands parameters: `-p --parameter` |
+| `hq` | Quotes: `"str" 'str'` |
+| `hr` | Redirection operator: `>` |
+| `hs` | Commands separator: `\| & ;` |
+| `hv` | Variables (environment and internal): `$FOO` |
+
+**Auto-suggestions**
+| Code | Description |
+| --- | --- |
 | `sc` | Aliases and command names suggestions |
+| `sf` | ELN's, bookmark names, files and directories suggestions |
+| `sh` | Commands history suggestions |
 | `sx` | Suggestions for CliFM internal commands and parameters |
+
+**Prompt elements**
+| Code | Description |
+| --- | --- |
+| `li` | Selected files indicator |
+| `nm` | Notice message indicator |
+| `si` | Stealth mode indicator |
+| `ti` | Trash indicator |
+| `tx` | Command line text |
+| `wc` | Welcome message |
+| `wm` | Warning message indicator |
+
+**Miscellaneous interface elements**
+| Code | Description |
+| --- | --- |
 | `bm` | Entries in the bookmarks screen |
 | `dc` | Files counter color |
 | `df` | Default color<sup>1</sup> |
@@ -178,14 +207,7 @@ The following codes are used for different elements of [CliFM's interface](https
 | `dl` | Dividing line |
 | `el` | ELN's |
 | `em` | Error message indicator |
-| `li` | Selected files indicator |
 | `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, suggestions<sup>2</sup>) |
-| `nm` | Notice message indicator |
-| `si` | Stealth mode indicator |
-| `ti` | Trash indicator |
-| `tx` | Command line text |
-| `wc` | Welcome message |
-| `wm` | Warning message indicator |
 
 <sup>1</sup> The default color is used when no specific color needs to be used, that is, as the base color of the interface. For example, after printing a file name, the color will be set back to `df`. As a rule of thumb and for consistency reasons, this color should be set to the foreground color of the console/terminal emulator.
 
