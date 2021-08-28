@@ -443,8 +443,7 @@ You might need to reboot the computer for changes to take effect.
 Now, set `CLIFM_FREEBSD_CONSOLE_SC` environment variable to `1` and run CliFM:
 
 ```sh
-export CLIFM_FREEBSD_CONSOLE_SC=1
-clifm --suggestions
+export CLIFM_FREEBSD_CONSOLE_SC=1 && clifm
 ```
 
 However, there are two drawbacks with this workaround:
