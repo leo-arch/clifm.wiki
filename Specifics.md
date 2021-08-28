@@ -440,6 +440,13 @@ kern.vty="sc"
 ```
 You might need to reboot the computer for changes to take effect.
 
+Now, set `CLIFM_FREEBSD_CONSOLE_SC` environment variable to `1` and run CliFM:
+
+```sh
+export CLIFM_FREEBSD_CONSOLE_SC=1
+clifm --suggestions
+```
+
 However, there are two drawbacks with this workaround:
 1) X won't work
 2) <kbd>Alt</kbd> keybindings won't work either. To fix this issue consult the [Keybindings issues section](https://github.com/leo-arch/clifm/wiki/Introduction/#keybindings-issues).
