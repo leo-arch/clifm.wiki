@@ -66,9 +66,9 @@ Data retrieved using `strace -c`
 | exa |  17604 |
 | fff | 13485 |
 | broot | 11698 |
-| **clifm (light)** | **8185** |
 | mc | 7759 |
 | rnr | 4941 |
+| **clifm (light)** | **4535** |
 | nnn | 4304 |
 | ls | 4156 |
 | lf | 237 |
