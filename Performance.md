@@ -10,7 +10,8 @@ Data retrieved via `htop`
 | --- | --- | --- |
 | ranger | 44692 | 9372 |
 | rnr |20696 | 8236 |
-| MC | 11324 | 8280 |
+| lf | 11564 | 3564 |
+| mc | 11324 | 8280 |
 | broot | 11308 | 5668 |
 | vifm | 7660 | 4268 |
 | fff | 6580 | 3480 |
@@ -28,6 +29,7 @@ Data retrieved via: `du -h /bin/{broot,mc,vifm,clifm,nnn}`
 | Binary | Size |
 | --- | --- |
 | /usr/bin/broot | 6.5M |
+| /usr/bin/lf | 4.3M |
 | /usr/bin/mc | 1.3M |
 | /usr/bin/vifm | 1.1M |
 | **/usr/bin/clifm** | 416K |
@@ -41,7 +43,8 @@ Data retrieved via `pacman -Qi`
 | --- | --- |
 | mc | 7.03 MiB |
 | broot | 6.41 MiB |
-| vifm	 | 2.15 MiB |
+| lf | 4.30 MiB |
+| vifm | 2.15 MiB |
 | ranger | 1.86 MiB |
 | **clifm** | 553.13 KiB |
 | rnr | 418.37 KiB |
