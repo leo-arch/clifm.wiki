@@ -60,7 +60,9 @@
   - [Bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-rename)
   - [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
 
-- Constributing
+- [Performance](https://github.com/leo-arch/clifm/wiki/Performance)
+
+- Contributing
 
   - [Coding style](https://github.com/leo-arch/clifm/blob/master/src/README.md#coding-suggestions-for-clifm)
   - [Hacking](https://github.com/leo-arch/clifm/blob/master/src/README.md#2-general-code-structure)
