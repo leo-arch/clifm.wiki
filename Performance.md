@@ -2,7 +2,7 @@
 
 All the following tests were executed on exactly the same system (Xterm, Openbox, Archlinux, Intel 2 cores 2400 Mhz, 4Gb, SSD) using CliFM v1.2.1
 
-## 1) Memory usage (Listing 4079 files):
+## 1) Memory usage (Listing 4079 files)
 
 Data retrieved via `htop`
 
@@ -19,7 +19,7 @@ Data retrieved via `htop`
 | **clifm (stealth)** | **5696** | **3376** |
 | nnn | 3768 | 3896 |
 
-## 2) Disk usage:
+## 2) Disk usage
 
 Data retrieved via: `du -h /bin/{broot,mc,vifm,clifm,nnn}`
 
