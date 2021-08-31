@@ -83,4 +83,4 @@ Data retrieved using `time`
 | exa | real  0m0.265s | real  0m0.274s |
 | ls | real  0m0.121s | real  0m0.170s |
 | **clifm** | **real  0m0.112s** | **real  0m0.143s** |
-| **clifm (light)** | **real 0m0.087s** | **real  0m0.127s** |
+| **clifm (light)** | **real 0m0.073s** | **real  0m0.116s** |
