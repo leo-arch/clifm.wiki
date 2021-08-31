@@ -15,8 +15,8 @@ Data retrieved via `htop`
 | broot | 11308 | 5668 |
 | vifm | 7660 | 4268 |
 | fff | 6580 | 3480 |
-| **clifm** | **6328** | **3648** |
-| **clifm (stealth)** | **5620** | **3372** |
+| **clifm** | **6304** | **3648** |
+| **clifm (stealth)** | **5520** | **3276** |
 | nnn | 3768 | 3896 |
 
 ## 2) Disk usage
