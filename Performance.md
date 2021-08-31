@@ -16,7 +16,7 @@ Data retrieved via `htop`
 | vifm | 7660 | 4268 |
 | fff | 6580 | 3480 |
 | **clifm** | **6328** | **3648** |
-| **clifm (stealth)** | **4256** | **3508** |
+| **clifm (stealth)** | **5620** | **3372** |
 | nnn | 3768 | 3896 |
 
 ## 2) Disk usage
