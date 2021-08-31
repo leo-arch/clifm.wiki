@@ -1,6 +1,6 @@
-# Comparison
+# Statistics
 
-All the following benchmarks were executed on exactly the same system (Xterm, Openbox, Archlinux, Intel 2 cores 2400 Mhz, 4Gb, SSD)
+All the following tests were executed on exactly the same system (Xterm, Openbox, Archlinux, Intel 2 cores 2400 Mhz, 4Gb, SSD) using CliFM v1.2.1
 
 ## 1) Memory usage (Listing 4079 files):
 
@@ -15,9 +15,8 @@ Data retrieved via `htop`
 | broot | 11308 | 5668 |
 | vifm | 7660 | 4268 |
 | fff | 6580 | 3480 |
-| **clifm** | 6328 | 3648 |
-| **clifm (stealth)** | 5696 | 3376 |
-| **clifm (stealth/light)** | 4420 | 3668 |
+| **clifm** | **6328** | **3648** |
+| **clifm (stealth)** | **5696** | **3376** |
 | nnn | 3768 | 3896 |
 
 ## 2) Disk usage:
@@ -32,8 +31,10 @@ Data retrieved via: `du -h /bin/{broot,mc,vifm,clifm,nnn}`
 | /usr/bin/lf | 4.3M |
 | /usr/bin/mc | 1.3M |
 | /usr/bin/vifm | 1.1M |
-| **/usr/bin/clifm** | 416K |
+| **/usr/bin/clifm** | **416K**<sup>1</sup> |
 | /usr/bin/nnn | 116K |
+
+<sup>1</sup> If compressed via `upx(1)` we get a much smaller binary size: 164k.
 
 ### b) Package size
 
@@ -46,39 +47,40 @@ Data retrieved via `pacman -Qi`
 | lf | 4.30 MiB |
 | vifm | 2.15 MiB |
 | ranger | 1.86 MiB |
-| **clifm** | 553.13 KiB |
+| **clifm** | **553.13 KiB** |
 | rnr | 418.37 KiB |
 | nnn | 326.52 KiB |
 | fff | 45.39 KiB |
 
 ## 3) Performance (listing 4079 files)
 
-Data retrieved using `time strace -c`
-
 ### a) SysCalls
+
+Data retrieved using `strace -c`
 
 | Application | Syscalls |
 | --- | --- |
-| lsd | 54344 |
-| ranger | 15947 |
-| exa |  12983 |
-| **clifm** | 15414 |
-| fff | 13607 |
-| broot | 11701 |
-| mc | 7749 |
-| ls -l | 7326 |
-| rnr | 5337 |
-| nnn | 4320 |
-| **clifm (light)** | 4136 |
-| **clifm (stealth/light)** | 4060 |
+| lsd | 72677 |
+| **clifm** | **19461** |
+| ranger | 15942 |
+| exa |  17604 |
+| fff | 13485 |
+| broot | 11698 |
+| **clifm (light)** | **8185** |
+| mc | 7759 |
+| rnr | 4941 |
+| nnn | 4304 |
+| ls | 4156 |
+| lf | 237 |
 
-### b) Listing time
+### b) Listing time (CliFM vs ls)
 
-| Application | Time |
-| --- | --- |
-| exa | real  0m0.394s
-| **clifm** | real  0m0.356s
-| lsd | real  0m1.239s
-| ls -l | real  0m0.188s
-| **clifm (light)** | real  0m0.130s
-| **clifm (stealth/light)** | real  0m0.114s
+Data retrieved using `time`
+
+| Application | Time (normal mode) | Time (detail mode) |
+| --- | --- | --- |
+| lsd | real  0m0.470s | real  0m0.522s |
+| exa | real  0m0.265s | real  0m0.274s |
+| ls | real  0m0.121s | real  0m0.170s |
+| **clifm** | **real  0m0.112s** | **real  0m0.143s** |
+| **clifm (light)** | **real 0m0.087s** | **real  0m0.127s** |
