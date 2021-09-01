@@ -2,7 +2,7 @@
 
 All the following tests were executed on exactly the same system (Xterm, Openbox, Archlinux, Intel 2 cores 2400 Mhz, 4Gb, SSD) using CliFM v1.2.1
 
-## 1) Memory usage (Listing 4079 files)
+## 1) Memory usage (listing 4079 files)
 
 Data retrieved via `htop`
 
@@ -16,9 +16,11 @@ Data retrieved via `htop`
 | vifm | 7660 | 4268 |
 | clex | 7396 | 3088 |
 | fff | 6580 | 3480 |
+| joshuto | 6492 | 4460 |
 | **clifm** | **6304** | **3648** |
 | **clifm (stealth)** | **5520** | **3276** |
 | nnn | 3768 | 3896 |
+| pilot | 3308 | 2796 |
 
 ## 2) Disk usage
 
@@ -29,13 +31,17 @@ Data retrieved via: `du -h /bin/{broot,mc,vifm,clifm,nnn}`
 | Binary | Size |
 | --- | --- |
 | /usr/bin/broot | 6.5M |
+| /usr/bin/joshuto | 4.7M |
 | /usr/bin/lf | 4.3M |
 | /usr/bin/mc | 1.3M |
 | /usr/bin/vifm | 1.1M |
-| **/usr/bin/clifm** | **416K**<sup>1</sup> |
+| /usr/bin/pilot | 736K |
+| /usr/bin/clex | 416K<sup>1</sup> |
+| **/usr/bin/clifm** | **416K**<sup>2</sup> |
 | /usr/bin/nnn | 116K |
 
-<sup>1</sup> If compressed via `upx(1)` we get a much smaller binary size: 164k.
+<sup>1</sup> Size in bytes: `422320  /usr/bin/clifm` and `424384  /usr/bin/clex` \
+<sup>2</sup> If compressed via `upx(1)` we get a much smaller binary size: 164k.
 
 ### b) Package size
 
@@ -45,10 +51,12 @@ Data retrieved via `pacman -Qi`
 | --- | --- |
 | mc | 7.03 MiB |
 | broot | 6.41 MiB |
+| joshuto | 4.68MiB |
 | lf | 4.30 MiB |
 | vifm | 2.15 MiB |
 | ranger | 1.86 MiB |
 | **clifm** | **553.13 KiB** |
+| clex | 435.13 KiB |
 | rnr | 418.37 KiB |
 | nnn | 326.52 KiB |
 | fff | 45.39 KiB |
@@ -61,13 +69,16 @@ Data retrieved using `strace -c`
 
 | Application | Syscalls |
 | --- | --- |
+| joshuto | 109059 |
 | lsd | 72677 |
 | **clifm** | **19461** |
 | ranger | 15942 |
 | exa |  17604 |
+| clex | 13717 |
 | fff | 13485 |
 | broot | 11698 |
 | mc | 7759 |
+| pilot | 6508 |
 | rnr | 4941 |
 | **clifm (light)** | **4535** |
 | nnn | 4304 |
