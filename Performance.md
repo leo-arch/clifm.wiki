@@ -25,7 +25,7 @@ Data retrieved via `htop`
 
 ## 2) Disk usage
 
-Data retrieved via: `du -h /bin/{broot,mc,vifm,clifm,nnn}`
+Data retrieved via: `du -h`
 
 ### a) Binary size
 
