@@ -1,6 +1,6 @@
 # Statistics
 
-All the following tests were executed on exactly the same system (Xterm, Openbox, Archlinux, Intel 2 cores 2400 Mhz, 4Gb, SSD) using CliFM v1.2.1 on August 31, 2021.
+All the following tests were executed on exactly the same system (Xterm, Openbox, Arch Linux, Intel 2 cores 2400 Mhz, 4Gb, SSD) using CliFM v1.2.1 on August 31, 2021.
 
 ## 1) Memory usage (listing 4079 files)
 
