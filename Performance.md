@@ -64,9 +64,9 @@ Data retrieved via `pacman -Qi`
 | nnn | 326.52 KiB |
 | fff | 45.39 KiB |
 
-## c) Performance (listing 4079 files)
+## c) Performance
 
-### c.1) SysCalls
+### c.1) SysCalls (listing 4079 files)
 
 Data retrieved using `strace -c`
 
@@ -89,23 +89,79 @@ Data retrieved using `strace -c`
 | ls | 4156 |
 | lf | 237 |
 
-### c.2) Listing time (CliFM vs ls)
+### c.2) Listing time: CliFM vs ls (listing 100000 files)
 
-Data retrieved using `time` (Bash built-in)
+These tests have been made using three different benchmarking applications.
+
+Note: We have benchmarked two modern ls replacements as well (lsd and exa), and both resulted to be 20 or more times(!) slower than ls and CliFM. 
+
+#### a) **time** (Bash built-in)
 
 | Application | Time (normal mode) | Time (detail mode) |
 | --- | --- | --- |
-| lsd | real  0m0.470s | real  0m0.522s |
-| exa | real  0m0.265s | real  0m0.274s |
-| **clifm** | **real  0m0.112s** | **real  0m0.143s** |
-| ls | real  0m0.95s | real  0m0.170s |
-| **clifm (light)** | **real 0m0.073s** | **real  0m0.116s** |
+| **clifm** | **real  0m1.366s** | **real  0m2.940s** |
+| ls | real  0m0.785s | -- fails-- |
+| **clifm (light)** | **real 0m0.648s** | **real  0m2.311s** |
 
-CliFM performs quite well in each of the testing fields, positioning itself among the two or three most performant terminal file managers for Unix systems.
+#### b) **time(1)**
+
+**`/usr/bin/clifm --list-and-quit --no-eln --no-files-counter --no-folders-first --no-classify --no-colors`:**
+```sh
+0.38user 0.72system 0:01.38elapsed 80%CPU (0avgtext+0avgdata 44684maxresident)k
+0inputs+16outputs (0major+17260minor)pagefaults 0swaps
+```
+
+**`/usr/bin/ls -A`:**
+```sh
+0.32user 0.14system 0:00.71elapsed 66%CPU (0avgtext+0avgdata 25900maxresident)k
+0inputs+0outputs (0major+6055minor)pagefaults 0swaps
+```
+
+**`/usr/bin/clifm --list-and-quit --no-eln --no-files-counter --no-folders-first --no-classify --no-colors --light-mode`:**
+```sh
+0.18user 0.18system 0:00.63elapsed 59%CPU (0avgtext+0avgdata 44496maxresident)k
+0inputs+16outputs (0major+17263minor)pagefaults 0swaps
+```
+
+#### c) **[hyperfine](https://github.com/sharkdp/hyperfine)**
+
+**c.1) ls vs CliFM (normal mode)**:
+```sh
+Benchmark #1: /bin/ls -A ~/Documents/test/test2/testdir/
+  Time (mean ± σ):     285.5 ms ±   3.8 ms    [User: 223.8 ms, System: 60.8 ms]
+  Range (min … max):   282.1 ms … 292.7 ms    10 runs
+ 
+Benchmark #2: ./clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-folders-first ~/Documents/test/test2/testdir/
+  Time (mean ± σ):     961.0 ms ±  10.6 ms    [User: 339.0 ms, System: 620.0 ms]
+  Range (min … max):   946.2 ms … 982.2 ms    10 runs
+ 
+Summary
+  '/bin/ls -A ~/Documents/test/test2/testdir/' ran
+    3.37 ± 0.06 times faster than './clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-folders-first ~/Documents/test/test2/testdir/'
+```
+
+**c.2) ls vs CliFM (light mode)**:
+```sh
+hyperfine '/bin/ls -A ~/Documents/test/test2/testdir/' './clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-folders-first --light-mode ~/Documents/test/test2/testdir/'
+Benchmark #1: /bin/ls -A ~/Documents/test/test2/testdir/
+  Time (mean ± σ):     285.1 ms ±   3.4 ms    [User: 222.4 ms, System: 62.0 ms]
+  Range (min … max):   282.1 ms … 292.1 ms    10 runs
+ 
+Benchmark #2: ./clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-folders-first --light-mode ~/Documents/test/test2/testdir/
+  Time (mean ± σ):     244.9 ms ±   0.5 ms    [User: 169.0 ms, System: 75.1 ms]
+  Range (min … max):   244.0 ms … 245.9 ms    12 runs
+ 
+Summary
+  './clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-folders-first --light-mode ~/Documents/test/test2/testdir/' ran
+    1.16 ± 0.01 times faster than '/bin/ls -A ~/Documents/test/test2/testdir/'
+```
+
+---
+As you can see, CliFM performs quite well in each of the testing fields, positioning itself among the two or three most performant terminal file managers for Unix systems.
 
 However, even if it would have resulted last, the worst in each field of comparison, it would still beat all the remaining applications hands down in one single, but crucial respect: CliFM is the only true, 100% Command Line Interface File Manager
 
-# 2) Speed and Performance
+# 2) Optimization
 
 ## Getting some extra performance
 
@@ -118,17 +174,19 @@ As you can see, CliFM is by itself quite fast by default. But if speed is still 
 \
 Note: When running in light mode, however, only basic file classification is performed, namely, that provided by the `d_type` field of a `dirent` struct (see [readdir(3)](https://linux.die.net/man/3/readdir)), so that we cannot know in advance if a file is readable by the current user, if it is executable, SUID, SGID, if a symlink is broken, and so on. The file extension check is ignored as well, so that the color per extension feature is disabled.
 
-**3. Disable some miscellaneous features**. Besides these two features, a few more things can be disabled to get some extra speed (though perhaps unnoticeable): icons (if enabled), columns, sorted files, directories first, colors, and, if already running without colors, file type indicators (classification):
+**3. Disable Unicode**. When Unicode is enabled we need an extra function call per file, which significantly increases the listing process time. 
+
+**4. Disable some minor features**. Besides these two features, a few more things can be disabled to get some extra speed (though perhaps unnoticeable): icons (if enabled), columns, sorted files, directories first, colors, and, if already running without colors, file type indicators (classification):
 
 ```sh
 clifm --no-colors --no-columns --no-classify --no-files-counter --no-folders-first --sort=0 --light-mode
 ```
 
-**4. Limit listed files**. Because listing lots of files could be expensive and time consuming, you can also try to limit the amount of files printed for each visited directory (see the [`mf` command](https://github.com/leo-arch/clifm/wiki/Introduction#mf-num)).
+**5. Limit listed files**. Because listing lots of files could be expensive and time consuming, you can also try to limit the amount of files printed for each visited directory (see the [`mf` command](https://github.com/leo-arch/clifm/wiki/Introduction#mf-num)).
 
-**5. Run in stealth mode**. When running in stealth mode, no configuration file is read nor written, reducing disk I/O to almost zero. Though default options are used in this case, you can still customize CliFM via command line options and environment variables.
+**6. Run in stealth mode**. When running in stealth mode, no configuration file is read nor written, reducing disk I/O to almost zero. Though default options are used in this case, you can still customize CliFM via command line options and environment variables.
 
-**6. Compiling in/out a few features**:
+**7. Compiling in/out a few features**:
 
     a) Compile with `-D_TOURBIN_QSORT` to use Alexey Tourbin faster qsort implementation instead of **qsort(3)**. \
     b) Compile out features you don't need to get a bit smaller, and thereby faster, executable. For example, to compile out icons and translation support:
