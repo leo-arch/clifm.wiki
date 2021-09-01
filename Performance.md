@@ -1,55 +1,8 @@
-# 1) Speed and Performance
-
-## Getting some extra performance
-
-CliFM is by itself quite fast by default, but if speed is still an issue, it is possible to get some extra performance.
-
-The two most time consuming features are:
-
- 1. The files counter, used to print the amount of files contained by listed directories. Disabling this option produces a nice performance boost._<sup>1</sup>_
-
- 2. In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) and [access(3)](https://www.man7.org/linux/man-pages/man3/access.3p.html) are used to gather information about listed files. Since these functions, especially when executed hundreds (and even thousands) of times, are quite time consuming, the **light mode**_<sup>2</sup>_ was implemented as an alternative listing process omitting all calls to these functions. Compared to the normal mode, CliFM in light mode list files **40% faster**._<sup>3</sup>_
-\
-\
-Note: When running in light mode, however, only basic file classification is performed, namely, that provided by the `d_type` field of a `dirent` struct (see [readdir(3)](https://linux.die.net/man/3/readdir)), so that we cannot know in advance if a file is readable by the current user, if it is executable, SUID, SGID, if a symlink is broken, and so on. The file extension check is ignored as well, so that the color per extension feature is disabled.
-
-Besides these two features, a few more things can be disabled to get some extra speed (though perhaps unnoticeable): icons (if enabled), columns, sorted files, directories first, colors, and, if already running without colors, file type indicators (classification):
-
-```sh
-clifm --no-colors --no-columns --no-classify --no-files-counter --no-folders-first --sort=0 --light-mode
-```
-
-Because listing lots of files could be expensive and time consuming, you can also try to limit the amount of files printed for each visited directory (see the [`mf` command](https://github.com/leo-arch/clifm/wiki/Introduction#mf-num)).
-
-You can also try compiling in/out a few features:
-
-1) Compile with `-D_TOURBIN_QSORT` to use Alexey Tourbin faster qsort implementation instead of **qsort(3)**.
-2) Compile out features you don't need to get a bit smaller, and thereby faster, executable. For example, to compile out icons and translation support:
-```sh
-clang ... -D_TOURBIN_QSORT -D_NO_GETTEXT -D_NO_ICONS ...
-```
-
-For more information consult the [compiling features in/out](https://github.com/leo-arch/clifm/blob/master/src/README.md#compiling-features-inout) section.
-
-<sup>1</sup> Disable the files counter either via the `--no-files-counter` command line option, the `FilesCounter` option in the configuration file or the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status).
-
-<sup>2</sup> For more performance informtion consult the statistics section below.
-
-<sup>3</sup> Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file or the [`lm` command](https://github.com/leo-arch/clifm/wiki/Introduction#lm-on-off).
-
-<sup>4</sup> On this topic, see [this excellent article](https://anarc.at/blog/2018-05-04-terminal-emulators-2/) written by Anarcat.
-
-## CliFM and terminal emulators
-
-Despite the above, however, it is important to bear in mind that listing speed does not only depend on the program's code and enabled features, but also on the terminal emulator used.<sup>4</sup> Old, basic terminal emulators like `Xterm`, `Aterm`, and the `kernel built-in console` are really slow compared to more modern ones like `Urxvt`, `Lxterminal`, `ST`, and `Terminator`, to name just a few.<sup>1</sup>
-
-<sup>1</sup> If using `Xterm`, setting the `fastScroll` resource to `true` in your `~/.Xresources` file produces a quite decent performance boost in terms of rendering speed.
-
-# 2) Statistics
+# 1) Statistics
 
 All the following tests were executed on exactly the same system (Xterm, Openbox, Arch Linux, Intel 2 cores 2400 Mhz, 4Gb, SSD) using CliFM v1.2.1 (master, [af45be65](https://github.com/leo-arch/clifm/commit/af45be65076dfa3b9411a90e302df5f67cf6321f)) on August 31, 2021.
 
-## 1) Memory usage (listing 4079 files)
+## a) Memory usage (listing 4079 files)
 
 Data retrieved via `htop`
 
@@ -70,11 +23,11 @@ Data retrieved via `htop`
 | nnn | 3768 | 3896 |
 | pilot | 3308 | 2796 |
 
-## 2) Disk usage
+## b) Disk usage
 
 Data retrieved via: `du -h`
 
-### a) Binary size
+### b.1) Binary size
 
 | Binary | Size |
 | --- | --- |
@@ -92,7 +45,7 @@ Data retrieved via: `du -h`
 <sup>1</sup> Size in bytes: `422320  /usr/bin/clifm` and `424384  /usr/bin/clex` \
 <sup>2</sup> If compressed via `upx(1)` we get a much smaller binary size: 164k.
 
-### b) Package size
+### b.2) Package size
 
 Data retrieved via `pacman -Qi`
 
@@ -111,9 +64,9 @@ Data retrieved via `pacman -Qi`
 | nnn | 326.52 KiB |
 | fff | 45.39 KiB |
 
-## 3) Performance (listing 4079 files)
+## c) Performance (listing 4079 files)
 
-### a) SysCalls
+### c.1) SysCalls
 
 Data retrieved using `strace -c`
 
@@ -136,9 +89,9 @@ Data retrieved using `strace -c`
 | ls | 4156 |
 | lf | 237 |
 
-### b) Listing time (CliFM vs ls)
+### c.2) Listing time (CliFM vs ls)
 
-Data retrieved using `time`
+Data retrieved using `time` (Bash built-in)
 
 | Application | Time (normal mode) | Time (detail mode) |
 | --- | --- | --- |
@@ -148,8 +101,53 @@ Data retrieved using `time`
 | ls | real  0m0.95s | real  0m0.170s |
 | **clifm (light)** | **real 0m0.073s** | **real  0m0.116s** |
 
-## Conclusion
-
 CliFM performs quite well in each of the testing fields, positioning itself among the two or three most performant terminal file managers for Unix systems.
 
-However, even if it would have resulted last, the worst in each field of comparison, it would still beat all the remaining applications hands down in one single, but crucial respect: CliFM is the only true, 100% Command Line Interface File Manager.
+However, even if it would have resulted last, the worst in each field of comparison, it would still beat all the remaining applications hands down in one single, but crucial respect: CliFM is the only true, 100% Command Line Interface File Manager
+
+# 2) Speed and Performance
+
+## Getting some extra performance
+
+As you can see, CliFM is by itself quite fast by default. But if speed is still an issue, it is possible to get some extra performance:
+
+**1. Disable the files counter**, used to print the amount of files contained by listed directories. Disabling this option produces a nice performance boost._<sup>1</sup>_
+
+**2. Run in light mode**. In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) and [access(3)](https://www.man7.org/linux/man-pages/man3/access.3p.html) are used to gather information about listed files. Since these functions, especially when executed hundreds (and even thousands) of times, are quite time consuming, the **light mode**_<sup>2</sup>_ was implemented as an alternative listing process omitting all calls to these functions. Compared to the normal mode, CliFM in light mode list files **40% faster**._<sup>3</sup>_
+\
+\
+Note: When running in light mode, however, only basic file classification is performed, namely, that provided by the `d_type` field of a `dirent` struct (see [readdir(3)](https://linux.die.net/man/3/readdir)), so that we cannot know in advance if a file is readable by the current user, if it is executable, SUID, SGID, if a symlink is broken, and so on. The file extension check is ignored as well, so that the color per extension feature is disabled.
+
+**3. Disable some miscellaneous features**. Besides these two features, a few more things can be disabled to get some extra speed (though perhaps unnoticeable): icons (if enabled), columns, sorted files, directories first, colors, and, if already running without colors, file type indicators (classification):
+
+```sh
+clifm --no-colors --no-columns --no-classify --no-files-counter --no-folders-first --sort=0 --light-mode
+```
+
+**4. Limit listed files**. Because listing lots of files could be expensive and time consuming, you can also try to limit the amount of files printed for each visited directory (see the [`mf` command](https://github.com/leo-arch/clifm/wiki/Introduction#mf-num)).
+
+**5. Run in stealth mode**. When running in stealth mode, no configuration file is read nor written, reducing disk I/O to almost zero. Though default options are used in this case, you can still customize CliFM via command line options and environment variables.
+
+**6. Compiling in/out a few features**:
+
+    a) Compile with `-D_TOURBIN_QSORT` to use Alexey Tourbin faster qsort implementation instead of **qsort(3)**. \
+    b) Compile out features you don't need to get a bit smaller, and thereby faster, executable. For example, to compile out icons and translation support:
+```sh
+clang ... -D_TOURBIN_QSORT -D_NO_GETTEXT -D_NO_ICONS ...
+```
+
+For more information consult the [compiling features in/out](https://github.com/leo-arch/clifm/blob/master/src/README.md#compiling-features-inout) section.
+
+<sup>1</sup> Disable the files counter either via the `--no-files-counter` command line option, the `FilesCounter` option in the configuration file or the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status).
+
+<sup>2</sup> For more performance information consult the statistics section below.
+
+<sup>3</sup> Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file or the [`lm` command](https://github.com/leo-arch/clifm/wiki/Introduction#lm-on-off).
+
+## CliFM and terminal emulators
+
+Despite the above, however, it is important to bear in mind that listing speed does not only depend on the program's code and enabled features, but also on the terminal emulator used.<sup>1</sup> Old, basic terminal emulators like `Xterm`, `Aterm`, and the `kernel built-in console` are really slow compared to more modern ones like `Urxvt`, `Lxterminal`, `ST`, and `Terminator`, to name just a few.<sup>2</sup>
+
+<sup>1</sup> On this topic, see [this excellent article](https://anarc.at/blog/2018-05-04-terminal-emulators-2/) written by Anarcat.
+
+<sup>2</sup> If using `Xterm`, setting the `fastScroll` resource to `true` in your `~/.Xresources` file produces a quite decent performance boost in terms of rendering speed.
