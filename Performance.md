@@ -97,8 +97,8 @@ Data retrieved using `time`
 | --- | --- | --- |
 | lsd | real  0m0.470s | real  0m0.522s |
 | exa | real  0m0.265s | real  0m0.274s |
-| ls | real  0m0.121s | real  0m0.170s |
 | **clifm** | **real  0m0.112s** | **real  0m0.143s** |
+| ls | real  0m0.95s | real  0m0.170s |
 | **clifm (light)** | **real 0m0.073s** | **real  0m0.116s** |
 
 ## Conclusion
