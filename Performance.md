@@ -1,6 +1,6 @@
 # Statistics
 
-All the following tests were executed on exactly the same system (Xterm, Openbox, Archlinux, Intel 2 cores 2400 Mhz, 4Gb, SSD) using CliFM v1.2.1
+All the following tests were executed on exactly the same system (Xterm, Openbox, Archlinux, Intel 2 cores 2400 Mhz, 4Gb, SSD) using CliFM v1.2.1 on August 31, 2021.
 
 ## 1) Memory usage (listing 4079 files)
 
@@ -10,6 +10,7 @@ Data retrieved via `htop`
 | --- | --- | --- |
 | ranger | 44692 | 9372 |
 | rnr |20696 | 8236 |
+| xplr | 13512 | 5228 |
 | lf | 11564 | 3564 |
 | mc | 11324 | 8280 |
 | broot | 11308 | 5668 |
@@ -33,6 +34,7 @@ Data retrieved via: `du -h /bin/{broot,mc,vifm,clifm,nnn}`
 | /usr/bin/broot | 6.5M |
 | /usr/bin/joshuto | 4.7M |
 | /usr/bin/lf | 4.3M |
+| /usr/bin/xplr | 3.2M |
 | /usr/bin/mc | 1.3M |
 | /usr/bin/vifm | 1.1M |
 | /usr/bin/pilot | 736K |
@@ -53,6 +55,7 @@ Data retrieved via `pacman -Qi`
 | broot | 6.41 MiB |
 | joshuto | 4.68MiB |
 | lf | 4.30 MiB |
+| xplr | 3.34MiB |
 | vifm | 2.15 MiB |
 | ranger | 1.86 MiB |
 | **clifm** | **553.13 KiB** |
@@ -71,6 +74,7 @@ Data retrieved using `strace -c`
 | --- | --- |
 | joshuto | 109059 |
 | lsd | 72677 |
+| xplr | 29805 |
 | **clifm** | **19461** |
 | ranger | 15942 |
 | exa |  17604 |
@@ -96,3 +100,9 @@ Data retrieved using `time`
 | ls | real  0m0.121s | real  0m0.170s |
 | **clifm** | **real  0m0.112s** | **real  0m0.143s** |
 | **clifm (light)** | **real 0m0.073s** | **real  0m0.116s** |
+
+## Conclusion
+
+CliFM performs quite well in each of the testing fields, positioning itself among the two or three most performant terminal file managers for Unix systems.
+
+However, even if it would have resulted last, the worst in each field of comparison, it would still beat all the remaining applications hands down in one single, but crucial respect: CliFM is the only true, 100% Command Line Interface File Manager.
