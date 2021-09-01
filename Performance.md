@@ -1,4 +1,6 @@
-# Speed and Performance
+# 1) Speed and Performance
+
+## Getting some extra performance
 
 CliFM is by itself quite fast by default, but if speed is still an issue, it is possible to get some extra performance.
 
@@ -19,7 +21,15 @@ clifm --no-colors --no-columns --no-classify --no-files-counter --no-folders-fir
 
 Because listing lots of files could be expensive and time consuming, you can also try to limit the amount of files printed for each visited directory (see the [`mf` command](https://github.com/leo-arch/clifm/wiki/Introduction#mf-num)).
 
-Despite the above, however, it is important to bear in mind that listing speed does not only depend on the program's code and enabled features, but also on the terminal emulator used.<sup>4</sup> Old, basic terminal emulators like `Xterm`, `Aterm`, and the `kernel built-in console` are really slow compared to more modern ones like `Urxvt`, `Lxterminal`, `ST`, and `Terminator`, to name just a few.<sup>5</sup>
+You can also try compiling in/out a few features:
+
+1) Compile with `-D_TOURBIN_QSORT` to use Alexey Tourbin faster qsort implementation instead of **qsort(3)**.
+2) Compile out features you don't need to get a bit smaller, and thereby faster, executable. For example, to compile out icons and translation support:
+```sh
+clang ... -D_TOURBIN_QSORT -D_NO_GETTEXT -D_NO_ICONS ...
+```
+
+For more information consult the [compiling features in/out](https://github.com/leo-arch/clifm/blob/master/src/README.md#compiling-features-inout) section.
 
 <sup>1</sup> Disable the files counter either via the `--no-files-counter` command line option, the `FilesCounter` option in the configuration file or the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status).
 
@@ -29,9 +39,13 @@ Despite the above, however, it is important to bear in mind that listing speed d
 
 <sup>4</sup> On this topic, see [this excellent article](https://anarc.at/blog/2018-05-04-terminal-emulators-2/) written by Anarcat.
 
-<sup>5</sup> If using `Xterm`, setting the `fastScroll` resource to `true` in your `~/.Xresources` file produces a quite decent performance boost in terms of rendering speed.
+## CliFM and terminal emulators
 
-# Statistics
+Despite the above, however, it is important to bear in mind that listing speed does not only depend on the program's code and enabled features, but also on the terminal emulator used.<sup>4</sup> Old, basic terminal emulators like `Xterm`, `Aterm`, and the `kernel built-in console` are really slow compared to more modern ones like `Urxvt`, `Lxterminal`, `ST`, and `Terminator`, to name just a few.<sup>1</sup>
+
+<sup>1</sup> If using `Xterm`, setting the `fastScroll` resource to `true` in your `~/.Xresources` file produces a quite decent performance boost in terms of rendering speed.
+
+# 2) Statistics
 
 All the following tests were executed on exactly the same system (Xterm, Openbox, Arch Linux, Intel 2 cores 2400 Mhz, 4Gb, SSD) using CliFM v1.2.1 (master, [af45be65](https://github.com/leo-arch/clifm/commit/af45be65076dfa3b9411a90e302df5f67cf6321f)) on August 31, 2021.
 
