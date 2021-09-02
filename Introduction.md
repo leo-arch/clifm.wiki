@@ -263,7 +263,10 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
 | | `--no-colors` | Disable [file type colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) for files listing <sup>1</sup> |
 | | `--no-columns` | Disable columned files listing |
+| | `--no-file-cap` | Do not check for files capabilities when listing files |
+| | `--no-file-cap` | Do not check files extension when listing files |
 | | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
+| | `--no-follow-symlink` | Do not follow symlinks when listing files |
 | | `--no-open-auto` | Same as `no-cd-auto`, but for files |
 | | `--no-tips` | Disable startup tips |
 | | `--no-restore-last-path` | By default, CliFM saves the last visited directory to be restored in the next session. Use this option to disable this feature |
