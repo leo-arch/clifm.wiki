@@ -169,24 +169,22 @@ As you can see, CliFM is by itself quite fast by default. But if speed is still 
 
 **1. Disable the files counter**, used to print the amount of files contained by listed directories. Disabling this option produces a nice performance boost._<sup>1</sup>_
 
-**2. Run in light mode**. In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**_<sup>2</sup>_ was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, CliFM in light mode list files **40% faster**._<sup>3</sup>_
-\
-\
-Note: When running in light mode, however, only basic file classification is performed, namely, that provided by the `d_type` field of a `dirent` struct (see [readdir(3)](https://linux.die.net/man/3/readdir)), so that we cannot know in advance if a file is readable by the current user, if it is executable, SUID, SGID, if a symlink is broken, and so on. The file extension check is ignored as well, so that the color per extension feature is disabled.
-
-**3. Disable Unicode**. When Unicode is enabled we need an extra function call per file, which significantly increases the listing process time. 
-
-**4. Disable some minor features**. Besides these two features, a few more things can be disabled to get some extra speed (though perhaps unnoticeable): icons (if enabled), columns, sorted files, directories first, colors, and, if already running without colors, file type indicators (classification):
+**2. Disable some features**: icons (if enabled), columns, sorted files, directories first, files capabilities check, files extension check, symlinks resolution, colors, and, if already running without colors, file type indicators (classification):
 
 ```sh
-clifm --no-colors --no-columns --no-classify --no-files-counter --no-folders-first --sort=0 --light-mode
+clifm --no-colors --no-columns --no-classify --no-files-counter --no-folders-first --sort=0 --no-file-cap --no-file-ext --no-follow-symlink
 ```
 
-**5. Limit listed files**. Because listing lots of files could be expensive and time consuming, you can also try to limit the amount of files printed for each visited directory (see the [`mf` command](https://github.com/leo-arch/clifm/wiki/Introduction#mf-num)).
+**3. Run in light mode**. In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**_<sup>2</sup>_ was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, CliFM in light mode list files **40% faster**._<sup>3</sup>_
+\
+\
+Note: When running in light mode, however, only basic file classification is performed, namely, that provided by the `d_type` field of a `dirent` struct (see [readdir(3)](https://linux.die.net/man/3/readdir)), so that we cannot know in advance if a file is readable by the current user, if it is executable, if it has capabilities, if it is SUID, SGID, if a symlink is broken, and so on. The file extension check is ignored as well, so that the color per extension feature is disabled.
 
-**6. Run in stealth mode**. When running in stealth mode, no configuration file is read nor written, reducing disk I/O to almost zero. Though default options are used in this case, you can still customize CliFM via command line options and environment variables.
+**4. Limit listed files**. Because listing lots of files could be expensive and time consuming, you can also try to limit the amount of files printed for each visited directory (see the [`mf` command](https://github.com/leo-arch/clifm/wiki/Introduction#mf-num)).
 
-**7. Compiling in/out a few features**:
+**5. Run in stealth mode**. When running in stealth mode, no configuration file is read nor written, reducing thereby disk I/O to zero. Though default options are used in this case, you can still customize CliFM via command line options and environment variables.
+
+**6. Compiling in/out a few features**:
 
     a) Compile with `-D_TOURBIN_QSORT` to use Alexey Tourbin faster qsort implementation instead of **qsort(3)**. \
     b) Compile out features you don't need to get a bit smaller, and thereby faster, executable. For example, to compile out icons and translation support:
