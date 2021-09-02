@@ -169,10 +169,10 @@ As you can see, CliFM is by itself quite fast by default. But if speed is still 
 
 **1. Disable the files counter**, used to print the amount of files contained by listed directories. Disabling this option produces a nice performance boost._<sup>1</sup>_
 
-**2. Disable some features**: icons (if enabled), columns, sorted files, directories first, files capabilities check, files extension check, symlinks resolution, colors, and, if already running without colors, file type indicators (classification):
+**2. Disable some features**: icons (if enabled), columns, sorted files, directories first, files capabilities check, files extension check, symlinks resolution, Unicode, colors, and, if already running without colors, file type indicators (classification):
 
 ```sh
-clifm --no-colors --no-columns --no-classify --no-files-counter --no-folders-first --sort=0 --no-file-cap --no-file-ext --no-follow-symlink
+clifm --no-colors --no-columns --no-classify --no-files-counter --no-unicode --no-folders-first --sort=0 --no-file-cap --no-file-ext --no-follow-symlink
 ```
 
 **3. Run in light mode**. In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**_<sup>2</sup>_ was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, CliFM in light mode list files **40% faster**._<sup>3</sup>_
