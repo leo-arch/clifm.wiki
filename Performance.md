@@ -2,26 +2,26 @@
 
 All the following tests were executed on exactly the same system (Xterm, Openbox, Arch Linux, Intel 2 cores 2400 Mhz, 4Gb, SSD) using CliFM v1.2.1 (master, [af45be65](https://github.com/leo-arch/clifm/commit/af45be65076dfa3b9411a90e302df5f67cf6321f)) on August 31, 2021.
 
-## a) Memory usage (listing 4079 files)
+## a) Memory usage
 
 Data retrieved via `htop`
 
-| Application | Resident | Shared
+| Application | Resident (4079 files) | Resident (100000 files) |
 | --- | --- | --- |
-| ranger | 44692 | 9372 |
-| rnr |20696 | 8236 |
-| xplr | 13512 | 5228 |
-| lf | 11564 | 3564 |
-| mc | 11324 | 8280 |
-| broot | 11308 | 5668 |
-| vifm | 7660 | 4268 |
-| clex | 7396 | 3088 |
-| fff | 6580 | 3480 |
-| joshuto | 6492 | 4460 |
-| **clifm** | **6304** | **3648** |
-| **clifm (stealth)** | **5520** | **3276** |
-| nnn | 3768 | 3896 |
-| pilot | 3308 | 2796 |
+| ranger | 44692 | 537M |
+| rnr | 20696 | fails |
+| xplr | 13512 | 153M |
+| lf | 11564 | 103M |
+| mc | 11324 | 35M |
+| broot | 11308 | fails |
+| vifm | 7660 | 101M |
+| clex | 7396 | 78M |
+| fff | 6580 | 79M |
+| joshuto | 6492 | 38M |
+| **clifm** | **6304** | **42M** |
+| **clifm (stealth)** | **5520** | **42M** |
+| nnn | 3768 | 10M |
+| pilot | 3308 | 11M |
 
 ## b) Disk usage
 
@@ -75,9 +75,9 @@ Data retrieved using `strace -c`
 | joshuto | 109059 |
 | lsd | 72677 |
 | xplr | 29805 |
-| **clifm** | **19461** |
-| ranger | 15942 |
 | exa |  17604 |
+| ranger | 15942 |
+| **clifm** | **14190** |
 | clex | 13717 |
 | fff | 13485 |
 | broot | 11698 |
@@ -99,7 +99,7 @@ Note: We have benchmarked two modern ls replacements as well (lsd and exa), and 
 
 | Application | Time (normal mode) | Time (detail mode) |
 | --- | --- | --- |
-| **clifm** | **real  0m1.366s** | **real  0m2.940s** |
+| **clifm** | **real  0m1.244s** | **real  0m2.657s** |
 | ls | real  0m0.785s | -- fails-- |
 | **clifm (light)** | **real 0m0.648s** | **real  0m2.311s** |
 
@@ -107,8 +107,8 @@ Note: We have benchmarked two modern ls replacements as well (lsd and exa), and 
 
 **`/usr/bin/clifm --list-and-quit --no-eln --no-files-counter --no-folders-first --no-classify --no-colors`:**
 ```sh
-0.38user 0.72system 0:01.38elapsed 80%CPU (0avgtext+0avgdata 44684maxresident)k
-0inputs+16outputs (0major+17260minor)pagefaults 0swaps
+0.33user 0.55system 0:01.13elapsed 78%CPU (0avgtext+0avgdata 42576maxresident)k
+0inputs+16outputs (0major+16782minor)pagefaults 0swaps
 ```
 
 **`/usr/bin/ls -A`:**
@@ -128,16 +128,16 @@ Note: We have benchmarked two modern ls replacements as well (lsd and exa), and 
 **c.1) ls vs CliFM (normal mode)**:
 ```sh
 Benchmark #1: /bin/ls -A ~/Documents/test/test2/testdir/
-  Time (mean ± σ):     285.5 ms ±   3.8 ms    [User: 223.8 ms, System: 60.8 ms]
-  Range (min … max):   282.1 ms … 292.7 ms    10 runs
+  Time (mean ± σ):     285.6 ms ±   4.3 ms    [User: 223.7 ms, System: 60.5 ms]
+  Range (min … max):   281.7 ms … 297.1 ms    10 runs
  
 Benchmark #2: ./clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-folders-first ~/Documents/test/test2/testdir/
-  Time (mean ± σ):     961.0 ms ±  10.6 ms    [User: 339.0 ms, System: 620.0 ms]
-  Range (min … max):   946.2 ms … 982.2 ms    10 runs
+  Time (mean ± σ):     753.8 ms ±  10.4 ms    [User: 287.0 ms, System: 464.8 ms]
+  Range (min … max):   740.0 ms … 771.0 ms    10 runs
  
 Summary
   '/bin/ls -A ~/Documents/test/test2/testdir/' ran
-    3.37 ± 0.06 times faster than './clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-folders-first ~/Documents/test/test2/testdir/'
+    2.64 ± 0.05 times faster than './clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-folders-first ~/Documents/test/test2/testdir/'
 ```
 
 **c.2) ls vs CliFM (light mode)**:
