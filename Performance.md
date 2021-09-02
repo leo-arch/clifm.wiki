@@ -77,7 +77,7 @@ Data retrieved using `strace -c`
 | xplr | 29805 |
 | exa |  17604 |
 | ranger | 15942 |
-| **clifm** | **14190** |
+| **clifm** | **13982** |
 | clex | 13717 |
 | fff | 13485 |
 | broot | 11698 |
