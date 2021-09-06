@@ -167,7 +167,7 @@ Summary
 ---
 As you can see, CliFM performs quite well in each of the testing fields, positioning itself among the two or three most performant terminal file managers for Unix systems.
 
-However, even if it would have resulted last, the worst in each field of comparison, it would still beat all the remaining applications hands down in one single, but crucial respect: CliFM is the only true, 100% Command Line Interface File Manager
+However, **even if it would have resulted last, the worst in each field of comparison, it would still beat all the remaining applications hands down in one single, but crucial respect: CliFM is the only true, 100% Command Line Interface File Manager**.
 
 # 2) Optimization
 
