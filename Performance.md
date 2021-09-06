@@ -18,9 +18,11 @@ Data retrieved via `htop`
 | clex | 7396 | 78M |
 | fff | 6580 | 79M |
 | joshuto | 6492 | 38M |
+| df-show | 6476 | 78M |
 | **clifm** | **6304** | **42M** |
 | **clifm (stealth)** | **5520** | **42M** |
 | nnn | 3768 | 10M |
+| cfiles | 3076 | 98M |
 | pilot | 3308 | 11M |
 
 ## b) Disk usage
@@ -40,7 +42,9 @@ Data retrieved via: `du -h`
 | /usr/bin/pilot | 736K |
 | /usr/bin/clex | 416K<sup>1</sup> |
 | **/usr/bin/clifm** | **416K**<sup>2</sup> |
+| /usr/bin/show | 120K |
 | /usr/bin/nnn | 116K |
+| /usr/bin/cfiles | 44K |
 
 <sup>1</sup> Size in bytes: `422320  /usr/bin/clifm` and `424384  /usr/bin/clex` \
 <sup>2</sup> If compressed via `upx(1)` we get a much smaller binary size: 164k.
@@ -62,6 +66,8 @@ Data retrieved via `pacman -Qi`
 | clex | 435.13 KiB |
 | rnr | 418.37 KiB |
 | nnn | 326.52 KiB |
+| df-show | 224.33 KiB |
+| cfiles | 54.43 KiB |
 | fff | 45.39 KiB |
 
 ## c) Performance
@@ -72,6 +78,8 @@ Data retrieved using `strace -c`
 
 | Application | Syscalls |
 | --- | --- |
+| df-show | 173352 |
+| cfiles | 131247 |
 | joshuto | 109059 |
 | lsd | 72677 |
 | xplr | 29805 |
