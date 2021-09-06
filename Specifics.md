@@ -376,7 +376,7 @@ To accept the entire suggestion just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd>
 
 To accept the _first suggested word only_ (up to first slash or space), press <kbd>Alt-Right</kbd> or <kbd>Alt-f</kbd>.
 
-When looking for suggestions, `Gemini` will perform and or more of the following checks:
+When looking for suggestions, `Gemini` will perform one or more of the following checks:
 
 |  | Description | When |
 | --- | --- | --- |
