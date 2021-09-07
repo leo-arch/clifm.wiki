@@ -320,7 +320,7 @@ For more information about each of these commands click on the link provided by 
 | `br` | `bulk` | _ELN/FILE ... n_ | Bulk rename files | `br sel` | [Here](#br-bulk-elnfile--n) |
 |  `c`, `l`, `m`, `md`, `r` | | | Copy, create a symlink, move/rename, and delete files respectively | `m 34 2` (move the file whose ELN is `34` to the directory whose ELN is `2`) | [Here](#c-l-e-edit-m-md-r) |
 | `cc` | `colors` | | Print the list of currently used color codes | `cc` | [Here](#cc-colors) |
-| `cd` | | _[ELN/DIR]_ | Change directory to _DIR_ | `cd 2` or `cd mydir` | [Here](#cd-elndir) |
+| `cd` | | _[ELN/DIR]_ | Change directory to _ELN/DIR_ | `cd 2` or `cd mydir` | [Here](#cd-elndir) |
 | `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns-on-off) |
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
 | `cs` | `colorschemes` | _[edit] [NAME]_ | List, set or edit color schemes | `cs green-256` (change to color scheme named `green-256`) | [Here](#cs-colorschemes-edit-name) |
@@ -631,9 +631,19 @@ Print the color codes list currently used for files listing.
 
 #### **cd** _[ELN/DIR]_
 
-When used with no argument, it changes the current directory to the default directory ($HOME). Otherwise, cd changes the current directory to the one specified by the first argument. You can use either ELN's or a string to indicate the directory you want. Ex: `cd 12` or `cd ~/media`. If autocd is enabled, `cd 12` and `cd ~/media` can be written as `12` and `~/media` respectively.
+Change the current working directory to _ELN/DIR_.
 
-Unlike the shell `cd` command, CliFM's built-in cd function not only changes the current directory, but also lists its content (provided the option `cd lists automatically` is enabled, which is the default) according to a comprehensive list of color codes. By default, the output of `cd` is much like this shell command: `cd DIR && ls --color=auto --group-directories-first`. Remote file systems  are also supported: just enter `cd ADDRESS [OPTIONS]`. For more information about this syntax see the description of the `net` command below.
+Directories check order:
+1. If no argument, change to the home directory (**HOME**, or, if **HOME** is not set, the sixth field of the entry corresponding to the current user in `/etc/passwd`)
+2. If argument is an absolute path (begins with a slash character), or the first component is dot (`.`) or dot-dot (`..`), convert to canonical form (via **realpath**(3)) and, if a valid directory, change into it.
+3. Check **CDPATH** environment variable and append `/DIR` to each of the paths specified here. If the result of the concatenation is a valid directory, change into it. 
+4. Check directories in the current working directory. If a matching directory is found, change to it.
+
+You can use either ELN's or a string to indicate the directory you want. Ex: `cd 12` or `cd ~/media`. If `autocd` is enabled (default), `cd 12` and `cd ~/media` could be written as `12` and `~/media` respectively as well.
+
+Unlike the shell **cd**(1) command, CliFM's built-in `cd` function not only changes the current directory, but also lists its content (provided the option \fICdListsAutomatically\fR is enabled, which is the default) according to a comprehensive list of color codes. By default, the output of \fIcd\fR is much like this shell command: `cd DIR && ls \-\-color=auto \-\-group\-directories\-first`.
+
+Automatic files listing can be disabled either setting `CdListsAutomatically` to "false" in the configuration file or running CliFM with the `-o` or `--no-list-on-the-fly` option.
 
 ---
 
