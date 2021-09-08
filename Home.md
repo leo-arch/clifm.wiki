@@ -34,6 +34,8 @@
     - [Actions](https://github.com/leo-arch/clifm/wiki/Specifics#actions)
     - [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces)
     - [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles)
+    - [Light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode)
+    - [Stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode)
     - [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment)
     - [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files)
 
@@ -51,7 +53,6 @@
   - [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration)
   - [Wildcards and REGEX](https://github.com/leo-arch/clifm/wiki/Advanced#wildcards-and-regex)
   - [Multiple instances](https://github.com/leo-arch/clifm/wiki/Advanced#multiple-instances)
-  - [Stealth mode](https://github.com/leo-arch/clifm/wiki/Advanced#stealth-mode)
   - [Files filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters)
   - [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit)
   - [File picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker)
