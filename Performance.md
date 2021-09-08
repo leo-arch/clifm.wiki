@@ -1,3 +1,17 @@
+# Table of contents
+
+- [Statistics](#1-statistics)
+  - [Memory usage](#a-memory-usage)
+  - [Disk usage](#b-disk-usage)
+    - [Binary size](#b1-binary-size)
+    - [Package size](#b2-package-size)
+ - [Performance](#c-performance)
+    - [System calls](#c1-syscalls-listing-4079-files)
+    - [Listing time](#c2-listing-time-clifm-vs-ls-listing-100000-files)
+- [Optimization](#2-optimization)
+  - [Getting some extra performance](#getting-some-extra-performance)
+  - [CliFM and terminal emulators](#clifm-and-terminal-emulators)
+
 # 1) Statistics
 
 All the following tests were executed on exactly the same system (Xterm, Openbox, Arch Linux, Intel 2 cores 2400 Mhz, 4Gb, SSD) using CliFM v1.2.1 (master, [af45be65](https://github.com/leo-arch/clifm/commit/af45be65076dfa3b9411a90e302df5f67cf6321f)) on August 31, 2021.
