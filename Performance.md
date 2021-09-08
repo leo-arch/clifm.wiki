@@ -188,6 +188,8 @@ clifm --no-colors --no-columns --no-classify --no-files-counter --no-unicode --n
 \
 Note: When running in light mode, however, only basic file classification is performed, namely, that provided by the `d_type` field of a `dirent` struct (see [readdir(3)](https://linux.die.net/man/3/readdir)), so that we cannot know in advance if a file is readable by the current user, if it is executable, if it has capabilities, if it is SUID, SGID, if a symlink is broken, and so on. The file extension check is ignored as well, so that the color per extension feature is disabled.
 
+Note 2: Bear in mind, however, that in case of `d_type` returning a value of `DT_UNKNOWN`, CliFM will fall back to **stat**(3) to get basic file classification: we might be facing a file system not returning the `d_type` value (in which case `DT_UNKNOWN` is returned for all file types), for example, loop devices.
+
 **4. Limit listed files**. Because listing lots of files could be expensive and time consuming, you can also try to limit the amount of files printed for each visited directory (see the [`mf` command](https://github.com/leo-arch/clifm/wiki/Introduction#mf-num)).
 
 **5. Run in stealth mode**. When running in stealth mode, no configuration file is read nor written, reducing thereby disk I/O to zero. Though default options are used in this case, you can still customize CliFM via command line options and environment variables.
@@ -204,9 +206,9 @@ For more information consult the [compiling features in/out](https://github.com/
 
 <sup>1</sup> Disable the files counter either via the `--no-files-counter` command line option, the `FilesCounter` option in the configuration file or the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status).
 
-<sup>2</sup> For more performance information consult the statistics section below.
-
 <sup>3</sup> Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file or the [`lm` command](https://github.com/leo-arch/clifm/wiki/Introduction#lm-on-off).
+
+<sup>2</sup> For more performance information consult the statistics section above.
 
 ## CliFM and terminal emulators
 
