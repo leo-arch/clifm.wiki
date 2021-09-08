@@ -829,7 +829,7 @@ With no argument, prints the current keyboard codes and their associated functio
 
 #### **lm** _[on, off]_
 
-Toggle the light mode on/off. This option, aimed to make files listing faster than the default mode, is especially useful for really old hardware or when working on remote machines. For more details see the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section.
+Toggle the light mode on/off. This option, aimed to make files listing faster than the default mode, is especially useful for really old hardware or when working on remote machines. For more details see the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) section.
 
 ---
 
