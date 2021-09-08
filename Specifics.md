@@ -544,4 +544,12 @@ In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man
 
 ## Stealth mode
 
-When running in stealth mode, no configuration file is read nor written, reducing thereby disk I/O to zero. Though default options are used in this case, you can still customize CliFM via command line options and environment variables.
+CliFM's commitment to privacy and anonymity is reflected not only in the complete lack of spying and anti-privacy features in the source code (no data collection at all), but also via the so called `Stealth mode`. When running in stealth mode indeed no file read, just as no file is written to the filesystem: CliFM run's entirely in memory, so that no trace of your presence is left on the host system (besides whatever remains in memory itself).
+
+Because no file is read, options and settings are set to the default values. However, this does not mean that customization isn't possible in stealth mode. In fact, [command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and several [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) have been implemented to make this possible.
+
+There is however one drawback: Since no file is read, all those features depending on files will not be available in stealth mode. Among these features we find: _permanent_ directory history and files selection, just as bookmarks, the jump database, trashing, logging, etc. 
+
+To start CliFM in stealth mode use the `-S`, `--stealth-mode` command line option.
+
+An uppercase `s` (by default bold blue) at the left of the prompt indicates that you are running in stealth mode.
