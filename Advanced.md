@@ -12,7 +12,6 @@
 * [Standard input](#standard-input)
 * [Wildcards and REGEX](#wildcards-and-regex)
 * [Multiple instances](#multiple-instances)
-* [Stealth mode](#stealth-mode)
 * [CD on quit](#cd-on-quit)
 * [File picker](#file-picker)
 * [Subshell notification](#subshell-notification)
@@ -405,20 +404,6 @@ Sometimes it is useful to have several open windows each running a terminal, and
 **NOTE**: An alternative to this procedure would be via the use of [workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces).
 
 **NOTE 2**: Bear in mind that the directory history list is saved at program exit, and this means that the last closed instance of CliFM will override the list produced by the previous ones.
-
----
-
-## Stealth mode
-
-CliFM's commitment to privacy and anonymity is reflected not only in the complete lack of spying and anti-privacy features in the source code (no data collection at all), but also via the so called `Stealth mode`. When running in stealth mode indeed no file read, just as no file is written to the filesystem: CliFM run's entirely in memory, so that no trace of your presence is left on the host system (besides whatever remains in memory itself).
-
-Because no file is read, options and settings are set to the default values. However, this does not mean that customization isn't possible in stealth mode. In fact, [command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and several [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) have been implemented to make this possible.
-
-There is however one drawback: Since no file is read, all those features depending on files will not be available in stealth mode. Among these features we find: _permanent_ directory history and files selection, just as bookmarks, the jump database, trashing, logging, etc. 
-
-To start CliFM in stealth mode use the `-S`, `--stealth-mode` command line option.
-
-An uppercase `s` (by default bold blue) at the left of the prompt indicates that you are running in stealth mode.
 
 ---
 
