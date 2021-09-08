@@ -38,6 +38,8 @@
 [Actions](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
 [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
 [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \
+[Light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) \
+[Stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode) \
 [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment) \
 [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files)
 
