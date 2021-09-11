@@ -882,7 +882,7 @@ Create new files and/or directories. File names ending with a slash (`/`) will b
 n myfile mydir/
 ```
 
-If no file name is specified, the user will be asked for one.
+If no file name is specified, the user will be asked for one. If one or more of the specified file names already exist, `.new` will be appended to the file name.
 
 ---
 
