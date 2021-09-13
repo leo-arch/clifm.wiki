@@ -7,7 +7,7 @@
 
 ---
 ## Basics
-[What is CliFM?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm) \
+[What is _CliFM_?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm) \
 [Should I try it?](https://github.com/leo-arch/clifm/wiki/Introduction#should-i-try-clifm) \
 [Main design and goals](https://github.com/leo-arch/clifm/wiki/Introduction#main-design-and-goals) \
 [Installation](https://github.com/leo-arch/clifm/wiki/Introduction#installation) \
@@ -29,7 +29,7 @@
 [Basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples)
 
 ---
-## CliFM specifics
+## _CliFM_ specifics
 [Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) \
 [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) \
 [Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) \
@@ -69,4 +69,4 @@
 [Hacking](https://github.com/leo-arch/clifm/blob/master/src/README.md#2-general-code-structure) \
 [Compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) \
 [Improve this wiki](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages#editing-wiki-pages) \
-[Translate CliFM]()
+[Translate _CliFM_]()
