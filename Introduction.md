@@ -248,6 +248,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--case-sens-path-comp` | Do not ignore case when [completing file names](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) |
 | | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be accessed later by a [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) |
 | | `--color-scheme=NAME` | Use [color scheme](https://github.com/leo-arch/clifm/wiki/Customization#colors) NAME |
+| | `--control-d-exits` | Use <kbd>Ctrl-d</kbd> (besides the default <kbd>F12</kbd>) to exit CliFM
 | | `--cwd-in-title` | Print the current directory in terminal window title |
 | | `--disk-usage` | Show disk usage (free/total) for the filesystem the current directory belongs to |
 | | `--enable-logs` | Enable program logs |
