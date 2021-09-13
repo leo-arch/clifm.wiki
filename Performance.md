@@ -30,6 +30,7 @@ Data retrieved via `htop`
 | broot | 11308 | fails |
 | vifm | 7660 | 101M |
 | clex | 7396 | 78M |
+| fm.awk | 6840 | 27M |
 | fff | 6580 | 79M |
 | joshuto | 6492 | 38M |
 | df-show | 6476 | 78M |
@@ -105,6 +106,7 @@ Data retrieved using `strace -c`
 | broot | 11698 |
 | mc | 7759 |
 | pilot | 6508 |
+| fm.awk | 5559 |
 | rnr | 4941 |
 | **clifm (light)** | **4535** |
 | nnn | 4304 |
