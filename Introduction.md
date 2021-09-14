@@ -1286,11 +1286,12 @@ You might need to reboot the machine for changes to take effect.
 Add the `metaesc` flag to your current encoding in `/etc/wscons.conf`. Example: `encoding us.metaesc`
 You might need to reboot the machine for changes to take effect.
 
-**b)** _Konsole_ terminal emulator: <kbd>Shift-Left</kbd> and <kbd>Shift-Right</kbd> are not bound by default, so that you need to bind them manually. Go to Settings -> Edit current profile -> Keyboard -> Default (Xfree4), and add these values:
+**b)** _Konsole_ terminal emulator: If <kbd>Shift-Left</kbd> and <kbd>Shift-Right</kbd> are not already bound to any function, you need to bind them manually. Go to `Settings -> Edit current profile -> Keyboard -> Default (Xfree4)`, and add these values:
 ```sh
 Left+Shift	\E[1;2D
 Right+Shift	\E[1;2C
 ```
+If they are already bound, by contrast, you only need to unbound them (go to `Settings -> Configure keyboard shortcuts`, click on the corresponding keybinding, and set it to `Custom (none)`).
 
 **c)** _Mlterm_: Alt keybindings key do not work by default. To fix this, copy `/etc/mlterm/main` to `~/.mlterm/main` and set the following settings:
 ```sh
