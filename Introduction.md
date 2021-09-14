@@ -678,7 +678,9 @@ If **rsync**(1) is found, it will be used as follows: `rsync -aczvAXHS --progres
 
 #### **ds, desel** _[*, a, all]_
 
-Deselect one or more selected elements. You can also deselect all selected elements at once by passing `*`, `a` or `all` to the function.
+Deselect one or more selected files. The user is prompted to either mark entries to be deselected or to edit the selections file via a text editor to manually deselect files.
+
+You can also deselect all selected files at once by passing `*`, `a` or `all` to the function. Ex: `ds *`.
 
 ---
 
