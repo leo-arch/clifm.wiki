@@ -34,7 +34,7 @@ CliFM's prompt is built from the `Prompt` line in the [configuration file](https
 | `\w` | The full current working directory, with $HOME abbreviated with a tilde |
 | `\W` | The basename of $PWD, with $HOME abbreviated with a tilde |
 | `\p` | A mix of the two above, it abbreviates the current working directory only if longer than PathMax (a value defined in the configuration file). |
-| `\z` | Exit code of the last executed command. It prints `:)` if success and `:(` in case of error ||
+| `\z` | Exit code of the last executed command (printed in green in case of success and in bold red in case of error) ||
 | `\$` | `#`, if the effective user ID is 0 (root), and `$` otherwise |
 | `\nnn` | The character whose ASCII code is the octal value `nnn` |
 | `\\` | A literal backslash |
