@@ -96,7 +96,7 @@ The following is the list of options you'll find in the configuration file:
 | `ExternalCommands` | _true_ | Should CliFM be allowed to run external, shell commands? |
 | `FilesCounter` | _true_ | The amount of files contained by a directory is informed next to the directory name (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). However, this feature might slow things down when, for example, listing files on a remote server. The files counter can be disabled here, via the `--no-files-counter` option, or using the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status) while in the program itself |
 | `Filter` | No filter | Use a regular expression to [filter file names](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files. Do not quote the regular expression |
-| `SyntaxHighlighting` | _false_ | Enable syntax highlighting |
+| `Icons` | _false_ | Enable/disable icons |
 | `LightMode` | _false_ | Enable the light mode to get some extra performance. See the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section for details |
 | `ListFoldersFirst` | _true_ | Whether to list directories first or not |
 | `LongViewMode` | _false_ | List files properties next to file names instead of just file names |
