@@ -42,13 +42,13 @@ The answer is quite straightforward: it all depends on what you need.
 
 However, there are a couple of points that deserve consideration:
 
-* Since CliFM does not use a TUI, **it does not hide the shell**: it is always there just as if you were in your terminal, typing commands as usual. You can type shell commands along with CliFM own internal commands, for both are just "typing commands".
+* Since _CliFM_ is entirely based on the command line, **it does not hide the shell**: it is always there just as if you were in your terminal, typing commands as usual. You can type shell commands along with _CliFM_ own internal commands, for both are just "typing commands".
 
-* Nonetheless, **no feature is lost**: whatever can be done in any other file manager can be done in CliFM as well. The [plugins system](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) indeed is designed with this purpose in mind: to easily extend (even with simple shell scripts) CliFM functionalities.
+* Nonetheless, **no feature is lost**: whatever can be done in any other file manager can be done in _CliFM_ as well. The [plugins system](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) indeed is designed with this purpose in mind: to easily extend (even with simple shell scripts) CliFM functionalities.
 
-Even if you really miss the TUI, the [fzfnav](https://github.com/leo-arch/clifm/blob/master/plugins/fzfnav.sh) plugin allows you to navigate the filesystem via `FZF` (including [file previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) implemented via `ueberzug`), and thereby using a TUI. Not even the TUI is lost!
+Even if you really miss a TUI-like interface, the [fzfnav](https://github.com/leo-arch/clifm/blob/master/plugins/fzfnav.sh) plugin allows you to navigate the filesystem via `FZF` (including [file previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) implemented via `ueberzug`). Not even the TUI interface is lost!
 
-Users really used to the command line will feel really comfortable with a truly CLI file manager, for the simple reason that it just sticks to the command line. In fact, the amazing power of Unix comes, not from the GUI, neither from the TUI, but from the CLI, from the command line interface. This is why we strongly believe that Unix lovers, just like us, will really appreciate a non-GUI, non-curses, shell-like or truly command line interface file manager. This is our motto: **Stick to the CLI!**
+Users really used to the command line will feel really comfortable with a truly CLI file manager, for the simple reason that it just sticks to the command line. In fact, the amazing power of Unix comes, not from the GUI, neither from the TUI, but from the CLI, from the command line interface. This is why we strongly believe that Unix lovers, just like us, will really appreciate a shell-like or truly command line interface file manager. This is our motto: **Stick to the CLI!**
 
 ---
 
@@ -56,7 +56,7 @@ Users really used to the command line will feel really comfortable with a truly 
 
 ### Design decisions
 
-* The main key to CliFM's design is, as you can guess, the decision **not to rely on the TUI (curses-based interface)**. Do we avoid the TUI because it is bad? NOT AT ALL. The TUI is in fact an amazing interface, and TUI FM's are just great. We decided to leave this interface aside mainly because a non-TUI, purely CLI file manager deserves to exist, as simple as that. After all, Unix and FLOSS software is the land of freedom, and freedom implies choices, and choices imply alternatives.
+* The main key to _CliFM_'s design is, as you can guess, the decision **not to rely on the TUI (curses-based interface)**. Do we avoid the TUI because it is bad? NOT AT ALL. The TUI is in fact an amazing interface, and TUI FM's are just great. We decided to leave this interface aside mainly because a non-TUI, purely CLI file manager deserves to exist, as simple as that. After all, Unix and FLOSS software is the land of freedom, and freedom implies choices, and choices imply alternatives.
 
 * So, without the TUI, the question is: How do we access files? The obvious answer is: "Like in the shell, via file names". But there's still another option: numbers, that is to say, numbers corresponding to each listed file name: it is easier to type just "1" than an entire file name. This is what we call [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns), namely, "Entry List Number". And thereby, the TUI was replaced by **a fully command line interface using both file names and ELN's**.
 
