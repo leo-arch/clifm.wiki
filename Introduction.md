@@ -26,13 +26,17 @@ The difference between these two interfaces relies basically on the way the user
 
 Now, whenever we think of terminal file managers (FM's), we just do not think of a command line interface, but rather of a `TUI`; and the reason is quite simple: because *in fact*, almost all, if not all, terminal FM's happen to be TUI programs.<sup>1</sup> But this does not imply at all that these notions are actually the same thing; terminal FM's are not necessarily TUI applications. And CliFM is the living proof of this: a truly command line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: bookmarks, files selection, bulk rename, directory jumper, auto-cd and auto-open, profiles, trash system, resource opener, git integration, plugins, and more.
 
-Briefly put, _CliFM_ feels less like a program running on top of the shell and more like this very shell put into file management mode: it is indeed a **full-featured CLI file manager for the terminal**. And insofar as it is written in C with performance in mind, it is really [fast and lightweight](https://github.com/leo-arch/clifm/wiki/Performance).
+Briefly put, _CliFM_ feels less like a program running on top of the shell and more like this very shell put into file management mode: it is indeed a **full-featured CLI file manager for the terminal**. As Kernighan and Pike stated once, "The power of a system comes more from the relationships among programs than from the programs themselves."<sup>2</sup> In other words, **the power of Unix comes from the shell, from the command line**. Therefore, a file manager entirely based on the command line is no doubt an advantageous way of managing files in a Unix environment.
+
+As a plus, insofar as it is written in C with performance in mind, it is really [fast and lightweight](https://github.com/leo-arch/clifm/wiki/Performance).
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons_rounded.png"></p>
 
 CliFM works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, and Haiku, on x86 (both 32 and 64 bits) and ARM architectures.
 
 <sup>1</sup> <i>Take a look at the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#nix-terminal-file-managers) for a few examples of this. It is worth mentioning, however, that the distiction between CLI and TUI programs is not always that clear: some TUI file managers, indeed, allow the user to invoke a built-in shell (or CLI) to run shell commands. However, precisely because it needs to be invoked first, the command line is here normally hidden. This is why a CLI workflow do not play well with TUI applications: the command line, if present at all, is there only indirectly, as a secondary feature. With _CliFM_, by contrast, the command line is always already there.</i>
+
+<sup>2</sup> _The Unix Programming Environment_, Prentice-Hall, 1984, p. viii. Cf. pp. 71, 100, and 170 as well. You can also take a look a [this excellent article](http://etutorials.org/linux+systems/red+hat/chapter+13.+advanced+shell+usage+and+shell+scripts/13.1+the+power+of+the+unix+shell/).
 
 ---
 
