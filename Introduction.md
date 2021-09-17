@@ -30,7 +30,7 @@ Briefly put, _CliFM_ feels less like a program running on top of the shell and m
 
 As a plus, insofar as it is written in C with performance in mind, it is really [fast and lightweight](https://github.com/leo-arch/clifm/wiki/Performance).
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons_rounded.png"></p>
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/clifm_interface2.png"></p>
 
 CliFM works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, and Haiku, on x86 (both 32 and 64 bits) and ARM architectures.
 
