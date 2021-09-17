@@ -1,4 +1,6 @@
 # GUI, TUI, and CLI
+https://askubuntu.com/questions/867416/are-there-differences-between-cli-and-tui \
+https://www.reddit.com/r/commandline/comments/pn69g0/difference_between_cli_and_tui_programs/ \
 https://itsfoss.com/gui-cli-tui/ \
 https://antarjaal.in/en/2020/11/gui-vs-cli-vs-tui/ \
 https://www.reddit.com/r/commandline/comments/gtsgna/when_did_cli_become_tui/ \
