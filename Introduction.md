@@ -2,7 +2,7 @@
 
 ## Table of contents
 * [What is _CliFM_?](#what-is-clifm)
-* [Should I try _CliFM_](#should-i-try-clifm)
+* [Is it for me?](#should-i-try-clifm)
 * [Main design and goal](#main-design-and-goal)
 * [Installation](#installation)
 * [Getting help](#getting-help)
@@ -40,13 +40,24 @@ CliFM works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, and Haiku, on x86 (bo
 
 The answer is quite straightforward: it all depends on what you need.
 
+Reasons to avoid _CliFM_:
+* I'm a GUI user: the command line is not for me
+
+* My current file manager does everything I need and in the way I want
+
+* I'm a power user who sitcks 100% to shell commands: to manage my files I only need a regular shell and regular shell commands
+
+* I don't like new stuff: old, venerable programs are enough for me
+
+* _CliFM_ is a horrible name
+
 However, there are a couple of points that deserve consideration:
 
-* Since _CliFM_ is entirely based on the command line, **it does not hide the shell**: it is always there just as if you were in your terminal, typing commands as usual. You can type shell commands along with _CliFM_ own internal commands, for both are just "typing commands".
+* Since _CliFM_ is entirely based on the command line, **it does not hide the shell**: it is always there just as if you were in your terminal, typing commands as usual. You can type shell commands along with _CliFM_ own internal commands, for both are just "typing commands". If your workflow is mainly based on the command line, then a command line file manager is naturally a coherent choice. There is no need to hide it: _CliFM_ is mainly aimed to advanded, power users, programmers, and system administrators.
 
-* Nonetheless, **no feature is lost**: whatever can be done in any other file manager can be done in _CliFM_ as well. The [plugins system](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) indeed is designed with this purpose in mind: to easily extend (even with simple shell scripts) CliFM functionalities.
+* Nonetheless, **no feature is really lost**: whatever can be done in any other file manager can be done in _CliFM_ as well. The [plugins system](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) indeed is designed with this purpose in mind: to easily extend (even with simple shell scripts) CliFM functionalities to fit the user's needs.
 
-Even if you really miss a TUI-like interface, the [fzfnav](https://github.com/leo-arch/clifm/blob/master/plugins/fzfnav.sh) plugin allows you to navigate the filesystem via `FZF` (including [file previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) implemented via `ueberzug`). Not even the TUI interface is lost!
+Even if you really miss a TUI-like interface, the [fzfnav](https://github.com/leo-arch/clifm/blob/master/plugins/fzfnav.sh) plugin allows you to navigate the filesystem via `FZF` (including files selection and [file previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)). Not even the TUI interface is lost!
 
 Users really used to the command line will feel really comfortable with a truly CLI file manager, for the simple reason that it just sticks to the command line. In fact, the amazing power of Unix comes, not from the GUI, neither from the TUI, but from the CLI, from the command line interface. This is why we strongly believe that Unix lovers, just like us, will really appreciate a shell-like or truly command line interface file manager. This is our motto: **Stick to the CLI!**
 
