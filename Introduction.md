@@ -209,7 +209,7 @@ Just type `ih` to run the plugin (it depends on [FZF](https://github.com/junegun
 
 ## Interface
 
-![interface](https://github.com/leo-arch/clifm/blob/master/images/interface.png)
+![interface](https://github.com/leo-arch/clifm/blob/master/images/interface_description.png)
 
 Though this is the defualt interface, it could be heavily customized. Consult the [customization page](https://github.com/leo-arch/clifm/wiki/Customization).
 
