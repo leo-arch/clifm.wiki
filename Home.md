@@ -16,7 +16,7 @@
 
 - [Basics](https://github.com/leo-arch/clifm/wiki/Introduction)
   - [What is _CliFM_?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm)
-  - [Should I try it?](https://github.com/leo-arch/clifm/wiki/Introduction#should-i-try-clifm)
+  - [Is it for me?](https://github.com/leo-arch/clifm/wiki/Introduction#should-i-try-clifm)
   - [Main design and goals](https://github.com/leo-arch/clifm/wiki/Introduction#main-design-and-goals)
   - [Installation](https://github.com/leo-arch/clifm/wiki/Introduction#installation)
   - [Getting help](https://github.com/leo-arch/clifm/wiki/Introduction#getting-help)
