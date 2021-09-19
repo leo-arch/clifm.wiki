@@ -22,17 +22,19 @@
 
 _CliFM_ is, as its very name suggests, a **C**ommand **L**ine **I**nterface **F**ile **M**anager for the Unix terminal.
 
-Though there is no general agreement regarding the distinction between these two concepts,<sup>1</sup> we can stick to the following brief explanation in order to explain what _CliFM_ is.
+Though there is no general agreement regarding the distinction between these two concepts (TUI and CLI),<sup>1</sup> we can stick to the following brief explanation in order to understand what _CliFM_ is.
 
 The difference between these two kinds of interfaces relies basically on the way the user interacts with the program, and ultimately, with the resources the program is able to handle (in our case, the files system). Whereas a [TUI program](https://en.wikipedia.org/wiki/Text-based_user_interface) (_aka_ text-menu driven or curses-based interface) interacts with the user mainly via text menus (controlled usually via the arrow keys and the mouse) and keyboard shortcuts (being [Midnight Commander](https://midnight-commander.org/) the most iconic representative TUI program among terminal file managers), [CLI programs](https://en.wikipedia.org/wiki/Command-line_interface) (namely, command line interface programs) use a command interpreter (or shell) to receive commands entered by the user and then execute the corresponding actions. Your everyday shell (say Bash, ZSH or Fish) is such a command line program.
 
 Now, whenever we think of terminal file managers (FM's), we just do not think of a command line interface, but rather of a `TUI`; and the reason is quite simple: because *in fact*, almost all, if not all, terminal FM's happen to be TUI programs.<sup>2</sup> But this does not imply at all that these notions are actually the same thing; terminal FM's are not necessarily TUI applications. And _CliFM_ is the living proof of this: a truly command line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: bookmarks, files selection, bulk rename, directory jumper, auto-cd and auto-open, profiles, trash system, resource opener, git integration, plugins, and more.
 
-Briefly put, _CliFM_ feels less like a program running on top of the shell and more like this very shell put into file management mode: it is indeed a **full-featured CLI file manager for the terminal**. As Kernighan and Pike stated once, "The power of a system comes more from the relationships among programs than from the programs themselves."<sup>3</sup> In other words, **the power of Unix comes from the shell, from the command line**. Therefore, a file manager entirely based on the command line is no doubt an advantageous way of managing files in a Unix environment.
+Briefly put, _CliFM_ feels less like a program running on top of the shell and more like this very shell put into file management mode: it is indeed a **full-featured CLI file manager for the terminal**.
 
-This is our motto: **Stick to the CLI!**
+But, why do we want a command line file manager? Kernighan and Pike stated once: "The power of a system comes more from the relationships among programs than from the programs themselves."<sup>3</sup> In other words, **the power of Unix comes not from the TUI, even less from the GUI, but from the shell, from the command line**. Therefore, a file manager entirely based on the command line is no doubt an advantageous way of managing files in a Unix environment.
 
-As a plus, and insofar as it is written in C with performance in mind, _CliFM_ is really [fast and lightweight](https://github.com/leo-arch/clifm/wiki/Performance).
+This is our motto indeed: **Stick to the CLI!**
+
+As a plus, and insofar as it is written in entirely C with performance in mind, _CliFM_ is really [fast and lightweight](https://github.com/leo-arch/clifm/wiki/Performance).
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/clifm_interface2.png"></p>
 
@@ -48,7 +50,7 @@ CliFM works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, and Haiku, on x86 (bo
 
 ## Is _CliFM_ for me?
 
-The answer is quite straightforward: it all depends on what you need.
+The answer is quite straightforward: it all depends on your needs. However, you might want to consider the following points:
 
 Reasons to avoid _CliFM_:
 * I'm a GUI user: the command line is not for me
