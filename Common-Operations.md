@@ -133,8 +133,8 @@ For more information about the suggestions system, consult the [suggestions page
 | Select `FILE`(s) | `s FILE(s)` | |
 | Select all files in the current directory | `s * .*` | <kbd>Alt-a</kbd> |
 | Deselect all selected files | `ds *` | <kbd>Alt-d</kbd> |
-| Copy selected files into current directory | `c sel` | |
-| Copy selected files into `DIR` | `c sel DIR` | <kbd>Ctrl-Atl-v</kbd> | 
+| Copy selected files into current directory | `c sel` | <kbd>Ctrl-Atl-v</kbd> |
+| Copy selected files into `DIR` | `c sel DIR` | | 
 | Move selected files into current directory | `m sel` | <kbd>Ctrl-Alt-n</kbd> |
 | Move selected files into `DIR` | `m sel DIR` | |
 | Remove selected files | `r sel` | <kbd>Ctrl-Alt-d</kbd> |
@@ -442,7 +442,7 @@ Two important tips before starting:
 | `t 12-18` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Send the files whose ELN's are `12` through `18` to the trash can |
 | `t del` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Select trashed files and remove them permanently |
 | `u` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Undelete trashed files (restore them to their original location)
-| `bm` / <kbd>Alt-b</kbd> | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Open the bookmarks screen. Here you can select the desired bookmark by just entering the corresponding ELN or shortcut<sup>2</sup> |
+| `bm` / <kbd>Alt-b</kbd> | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Open the bookmarks screen. Here you can select the desired bookmark by just entering the corresponding ELN or shortcut<sup>2</sup>. You can also specify the desired bookmark in the command line as follows: `bm NAME`, where `NAME` is a bookmark name |
 | `bm a mydir` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Bookmark the directory named `mydir/`. Regular files can also be bookmarked. To delete a bookmark run `bm d <kbd>TAB</kbd>`<sup>2</sup> |
 | `ws2` / <kbd>Alt-2</kbd> | [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) | Switch to the second workspace. To go back to the first workspace, just replace `2` by `1` |
 | `edit` / <kbd>F10</kbd> | [Configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#files) | View and/or edit the configuration file |
