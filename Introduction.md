@@ -2,7 +2,7 @@
 
 ## Table of contents
 * [What is _CliFM_?](#what-is-clifm)
-* [Is it for me?](#should-i-try-clifm)
+* [Is it for me?](#is-clifm-for-me)
 * [Main design and goal](#main-design-and-goal)
 * [Installation](#installation)
 * [Getting help](#getting-help)
@@ -20,31 +20,33 @@
 | --- | --- |
 ![CLI](https://github.com/leo-arch/clifm/blob/master/images/cli.png) | ![TUI](https://github.com/leo-arch/clifm/blob/master/images/tui.png) |
 
-CliFM is, as its very name suggests, a **C**ommand **L**ine **I**nterface **F**ile **M**anager for the Unix terminal.
+_CliFM_ is, as its very name suggests, a **C**ommand **L**ine **I**nterface **F**ile **M**anager for the Unix terminal.
 
-Though there is no general agreement regarding the distinction between these two concepts,<sup>1</sup> we can stick to the following brief explanation in order to explain what _CliFM_ is. 
+Though there is no general agreement regarding the distinction between these two concepts,<sup>1</sup> we can stick to the following brief explanation in order to explain what _CliFM_ is.
 
 The difference between these two kinds of interfaces relies basically on the way the user interacts with the program, and ultimately, with the resources the program is able to handle (in our case, the files system). Whereas a [TUI program](https://en.wikipedia.org/wiki/Text-based_user_interface) (_aka_ text-menu driven or curses-based interface) interacts with the user mainly via text menus (controlled usually via the arrow keys and the mouse) and keyboard shortcuts (being [Midnight Commander](https://midnight-commander.org/) the most iconic representative TUI program among terminal file managers), [CLI programs](https://en.wikipedia.org/wiki/Command-line_interface) (namely, command line interface programs) use a command interpreter (or shell) to receive commands entered by the user and then execute the corresponding actions. Your everyday shell (say Bash, ZSH or Fish) is such a command line program.
 
-Now, whenever we think of terminal file managers (FM's), we just do not think of a command line interface, but rather of a `TUI`; and the reason is quite simple: because *in fact*, almost all, if not all, terminal FM's happen to be TUI programs.<sup>2</sup> But this does not imply at all that these notions are actually the same thing; terminal FM's are not necessarily TUI applications. And CliFM is the living proof of this: a truly command line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: bookmarks, files selection, bulk rename, directory jumper, auto-cd and auto-open, profiles, trash system, resource opener, git integration, plugins, and more.
+Now, whenever we think of terminal file managers (FM's), we just do not think of a command line interface, but rather of a `TUI`; and the reason is quite simple: because *in fact*, almost all, if not all, terminal FM's happen to be TUI programs.<sup>2</sup> But this does not imply at all that these notions are actually the same thing; terminal FM's are not necessarily TUI applications. And _CliFM_ is the living proof of this: a truly command line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: bookmarks, files selection, bulk rename, directory jumper, auto-cd and auto-open, profiles, trash system, resource opener, git integration, plugins, and more.
 
 Briefly put, _CliFM_ feels less like a program running on top of the shell and more like this very shell put into file management mode: it is indeed a **full-featured CLI file manager for the terminal**. As Kernighan and Pike stated once, "The power of a system comes more from the relationships among programs than from the programs themselves."<sup>3</sup> In other words, **the power of Unix comes from the shell, from the command line**. Therefore, a file manager entirely based on the command line is no doubt an advantageous way of managing files in a Unix environment.
 
-As a plus, insofar as it is written in C with performance in mind, it is really [fast and lightweight](https://github.com/leo-arch/clifm/wiki/Performance).
+This is our motto: **Stick to the CLI!**
+
+As a plus, and insofar as it is written in C with performance in mind, _CliFM_ is really [fast and lightweight](https://github.com/leo-arch/clifm/wiki/Performance).
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/clifm_interface2.png"></p>
 
 CliFM works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, and Haiku, on x86 (both 32 and 64 bits) and ARM architectures.
 
-<sup>1</sup> Some TUI file managers, indeed, allow the user to invoke a built-in shell (or CLI) to run shell commands. However, precisely because it needs to be invoked first, the command line is here normally hidden. This is why a CLI workflow do not play well with TUI applications: the command line, if present at all, is there only indirectly, as a secondary feature. With _CliFM_, by contrast, the command line is always already there.
+<sup>1</sup> Take a look at the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#gui-tui-and-cli)
 
-<sup>2</sup> Take a look at the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#nix-terminal-file-managers) for a list of terminal file managers.
+<sup>2</sup> Some TUI file managers allow the user to invoke a built-in shell (or CLI) to run shell commands. However, precisely because it needs to be invoked first, the command line is here normally hidden. This is why a CLI workflow do not play well with TUI applications: the command line, if present at all, is there only indirectly, as a secondary feature. With _CliFM_, by contrast, the command line is always already there. In [this link](https://github.com/leo-arch/clifm/wiki/Resources#nix-terminal-file-managers) you will find a list of sites reviewing some of the most popular file managers for the Unix terminal.
 
 <sup>3</sup> _The Unix Programming Environment_, Prentice-Hall, 1984, p. viii. Cf. pp. 71, 100, and 170 as well. You can also take a look a [this excellent article](http://etutorials.org/linux+systems/red+hat/chapter+13.+advanced+shell+usage+and+shell+scripts/13.1+the+power+of+the+unix+shell/).
 
 ---
 
-## Should I try _CliFM_?
+## Is _CliFM_ for me?
 
 The answer is quite straightforward: it all depends on what you need.
 
@@ -53,21 +55,15 @@ Reasons to avoid _CliFM_:
 
 * My current file manager does everything I need and in the way I want
 
-* I'm a power user who sitcks 100% to shell commands: to manage my files I only need a regular shell and regular shell commands
+* I'm a power user who sticks 100% to shell commands: to manage my files I only need a regular shell and regular shell commands (like `ls`, `mv`, `cp`, `rm`, and so on)
 
 * I don't like new stuff: old, venerable programs are enough for me
 
 * _CliFM_ is a horrible name
 
-However, there are a couple of points that deserve consideration:
+Who is _CliFM_ aimed to then?
 
-* Since _CliFM_ is entirely based on the command line, **it does not hide the shell**: it is always there just as if you were in your terminal, typing commands as usual. You can type shell commands along with _CliFM_ own internal commands, for both are just "typing commands". If your workflow is mainly based on the command line, then a command line file manager is naturally a coherent choice. There is no need to hide it: _CliFM_ is mainly aimed to advanded, power users, programmers, and system administrators.
-
-* Nonetheless, **no feature is really lost**: whatever can be done in any other file manager can be done in _CliFM_ as well. The [plugins system](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) indeed is designed with this purpose in mind: to easily extend (even with simple shell scripts) CliFM functionalities to fit the user's needs.
-
-Even if you really miss a TUI-like interface, the [fzfnav](https://github.com/leo-arch/clifm/blob/master/plugins/fzfnav.sh) plugin allows you to navigate the filesystem via `FZF` (including files selection and [file previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)). Not even the TUI interface is lost!
-
-Users really used to the command line will feel really comfortable with a truly CLI file manager, for the simple reason that it just sticks to the command line. In fact, the amazing power of Unix comes, not from the GUI, neither from the TUI, but from the CLI, from the command line interface. This is why we strongly believe that Unix lovers, just like us, will really appreciate a shell-like or truly command line interface file manager. This is our motto: **Stick to the CLI!**
+* If your workflow is mainly based on the command line, then a command line file manager is naturally a coherent choice. There is no need to hide it: _CliFM_ is mainly aimed to advanced, power users, programmers, and system administrators who perform most (if not all) their work in the command line.
 
 ---
 
@@ -77,26 +73,26 @@ Users really used to the command line will feel really comfortable with a truly 
 
 * The main key to _CliFM_'s design is, as you can guess, the decision **not to rely on the TUI (curses-based interface)**. Do we avoid the TUI because it is bad? NOT AT ALL. The TUI is in fact an amazing interface, and TUI FM's are just great. We decided to leave this interface aside mainly because a non-TUI, purely CLI file manager deserves to exist, as simple as that. After all, Unix and FLOSS software is the land of freedom, and freedom implies choices, and choices imply alternatives.
 
-* So, without the TUI, the question is: How do we access files? The obvious answer is: "Like in the shell, via file names". But there's still another option: numbers, that is to say, numbers corresponding to each listed file name: it is easier to type just "1" than an entire file name. This is what we call [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns), namely, "Entry List Number". And thereby, the TUI was replaced by **a fully command line interface using both file names and ELN's**.
+* So, without the TUI, the question is: How do we access files? The obvious answer is: "Like in the shell, via file names". But there's still another option: numbers, that is to say, numbers corresponding to each listed file name: it is easier to type just `1` than an entire file name. This is what we call [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns), namely, `Entry List Number`. And thereby, the TUI was replaced by **a fully command line interface using both file names and ELN's**.
 
 * In a purely command line environment we can only type commands; and that's what we did. But in order to make our commands easy and fast we needed to implement really [short commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary), ideally one character long (most of them however supporting also a long alternative). Some [keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) ended up being useful too.
 
-* But typing could be cumbersome and tricky sometimes, specially when it comes to long file names or paths. The same goes for numbers (or ELN's): is this number really the number of the file I want? To address this issue, we developed a [completion/expansion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) and Fish-like [autosuggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) system based on [readline(3)](https://linux.die.net/man/3/readline). And do not think we didn't try alternatives to readline ([editline](https://github.com/troglobit/editline), [linenoise](https://github.com/antirez/linenoise)). But for better or worse readline is the most complete line editing library out there, and sice we rely 100% on the command line, we really need this powerful library.
+* But typing could be cumbersome and tricky sometimes, specially when it comes to long file names or paths. The same goes for numbers (or ELN's): is this number really the number of the file I want? To address this issue, we developed a [completion/expansion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) and Fish-like [autosuggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) system based on [readline(3)](https://linux.die.net/man/3/readline). And do not think we didn't try alternatives to readline ([editline](https://github.com/troglobit/editline), [linenoise](https://github.com/antirez/linenoise)). But for better or worse readline is the most complete line editing library out there, and since we rely 100% on the command line, we really need this powerful library.
 
 ### Goals
 
-* [Keep it short and simple](https://en.wikipedia.org/wiki/KISS_principle); do whatever needs to be done in the easiest and shortest way. Overcomplexity is not allowed. CliFM want's **simplicity**.
+* [Keep it short and simple](https://en.wikipedia.org/wiki/KISS_principle); do whatever needs to be done in the easiest and shortest way. Overcomplexity is not allowed. _CliFM_ want's **simplicity**.
 
-* **Speed and performance**: Indeed, we devoted much of our programming abilities to ensure the best possible performance. We wanted a really fast and lightweight file manager. Speed and performance is perhaps the main consequence of simplicity.
+* **Speed and performance**: We devoted much of our programming abilities to ensure the best possible performance. We wanted a really fast and lightweight file manager. Speed and performance is perhaps the main consequence of simplicity.
 
-* **Power, features, and extensibility**: A file manager that can perform only basic file operations is just half file manager. If not a file manager, what is supposed to perform the remaining, non-basic file operations? CliFM is intended to be thus a full-featured file manager. \
-However, this imposed us a challenge: how to remain fast and simple and, at the same time, provide advanced features? Some of these features (like the jump function or the suggestions system) are built into the source code, and others are implemented externally, so to say, via a simple plugins system, in order not to over complicate and overload what should remain as simple as possible. This plugins system is what makes CliFM a flexible and extensible file manager.
+* **Power, features, and extensibility**: A file manager that can perform only basic file operations is just half file manager. If not a file manager, what is supposed to perform the remaining, non-basic file operations? _CliFM_ is intended to be thus a full-featured file manager. \
+However, this imposed us a challenge: how to remain fast and simple and, at the same time, provide advanced features? Some of these features (like the jump function or the suggestions system) are built into the source code, and others are implemented externally, so to say, via a simple plugins system, in order not to over complicate and overload what should remain as simple as possible. This plugins system is what makes _CliFM_ a flexible and extensible file manager.
 
 * **Customization**: Customization is not really a need, or at least, not a program's need. It is however more like a good and friendly gesture towards the user. The ability of making the program fit my needs and preferences, to adapt it to my own system and environment, the ability to play and tinker with the program, is something that, for very good reasons, users really appreciate. The more a program is "mine", the less alien it feels to me. And after all, every piece of (free) software is (or at least should be) devoted to the users.
 
-* **Portability**: Portability is also important to us, but for the time being we have devoted much more attention to performance and features than to portability. Nonetheless, CliFM is working fine not only on Linux, but also on FreeBSD, NetBSD, OpenBSD, and Haiku, and not only on X86_64 architectures, but on i386 and ARM machines as well.
+* **Portability**: Portability is also important to us, but for the time being we have devoted much more attention to performance and features than to portability. Nonetheless, _CliFM_ works currently not only on Linux, but also on FreeBSD, NetBSD, OpenBSD, and Haiku, and not only on X86_64 architectures, but on i386 and ARM machines as well.
 
-* Needles to say, to build **a friendly, collaborative community** around CliFM is one of our main aims.
+* Needles to say, to build **a friendly, collaborative community** around _CliFM_ is one of our main aims.
 
 ---
 
