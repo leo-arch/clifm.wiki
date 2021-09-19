@@ -16,7 +16,7 @@
 
 The expression `ELN` is crucial for CliFM.<sup>1</sup> It stands for `Entry List Number` and could be used for any operation involving file names in the current directory. For example, given the following list of files:
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons2.png" /></p>
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/elns.png" /></p>
 
 we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its file name or its ELN: `Documents` or just `5`
 
