@@ -283,6 +283,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
 | | `--no-colors` | Disable [file type colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) for files listing <sup>1</sup> |
 | | `--no-columns` | Disable columned files listing |
+| | `--no-eln` | Do not print ELN's |
 | | `--no-file-cap` | Do not check for files capabilities when listing files |
 | | `--no-file-cap` | Do not check files extension when listing files |
 | | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
@@ -379,7 +380,6 @@ For more information about each of these commands click on the link provided by 
 | `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file | `rl` | [Here](#rl-reload) |
 | `s` | `sel` | _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel-elnfile--n-pattern--filetype-path) |
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt-s</kbd> | [Here](#sb-selbox) |
-| | `shell` | _[SHELL]_ | Print or set default shell for CliFM | | [Here](#shell-shell) |
 | | `splash` | | Show the splash screen | `splash` | [Here](#splash) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort-method-rev) |
 | `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del, rm]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-del-rm) |
@@ -1069,12 +1069,6 @@ The Selection Box is accessible to different instances of the program, provided 
 #### **sb, selbox**
 
 Show the elements currently contained in the Selection Box.
-
----
-
-#### **shell** _[SHELL]_
-
-Print the current default shell for CliFM or set _SHELL_ as the new default shell.
 
 ---
 
