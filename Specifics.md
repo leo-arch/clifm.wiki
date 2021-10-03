@@ -498,6 +498,8 @@ For more information about actions and plugins, see the [plugins](https://github
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/prompt2.png"></p>
 
+Note: The above image shows _CliFM_ running in the second workspace (`[2]`)
+
 CliFM supports up to eight workspaces (also known as `tabs`). Each workspace has its own persistent path (or current directory), though everything else, like profile, settings, and selected files, is shared among workspaces. Workspaces allows the user to easily switch between the most used directories: do one thing in a workspace and then switch to a second or third one to continue working.
 
 To switch between workspaces you can use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws-num---) or press <kbd>Alt-[1-4]</kbd>. For example, to switch to workspace 3:
@@ -510,7 +512,7 @@ or
 
 <kbd>Alt-3</kbd>
 
-You can also select your starting workspace via command line parameters using the `-w`, `--workspace` option. This option could be used in combination with positional parameters to set the starting path as well. So, to start in `/etc` in the workspace 4, start CliFM as follows:
+You can also select your starting workspace via command line parameters using the `-w`, `--workspace` option. This option could be used in combination with positional parameters to set the starting path as well. So, to start in `/etc` in the workspace 4, run _CliFM_ as follows:
 
 ```sh
 clifm -w4 /etc
