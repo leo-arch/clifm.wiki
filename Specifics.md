@@ -7,6 +7,7 @@
 * [_Lira_, the resource opener](#resource-opener)
 * [Expansions and completions](#expansions-completions-and-suggestions)
 * [_Gemini_, the auto-suggestions system](#auto-suggestions)
+* [Syntax-highlighting](#syntax-highlighting)
 * [Actions/plugins](#actions)
 * [Workspaces](#workspaces)
 * [Profiles](#profiles)
@@ -450,6 +451,32 @@ export CLIFM_FREEBSD_CONSOLE_SC=1 && clifm
 However, there are two drawbacks with this workaround:
 1) X won't work
 2) <kbd>Alt</kbd> keybindings won't work either. To fix this issue consult the [Keybindings issues section](https://github.com/leo-arch/clifm/wiki/Introduction/#keybindings-issues).
+
+---
+
+## Syntax highlighting
+
+_CliFM_ provides syntax highlighting for the following cases:
+
+| Element | Default color | Color code |
+| --- | --- | --- |
+| Brackets (`()[]{}`) | cyan (`00;36`) | `hb` |
+| Expansion chars (`~*`) | cyan (`00;36`) | `he` |
+| Comments (starting with `#`) | dimmed red (`02;31`) | `hc` |
+| Numbers | magenta (`00;35`) | `hn` |
+| Option parameters (starting with `-`) | cyan (`00;36`) | `hp` |
+| Process separators (`;\|&`) | green (`00;32`) | `hs` |
+| Quoted strings (`'` and `"`) | yellow (`00;33`) | `hq` |
+| Slashes | cyan (`00;36`) | `hd` |
+| Stream redirection (`>`) | red (`00;31`) | `hr` |
+| Variable names (preceded by `$`) | green (`00;32`) | `hv` |
+
+Highlighting colors could be customized editing the corresponding color code in the `InterfaceColors` section of the current color scheme file. For example, to get quoted strings highlighted in bold green:
+```sh
+... hq=01;32 ...
+```
+
+To edit the color scheme file just press <kbd>F8</kbd> or enter `cs edit`.
 
 ---
 
