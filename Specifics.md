@@ -456,6 +456,8 @@ However, there are two drawbacks with this workaround:
 
 ## Syntax highlighting
 
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/highlight.png"></p>
+
 _CliFM_ provides syntax highlighting for the following cases:
 
 | Element | Default color | Color code |
