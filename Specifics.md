@@ -370,7 +370,7 @@ Of course, combinations of all these features is also possible. Example: `c sel 
 
 `Gemini` is a built-in auto-suggestions system (similar to the one provided by the [Fish shell](https://fishshell.com/docs/2.3/index.html#autosuggestions)). As you type, `Gemini` will suggest already used commands, internal parameters (fixed and non-fixed parameters like profiles, color schemes, and remotes names), file names, visited directories, bookmarks, aliases, and programs in your `PATH`.
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/autosuggestions.png"></p>
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/autosuggestions2.png"></p>
 
 The white text before the cursor is what is actually typed so far, while the text after the cursor (here printed in a dimmed magenta color), is the suggested text.
 
@@ -394,9 +394,9 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 
 _<sup>1</sup>_ Only provided `autocd` (for directories) and/or `auto-open` functions are enabled (default). Otherwise, the checks are made only for the second or more words.
 
-Bear in mind that suggestions for ELN's, aliases and bookmarks names, and the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `3` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `3`.
+Bear in mind that suggestions for ELN's, aliases and bookmarks names, and the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/suggestion_bm.png"></p>
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/suggestion_bm3.png"></p>
 
 When accepting the suggestion (by pressing <kbd>Right</kbd> or <kbd>Ctrl-f</kbd>), the string typed so far will be replaced by the corresponding suggestion.
 
@@ -494,7 +494,7 @@ For more information about actions and plugins, see the [plugins](https://github
 
 ## Workspaces
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/prompt.png"></p>
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/prompt2.png"></p>
 
 CliFM supports up to eight workspaces (also known as `tabs`). Each workspace has its own persistent path (or current directory), though everything else, like profile, settings, and selected files, is shared among workspaces. Workspaces allows the user to easily switch between the most used directories: do one thing in a workspace and then switch to a second or third one to continue working.
 
