@@ -127,7 +127,7 @@ The following is the list of options you'll find in the configuration file:
 | `Suggestions` | _false_ | Enable auto-suggestions |
 | `SuggestFiletypeColor` | _false_ | It set to true, suggest file names using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SuggestionStrategy` | _ehfjbac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
-| `SystemShell` | User's shell as specified in `/etc/passwd` | Set the shell to be used when running external commands |
+| `SyntaxHighlighting` | _false_ | Enable/disable [syntax highlighting](#syntax-highlighting) | 
 | `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new CliFM instance (with the [`x` command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x-dir)), this option specifies the command to be used to launch a terminal emulator to run CliFM on it |
 | `Tips` | _true_ | Print a usage tip at startup |
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions |
@@ -477,6 +477,8 @@ Highlighting colors could be customized editing the corresponding color code in 
 ```
 
 To edit the color scheme file just press <kbd>F8</kbd> or enter `cs edit`.
+
+By default, syntax highlighting is disabled. To enable it, you can either set `SyntaxHighlighting` to `true` in the configuration file (<kbd>F10</kbd>), or run _CliFM_ with the `--highlight` command line option. 
 
 ---
 
