@@ -409,6 +409,8 @@ A handy use for the bookmarks function, provided the `expand-bookmarks` option i
 
 ## Basic usage examples
 
+If looking for information about some specific command, take a look at the [complete list of commands](https://github.com/leo-arch/clifm/wiki/Introduction#list-of-commands).
+
 Two important tips before starting:
 
 **1)** Always try <kbd>TAB</kbd>: [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) is available for many things.
