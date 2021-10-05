@@ -182,10 +182,10 @@ The following codes are used for different elements of [CliFM's interface](https
 **Auto-suggestions**
 | Code | Description |
 | --- | --- |
-| `sc` | Aliases and command names suggestions |
-| `sf` | ELN's, bookmark names, files and directories suggestions |
-| `sh` | Commands history suggestions |
-| `sx` | Suggestions for CliFM internal commands parameters (for example, `sel`) |
+| `sc` | Aliases and shell command names |
+| `sf` | ELN's, bookmark, file, and directory names |
+| `sh` | Commands history entries |
+| `sx` | CliFM's internal commands and parameters |
 
 **Prompt elements**
 | Code | Description |
