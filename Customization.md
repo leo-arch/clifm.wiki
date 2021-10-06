@@ -209,7 +209,7 @@ The following codes are used for different elements of [CliFM's interface](https
 | `el` | ELN's |
 | `em` | Error message indicator |
 | `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, suggestions<sup>2</sup>) |
-| `ts` | Matching suffix of possible file names completed via TAB
+| `ts` | Matching suffix for TAB completed possible entries
 
 <sup>1</sup> The default color is used when no specific color needs to be used, that is, as the base color of the interface. For example, after printing a file name, the color will be set back to `df`. As a rule of thumb and for consistency reasons, this color should be set to the foreground color of the console/terminal emulator, that is to say, `00`, which is the default.
 
