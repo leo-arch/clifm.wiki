@@ -332,11 +332,13 @@ X:text/plain=nano
 
 ### TAB completion
 
+_CliFM_ provides two TAB completion modes: `standard` and `fzf`. To enable the `fzf` mode, which depends on [FZF](https://github.com/junegunn/fzf), start _CliFM_ with the `--fzftab` command line option.
+
 Besides the default TAB completion for command names and paths, you can also expand ELN's using the <kbd>TAB</kbd> key. For example: 
 
 `s 12` -> <kbd>TAB</kbd> -> `s filename` (or, if 12 refers to a directory, `s dir/`)
 
-CliFM uses a Bash-style quoting system, so that this file name: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
+_CliFM_ uses a Bash-style quoting system, so that this file name: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
 
 TAB completion for bookmarks, color schemes, profiles, sort method, and directory history (via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)) is also available. To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function.
 
