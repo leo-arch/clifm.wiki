@@ -332,7 +332,17 @@ X:text/plain=nano
 
 ### TAB completion
 
-_CliFM_ provides two TAB completion modes: `standard` and `fzf`. To enable the `fzf` mode, which depends on [FZF](https://github.com/junegunn/fzf), start _CliFM_ with the `--fzftab` command line option.
+_CliFM_ provides two TAB completion modes: `standard` and `fzf`.
+
+**Standard mode**
+
+![stdtabcomp](https://github.com/leo-arch/clifm/blob/master/images/std_tabcomp.png)
+
+**FZF mode**
+
+![stdtabcomp](https://github.com/leo-arch/clifm/blob/master/images/fzf_tabcomp.png)
+
+To enable the `fzf` mode, which depends on [FZF](https://github.com/junegunn/fzf), start _CliFM_ with the `--fzftab` command line option.
 
 Besides the default TAB completion for command names and paths, you can also expand ELN's using the <kbd>TAB</kbd> key. For example: 
 
