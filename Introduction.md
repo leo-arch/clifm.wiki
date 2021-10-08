@@ -270,6 +270,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--disk-usage` | Show disk usage (free/total) for the filesystem the current directory belongs to |
 | | `--enable-logs` | Enable program logs |
 | | `--expand-bookmarks` | Expand [bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) names into the corresponding bookmark paths. TAB completion and auto-suggestions for bookmark names are also available |
+| | `--fzftab` | Enable [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) |
 | | `--highlight` | Enable [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
 | | `--icons-use-file-color` | Icons color follow the corresponding file color |
@@ -279,9 +280,9 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if `\z` is used in the prompt) |
 | | `--no-dir-jumper` | Disable the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function |
 | | `--no-cd-auto` | By default, CliFM changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
-| | `--no-classify` | Do not append file type indicators |
+| | `--no-classify` | Do not append file type indicators<sup>1</sup> |
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
-| | `--no-colors` | Disable [file type colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) for files listing <sup>1</sup> |
+| | `--no-colors` | Disable [file type colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) for files listing<sup>1</sup> |
 | | `--no-columns` | Disable columned files listing |
 | | `--no-eln` | Do not print ELN's |
 | | `--no-file-cap` | Do not check for files capabilities when listing files |
