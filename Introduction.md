@@ -22,9 +22,13 @@
 
 _CliFM_ is, as its very name suggests, a **C**ommand **L**ine **I**nterface **F**ile **M**anager for the Unix terminal.
 
-Though there is no general agreement regarding the distinction between these two concepts (TUI and CLI),<sup>1</sup> we can stick to the following brief explanation in order to understand what _CliFM_ is.
+Though there is no general agreement regarding the distinction between CLI and TUI interfaces,<sup>1</sup> we can stick to the following brief explanation in order to understand what _CliFM_ is.
 
-The difference between these two kinds of interfaces relies basically on the way the user interacts with the program, and ultimately, with the resources the program is able to handle (in our case, the files system). Whereas a [TUI program](https://en.wikipedia.org/wiki/Text-based_user_interface) (_aka_ text-menu driven or curses-based interface) interacts with the user mainly via text menus (controlled usually via the arrow keys and the mouse) and keyboard shortcuts (being [Midnight Commander](https://midnight-commander.org/) the most iconic representative TUI program among terminal file managers), [CLI programs](https://en.wikipedia.org/wiki/Command-line_interface) (namely, command line interface programs) use a command interpreter (or shell) to receive commands entered by the user and then execute the corresponding actions. Your everyday shell (say Bash, ZSH or Fish) is such a command line program.
+The difference between these two kinds of interfaces relies basically on the way the user interacts with the program, and ultimately, with the resources the program is able to handle (in our case, the files system): 
+
+* A [TUI program](https://en.wikipedia.org/wiki/Text-based_user_interface) (_aka_ text-menu driven or curses-based interface) interacts with the user mainly via text menus and keyboard shortcuts (controlled usually via the arrow keys and the mouse). [Midnight Commander](https://midnight-commander.org/) is perhaps the most iconic representative TUI program, and not only among terminal file managers.
+
+* [CLI programs](https://en.wikipedia.org/wiki/Command-line_interface) use a command interpreter (or shell) to receive commands entered by the user and then execute the corresponding actions. Your everyday shell (say Bash, ZSH or Fish) is such a command line program.
 
 Now, whenever we think of terminal file managers (FM's), we just do not think of a command line interface, but rather of a `TUI`; and the reason is quite simple: because *in fact*, almost all, if not all, terminal FM's happen to be TUI programs.<sup>2</sup> But this does not imply at all that these notions are actually the same thing; terminal FM's are not necessarily TUI applications. And _CliFM_ is the living proof of this: a truly command line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: bookmarks, files selection, bulk rename, directory jumper, auto-cd and auto-open, profiles, trash system, resource opener, git integration, plugins, and more.
 
