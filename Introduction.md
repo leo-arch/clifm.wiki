@@ -294,6 +294,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
 | | `--no-follow-symlink` | Do not follow symlinks when listing files |
 | | `--no-open-auto` | Same as `no-cd-auto`, but for files |
+| | `--no-suggestions` | Disable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | | `--no-tips` | Disable startup tips |
 | | `--no-restore-last-path` | By default, CliFM saves the last visited directory to be restored in the next session. Use this option to disable this feature |
 | | `--no-welcome-message` | Disable the welcome message |
@@ -304,8 +305,8 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--rl-vi-mode` | Set readline to `vi` editing mode (defaults to `emacs` editing mode) |
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
-| | `--no-suggestions` | Disable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
+| | `--warn-wrong-cmds` | Enable the [warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt) to highlight invalid command names |
 
 <sup>1</sup> When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
 
