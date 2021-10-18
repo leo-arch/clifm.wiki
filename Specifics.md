@@ -7,7 +7,7 @@
 * [_Lira_, the resource opener](#resource-opener)
 * [Expansions and completions](#expansions-completions-and-suggestions)
 * [_Gemini_, the auto-suggestions system](#auto-suggestions)
-* [Warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt)
+* [The warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt)
 * [Syntax-highlighting](#syntax-highlighting)
 * [Actions/plugins](#actions)
 * [Workspaces](#workspaces)
