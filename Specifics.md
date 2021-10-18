@@ -7,6 +7,7 @@
 * [_Lira_, the resource opener](#resource-opener)
 * [Expansions and completions](#expansions-completions-and-suggestions)
 * [_Gemini_, the auto-suggestions system](#auto-suggestions)
+* [Warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt)
 * [Syntax-highlighting](#syntax-highlighting)
 * [Actions/plugins](#actions)
 * [Workspaces](#workspaces)
@@ -132,6 +133,8 @@ The following is the list of options you'll find in the configuration file:
 | `Tips` | _true_ | Print a usage tip at startup |
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions |
 | `Unicode` | _true_ | Whether to be Unicode aware or not. If using a 100% ASCII setup (e.g. English), you can turn this off |
+| `WarningPrompt` | _false_ | A [warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt) to warn the user about invalid command names. This feature depends on `Suggestions` |
+| `WarningPromptStr` | `"(!) > "` | The string to be used by the warning prompt |
 | `WelcomeMessage` | _true_ | Print a welcome message at program startup |
 
 **<sup>1</sup>** List of file type indicators:
