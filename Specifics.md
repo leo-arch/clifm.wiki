@@ -445,6 +445,16 @@ The color of the suggested string could be customized in the [color schemes file
 
 _<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest file names using the corresponding file type color instead of the generic one defined by the `sf` code. This applies to checks 3-5 and 8-9 above.
 
+#### The warning prompt
+
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/wprompt.gif"></p>
+
+The suggestions system includes a secondary, warning prompt, used to highlight wrong/invalid/non-existent command names. Once an invalid command was entered, the regular prompt will be switched to the warning prompt and the whole input line will turn dimmed red (default color).
+
+You can enable the warning prompt using the `--warn-wrong-cmds` command line option.
+
+Both the content of this prompt and its color could be customized. To use a custom warning prompt just modify the `WarningPromptStr` line in the configuration file (defaults to `(!) > `). To use a different color edit the `wp` value in the current color scheme file (defaults to `02;31` (dimmed red)).
+
 #### Known issues
 
 Suggestions won't work on the default FreeBSD console (`vt`, _AKA_ `Newcons`), since it does not support `ECMA-48` status report commands, necessary to get the current cursor position to print suggestions. As a workaround, you can switch to the `sc` console (_AKA_ `syscons`), which does support `ECMA-48` commands. Edit `/boot/loader.conf` and set `kern.vty` to `sc`:
