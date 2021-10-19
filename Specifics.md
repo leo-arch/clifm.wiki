@@ -455,7 +455,7 @@ _<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration
 
 The suggestions system includes a secondary, warning prompt, used to highlight wrong/invalid/non-existent command names. Once an invalid command was entered, the regular prompt will be switched to the warning prompt and the whole input line will turn dimmed red (default color).
 
-You can enable the warning prompt using the `--warn-wrong-cmds` command line option or setting the `WarningPrompt` option to `true` in the configuration file.
+You can enable the warning prompt using the `--warn-wrong-cmd` command line option or setting the `WarningPrompt` option to `true` in the configuration file.
 
 Both the content of this prompt and its color could be customized. To use a custom warning prompt just modify the `WarningPromptStr` line in the configuration file (defaults to `(!) > `). To use a different color edit the `wp` value in the current color scheme file (defaults to `02;31` (dimmed red)).
 
