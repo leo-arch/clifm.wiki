@@ -40,6 +40,7 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 | [finder.sh](https://github.com/leo-arch/clifm/tree/master/plugins/finder.sh) | `+` | Fuzzy files finder | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
 | [git_status.sh](https://github.com/leo-arch/clifm/tree/master/plugins/git_status.sh) | | Print current git repository status | git |
 | [fzfdesel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfdesel.sh) | `**` | Deselect selected files | [fzf](https://github.com/junegunn/fzf) |
+| [fzfdirhist.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfdirhist.sh) | `h` | Fuzzy directory history navigation | [fzf](https://github.com/junegunn/fzf) |
 | [fzfhist.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfhist.sh) | `h` | Fuzzy command history navigation | [fzf](https://github.com/junegunn/fzf) |
 | [fzfnav.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfnav.sh) | `-` | Navigate the filesystem (with files preview capability) | [fzf](https://github.com/junegunn/fzf). For the list of dependencies of the files preview function see the [files preview section](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) |
 | [fzfsel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfsel.sh) | `*` | Fuzzy select files | [fzf](https://github.com/junegunn/fzf) |
