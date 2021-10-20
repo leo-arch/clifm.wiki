@@ -400,20 +400,20 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 | --- | --- | --- |
 | 1 | CliFM commands and parameters (including the `sel` keyword)<sup>3</sup> | First word for commands and second or more for parameters |
 | 2 | Entries in the commands history list (already used commands) | First word |
-| 3 | File names in the current working directory | Always _<sup>1</sup>_ |
-| 4 | Directories in the jump database | Always _<sup>1</sup>_ |
-| 5 | Possible completions | Always _<sup>1</sup>_ |
+| 3 | File names in the current working directory | Always<sup>1</sup> |
+| 4 | Directories in the jump database | Always<sup>1</sup> |
+| 5 | Possible completions | Always<sup>1</sup> |
 | 6 | Program names in `PATH`<sup>3</sup> | First word |
-| 7 | Shell builtins<sup>2</sup><sup>3</sup> | First word |
+| 7 | Shell builtins<sup>2</sup>  <sup>3</sup> | First word |
 | 8 | Aliases names | Always |
 | 9 | Bookmarks names | Always |
 | 10 | ELN's | Always |
 
-_<sup>1</sup>_ Only provided `autocd` (for directories) and/or `auto-open` functions are enabled (default). Otherwise, the checks are made only for the second or more words.
+<sup>1</sup> Only provided `autocd` (for directories) and/or `auto-open` functions are enabled (default). Otherwise, the checks are made only for the second or more words.
 
 <sup>2</sup> The shell name is taken from `/bin/sh`. The following shells are supported: bash, dash, fish, ksh, tcsh, and zsh.
 
-<sup>3</sup> Command names are checked in the following order: CliFM internal commands, command names in PATH, shell builtins.
+<sup>3</sup> Command names are checked in the following order: CliFM internal commands, command names in `PATH`, shell builtins.
 
 Bear in mind that suggestions for ELN's, aliases and bookmarks names, and the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
 
