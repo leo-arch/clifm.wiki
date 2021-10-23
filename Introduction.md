@@ -362,7 +362,7 @@ For more information about each of these commands click on the link provided by 
 | `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman | `fs` | [Here](#fs) |
 | `ft` | `filter` | _[unset] [REGEX]_ | Unset or set files filter to _REGEX_ | `ft .*\.` (list only hidden files) or `ft !.*\.` (list only NON hidden files) | [Here](#ft-filter-unset-regex) |
 | `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hf off` - <kbd>Alt-.</kbd> | [Here](#hf-hidden-on-off-status) |
-| | `history` | _[clear] [-n]_ | List or clear commands history | `history -10` (list last 10 entries) | [Here](#history-clear--n) |
+| | `history` | _[edit] [clear] [-n]_ | List, edit or clear the commands history list | `history -10` (list last 10 entries) | [Here](#history-clear--n) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons-on-off) |
 | `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-str--jo-num-je) |
 | `kb` | `keybinds` | _[edit] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-reset-readline) |
@@ -841,9 +841,9 @@ Toggle hidden files on/off.
 
 ---
 
-#### **history** _[clear] [-n]_
+#### **history** _[edit] [clear] [-n]_
 
-With no arguments, it shows the history list. If `clear` is passed as argument, it will delete all entries in the history file. Finally, `-n` tells the history command to list only the last 'n' commands in the history list.
+With no arguments, it shows the history list. If `clear` is passed as argument, it will delete all entries in the history file. Use `edit` to open the history file and modify it if needed. Finally, `-n` tells the history command to list only the last 'n' commands in the history list.
 
 You can use the exclamation mark (<kbd>!</kbd>) to perform some history commands:
 
