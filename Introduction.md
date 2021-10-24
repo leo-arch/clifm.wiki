@@ -852,7 +852,9 @@ You can use the exclamation mark (<kbd>!</kbd>) to perform some history commands
 | `!!` | Execute the last command |
 | `!n` | Execute the command number 'n' in the history list |
 | `!-n` | Execute the last-n command in the history list |
-| `![STRING]` | Execute command starting with STRING. TAB completion is available in this case |
+| `![STRING]` | Execute command starting with STRING. |
+
+TAB completion is available: just type `!` and then press <kbd>TAB</kbd> to see the complete list of history commands, or `!str` and then <kbd>TAB</kbd> to see the list of entries matching `STR`. 
 
 ---
 
