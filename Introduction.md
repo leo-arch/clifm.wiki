@@ -458,7 +458,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [hf, hidden](#hf-hidden-on-off-status)
 * [history](#history-edit-clear--n)
 * [icons](#icons-on-off)
-* [j](#j-jc-jl-jp-str--jo-num-je)
+* [j, jump](#j-jc-jl-jp-str--jo-num-je)
 * [kb, keybinds](#kb-keybinds-edit-reset-readline)
 * [lm](#lm-on-off)
 * [log](#log-clear-on-off-status)
@@ -880,7 +880,7 @@ Basic usage of the `j` command:
 
 <sup>1</sup> Both the slash and te backslash could be used together in one command. For example, `j a\ b/` tell `Kangaroo` to search for an entry whose first path segment contains `a` and whose last segment contains `b`.
 
-**NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, CliFM will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion. Otherwise, it will be ignored.
+**NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, CliFM will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion. Otherwise, it will be ignored. You can also use TAB completion to print the list of matches for the current query string. For example: `j - c`<kbd>TAB</kbd> to list all entries in the directory history list containing a dash (`-`) and a `c`.
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/jcmd_suggestion.png"></p>
 
