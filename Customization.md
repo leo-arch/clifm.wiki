@@ -1,11 +1,38 @@
 # Customization
 
 ## Table of contents
+* [Files listing](#files-listing)
 * [The prompt](#the-prompt)
 * [Colors](#colors)
 * [Keybindings](#keybindings)
 * [Aliases](#aliases)
 * [Profile and prompt commands](#profile-and-prompt-commands)
+
+---
+
+## Files listing
+
+Since this is file manager, listing files is one of the most important aspects of CliFM. Unlike most terminal file managers out there, CliFM do not make use of any menu-based interface (traditionally curses based): it rather lists files as any other files listing utility for the terminal (notably `ls(1)`) would do, using colors for different file types and ELN's (entry list numbers) for each listed file.
+
+Almost every aspect of the list of files can be customized to make this list look and behave as you want.
+
+| Feature | Default value | Command line option | Config file option | Command | Keybinding | 
+| --- | --- | --- | --- | -- | --- |
+| List mode | _Vertical list (ls-like)_ | `-H`, `--horizontal-list` | `ListingMode` | | |
+| Display ELN's | _true_ | `--no-eln` | | | |
+| ELN's padding | _spaces on the left_ | | `ELNPad` | | |
+| Columns | _enabled_ | `--no-columns` | | `cl`, `columns` | |
+| Colors | _enabled_ | `--no-colors` | `ColorScheme` | `cs`, `colorscheme` | |
+| Directories first | _true_ | `-f`, `--no-folders-first`, and `-F`, `--folders-first` | `ListFoldersFirst` | `ff`, `folders-first` | <kbd>Alt-g</kbd> |
+| Icons | _disabled_ | `--icons` | `Icons` | `icons` | |
+| Sorting method | _name_ | `-z`, `--sort` | `Sort`, `SortReverse` | `st`, `sort` | <kbd>Alt-z</kbd>, <kbd>Alt-x</kbd> |
+| Case (in)sensitive list | _Insensitive_ | `-i`, `--no-case-sensitive`, and `-I`, `--case-sensitive` | `CaseSensitiveList` | |
+| Hidden files | _Not shown_ | `-a`, `--no-hidden`, and `-A`, `--show-hidden` | `ShowHiddenFiles` | `hf`, `hidden` | <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> |
+| Long/detail view | _normal view_ | `-L`, `--long-view` | `LongView` | `lm` | <kbd>Alt-l</kbd>|
+| Filter files | _No filter_ | | `Filter` | `ft`, `filter` | |
+| Max displayed files | _No limit_ | `--max-files` | `MaxFiles` | `mf` | |
+
+Refer to the following sections for more information about each of these options: [Command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options), [Configuration file options](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), [Commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary), and [Keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings).
 
 ---
 
