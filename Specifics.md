@@ -102,6 +102,7 @@ The following is the list of options you'll find in the configuration file:
 | `Icons` | _false_ | Enable/disable icons |
 | `LightMode` | _false_ | Enable the light mode to get some extra performance. See the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section for details |
 | `ListFoldersFirst` | _true_ | Whether to list directories first or not |
+| `ListingMode` | _0_ | How should files be listed. This option accepts two values: `0` (vertically - `ls(1)`-like), and `1` (horizontally) |
 | `LongViewMode` | _false_ | List files properties next to file names instead of just file names |
 | `LogCmds` | _false_ | Keep a record of both external commands and internal commands able to modify the files system (e.g. `r`, `c`, `m`, and so on) |
 | `MaxDirhist` | _100_ | Maximum amount of visited directories to remember |
