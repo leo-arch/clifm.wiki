@@ -25,6 +25,7 @@ Almost every aspect of the list of files can be customized to make this list loo
 | ELN's padding | _spaces on the left_ | | `ELNPad` | | |
 | Columns | _enabled_ | `--no-columns` | | `cl`, `columns` | |
 | Colors | _enabled_ | `--no-colors` | `ColorScheme` | `cs`, `colorscheme` | |
+| Count files in directories | _enabled_ | `--no-files-counter` | `FilesCounter` | `fc` | |
 | Directories first | _true_ | `-f`, `--no-folders-first`, and `-F`, `--folders-first` | `ListFoldersFirst` | `ff`, `folders-first` | <kbd>Alt-g</kbd> |
 | Icons | _disabled_ | `--icons` | `Icons` | `icons` | |
 | Sorting method | _name_ | `-z`, `--sort` | `Sort`, `SortReverse` | `st`, `sort` | <kbd>Alt-z</kbd>, <kbd>Alt-x</kbd> |
