@@ -249,8 +249,6 @@ The following codes are used for different elements of [CliFM's interface](https
 
 <sup>1</sup> The default color is used when no specific color needs to be used, that is, as the base color of the interface. For example, after printing a file name, the color will be set back to `df`. As a rule of thumb and for consistency reasons, this color should be set to the foreground color of the console/terminal emulator, that is to say, `00`, which is the default.
 
-<sup>2</sup> In the case of suggestions, `mi` is used for the right arrow (strictly speaking, the greater-than sign (`>`)) used when suggesting ELN's, bookmarks, and aliases names.
-
 Color codes are just traditional [ANSI color codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#color-codes) less the escape character and the final `m`. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file:
 ```sh
 di=01;34
