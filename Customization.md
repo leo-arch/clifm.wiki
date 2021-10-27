@@ -12,6 +12,10 @@
 
 ## Files listing
 
+| Vertical list (ls-like) | Horizontal list |
+| --- | --- |
+![vlist](https://github.com/leo-arch/clifm/blob/master/images/vlist.png) | ![hlist](https://github.com/leo-arch/clifm/blob/master/images/hlist.png) |
+
 Since this is file manager, listing files is one of the most important aspects of CliFM. Unlike most terminal file managers out there, CliFM do not make use of any menu-based interface (traditionally curses based): it rather lists files as any other files listing utility for the terminal (notably `ls(1)`) would do, using colors for different file types and ELN's (entry list numbers) for each listed file.
 
 Almost every aspect of the list of files can be customized to make this list look and behave as you want.
