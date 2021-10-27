@@ -40,7 +40,7 @@ This is our motto indeed: **Stick to the CLI!**
 
 As a plus, and insofar as it is written in entirely C with performance in mind, _CliFM_ is really [fast and lightweight](https://github.com/leo-arch/clifm/wiki/Performance).
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/clifm_interface2.png"></p>
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/clifm_interface4.png"></p>
 
 CliFM works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, and Haiku, on x86 (both 32 and 64 bits) and ARM architectures.
 
@@ -139,6 +139,7 @@ If you prefer to build and install the package yourself (it should take less tha
 |  `gettext`, `readline7`, `readline7_devel`, `file_devel` | _Haiku_ | Base | |
 |  `atool`, `archivemount`, `p7zip`, `cdrtools` / `cdrkit` | | Optional | Archiving and compression support |
 | `icons-in-terminal` | | Optional | Icons support |
+| `fzf` | | Optional | FZF mode for TAB completion and several plugins |
 
 For a list of dependencies for plugins, see the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins).
 
@@ -290,7 +291,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-columns` | Disable columned files listing |
 | | `--no-eln` | Do not print ELN's |
 | | `--no-file-cap` | Do not check for files capabilities when listing files |
-| | `--no-file-cap` | Do not check files extension when listing files |
+| | `--no-file-ext` | Do not check files extension when listing files |
 | | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
 | | `--no-follow-symlink` | Do not follow symlinks when listing files |
 | | `--no-open-auto` | Same as `no-cd-auto`, but for files |
