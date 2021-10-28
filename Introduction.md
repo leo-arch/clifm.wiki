@@ -377,7 +377,7 @@ For more information about each of these commands click on the link provided by 
 | | `net` | _[NAME] [edit] [m, mount NAME] [u, unmount NAME]_ | Manage remote file systems | `net mount smb_work` | [Here](#net-name-edit-m-mount-name-u-unmount-name) |
 | `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ | `o5` | [Here](#o-open-elnfile-application) |
 | | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) | `opener xdg-open` | [Here](#opener-default-application) |
-| `ow` | | _ELN/FILE | Open _FILE_ with selected applciation | `ow 5` | [Here](#ow-_elnfilename)
+| `ow` | | _ELN/FILE | Open _FILE_ with selected applciation | `ow 5` | [Here](#ow-elnfilename)
 | `p`, `pr` | `prop` | _FILE ... n_ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-pr-prop-elnfile--n) |
 | | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
 | `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-prof-profile-ls-list-set-add-del-profile) |
@@ -1038,7 +1038,7 @@ With no argument, prints the currently used resource opener (by default, `Lira`,
 
 #### **ow** _ELN/FILENAME_
 
-Prints a list of available applications associated to _ELN/FILENAME (either via its MIME type or its file extension), allows the user to choose one of these applications, and then open the file with the selected application. In simple words, this is what in most GUI file managers is called `Open with...`.
+Prints a list of available applications associated to _ELN/FILENAME_ (either via its MIME type or its file extension), allows the user to choose one of these applications, and then open the file with the selected application. In simple words, this is what in most GUI file managers is called `Open with...`.
 
 ---
 
