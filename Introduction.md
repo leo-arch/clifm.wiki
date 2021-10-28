@@ -377,6 +377,7 @@ For more information about each of these commands click on the link provided by 
 | | `net` | _[NAME] [edit] [m, mount NAME] [u, unmount NAME]_ | Manage remote file systems | `net mount smb_work` | [Here](#net-name-edit-m-mount-name-u-unmount-name) |
 | `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ | `o5` | [Here](#o-open-elnfile-application) |
 | | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) | `opener xdg-open` | [Here](#opener-default-application) |
+| `ow` | _ELN/FILE | Open _FILE_ with selected applciation | `ow 5` | [Here](#ow-_elnfilename)
 | `p`, `pr` | `prop` | _FILE ... n_ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-pr-prop-elnfile--n) |
 | | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
 | `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-prof-profile-ls-list-set-add-del-profile) |
@@ -471,7 +472,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [net](#net-name-edit-m-mount-name-u-unmount-name)
 * [o, open](#o-open-elnfile-application)
 * [opener](#opener-default-application)
-* [ow](#ow)
+* [ow](#ow-elnfilename)
 * [p, pr, prop](#p-pr-prop-elnfile--n)
 * [path, cwd](#path-cwd)
 * [pf, prof, profile](#pf-prof-profile-ls-list-set-add-del-profile) 
@@ -499,7 +500,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 
 #### _FILE/DIR_
 
-If the **autocd** and **auto-open** functions are enabled, which is the default, open _FILE_ or change directory to _DIR_. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. See the [open](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application) and [cd](https://github.com/leo-arch/clifm/wiki/Introduction#cd-elndir) commands respectively. If the file is not a directory, it will be opened with the default associated application (see the [mime command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import)). TO open the file with a different application, use the [ow command]() or append the desired application to the end of the input string. Ex: `file app`. Of course, `app file` also works.
+If the **autocd** and **auto-open** functions are enabled, which is the default, open _FILE_ or change directory to _DIR_. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. See the [open](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application) and [cd](https://github.com/leo-arch/clifm/wiki/Introduction#cd-elndir) commands respectively. If the file is not a directory, it will be opened with the default associated application (see the [mime command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import)). To open the file with a different application, use the [ow command](#ow-elnfilename) or append the desired application to the end of the input string. Ex: `file app`. Of course, `app file` also works.
 
 ---
 
@@ -1021,7 +1022,7 @@ _<sup>3</sup>_ If running CliFM as a normal, unprivileged user, you will probabl
 
 Open _FILE_, which can be either a directory, in which case it works just like the cd command, a regular file, or a symbolic link to either of the two. For example: `o 12` (or just `o12`), `o filename`, `o /path/to/filename`.
 
-By default, the open function will open files with the default application associated to them via `Lira`, the built-in resource opener (see the [mime command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import)). However, if you want to open a file with a different application, use the [ow command]() or just add the application name as second parameter, e.g. `o 12 leafpad`.
+By default, the open function will open files with the default application associated to them via `Lira`, the built-in resource opener (see the [mime command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import)). However, if you want to open a file with a different application, use the [ow command](#ow-elnfilename) or just add the application name as second parameter, e.g. `o 12 leafpad`.
 
 If you want to run the program in the background, simply add the ampersand character, as usual: `o 12 &`, `o 12&`, `o12&`, or (if auto-open es enabled) just `12&`.
 
@@ -1035,7 +1036,7 @@ With no argument, prints the currently used resource opener (by default, `Lira`,
 
 ---
 
-#### **ow** _ELN/FILENAME
+#### **ow** _ELN/FILENAME_
 
 Prints a list of available applications associated to _ELN/FILENAME (either via its MIME type or its file extension), allows the user to choose one of these applications, and then open the file with the selected application. In simple words, this is what in most GUI file managers is called `Open with...`.
 
