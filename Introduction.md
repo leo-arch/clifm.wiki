@@ -1040,6 +1040,8 @@ With no argument, prints the currently used resource opener (by default, `Lira`,
 
 Prints a list of available applications associated to _ELN/FILENAME_ (either via its MIME type or its file extension), allows the user to choose one of these applications, and then opens the file with the selected application. In simple words, this is what in most GUI file managers is called `Open with...`. Available applications are taken from the MIME list file, and only actually installed applications are listed.
 
+This command supports TAB completion.
+
 ---
 
 #### **p, pr, prop** _ELN/FILE ... n_
