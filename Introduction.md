@@ -689,13 +689,13 @@ This built-in bulk rename function won't deal with deletions, replacements, file
 
 `c`, `l`, `m`, `md`, and `r` commands are wrappers for **cp**(1), **ln**(1), **mv**(1), **mkdir**(1), and **rm**(1) shell commands respectively. The exact shell commands run by each of these internal commands are the following:
 
-| Internal command | Shell command |
-| --- | --- |
-| `c` | `cp -iRp`<sup>1</sup> |
-| `l` | `ln -sn` |
-| `m` | `mv -i` |
-| `md` | `mkdir -p` |
-| `r` | `rm -I` (for files), and `rm -dIr` (for directories)<sup>2</sup> <sup>3</sup> |
+| Internal command | Shell command | Observations |
+| --- | --- | --- |
+| `c` | `cp -iRp`<sup>1</sup> | When using the `sel` keyword and no destiny is provided, `c` will copy selected files into the current directory |
+| `l` | `ln -sn` | This command allows the use of the `e, edit` option to modify the destination of a symbolic link. For example: `l e 12` or `le 12`, to relink the symbolic link corresponding to the ELN 12. |
+| `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files into the current directory. Otherwise, whenever `sel` is not used, the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package): it prompts the user to enter a new name using the source file name as base, so that it does not need to be typed twice. For this alternative prompt, only TAB completion for file names is available. |
+| `md` | `mkdir -p` | |
+| `r` | `rm -I` (for files), and `rm -dIr` (for directories)<sup>2</sup> <sup>3</sup> | |
 
 <sup>1</sup> See also the [paste command](https://github.com/leo-arch/clifm/wiki/Introduction#v-vv-paste-sel-destiny) \
 <sup>2</sup> On POSIX compliant systems, like _NetBSD_, the `r` command amounts to `rm -r` for directories and `rm -f` for files, since the `-I` option is not available and `-i` is too intrusive. \
@@ -706,19 +706,6 @@ To use these commands without any of these arguments, or with any other argument
 CliFM supports `advcp` and `wcp` to copy files (to add a progress bar to `cp`). To use them instead of `cp` set the corresponding option (`cpCmd`) in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). If `advcp` is selected, the command used is `advcp -giRp`. `wcp` takes no argument.
 
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi`.
-
-The `l` command allows the use of the `e, edit` option to modify the destination of a symbolic link. For example:
-
-```sh
-l e 12
-```
-or
-```sh
-le 12
-```
-to relink the symbolic link corresponding to the ELN 12.
-
-When no destiny file name is supplied to the `m` command, it behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package): it prompts the user to enter a new name using the source file name as base, so that it does not need to be typed twice. For this alternative prompt, only TAB completion for file names is available.
 
 ---
 
