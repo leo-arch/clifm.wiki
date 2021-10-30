@@ -718,6 +718,8 @@ le 12
 ```
 to relink the symbolic link corresponding to the ELN 12.
 
+When no destiny file name is supplied to the `m` command, it behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command: it prompts the user to enter a new name using the source file name as base, so that it does not need to be typed twice. For this alternative prompt, only TAB completion for file names is available.
+
 ---
 
 #### **cc, colors**
