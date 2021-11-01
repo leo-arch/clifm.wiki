@@ -446,7 +446,7 @@ Two important tips before starting:
 | `u` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Undelete trashed files (restore them to their original location)
 | `bm` / <kbd>Alt-b</kbd> | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Open the bookmarks screen. Here you can select the desired bookmark by just entering the corresponding ELN or shortcut<sup>2</sup>. You can also specify the desired bookmark in the command line as follows: `bm NAME`, where `NAME` is a bookmark name |
 | `bm a mydir` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Bookmark the directory named `mydir/`. Regular files can also be bookmarked. To delete a bookmark run `bm d <kbd>TAB</kbd>`<sup>2</sup> |
-| `ws2` / <kbd>Alt-2</kbd> | [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) | Switch to the second workspace. To go back to the first workspace, just replace `2` by `1` |
+| `ws2` / <kbd>Alt-2</kbd> | [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) | Switch to the second workspace. To go back to the first workspace, just enter `ws1` or press <kbd>Alt-1</kbd> |
 | `edit` / <kbd>F10</kbd> | [Configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#files) | View and/or edit the configuration file |
 | `pf set test` | [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) | Change to the profile named `test`. If the profile does not exist, it will be created |
 | `hf on` / <kbd>Alt-.</kbd> | | Show hidden files. Press <kbd>Alt-.</kbd> to hide these files again |
