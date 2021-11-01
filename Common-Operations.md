@@ -439,7 +439,7 @@ Two important tips before starting:
 | `ds` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Deselect a few files |
 | `c sel` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Copy selected files into the current directory |
 | `c 34 file_copy` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Create a copy (named `file_copy`) of the file whose ELN is `34`. You can also use the `d` command to duplicate a file |
-| `m 45 3` | [Move/rename files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Move the file whose ELN is `45` to the directory whose ELN is `3`. To rename the file just issue `m 45 newname` |
+| `m 45 3` | [Move/rename files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Move the file whose ELN is `45` to the directory whose ELN is `3`. To rename the file just issue `m 45`: a secondary prompt will be displayed to edit the file name inline. `m 45 new_name` is also allowed |
 | `r sel mydir 27` | [Remove files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Remove all selected files, plus the directory named `mydir` and the file whose ELN is `27` |
 | `t 12-18` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Send the files whose ELN's are `12` through `18` to the trash can |
 | `t del` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Select trashed files and remove them permanently |
