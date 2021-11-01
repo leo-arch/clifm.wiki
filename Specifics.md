@@ -356,7 +356,7 @@ Besides the default TAB completion for command names and paths, you can also exp
 
 _CliFM_ uses a Bash-style quoting system, so that this file name: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
 
-TAB completion for bookmarks, color schemes, profiles, sort method, and directory history (via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)) is also available. To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function.
+TAB completion for bookmarks, color schemes, profiles, sort method, the [ow command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application) (to open a file with a specific application) and directory history (via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)) is also available. To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function.
 
 By default, path completion via the <kbd>TAB</kbd> key is performed ignoring case. To change this behavior, set `CaseSensPathComp` to `true` in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or run CliFM using the `--case-sens-path-comp` command line option.
 
