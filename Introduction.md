@@ -693,7 +693,7 @@ This built-in bulk rename function won't deal with deletions, replacements, file
 | --- | --- | --- |
 | `c` | `cp -iRp`<sup>1</sup> | When using the `sel` keyword and no destiny is provided, `c` will copy selected files into the current directory |
 | `l` | `ln -sn` | This command allows the use of the `e, edit` option to modify the destination of a symbolic link. For example: `l e 12` or `le 12`, to relink the symbolic link corresponding to the ELN 12. |
-| `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files into the current directory. Otherwise, whenever `sel` is not used, the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package): it prompts the user to enter a new name using the source file name as base, so that it does not need to be typed twice. For this alternative prompt, only TAB completion for file names is available. |
+| `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files into the current directory. Otherwise, whenever `sel` is not used, the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package), providing an interactive renaming function: it prompts the user to enter a new name using the source file name as base, so that it does not need to be typed twice. For this alternative prompt, only TAB completion for file names is available. |
 | `md` | `mkdir -p` | |
 | `r` | `rm -I` (for files), and `rm -dIr` (for directories)<sup>2</sup> <sup>3</sup> | |
 
