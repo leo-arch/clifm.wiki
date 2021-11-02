@@ -369,7 +369,7 @@ For more information about each of these commands click on the link provided by 
 | `kb` | `keybinds` | _[edit] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-reset-readline) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm-on-off) |
 | | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | `log` | [Here](#log-clear-on-off-status) |
-| `mf` | | _[NUM, unset]_ | List only up to _NUM_ files (_unset_ to remove the files limit). Valid range: >= 1 | `mf 20` | [Here](#mf-num-unset) |
+| `mf` | | _[NUM, unset]_ | List only up to _NUM_ files (`unset` removes the limit) | `mf 20` | [Here](#mf-num-unset) |
 | `mm` | `mime` | _[info ELN/FILENAME] [edit] [import]_ | Handle default applications | `mm info 12`, `mm edit` - <kbd>F6</kbd> | [Here](#mm-mime-info-elnfilename-edit-import) |
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint | `mp` - <kbd>Alt-m</kbd> | [Here](#mp-mountpoints) |
 | `msg` | `messages` | _[clear]_ | List or clear program messages | `msg clear` - <kbd>Alt-t</kbd> | [Here](#msg-messages-clear) |
