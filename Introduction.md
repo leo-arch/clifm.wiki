@@ -369,7 +369,7 @@ For more information about each of these commands click on the link provided by 
 | `kb` | `keybinds` | _[edit] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-reset-readline) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm-on-off) |
 | | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | `log` | [Here](#log-clear-on-off-status) |
-| `mf` | | _[NUM, unset]_ | List only up to _NUM_ files (_-1_ or _unset_ to unset) | `mf 20` | [Here](#mf-num-unset) |
+| `mf` | | _[NUM, unset]_ | List only up to _NUM_ files (_unset_ to remove the files limit). Valid range: >= 1 | `mf 20` | [Here](#mf-num-unset) |
 | `mm` | `mime` | _[info ELN/FILENAME] [edit] [import]_ | Handle default applications | `mm info 12`, `mm edit` - <kbd>F6</kbd> | [Here](#mm-mime-info-elnfilename-edit-import) |
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint | `mp` - <kbd>Alt-m</kbd> | [Here](#mp-mountpoints) |
 | `msg` | `messages` | _[clear]_ | List or clear program messages | `msg clear` - <kbd>Alt-t</kbd> | [Here](#msg-messages-clear) |
@@ -938,7 +938,7 @@ The following commands will be logged:
 
 #### **mf** _[NUM, unset]_
 
-List only up to _NUM_ files. Use `-1` or `unset` to list _all_ files (default). An indicator (listed_files/total_files) will be printed below the list of files whenever some file is excluded from the current list (e.g. 20/310). Note however that though some files are excluded, all of them are loaded anyway, so that you can still perform any valid operation on them. For example, even if only 10 files are listed, you can still search for ALL symbolic links in the corresponding directory using the appropriate command: `/* -l`.
+List only up to _NUM_ files (valid range: >= 1). Use `unset` to remove the files limit (default). An indicator (listed_files/total_files) will be printed below the list of files whenever some file is excluded from the current list (e.g. 20/310). Note however that though some files are excluded, all of them are loaded anyway, so that you can still perform any valid operation on them. For example, even if only 10 files are listed, you can still search for ALL symbolic links in the corresponding directory using the appropriate command: `/* -l`.
 
 If no argument is provided, `mf` just prints the current value.
 
