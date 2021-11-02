@@ -938,7 +938,7 @@ The following commands will be logged:
 
 #### **mf** _[NUM, unset]_
 
-List only up to _NUM_ files (valid range: >= 1). Use `unset` to remove the files limit (default). An indicator (listed_files/total_files) will be printed below the list of files whenever some file is excluded from the current list (e.g. 20/310). Note however that though some files are excluded, all of them are loaded anyway, so that you can still perform any valid operation on them. For example, even if only 10 files are listed, you can still search for ALL symbolic links in the corresponding directory using the appropriate command: `/* -l`.
+List only up to _NUM_ files (valid range: >= 0). Use `unset` to remove the files limit (default). An indicator (listed_files/total_files) will be printed below the list of files whenever some file is excluded from the current list (e.g. 20/310). Note however that though some files are excluded, all of them are loaded anyway, so that you can still perform any valid operation on them. For example, even if only 10 files are listed, you can still search for ALL symbolic links in the corresponding directory using the appropriate command: `/* -l`.
 
 If no argument is provided, `mf` just prints the current value.
 
