@@ -81,7 +81,7 @@ By default, for example, CliFM's prompt line is this:
 
 | Code string | Look |
 | --- | --- |
-| `\[\e[0;36m\]\[\e(0\]lq\[\e(B\]\[\e[0m\][\[\e[0;36m\]\S\[\e[0m\]]\l \A \u:\H \[\e[0;36m\]\w\n\[\e[0;36m\]\[\e(0\]mq\[\e(B\]\[\e[0m\]<\z\[\e[0m\]> \[\e[0;34m\]\$ \[\e[0m\]` | ![prompt](https://github.com/leo-arch/clifm/blob/master/images/prompt3.png) |
+| `\[\e[0m\][\[\e[0;36m\]\S\[\e[0m\]]\l \A \u:\H \[\e[0;36m\]\w\n\[\e[0m\]<\z\[\e[0m\]> \[\e[0;34m\]\$ \[\e[0m\]` | ![prompt](https://github.com/leo-arch/clifm/blob/master/images/prompt2.png) |
 
 A more "classic" prompt could be construed as follows:
 
