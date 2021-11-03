@@ -12,7 +12,7 @@
 
 ## Files listing
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/clifm_interface4.png"></p>
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/clifm_interface5.png"></p>
 
 Since this is file manager, listing files is one of the most important aspects of CliFM. Unlike most terminal file managers out there, CliFM does not make use of any menu-based interface (traditionally curses based): it rather lists files as any other files listing utility for the terminal (notably `ls(1)`) would do, using colors for different file types and ELN's (entry list numbers) for each listed file.
 
@@ -81,7 +81,7 @@ By default, for example, CliFM's prompt line is this:
 
 | Code string | Look |
 | --- | --- |
-| `[\[\e[0;36m\]\S\[\e[0m\]]\l \A \u:\H \[\e[0;36m\]\w\n\[\e[0m\]\z\[\e[0;34m\] \$\[\e[0m\]` | ![prompt](https://github.com/leo-arch/clifm/blob/master/images/prompt.png) |
+| `\[\e[0;36m\]\[\e(0\]lq\[\e(B\]\[\e[0m\][\[\e[0;36m\]\S\[\e[0m\]]\l \A \u:\H \[\e[0;36m\]\w\n\[\e[0;36m\]\[\e(0\]mq\[\e(B\]\[\e[0m\]<\z\[\e[0m\]> \[\e[0;34m\]\$ \[\e[0m\]` | ![prompt](https://github.com/leo-arch/clifm/blob/master/images/prompt3.png) |
 
 A more "classic" prompt could be construed as follows:
 
