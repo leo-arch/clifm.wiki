@@ -12,7 +12,7 @@
 
 ## Files listing
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/clifm_interface5.png"></p>
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/clifm_interface6.png"></p>
 
 Since this is file manager, listing files is one of the most important aspects of CliFM. Unlike most terminal file managers out there, CliFM does not make use of any menu-based interface (traditionally curses based): it rather lists files as any other files listing utility for the terminal (notably `ls(1)`) would do, using colors for different file types and ELN's (entry list numbers) for each listed file.
 
