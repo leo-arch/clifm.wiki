@@ -105,7 +105,7 @@ The following is the list of options you'll find in the configuration file:
 | `ListingMode` | _0_ | How should files be listed. This option accepts two values: `0` (vertically - `ls(1)`-like), and `1` (horizontally) |
 | `LongViewMode` | _false_ | List files properties next to file names instead of just file names |
 | `LogCmds` | _false_ | Keep a record of both external commands and internal commands able to modify the files system (e.g. `r`, `c`, `m`, and so on) |
-| `MaxFilenameLen` | _unset_ | Maximum file name length for listed files. File names larger than MAXFILENAMELEN will be trimmed at MAXFILENAMLEN using a tilde |
+| `MaxFilenameLen` | _unset_ | Maximum file name length for listed files. File names larger than `MaxFilenameLen` will be trimmed at `MaxFilenameLen` using a tilde |
 | `MaxDirhist` | _100_ | Maximum amount of visited directories to remember |
 | `MaxHistory` | _1000_ | Maximum amount of commands to remember |
 | `MaxLog` | _500_ | Maximum amount of logs to keep |
