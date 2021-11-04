@@ -217,11 +217,12 @@ The following codes are used for different elements of [CliFM's interface](https
 **Auto-suggestions**
 | Code | Description |
 | --- | --- |
+| `sb` | Shell builtins |
 | `sc` | Aliases and shell command names |
 | `sf` | ELN's, bookmark, file, and directory names |
 | `sh` | Commands history entries |
-| `sx` | CliFM's internal commands and parameters |
 | `sp` | Suggestions pointer (ex: `12 > filename`, where `>` is the suggestion pointer) |
+| `sx` | CliFM's internal commands and parameters |
 
 **Prompt elements**
 | Code | Description |
