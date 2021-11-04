@@ -52,6 +52,7 @@
   - [Files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)
   - [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk)
   - [Customization](https://github.com/leo-arch/clifm/wiki/Customization)
+    - [Files list](https://github.com/leo-arch/clifm/wiki/Customization#files-listing)
     - [Prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt)
     - [Colors](https://github.com/leo-arch/clifm/wiki/Customization#colors)
     - [Icons](https://github.com/leo-arch/clifm/wiki/Advanced#customizing-icons)
