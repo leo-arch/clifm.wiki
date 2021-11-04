@@ -449,6 +449,7 @@ The color of the suggested string could be customized in the [color schemes file
 
 | Code | Description | Default color |
 | --- | --- | --- |
+| `sb` | Shell builtins (_7 above_) | `02;33` (dimmed yellow) |
 | `sh` | Command history suggestions (_2 above_) | `02;35` (dimmed magenta) |
 | `sf` | Bookmarks, file and directory names suggestions (_3-5, and 8-9 above_) | `02;04;36` (dimmed underlined cyan)_<sup>1</sup>_ |
 | `sc` | Aliases and commands suggestions (program names in `PATH`) (_6 above_) | `02;31` (dimmed red) |
