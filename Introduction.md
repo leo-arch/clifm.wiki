@@ -130,6 +130,7 @@ If you prefer to build and install the package yourself (it should take less tha
 | `git`, `make`, `gcc` / `clang` / `tcc` | | Compilation | |
 | `coreutils` | | Base | Basic file operation commands |
 | `libcap`, `acl`, `readline`, `file` | _Archlinux_-based | Base | |
+| `acl-dev`, `file-dev`, `gettext-tiny-dev`, `libcap-dev`, `readline-dev`, `musl-dev` | _Alpine_ | Base | |
 | `libcap-dev`, `libacl1-dev`, `libreadline-dev`, `libmagic-dev` | _Debian/Ubuntu_-based | Base | |
 | `libcap-devel`, `libacl-devel`, `readline-devel`, `file-devel` | _Fedora_ / _RHEL_ / _CentOS_ | Base | |
 | `libcap-devel`, `acl-devel`, `readline-devel`, `file-devel` | _OpenSUSE_ | Base | |
