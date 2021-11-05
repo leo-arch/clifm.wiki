@@ -253,8 +253,8 @@ If not specified, the first workspace will be used. To start in a different work
 | `-l` | `--no-long-view` | Disable long/detailed view mode (default) |
 | `-L` | `--long-view` | Enable long/detailed view mode |
 | `-m` | `--dirhist-map` | Enable the directory history map |
-| `-o` | `--no-list-on-the-fly` | `cd` works as the shell **cd**(1) command |
-| `-O` | `--list-on-the-fly` | `cd` lists files automatically (default) |
+| `-o` | `--no-autols` | `cd` works as the shell **cd**(1) command |
+| `-O` | `--autols` | `cd` lists files automatically (default) |
 | `-p` | `--path=DIR` | Use _DIR_ as CliFM starting path. **This option is deprecated**: use positional parameters instead. For example: `clifm /some/dir` |
 | `-P` | `--profile=PROFILE` | Use (or create) _PROFILE_ as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) |
 | `-s` | `--splash` | Enable the splash screen |
