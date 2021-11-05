@@ -294,9 +294,9 @@ and
 
 will list all PDF files in the current working directory, the former using wildcards, and the second a regular expression.
 
-Bear in mind that search patterns are evaluated first as glob expressions, and then, if no matches are found, as regular expressions.
+Bear in mind that search patterns (if containing metacharacters) are evaluated first as glob expressions, and then, if no matches are found, as regular expressions.
 
-Expressions containing no pattern metacharacter are automatically replaced by `/*EXP*`. For example, `/test` becomes `/*test*`.
+Expressions containing no pattern metacharacter are automatically transformed into a regular expression: `/.*EXP.*`. For example, `/test` becomes `/.*test.*`. By default, regular expressions (and thereby expressions containing no metacharacter) are case insensitive (glob expressions, by contrast, are always case sensitive). However, you can enable case sensitive search via the `CaseSensitiveSearch` option in the configuration file. 
 
 To search for files in any directory other than the current one, specify the directory name as a further argument. This argument (DIR) could be an absolute path, a relative path, or an ELN. For example, 
 
