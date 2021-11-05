@@ -351,13 +351,23 @@ _CliFM_ provides two TAB completion modes: `standard` and `fzf`.
 
 To enable the `fzf` mode, which depends on [FZF](https://github.com/junegunn/fzf) (version 0.27 or greater), start _CliFM_ with the `--fzftab` command line option or set `TabCompletionMode` to `fzf` in the configuration file.
 
-Besides the default TAB completion for command names and paths, you can also expand ELN's using the <kbd>TAB</kbd> key. For example: 
+TAB completion is available for the following commands/cases:
 
-`s 12` -> <kbd>TAB</kbd> -> `s filename` (or, if 12 refers to a directory, `s dir/`)
+| | Observation |
+| --- | --- |
+| Command names | |
+| Paths | |
+| ELN's | Example: `s 12` -> <kbd>TAB</kbd> -> `s filename` (or, if 12 refers to a directory, `s dir/`) |
+| Bookmarks | Via the [bm command](https://github.com/leo-arch/clifm/wiki/Introduction#bm-bookmarks-a-add-path-d-del-edit-shortcut-name). To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function |
+| Color schemes | Via the [cs command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name) |
+| Profiles | Via the [pf command](https://github.com/leo-arch/clifm/wiki/Introduction#pf-prof-profile-ls-list-set-add-del-profile) |
+| Sort method | Via the [st command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) |
+| Open-with | Via the [ow command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application) |
+| Directory history | Via the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) |
+| Commands history | Via the [! command](https://github.com/leo-arch/clifm/wiki/Introduction#history-edit-clear--n)
+| Network resources | Via the [net command](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name)
 
 _CliFM_ uses a Bash-style quoting system, so that this file name: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
-
-TAB completion for bookmarks, color schemes, profiles, sort method, the [ow command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application) (to open a file with a specific application) and directory history (via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)) is also available. To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function.
 
 By default, path completion via the <kbd>TAB</kbd> key is performed ignoring case. To change this behavior, set `CaseSensPathComp` to `true` in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or run CliFM using the `--case-sens-path-comp` command line option.
 
