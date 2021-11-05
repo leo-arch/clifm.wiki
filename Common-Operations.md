@@ -275,7 +275,7 @@ Marked selected files will be inserted in the place of `%f`. If `%f` is not spec
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/search.gif"></p>
 
-Files searching is done in CliFM using the slash character (`/`). The general usage of the search function is as follows:
+Files searching is performed in CliFM using the slash character (`/`). The general usage of the search function is as follows:
 
 ```sh
 /PATTERN [-filetype] [-x] [DIR]
