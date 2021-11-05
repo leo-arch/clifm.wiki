@@ -87,6 +87,7 @@ The following is the list of options you'll find in the configuration file:
 | `CaseSensitiveList` | _false_ | Enable case sensitive listing for files in the current directory |
 | `CaseSensitiveDirJump` | _false_ | Enable case sensitive lookup for the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function (via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)) |
 | `CaseSensitivePathComp` | _false_ | Enable case sensitive completion for file names |
+| `CaseSensitiveSearch` | _false_ | Enable case sensitive searching (via the [quick search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) function) |
 | `CdOnQuit` | _false_ | Write the last visited directory to `$XDG_CONFIG_HOME/clifm/.last` to be later accessed by the corresponding [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) at program exit |
 | `Classify` | _true_ | If running with colors, append directory indicator and files counter to directories. If running without colors (via the `--no-colors` command line option), append file type indicator at the end of file names._<sup>1</sup>_ Bear in mind that when running in light mode the check for executable files won't be performed, and thereby no indicator will be added to executable files |
 | `ClearScreen` | _true_ | If set to _true_, clear the screen before listing files |
