@@ -80,7 +80,7 @@ For more information about the suggestions system, consult the [suggestions page
 
 ## Navigation
 
-By default, and unlike the **ls**(1) shell command, CliFM lists files automatically for each entered directory (a feature know as `autols`). To disable this function, run CliFM with the `-o, --no-autols` option or set `AutoLs` to `false` in the configuration file (<kbd>F10</kbd>). 
+By default, and unlike the **ls**(1) shell command, CliFM lists files automatically for each entered directory (a feature know as `autols`). To disable this function, run CliFM with the `-o, --no-autols` option or set `AutoLs` to `false` in the configuration file (<kbd>F10</kbd>).<sup>1</sup>
 
 | Action | Command | Keybinding
 |---|---|---|
@@ -92,10 +92,10 @@ By default, and unlike the **ls**(1) shell command, CliFM lists files automatica
 | Switch workspaces | `ws[1-8]` | <kbd>Alt-[1-4]</kbd> |
 | Reprint files in current directory | `rf` / `.` | <kbd>Ctrl-r</kbd> |
 | Go to parent directory | `..` | <kbd>Shift-up</kbd> / <kbd>Alt-u</kbd> |
-| Jump to /some/deep/directory<sup>1</sup> | `j so dir` |
-| Go up 2 directories<sup>2</sup> | `...` | |
-| Bookmarks<sup>3</sup> | `bm` | <kbd>Alt-b</kbd> |
-| Change to pinned directory<sup>4</sup> | `,` | |
+| Jump to /some/deep/directory<sup>2</sup> | `j so dir` |
+| Go up 2 directories<sup>3</sup> | `...` | |
+| Bookmarks<sup>2</sup> | `bm` | <kbd>Alt-b</kbd> |
+| Change to pinned directory<sup>5</sup> | `,` | |
 | Change to mountpoint | `mp` | <kbd>Alt-m</kbd> |
 | Change to first visited directory | | <kbd>Ctrl-Alt-j</kbd> |
 | Change to last visited directory | | <kbd>Ctrl-Alt-k</kbd> |
@@ -103,10 +103,11 @@ By default, and unlike the **ls**(1) shell command, CliFM lists files automatica
 
 **NOTES**
 
-<sup>1</sup> Only provided that `/some/deep/directory` has been already visited and is in the jump database. See the [jump section](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) for more information. \
-<sup>2</sup> Fastback function: Each dot (`.`) after the first two dots means one more directory to go up. Thus, to go up four directories at once enter 5 dots: `.....` \
-<sup>3</sup> Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks  section](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks). \
-<sup>4</sup> A directory must be already pinned. See the [pin command](https://github.com/leo-arch/clifm/wiki/Introduction#pin-filedir).
+<sup>1</sup> In the last years there have been some projects aimed to implement an `autols` function on regular shells. See [auto-ls.fish](https://github.com/mattmc3/auto-ls.fish), [autols](https://github.com/ayosec/autols), and [auto-ls](https://github.com/desyncr/auto-ls). \
+<sup>2</sup> Only provided that `/some/deep/directory` has been already visited and is in the jump database. See the [jump section](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) for more information. \
+<sup>3</sup> Fastback function: Each dot (`.`) after the first two dots means one more directory to go up. Thus, to go up four directories at once enter 5 dots: `.....` \
+<sup>4</sup> Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks  section](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks). \
+<sup>5</sup> A directory must be already pinned. See the [pin command](https://github.com/leo-arch/clifm/wiki/Introduction#pin-filedir).
 
 ---
 
