@@ -727,9 +727,9 @@ Directories check order:
 
 You can use either ELN's or a string to indicate the directory you want. Ex: `cd 12` or `cd ~/media`. If `autocd` is enabled (default), `cd 12` and `cd ~/media` could be written as `12` and `~/media` respectively as well.
 
-Unlike the shell **cd**(1) command, CliFM's built-in `cd` function not only changes the current directory, but also lists its content (provided the option \fICdListsAutomatically\fR is enabled, which is the default) according to a comprehensive list of color codes. By default, the output of \fIcd\fR is much like this shell command: `cd DIR && ls \-\-color=auto \-\-group\-directories\-first`.
+Unlike the shell **cd**(1) command, CliFM's built-in `cd` function not only changes the current directory, but also lists its content (provided the option \fIAutoLs\fR is enabled, which is the default) according to a comprehensive list of color codes. By default, the output of \fIcd\fR is much like this shell command: `cd DIR && ls \-\-color=auto \-\-group\-directories\-first`.
 
-Automatic files listing can be disabled either setting `CdListsAutomatically` to "false" in the configuration file or running CliFM with the `-o` or `--no-list-on-the-fly` option.
+Automatic files listing can be disabled either setting `AutoLs` to `false` in the configuration file or running CliFM with the `-o` or `--no-autols` option.
 
 ---
 
