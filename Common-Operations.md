@@ -79,6 +79,9 @@ For more information about the suggestions system, consult the [suggestions page
 ---
 
 ## Navigation
+
+By default, and unlike the **ls**(1) shell command, CliFM lists files automatically for each entered directory (a feature know as `autols`). To disable this function, run CliFM with the `-o, --no-autols` option or set `AutoLs` to `false` in the configuration file (<kbd>F10</kbd>). 
+
 | Action | Command | Keybinding
 |---|---|---|
 | Change directory to `DIR` | `DIR` / `ELN` | |
