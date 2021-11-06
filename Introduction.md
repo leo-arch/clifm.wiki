@@ -40,7 +40,7 @@ This is our motto indeed: **Stick to the CLI!**
 
 As a plus, and insofar as it is written in entirely C with performance in mind, _CliFM_ is really [fast and lightweight](https://github.com/leo-arch/clifm/wiki/Performance).
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/clifm_interface7.png"></p>
+<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/clifm_interface8.png"></p>
 
 CliFM works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, and Haiku, on x86 (both 32 and 64 bits) and ARM architectures.
 
