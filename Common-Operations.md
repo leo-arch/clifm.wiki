@@ -188,6 +188,8 @@ The syntax of the `s` command is this:
 s, sel ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]
 ```
 
+Once a file is selected, and if the file is in the current working directory, the corresponding file name will be marked with an asterisk (colored according to the value of `li` in the color scheme file (by default bold green)), at the left of the file name (and at the right of its ELN).
+
 The `s` command allows you to send one or multiple elements (either files or directories) to the `Selection Box`. `sel` accepts individual elements, range of elements, say 1-6, file names and paths, just as wildcards (globbing) and regular expressions. Example:
 
 ```sh
