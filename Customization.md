@@ -196,7 +196,9 @@ Colors are specified using the same format used by [**dircolors**(1)](https://ww
 | `sg` | SGID file |
 | `st` | Sticky and not other writable directory |
 | `tw` | Sticky and other writable directory |
-| `uf` | Unaccessible files (**fstatat**(3) error) |
+| `uf` | Inaccessible files (**fstatat**(3) error) |
+
+**NOTE**: [LSCOLORS Generator](https://geoff.greer.fm/lscolors/) provides a nice and graphical way of constructing a LS_COLORS line.
 
 The following codes are used for different elements of [CliFM's interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface):
 
