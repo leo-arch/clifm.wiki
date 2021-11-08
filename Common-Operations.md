@@ -18,7 +18,7 @@ The expression `ELN` is crucial for CliFM.<sup>1</sup> It stands for `Entry List
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/elns.png" /></p>
 
-we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its file name or its ELN: `Documents` or just `5`
+we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its file name or its ELN: `Documents` or just `5`. TAB completion is available to automatically expand a given ELN into its corresponding file name (minimizing thus the chances of inadvertently operating on the wrong file(s)).
 
 Entering `Documents` is thus equivalent to entering just `5`: both will `cd` into the `Documents` directory.
 
@@ -53,7 +53,7 @@ s1-5 9-12
 file 3-7
 ```
 
-Since ranges could be a bit tricky, TAB completion is available to make sure that this range actually includes the desired filenames.
+Since ranges, just as ELN's, could be a bit tricky, TAB completion is available to make sure that this particular range actually includes the desired filenames.
 
 <sup>1</sup> As far as I know, the first file manager to implement this notion of `ELN` (though not called as such), was [nffm](https://github.com/mariostg/nffm). The project is sadly no longer maintained.
 
