@@ -1118,7 +1118,7 @@ s ^ -d
 ```
 will select all directories in the current working directory. For available file type filters see the search function above.
 
-By default, the selection function operates on the current working directory. To select files in any other directory use the `:PATH` expression. For example, to select all regular files with a .conf extension in the /etc directory, the command would be:
+By default, the selection function operates on the current working directory. To select files in any other directory use the `:PATH` expression. For example, to select all regular files with a `.conf` extension in the `/etc` directory, the command would be:
 
 ```sh
 s .*\.conf$ -r :/etc
