@@ -354,7 +354,7 @@ For more information about each of these commands click on the link provided by 
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
 | `cs` | `colorschemes` | _[edit] [NAME]_ | List, set or edit color schemes | `cs green-256` (change to color scheme named `green-256`) | [Here](#cs-colorschemes-edit-name) |
 | `d` | `dup` | _SOURCE [DEST]_ | Duplicate file | `d file1 file1.bk` | [Here](#d-dup-source-dest) |
-| `ds` | `desel` | _[*, a, all]_ | Deselect one or more selected files | `ds *` - <kbd>Alt-d</kbd> | [Here](#ds-desel--a-all) |
+| `ds` | `desel` | _[*, a, all] [FILE ...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt-d</kbd> | [Here](#ds-desel--a-all) |
 | | `edit` | _[reset] [APPLICATION]_ | Edit or generate a new configuration file | `edit` - <kbd>F10</kbd> | [Here](#edit-reset-application) |
 | `exp` | `export` | _[FILE ...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl-Alt-e</kbd> | [Here](#exp-export-file-) |
 | `ext` | | _[on, off, status]_ | Toggle external commands on/off | `ext off` | [Here](#ext-on-off-status) |
@@ -760,11 +760,13 @@ If **rsync**(1) is found, it will be used as follows: `rsync -aczvAXHS --progres
 
 ---
 
-#### **ds, desel** _[*, a, all]_
+#### **ds, desel** _[*, a, all] [FILE ...]_
 
-Deselect one or more selected files. The user is prompted to either mark entries to be deselected or to edit the selections file via a text editor to manually deselect files.
+Deselect one or more selected files. If no parameter is provided, the user is prompted to either mark entries to be deselected or to edit the selections file via a text editor to manually deselect files.
 
-You can also deselect all selected files at once by passing `*`, `a` or `all` to the function. Ex: `ds *`.
+Use `*`, `a` or `all` to the function to deselect all selected files at once. Ex: `ds *`.
+
+You can also pass the file name(s) (or ELN's) to be deselected as a parameter. For example: `ds myfile 24`.
 
 ---
 
