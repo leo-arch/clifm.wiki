@@ -770,6 +770,8 @@ Use `*`, `a` or `all` to the function to deselect all selected files at once. Ex
 
 You can also pass the file name(s) (or ELN's) to be deselected as a parameter. For example: `ds myfile 24`.
 
+TAB completion is available for this command.
+
 ---
 
 #### **edit** _[reset] [APPLICATION]_
