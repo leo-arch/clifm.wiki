@@ -359,7 +359,7 @@ TAB completion is available for the following commands/cases:
 | Command names | |
 | Paths | |
 | ELN's | Example: `s 12` -> <kbd>TAB</kbd> -> `s filename` (or, if 12 refers to a directory, `s dir/`) |
-| `sel` keyword | Just type `sel` and, without appending a space char, press <kbd>TAB</kbd>: selected files will be listed. Choose one to operate on one specific selected file. If you want to operate rather on _all_ selected files, just use the `sel` keyword |
+| `sel` keyword | See [the sel keyword](#the-sel-keyword) |
 | Deselection | Via the [`ds, desel` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel--a-all-file-) |
 | Bookmarks | Via the [`bm` command](https://github.com/leo-arch/clifm/wiki/Introduction#bm-bookmarks-a-add-path-d-del-edit-shortcut-name). To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function |
 | Color schemes | Via the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name) |
@@ -377,6 +377,8 @@ By default, path completion via the <kbd>TAB</kbd> key is performed ignoring cas
 ### The _sel_ keyword
 
 CliFM will automatically expand the `sel` keyword: `sel` indeed amounts to `file1 file2 file3 ...`. In this way, you can use the `sel` keyword with any command.
+
+TAB completion is available for this keyword. Just type `sel` and, without appending a space char, press <kbd>TAB</kbd>: selected files will be listed. Choose one to operate on one specific selected file. If you want to operate rather on _all_ selected files, just use the `sel` keyword, without TAB completing it.
 
 If you want to set the executable bit on several files, for instance, simply select the files you want and then run this command: `chmod +x sel`. Or, if you want to copy or move several files into some directory: `c sel 12`, or `m sel 12` (provided the ELN 12 corresponds to a directory), respectively.
 
