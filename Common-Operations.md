@@ -257,8 +257,6 @@ to print the properties of all selected files
 
 To operate only on _some_ selected files, you can use TAB completion: just type `sel` and, without appending any space char, press <kbd>TAB</kbd>: the list of selected files will be displayed. Choose one of them to operate only on that specific file. For example, to printf the file properties of a specific selected file: `p sel`<kbd>TAB</kbd>.
 
-Otherwise, to operate on all selected files at once, just use the `sel` keyword.
-
 The [fzfsel plugin](https://github.com/leo-arch/clifm/blob/master/plugins/fzfsel.sh) (invoked via the `*` action name) can be used as well:
 
 ```sh
