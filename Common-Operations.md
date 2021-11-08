@@ -53,6 +53,8 @@ s1-5 9-12
 file 3-7
 ```
 
+Since ranges could be a bit tricky, TAB completion is available to make sure that this range actually includes the desired filenames.
+
 <sup>1</sup> As far as I know, the first file manager to implement this notion of `ELN` (though not called as such), was [nffm](https://github.com/mariostg/nffm). The project is sadly no longer maintained.
 
 ---
