@@ -1103,51 +1103,7 @@ Reload all settings, except those passed as command line arguments, from the [co
 
 #### **s, sel** _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_
 
-Send one or multiple elements (either files or directories) to the Selection Box. `sel` accepts individual elements, range of elements, say 1-6, file names and paths, just as wildcards (globbing) and regular expressions. Example:
-
-```sh
-s 1 4-10 ^r file* filename /path/to/filename
-```
-
-To deselect selected files, use the [ds command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel--a-all), or the <kbd>Alt-d</kbd> keyboard shortcut.
-
-Just as in the search function, it is also possible to further filter the list of matches indicating the desired file type. For instance,
-
-```sh
-s ^ -d
-```
-will select all directories in the current working directory. For available file type filters see the search function above.
-
-By default, the selection function operates on the current working directory. To select files in any other directory use the `:PATH` expression. For example, to select all regular files with a `.conf` extension in the `/etc` directory, the command would be:
-
-```sh
-s .*\.conf$ -r :/etc
-```
-or using wildcards:
-```sh
-s *.conf -r :/etc
-```
-
-Just as in the case of the search function, inverse matching is supported for patterns, either wildcards or regular expressions. To invert or reverse the meaning and action of a pattern, just prepend an exclamation mark (`!`). E.g., to select all non-hidden regular files in the Documents directory, issue this command:
-
-```sh
-s !^. -r :Documents
-````
-or, to select all directories in /etc, except those ending with ".d":
-```sh
-s !*.d -d :/etc
-```
-
-Glob and regular expressions could be used together. For example:
-
-```sh
-s ^[r|R].*d$ /etc/*.conf
-```
-will select all files starting with either 'r' or 'R' and ending with 'd' in the current working directory, plus all .conf files in the /etc directory. However, this use is discouraged if both patterns refer to the same directory, since the second one will probably override the result of the first one.
-
-It is important to note that glob expressions are evaluated before regular expressions, in such a way that any pattern that could be understood by both kinds of pattern matching mechanisms will be evaluated first according to the former, that is, as a glob expression. For example, `.*`, as regular expression, should match all files. However, since glob expressions are evaluated first, it will only match hidden files. To select all files using a glob expression, try `.* *`, or, with a regular expression: `^` or `(.*?)`. <kbd>Alt-a</kbd> is also available to perform the same operation.
-
-The Selection Box is accessible to different instances of the program, provided they use the same profile (see the [profile command](https://github.com/leo-arch/clifm/wiki/Introduction#pf-prof-profile-ls-list-set-add-del-profile)). By default, indeed, each profile keeps a private Selection Box, being thus not accessible to other profiles. You can nonetheless modify this behavior via the `ShareSelbox` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). If the `ShareSelbox` option is enabled, selected files are stored in `/tmp/clifm/username/.selbox`. Otherwise, `/tmp/clifm/username/.selbox_profilename` is used (this is the default).
+Consult the [selecting files](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) section.
 
 ---
 
