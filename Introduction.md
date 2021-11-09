@@ -1239,7 +1239,7 @@ This function is only available for graphical environments.
 | <kbd>Ctrl-e</kbd> | Move the cursor to the end of the line | |
 | <kbd>Ctrl-k</kbd> | Delete line starting form current cursor position | |
 | <kbd>Alt-c</kbd> | Clear the current command line buffer | `clear-line` |
-| <kbd>Alt-q</kbd> | Delete last word | |
+| <kbd>Alt-q</kbd> | Delete last word (up to previous slash or space) | |
 | <kbd>Up</kbd> | Move to the previous entry in the commands history | |
 | <kbd>Down</kbd> | Move to the next entry in the commands history | |
 | <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> <sup>2</sup> | Accept the entire suggestion | |
