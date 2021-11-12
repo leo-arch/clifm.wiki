@@ -1001,7 +1001,7 @@ The `net` command manages connections to remote file systems via a simple samba-
 | `AutoMount` | Boolean | `AutoMount=true` | If true, mount this remote at startup |
 | `AutoUnmount` | Boolean | `AutoUnmount=false` | If true, unmount this remote at exit |
 
-_<sup>1</sup>_ Though originally intended to manage remote file systems, `net` can also manage **local file systems**. Just provide the appropriate mount and unmount commands. That is it. \
+_<sup>1</sup>_ Though originally intended to manage remote file systems, `net` can also manage **local file systems**. Just provide the appropriate mount and unmount commands. Since the device name assigned by the kernel might change accross reboots (specially when it comes to removable drives), it is recommended to mount using the device's `UUID` instead of its drive name. For example: `MountCmd=sudo mount -U c98d91g4-6781-1b2f-b64e-e1250fac1795 %m`. \
 _<sup>2</sup>_ `%m` is used as a placeholder for `Mountpoint`. `%m` will be replaced by the value of `Mountpoint`. \
 _<sup>3</sup>_ If running CliFM as a normal, unprivileged user, you will probably need to run the mount and unmount commands as root. 
 
