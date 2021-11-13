@@ -996,14 +996,45 @@ The `net` command manages connections to remote file systems via a simple samba-
 | `[NAME]` | | `[smb_work]` | A custom name for the remote |
 | `Comment` | A nice descriptive comment | `Comment=Work samba share` | Descriptive and short line describing the remote |
 | `Mountpoint` | `/path/to/mountpoint` | `Mounpoint=~/.config/clifm/mounts/smb_work` | The path where the remote will be mounted |
-| `MountCmd` | `CMD` | `MountCmd=sudo mount.cifs //111.111.111.111/share %m -o ...`_<sup>1</sup> <sup>2</sup>_ | The complete command used to mount the remote |
-| `UnmountCmd` | `CMD` | `UnmountCmd=sudo umount %m`_<sup>2</sup> <sup>3</sup>_ | The complete command used to unmount the remote |
+| `MountCmd` | `CMD` | `MountCmd=sudo mount.cifs //111.111.111.111/share %m -o ...`<sup>1</sup> | The complete command used to mount the remote |
+| `UnmountCmd` | `CMD` | `UnmountCmd=sudo umount %m`_<sup>1</sup> <sup>2</sup>_ | The complete command used to unmount the remote |
 | `AutoMount` | Boolean | `AutoMount=true` | If true, mount this remote at startup |
 | `AutoUnmount` | Boolean | `AutoUnmount=false` | If true, unmount this remote at exit |
 
-_<sup>1</sup>_ Though originally intended to manage remote file systems, `net` can also manage **local file systems**. Just provide the appropriate mount and unmount commands. Since the device name assigned by the kernel might change accross reboots (specially when it comes to removable drives), it is recommended to mount using the device's `UUID` (Universal Unique Identifier) instead of its drive name. For example: `MountCmd=sudo mount -U c98d91g4-6781-1b2f-b64e-e1250fac1795 %m`. \
-_<sup>2</sup>_ `%m` is used as a placeholder for `Mountpoint`. `%m` will be replaced by the value of `Mountpoint`. \
-_<sup>3</sup>_ If running CliFM as a normal, unprivileged user, you will probably need to run the mount and unmount commands as root. 
+<sup>1</sup> `%m` is used as a placeholder for `Mountpoint`. `%m` will be replaced by the value of `Mountpoint`. \
+<sup>2</sup> If running _CliFM_ as a normal, unprivileged user, you will probably need to run the mount and unmount commands as root. 
+
+**1.b. Mounting local file systems**
+
+Though originally intended to manage remote file systems, `net` can also manage **local file systems**. Just provide the appropriate mount and unmount commands.
+
+Since the device name assigned by the kernel might change accross reboots (specially when it comes to removable drives), it is recommended to mount using the device's `UUID` (_Universal Unique Identifier_) instead of its drive name. For example: 
+
+```sh
+MountCmd=sudo mount -U c98d91g4-6781... %m
+```
+
+Here's an example of how to set up `net` to mount USB devices, one with a FAT file system, and another one with an ISO9660 file system:
+
+```sh
+[Sandisk USB]
+Comment=Sandisk USB drive
+Mountpoint="/media/usb"
+MountCmd=sudo mount -o gid=1000,fmask=113,dmask=002 -U 5847-xxxx %m
+UnmountCmd=sudo umount %m
+AutoUnmount=false
+AutoMount=false
+
+[Kingston USB]
+Comment=Kingston USB drive
+Mountpoint="/media/usb2"
+MountCmd=sudo mount -t iso9660 -U 2020-10-01-15-xx-yy-zz %m
+UnmountCmd=sudo umount %m
+AutoUnmount=false
+AutoMount=false
+```
+
+**NOTE**: The `gid`, `fmask`, and `dmask` options are used to allow the user to access the mountpoint without elevated privileges. 
 
 **2. The command syntax**
 
