@@ -158,7 +158,7 @@ cd clifm/misc
 makepkg -si
 ```
 
-#### b. Other Linux distributions, FreeBSD, NetBSD, and OpenBSD
+#### b.1 Other Linux distributions, FreeBSD, NetBSD, and OpenBSD (make)
 
 Clone the repository, cd to `clifm` directory, and run `make`:
 
@@ -172,6 +172,24 @@ To uninstall the package just run
 
 ```sh
 sudo make uninstall
+```
+
+#### b.2 Other Linux distributions, FreeBSD, NetBSD, and OpenBSD (cmake)
+
+Clone the repository, cd to `clifm` directory, and issue these commands:
+
+```sh
+git clone https://github.com/leo-arch/clifm.git
+cd clifm
+cmake . -B../clifm-build
+cmake --build ../clifm-build -j`nproc`
+sudo make -f misc/cmake/Makefile install
+```
+
+To uninstall, run:
+
+```sh
+sudo make -f misc/cmake/Makefile uninstall
 ```
 
 **NOTE**: If using OpenBSD, you probably need to replace `sudo` by `doas`.
