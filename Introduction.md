@@ -301,6 +301,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--max-dirhist` | Maximum number of visited directories to remember |
 | | `--max-files=NUM` | List only up to _NUM_ files |
 | | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if `\z` is used in the prompt) |
+| | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the `media` command |
 | | `--no-dir-jumper` | Disable the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function |
 | | `--no-cd-auto` | By default, CliFM changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
 | | `--no-classify` | Do not append file type indicators<sup>1</sup> |
@@ -387,6 +388,7 @@ For more information about each of these commands click on the link provided by 
 | `kb` | `keybinds` | _[edit] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-reset-readline) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm-on-off) |
 | | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | `log` | [Here](#log-clear-on-off-status) |
+| `media` | | Handle storage devices | `media` | [Here](#media) | 
 | `mf` | | _[NUM, unset]_ | List only up to _NUM_ files (`unset` removes the limit) | `mf 20` | [Here](#mf-num-unset) |
 | `mm` | `mime` | _[info ELN/FILENAME] [edit] [import]_ | Handle default applications | `mm info 12`, `mm edit` - <kbd>F6</kbd> | [Here](#mm-mime-info-elnfilename-edit-import) |
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint | `mp` - <kbd>Alt-m</kbd> | [Here](#mp-mountpoints) |
@@ -482,6 +484,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [kb, keybinds](#kb-keybinds-edit-reset-readline)
 * [lm](#lm-on-off)
 * [log](#log-clear-on-off-status)
+* [media](#media)
 * [mf](#mf-num-unset)
 * [mm, mime](#mm-mime-info-elnfilename-edit-import)
 * [mp, mpuntpoints](#mp-mountpoints)
@@ -959,6 +962,14 @@ The following commands will be logged:
 2) Internal commands able to modify the file system (such as `c`, `m`, `r`, `l`, etc.)
 
 ---
+
+### **media**
+
+List available storage devices and mount/unmount the selected one using either [udevil](https://github.com/IgnorantGuru/udevil) or `udisks2`. If the device is unmounted, it will be automatically mounted, and if mounted, it will be automatically unmounted.
+
+Though mountpoints are determined by the mounting application itself (`udevil` or `udisks2`), _CliFM_ will automatically cd into the corresponding mountpoint whenever the mount operation was succesfull.
+
+When unmounting, and if the current directory is inside the mountpoint, _CliFM_ will attempt to cd into the previous visited directory, and, if none, into the home directory, before unmounting the device.
 
 #### **mf** _[NUM, unset]_
 
