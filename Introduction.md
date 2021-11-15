@@ -127,8 +127,8 @@ If you prefer to build and install the package yourself (it should take less tha
 
 | Package(s) | Operating system | Install reason |  Description |
 | --- | --- | --- | --- |
-| `git`, `make`, `gcc` / `clang` / `tcc` | | Compilation | |
-| `coreutils` | | Base | Basic file operation commands |
+| `git`, `make` / `cmake`, `gcc` / `clang` / `tcc` | | Compilation | |
+| `coreutils` | | Base | [Basic file operation commands](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-operations) |
 | `libcap`, `acl`, `readline`, `file` | _Archlinux_-based | Base | |
 | `acl-dev`, `file-dev`, `gettext-tiny-dev`, `libcap-dev`, `readline-dev`, `musl-dev` | _Alpine_ | Base | |
 | `libcap-dev`, `libacl1-dev`, `libreadline-dev`, `libmagic-dev` | _Debian/Ubuntu_-based | Base | |
@@ -138,11 +138,10 @@ If you prefer to build and install the package yourself (it should take less tha
 |  `gettext`, `readline`, `file` | _NetBSD_ | Base | |
 |  `gettext-runtime`, `readline`, `libmagic` | _OpenBSD_ | Base | |
 |  `gettext`, `readline7`, `readline7_devel`, `file_devel` | _Haiku_ | Base | |
-|  `atool`, `archivemount`, `p7zip`, `cdrtools` / `cdrkit` | | Optional | Archiving and compression support |
-| `icons-in-terminal` | | Optional | Icons support |
-| `fzf` | | Optional | FZF mode for TAB completion and several plugins |
-
-For a list of dependencies for plugins, see the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins).
+|  `atool`, `archivemount`, `p7zip`, `cdrtools` / `cdrkit` | | Optional | [Archiving and compression support](https://github.com/leo-arch/clifm/wiki/Advanced#archives) |
+| `icons-in-terminal` | | Optional | [Icons support](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) |
+| `fzf` | | Optional | [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) and several [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) |
+| `udevil` / `udisks2` | | Optional | Mount/unmount local file systems without password (via the `media` command) |
 
 ### 2. Compile and install
 
