@@ -141,7 +141,7 @@ If you prefer to build and install the package yourself (it should take less tha
 |  `atool`, `archivemount`, `p7zip`, `cdrtools` / `cdrkit` | | Optional | [Archiving and compression support](https://github.com/leo-arch/clifm/wiki/Advanced#archives) |
 | `icons-in-terminal` | | Optional | [Icons support](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) |
 | `fzf` | | Optional | [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) and several [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) |
-| `udevil` / `udisks2` | | Optional | Mount/unmount local file systems without password (via the `media` command) |
+| `udevil` / `udisks2` | | Optional (Linux only) | Mount/unmount local file systems without password (via the `media` command) |
 
 ### 2. Compile and install
 
