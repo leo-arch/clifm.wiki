@@ -965,7 +965,7 @@ The following commands will be logged:
 
 ### **media**
 
-List available storage devices and mount/unmount the selected one using either [udevil](https://github.com/IgnorantGuru/udevil) or [udisks2](https://github.com/storaged-project/udisks). If the device is unmounted, it will be automatically mounted, and if mounted, it will be automatically unmounted.
+List available storage devices and mount/unmount the selected one using either [udevil](https://github.com/IgnorantGuru/udevil) or [udisks2](https://github.com/storaged-project/udisks) (at least one of these must be installed. `udevil` will be preferred over `udisks2`). If the device is unmounted, it will be automatically mounted, and if mounted, it will be automatically unmounted.
 
 Though mountpoints are determined by the mounting application itself (`udevil` or `udisks2`), _CliFM_ will automatically cd into the corresponding mountpoint whenever the mount operation was succesfull.
 
