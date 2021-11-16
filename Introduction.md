@@ -1064,6 +1064,8 @@ AutoMount=false
 
 **NOTE**: The `gid`, `fmask`, and `dmask` options are used to allow the user to access the mountpoint without elevated privileges. 
 
+If the device data is unknown, as it often happens when it comes to removable devices, you should use the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media) instead.
+
 **2. The command syntax**
 
 | Option | Example | Description |
