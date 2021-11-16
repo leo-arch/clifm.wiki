@@ -973,6 +973,8 @@ Though mountpoints are determined by the mounting application itself (`udevil` o
 
 When unmounting, and if the current directory is inside the mountpoint, _CliFM_ will attempt to cd into the previous visited directory, and, if none, into the home directory, before unmounting the device.
 
+**NOTE**: If you experience some issue mounting `exFAT` file systems when using `udevil`, consult https://github.com/IgnorantGuru/udevil/issues/89
+
 ---
 
 #### **mf** _[NUM, unset]_
