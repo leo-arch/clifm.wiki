@@ -141,7 +141,7 @@ If you prefer to build and install the package yourself (it should take less tha
 |  `atool`, `archivemount`, `p7zip`, `cdrtools` / `cdrkit` | | Optional | [Archiving and compression support](https://github.com/leo-arch/clifm/wiki/Advanced#archives) |
 | `icons-in-terminal` | | Optional | [Icons support](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) |
 | `fzf` | | Optional | [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) and several [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) |
-| `udevil` / `udisks2` | | Optional (Linux only) | Mount/unmount local file systems without password (via the `media` command) |
+| `udevil` / `udisks2` | | Optional (Linux only) | Mount/unmount local file systems without password (via the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media)) |
 
 ### 2. Compile and install
 
@@ -388,7 +388,7 @@ For more information about each of these commands click on the link provided by 
 | `kb` | `keybinds` | _[edit] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-reset-readline) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm-on-off) |
 | | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | `log` | [Here](#log-clear-on-off-status) |
-| `media` | | Handle storage devices | `media` | [Here](#media) | 
+| | `media` | | Handle storage devices | `media` | [Here](#media) | 
 | `mf` | | _[NUM, unset]_ | List only up to _NUM_ files (`unset` removes the limit) | `mf 20` | [Here](#mf-num-unset) |
 | `mm` | `mime` | _[info ELN/FILENAME] [edit] [import]_ | Handle default applications | `mm info 12`, `mm edit` - <kbd>F6</kbd> | [Here](#mm-mime-info-elnfilename-edit-import) |
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint | `mp` - <kbd>Alt-m</kbd> | [Here](#mp-mountpoints) |
