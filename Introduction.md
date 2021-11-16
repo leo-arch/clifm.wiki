@@ -963,7 +963,7 @@ The following commands will be logged:
 
 ---
 
-### **media**
+#### **media**
 
 **NOTE**: This command is Linux-specific
 
