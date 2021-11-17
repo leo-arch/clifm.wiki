@@ -352,6 +352,8 @@ _CliFM_ provides two TAB completion modes: `standard` and `fzf`.
 
 To enable the `fzf` mode, which depends on [FZF](https://github.com/junegunn/fzf) (version 0.23 or greater), start _CliFM_ with the `--fzftab` command line option or set `TabCompletionMode` to `fzf` in the configuration file.
 
+If using  the `fzf` mode, the completions interface could be customized using the `FzfTabOptions` option in the configuration file. `--height`, `--margin`, `+i`/`-i`, and `--query` will be appended to set up some details of the completions interface.
+
 TAB completion is available for the following commands/cases:
 
 | | Observation |
