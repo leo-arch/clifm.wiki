@@ -213,11 +213,10 @@ However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pisto
 
 ## Git integration
 
-The `git_status.sh` plugin is not intended to be used as a normal plugin, that is, executed via an action name, but rather to be executed as a [prompt command](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just add the path of the script to the **PROMPT COMMANDS** section in the configuration file as follows:
+The `git_status.sh` plugin is not intended to be used as a normal plugin, that is, executed via an action name, but rather to be executed as a [prompt command](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just call the script as a prompt command as follows:
 
 ```
-# PROMPT COMMANDS
-/usr/share/clifm/plugins/git_status.sh
+promptcmd /usr/share/clifm/plugins/git_status.sh
 ```
 
 After doing this you should see the current git status immediately before each new prompt:
