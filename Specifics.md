@@ -10,6 +10,7 @@
 * [The warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt)
 * [Syntax-highlighting](#syntax-highlighting)
 * [Actions/plugins](#actions)
+* [Autocommands](#autocommands)
 * [Workspaces](#workspaces)
 * [Profiles](#profiles)
 * [Light mode](#light-mode)
@@ -562,6 +563,48 @@ By default, syntax highlighting is disabled. To enable it, you can either set `S
 To list currently available plugins and associated action names, just enter `actions`.
 
 For more information about actions and plugins, see the [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) section.
+
+---
+
+## Autocommands
+
+Heavily inspired by [vifm](https://vifm.info/vimdoc.shtml), the `autocommands` function allows the user a fine-grained control over _CliFM_ settings. It is mostly devised as a way to improve performance for remote file systems (usually slower than local ones) by allowing you to turn off some features (like the files counter) that might greatly affect performance under some circumstances (like remote connections). However, this function is not restricted to this use: use it for whatever purpose you find useful.
+
+ Add a line preceded by the `autocmd` keyword to the config file. The general syntax is: `autocmd PATTERN cmd,cmd,cmd`
+
+`PATTERN` is a glob expression to match directory names. If no glob metacharacter is provided, the string will be compared as is to the current working directory. To invert the meaning of a pattern, prepend an exclamation mark: `!PATTERN`
+
+`PATTERN` is followed by a comma separated list of commands:
+
+* `!CMD`: The exclamation mark allows you to run shell commands, custom binaries or scripts 
+* The following codes are used to control CliFM's files list:
+
+| Code | Description | Example |
+| --- | --- | -- |
+| `cs` | Color scheme | `cs=amber-256` |
+| `fc` | Files counter | `fc=0` |
+| `hf` | Hidden files | `hf=0` |
+| `lm` | Light mode | `lm=1` |
+| `lv` | Long/detail view | `lm=0` |
+| `mf` | Max files | `mf=100` |
+| `mn` | Max file name length | `mn=20` |
+| `pg` | Pager | `pg=0` |
+| `st` | Sort method | `st=5` |
+
+A few example lines:
+
+```sh
+autocmd /media/remotes/* lm=1,fc=0,lv=0,cs=cga
+autocmd /usr/bin mf=100,pg=1
+autocmd /home/user hf=0,cs=amber-256,lv=1
+autocmd ~/Documents fc=0
+autocmd ~/Downloads mn=20,!~/.config/clifm/plugins/fzfnav.sh
+autocmd / lv=1,fc=0,cs=solarized,st=5
+```
+
+As seen in the fifth line, plugins could be used here as well: in this case, we want to run `fzfnav` (to make use of the files preview capability) whenever we enter into the `Downloads` directory, usually containing videos, music, and images.
+
+**NOTE**: If you decide to use a plugin, bear in mind that it won't be able to communicate with _CliFM_, because `autocommands` always executes commands as external applications using the system shell.
 
 ---
 
