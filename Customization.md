@@ -404,7 +404,7 @@ Afterwards, access your top directory by just entering the corresponding alias, 
 
 ## Profile and prompt commands
 
-CliFM allows you to automatically run shell commands in two different ways:
+_CliFM_ allows you to automatically run shell commands in two different ways:
 
 1) Via profile commands (in which case commands will be executed at startup, even before listing files):
 
@@ -416,6 +416,10 @@ echo "This is a profile command"
 
 2) Via prompt commands (unlike profile commands, they will executed immediately before each new prompt):
 
-Open the main configuration file (`edit` or <kbd>F10</kbd>) and add your command to the **PROMPT COMMANDS** section.
+Open the main configuration file (`edit` or <kbd>F10</kbd>) and add your command to the preceded by the `promptcmd` keyword. For example:
+
+```sh
+promptcmd if [ "$PWD" == "/home/user/Downloads" ]; then printf "Welcome to my Downloads folder"; fi
+```
 
 A nice example of the usage of prompt commands is provided by the [git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration) procedure.
