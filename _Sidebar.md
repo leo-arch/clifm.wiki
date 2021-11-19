@@ -38,6 +38,7 @@
 [The warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt) \
 [Syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) \
 [Actions](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
+[Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) \
 [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
 [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \
 [Light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) \
