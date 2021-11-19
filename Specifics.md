@@ -574,6 +574,8 @@ Heavily inspired by [vifm](https://vifm.info/vimdoc.shtml), the `autocommands` f
 
 `PATTERN` is a glob expression to match directory names. If no glob metacharacter is provided, the string will be compared as is to the current working directory. To invert the meaning of a pattern, prepend an exclamation mark: `!PATTERN`
 
+To recursivelly match a directory and all subirectories, use the double asterisk. For example: `/media/remotes/**` 
+
 `PATTERN` is followed by a comma separated list of commands:
 
 * `!CMD`: The exclamation mark allows you to run shell commands, custom binaries or scripts 
@@ -594,13 +596,15 @@ Heavily inspired by [vifm](https://vifm.info/vimdoc.shtml), the `autocommands` f
 A few example lines:
 
 ```sh
-autocmd /media/remotes/* lm=1,fc=0,lv=0,cs=cga
+autocmd /media/remotes/** lm=1,fc=0
 autocmd /usr/bin mf=100,pg=1
 autocmd /home/user hf=0,cs=amber-256,lv=1
 autocmd ~/Documents fc=0
 autocmd ~/Downloads mn=20,!~/.config/clifm/plugins/fzfnav.sh
 autocmd / lv=1,fc=0,cs=solarized,st=5
 ```
+
+The first line is the recommended configuration for directories containing remote file systems.
 
 As seen in the fifth line, plugins could be used here as well: in this case, we want to run `fzfnav` (to make use of the files preview capability) whenever we enter into the `Downloads` directory, usually containing videos, music, and images.
 
