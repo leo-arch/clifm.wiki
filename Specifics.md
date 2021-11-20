@@ -568,9 +568,15 @@ For more information about actions and plugins, see the [plugins](https://github
 
 ## Autocommands
 
-Heavily inspired by [vifm](https://vifm.info/vimdoc.shtml), the `autocommands` function allows the user a fine-grained control over _CliFM_ settings. It is mostly devised as a way to improve performance for remote file systems (usually slower than local ones) by allowing you to turn off some features (like the files counter) that might greatly affect performance under some circumstances (like remote connections). However, this function is not restricted to this use: use it for whatever purpose you find useful.
+Heavily inspired by [vifm](https://vifm.info/vimdoc.shtml), the `autocommands` function allows the user a fine-grained control over _CliFM_ settings.
 
- Add a line preceded by the `autocmd` keyword to the config file. The general syntax is: `autocmd PATTERN cmd,cmd,cmd`
+This function was mostly devised as a way to improve performance for remote file systems (usually slower than local ones) by allowing you to turn off some features (like the files counter) that might greatly affect performance under some circumstances (like remote connections). However, this function is not restricted to this use: use it for whatever purpose you find useful, for example, to display a kind welcome message for your documents folder, or some friendly reminder like "Do not touch!".
+
+ Add a line preceded by the `autocmd` keyword to the config file. The general syntax is:
+
+```sh
+autocmd PATTERN cmd,cmd,cmd
+```
 
 `PATTERN` is a glob expression to match directory names. If no glob metacharacter is provided, the string will be compared as is to the current working directory. To invert the meaning of a pattern, prepend an exclamation mark: `!PATTERN`
 
@@ -596,17 +602,26 @@ To recursivelly match a directory and all subirectories, use the double asterisk
 A few example lines:
 
 ```sh
+#1. Run in light mode and disable the files counter for the remotes folder
 autocmd /media/remotes/** lm=1,fc=0
+
+#2. Just a friendly reminder
+autcomd ~/important !echo "Important: keep your fingers outta here!" && read -r
+
+#3. This directory has thousands of files. Show only the first hundred and enable the pager
 autocmd /usr/bin mf=100,pg=1
-autocmd /home/user hf=0,cs=amber-256,lv=1
-autocmd ~/Documents fc=0
+
+#4. Lots of media files (with large file names). Trim file names to 20 chars max and run the files previewer
 autocmd ~/Downloads mn=20,!~/.config/clifm/plugins/fzfnav.sh
+
+#5. Mmm, just because I can. Be creative!
+autocmd /home/user hf=0,cs=amber-256,lv=1
 autocmd / lv=1,fc=0,cs=solarized,st=5
 ```
 
-The first line is the recommended configuration for directories containing remote file systems.
+The first example is the recommended configuration for directories containing remote file systems.
 
-As seen in the fifth line, plugins could be used here as well: in this case, we want to run `fzfnav` (to make use of the files preview capability) whenever we enter into the `Downloads` directory, usually containing videos, music, and images.
+As seen in the fifth example, plugins could be used here as well: in this case, we want to run `fzfnav` (to make use of the files preview capability) whenever we enter into the `Downloads` directory, usually containing videos, music, and images.
 
 **NOTE**: If you decide to use a plugin, bear in mind that it won't be able to communicate with _CliFM_, because `autocommands` always executes commands as external applications using the system shell.
 
