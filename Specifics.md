@@ -606,7 +606,7 @@ A few example lines:
 autocmd /media/remotes/** lm=1,fc=0
 
 #2. Just a friendly reminder
-autcomd ~/important !printf "Important: keep your fingers outta here!" && read -r
+autcomd ~/important !printf "Important: keep your fingers outta here!" && read -n1
 
 #3. This directory has thousands of files. Show only the first hundred and enable the pager
 autocmd /usr/bin mf=100,pg=1
