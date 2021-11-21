@@ -598,6 +598,7 @@ To recursivelly match a directory and all subirectories, use the double asterisk
 | `mn` | Max file name length | `mn=20` |
 | `pg` | Pager | `pg=0` |
 | `st` | Sort method | `st=5` |
+| `sr` | Reverse sort | `sr=1` |
 
 A few example lines:
 
