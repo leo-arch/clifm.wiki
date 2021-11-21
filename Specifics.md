@@ -299,6 +299,8 @@ To specify applications for non-graphical environments, negate `X` as follows:
 !X:E:EXT=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
 ```
 
+**NOTE**: In case of archives, the built-in `ad` command could be used as opening application. See [archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives).
+
 Examples:
 
 Match single extension:
