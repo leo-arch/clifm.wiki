@@ -273,70 +273,82 @@ Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration 
 
 When running for the first time, or whenever the MIME list file cannot be found, CliFM will copy the MIME definitions file from the **DATADIR** system directory (usually `/usr/share/clifm/mimelist.cfm`). This file follows a few simple syntax rules:
 
+### Syntax
+
 Each line in the MIME list file consists of:
 
-**a)** `X` or `!X`, to specify either a graphical or a non-graphical environment respectively.
+**a)** `X` or !X` to specify GUI and non-GUI environments respectivelly;
 
-**b)** A left value, containing either a file extension or a MIME type to be matched. Regular expressions are supported;
+**b)** `E` to instruct `Lira` to match a file extension instead of a MIME type;
 
-**c)** A right value, a list of semicolon separated commands (and optionally the commands parameters) to be associated to the corresponding left value. You can use the `%f` placeholder to specify the position of the file name to be executed in the command, for example: `mpv %f --terminal=no`. If the placeholder is not specified, the file name will be added to the end of the command.
+**c)** A left value, containing either a file extension or a MIME type to be matched. Regular expressions are supported;
 
-Note that the syntax departs here from the [FreeDesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html) in that `Lira` does not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
+**d)** A right value, a list of semicolon separated commands (and optionally the commands parameters) to be associated to the corresponding left value;
 
-```sh
-X:MIME=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
-```
-
-or, for file extensions:
+Note that the syntax departs here from the Freedesktop specification in that we do not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
 
 ```sh
-X:E:EXT=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
+[E][!]X:MIME=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
 ```
 
-To specify applications for non-graphical environments, negate `X` as follows:
+Use the **%f** placeholder to specify the position of the file name to be executed in the command, for example:
+```sh
+mpv %f --terminal=no
+```
+
+If the placeholder is not specified, the file name will be appended to command string.
+
+Running the opening application in the background:
+* For GUI applications:
+```sh
+APP %f &
+```
+
+* For terminal applications:
 
 ```sh
-!X:E:EXT=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
+xterm -e APP %f &
 ```
 
-**NOTE**: In case of archives, the built-in `ad` command could be used as opening application. See [archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives).
+Replace `xterm` by whatever terminal emulator you're using. The `-e` option might vary depending on the terminal emulator.
 
-Examples:
+**NOTE**: In case of archives, the built-in \fIad\fR command could be used as opening application.
 
-Match single extension:
+### Examples
 
+* Match single extension:
 ```sh
-X:E:^txt$:leafpad;mousepad;kate;gedit
-!X:E:^txt$:nano;vim;vi;emacs
+E:^txt$:leafpad;mousepad;kate;gedit
+!E:^txt$:nano;vim;vi;emacs
 ```
 
-Note the `E` character: it indicates that this rule is intended to match a file extension and not a MIME type, just as `X` means that this rule applies to graphical environments, and `!X` that it applies to non-graphical environments only.
+Note the `E` character: it indicates that this rule is intended to match a file extension and not a MIME type, just as `X` means that this rule is aimed to graphical environments, and `!X` that the rule is aimed to non-graphical environments.
 
-Match multiple extensions:
-
+* Match multiple extensions:
 ```sh
 X:E:^(sh|c|py|pl)$:geany;leafpad;nano
 ```
 
-Match single mimetype:
-
+* Match single mimetype:
 ```sh
 X:^audio/mp3$=mpv %f --terminal=no;ffplay -nodisp -autoexit;mpv;mplayer
 ```
 
-Match multiple mimetypes:
-
+* Match mutiple mimetypes:
 ```sh
-X:^audio/.*=mpv %f --terminal=no;mplayer;mplayer2;vlc;gmplayer;smplayer;totem
+X:^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem
 ```
 
-In case of MIME types, you can also write the entire expression without relying on any regular expression. For example:
-
+* In case of MIME types, you can also write the entire expression without relying on any regular expression. For example:
 ```sh
-X:text/plain=nano
+!X:text/plain=nano
 ```
 
 `Lira` will check the file line by line, and if a matching line is found, and if at least one of the specified applications exists, this application will be used to open the corresponding associated file. Else, the next line will be checked. In other words, the precedence order is top to bottom (for lines) and left to right (for applications).
+
+**NOTE**: In case of directories (whose MIME type is `inode/directory`), the entry will be used only for the [open-with command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application).
+
+For more information take a look at the [mimelist file](https://github.com/leo-arch/clifm/wiki/Specifics#mimelist-file) itself. Access this file by pressing <kbd>F6</kbd> or entering `mm edit`.
 
 ---
 
