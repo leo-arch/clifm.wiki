@@ -301,13 +301,13 @@ If the placeholder is not specified, the file name will be appended to command s
 Running the opening application in the background:
 * For GUI applications:
 ```sh
-APP %f &
+APP %f &>/dev/null &
 ```
 
 * For terminal applications:
 
 ```sh
-xterm -e APP %f &
+xterm -e APP %f &>/dev/null &
 ```
 
 Replace `xterm` by whatever terminal emulator you're using. The `-e` option might vary depending on the terminal emulator.
