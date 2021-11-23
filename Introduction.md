@@ -415,10 +415,10 @@ For more information about each of these commands click on the link provided by 
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt-s</kbd> | [Here](#sb-selbox) |
 | | `splash` | | Show the splash screen | `splash` | [Here](#splash) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort-method-rev) |
-| `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del, rm]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-del-rm) |
+| `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-del-rm) |
 | `te` | | _FILE(s)_ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
 | | `tips` | |  Print the list of CliFM tips | `tips` | [Here](#tips) |
-| `u` | `undel`, `untrash` | _[*, a, all]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all) |
+| `u` | `undel`, `untrash` | _[*, a, all] [FILE]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all) |
 | `uc` | `unicode` | _[on, off, status]_ | Toggle unicode on/off | `uc off` | [Here](#uc-unicode-on-off-status) |
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
 | `v`, `vv` | `paste` | _sel [DESTINY]_ | Copy or paste (selected) files into _DESTINY_ (current directory if _DESTINY_ is omitted) | `v sel` - <kbd>Ctrl-Atl-v</kbd> | [Here](#v-vv-paste-sel-destiny) |
@@ -514,7 +514,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [t, tr, trash](#t-tr-trash-elnfile--n-ls-list-clear-del-rm)
 * [te](#te-files)
 * [tips](#tips)
-* [u, undel, untrash](#u-undel-untrash--a-all)
+* [u, undel, untrash](#u-undel-untrash--a-all-file)
 * [uc, unicode](#uc-unicode-on-off-status)
 * [unpin](#unpin)
 * [v, vv, paste](#v-vv-paste-sel-destiny)
@@ -1238,9 +1238,9 @@ Print the list of CliFM tips
 
 ---
 
-#### **u, undel, untrash** _[*, a, all]_
+#### **u, undel, untrash** _[*, a, all] [FILE(s)]_
 
-Print a list of currently trashed files allowing you to choose one or more of these files to be undeleted, that is to say, restored to their original location. You can also undelete all trashed files at once using the `*`, `a` or `all` option.
+If file names are passed as parameters (usually via TAB completion), undelete these files, that is to say, restore them to their original location. Otherwise, this function prints a list of currently trashed files allowing the user to choose one or more of these files to be undeleted. You can also undelete all trashed files at once using the `*`, `a` or `all` option.
 
 ---
 
