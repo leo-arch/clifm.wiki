@@ -418,7 +418,7 @@ For more information about each of these commands click on the link provided by 
 | `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-del-rm) |
 | `te` | | _FILE(s)_ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
 | | `tips` | |  Print the list of CliFM tips | `tips` | [Here](#tips) |
-| `u` | `undel`, `untrash` | _[*, a, all] [FILE]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all) |
+| `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all-files) |
 | `uc` | `unicode` | _[on, off, status]_ | Toggle unicode on/off | `uc off` | [Here](#uc-unicode-on-off-status) |
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
 | `v`, `vv` | `paste` | _sel [DESTINY]_ | Copy or paste (selected) files into _DESTINY_ (current directory if _DESTINY_ is omitted) | `v sel` - <kbd>Ctrl-Atl-v</kbd> | [Here](#v-vv-paste-sel-destiny) |
