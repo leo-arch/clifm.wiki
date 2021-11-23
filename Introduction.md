@@ -514,7 +514,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [t, tr, trash](#t-tr-trash-elnfile--n-ls-list-clear-del-rm)
 * [te](#te-files)
 * [tips](#tips)
-* [u, undel, untrash](#u-undel-untrash--a-all-file)
+* [u, undel, untrash](#u-undel-untrash--a-all-files)
 * [uc, unicode](#uc-unicode-on-off-status)
 * [unpin](#unpin)
 * [v, vv, paste](#v-vv-paste-sel-destiny)
