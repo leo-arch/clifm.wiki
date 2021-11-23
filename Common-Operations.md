@@ -4,6 +4,7 @@
 * [ELN's](#elns)
 * [Navigation](#navigation)
 * [Basic file operations](#file-operations)
+* [Trashing files](#trashing-files)
 * [Selection](#selection)
 * [Search](#searching)
 * [Bookmarks](#bookmarks)
@@ -130,7 +131,7 @@ By default, and unlike the **ls**(1) shell command, CliFM lists files automatica
 | List trashed files | `t` | |
 | Restore (undelete) trashed files | `u` |  <kbd>Ctrl-Alt-u</kbd> |
 | Empty the trash can | `t clear` | |
-| Remove `FILE` from trash | `t rm` / `t del` | |
+| Remove `FILE` from trash | `t del` | |
 | Archive/compress `FILE`(s) | `ac FILE(s)` | |
 | Dearchive/decompress `FILE` | `ad FILE` | |
 | Bulk rename `FILE`(s) | `br FILE(s)` | |
@@ -164,14 +165,14 @@ Only two commands are involved: [t (standing for `trash`)](https://github.com/le
 | --- | --- |
 | Trash `FILE`(s)<sup>1</sup> | `t FILE(s)`. Ex: `t 1 file2 *.txt sel` |
 | List trashed files | `t` |
-| Permanently remove some trashed files<sup>2</sup> | `t rm` | 
+| Permanently remove some trashed files<sup>2</sup> | `t del` | 
 | Restore (undelete) all trashed files | <kbd>Ctrl-Alt-u</kbd> |
 | Restore (undelete) some trashed files<sup>3</sup> | `u`
 | Empty the trash can | `t clear` |
 
 **<sup>1<sup>** Trashed files are stored in `${XDG_DATA_HOME:-$HOME/.local/share}/Trash` \
-**<sup>2<sup>** The user will be presented with a screen to chose files to be removed from the trash can. \
-**<sup>3<sup>** The user will be presented with a screen to chose files to be restored to their original location.
+**<sup>2<sup>** The user will be presented with a screen to chose files to be removed from the trash can. TAB completion is also available \
+**<sup>3<sup>** The user will be presented with a screen to chose files to be restored to their original location. TAB completion is also available
 
 **NOTE**: In order to prevent accidental deletions, the remove command ([r](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r)) could be instructed to always trash files instead of simply remove them. To achieve this use the `--trash-as-rm` command line option or the `TrashAsRm` option in the configuration file.
 
