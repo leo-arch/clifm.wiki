@@ -415,7 +415,7 @@ For more information about each of these commands click on the link provided by 
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt-s</kbd> | [Here](#sb-selbox) |
 | | `splash` | | Show the splash screen | `splash` | [Here](#splash) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort-method-rev) |
-| `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-del-rm) |
+| `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-del-rm) |
 | `te` | | _FILE(s)_ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
 | | `tips` | |  Print the list of CliFM tips | `tips` | [Here](#tips) |
 | `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all-files) |
@@ -695,7 +695,7 @@ If you want to add or remove a bookmark directly from the command line, use the 
 
 A handy use for the bookmarks function, provided the expand-bookmarks option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion (and auto-suggestions).
 
----
+---https://github.com/leo-arch/clifm/wiki/Introduction#u-undel-untrash--a-all-files
 
 #### **br, bulk** _ELN/FILE ... n_
 
@@ -1216,9 +1216,9 @@ By default, files are sorted from less to more (ex: from 'a' to 'z' if using the
 
 ---
 
-#### **t, tr, trash** _[ELN/FILE ... n] [ls, list] [clear] [del, rm]_
+#### **t, tr, trash** _[ELN/FILE ... n] [ls, list] [clear] [del [FILE(s)]]_
 
-With no argument (or by passing the `ls` option), it prints a list of currently trashed files. The `clear` option removes all files from the trash can, while the `del` option lists trashed files allowing you to remove one or more of them. To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/_edit#u-undel-untrash--a-all).
+With no argument (or by passing the `ls` option), it prints a list of currently trashed files. The `clear` option removes all files from the trash can, while the `del` option lists trashed files allowing you to remove one or more of them (for the `del` parameter TAB completion is avaiable to list currently trashed files). To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/_edit#u-undel-untrash--a-all).
 
 The trash directory is `$XDG_DATA_HOME/Trash`, usually `~/.local/share/Trash`. Since this trash system follows the Freedesktop specification, it is able to handle files trashed by different Trash implementations.
 
