@@ -30,7 +30,7 @@ The following variables are read at initialization time:
 | `CLIFM_FILTER` | Define a [files filter](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters). If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
 | `CLIFM_SUDO_CMD` | Define the authentication program to use (mostly used to mount an archive or by the `prepend-sudo` function, by default binded to <kbd>Alt-v</kbd>). If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD) |
 
-Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Advanced#stealth-mode), CliFM sets the following environment variables:
+Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Advanced#stealth-mode), _CliFM_ sets the following environment variables:
 
 | Variable name | Description |
 | --- | --- |
@@ -56,7 +56,7 @@ If `PromptStyle` is set to `custom` (see the [configuration file](https://github
 ```sh
 echo "/tmp" > "$CLIFM_BUS"
 ```
-tells CliFM to change the current directory to `/tmp`
+tells _CliFM_ to change the current directory to `/tmp`
 
 
 ```sh
@@ -399,7 +399,7 @@ By default, path completion via the <kbd>TAB</kbd> key is performed ignoring cas
 
 ### The _sel_ keyword
 
-CliFM will automatically expand the `sel` keyword: `sel` indeed amounts to `file1 file2 file3 ...`. In this way, you can use the `sel` keyword with any command.
+_CliFM_ will automatically expand the `sel` keyword: `sel` indeed amounts to `file1 file2 file3 ...`. In this way, you can use the `sel` keyword with any command.
 
 TAB completion is available for this keyword. Just type `sel` and, without appending a space char, press <kbd>TAB</kbd>: selected files will be listed. Choose one to operate on one specific selected file. If you want to operate rather on _all_ selected files, just use the `sel` keyword, without TAB completing it.
 
@@ -419,7 +419,7 @@ For example: `diff 1 118` will only expand `1`, but not `118`, if there is no EL
 
 In the same way, the range `1-118` will only be expanded provided there are 118 or more entries listed on the screen.
 
-If this feature somehow conflicts with the command you want to run, say, `chmod 644 ...`, because the current amount of files is equal or larger than 644 (in which case CliFM will expand that number), then you can simply run the command as external: `;chmod 644...`
+If this feature somehow conflicts with the command you want to run, say, `chmod 644 ...`, because the current amount of files is equal or larger than 644 (in which case _CliFM_ will expand that number), then you can simply run the command as external: `;chmod 644...`
 
 Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELN's `2`, and `23` to `31`, into the current working directory.
 
@@ -441,7 +441,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 
 |  | Description | When |
 | --- | --- | --- |
-| 1 | CliFM commands and parameters (including the `sel` keyword)<sup>3</sup> | First word for commands and second or more for parameters |
+| 1 | _CliFM_ commands and parameters (including the `sel` keyword)<sup>3</sup> | First word for commands and second or more for parameters |
 | 2 | Entries in the commands history list (already used commands) | First word |
 | 3 | File names in the current working directory | Always<sup>1</sup> |
 | 4 | Directories in the jump database | Always<sup>1</sup> |
@@ -456,7 +456,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 
 <sup>2</sup> The shell name is taken from `/bin/sh`. The following shells are supported: bash, dash, fish, ksh, tcsh, and zsh.
 
-<sup>3</sup> Command names are checked in the following order: CliFM internal commands, command names in `PATH`, shell builtins.
+<sup>3</sup> Command names are checked in the following order: _CliFM_ internal commands, command names in `PATH`, shell builtins.
 
 Bear in mind that suggestions for ELN's, aliases and bookmarks names, and the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
 
@@ -494,7 +494,7 @@ The color of the suggested string could be customized in the [color schemes file
 | `sf` | Bookmarks, file and directory names suggestions (_3-5, and 8-9 above_) | `02;04;36` (dimmed underlined cyan)_<sup>1</sup>_ |
 | `sh` | Command history suggestions (_2 above_) | `02;35` (dimmed magenta) |
 | `sp` | Suggestions pointer: Greater-than sign (`>`) used when suggesting ELN's, bookmarks and aliases names | `02;31` (dimmed red) |
-| `sx` | Suggestions for CliFM internal commands and parameters (_1 above_) | `02;32` (dimmed green) |
+| `sx` | Suggestions for _CliFM_ internal commands and parameters (_1 above_) | `02;32` (dimmed green) |
 
 _<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest file names using the corresponding file type color instead of the generic one defined by the `sf` code. This applies to checks 3-5 and 8-9 above.
 
@@ -527,7 +527,7 @@ kern.vty="sc"
 ```
 You might need to reboot the computer for changes to take effect.
 
-Now, set `CLIFM_FREEBSD_CONSOLE_SC` environment variable to `1` and run CliFM:
+Now, set `CLIFM_FREEBSD_CONSOLE_SC` environment variable to `1` and run _CliFM_:
 
 ```sh
 export CLIFM_FREEBSD_CONSOLE_SC=1 && clifm
@@ -598,7 +598,7 @@ To recursivelly match a directory and all subirectories, use the double asterisk
 `PATTERN` is followed by a comma separated list of commands:
 
 * `!CMD`: The exclamation mark allows you to run shell commands, custom binaries or scripts 
-* The following codes are used to control CliFM's files list:
+* The following codes are used to control _CliFM_'s files list:
 
 | Code | Description | Example |
 | --- | --- | -- |
@@ -647,7 +647,7 @@ As seen in the fifth example, plugins could be used here as well: in this case, 
 
 Note: The above image shows _CliFM_ running in the second workspace (`[2]`)
 
-CliFM supports up to eight workspaces (also known as `tabs`). Each workspace has its own persistent path (or current directory), though everything else, like profile, settings, and selected files, is shared among workspaces. Workspaces allows the user to easily switch between the most used directories: do one thing in a workspace and then switch to a second or third one to continue working.
+_CliFM_ supports up to eight workspaces (also known as `tabs`). Each workspace has its own persistent path (or current directory), though everything else, like profile, settings, and selected files, is shared among workspaces. Workspaces allows the user to easily switch between the most used directories: do one thing in a workspace and then switch to a second or third one to continue working.
 
 To switch between workspaces you can use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws-num---) or press <kbd>Alt-[1-4]</kbd>. For example, to switch to workspace 3:
 
@@ -667,7 +667,7 @@ clifm -w4 /etc
 
 By default, the prompt shows the current workspace number enclosed in square brackets, as shown in [interface description image](https://github.com/leo-arch/clifm/wiki/Introduction#interface).
 
-Each workspace path is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/.last`, so that workspaces paths are persistent across CliFM runs.
+Each workspace path is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/.last`, so that workspaces paths are persistent across _CliFM_ runs.
 
 When switching to a new, empty workspace, the current working directory is used as the new workspace path.
 
@@ -675,7 +675,7 @@ When switching to a new, empty workspace, the current working directory is used 
 
 ## Profiles
 
-A profile is an independent and isolated set of settings for CliFM. Though by default all new profiles are created with the default settings, each profile may have its own color color scheme (useful to clearly distinguish among profiles), its own command and directory history, files and interface settings, and so on.
+A profile is an independent and isolated set of settings for _CliFM_. Though by default all new profiles are created with the default settings, each profile may have its own color color scheme (useful to clearly distinguish among profiles), its own command and directory history, files and interface settings, and so on.
 
 There is no limit for the number of existent profiles.
 
@@ -683,7 +683,7 @@ Profile data is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE`.
 
 ### Creating profiles
 
-To create a new profile you can start CliFM with the `-P`, `--profile` option, specifying the profile name (for instance: `clifm -P new_profile`), or using the `pf` command as follows:
+To create a new profile you can start _CliFM_ with the `-P`, `--profile` option, specifying the profile name (for instance: `clifm -P new_profile`), or using the `pf` command as follows:
 
 ```
 pf add new_profile
@@ -691,7 +691,7 @@ pf add new_profile
 
 ### Switching profiles
 
-To switch between profiles while running CliFM, issue this command:
+To switch between profiles while running _CliFM_, issue this command:
 
 ```
 pf set my_profile
@@ -711,12 +711,12 @@ pf del my_profile
 
 ## Light mode
 
-In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**_<sup>1</sup>_ was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, CliFM in light mode list files **40% faster**._<sup>2</sup>_
+In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**_<sup>1</sup>_ was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, _CliFM_ in light mode list files **40% faster**._<sup>2</sup>_
 \
 \
 **Note**: When running in light mode, however, only basic file classification is performed, namely, that provided by the `d_type` field of a `dirent` struct (see [readdir(3)](https://linux.die.net/man/3/readdir)), so that we cannot know in advance if a file is readable by the current user, if it is executable, if it has capabilities, if it is SUID, SGID, if a symlink is broken, and so on. The file extension check is ignored as well, so that the color per extension feature is disabled.
 
-**Note 2**: Bear in mind, however, that in case of `d_type` returning a value of `DT_UNKNOWN`, CliFM will fall back to **stat**(3) to get basic file classification: we might be facing a file system not returning the `d_type` value (in which case `DT_UNKNOWN` is returned for all file types), for example, loop devices.
+**Note 2**: Bear in mind, however, that in case of `d_type` returning a value of `DT_UNKNOWN`, _CliFM_ will fall back to **stat**(3) to get basic file classification: we might be facing a file system not returning the `d_type` value (in which case `DT_UNKNOWN` is returned for all file types), for example, loop devices.
 
 <sup>1</sup> Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file or the [`lm` command](https://github.com/leo-arch/clifm/wiki/Introduction#lm-on-off).
 
@@ -724,12 +724,12 @@ In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man
 
 ## Stealth mode
 
-CliFM's commitment to privacy and anonymity is reflected not only in the complete lack of spying and anti-privacy features in the source code (no data collection at all), but also via the so called `Stealth mode`. When running in stealth mode indeed no file read, just as no file is written to the filesystem: CliFM run's entirely in memory, so that no trace of your presence is left on the host system (besides whatever remains in memory itself).
+_CliFM_'s commitment to privacy and anonymity is reflected not only in the complete lack of spying and anti-privacy features in the source code (no data collection at all), but also via the so called `Stealth mode`. When running in stealth mode indeed no file read, just as no file is written to the filesystem: _CliFM_ runs entirely in memory, so that no trace of your presence is left on the host system (besides whatever remains in memory itself).
 
 Because no file is read, options and settings are set to the default values. However, this does not mean that customization isn't possible in stealth mode. In fact, [command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and several [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) have been implemented to make this possible.
 
 There is however one drawback: Since no file is read, all those features depending on files will not be available in stealth mode. Among these features we find: _permanent_ directory history and files selection, just as bookmarks, the jump database, trashing, logging, etc. 
 
-To start CliFM in stealth mode use the `-S`, `--stealth-mode` command line option.
+To start _CliFM_ in stealth mode use the `-S`, `--stealth-mode` command line option.
 
 An uppercase `s` (by default bold blue) at the left of the prompt indicates that you are running in stealth mode.
