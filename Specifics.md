@@ -1,4 +1,4 @@
-# CliFM Specifics
+# _CliFM_ Specifics
 
 ## Table of contents
 * [Environment](#environment)
@@ -34,10 +34,10 @@ Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Adv
 
 | Variable name | Description |
 | --- | --- |
-| `CLIFM` | This variable is set to `1` to let other programs know they were spawned by CliFM
-| `CLIFM_PROFILE` | This variable is set to the current profile of CliFM (if using two or more instances of CliFM under different profiles, the last one will be used). Specially useful to develop CliFM [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) on a per profile basis |
+| `CLIFM` | This variable is set to `1` to let other programs know they were spawned by _CliFM_
+| `CLIFM_PROFILE` | This variable is set to the current profile of _CliFM_ (if using two or more instances of _CliFM_ under different profiles, the last one will be used). Specially useful to develop _CliFM_ [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) on a per profile basis |
 | `CLIFM_SELFILE` | The path to the current selection file |
-| `CLIFM_BUS` | This variable contains the path of a pipe by means of which plugins can talk to CliFM. Just write to the pipe and CliFM will hear and handle the message immediately after the plugin's execution. If the message is a path, CliFM will run the open function, changing the current directory to the new path, if a directory, or opening it with the resource opener, if a file. Otherwise, if the message is not a path, it will be taken and executed as a command. |
+| `CLIFM_BUS` | This variable contains the path of a pipe by means of which plugins can talk to _CliFM_. Just write to the pipe and _CliFM_ will hear and handle the message immediately after the plugin's execution. If the message is a path, _CliFM_ will run the open function, changing the current directory to the new path, if a directory, or opening it with the resource opener, if a file. Otherwise, if the message is not a path, it will be taken and executed as a command. |
 
 If `PromptStyle` is set to `custom` (see the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) and its [description](https://github.com/leo-arch/clifm/wiki/Specifics/_edit#configuration-file)), the following environment variables are set to the corresponding value, allowing the prompt string itself to handle this information:
 
@@ -62,7 +62,7 @@ tells CliFM to change the current directory to `/tmp`
 ```sh
 echo "s *.png" > "$CLIFM_BUS"
 ```
-makes CliFM select all files in the current directory ending with ".png"
+instructs _CliFM_ to select all files in the current directory ending with ".png"
 
 The pipe (`CLIFM_BUS`) is deleted immediately after the execution of its content and recreated before running any other plugin.
 
@@ -74,7 +74,7 @@ The pipe (`CLIFM_BUS`) is deleted immediately after the execution of its content
 
 #### CONFIGURATION FILE
 
-The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`), and if not found, it will be created anew with default values. In this file you can permanently set up CliFM options, add [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) and some [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just recall that in order to use prompt commands you must allow the use of external commands. See the [`-x` command line option](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and the [`ext` command](https://github.com/leo-arch/clifm/wiki/Introduction#ext-on-off-status).
+The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`), and if not found, it will be created anew with default values. In this file you can permanently set up _CliFM_ options, add [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) and some [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just recall that in order to use prompt commands you must allow the use of external commands. See the [`-x` command line option](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and the [`ext` command](https://github.com/leo-arch/clifm/wiki/Introduction#ext-on-off-status).
 
 The following is the list of options you'll find in the configuration file:
 
@@ -98,7 +98,7 @@ The following is the list of options you'll find in the configuration file:
 | `DirhistMap` | _false_ | If set to _true_, print a map of the current position in the directory history list, showing previous, current, and next entries |
 | `DiskUsage` | _false_ | Print the disk usage of the file system the current directory belongs to |
 | `ELNPad` | _2_ | Choose whether to add padding to ELN's or not. Possible values: `0`=none, `1`=zeroes, `2`=spaces on the left, and `3`=spaces on the right |
-| `ExternalCommands` | _true_ | Should CliFM be allowed to run external, shell commands? |
+| `ExternalCommands` | _true_ | Should _CliFM_ be allowed to run external, shell commands? |
 | `FilesCounter` | _true_ | The amount of files contained by a directory is informed next to the directory name (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). However, this feature might slow things down when, for example, listing files on a remote server. The files counter can be disabled here, via the `--no-files-counter` option, or using the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status) while in the program itself |
 | `Filter` | No filter | Use a regular expression to [filter file names](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files. Do not quote the regular expression |
 | `FzfTabOptions` | `--pointer='>' --color='dark,gutter:-1,prompt:6,fg+:-1,pointer:2,hl:5,hl+:5' --bind tab:accept,right:accept,left:abort --info=inline --layout=reverse-list --ansi` | If `TabCompletionMode` is set to `fzf`, customize `fzf` using these values. This is specially useful to deal with different versions of `fzf` |
@@ -118,25 +118,25 @@ The following is the list of options you'll find in the configuration file:
 | `MaxPath` | _40_ | `MaxPath` is only used for the `/p` option of the prompt: the current working directory will be abbreviated to its basename (everything after last slash) whenever the current path is longer than `MaxPath` | 
 | `MinFilenameTrim` | _20_ | Minimum length at which a file name can be trimmed in long view mode (including ELN length and spaces) |
 | `MinJumpRank` | _10_ | When a directory rank in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) falls below `MinJumpRank`, it will be forgotten (exception made of directories in workspaces, bookmarked and pinned directories) |
-| `Opener` | | Choose the resource opener to open files with their default associated application. If not set, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CliFM's built-in opener, is used |
+| `Opener` | | Choose the resource opener to open files with their default associated application. If not set, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), _CliFM_'s built-in opener, is used |
 | `Pager` | _false_ | Enable `Mas`, the files list pager |
 | `PrintSelfiles` | _false_ | If set to _true_, always print the list of selected files. Since this list could become quite extensive, you can limit the number of printed entries using the `MaxPrintSelfiles` option (`-1 = no limit`, `0 = auto` (never print more than half terminal height), or any custom value) |
 | `Prompt` | `"\[\e[0;37m\][\[\e[0;36m\]\S\[\e[0;37m\]]\l \A \u:\H \[\e[00;36m\]\w\n\[\e[0;37m\]\z\[\e[0;34m\] \$\[\e[0m\] "` | For details see the [prompt section](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) |
-| `PromptStyle` | _default_ | If set to `default`, CliFM state information such as selected and trashed files, system messages, user ID, and stealth mode, are automatically printed to the left of the prompt. If set to `custom`, by contrast, this information is stored in [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) to let the prompt string itself handle it. Setting this option to `custom` is mostly useful to build highly customized prompts |
-| `RestoreLastPath` | _false_ | If set to _true_, start CliFM in the last visited directory (and in the last used workspace). This option overrides `StartingPath` |
+| `PromptStyle` | _default_ | If set to `default`, _CliFM_ state information such as selected and trashed files, system messages, user ID, and stealth mode, are automatically printed to the left of the prompt. If set to `custom`, by contrast, this information is stored in [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) to let the prompt string itself handle it. Setting this option to `custom` is mostly useful to build highly customized prompts |
+| `RestoreLastPath` | _false_ | If set to _true_, start _CliFM_ in the last visited directory (and in the last used workspace). This option overrides `StartingPath` |
 | `RlEditMode` | _1_ | Set readline editing mode: `0` for `vi` and `1` for `emacs` |
 | `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
 | `ShowHiddenFiles` | _false_ | |
 | `Sort` | _1_ | Choose [sorting method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev). Only numbers are allowed |
-| `SortReverse` | _false_ | By default, CliFM sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)) | 
-| `SplashScreen` | _false_ | Print CliFM's logo screen at startup |
-| `StartingPath` | Current working directory | Specify CliFM's starting path. This option is overridden by `RestoreLastPath` |
+| `SortReverse` | _false_ | By default, _CliFM_ sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)) | 
+| `SplashScreen` | _false_ | Print _CliFM_'s logo screen at startup |
+| `StartingPath` | Current working directory | Specify _CliFM_'s starting path. This option is overridden by `RestoreLastPath` |
 | `Suggestions` | _false_ | Enable auto-suggestions |
 | `SuggestFiletypeColor` | _false_ | It set to true, suggest file names using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SuggestionStrategy` | _ehfjbac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SyntaxHighlighting` | _false_ | Enable/disable [syntax highlighting](#syntax-highlighting) | 
 | `TabCompletionMode` | _standard_ | The method used to display possible completions. Available options: `standard` and `fzf`. Consult the [TAB completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
-| `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new CliFM instance (with the [`x` command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x-dir)), this option specifies the command to be used to launch a terminal emulator to run CliFM on it |
+| `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new _CliFM_ instance (with the [`x` command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x-dir)), this option specifies the command to be used to launch a terminal emulator to run _CliFM_ on it |
 | `Tips` | _true_ | Print a usage tip at startup |
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions |
 | `Unicode` | _true_ | Whether to be Unicode aware or not. If using a 100% ASCII setup (e.g. English), you can turn this off |
@@ -173,7 +173,7 @@ These temporary variables, unlike those defined in the profile file, will be rem
 
 #### KEYBINDINGS FILE
 
-The keybindings file is `$XDG_CONFIG_HOME/clifm/keybindings.cfm`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`), and if not found, it will be created anew with default values. This file is used to specify the keyboard shortcuts used for some ClifM's functions. The format for each keybinding is always `keyseq:function`, where `keyseq` is an escape sequence in GNU emacs style. A more detailed explanation can be found in the keybindings file itself.
+The keybindings file is `$XDG_CONFIG_HOME/clifm/keybindings.cfm`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`), and if not found, it will be created anew with default values. This file is used to specify the keyboard shortcuts used for some _ClifM_'s functions. The format for each keybinding is always `keyseq:function`, where `keyseq` is an escape sequence in GNU emacs style. A more detailed explanation can be found in the keybindings file itself.
 
 #### PLUGINS DIRECTORY
 
@@ -269,15 +269,15 @@ Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration 
 
 ## Resource opener
 
-`Lira` is CliFM's built-in resource opener, and is controlled via the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the MIME list file (see the [files section](https://github.com/leo-arch/clifm/wiki/Specifics#files)).
+`Lira` is _CliFM_'s built-in resource opener, and is controlled via the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the MIME list file (see the [files section](https://github.com/leo-arch/clifm/wiki/Specifics#files)).
 
-When running for the first time, or whenever the MIME list file cannot be found, CliFM will copy the MIME definitions file from the **DATADIR** system directory (usually `/usr/share/clifm/mimelist.cfm`). This file follows a few simple syntax rules:
+When running for the first time, or whenever the MIME list file cannot be found, _CliFM_ will copy the MIME definitions file from the **DATADIR** system directory (usually `/usr/share/clifm/mimelist.cfm`). This file follows a few simple syntax rules:
 
 ### Syntax
 
 Each line in the MIME list file consists of:
 
-**a)** `X` or !X` to specify GUI and non-GUI environments respectivelly;
+**a)** `X` or `!X` to specify GUI and non-GUI environments respectively;
 
 **b)** `E` to instruct `Lira` to match a file extension instead of a MIME type;
 
@@ -285,7 +285,7 @@ Each line in the MIME list file consists of:
 
 **d)** A right value, a list of semicolon separated commands (and optionally the commands parameters) to be associated to the corresponding left value;
 
-Note that the syntax departs here from the Freedesktop specification in that we do not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
+Note that the syntax departs here from the _Freedesktop_ specification in that we do not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
 
 ```sh
 [E][!]X:MIME=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
@@ -395,7 +395,7 @@ TAB completion is available for the following commands/cases:
 
 _CliFM_ uses a Bash-style quoting system, so that this file name: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
 
-By default, path completion via the <kbd>TAB</kbd> key is performed ignoring case. To change this behavior, set `CaseSensPathComp` to `true` in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or run CliFM using the `--case-sens-path-comp` command line option.
+By default, path completion via the <kbd>TAB</kbd> key is performed ignoring case. To change this behavior, set `CaseSensPathComp` to `true` in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or run _CliFM_ using the `--case-sens-path-comp` command line option.
 
 ### The _sel_ keyword
 
