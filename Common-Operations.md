@@ -5,8 +5,8 @@
 * [Navigation](#navigation)
 * [Basic file operations](#file-operations)
 * [Trashing files](#trashing-files)
-* [Selection](#selection)
-* [Search](#searching)
+* [Files selection](#selection)
+* [Searching files](#searching)
 * [Bookmarks](#bookmarks)
 * [File details](#file-details)
 * [Basic usage examples](#basic-usage-examples)
@@ -61,7 +61,7 @@ Since ranges, just as ELN's, could be a bit tricky, TAB completion is available 
 ---
 
 ### Completions and suggestions
-For both file names and ELN's **TAB completion** is available. The procedure is as straightforward as well known:
+For file names and ELN's, and ELN ranges **TAB completion** is available. The procedure is as straightforward as well known:
 
 `5` -> <kbd>TAB</kbd> -> `Documents`
 
@@ -233,7 +233,13 @@ or, to select all directories in `/etc`, except those ending with ".d":
 s !*.d -d :/etc
 ```
 
-Glob and regular expressions could be used together. For example: `s ^[r|R].*d$ /etc/*.conf` will select all files starting with either 'r' or 'R' and ending with 'd' in the current working directory, plus all `.conf` files in the `/etc` directory. However, this use is discouraged if both patterns refer to the same directory, since the second one will probably override the result of the first one.
+Glob and regular expressions could be used together. For example:
+
+```sh
+s ^[r|R].*d$ /etc/*.conf
+```
+
+will select all files starting with either 'r' or 'R' and ending with 'd' in the current working directory, plus all `.conf` files in the `/etc` directory. However, this use is discouraged if both patterns refer to the same directory, since the second one will probably override the result of the first one.
 
 It is important to note that glob expressions are evaluated before regular expressions, in such a way that any pattern that could be understood by both kinds of pattern matching mechanisms will be evaluated first according to the former, that is, as a glob expression. For example, `.*`, as regular expression, should match all files. However, since glob expressions are evaluated first, it will only match hidden files. To select all files using a glob expression, try `.* *`, or, with a regular expression: `^` or `(.*?)`. The keyboard shortcut <kbd>Alt-a</kbd> is also available to perform the same operation.
 
