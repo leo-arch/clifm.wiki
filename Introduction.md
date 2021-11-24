@@ -415,7 +415,7 @@ For more information about each of these commands click on the link provided by 
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt-s</kbd> | [Here](#sb-selbox) |
 | | `splash` | | Show the splash screen | `splash` | [Here](#splash) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort-method-rev) |
-| `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-del-rm) |
+| `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-del-files) |
 | `te` | | _FILE(s)_ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
 | | `tips` | |  Print the list of CliFM tips | `tips` | [Here](#tips) |
 | `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all-files) |
@@ -511,7 +511,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [sb, selbox](#sb-selbox)
 * [splash](#splash)
 * [st, sort](#st-sort-method-rev)
-* [t, tr, trash](#t-tr-trash-elnfile--n-ls-list-clear-del-rm)
+* [t, tr, trash](#t-tr-trash-elnfile--n-ls-list-clear-del-files)
 * [te](#te-files)
 * [tips](#tips)
 * [u, undel, untrash](#u-undel-untrash--a-all-files)
