@@ -108,7 +108,7 @@ The following is the list of options you'll find in the configuration file:
 | `ListingMode` | _0_ | How should files be listed. This option accepts two values: `0` (vertically - `ls(1)`-like), and `1` (horizontally) |
 | `LongViewMode` | _false_ | List files properties next to file names instead of just file names |
 | `LogCmds` | _false_ | Keep a record of both external commands and internal commands able to modify the files system (e.g. `r`, `c`, `m`, and so on) |
-| `MaxFilenameLen` | _unset_ | Maximum file name length for listed files. File names larger than `MaxFilenameLen` will be trimmed at `MaxFilenameLen` using a tilde. If unset, no file name is trimmed |
+| `MaxFilenameLen` | _unset_ | Maximum file name length for listed files. File names larger than `MaxFilenameLen` will be trimmed at `MaxFilenameLen` using a tilde. If unset, no file name is trimmed. If running in long mode this setting is overriden by `MinFilenameTrim` |
 | `MaxDirhist` | _100_ | Maximum amount of visited directories to remember |
 | `MaxHistory` | _1000_ | Maximum amount of commands to remember |
 | `MaxLog` | _500_ | Maximum amount of logs to keep |
@@ -116,7 +116,7 @@ The following is the list of options you'll find in the configuration file:
 | `mvCmd` | _0_ | Set the default command to move files. Available options are: `0 = mv`, and `1 = advmv`. 1 adds a progress bar to `mv` |
 | `MaxJumpTotalRank` | _100000_ | When the sum of all ranks in the jump database reaches `MaxJumpTotalRank`, all ranks will be reduced 10%, and those falling below `MinJumpRank` will be deleted (exception made of directories in workspaces, bookmarked and pinned directories) |
 | `MaxPath` | _40_ | `MaxPath` is only used for the `/p` option of the prompt: the current working directory will be abbreviated to its basename (everything after last slash) whenever the current path is longer than `MaxPath` | 
-| `MinFilenameTrim` | _20_ | Minimum length at which a file name can be trimmed in long view mode (including ELN length and spaces) |
+| `MinFilenameTrim` | _20_ | Minimum length at which a file name can be trimmed in long view mode (including ELN length and spaces). If running in long mode this setting overrides `MaxFilenameLen` |
 | `MinJumpRank` | _10_ | When a directory rank in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) falls below `MinJumpRank`, it will be forgotten (exception made of directories in workspaces, bookmarked and pinned directories) |
 | `Opener` | | Choose the resource opener to open files with their default associated application. If not set, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CliFM's built-in opener, is used |
 | `Pager` | _false_ | Enable `Mas`, the files list pager |
