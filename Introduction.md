@@ -42,7 +42,7 @@ As a plus, and insofar as it is written in entirely C with performance in mind, 
 
 <p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/clifm_interface8.png"></p>
 
-CliFM works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, and Haiku, on x86 (both 32 and 64 bits) and ARM architectures.
+_CliFM_ works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, and Haiku, on x86 (both 32 and 64 bits) and ARM architectures.
 
 <sup>1</sup> Take a look at the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#gui-tui-and-cli)
 
@@ -223,6 +223,14 @@ To compile features in/out consult the [compilation page](https://github.com/leo
 ## Getting help
 
 There are several ways of getting help in CliFM.
+
+First and foremost, consult the [manpage](https://github.com/leo-arch/clifm/blob/master/misc/clifm.1.pdf) as usual:
+
+```sh
+man clifm
+```
+
+The following commands/keybindings are also available:
 
 | Command / Keybinding | Action |
 | --- | --- |
