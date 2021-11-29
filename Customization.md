@@ -116,9 +116,9 @@ The output will be something along these lines:
 00000003
 ```
 
-In this case, the octal code is: `356 234 256`. So, to insert this Unicode character in the prompt, add this code as follows:
+In this case, the octal code is: `256 234 356`. So, to insert this Unicode character in the prompt, add this code as follows:
 ```sh
-Prompt="... \356\234\256 ..."
+Prompt="... \256\234\356 ..."
 ```
 
 **Note**: Make sure you have installed a font able to display Unicode characters.
