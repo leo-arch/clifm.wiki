@@ -691,6 +691,8 @@ It cleans file names up either by removing those (extended-ASCII/Unicode) charac
 
 The file name length will be trimmed down to `NAME_MAX` (usually 255). If the replacement file name is only one character long, "bleach" will be appended to avoid too short file names.
 
+Modified file names will be listed on screen asking the user for confirmation, allowing besides to edit (by pressing `e`) the list of modified file names via a text editor.
+
 Usage examples:
 
 ```sh
