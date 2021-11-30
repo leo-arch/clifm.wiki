@@ -685,7 +685,7 @@ The best way of navigating the directory history list, however, is via the [dire
 
 #### **bb, bleach** _ELN/FILE ... n_
 
-`Bleach` is a built-in file names based on [detox](https://github.com/dharple/detox)
+`Bleach` is a built-in file names based on [detox](https://github.com/dharple/detox).
 
 It cleans file names up either by removing those (extended-ASCII/Unicode) characters without an ASCII alternative/similar character, or by translating extended-ASCII/Unicode characters into an alternative ASCII character based on familiarity/similarity. Disallowed characters (NUL and slash) will be simply removed.
 
