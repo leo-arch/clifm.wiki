@@ -691,6 +691,26 @@ It cleans file names up either by removing those (extended-ASCII/Unicode) charac
 
 The file name length will be trimmed down to `NAME_MAX` (usually 255). If the replacement file name is only one character long, "bleach" will be appended to avoid too short file names.
 
+Usage examples:
+
+```sh
+bb 12-17
+```
+
+```sh
+bb *
+```
+
+```sh
+sel *.pdf && bb sel
+```
+
+or just
+
+```sh
+bb *.pdf
+```
+
 ---
 
 #### **bl** _ELN/FILE ... n_
