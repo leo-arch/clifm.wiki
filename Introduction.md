@@ -693,24 +693,21 @@ The file name length will be trimmed down to `NAME_MAX` (usually 255). If the re
 
 Modified file names will be listed on screen asking the user for confirmation, allowing besides to edit (by pressing `e`) the list of modified file names via a text editor.
 
-Usage examples:
+**Usage examples**:
 
+Clean up a couple of files:
 ```sh
 bb 12-17
 ```
 
-```sh
-bb *
-```
-
-```sh
-sel *.pdf && bb sel
-```
-
-or just
-
+or, to clean up only PDF files:
 ```sh
 bb *.pdf
+```
+
+Since downloaded files are often a source of issues:
+```sh
+bb Downloads/*
 ```
 
 ---
