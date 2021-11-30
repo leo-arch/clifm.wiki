@@ -375,6 +375,7 @@ For more information about each of these commands click on the link provided by 
 | | `alias` | _[import FILE]_ | List aliases or import them from FILE | `alias import ~/.bashrc` | [Here](#alias-import-file) |
 | `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open-on-off-status) |
 | `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back-h-hist-clear-eln) |
+| `bb` | `bleach` | _ELN/FILE ... n_ | Remove non-ASCII characters from file names | | [Here]() |
 | `bl` | | _ELN/FILE ... n_ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl-elnfile--n) |
 | `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_ | Manage bookmarks | `bm mybookmark` - <kbd>Alt-b</kbd> | [Here](#bm-bookmarks-a-add-path-d-del-edit-shortcut-name) |
 | `br` | `bulk` | _ELN/FILE ... n_ | Bulk rename files | `br sel` | [Here](#br-bulk-elnfile--n) |
@@ -472,6 +473,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [alias](#alias-import-file)
 * [ao auto-open](#ao-auto-open-on-off-status)
 * [b, back](#b-back-h-hist-clear-eln)
+* [bb, bleach](#bb-bleach-eln-file)
 * [bm, bookmarks](#bm-bookmarks-a-add-path-d-del-edit-shortcut-name)
 * [br, bulk](#br-bulk-elnfile--n)
 * [c, l, m, md, r](#c-l-e-edit-m-md-r)
@@ -678,6 +680,16 @@ Automatic maintainance is performed on this list: invalid directories are skippe
 If you want to go forth, instead of backwards, in the directory history list, just use the [forth command](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth-h-hist-clear-eln).
 
 The best way of navigating the directory history list, however, is via the [directory jumper function](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) using the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je).
+
+---
+
+#### **bb, bleach** _ELN/FILE ... n_
+
+`Bleach` is a built-in file names cleaner
+
+It cleans file names up either by removing those (extended-ASCII/Unicode) characters without an ASCII alternative/similar character, or by translating extended-ASCII/Unicode characters into an alternative ASCII character based on familiarity/similarity. Disallowed characters (NUL and slash) will be simply removed.
+
+The file name length will be trimmed down to `NAME_MAX` (usually 255). If the replacement file name is only one character long, "bleach" will be appended to avoid too short file names.
 
 ---
 
