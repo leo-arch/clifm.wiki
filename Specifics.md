@@ -565,7 +565,7 @@ Highlighting colors could be customized editing the corresponding color code in 
 
 To edit the color scheme file just press <kbd>F8</kbd> or enter `cs edit`.
 
-By default, syntax highlighting is disabled. To enable it, you can either set `SyntaxHighlighting` to `true` in the configuration file (<kbd>F10</kbd>), or run _CliFM_ with the `--highlight` command line option. 
+To disable syntax highlighting you can either set `SyntaxHighlighting` to `false` in the configuration file (<kbd>F10</kbd>), or run _CliFM_ with the `--no-highlight` command line option. 
 
 ---
 
