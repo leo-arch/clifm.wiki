@@ -307,7 +307,6 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--enable-logs` | Enable program logs |
 | | `--expand-bookmarks` | Expand [bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) names into the corresponding bookmark paths. TAB completion and auto-suggestions for bookmark names are also available |
 | | `--fzftab` | Enable [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) |
-| | `--highlight` | Enable [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
 | | `--icons-use-file-color` | Icons color follow the corresponding file color |
 | | `--list-and-quit` | List files and quit. Example: `clifm --list-and-quit /media` |
@@ -326,10 +325,12 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-file-ext` | Do not check files extension when listing files |
 | | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
 | | `--no-follow-symlink` | Do not follow symlinks when listing files |
+| | `--no-highlight` | Disable [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) |
 | | `--no-open-auto` | Same as `no-cd-auto`, but for files |
 | | `--no-suggestions` | Disable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | | `--no-tips` | Disable startup tips |
 | | `--no-restore-last-path` | By default, CliFM saves the last visited directory to be restored in the next session. Use this option to disable this feature |
+| | `--no-warning-prompt` | Disable the [warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt) (used to highlight invalid command names) |
 | | `--no-welcome-message` | Disable the welcome message |
 | | `--only-dirs` | List only directories and symbolic links to directories |
 | | `--open=FILE` | Run as a stand-alone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open _FILE_ and exit. **This option is deprecated**: use positional parameters instead. Ex: `clifm /some/file` |
@@ -339,7 +340,6 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
-| | `--warn-wrong-cmds` | Enable the [warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt) to highlight invalid command names |
 
 <sup>1</sup> When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
 
