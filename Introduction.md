@@ -685,12 +685,13 @@ The best way of navigating the directory history list, however, is via the [dire
 
 #### **bb, bleach** _ELN/FILE ... n_
 
-`Bleach` is a built-in file names cleaner based on [detox](https://github.com/dharple/detox).
+_Bleach_ is a built-in file names cleaner (based on [detox](https://github.com/dharple/detox)), whose main aim is to rename file names using only safe characters.
 
-It cleans file names up either by removing those (extended-ASCII/Unicode) characters without an ASCII alternative/similar character, or by translating extended-ASCII/Unicode characters into an alternative ASCII character based on familiarity/similarity. Disallowed characters (NUL and slash) will be simply removed.
+_Bleach_ cleans file names up either by removing unsafe (extended-ASCII/Unicode) characters without an ASCII alternative/similar character, or by translating these unsafe characters into an alternative ASCII character based on familiarity/similarity.
 
 These following simple rules are used to compose clean/safe file names:
 
+* NUL (\0) and slash and slash characters are completely disallowed
 * Only use this set of characters: `[a-z][A-Z][._-]`
 * File names never start with a dash (`-`)
 * Files named `.` and `..` are not allowed
