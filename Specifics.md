@@ -131,16 +131,16 @@ The following is the list of options you'll find in the configuration file:
 | `SortReverse` | _false_ | By default, _CliFM_ sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)) | 
 | `SplashScreen` | _false_ | Print CliFM's logo screen at startup |
 | `StartingPath` | Current working directory | Specify CliFM's starting path. This option is overridden by `RestoreLastPath` |
-| `Suggestions` | _false_ | Enable auto-suggestions |
+| `Suggestions` | _true_ | Enable auto-suggestions |
 | `SuggestFiletypeColor` | _false_ | It set to true, suggest file names using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SuggestionStrategy` | _ehfjbac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
-| `SyntaxHighlighting` | _false_ | Enable/disable [syntax highlighting](#syntax-highlighting) | 
+| `SyntaxHighlighting` | _true_ | Enable/disable [syntax highlighting](#syntax-highlighting) | 
 | `TabCompletionMode` | _standard_ | The method used to display possible completions. Available options: `standard` and `fzf`. Consult the [TAB completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
 | `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new _CliFM_ instance (with the [`x` command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x-dir)), this option specifies the command to be used to launch a terminal emulator to run _CliFM_ on it |
 | `Tips` | _true_ | Print a usage tip at startup |
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions |
 | `Unicode` | _true_ | Whether to be Unicode aware or not. If using a 100% ASCII setup (e.g. English), you can turn this off |
-| `WarningPrompt` | _false_ | A [warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt) to warn the user about invalid command names. This feature depends on `Suggestions` |
+| `WarningPrompt` | _true_ | A [warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt) to warn the user about invalid command names. This feature depends on `Suggestions` |
 | `WarningPromptStr` | `"(!) > "` | The string to be used by the warning prompt |
 | `WelcomeMessage` | _true_ | Print a welcome message at program startup |
 
