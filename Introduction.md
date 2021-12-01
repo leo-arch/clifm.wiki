@@ -689,7 +689,14 @@ The best way of navigating the directory history list, however, is via the [dire
 
 It cleans file names up either by removing those (extended-ASCII/Unicode) characters without an ASCII alternative/similar character, or by translating extended-ASCII/Unicode characters into an alternative ASCII character based on familiarity/similarity. Disallowed characters (NUL and slash) will be simply removed.
 
-The file name length will be trimmed down to `NAME_MAX` (usually 255). If the replacement file name is only one character long, "bleach" will be appended to avoid too short file names.
+These following simple rules are used to compose clean/safe file names:
+
+* Only use this set of characters: `[a-z][A-Z][._-]`
+* File names never start with a dash (`-`)
+* Files named `.` and `..` are not allowed
+* Append `.bleach` to one character long file names
+* Do not let a replacement file name start with a dot (hidden), if the original does not
+* Max file name length is `NAME_MAX` (usually 255)
 
 Modified file names will be listed on screen asking the user for confirmation, allowing besides to edit (by pressing `e`) the list of modified file names via a text editor.
 
