@@ -27,6 +27,7 @@ http://www.softpanorama.org/OFM/Standards/index.shtml
 ## *nix file naming conventions
 http://www.linfo.org/file_name.html \
 https://www.december.com/unix/tutor/filenames.html \
+https://superuser.com/questions/358855/what-characters-are-safe-in-cross-platform-file-names-for-linux-windows-and-os \
 https://stackoverflow.com/questions/457994/what-characters-should-be-restricted-from-a-unix-file-name \
 https://www.mtu.edu/umc/services/websites/writing/characters-avoid/ \
 https://www.cyberciti.biz/faq/linuxunix-rules-for-naming-file-and-directory-names/ \
