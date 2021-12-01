@@ -703,7 +703,7 @@ Modified file names will be listed on screen asking the user for confirmation, a
 
 If the replacement file name already exists, a dash and a number (starting from 1) will be appended. Ex: `file-3`.
 
-**NOTE**: For more information about Unix file names consut the [resources page](https://github.com/leo-arch/clifm/wiki/Resources/_edit#on-nix-file-names)
+**NOTE**: For more information about Unix file names consut the [resources page](https://github.com/leo-arch/clifm/wiki/Resources/_edit#on-nix-file-names).
 
 **Usage examples**:
 
