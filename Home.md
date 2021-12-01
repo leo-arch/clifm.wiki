@@ -72,6 +72,7 @@
   - [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
 
 - [Performance](https://github.com/leo-arch/clifm/wiki/Performance)
+- [Miscellaneous resources](https://github.com/leo-arch/clifm/wiki/Resources)
 
 - Contributing
 
