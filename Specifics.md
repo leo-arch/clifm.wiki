@@ -514,7 +514,7 @@ The wrong command name check is omitted if the input string:
 * Is an assignment (ex: `foo=var`)
 * It is escaped (ex: `\string`)
 
-You can enable the warning prompt using the `--warn-wrong-cmd` command line option or setting the `WarningPrompt` option to `true` in the configuration file.
+To disable this feature use the `--no-warning-prompt` command line option or set the `WarningPrompt` option to `false` in the configuration file.
 
 Both the content of this prompt and its color could be customized. To use a custom warning prompt just modify the `WarningPromptStr` line in the configuration file (defaults to `(!) > `). To use a different color edit the `wp` value in the current color scheme file (defaults to `02;31` (dimmed red)).
 
