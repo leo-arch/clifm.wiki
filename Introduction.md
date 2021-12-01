@@ -691,12 +691,12 @@ _Bleach_ cleans file names up either by removing unsafe (extended-ASCII/Unicode)
 
 These following simple rules are used to compose clean/safe file names:
 
-* NUL (\0) and slash and slash characters are completely disallowed
+* NUL (`\0`) and slash characters are completely disallowed
 * Only use this set of characters: `[a-z][A-Z][._-]`
 * File names never start with a dash (`-`)
 * Files named `.` and `..` are not allowed
 * Append `.bleach` to one character long file names
-* Do not let a replacement file name start with a dot (hidden), if the original does not
+* Do not let a replacement file name start with a dot (hidden) if the original does not
 * Max file name length is `NAME_MAX` (usually 255)
 
 Modified file names will be listed on screen asking the user for confirmation, allowing besides to edit (by pressing `e`) the list of modified file names via a text editor.
