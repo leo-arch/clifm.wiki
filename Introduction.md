@@ -693,6 +693,8 @@ The file name length will be trimmed down to `NAME_MAX` (usually 255). If the re
 
 Modified file names will be listed on screen asking the user for confirmation, allowing besides to edit (by pressing `e`) the list of modified file names via a text editor.
 
+If the replacement file name already exists, a dash and a number (starting from 1) will be appended. Ex: `file-3`.
+
 **Usage examples**:
 
 Clean up a couple of files:
