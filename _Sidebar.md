@@ -39,6 +39,7 @@
 [Syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) \
 [Actions](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
 [Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) \
+[File names cleaner](https://github.com/leo-arch/clifm/wiki/Introduction#bb-bleach-elnfile--n) \
 [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
 [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \
 [Light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) \
