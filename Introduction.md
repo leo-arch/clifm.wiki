@@ -692,7 +692,7 @@ _Bleach_ cleans file names up either by removing unsafe (extended-ASCII/Unicode)
 These following simple rules are used to compose clean/safe file names:
 
 * NUL (`\0`) and slash characters are completely disallowed
-* Exclude the following set of characters: /  \\ ' " \` $ > < \| ! * ; : @ ^ % ~ (space included), replaced by un underscore (`_`). and { [ ( ) ] }, replaced by a dash (`-`)
+* Exclude the following set of characters: /  \\ ' " \` $ > < \| ! * ; : @ ^ % ~ (space included) are replaced by un underscore (`_`), and { [ ( ) ] } are replaced by a dash (`-`)
 * Unicode characters are translated, whenever possible, to an ASCII replacement. Otherwise, they are just ignored. For example: `Ä` will be replaced by `A`, but 😂 will be simply ignored. Translations are made via a [translation table](https://github.com/leo-arch/clifm/blob/master/src/cleaner_table.h)
 * File names never start with a dash (`-`)
 * Files named `.` and `..` are not allowed
