@@ -693,7 +693,7 @@ These following simple rules are used to compose clean/safe file names:
 
 * NUL (`\0`) and slash characters are completely disallowed
 * Exclude the following set of characters: /  \\ ' " \` $ > < \| ! * ; : @ ^ % ~ (space included) are replaced by un underscore (`_`), and { [ ( ) ] } are replaced by a dash (`-`)
-* Unicode characters are translated, whenever possible, to an ASCII replacement. Otherwise, they are just ignored. For example: `Ä` will be replaced by `A`, but 😂 will be simply ignored. Translations are made via a [translation table](https://github.com/leo-arch/clifm/blob/master/src/cleaner_table.h)
+* Unicode characters are translated, whenever possible, into an ASCII replacement. Otherwise, they are just ignored. For example, `Ä` will be replaced by `A` (`ě` by `e`, `Ĭ` by `I`, and so on), but 😂 will be simply ignored. A few special signs will be translated into text, for instance, `£` will be replaced by `_pound_` and `€` by `EUR`. Translations are made via a [translation table](https://github.com/leo-arch/clifm/blob/master/src/cleaner_table.h)
 * File names never start with a dash (`-`)
 * Files named `.` and `..` are not allowed
 * Append `.bleach` to one character long file names
