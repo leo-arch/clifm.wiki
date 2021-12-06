@@ -214,6 +214,12 @@ To uninstall the package just run
 make -f misc/haiku/Makefile uninstall
 ```
 
+By default, files are installed in `/usr/local`. To install somewhere else you can pass a different path to `make` via `PREFIX`. For example, Archlinux installs binaries in `/usr/bin` instead of `/usr/local/bin`. In this case, run `make` as follows:
+
+```sh
+make PREFIX=/usr install
+```
+
 To compile features in/out consult the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#compiling-features-inout).
 
 ---
