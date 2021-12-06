@@ -149,7 +149,7 @@ If you prefer to build and install the package yourself (it should take less tha
 
 You'll find the corresponding packages on the AUR: the [stable](https://aur.archlinux.org/packages/clifm) and the [development](https://aur.archlinux.org/packages/clifm-git) version. 
 
-Of course, you can also clone, build, and install the package using the [PKGBUILD file](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=clifm):
+Of course, you can also build and install the package using the [PKGBUILD file](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=clifm):
 
 ```sh
 mkdir -p build/clifm
