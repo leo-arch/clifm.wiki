@@ -263,7 +263,7 @@ Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration 
 
 **Note**: Directories visited in the last 24 hours, just as bookmarked/pinned directories, and current directories in one or more workspaces, will not be removed from the database, no matter what their rank is. This is why the total rank could be higher than `MaxJumpTotalRank` and nonetheless no entry in the database gets deleted.
 
-**Note 2**: The idea of `frecency` was, as far as I know, first devised and designed by Mozilla. See https://wiki.mozilla.org/User:Mconnor/Past/PlacesFrecency. However, it is also implemented, though using different algorithms, by different projects like [autojump](https://github.com/wting/autojump), [z.lua](https://github.com/skywind3000/z.lua), and [zoxide](https://github.com/ajeetdsouza/zoxide). Recently, since version 0.1.5, [lsx](https://github.com/souvikinator/lsx) has also implemented a frecency algorithm. 
+**Note 2**: The idea of `frecency` was, as far as I know, first devised and designed by Mozilla. See https://wiki.mozilla.org/User:Mconnor/Past/PlacesFrecency. However, it is also implemented, though using different algorithms, by different projects like [autojump](https://github.com/wting/autojump), [z.lua](https://github.com/skywind3000/z.lua), [zoxide](https://github.com/ajeetdsouza/zoxide), and [fasd](https://github.com/clvv/fasd). Recently, since version 0.1.5, [lsx](https://github.com/souvikinator/lsx) has also implemented a frecency algorithm. 
 
 ---
 
