@@ -296,7 +296,7 @@ Use the **%f** placeholder to specify the position of the file name to be execut
 mpv %f --terminal=no
 ```
 
-If the placeholder is not specified, the file name will be appended to command string.
+If the placeholder is not specified, the file name will be appended to the command string.
 
 Running the opening application in the background:
 * For GUI applications:
@@ -310,7 +310,7 @@ APP %f &>/dev/null &
 TERM -e APP %f &>/dev/null &
 ```
 
-Replace `TERM` and `APP` by by the appropriate values (say, `xterm` and `vi` respectivelly). The `-e` option might vary depending on the terminal emulator used.
+Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respectively). The `-e` option might vary depending on the terminal emulator used.
 
 **NOTE**: In case of archives, the built-in [`ad` command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad-elnfile--n) could be used as opening application.
 
