@@ -643,6 +643,26 @@ As seen in the fifth example, plugins could be used here as well: in this case, 
 
 **NOTE**: If you decide to use a plugin, bear in mind that it won't be able to communicate with _CliFM_, because `autocommands` always executes commands as external applications using the system shell.
 
+#### Autocommand files: `.cfm.in` and `.cfm.out`
+
+Two files are specifically checked by the autocommands function: `.cfm.in` and `.cfm.out`. 
+
+The content of these files is a _single_ instruction, either a shell command or, if you need more elaborated stuff, a script (or custom binary). Note that codes to modify CliFM settings (as described above) are not available here.
+
+If a directory contains a file named `.cfm.in`, _CliFM_ will execute its content when **entering** this directory (before listing files). If the file is named rather `.cfm.out`, its content will be executed immediately after **leaving** this directory (and before listing the new directory's content).
+
+For example, if you want a simple notification whenever you enter or leave your home directory, just create both `.cfm.in` and `.cfm.out` in the home directory with the following content:
+
+For `.cfm.in`:
+```sh
+printf "Entering %s ...\n" "$PWD"
+```
+
+For `.cfm.out`:
+```sh
+printf "Leaving %s ...\n" "$OLDPWD"
+```
+
 ---
 
 ## Workspaces
