@@ -269,7 +269,11 @@ Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration 
 
 ## Resource opener
 
-`Lira` is CliFM's built-in resource opener, and is controlled via the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the MIME list file (see the [files section](https://github.com/leo-arch/clifm/wiki/Specifics#files)).
+As CliFM's built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line. It does this by automatically parsing a MIME list file (see the [files section](https://github.com/leo-arch/clifm/wiki/Specifics#files)): it looks first for a matching pattern (either a MIME type or a file extension), then checks the existence of the command associated with this pattern, and finally executes it.
+
+**NOTE**: When it comes to plain text files, `Lira` checks first the `EDITOR` and `VISUAL` environment variables (in this order), and if either of them is set, it will use this value to open the corresponding file. If none of them is set, by contrast, it will try to find a suitable application by parsing the MIME list file.
+
+`Lira` is controlled via the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the MIME list file.
 
 When running for the first time, or whenever the MIME list file cannot be found, _CliFM_ will copy the MIME definitions file from the **DATADIR** system directory (usually `/usr/share/clifm/mimelist.cfm`). This file follows a few simple syntax rules:
 
