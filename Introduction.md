@@ -3,7 +3,7 @@
 ## Table of contents
 * [What is _CliFM_?](#what-is-clifm)
 * [Is it for me?](#is-clifm-for-me)
-* [Main design and goal](#main-design-and-goal)
+* [Main design and goals](#main-design-and-goals)
 * [Installation](#installation)
 * [Getting help](#getting-help)
 * [Interface](#interface)
