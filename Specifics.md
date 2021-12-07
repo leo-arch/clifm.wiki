@@ -307,12 +307,12 @@ APP %f &>/dev/null &
 * For terminal applications:
 
 ```sh
-xterm -e APP %f &>/dev/null &
+TERM -e APP %f &>/dev/null &
 ```
 
-Replace `xterm` by whatever terminal emulator you're using. The `-e` option might vary depending on the terminal emulator.
+Replace `TERM` and `APP` by by the appropriate values (say, `xterm` and `vi` respectivelly). The `-e` option might vary depending on the terminal emulator used.
 
-**NOTE**: In case of archives, the built-in \fIad\fR command could be used as opening application.
+**NOTE**: In case of archives, the built-in [`ad` command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad-elnfile--n) could be used as opening application.
 
 ### Examples
 
@@ -329,12 +329,12 @@ Note the `E` character: it indicates that this rule is intended to match a file 
 X:E:^(sh|c|py|pl)$:geany;leafpad;nano
 ```
 
-* Match single mimetype:
+* Match single MIME type:
 ```sh
 X:^audio/mp3$=mpv %f --terminal=no;ffplay -nodisp -autoexit;mpv;mplayer
 ```
 
-* Match mutiple mimetypes:
+* Match mutiple MIME types:
 ```sh
 X:^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem
 ```
