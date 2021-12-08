@@ -318,6 +318,8 @@ Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respec
 
 **NOTE**: In case of archives, the built-in [`ad` command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad-elnfile--n) could be used as opening application.
 
+**NOTE 2**: Environment variables (e.g. `$EDITOR`, `$VISUAL`, `$BROWSER`, and even `$PAGER`) are also recognized by `Lira`. If an environment variable is used, the corresponding file name will be appended to the content of the variable. Wathever else added to the variable name will be ignored. Ex: `X:text/plain:$EDITOR` will be executed, provided the content of `$EDITOR` is `vi`, as follows: `vi FILENAME`.
+
 ### Examples
 
 * Match single extension:
@@ -345,7 +347,7 @@ X:^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem
 
 * In case of MIME types, you can also write the entire expression without relying on any regular expression. For example:
 ```sh
-!X:text/plain=nano
+!X:text/plain=$EDITOR;$VISUAL;nano;vi
 ```
 
 `Lira` will check the file line by line, and if a matching line is found, and if at least one of the specified applications exists, this application will be used to open the corresponding associated file. Else, the next line will be checked. In other words, the precedence order is top to bottom (for lines) and left to right (for applications).
