@@ -273,9 +273,15 @@ As CliFM's built-in resource opener, `Lira` takes care of opening files when no 
 
 `Lira` is controlled via the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the MIME list file.
 
-When running for the first time, or whenever the MIME list file cannot be found, _CliFM_ will copy the MIME definitions file from the **DATADIR** system directory (usually `/usr/share/clifm/mimelist.cfm`). This file follows a few simple syntax rules:
+When running for the first time, or whenever the MIME list file cannot be found, _CliFM_ will copy the MIME definitions file from the **DATADIR** system directory (usually `/usr/share/clifm/mimelist.cfm`). 
 
-### Syntax
+`Lira` will check this file line by line, and if a matching line is found, and if at least one of the specified applications exists, this application will be used to open the corresponding associated file. Else, the next line will be checked. In other words, the precedence order is top to bottom (for lines) and left to right (for applications).
+
+**NOTE**: In case of directories (whose MIME type is `inode/directory`), the entry will be used _only_ for the [open-with command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application).
+
+This file follows a few simple syntax rules:
+
+#### Syntax
 
 Each line in the MIME list file consists of:
 
@@ -292,6 +298,7 @@ Note that the syntax departs here from the _Freedesktop_ specification in that w
 ```sh
 [E][!]X:MIME=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
 ```
+#### The %f placeholder
 
 Use the **%f** placeholder to specify the position of the file name to be executed in the command, for example:
 ```sh
@@ -300,7 +307,8 @@ mpv %f --terminal=no
 
 If the placeholder is not specified, the file name will be appended to the command string.
 
-Running the opening application in the background:
+#### Running the opening application in the background
+
 * For GUI applications:
 ```sh
 APP %f &>/dev/null &
@@ -316,9 +324,7 @@ Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respec
 
 **NOTE**: In case of archives, the built-in [`ad` command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad-elnfile--n) could be used as opening application.
 
-**NOTE 2**: Environment variables (e.g. `$EDITOR`, `$VISUAL`, `$BROWSER`, and even `$PAGER`) are also recognized by `Lira`. If an environment variable is used, the corresponding file name will be appended to the content of the variable. Wathever else added to the variable name will be ignored. Ex: `X:text/plain:$EDITOR` will be executed, provided the content of `$EDITOR` is `vi`, as follows: `vi FILENAME`.
-
-### Examples
+#### Examples
 
 * Match single extension:
 ```sh
@@ -345,12 +351,17 @@ X:^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem
 
 * In case of MIME types, you can also write the entire expression without relying on any regular expression. For example:
 ```sh
-!X:text/plain=$EDITOR;$VISUAL;nano;vi
+!X:text/plain=$TERM -e $EDITOR %f &>/dev/null &;$VISUAL;nano;vi
 ```
 
-`Lira` will check the file line by line, and if a matching line is found, and if at least one of the specified applications exists, this application will be used to open the corresponding associated file. Else, the next line will be checked. In other words, the precedence order is top to bottom (for lines) and left to right (for applications).
+#### Environment variables
 
-**NOTE**: In case of directories (whose MIME type is `inode/directory`), the entry will be used only for the [open-with command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application).
+Environment variables (e.g. `$TERM`, `$EDITOR`, `$VISUAL`, `$BROWSER`, and even `$PAGER`) are also recognized by `Lira`. You can even set custom environment variables to be used exclusively by _CliFM_. For example, you can set `CLIFM_TERM`, `CLIFM_EDITOR`, and `CLIFM_PDF`, and the use them to define some associations:
+
+```sh
+X:text/plain=$CLIFM_TERM -e $CLIFM_EDITOR %f &>/dev/null &
+X:E:^pdf$=$CLIFM_PDF &
+```
 
 For more information take a look at the [mimelist file](https://github.com/leo-arch/clifm/wiki/Specifics#mimelist-file) itself. Access this file by pressing <kbd>F6</kbd> or entering `mm edit`.
 
