@@ -694,7 +694,7 @@ The best way of navigating the directory history list, however, is via the [dire
 
 _Bleach_ is a built-in file names cleaner (based on [detox](https://github.com/dharple/detox)), whose main aim is to rename file names using only safe characters.
 
-_Bleach_ cleans file names up either by removing unsafe (extended-ASCII/Unicode) characters without an ASCII alternative/similar character, or by translating these unsafe characters into an alternative ASCII character based on familiarity/similarity.
+_Bleach_ cleans file names up either by removing unsafe (extended-ASCII/Unicode) characters without an ASCII alternative/similar character, or by translating these unsafe characters into an alternative ASCII character based on familiarity/similarity.<sup>1</sup>
 
 These following simple rules are used to compose clean/safe file names:
 
@@ -729,6 +729,8 @@ Since downloaded files are often a source of issues:
 ```sh
 bb Downloads/*
 ```
+
+<sup>1</sup> [pathchk(1)](https://linux.die.net/man/1/pathchk) is another useful tool when it comes to unsafe file names.
 
 ---
 
