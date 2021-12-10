@@ -25,6 +25,7 @@ https://en.wikipedia.org/wiki/KISS_principle
 http://www.softpanorama.org/OFM/Standards/index.shtml
 
 ## *nix file naming conventions
+https://dwheeler.com/essays/fixing-unix-linux-filenames.html#standards \
 http://www.linfo.org/file_name.html \
 https://www.december.com/unix/tutor/filenames.html \
 https://superuser.com/questions/358855/what-characters-are-safe-in-cross-platform-file-names-for-linux-windows-and-os \
