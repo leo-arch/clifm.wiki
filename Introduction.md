@@ -749,9 +749,9 @@ TAB completion and suggestions are available for this function.
 
 Provided that the current directory is `/home/user/git/repositories/lambda`, entering `bd git` will take you immediatelly to `/home/user/git`.
 
-Note that _there is no need to type the entire directory name_; if the query is unambiguous, only a few characters, and even just one, suffices to match the appropriate directory. In our example, `bd g` is enough to take you to `/home/user/git`, just as `bd h` will take you to `/home`.
+Note that **there is no need to type the entire directory name**; if the query is unambiguous, only a few characters, and even just one, suffices to match the appropriate directory. In our example, `bd g` is enough to take you to `/home/user/git`, just as `bd h` will take you to `/home`.
 
-The query string could match any part of a directory name: `bd er`, for instance, will take you to `/home/user`, since it is an unambiguous query.
+**The query string could match any part of a directory name**: `bd er`, for instance, will take you to `/home/user`, since it is an unambiguous query.
 
 ---
 
