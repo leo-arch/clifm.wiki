@@ -383,7 +383,7 @@ For more information about each of these commands click on the link provided by 
 | `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open-on-off-status) |
 | `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back-h-hist-clear-eln) |
 | `bb` | `bleach` | _ELN/FILE ... n_ | Rename file names using only safe characters | `bb Downloads/*` | [Here](#bb-bleach-elnfile--n) |
-| `bd` | | _NAME_ | Change to parent directory matching NAME | `bd git` | [Here](#bd-name) |
+| `bd` | | _NAME_ | Change to parent directory matching _NAME_ | `bd git` | [Here](#bd-name) |
 | `bl` | | _ELN/FILE ... n_ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl-elnfile--n) |
 | `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_ | Manage bookmarks | `bm mybookmark` - <kbd>Alt-b</kbd> | [Here](#bm-bookmarks-a-add-path-d-del-edit-shortcut-name) |
 | `br` | `bulk` | _ELN/FILE ... n_ | Bulk rename files | `br sel` | [Here](#br-bulk-elnfile--n) |
