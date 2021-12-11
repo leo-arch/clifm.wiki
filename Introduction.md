@@ -383,6 +383,7 @@ For more information about each of these commands click on the link provided by 
 | `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open-on-off-status) |
 | `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back-h-hist-clear-eln) |
 | `bb` | `bleach` | _ELN/FILE ... n_ | Rename file names using only safe characters | `bb Downloads/*` | [Here](#bb-bleach-elnfile--n) |
+| `bd` | | _NAME_ | Change to parent directory matching NAME | `bd git` | [Here](#bd-name) |
 | `bl` | | _ELN/FILE ... n_ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl-elnfile--n) |
 | `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_ | Manage bookmarks | `bm mybookmark` - <kbd>Alt-b</kbd> | [Here](#bm-bookmarks-a-add-path-d-del-edit-shortcut-name) |
 | `br` | `bulk` | _ELN/FILE ... n_ | Bulk rename files | `br sel` | [Here](#br-bulk-elnfile--n) |
@@ -481,6 +482,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [ao auto-open](#ao-auto-open-on-off-status)
 * [b, back](#b-back-h-hist-clear-eln)
 * [bb, bleach](#bb-bleach-elnfile--n)
+* [bd](#bd-name)
 * [bm, bookmarks](#bm-bookmarks-a-add-path-d-del-edit-shortcut-name)
 * [br, bulk](#br-bulk-elnfile--n)
 * [c, l, m, md, r](#c-l-e-edit-m-md-r)
@@ -732,6 +734,24 @@ bb Downloads/*
 ```
 
 <sup>1</sup> [pathchk(1)](https://linux.die.net/man/1/pathchk) is another useful tool when it comes to unsafe file names.
+
+---
+
+#### **bd** _[NAME]_
+
+`bd` is the backdir function: it takes you back to the parent directory matching _NAME_.
+
+With no arguments, `bd` just prints the list of all parent directories relative to the current directory. Otherwise, it checks the absolute current directory against the provided query string (_NAME_): if only one match is found, it automatically changes to that directory; if multiple matches are found, the list of matches is printed. If _NAME_ is a directory name, `bd` just changes to that directory, be it a parent of the current directory or not.
+
+TAB completion and suggestions are available for this function. 
+
+**Example**:
+
+Provided that the current directory is `/home/user/git/repositories/lambda`, entering `bd git` will take you immediatelly to `/home/user/git`.
+
+Note that _there is no need to type the entire directory name_; if the query is unambiguous, only a few characters, and even just one, suffices to match the appropriate directory. In our example, `bd g` is enough to take you to `/home/user/git`, just as `bd h` will take you to `/home`.
+
+The query string could match any part of a directory name: `bd er`, for instance, will take you to `/home/user`, since it is an unambiguous query.
 
 ---
 
