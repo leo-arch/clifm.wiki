@@ -51,6 +51,7 @@
     - [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files)
 
 - [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
+  - [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions)
   - [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)
   - [Files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)
   - [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk)
