@@ -739,9 +739,9 @@ bb Downloads/*
 
 #### **bd** _[NAME]_
 
-`bd` is the backdir function: it takes you back to the parent directory matching _NAME_.
+`bd` is the **backdir** function: it takes you back to the parent directory matching _NAME_.
 
-With no arguments, `bd` just prints the list of all parent directories relative to the current directory. Otherwise, it checks the absolute current directory against the provided query string (_NAME_): if only one match is found, it automatically changes to that directory; if multiple matches are found, the list of matches is printed. If _NAME_ is a directory name, `bd` just changes to that directory, be it a parent of the current directory or not.
+With no arguments, `bd` prints a menu with all parent directories relative to the current directory, allowing the user to choose an entry. Otherwise, it checks the absolute current directory against the provided query string (_NAME_): if only one match is found, it automatically changes to that directory; if multiple matches are found, the list of matches is printed in a selection menu. If _NAME_ is a directory name, `bd` just changes to that directory, be it a parent of the current directory or not.
 
 TAB completion and suggestions are available for this function. 
 
