@@ -385,6 +385,8 @@ To enable the `fzf` mode, which depends on [FZF](https://github.com/junegunn/fzf
 
 If using  the `fzf` mode, the completions interface could be customized using the `FzfTabOptions` option in the configuration file. `--height`, `--margin`, `+i`/`-i`, and `--query` will be appended to set up some details of the completions interface.
 
+The maximum size of the FZF window is by default 80% of the current terminal amount of line/rows. Use the `CLIFM_FZF_HEIGHT` environment variable to modify this value. Ex: `export CLIFM_FZF_HEIGHT=50`.  
+
 ---
 
 TAB completion is available for the following commands/cases:
