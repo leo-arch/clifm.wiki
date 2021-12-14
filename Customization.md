@@ -294,6 +294,12 @@ Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/share/clifm
 
 ![colors](https://github.com/leo-arch/clifm/blob/master/images/colors.gif)
 
+#### Running colorless
+
+To run colorless use the `--no-color` command line option or set `NO_COLOR` environment variable to any value. For more information about the no-color initiative see https://no-color.org/
+
+For a full no-color experience recall to edit your prompt removing all color codes.
+
 ---
 
 ## Keybindings
