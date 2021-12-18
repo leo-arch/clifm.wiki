@@ -511,7 +511,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [media](#media)
 * [mf](#mf-num-unset)
 * [mm, mime](#mm-mime-info-elnfilename-edit-import)
-* [mp, mpuntpoints](#mp-mountpoints)
+* [mp, mountpoints](#mp-mountpoints)
 * [msg, messages](#msg-messages-clear)
 * [n, new](#n-new-file-dir-n)
 * [net](#net-name-edit-m-mount-name-u-unmount-name)
