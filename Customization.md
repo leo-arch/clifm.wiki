@@ -23,7 +23,6 @@ Almost every aspect of the list of files can be customized to make this list loo
 | List mode | _Vertical list (ls-like)_ | `-H`, `--horizontal-list` | `ListingMode` | | |
 | Max file names length | _unset_ | | `MaxFilenameLen` | | | 
 | Display ELN's | _true_ | `--no-eln` | | | |
-| ELN's padding | _spaces on the left_ | | `ELNPad` | | |
 | Columns | _enabled_ | `--no-columns` | | `cl`, `columns` | |
 | [Colors](#colors) | _enabled_ | `--no-colors` | `ColorScheme` | `cs`, `colorscheme` | |
 | Count files in directories | _enabled_ | `--no-files-counter` | `FilesCounter` | `fc` | |
