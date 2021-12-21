@@ -1355,7 +1355,10 @@ c sel
 ```
 indeed copies selected files into the current directory.
 
-Use the `vv` command instead of just `v` to copy selected files and rename them at once.
+Use the `vv` command instead of just `v` to copy selected files into a directory and rename them at once:
+```sh
+vv sel DIR
+```
 
 ---
 
