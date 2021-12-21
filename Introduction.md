@@ -393,7 +393,7 @@ For more information about each of these commands click on the link provided by 
 | `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns-on-off) |
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
 | `cs` | `colorschemes` | _[edit] [NAME]_ | List, set or edit color schemes | `cs green-256` (change to color scheme named `green-256`) | [Here](#cs-colorschemes-edit-name) |
-| `d` | `dup` | _SOURCE [DEST]_ | Duplicate files | `d file1 file2` | [Here](#d-dup-source-dest) |
+| `d` | `dup` | _SOURCE [DEST]_ | Duplicate files | `d file1 file2` | [Here](#d-dup-files) |
 | `ds` | `desel` | _[*, a, all] [FILE ...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt-d</kbd> | [Here](#ds-desel--a-all-file-) |
 | | `edit` | _[reset] [APPLICATION]_ | Edit or generate a new configuration file | `edit` - <kbd>F10</kbd> | [Here](#edit-reset-application) |
 | `exp` | `export` | _[FILE ...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl-Alt-e</kbd> | [Here](#exp-export-file-) |
@@ -491,7 +491,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [cl, columns](#cl-columns-on-off)
 * [cmd, commands](#cmd-commands)
 * [cs, colorschemes](#cs-colorschemes-edit-name)
-* [d, dup](#d-dup-source-dest)
+* [d, dup](#d-dup-files)
 * [ds, desel](#ds-desel--a-all-file-)
 * [edit](#edit-reset-application)
 * [exp](#exp-export-file-)
