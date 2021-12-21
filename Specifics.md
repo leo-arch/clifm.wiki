@@ -395,24 +395,26 @@ The maximum size of the FZF window is by default 80% of the current terminal amo
 
 TAB completion is available for the following commands/cases:
 
-| | Observation |
-| --- | --- |
-| Command names | |
-| Paths | |
-| ELN's | Example: `s 12` -> <kbd>TAB</kbd> -> `s filename` (or, if 12 refers to a directory, `s dir/`). See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) |
-| ELN ranges | See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) |
-| `sel` keyword | See [the sel keyword](#the-sel-keyword) |
-| Deselection | Via the [`ds, desel` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel--a-all-file-) |
-| Bookmarks | Via the [`bm` command](https://github.com/leo-arch/clifm/wiki/Introduction#bm-bookmarks-a-add-path-d-del-edit-shortcut-name). To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function |
-| Color schemes | Via the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name) |
-| Profiles | Via the [`pf` command](https://github.com/leo-arch/clifm/wiki/Introduction#pf-prof-profile-ls-list-set-add-del-profile) |
-| Sort method | Via the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) |
-| Open-with | Via the [`ow` command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application) |
-| Directory history | Via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) |
-| Commands history | Via the [`!` command](https://github.com/leo-arch/clifm/wiki/Introduction#history-edit-clear--n) |
-| Network resources | Via the [`net` command](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) |
-| Remove from trash | Via the [`trash del` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) |
-| Undelete trashed file | Via the [`undel` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) |
+| | Observation | Multi-selection in FZF mode |
+| --- | --- | --- |
+| Command names | | No |
+| Paths | | No |
+| ELN's | Example: `s 12` -> <kbd>TAB</kbd> -> `s filename` (or, if 12 refers to a directory, `s dir/`). See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | No |
+| ELN ranges | See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | Yes<sup>1</sup> |
+| `sel` keyword | See [the sel keyword](#the-sel-keyword) | Yes<sup>1</sup> |
+| Deselection | Via the [`ds, desel` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel--a-all-file-) | Yes<sup>1</sup> |
+| Bookmarks | Via the [`bm` command](https://github.com/leo-arch/clifm/wiki/Introduction#bm-bookmarks-a-add-path-d-del-edit-shortcut-name). To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function | No |
+| Color schemes | Via the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name) | No |
+| Profiles | Via the [`pf` command](https://github.com/leo-arch/clifm/wiki/Introduction#pf-prof-profile-ls-list-set-add-del-profile) | No |
+| Sort method | Via the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) | No |
+| Open-with | Via the [`ow` command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application) | No |
+| Directory history | Via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | No |
+| Commands history | Via the [`!` command](https://github.com/leo-arch/clifm/wiki/Introduction#history-edit-clear--n) | No |
+| Network resources | Via the [`net` command](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) | No |
+| Remove from trash | Via the [`trash del` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Yes<sup>1</sup> |
+| Undelete trashed file | Via the [`undel` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Yes<sup>1</sup> |
+
+<sup>1</sup> Press <kbd>TAB</kbd> to expand possible selections, then press <kbd>TAB</kbd> again to mark desired entries. Once desired entries are marked, press <kbd>Enter</kbd> or <kbd>Right</kbd>: marked entries will be inserted into the command line.
 
 _CliFM_ uses a Bash-style quoting system, so that this file name: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
 
