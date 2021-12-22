@@ -4,6 +4,7 @@ https://www.reddit.com/r/commandline/comments/pn69g0/difference_between_cli_and_
 https://itsfoss.com/gui-cli-tui/ \
 https://antarjaal.in/en/2020/11/gui-vs-cli-vs-tui/ \
 https://www.reddit.com/r/commandline/comments/gtsgna/when_did_cli_become_tui/ \
+https://www.reddit.com/r/commandline/comments/rc0hyu/contemplating_the_difference_between_cli_and_tui/ \
 https://en.wikipedia.org/wiki/Text-based_user_interface \
 https://en.wikipedia.org/wiki/Command-line_interface \
 https://en.wikipedia.org/wiki/Graphical_user_interface
