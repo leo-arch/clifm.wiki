@@ -383,9 +383,9 @@ _CliFM_ provides two TAB completion modes: `standard` and `fzf`.
 
 To enable the `fzf` mode, which depends on [FZF](https://github.com/junegunn/fzf) (version 0.17.5 or later), start _CliFM_ with the `--fzftab` command line option or set `TabCompletionMode` to `fzf` in the configuration file.
 
-If using  the `fzf` mode, the completions interface could be customized using the `FzfTabOptions` option in the configuration file. `--height`, `--margin`, `+i`/`-i`, `--query`, `--read0`, and `--ansi` will be appended to set up some details of the completions interface. Set this value to `none` to pass no option, to the empty string (`""`) to load the default values,<sup>1</sup> or to any other custom value. Unless set to `none`, any option specified here (except `--height`, see below) will override **FZF_DEFAULT_OPTS**.
+If using  the `fzf` mode, the completions interface could be customized using the `FzfTabOptions` option in the configuration file. `--height`, `--margin`, `+i`/`-i`, `--query`, `--read0`, and `--ansi` will be appended to set up some details of the completions interface. Set this value to `none` to pass no option, to the empty string (`""`) to load the default values,<sup>1</sup> or to any other custom value. Unless set to `none`, any option specified here will override **FZF_DEFAULT_OPTS**.
 
-The maximum size of the FZF window is by default 40% of the current terminal amount of line/rows. Use the **CLIFM_FZF_HEIGHT** environment variable to modify this value. Ex: `export CLIFM_FZF_HEIGHT=60%`. If `--height` is specified in **FZF_DEFAULT_OPTS**, nonetheless, it will be respected. 
+If set neither in `FzfTabOptions` nor in **FZF_DEFAULT_OPTS** (in this order), the height of the FZF window is set to the default value: 40% of the current terminal amount of line/rows.
 
 To use `fzf` global settings (defined in **FZF_DEFAULT_OPTS**), just set `FzfTabOptions` to `none`.
 
