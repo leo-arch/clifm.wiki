@@ -400,7 +400,7 @@ TAB completion is available for the following commands/cases:
 | | Observation | Multi-selection in FZF mode |
 | --- | --- | --- |
 | Command names | | No |
-| Paths | | No |
+| Paths | | Yes<sup>1</sup> <sup>2</sup> |
 | ELN's | Example: `s 12` -> <kbd>TAB</kbd> -> `s filename` (or, if 12 refers to a directory, `s dir/`). See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | No |
 | ELN ranges | See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | Yes<sup>1</sup> |
 | `sel` keyword | See [the sel keyword](#the-sel-keyword) | Yes<sup>1</sup> |
@@ -417,6 +417,8 @@ TAB completion is available for the following commands/cases:
 | Undelete trashed file | Via the [`undel` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Yes<sup>1</sup> |
 
 <sup>1</sup> Press <kbd>TAB</kbd> to expand possible selections, then press <kbd>TAB</kbd> again to mark desired entries. Once desired entries are marked, press <kbd>Enter</kbd> or <kbd>Right</kbd>: marked entries will be inserted into the command line.
+
+<sup>2</sup> Multi-selection, provided there is no slash in the query string, is available for the following commands: `ac`, `ad`, `bb`, `br`, `d`/`dup`, `p`/`pr`/`prop`, `r`, `s`, `t`/`tr`/`trash` , and `te`. 
 
 _CliFM_ uses a Bash-style quoting system, so that this file name: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
 
