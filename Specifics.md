@@ -73,7 +73,7 @@ The pipe (`CLIFM_BUS`) is deleted immediately after the execution of its content
 
 Programs inherit the environment from the parent process. However, if this inherited environment is not trusted, not secure, it is always a good idea to sanitize it using only sane values, preventing thus undesired and uncontrolled input that might endanger the program and the system itself.
 
-The `secure-environment` function forces CliFM to run on a such a sanitazed environment.
+The `secure-environment` function forces _CliFM_ to run on a such a sanitized environment.
 
 There are two secure-environment modes, the regular, and the full one. To enable the regular mode, run _CliFM_ with the `--secure-env` command line option. Otherwise, enable the full mode using `--secure-env-full`.
 
@@ -81,7 +81,7 @@ There are two secure-environment modes, the regular, and the full one. To enable
 
 **HOME**, **SHELL**, and **USER** are retrieved using **getpwuid(3)** (and thereby in a safe manner)
 **PATH** is set consulting **_PATH_STDPATH** (or **_CS_PATH** if the former is not available)
-**IFS** is set to a sane hardcoded value: " \n\t"
+**IFS** is set to a sane, hard-coded value: " \n\t"
 
 b) `Full`: this mode is just like the regular mode, except that _nothing is imported from the environment at all_ and only **PATH** and **IFS** are set (as described above). Everything else remains unset, and is the user's responsibility to set environment variables (via the `export` function), as needed. In this case, you might want to set, at least, **TERM**, and, if running in a graphical environment, **DISPLAY**.
 
