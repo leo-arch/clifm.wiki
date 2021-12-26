@@ -229,7 +229,7 @@ To compile features in/out consult the [compilation page](https://github.com/leo
 
 ## Getting help
 
-There are several ways of getting help in CliFM.
+There are several ways of getting help in _CliFM_.
 
 First and foremost, consult the [manpage](https://github.com/leo-arch/clifm/blob/master/misc/clifm.1.pdf) as usual:
 
@@ -241,12 +241,12 @@ The following commands/keybindings are also available:
 
 | Command / Keybinding | Action |
 | --- | --- |
-| `?` / `help` | Print a minimal list of options, commands, and keybindings |
+| `?` / `help` | Print some basic usage examples |
 | <kbd>F1</kbd> | Access the manpage (the full description/help is here) |
 | <kbd>F2</kbd> | Jump to the **COMMANDS** section of the manpage |
 | <kbd>F3</kbd> | Jump to the **KEYBOARD SHORTCUTS** section |
 
-A convenient way of getting full information about CliFM commands is via the `ih` action, bound by default to the interactive help plugin ([ihelp.sh](https://github.com/leo-arch/clifm/blob/master/plugins/ihelp.sh)).
+A convenient way of getting full information about _CliFM_ commands is via the `ih` action, bound by default to the interactive help plugin ([ihelp.sh](https://github.com/leo-arch/clifm/blob/master/plugins/ihelp.sh)).
 
 Just type `ih` to run the plugin (it depends on [FZF](https://github.com/junegunn/fzf)) and select the command you want to obtain information about.
 
