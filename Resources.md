@@ -34,3 +34,6 @@ https://stackoverflow.com/questions/457994/what-characters-should-be-restricted-
 https://www.mtu.edu/umc/services/websites/writing/characters-avoid/ \
 https://www.cyberciti.biz/faq/linuxunix-rules-for-naming-file-and-directory-names/ \
 https://www.cyberciti.biz/faq/linux-file-names/
+
+## Sanitized environment
+https://www.oreilly.com/library/view/secure-programming-cookbook/0596003943/ch01s01.html
