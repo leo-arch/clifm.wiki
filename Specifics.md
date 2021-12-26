@@ -77,9 +77,10 @@ The `secure-environment` function forces _CliFM_ to run on a such a sanitized en
 
 There are two secure-environment modes, the regular, and the full one. To enable the regular mode, run _CliFM_ with the `--secure-env` command line option. Otherwise, enable the full mode using `--secure-env-full`.
 
-**a)** `Regular`: in this mode, the inherited environment is cleared, though a few variables are be preserved to keep _CliFM_ running as stable as possible. These preserved variables are: **TERM**, **DISPLAY**, **LANG**, **TZ**, and, if FZF TAB completion mode is enabled, **FZF_DEFAULT_OPTS**.
+**a)** `Regular`: in this mode, the inherited environment is cleared, though a few variables are preserved to keep _CliFM_ running as stable as possible. These preserved variables are: **TERM**, **DISPLAY**, **LANG**, **TZ**, and, if FZF TAB completion mode is enabled, **FZF_DEFAULT_OPTS**.
 
-**HOME**, **SHELL**, and **USER** are retrieved using **getpwuid(3)** (and thereby in a safe manner)
+The following variables are set in an environment agnostic way (that is, securely):
+**HOME**, **SHELL**, and **USER** are retrieved using **getpwuid(3)**
 **PATH** is set consulting **_PATH_STDPATH** (or **_CS_PATH** if the former is not available)
 **IFS** is set to a sane, hard-coded value: " \n\t"
 
