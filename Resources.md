@@ -36,6 +36,10 @@ https://www.mtu.edu/umc/services/websites/writing/characters-avoid/ \
 https://www.cyberciti.biz/faq/linuxunix-rules-for-naming-file-and-directory-names/ \
 https://www.cyberciti.biz/faq/linux-file-names/
 
-## Sanitized environment
+## Secure environment
 https://www.oreilly.com/library/view/secure-programming-cookbook/0596003943/ch01s01.html \
 https://wiki.sei.cmu.edu/confluence/display/c/ENV03-C.+Sanitize+the+environment+when+invoking+external+programs
+
+## Secure commands
+https://wiki.sei.cmu.edu/confluence/display/c/STR02-C.+Sanitize+data+passed+to+complex+subsystems \
+https://wiki.sei.cmu.edu/confluence/display/java/IDS07-J.+Sanitize+untrusted+data+passed+to+the+Runtime.exec%28%29+method
