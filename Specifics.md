@@ -73,7 +73,7 @@ The pipe (`CLIFM_BUS`) is deleted immediately after the execution of its content
 
 Programs inherit the environment from the parent process. However, if this inherited environment is not trusted, not secure, it is always a good idea to sanitize it using only sane values, preventing thus undesired and uncontrolled input that might endanger the program and the system itself.
 
-The `secure-environment` function forces _CliFM_ to run on a such a sanitized environment.
+The `secure-environment` function forces _CliFM_ to run on such a sanitized environment.
 
 There are two secure-environment modes, the regular, and the full one. To enable the regular mode, run _CliFM_ with the `--secure-env` command line option. Otherwise, enable the full mode using `--secure-env-full`.
 
