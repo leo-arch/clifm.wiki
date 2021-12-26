@@ -20,7 +20,8 @@ https://wiki.archlinux.org/title/List_of_applications/Utilities#File_managers
 ## KISS Principle
 http://www.softpanorama.org/SE/kiss.shtml \
 https://wiki.archlinux.org/title/Arch_terminology#KISS \
-https://en.wikipedia.org/wiki/KISS_principle
+https://en.wikipedia.org/wiki/KISS_principle \
+https://www.interaction-design.org/literature/article/kiss-keep-it-simple-stupid-a-design-principle
 
 ## Orthodox File Managers
 http://www.softpanorama.org/OFM/Standards/index.shtml
@@ -36,4 +37,5 @@ https://www.cyberciti.biz/faq/linuxunix-rules-for-naming-file-and-directory-name
 https://www.cyberciti.biz/faq/linux-file-names/
 
 ## Sanitized environment
-https://www.oreilly.com/library/view/secure-programming-cookbook/0596003943/ch01s01.html
+https://www.oreilly.com/library/view/secure-programming-cookbook/0596003943/ch01s01.html \
+https://wiki.sei.cmu.edu/confluence/display/c/ENV03-C.+Sanitize+the+environment+when+invoking+external+programs
