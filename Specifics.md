@@ -88,6 +88,8 @@ The following variables are set in an environment agnostic way (that is, securel
 
 Be aware that enabling `secure-environment` (specially in the full mode) might break some functions, depending on the system configuration.
 
+Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources#sanitized-environment) for more information.
+
 ---
 
 ## Files
