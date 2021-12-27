@@ -42,4 +42,7 @@ https://wiki.sei.cmu.edu/confluence/display/c/ENV03-C.+Sanitize+the+environment+
 
 ## Secure commands
 https://wiki.sei.cmu.edu/confluence/display/c/STR02-C.+Sanitize+data+passed+to+complex+subsystems \
-https://wiki.sei.cmu.edu/confluence/display/java/IDS07-J.+Sanitize+untrusted+data+passed+to+the+Runtime.exec%28%29+method
+https://wiki.sei.cmu.edu/confluence/display/java/IDS07-J.+Sanitize+untrusted+data+passed+to+the+Runtime.exec%28%29+method \
+https://www.geeksforgeeks.org/command-injection-vulnerability-mitigation \
+https://en.wikipedia.org/wiki/Code_injection \
+https://stackoverflow.com/questions/44799/preventing-command-line-injection-attacks
