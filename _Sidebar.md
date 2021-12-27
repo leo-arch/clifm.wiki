@@ -30,6 +30,7 @@
 
 ---
 ## _CliFM_ specifics
+[Security](https://github.com/leo-arch/clifm/wiki/Specifics#security)
 [Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) \
 [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) \
 [Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) \
