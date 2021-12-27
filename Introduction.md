@@ -399,7 +399,7 @@ For more information about each of these commands click on the link provided by 
 | `d` | `dup` | _SOURCE [DEST]_ | Duplicate files | `d file1 file2` | [Here](#d-dup-files) |
 | `ds` | `desel` | _[*, a, all] [FILE ...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt-d</kbd> | [Here](#ds-desel--a-all-file-) |
 | | `edit` | _[reset] [APPLICATION]_ | Edit or generate a new configuration file | `edit` - <kbd>F10</kbd> | [Here](#edit-reset-application) |
-| `exp` | `export` | _[FILE ...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl-Alt-e</kbd> | [Here](#exp-export-file-) |
+| `exp` | | _[FILE ...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl-Alt-e</kbd> | [Here](#exp-export-file-) |
 | `ext` | | _[on, off, status]_ | Toggle external commands on/off | `ext off` | [Here](#ext-on-off-status) |
 | `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | `f` - <kbd>Shift-Right</kbd> or <kbd>Alt-k</kbd> | [Here](#f-forth-h-hist-clear-eln) |
 | `fc` | `filescounter` | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt-g</kbd> | [Here](#fc-filescounter-on-off-status) |
