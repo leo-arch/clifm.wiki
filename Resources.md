@@ -47,4 +47,5 @@ https://www.geeksforgeeks.org/command-injection-vulnerability-mitigation \
 https://en.wikipedia.org/wiki/Code_injection \
 https://stackoverflow.com/questions/44799/preventing-command-line-injection-attacks \
 https://cwe.mitre.org/data/definitions/77.html \
-https://cwe.mitre.org/data/definitions/78.html
+https://cwe.mitre.org/data/definitions/78.html \
+https://owasp.org/www-community/attacks/Command_Injection
