@@ -15,6 +15,7 @@
 * [Profiles](#profiles)
 * [Light mode](#light-mode)
 * [Stealth mode](#stealth-mode)
+* [Security](#security)
 
 ---
 
@@ -66,29 +67,6 @@ echo "s *.png" > "$CLIFM_BUS"
 instructs _CliFM_ to select all files in the current directory ending with ".png"
 
 The pipe (`CLIFM_BUS`) is deleted immediately after the execution of its content and recreated before running any other plugin.
-
----
-
-## Secure environment
-
-Programs inherit the environment from the parent process. However, if this inherited environment is not trusted, not secure, it is always a good idea to sanitize it using only sane values, preventing thus undesired and uncontrolled input that might endanger the program and the system itself.
-
-The `secure-environment` function forces _CliFM_ to run on such a sanitized environment.
-
-There are two secure-environment modes, the regular, and the full one. To enable the regular mode, run _CliFM_ with the `--secure-env` command line option. Otherwise, enable the full mode using `--secure-env-full`.
-
-**a)** `Regular`: in this mode, the inherited environment is cleared, though a few variables are preserved to keep _CliFM_ running as stable as possible. These preserved variables are: **TERM**, **DISPLAY**, **LANG**, **TZ**, and, if FZF TAB completion mode is enabled, **FZF_DEFAULT_OPTS**.
-
-The following variables are set in an environment agnostic way (that is, securely):
-* **HOME**, **SHELL**, and **USER** are retrieved using **getpwuid(3)**
-* **PATH** is set consulting **_PATH_STDPATH** (or **_CS_PATH** if the former is not available)
-* **IFS** is set to a sane, hard-coded value: " \n\t"
-
-**b)** `Full`: this mode is just like the regular mode, except that _nothing is imported from the environment at all_ and only **PATH** and **IFS** are set (as described above). Everything else remains unset, and it's the user's responsibility to set environment variables (via the `export` function) as needed. In this case, you might want to set, at least, **TERM**, and, if running in a graphical environment, **DISPLAY**.
-
-Be aware that enabling `secure-environment` (specially in the full mode) might break some functions, depending on the system configuration.
-
-Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources#sanitized-environment) for more information.
 
 ---
 
@@ -803,3 +781,60 @@ There is however one drawback: Since no file is read, all those features dependi
 To start _CliFM_ in stealth mode use the `-S`, `--stealth-mode` command line option.
 
 An uppercase `s` (by default bold blue) at the left of the prompt indicates that you are running in stealth mode.
+
+## Security
+
+Since CliFM executes OS commands, it needs to provide a way to securely run these commands, specially when it comes to untrusted environments. Two features are provided to achieve this aim:
+
+* Secure environment
+* Secure commands
+
+Both features are aimed to protect the program and the system as such from malicious input, either coming from environment variables or from indirect input, that is to say, input coming not from the command line (in which is assumed that it is the user herself who is executing the given command), but from files: this is the case of default associated applications (the `mime` command), autocommands, (un)mount commands (via the `net` command), just as profile and prompt commands.
+
+In an untrusted environment, an attacker could cause unexpected and insecure behavior using environment variables, or inject malicious commands via indirect input, commands which will be later executed by _CliFM_ without the user's consent (i.e. automatically). This is why we provide a mechanism to _minimize_ this danger: if running in an untrusted environment, the secure environment and secure commands features are there to prevent (at least as far as possible) this kind of attacks.
+
+---
+
+### A) Secure environment
+
+Programs inherit the environment from the parent process. However, if this inherited environment is not trusted, not secure, it is always a good idea to sanitize it using only sane values, preventing thus undesired and uncontrolled input that might endanger the program and the system itself.
+
+The `secure-environment` function forces _CliFM_ to run on such a sanitized environment.
+
+There are two secure-environment modes, the regular, and the full one. To enable the regular mode, run _CliFM_ with the `--secure-env` command line option. Otherwise, enable the full mode using `--secure-env-full`.
+
+**a)** `Regular`: in this mode, the inherited environment is cleared, though a few variables are preserved to keep _CliFM_ running as stable as possible. These preserved variables are: **TERM**, **DISPLAY**, **LANG**, **TZ**, and, if FZF TAB completion mode is enabled, **FZF_DEFAULT_OPTS**.
+
+The following variables are set in an environment agnostic way (that is, securely):
+* **HOME**, **SHELL**, and **USER** are retrieved using **getpwuid(3)**
+* **PATH** is set consulting **_PATH_STDPATH** (or **_CS_PATH** if the former is not available)
+* **IFS** is set to a sane, hard-coded value: " \n\t"
+
+**b)** `Full`: this mode is just like the regular mode, except that _nothing is imported from the environment at all_ and only **PATH** and **IFS** are set (as described above). Everything else remains unset, and it's the user's responsibility to set environment variables (via the `export` function) as needed. In this case, you might want to set, at least, **TERM**, and, if running in a graphical environment, **DISPLAY**.
+
+Be aware that enabling `secure-environment` (specially in the full mode) might break some functions, depending on the system configuration.
+
+Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources#sanitized-environment) for more information.
+
+---
+
+### B) Secure commands
+
+The secure commands function preforms two different, though intrinsically related tasks to mitigate command injection:
+
+**a)** It validates commands using a **whitelist** of safe characters. This set of safe characters vary depending on the command being executed:
+
+* Net command: `a-zA-Z -_.,/=`
+* Prompt, profile, autocommands: `a-zA-Z -_.,/"'`
+* Mime command: `az-AZ -_.,%&`
+
+Commands containing _at least one_ unsafe character will be rejected. Of course, we cannot (and should not) prevent what looks like legitimate, benign commands from being executed. But we can stop commands that, in an untrusted environment, look suspicious. This is specially the case of stream redirection (`>`), pipes (`|`), sequential (`;`) and conditional execution (`&&`, `||`), command substitution (`$(cmd)`), and environment variables (`$VAR`).
+
+**b)** Unless already running in a secure environment (via the `--secure-env-full` option), a sanitized environment will be created for the command to be executed (returning afterwards to the original environment). The values for this secure environment are as follows:
+
+| Variable | Value |
+| --- | --- |
+| `PATH` | Taken from `_PATH_STDPATH` |
+| `IFS` | `" \t\n"` |
+| `USER`, `HOME`, `SHELL` | Retrieved from the password database via [getpwuid(3)](https://linux.die.net/man/3/getpwuid) |
+| `TERM` | Set to `xterm` (only if running in a graphical environment). Otherwise, unset. |
