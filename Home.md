@@ -33,6 +33,7 @@
     - [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks)
     - [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)
   - [_CliFM_ specifics](https://github.com/leo-arch/clifm/wiki/Specifics)
+    - [Security](https://github.com/leo-arch/clifm/wiki/Specifics#security)
     - [Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)
     - [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)
     - [Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name)
