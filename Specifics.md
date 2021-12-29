@@ -834,9 +834,10 @@ Commands containing _at least one_ unsafe character will be rejected. Of course,
 
 | Variable | Value |
 | --- | --- |
-| `PATH` | Taken from `_PATH_STDPATH` |
+| `PATH` | Taken from `_PATH_STDPATH` (or `_CS_PATH` is the former isn't defined) |
 | `IFS` | `" \t\n"` |
 | `USER`, `HOME`, `SHELL` | Retrieved from the password database via [getpwuid(3)](https://linux.die.net/man/3/getpwuid) |
 | `TERM` | Set to `xterm` (only if running in a graphical environment). Otherwise, unset. |
+| `DISPLAY` | Set to default value: `localhost:0.0` (only if running in a graphical environment). Otherwise, unset. |
 
 Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources#secure-commands) for more information
