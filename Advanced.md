@@ -417,7 +417,7 @@ This shell function allows your shell to cd into the last directory visited by C
 1) Customize the below function (you can find it in `/usr/share/clifm/functions/cd_on_quit.sh`) as you need and source the file from your shell configuration file (e.g., `.bashrc`, `.zshrc`, etc):
 
 ```sh
-export /usr/share/clifm/functions/cd_on_quit.sh
+source /usr/share/clifm/functions/cd_on_quit.sh
 ```
 
 2) Restart your shell (for changes to take effect)
@@ -445,7 +445,7 @@ This file picker function allows you to use CliFM as a file selector or picker f
 1) Customize the below function (you can find it in `/usr/share/clifm/functions/file_picker.sh`) as you need and source the file from you shell configuration file (`.bashrc`, `.zshrc`, etc):
 
 ```sh
-export /usr/share/clifm/functions/cd_on_quit.sh
+source /usr/share/clifm/functions/cd_on_quit.sh
 ```
 
 2) Restart your shell for changes to take effect.
@@ -485,7 +485,7 @@ Since CliFM can spawn a subshell from within itself (via the `;` or `:` command)
 To achieve this source this file, `/usr/share/clifm/functions/subshell_notive.sh` from your shell configuration file (say `~/.bashrc`, `~/.zshrc`, etc) and then restart your shell:
 
 ```sh
-export /usr/share/clifm/functions/file_picker.sh
+source /usr/share/clifm/functions/file_picker.sh
 ```
 
 Of course, you can just copy the following line to your shell configuration file (after the `PS1` assignment line):
