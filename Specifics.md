@@ -789,7 +789,7 @@ Since _CliFM_ executes OS commands, it needs to provide a way to securely run th
 * Secure environment
 * Secure commands
 
-Both features are aimed to protect the program and the system as such from malicious input, either coming from environment variables or from indirect input, that is to say, input coming not from the command line (in which is assumed that it is the user herself who is executing the given command), but from files: this is the case of default associated applications (the `mime` command), autocommands, (un)mount commands (via the `net` command), just as profile and prompt commands.
+Both features are aimed to protect the program and the system as such from malicious input, either coming from environment variables or from indirect input, that is to say, input coming not from the command line (which is to be taken as trusted input), but from files: this is the case of default associated applications (the `mime` command), autocommands, (un)mount commands (via the `net` command), just as profile and prompt commands.
 
 In an untrusted environment, an attacker could cause unexpected and insecure behavior (even command injection) using environment variables,<sup>1</sup> or inject malicious commands via indirect input, commands which will be later executed by _CliFM_ without the user's consent (i.e. automatically). This is why we provide a mechanism to _minimize_ this danger: if running in an untrusted environment, the secure environment and secure commands features are there to prevent (at least as far as possible) this kind of attacks.
 
