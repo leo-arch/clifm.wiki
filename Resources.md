@@ -7,7 +7,9 @@ https://www.reddit.com/r/commandline/comments/gtsgna/when_did_cli_become_tui/ \
 https://www.reddit.com/r/commandline/comments/rc0hyu/contemplating_the_difference_between_cli_and_tui/ \
 https://en.wikipedia.org/wiki/Text-based_user_interface \
 https://en.wikipedia.org/wiki/Command-line_interface \
-https://en.wikipedia.org/wiki/Graphical_user_interface
+https://en.wikipedia.org/wiki/Graphical_user_interface \
+https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop \
+https://codewith.mu/en/tutorials/1.0/repl
 
 # *nix terminal file managers
 
