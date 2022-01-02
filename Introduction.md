@@ -327,7 +327,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-cd-auto` | By default, CliFM changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
 | | `--no-classify` | Do not append file type indicators<sup>1</sup> |
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
-| | `--no-color` | Disable [file type colors](https://github.com/leo-arch/clifm/wiki/Customization#colors) for files listing<sup>1</sup> |
+| | `--no-color` | Disable colors<sup>1</sup> |
 | | `--no-columns` | Disable columned files listing |
 | | `--no-eln` | Do not print ELN's |
 | | `--no-file-cap` | Do not check for files capabilities when listing files |
