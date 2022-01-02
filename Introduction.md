@@ -397,7 +397,7 @@ For more information about each of these commands click on the link provided by 
 | `cd` | | _[ELN/DIR]_ | Change directory to _ELN/DIR_ | `cd 2` or `cd mydir` | [Here](#cd-elndir) |
 | `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns-on-off) |
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
-| `cs` | `colorschemes` | _[edit] [NAME]_ | List, set or edit color schemes | `cs green-256` (change to color scheme named `green-256`) | [Here](#cs-colorschemes-edit-name) |
+| `cs` | `colorschemes` | _[edit [APP]] [NAME]_ | List, set or edit color schemes | `cs green-256` (change color scheme to `green-256`) | [Here](#cs-colorschemes-edit-app-name) |
 | `d` | `dup` | _SOURCE [DEST]_ | Duplicate files | `d file1 file2` | [Here](#d-dup-files) |
 | `ds` | `desel` | _[*, a, all] [FILE ...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt-d</kbd> | [Here](#ds-desel--a-all-file-) |
 | | `edit` | _[reset] [APPLICATION]_ | Edit or generate a new configuration file | `edit` - <kbd>F10</kbd> | [Here](#edit-reset-application) |
@@ -495,7 +495,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [cd](#cd-elndir)
 * [cl, columns](#cl-columns-on-off)
 * [cmd, commands](#cmd-commands)
-* [cs, colorschemes](#cs-colorschemes-edit-name)
+* [cs, colorschemes](#cs-colorschemes-edit-app-name)
 * [d, dup](#d-dup-files)
 * [ds, desel](#ds-desel--a-all-file-)
 * [edit](#edit-reset-application)
@@ -858,9 +858,9 @@ Show this list of commands. A more convenient way of getting information about C
 
 ---
 
-#### **cs, colorschemes** _[edit] [NAME]_
+#### **cs, colorschemes** _[edit [APP]] [NAME]_
 
-With no arguments, list available color schemes. Use the `edit` option to open the configuration file of the current color scheme. Otherwise, just switch to the color scheme _NAME_. TAB completion is available for this function.
+With no arguments, list available color schemes. Use the `edit` option to open/edit the configuration file of the current color scheme (open the file with `APP` if specified, or with the default associated application otherwise). If `NAME` is specified, just switch to the color scheme _NAME_. TAB completion is available for this function.
 
 ---
 
