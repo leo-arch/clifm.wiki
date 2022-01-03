@@ -385,7 +385,7 @@ For more information about each of these commands click on the link provided by 
 | `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell | `;chmod 644 45` (change permissions of the file whose ELN is 45) | [Here](#cmd-cmd) |
 | `ac`, `ad` | | _ELN/FILE ... n_ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl-Alt-a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad-elnfile--n) |
 | `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | `acd off` | [Here](#acd-autocd-on-off-status) |
-| | `actions` | _[edit]_ | List actions or edit the actions file | `actions edit` | [Here](#actions-edit) |
+| | `actions` | _[edit [APP]]_ | List actions or edit the actions file | `actions edit` | [Here](#actions-edit-app) |
 | | `alias` | _[import FILE]_ | List aliases or import them from FILE | `alias import ~/.bashrc` | [Here](#alias-import-file) |
 | `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open-on-off-status) |
 | `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back-h-hist-clear-eln) |
@@ -484,7 +484,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [;CMD](#cmd-cmd)
 * [ac, ad](#ac-ad-elnfile--n)
 * [acd, autocd](#acd-autocd-on-off-status)
-* [actions](#actions-edit)
+* [actions](#actions-edit-app)
 * [alias](#alias-import-file)
 * [ao auto-open](#ao-auto-open-on-off-status)
 * [b, back](#b-back-h-hist-clear-eln)
@@ -618,9 +618,9 @@ Toggle the autocd function on/off. If set to on, `DIR` amounts to `cd DIR`.
 
 ---
 
-#### **actions** _[edit]_
+#### **actions** _[edit [APP]]_
 
-With no argument, lists available custom actions (_AKA_, plugins). Use the 'edit' option to add, remove or modify custom actions. The aim of this function is to allow the user to easily add custom commands and functions to CliFM. In other words, the actions function is a plugins capability.
+With no argument, lists available custom actions (_AKA_, plugins). Use the 'edit' option to add, remove or modify custom actions (using `APP` is specified or the default associated application otherwise). The aim of this function is to allow the user to easily add custom commands and functions to _CliFM_. In other words, the actions function is a plugins capability.
 
 The general procedure is quite simple:
 
