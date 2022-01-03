@@ -258,7 +258,9 @@ Just type `ih` to run the plugin (it depends on [FZF](https://github.com/junegun
 
 ![interface](https://github.com/leo-arch/clifm/blob/master/images/interface_description.png)
 
-Though this is the defualt interface, it could be heavily customized. Consult the [customization page](https://github.com/leo-arch/clifm/wiki/Customization).
+**EDIT**: Messages, trash, and selected files indicators include now a counter indicating the amount of items of the corresponding function. For example, if you selected 13 files, you'll see `*13`, and if you trashed 3 files, you'll see `T3`. 
+
+Though this is the default interface, it could be heavily customized. Consult the [customization page](https://github.com/leo-arch/clifm/wiki/Customization).
 
 ---
 
