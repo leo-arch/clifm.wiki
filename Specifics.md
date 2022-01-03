@@ -824,27 +824,29 @@ Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources
 
 Some commands are automatically executed by _CliFM_: (un)mount commands (via the `net` command), opening applications (via `Lira`), just as prompt, profile, and autocommands. These commands are read from a configuration file and then executed. Now, if an attacker has access to any of these files, she might force _CliFM_ to run any arbitrary command, and thereby possibly exposing the whole system. 
 
-Every time a command is thus _automatically_ executed via the system shell (i.e. without the user's direct consent), the secure commands function performs two different, though intrinsically related tasks aimed to mitigate command injection and/or unexpected behavior:
+Every time a command is thus _automatically_ executed via the system shell (i.e. without the user's direct consent), the secure commands function performs three different, though intrinsically related tasks aimed to mitigate command injection and/or unexpected behavior:
 
-**a)** It validates commands using a **whitelist** of safe characters. This set of safe characters slightly vary depending on the command being executed:
+**a**) Only command _base names_ are allowed: `nano`, for instance, is allowed, while `/usr/bin/nano` is not. In this way we can guarantee that only commands found in a sanitized **PATH** (see the point `c` below) will be executed. This is done in order to prevent the execution of custom binaries/scripts, for example: `/tmp/exec_file`.
+
+**b)** Commands are validated using a **whitelist** of safe characters (mostly to prevent stream redirection, conditional execution, and so on, for example, `your_command;some_injected_command`). This set of safe characters slightly vary depending on the command being executed (because they allow different syntaxes):
 
 * Net command: `a-zA-Z -_.,/=`
 * Prompt, profile, autocommands: `a-zA-Z -_.,/"'`
 * Mime command: `az-AZ -_.,%&`<sup>1</sup>
 
-<sup>1</sup> Though _Lira_, who takes care of automatically choose available applications to open a given file, does not execute commands via the system shell, it still allows the user the use of environment variables (like **TERM** and **EDITOR**), and insofar as the content of these variables comes from an untrusted source (the environment), this content must be checked as well. Needless to say, _Lira_ allows the use of a single ampersand character to run the opening application in the background. However, two consequtive ampersand characters are not allowed: this construct conditionally executes a second, possibilly arbitrary command, next to the first one (supposedly the opening application).
+<sup>1</sup> Though _Lira_, who takes care of automatically choose available applications to open a given file, does not execute commands via the system shell, it still allows the user to use environment variables (like **TERM** and **EDITOR**), and insofar as the content of these variables comes from an untrusted source (the environment), this content must be checked as well. Needless to say, _Lira_ allows the use of a single ampersand character to run the opening application in the background. However, two consequtive ampersand characters are not allowed: this construct conditionally executes a second, possibilly arbitrary command, next to the first one (supposedly the opening application).
 
 Commands containing _at least one_ unsafe character will be rejected. Of course, we cannot (and should not) prevent what looks like legitimate, benign commands from being executed. But we can stop commands that, in an untrusted environment, look suspicious. This is specially the case of stream redirection (`>`), pipes (`|`), sequential (`;`) and conditional execution (`&&`, `||`), command substitution (`$(cmd)`), and environment variables (`$VAR`).
 
-**b)** Unless already running in a secure environment (via the `--secure-env-full` option), a [sanitized environment](#a-secure-environment) will be created for the command to be executed via the system shell (returning afterwards to the original environment). The values for this secure environment are:
+**c)** Unless already running in a secure environment (via the `--secure-env` or `--secure-env-full` options), a [sanitized environment](#a-secure-environment) will be created for the command to be executed via the system shell (restoring immediately afterwards the original environment). The values for this secure environment are:
 
 | Variable | Value |
 | --- | --- |
-| `PATH` | Taken from `_PATH_STDPATH` (or `_CS_PATH` is the former isn't defined) |
+| `PATH` | Taken from `_PATH_STDPATH` (or `_CS_PATH` if the former isn't defined) |
 | `IFS` | `" \t\n"` |
 | `USER`, `HOME`, `SHELL` | Retrieved from the password database via [getpwuid(3)](https://linux.die.net/man/3/getpwuid) |
 | `LOGNAME` | Same as `USER` |
 | `DISPLAY`, `TZ`, `LANG`, `TERM` | Imported from the environment and sanitized |
 | `LC_ALL` | Same as `LANG` |
 
-Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources#secure-commands) for more information
+Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources#secure-commands) for more information.
