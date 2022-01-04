@@ -24,6 +24,7 @@ Data retrieved via `htop`
 | --- | --- | --- |
 | ranger | 44692 | 537M |
 | rnr | 20696 | fails |
+| rtfm | 19740 | 127M |
 | xplr | 13512 | 153M |
 | lf | 11564 | 103M |
 | mc | 11324 | 35M |
@@ -99,18 +100,19 @@ Data retrieved using `strace -c`
 | lsd | 72677 |
 | xplr | 29805 |
 | exa |  17604 |
+| **clifm** | **17061** |
 | ranger | 15942 |
-| **clifm** | **13982** |
 | clex | 13717 |
 | fff | 13485 |
+| rtfm | 12349 |
 | broot | 11698 |
 | mc | 7759 |
 | pilot | 6508 |
 | fm.awk | 5559 |
 | rnr | 4941 |
-| **clifm (light)** | **4535** |
 | nnn | 4304 |
 | ls | 4156 |
+| **clifm (light)** | **3897** |
 | lf | 237 |
 
 ### c.2) Listing time: CliFM vs ls (listing 100000 files)
