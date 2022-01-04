@@ -401,6 +401,7 @@ TAB completion is available for the following commands/cases:
 | | Observation | Multi-selection in FZF mode |
 | --- | --- | --- |
 | Command names | | No |
+| Environment variables | | No |
 | Paths | | Yes<sup>1</sup> <sup>2</sup> |
 | ELN's | Example: `s 12` -> <kbd>TAB</kbd> -> `s filename` (or, if 12 refers to a directory, `s dir/`). See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | No |
 | ELN ranges | See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | Yes<sup>1</sup> |
