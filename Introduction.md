@@ -414,7 +414,7 @@ For more information about each of these commands click on the link provided by 
 | | `history` | _[edit] [clear] [-n]_ | List, edit or clear the commands history list | `history -10` (list last 10 entries) | [Here](#history-edit-clear--n) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons-on-off) |
 | `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-str--jo-num-je) |
-| `kb` | `keybinds` | _[edit] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-reset-readline) |
+| `kb` | `keybinds` | _[edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-app-reset-readline) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm-on-off) |
 | | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | `log` | [Here](#log-clear-on-off-status) |
 | | `media` | | Handle storage devices | `media` | [Here](#media) | 
@@ -512,7 +512,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [history](#history-edit-clear--n)
 * [icons](#icons-on-off)
 * [j, jump](#j-jc-jl-jp-str--jo-num-je)
-* [kb, keybinds](#kb-keybinds-edit-reset-readline)
+* [kb, keybinds](#kb-keybinds-edit-app-reset-readline)
 * [lm](#lm-on-off)
 * [log](#log-clear-on-off-status)
 * [media](#media)
@@ -1032,9 +1032,9 @@ To reset or modify the jump database as you wish, simply open the jump file usin
 
 ---
 
-#### **kb, keybinds** _[edit] [reset] [readline]_
+#### **kb, keybinds** _[edit [APP]] [reset] [readline]_
 
-With no argument, prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option. If you somehow messed up your keybinds, use the `reset` option to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by CliFM, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
+With no argument, prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise). If you somehow messed up your keybinds, use the `reset` option to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by CliFM, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
 
 ---
 
