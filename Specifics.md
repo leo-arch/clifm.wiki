@@ -312,13 +312,13 @@ If the placeholder is not specified, the file name will be appended to the comma
 
 * For GUI applications:
 ```sh
-APP %f &>/dev/null &
+APP %f &
 ```
 
 * For terminal applications:
 
 ```sh
-TERM -e APP %f &>/dev/null &
+TERM -e APP %f &
 ```
 
 Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respectively). The `-e` option might vary depending on the terminal emulator used.
@@ -352,7 +352,7 @@ X:^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem
 
 * In case of MIME types, you can also write the entire expression without relying on any regular expression. For example:
 ```sh
-!X:text/plain=$TERM -e $EDITOR %f &>/dev/null &;$VISUAL;nano;vi
+!X:text/plain=$TERM -e $EDITOR %f &;$VISUAL;nano;vi
 ```
 
 #### Environment variables
@@ -360,7 +360,7 @@ X:^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem
 Environment variables (e.g. `$TERM`, `$EDITOR`, `$VISUAL`, `$BROWSER`, and even `$PAGER`) are also recognized by `Lira`. You can even set custom environment variables to be used exclusively by _CliFM_. For example, you can set `CLIFM_TERM`, `CLIFM_EDITOR`, and `CLIFM_PDF`, and the use them to define some associations:
 
 ```sh
-X:text/plain=$CLIFM_TERM -e $CLIFM_EDITOR %f &>/dev/null &
+X:text/plain=$CLIFM_TERM -e $CLIFM_EDITOR %f &
 X:E:^pdf$=$CLIFM_PDF &
 ```
 
