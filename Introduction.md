@@ -935,7 +935,7 @@ Print an extract from 'What is Free Software?', written by Richard Stallman.
 With no argument, print the current filter. To remove the current filter use the `unset` option. To set a new filter enter `ft REGEX`, for example: 
 
 ```sh
-ft ^.
+ft !^\.
 ```
 to prevent hidden files from being listed, or
 
