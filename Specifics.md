@@ -270,7 +270,7 @@ Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration 
 
 ## Resource opener
 
-As CliFM's built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line. It does this by automatically parsing a MIME list file (see the [files section](https://github.com/leo-arch/clifm/wiki/Specifics#files)): it looks first for a matching pattern (either a MIME type or a file extension), then checks the existence of the command associated with this pattern, and finally executes it.
+As CliFM's built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as [standalone resource opener](#using-clifm-as-a-standalone-resource-opener)). It does this by automatically parsing a MIME list file (see the [files section](https://github.com/leo-arch/clifm/wiki/Specifics#files)): it looks first for a matching pattern (either a MIME type or a file extension), then checks the existence of the command associated with this pattern, and finally executes it.
 
 `Lira` is controlled via the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the MIME list file.
 
@@ -365,6 +365,25 @@ X:E:^pdf$=$CLIFM_PDF &
 ```
 
 For more information take a look at the [mimelist file](https://github.com/leo-arch/clifm/wiki/Specifics#mimelist-file) itself. Access this file by pressing <kbd>F6</kbd> or entering `mm edit`.
+
+#### Using _CliFM_ as a standalone resource opener
+
+Thought _CliFM_ is a file manager, it can be used as a simple resource opener via the `--open` command line option. For example:
+
+```sh
+clifm --open /path/to/my_file.jpg
+clifm --open /path/to/my_dir
+clifm --open https://some_domain
+```
+
+**NOTE**: When opening web resources _CliFM_ will query the mimelist file using `text/html` as MIME type. Whatever association it finds for this specific MIME type will be used to open the web resource.
+
+Positional parameters could be used as well, provided the parameter does not point to a directory name, in which case it will be used as _CliFM_ starting path. For instance:
+
+```sh
+clifm /path/to/my_file.jpg
+clifm https://some_domain
+```
 
 ---
 
