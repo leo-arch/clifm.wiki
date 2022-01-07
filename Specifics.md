@@ -378,7 +378,7 @@ Environment variables (e.g. `$TERM`, `$EDITOR`, `$VISUAL`, `$BROWSER`, and even 
 
 ```sh
 X:text/plain=$CLIFM_TERM -e $CLIFM_EDITOR %f &
-X:N:.*\.pdf$=$CLIFM_PDF &
+X:N:.*\.pdf$=$CLIFM_PDF %f &
 ```
 
 For more information take a look at the [mimelist file](https://github.com/leo-arch/clifm/wiki/Specifics#mimelist-file) itself. Access this file by pressing <kbd>F6</kbd> or entering `mm edit`.
