@@ -334,11 +334,11 @@ Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respec
 
 #### Examples
 
-* Match file name exactly:
+* Match a file name exactly:
 X:N:some_filename:leafpad;mousepad;kate;gedit
 **Note**: If the file name contains a dot, quote it like this: `some_file\.ext` to prevent the REGEX parser from interpreting it.
 
-* Match file name partially (every file name starting with `str`):
+* Match a file name partially (every file name starting with `str`):
 X:N:^str.*:leafpad;mousepad;kate;gedit
 
 * Match single file extension: \
