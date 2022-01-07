@@ -299,18 +299,21 @@ Each line in the MIME list file consists of:
 
 Note that the syntax departs here from the _Freedesktop_ specification in that we do not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
 
-~~[!]X[:E]:MIME=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...~~
+~~[!]X[:E]:REGEX=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...~~
 ```sh
-[!]X[:N]:MIME=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
+[!]X[:N]:REGEX=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
 ```
+
 #### The %f placeholder
 
-Use the **%f** placeholder to specify the position of the file name to be executed in the command, for example:
+Use the **%f** placeholder to specify the position of the file to be opened in the command, for example:
 ```sh
 mpv %f --terminal=no
 ```
 
-If the placeholder is not specified, the file name will be appended to the command string.
+will be translated into: `mpv FILE --terminal=no`
+
+If the placeholder is not specified, the file to be opened will be appended to the command string. Thus, this: `mpv --terminal=no` amounts to this: `mpv --terminal=no FILE`
 
 #### Running the opening application in the background
 
