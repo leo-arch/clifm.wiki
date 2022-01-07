@@ -270,7 +270,9 @@ Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration 
 
 ## Resource opener
 
-As CliFM's built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as [standalone resource opener](#using-clifm-as-a-standalone-resource-opener)). It does this by automatically parsing a MIME list file (see the [files section](https://github.com/leo-arch/clifm/wiki/Specifics#files)): it looks first for a matching pattern (either a MIME type or a file extension), then checks the existence of the command associated with this pattern, and finally executes it.
+#### NOTE: Since version 1.4, there have been a few modifications to Lira's configuration file [syntax](#syntax).
+
+As CliFM's built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as [standalone resource opener](#using-clifm-as-a-standalone-resource-opener)). It does this by automatically parsing a MIME list file (see the [files section](https://github.com/leo-arch/clifm/wiki/Specifics#files)): it looks first for a matching pattern (either a MIME type or a file name), then checks the existence of the command associated with this pattern, and finally executes it.
 
 `Lira` is controlled via the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the MIME list file.
 
@@ -288,16 +290,18 @@ Each line in the MIME list file consists of:
 
 **a)** `X` or `!X` to specify GUI and non-GUI environments respectively;
 
-**b)** `E` to instruct `Lira` to match a file extension instead of a MIME type;
+~~**b)** `E`, to instruct `Lira` to match a file extension instead of a MIME type;~~ \
+**b)** `N`, to instruct `Lira` to match a file name instead of a MIME type;
 
-**c)** A left value, containing either a file extension or a MIME type to be matched. Regular expressions are supported;
+**c)** A left value, containing either a file ~~extension~~ name or a MIME type to be matched. Regular expressions are supported (see the examples below);
 
 **d)** A right value, a list of semicolon separated commands (and optionally the commands parameters) to be associated to the corresponding left value;
 
 Note that the syntax departs here from the _Freedesktop_ specification in that we do not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
 
+~~[!]X[:E]:MIME=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...~~
 ```sh
-[E][!]X:MIME=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
+[!]X[:N]:MIME=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
 ```
 #### The %f placeholder
 
@@ -327,17 +331,27 @@ Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respec
 
 #### Examples
 
-* Match single extension:
+* Match file name exactly:
+X:N:some_filename:leafpad;mousepad;kate;gedit
+**Note**: If the file name contains a dot, quote it like this: `some_file\.ext` to prevent the REGEX parser from interpreting it.
+
+* Match file name partially (every file name starting with `str`):
+X:N:^str.*:leafpad;mousepad;kate;gedit
+
+* Match single file extension: \
+~~X:E:^txt$:leafpad;mousepad;kate;gedit~~ \
+~~!X:E:^txt$:nano;vim;vi;emacs~~
 ```sh
-E:^txt$:leafpad;mousepad;kate;gedit
-!E:^txt$:nano;vim;vi;emacs
+X:N:.*\.txt$:leafpad;mousepad;kate;gedit
+!X:N:.*\.txt$:nano;vim;vi;emacs
 ```
 
-Note the `E` character: it indicates that this rule is intended to match a file extension and not a MIME type, just as `X` means that this rule is aimed to graphical environments, and `!X` that the rule is aimed to non-graphical environments.
+Note the `N` character: it indicates that this rule is intended to match a file name instead of a MIME type, just as `X` means that this rule is aimed to _graphical_ environments, and `!X` that the rule is aimed to _non-graphical_ environments.
 
-* Match multiple extensions:
+* Match multiple extensions: \
+~~X:E:^(sh|c|py|pl)$:geany;leafpad;nano~~ \
 ```sh
-X:E:^(sh|c|py|pl)$:geany;leafpad;nano
+X:N:.*\.(sh|c|py|pl)$:geany;leafpad;nano
 ```
 
 * Match single MIME type:
@@ -345,7 +359,7 @@ X:E:^(sh|c|py|pl)$:geany;leafpad;nano
 X:^audio/mp3$=mpv %f --terminal=no;ffplay -nodisp -autoexit;mpv;mplayer
 ```
 
-* Match mutiple MIME types:
+* Match multiple MIME types:
 ```sh
 X:^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem
 ```
@@ -361,7 +375,7 @@ Environment variables (e.g. `$TERM`, `$EDITOR`, `$VISUAL`, `$BROWSER`, and even 
 
 ```sh
 X:text/plain=$CLIFM_TERM -e $CLIFM_EDITOR %f &
-X:E:^pdf$=$CLIFM_PDF &
+X:N:.*\.pdf$=$CLIFM_PDF &
 ```
 
 For more information take a look at the [mimelist file](https://github.com/leo-arch/clifm/wiki/Specifics#mimelist-file) itself. Access this file by pressing <kbd>F6</kbd> or entering `mm edit`.
