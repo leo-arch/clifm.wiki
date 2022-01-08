@@ -183,9 +183,9 @@ Summary
 ```
 
 ---
-As you can see, CliFM performs quite well in each of the testing fields, positioning itself among the two or three most performant terminal file managers for Unix systems.
+As you can see, _CliFM_ performs quite well in each of the testing fields, positioning itself among the two or three most performant terminal file managers for Unix systems.
 
-However, **even if it would have resulted last, the worst in each field of comparison, it would still beat all the remaining applications hands down in one single, but crucial respect: CliFM is the only true, 100% Command Line Interface File Manager**.
+However, **even if it would have resulted last, the worst in each field of comparison, it would still beat all the remaining applications hands down in one single, but crucial respect: _CliFM_ is the only true, 100% Command Line Interface File Manager**.
 
 # 2) Optimization
 
@@ -219,10 +219,10 @@ For more information consult the [compiling features in/out](https://github.com/
 
 <sup>1</sup> Disable the files counter either via the `--no-files-counter` command line option, the `FilesCounter` option in the configuration file or the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status).
 
-## CliFM and terminal emulators
+## _CliFM_ and terminal emulators
 
 Despite the above, however, it is important to bear in mind that listing speed does not only depend on the program's code and enabled features, but also on the terminal emulator used.<sup>1</sup> Old, basic terminal emulators like `Xterm`, `Aterm`, and the `kernel built-in console` are really slow compared to more modern ones like `Urxvt`, `Lxterminal`, `ST`, and `Terminator`, to name just a few.<sup>2</sup>
 
-<sup>1</sup> On this topic, see [this excellent article](https://anarc.at/blog/2018-05-04-terminal-emulators-2/) written by Anarcat.
+<sup>1</sup> On this topic, see [this excellent article](https://anarc.at/blog/2018-05-04-terminal-emulators-2/) written by Anarcat. See also https://stackoverflow.com/questions/3857052/why-is-printing-to-stdout-so-slow-can-it-be-sped-up.
 
 <sup>2</sup> If using `Xterm`, setting the `fastScroll` resource to `true` in your `~/.Xresources` file produces a quite decent performance boost in terms of rendering speed: `XTerm*fastScroll: true`. Even thus, nonetheless, it is far behind modern terminal emulators, specially when it comes to large directories.
