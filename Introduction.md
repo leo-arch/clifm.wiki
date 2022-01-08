@@ -1134,6 +1134,34 @@ The `net` command manages connections to remote file systems via a simple samba-
 <sup>1</sup> `%m` is used as a placeholder for `Mountpoint`. `%m` will be replaced by the value of `Mountpoint`. \
 <sup>2</sup> If running _CliFM_ as a normal, unprivileged user, you will probably need to run the mount and unmount commands as root. 
 
+**1.a. Mounting remote file systems**
+
+In this case, just a few examples are enough:
+
+**a)** A Samba share:
+
+```sh
+[samba_share]
+Comment=My samba share
+Mountpoint="~/.config/clifm/mounts/smb_share"
+MountCmd=sudo mount.cifs //192.168.0.26/samba_share %m -o mapchars,credentials=/etc/samba/credentials/samba_share
+UnmountCmd=sudo umount %m
+AutoUnmount=false
+AutoMount=false
+```
+
+**a)** A SSHFS connection:
+
+```sh
+[ssh_share]
+Comment=My ssh share
+Mountpoint="/media/ssh"
+MountCmd=sshfs user@192.168.0.26: %m -C -p 22
+UnmountCmd=fusermount3 -u %m
+AutoUnmount=true
+AutoMount=false
+```
+
 **1.b. Mounting local file systems**
 
 Though originally intended to manage remote file systems, `net` can also manage **local file systems**. Just provide the appropriate mount and unmount commands.
