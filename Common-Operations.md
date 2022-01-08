@@ -116,7 +116,8 @@ By default, and unlike the **ls**(1) shell command, CliFM lists files automatica
 
 ## File Operations
 
-**NB**: Whenever files and/or directories in the current directory are involved, they can be replaced by the corresponding [ELN](#elns). So, supposing the ELN for `myfile` is `12`, `p myfile` works the same as `p 12` (`p12`, without space, works as well).
+**NB**: Whenever files and/or directories in the current directory are involved, they can be replaced by the corresponding [ELN](#elns). So, supposing the ELN for `myfile` is `12`, `p myfile` works the same as `p 12` (`p12`, without space, works as well). \
+The URI file scheme for local file systems is also supported. For example, `file:///etc/hosts` amounts to this: `/etc/hosts`.
 
 | Operation | Command | Keybinding
 | --- | --- | --- |
