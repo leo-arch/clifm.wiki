@@ -1150,7 +1150,7 @@ AutoUnmount=false
 AutoMount=false
 ```
 
-**a)** A SSHFS connection:
+**b)** A SSH file system (sshfs):
 
 ```sh
 [ssh_share]
