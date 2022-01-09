@@ -244,6 +244,7 @@ The following commands/keybindings are also available:
 | Command / Keybinding | Action |
 | --- | --- |
 | `?` / `help` | Print some basic usage examples |
+| CMD `-h` / `--help` | Access the help section for `CMD` |
 | <kbd>F1</kbd> | Access the manpage (the full description/help is here) |
 | <kbd>F2</kbd> | Jump to the **COMMANDS** section of the manpage |
 | <kbd>F3</kbd> | Jump to the **KEYBOARD SHORTCUTS** section |
@@ -371,6 +372,8 @@ If not specified, the first workspace will be used. To start in a different work
 ## Commands: Short summary
 
 For more information about each of these commands click on the link provided by the `Full description` column. You could also take a look at these few [basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples).
+
+Help for all internal commands can be accessed via the `-h` or `--help` options.
 
 **NOTE**: TAB completion and [auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) are available for long commands.
 
