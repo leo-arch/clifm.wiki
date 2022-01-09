@@ -431,6 +431,8 @@ A handy use for the bookmarks function, provided the `expand-bookmarks` option i
 
 If looking for information about some specific command, take a look at the [complete list of commands](https://github.com/leo-arch/clifm/wiki/Introduction#list-of-commands).
 
+Help for all internal commands can be accessed via the `-h` or `--help` options.
+
 Two important tips before starting:
 
 **1)** Always try <kbd>TAB</kbd>: [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) is available for many things.
