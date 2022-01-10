@@ -52,3 +52,8 @@ https://stackoverflow.com/questions/44799/preventing-command-line-injection-atta
 https://cwe.mitre.org/data/definitions/77.html \
 https://cwe.mitre.org/data/definitions/78.html \
 https://owasp.org/www-community/attacks/Command_Injection
+
+## Secure deletion
+https://ssd.eff.org/en/module/how-delete-your-data-securely-linux \
+https://www.howtogeek.com/425232/how-to-securely-delete-files-on-linux/ \
+https://www.geeksforgeeks.org/tools-to-securely-delete-files-from-linux/
