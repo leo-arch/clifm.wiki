@@ -887,3 +887,24 @@ Commands containing _at least one_ unsafe character will be rejected. Of course,
 | `LC_ALL` | Same as `LANG` |
 
 Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources#secure-commands) for more information.
+
+### A note about secure deletion
+
+When security is at stake, securely deleting files is one of those things that always comes to the forefront, and for very good reasons: deleting a file is not as simple or clear as it might seem at first sight. You don't simpply delete a file, at least not with standard commands or applications, such as **rm**(1).
+
+As Dave MkCay states: "When you delete a file with rm, the filesystem frees up the appropriate inode and adjusts the directory file. This marks the space on the hard drive that the file used to occupy as unused. Imagine you walk into a library and go through the card index, find a book’s catalog card, and rip it up. The book is still on the shelf. It’s just harder to find."<sup>1</sup>
+
+In very brief terms, this is why secure deletion is a real issue when it comes to security/privacy/anonimity: by normal means, the deleted file i still there, and as such, it can be recovered by means of specific procedures and commands, such as `undelete` and company.<sup>2</sup>
+
+Now, why don't we provide a built-in mechanism to securely delete files?
+
+**1)** Today, solid state drives (SSD) are the standard, but traditional secure deletion mechanisms only work for mechanical drives (HHD).
+
+**2)** The only secure means of proteting your information is via drive encryption (provided as an option by most distributions nowadays at installation time)
+
+**3)** Even if we decide to implement such mechanism, we could only wrap some external command (like `shred`): writing a secure deletion algorithm from scratch is simply a bad idea: not only it is hard to implement, but there are good alternatives out there. Wrapping a command is mostly aimed to simplify the command's operation under some specific circunstance or environment by taking some sane, default deicsions (regarding option parameters, for example). But when it comes to sensible operations like securely deleting a file, such decisions should not be made in advance.
+
+**4)** If, despite all the above, you really want to securely delete some file(s), you still can use the command line as usual from within CliFM itself: just issue the command you want, that's all.
+
+<sup>1</sup> https://www.howtogeek.com/425232/how-to-securely-delete-files-on-linux/ \
+<sup>2</sup> Consult the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#secure-deletion) for more information
