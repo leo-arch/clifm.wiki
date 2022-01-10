@@ -906,7 +906,7 @@ Now, why don't we provide a built-in mechanism to securely delete files?
 
 **3)** Even if we decide to implement such mechanism, we could only wrap some external command (like `shred`): writing a secure deletion algorithm from scratch is simply a bad idea: not only it is hard to implement, but there are good, perfectly valid alternatives out there. Wrapping a command is mostly aimed to simplify the command's operation under some specific circunstance or environment by taking some sane, default decisions (regarding option parameters, for example). But when it comes to sensible operations like securely deleting files, such decisions should not be made in advance.
 
-**4)** If, despite all the above, you really want to securely delete some files, you still can use the command line as usual from within _CliFM_ itself: just issue the command you want, that's all.
+**4)** If, despite all the above, you really want to securely delete some files, you still can use the command line as usual from within _CliFM_ itself: just issue the command you want, that's all. Take a look at [shred(1)](https://linux.die.net/man/1/shred), [wipe(1)](https://linux.die.net/man/1/wipe), and the `secure-delete` suite.
 
 <sup>1</sup> https://www.howtogeek.com/425232/how-to-securely-delete-files-on-linux/ \
 <sup>2</sup> Consult the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#secure-deletion) for more information
