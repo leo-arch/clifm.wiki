@@ -888,6 +888,8 @@ Commands containing _at least one_ unsafe character will be rejected. Of course,
 
 Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources#secure-commands) for more information.
 
+---
+
 ### A note about secure deletion
 
 When security is at stake, securely deleting files is one of those things that always comes to the forefront, and for very good reasons: deleting a file is not as simple or clear as it might seem at first sight. You don't simpply delete a file, at least not with standard commands or applications, such as **rm**(1).
