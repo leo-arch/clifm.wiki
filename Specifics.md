@@ -809,15 +809,25 @@ In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man
 
 ## Stealth mode
 
-CliFM's commitment to privacy and anonymity is reflected not only in the complete lack of spying and anti-privacy features in the source code (no data collection at all), but also via the so called `Stealth mode`. When running in stealth mode indeed no file read, just as no file is written to the filesystem: _CliFM_ runs entirely in memory, so that no trace of your presence is left on the host system (besides whatever remains in memory itself).
+CliFM's commitment to privacy and anonymity is reflected not only in the complete lack of spying and anti-privacy features in the source code (no data collection at all), but also via the so called `Stealth mode`. When running in stealth mode indeed no file is read, just as no file is written to the filesystem: _CliFM_ runs entirely in memory, so that no trace of your presence is left on the host system (besides whatever remains in memory itself). Of course, the user still can modify the file system as she pleases via regular file management commands, but needles to say, this is not CliFM's responsibility.
 
-Because no file is read, options and settings are set to the default values. However, this does not mean that customization isn't possible in stealth mode. In fact, [command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and several [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) have been implemented to make this possible.
+Because no file is read, options and settings are set to the default values. However, this does not mean that customization isn't possible in stealth mode. In fact, [command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and several [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) have been implemented to make this possible. Note, however, that the use of environment variables, if not properly reset after use, somehow defeats the idea of a program running in stealth mode.
 
 There is however one drawback: Since no file is read, all those features depending on files will not be available in stealth mode. Among these features we find: _permanent_ directory history and files selection, just as bookmarks, the jump database, trashing, logging, etc. 
 
 To start _CliFM_ in stealth mode use the `-S`, `--stealth-mode` command line option.
 
 An uppercase `s` (by default bold blue) at the left of the prompt indicates that you are running in stealth mode.
+
+### Testing stealth mode
+
+To make sure _CliFM_ won't access the file system while running in stealth mode, you can use **inotifywait**(1), from the  `inotify-tools` package, to monitor CliFM's directories as follows:
+
+```sh
+inotifywait -m -r /usr/share/clifm/ ~/.config/clifm
+```
+
+Leave `inotiofywait` running and then launch CliFM as usual (in stealth mode, of course). If some file is somehow accessed, `inotifywait` will immediately let you know.
 
 ## Security
 
