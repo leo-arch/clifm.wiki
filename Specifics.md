@@ -418,7 +418,7 @@ _CliFM_ provides two TAB completion modes: `standard` and `fzf`.
 
 ![stdtabcomp](https://github.com/leo-arch/clifm/blob/master/images/fzf_tabcomp.png)
 
-To enable the `fzf` mode, which depends on [FZF](https://github.com/junegunn/fzf) (version 0.17.5 or later), start _CliFM_ with the `--fzftab` command line option or set `TabCompletionMode` to `fzf` in the configuration file.
+To enable the `fzf` mode, which depends on [FZF](https://github.com/junegunn/fzf) (version 0.17.5 or later), start _CliFM_ with the `--fzftab` command line option, set `TabCompletionMode` to `fzf` in the configuration file or set **CLIFM_USE_FZF** environment variable to either `1` or `true`. Example: `export CLIFM_USE_FZF=true`.
 
 If using  the `fzf` mode, the completions interface could be customized using the `FzfTabOptions` option in the configuration file. `--height`, `--margin`, `+i`/`-i`, `--query`, `--read0`, and `--ansi` will be appended to set up some details of the completions interface. Set this value to `none` to pass no option, to the empty string (`""`) to load the default values,<sup>1</sup> or to any other custom value. Unless set to `none`, any option specified here will override **FZF_DEFAULT_OPTS**.
 
