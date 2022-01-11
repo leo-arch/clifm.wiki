@@ -821,13 +821,15 @@ An uppercase `s` (by default bold blue) at the left of the prompt indicates that
 
 ### Testing stealth mode
 
-To make sure _CliFM_ won't access the file system while running in stealth mode, you can use **inotifywait**(1), from the  `inotify-tools` package, to monitor CliFM's directories as follows:
+To make sure _CliFM_ won't access the file system while running in stealth mode, you can use **inotifywait**(1), from the  `inotify-tools` package, to monitor CliFM's directories as follows:<sup>1</sup>
 
 ```sh
 inotifywait -m -r /usr/share/clifm/ ~/.config/clifm
 ```
 
-Leave `inotiofywait` running and then launch CliFM as usual (in stealth mode, of course). If some file is somehow accessed, `inotifywait` will immediately let you know.
+Leave `inotiofywait` running and then launch _CliFM_ as usual (in stealth mode, of course). If some file is somehow accessed, `inotifywait` will immediately let you know.
+
+<sup>1</sup> You can also use `fswatch`.
 
 ## Security
 
