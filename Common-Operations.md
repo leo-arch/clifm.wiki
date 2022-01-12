@@ -251,7 +251,7 @@ To deselect selected files, use the `ds` command: you'll be prompted to select f
 Use the `sb` command (or <kbd>Alt-s</kbd>) to show the entries currently contained in the `Selection Box`.
 
 ### Operating on selected files
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/sel.gif"></p>
+<p align="center"><img src="https://i.postimg.cc/TwdZxYb1/sel.gif"></p>
 
 In order to operate on selected files the `sel` keyword is used: indeed, `sel` amounts to `all selected files`. In this way, you can use the `sel` keyword with any command, be it internal or external. For example:
 
@@ -289,7 +289,7 @@ Marked selected files will be inserted in the place of `%f`. If `%f` is not spec
 
 ## Searching
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/search.gif"></p>
+<p align="center"><img src="https://i.postimg.cc/KYFW7vJf/search.gif"></p>
 
 Files searching is performed in CliFM using the slash character (`/`). The general usage of the search function is as follows:
 
@@ -383,7 +383,7 @@ pp5
 
 ## Bookmarks
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/bookmark.gif" /></p>
+<p align="center"><img src="https://i.postimg.cc/D0WpfWwv/bookmark.gif" /></p>
 
 `bm` (short for `bookmarks`) is the command used to administer user bookmarks. The general syntax for this command is this:
 
