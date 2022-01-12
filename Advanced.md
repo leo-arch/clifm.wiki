@@ -1,6 +1,6 @@
 # Advanced tricks
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/img_viewer.png"></p>
+<p align="center"><img src="https://i.postimg.cc/44Vs1n5k/img-viewer.png"></p>
 <h3 align="center">The <i>img_viewer</i> plugin in action</h3>
 
 ## Table of contents
@@ -144,7 +144,7 @@ rm "$CLIFM_SELFILE"
 ---
 
 ## Files preview
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/file_preview.png"></p>
+<p align="center"><img src="https://i.postimg.cc/PfWnw9Xd/file-preview.png"></p>
 <h3 align="center">The <i>fzfnav</i> plugin doing its previewing stuff</h3>
 
 ### BFG - CliFM's files previewer
@@ -224,14 +224,14 @@ promptcmd /usr/share/clifm/plugins/git_status.sh
 
 After doing this you should see the current git status immediately before each new prompt:
 
-![git](https://github.com/leo-arch/clifm/blob/master/images/git_integration.png)
+![git](https://i.postimg.cc/QCbzyLC5/git-integration.png)
 
 Whereas this plugin provides basic Git integration, it could be easily modified (it is just a few lines long) to include whatever git function you might need.
 
 ---
 
 ## Icons :smirk:
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/icons_rounded.png"></p>
+<p align="center"><img src="https://i.postimg.cc/PxnFff8Y/icons-rounded.png"></p>
 
 Though _CliFM_ natively supports the use of icons, it is not enabled by default. However, enabling icons is just a few steps away. Both `icons-in-terminal` and `Nerdfont` are supported.
 
