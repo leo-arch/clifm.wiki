@@ -12,7 +12,7 @@
 
 ## Files listing
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/clifm_interface8.png"></p>
+<p align="center"><img src="https://i.postimg.cc/Zqp4sgLK/clifm-interface8.png"></p>
 
 Since this is file manager, listing files is one of the most important aspects of CliFM. Unlike most terminal file managers out there, CliFM does not make use of any menu-based interface (traditionally curses based): it rather lists files as any other files listing utility for the terminal (notably `ls(1)`) would do, using colors for different file types and ELN's (entry list numbers) for each listed file.
 
@@ -41,7 +41,7 @@ Refer to the following sections for more information about each of these options
 
 | Vertical list (ls-like) | Horizontal list |
 | --- | --- |
-![vlist](https://github.com/leo-arch/clifm/blob/master/images/vlist.png) | ![hlist](https://github.com/leo-arch/clifm/blob/master/images/hlist.png) |
+![vlist](https://i.postimg.cc/BQtftgvg/vlist.png) | ![hlist](https://i.postimg.cc/SxM0fxCY/hlist.png) |
 
 ---
 
@@ -81,7 +81,7 @@ By default, for example, CliFM's prompt line is this:
 
 | Code string | Look |
 | --- | --- |
-| `\[\e[0m\][\[\e[0;36m\]\S\[\e[0m\]]\l \A \u:\H \[\e[0;36m\]\w\n\[\e[0m\]<\z\[\e[0m\]> \[\e[0;34m\]\$ \[\e[0m\]` | ![prompt](https://github.com/leo-arch/clifm/blob/master/images/prompt2.png) |
+| `\[\e[0m\][\[\e[0;36m\]\S\[\e[0m\]]\l \A \u:\H \[\e[0;36m\]\w\n\[\e[0m\]<\z\[\e[0m\]> \[\e[0;34m\]\$ \[\e[0m\]` | ![prompt](https://i.postimg.cc/ZKNZVnxz/prompt2.png) |
 
 A more "classic" prompt could be construed as follows:
 
@@ -126,11 +126,11 @@ A few examples:
 
 | Name | Look |
 | --- | --- |
-| `Arctic particles` | ![artic](https://github.com/leo-arch/clifm/blob/master/images/prompts/artic.png) |
-| `Fireplace` | ![fireplace](https://github.com/leo-arch/clifm/blob/master/images/prompts/fireplace.png) |
-| `Stain` | ![spot](https://github.com/leo-arch/clifm/blob/master/images/prompts/spot.png) |
-| `Green beret` | ![green-beret](https://github.com/leo-arch/clifm/blob/master/images/prompts/green-beret.png) |
-| `Cold winter` | ![cold-winter](https://github.com/leo-arch/clifm/blob/master/images/prompts/cold-winter.png) |
+| `Arctic particles` | ![artic](https://i.postimg.cc/s24NTQXx/artic.png) |
+| `Fireplace` | ![fireplace](https://i.postimg.cc/90K8Dyx8/fireplace.png) |
+| `Stain` | ![spot](https://i.postimg.cc/25G04scB/spot.png) |
+| `Green beret` | ![green-beret](https://i.postimg.cc/MKf3hrTh/green-beret.png) |
+| `Cold winter` | ![cold-winter](https://i.postimg.cc/SRJ1QgGY/cold-winter.png) |
 
 The code for each of these prompts can be found in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm). To try some of them: 
 
@@ -164,7 +164,7 @@ The color of this line is set via the `dl` color code in the [color scheme file]
 ---
 
 ## Colors
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/colors.png"></p>
+<p align="center"><img src="https://i.postimg.cc/cJFVstNj/colors.png"></p>
 <h4 align="center">Default colors used by CliFM</h4>
 <br />
 
@@ -292,7 +292,7 @@ By default, CliFM ships only one color scheme, but more are provided by [clifm-c
 
 Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/share/clifm/colors`). To create your own modified and custom versions copy them to `$XDG_CONFIG_HOME/clifm/colors` and edit them to your liking (or create new ones if you like, in which case you can submit your cool theme to the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository).
 
-![colors](https://github.com/leo-arch/clifm/blob/master/images/colors.gif)
+![colors](https://i.postimg.cc/HkRYTN4X/colors.gif)
 
 #### Running colorless
 
