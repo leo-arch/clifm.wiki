@@ -1,4 +1,4 @@
-<img align="left" src="https://github.com/leo-arch/clifm/blob/master/images/logo/256x256c.png" alt="CliFM logo" width="70" height="70">
+<img align="left" src="https://i.postimg.cc/Gm5vxMLp/256x256c.png" alt="CliFM logo" width="70" height="70">
 
 # CliFM
 
