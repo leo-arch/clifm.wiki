@@ -18,7 +18,7 @@
 
 | Command line interface (CLI) | Text-based user interface (TUI) |
 | --- | --- |
-![CLI](https://github.com/leo-arch/clifm/blob/master/images/cli.png) | ![TUI](https://github.com/leo-arch/clifm/blob/master/images/tui.png) |
+![CLI](https://i.postimg.cc/mgWChcgd/cli.png) | ![TUI](https://i.postimg.cc/fLy01m8b/tui.png) |
 
 _CliFM_ is, as its very name suggests, a **C**ommand **L**ine **I**nterface **F**ile **M**anager for the Unix terminal.
 
@@ -40,7 +40,7 @@ This is our motto indeed: **Stick to the CLI!**
 
 As a plus, and insofar as it is written in entirely C with performance in mind, _CliFM_ is really [fast and lightweight](https://github.com/leo-arch/clifm/wiki/Performance).
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/clifm_interface8.png"></p>
+<p align="center"><img src="https://i.postimg.cc/Zqp4sgLK/clifm-interface8.png"></p>
 
 _CliFM_ works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, and Haiku, on x86 (both 32 and 64 bits) and ARM architectures.
 
@@ -257,7 +257,7 @@ Just type `ih` to run the plugin (it depends on [FZF](https://github.com/junegun
 
 ## Interface
 
-![interface](https://github.com/leo-arch/clifm/blob/master/images/interface_description.png)
+![interface](https://i.postimg.cc/Y0kjMF3g/interface-description.png)
 
 **EDIT**: Messages, trash, and selected files indicators include now a counter indicating the amount of items of the corresponding function. For example, if you selected 13 files, you'll see `*13`, and if you trashed 3 files, you'll see `T3`. 
 
@@ -998,7 +998,7 @@ Basic usage of the `j` command:
 
 **NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, CliFM will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion. Otherwise, it will be ignored. You can also use TAB completion to print the list of matches for the current query string. For example: `j - c`<kbd>TAB</kbd> to list all entries in the directory history list containing a dash (`-`) and a `c`.
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/jcmd_suggestion.png"></p>
+<p align="center"><img src="https://i.postimg.cc/T293np07/jcmd-suggestion.png"></p>
 
 `j` accepts five modifiers:
 
