@@ -412,11 +412,11 @@ _CliFM_ provides two TAB completion modes: `standard` and `fzf`.
 
 **Standard mode**
 
-![stdtabcomp](https://github.com/leo-arch/clifm/blob/master/images/std_tabcomp.png)
+![stdtabcomp](https://i.postimg.cc/c4R2vncC/std-tabcomp.png)
 
 **FZF mode**
 
-![stdtabcomp](https://github.com/leo-arch/clifm/blob/master/images/fzf_tabcomp.png)
+![fzftabcomp](https://i.postimg.cc/hv9yQkT6/fzf-tabcomp.png)
 
 To enable the `fzf` mode, which depends on [FZF](https://github.com/junegunn/fzf) (version 0.17.5 or later), start _CliFM_ with the `--fzftab` command line option, set `TabCompletionMode` to `fzf` in the configuration file or set **CLIFM_USE_FZF** environment variable to either `1` or `true`. Example: `export CLIFM_USE_FZF=true`.
 
@@ -494,7 +494,7 @@ To make it easier to identify which files are contained in a range, TAB completi
 
 `Gemini` is a built-in auto-suggestions system (similar to the one provided by the [Fish shell](https://fishshell.com/docs/2.3/index.html#autosuggestions)). As you type, `Gemini` will suggest already used commands, internal parameters (fixed and non-fixed parameters like profiles, color schemes, and remotes names), file names, visited directories, bookmarks, aliases, and programs in your `PATH`.
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/autosuggestions2.png"></p>
+<p align="center"><img src="https://i.postimg.cc/CK3sCvhg/autosuggestions2.png"></p>
 
 The white text before the cursor is what is actually typed so far, while the text after the cursor (here printed in a dimmed magenta color), is the suggested text.
 
@@ -525,7 +525,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 
 Bear in mind that suggestions for ELN's, aliases and bookmarks names, and the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/suggestion_bm3.png"></p>
+<p align="center"><img src="https://i.postimg.cc/nVYG7YNy/suggestion-bm3.png"></p>
 
 When accepting the suggestion (by pressing <kbd>Right</kbd> or <kbd>Ctrl-f</kbd>), the string typed so far will be replaced by the corresponding suggestion.
 
@@ -565,7 +565,7 @@ _<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration
 
 #### The warning prompt
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/wprompt.gif"></p>
+<p align="center"><img src="https://i.postimg.cc/gjZ9StRH/wprompt.gif"></p>
 
 The suggestions system includes a secondary, warning prompt, used to highlight wrong/invalid/non-existent command names. Once an invalid command was entered, the regular prompt will be switched to the warning prompt and the whole input line will turn dimmed red (default color).
 
@@ -606,7 +606,7 @@ However, there are two drawbacks with this workaround:
 
 ## Syntax highlighting
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/highlight.png"></p>
+<p align="center"><img src="https://i.postimg.cc/dVzygLzR/highlight.png"></p>
 
 _CliFM_ provides syntax highlighting for the following cases:
 
@@ -728,7 +728,7 @@ printf "Leaving %s ...\n" "$OLDPWD"
 
 ## Workspaces
 
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/prompt2.png"></p>
+<p align="center"><img src="https://i.postimg.cc/ZKNZVnxz/prompt2.png"></p>
 
 Note: The above image shows _CliFM_ running in the second workspace (`[2]`)
 
