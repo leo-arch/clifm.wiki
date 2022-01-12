@@ -1,5 +1,5 @@
 "Simplicity is the ultimate sophistication" (Leo Da Vinci)
-<p align="center"><img src="https://github.com/leo-arch/clifm/blob/master/images/cow.png"></p>
+<p align="center"><img src="https://i.postimg.cc/2SL9NLX2/cow.png"></p>
 
 #### For a very quick introduction to CliFM, take a look at these [basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples).
 
