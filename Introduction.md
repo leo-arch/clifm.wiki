@@ -341,11 +341,11 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-open-auto` | Same as `no-cd-auto`, but for files |
 | | `--no-suggestions` | Disable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | | `--no-tips` | Disable startup tips |
-| | `--no-restore-last-path` | By default, CliFM saves the last visited directory to be restored in the next session. Use this option to disable this feature |
+| | `--no-restore-last-path` | By default, _CliFM_ saves the last visited directory to be restored in the next session. Use this option to disable this feature |
 | | `--no-warning-prompt` | Disable the [warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt) (used to highlight invalid command names) |
 | | `--no-welcome-message` | Disable the welcome message |
 | | `--only-dirs` | List only directories and symbolic links to directories |
-| | `--open=FILE` | Run as a stand-alone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open _FILE_ and exit |
+| | `--open=FILE` | Run as a stand-alone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open FILE and exit, where FILE could be a regular file or a directory, using either standard notation (`/dir/file`) or the URI file scheme (`file:///dir/file`), or a URL (`www.domain` or `https://domain`) |
 | | `--opener=APPLICATION` | Resource opener to use instead of [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CliFM's built-in opener |
 | | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any other positive value |
 | | `--rl-vi-mode` | Set readline to `vi` editing mode (defaults to `emacs` editing mode) |
