@@ -273,7 +273,7 @@ If the first non-option parameter is a directory, _CliFM_ will start in this dir
 
 For example, by running `clifm /etc/hosts`, the _hosts_ file will be opened and _CliFM_ will immediately exit.
 
-On the other side, the command `clifm /etc` instructs _CliFM_ to start in the directory _/etc_.
+On the other side, the command `clifm /etc` instructs _CliFM_ to start in the directory `/etc`.
 
 If not specified, the first workspace will be used. To start in a different workspace, use the `-w` option. For instance: `clifm -w4 /etc`.
 
