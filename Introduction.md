@@ -269,11 +269,11 @@ Though this is the default interface, it could be heavily customized. Consult th
 
 ### Positional parameters
 
-If the first non-option parameter is a directory, CliFM will start in this directory. Otherwise, if not a directory, it will open the file via the default associated application and exit (working thus as a stand-alone resource opener).
+If the first non-option parameter is a directory, _CliFM_ will start in this directory. Otherwise, if not a directory, it will open the file via the default associated application and exit (working thus as a stand-alone resource opener).
 
-For example, by running `clifm /etc/hosts`, the _hosts_ file will be opened and CliFM will immediately exit.
+For example, by running `clifm /etc/hosts`, the _hosts_ file will be opened and _CliFM_ will immediately exit.
 
-On the other side, the command `clifm /etc` instructs CliFM to start in the directory _/etc_.
+On the other side, the command `clifm /etc` instructs _CliFM_ to start in the directory _/etc_.
 
 If not specified, the first workspace will be used. To start in a different workspace, use the `-w` option. For instance: `clifm -w4 /etc`.
 
