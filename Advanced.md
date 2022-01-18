@@ -104,11 +104,21 @@ In this way, <kbd>Alt-7</kbd> will now execute `myplugin.sh`.
 
 Though the above plugins are provided at installation time, you can write your owns as you like, with any language you like, and for whatever goal you want. Writing plugins is generally quite easy; but your mileage may vary depending on what you are trying to achieve. A good place to start is examining the provided [plugins](https://github.com/leo-arch/clifm/tree/master/plugins) and reading the `actions` command description, just as the [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment) and [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files) sections.
 
-A convenient [helper script](https://github.com/leo-arch/clifm/blob/master/plugins/plugins-helper) is provided to get a consistent look across all plugins, specially those running FZF. Edit this file is you want to change how FZF plugins look like. Source it and use any of the provided functions and variables to write a new FZF plugin. This helper script is located in `DATADIR/clifm/plugins/plugins-helper`, but it will be overridden by `XDG_CONFIG_HOME/clifm/plugins/plugins-helper` if found. 
+A convenient [helper script](https://github.com/leo-arch/clifm/blob/master/plugins/plugins-helper) is provided to get a consistent look across all plugins, specially those running FZF. Edit this file is you want to change the way FZF plugins look. This helper script is located in `DATADIR/clifm/plugins/plugins-helper`, but it will be overridden by `XDG_CONFIG_HOME/clifm/plugins/plugins-helper` if found. The location of this file is set by _CliFM_ itself in the **CLIFM_PLUGINS_HELPER** environment variable to be used by plugins. Source the file and use any of the functions and variables provided by it to write a new FZF plugin: 
+
+```sh
+# Source our plugins helper
+if [ -z "$CLIFM_PLUGINS_HELPER" ] || ! [ -f "$CLIFM_PLUGINS_HELPER" ]; then
+	printf "CliFM: Unable to find plugins-helper file\n" >&2
+	exit 1
+fi
+# shellcheck source=/dev/null
+. "$CLIFM_PLUGINS_HELPER"
+```
 
 **NOTE**: If you want to send a pull request with some of your plugins, make sure it is free of errors and warnings (running `shellcheck`) and 100% POSIX compliant. Portability matters.
 
-Here's a general description of the plugins system internals:
+### General description of the plugins system
 
 **1)** Plugins and _CliFM_ communicate via environment variables.
 
@@ -119,6 +129,7 @@ Here's a general description of the plugins system internals:
 `CLIFM` | This variable is set to `1` whenever the current process (the plugin) has been spawned by _CliFM_ |
 | `CLIFM_PROFILE` | Since _CliFM_ works with profiles, it is necessary to know what profile is currently active. This variable contains the currently active profile |
 | `CLIFM_SELFILE` | The path to the current selection file (containing currently selected files). If the file is not found, there are no selected files |
+| `CLIFM_PLUGINS_HELPER` | The path to the `plugins-helper` file (see above) |
 
 Once we know these values, almost any other value could be obtained from here: almost everything in _CliFM_ is stored in the corresponding profile directory.
 
@@ -128,7 +139,7 @@ A plugin can write to this pipe, which, after the plugin's execution, will be re
 
 a) If the content of the pipe is a directory, it will change to that directory (as if `cd DIR` were executed from within _CliFM_ itself).
 
-b) Else, this content will be taken as a command (just as any command executed in _CliFM_ itself) and executed as such. For example: `s *`.
+b) Else, this content will be taken as a command (just as any command executed in _CliFM_ itself) and executed as such. For example: `s *` to select all non-hidden files in the current directory.
 
 Plugins can also communicate with _CliFM_ by just editing or modifying _CliFM_ files. For example, to select some files, just add those files to `CLIFM_SELFILE` (or delete this file to deselect all files). For example:
 
