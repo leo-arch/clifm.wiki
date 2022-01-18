@@ -22,6 +22,8 @@
 
 ## Plugins
 
+### A. Description
+
 Plugins are just POSIX scripts or programs (written in any language) able to add, extend or improve _CliFM_ functionalities. Plugins are found in `DATADIR/clifm/plugins` (usually `/usr/share/clifm/plugins` or `/usr/local/share/clifm/plugins`).
 
 You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/clifm/plugins`) and modify them to fit your needs. The local plugins directory takes precedence over the system-wide one. Of course, you can also write new plugins, in which case you can [create a pull request](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) to share your cool plugins. See below the [writing plugins](#writing-plugins) section.
@@ -79,7 +81,7 @@ To list available plugins and associated action names just run the `actions` com
 The `fzfnav` plugin implements a files preview functionality. For more information see the [files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) section
 <br />
 
-### Keybindings for plugins
+### B. Keybindings for plugins
 
 _CliFM_ provides four customizable keybindings for custom plugins. The procedure for setting a keybinding for a plugin is the following:
 
@@ -100,7 +102,7 @@ plugin1:\M-7
 In this way, <kbd>Alt-7</kbd> will now execute `myplugin.sh`.
 <br />
 
-### Writing plugins
+### C. Writing plugins
 
 Though the above plugins are provided at installation time, you can write your owns as you like, with any language you like, and for whatever goal you want. Writing plugins is generally quite easy; but your mileage may vary depending on what you are trying to achieve. A good place to start is examining the provided [plugins](https://github.com/leo-arch/clifm/tree/master/plugins) and reading the `actions` command description, just as the [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment) and [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files) sections.
 
@@ -118,7 +120,7 @@ fi
 
 **NOTE**: If you want to send a pull request with some of your plugins, make sure it is free of errors and warnings (running `shellcheck`) and 100% POSIX compliant. Portability matters.
 
-### General description of the plugins system
+### D. General description of the plugins system
 
 **1)** Plugins and _CliFM_ communicate via environment variables.
 
