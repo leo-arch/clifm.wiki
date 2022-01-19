@@ -70,6 +70,7 @@
   - [Files filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters)
   - [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit)
   - [File picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker)
+  - [Files lister (ls-mode)](https://github.com/leo-arch/clifm/wiki/Advanced#files-lister-ls-mode)
   - [Subshell notification](https://github.com/leo-arch/clifm/wiki/Advanced#subshell-notification)
   - [Standard input](https://github.com/leo-arch/clifm/wiki/Advanced#standard-input)
   - [Bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-rename)
