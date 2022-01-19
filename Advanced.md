@@ -581,3 +581,29 @@ The user will be presented with the following menu:
 ```
 
 Just select the desired operation. That's it.
+
+## Files lister (ls-mode)
+
+_CliFM_ can be used as a simple (**ls**(1)-like) files lister via the `--list-and-quit` command line option. A few examples:
+
+```sh
+# Emulate ls(1)
+clifm --list-and-quit --stealth-mode --no-eln --no-classify --no-files-counter --show-hidden /bin
+```
+
+To simplify this long command, just write an alias in the corresponding shell configuration file (say `~/.bashrc`):
+
+```sh
+alias ls='clifm --list-and-quit --stealth-mode --no-eln --no-classify --no-files-counter --show-hidden'
+```
+Now run your alias as any other command (adding some extra options if needed):
+
+```sh
+ls --icons /bin
+```
+
+or, to list files properties:
+
+```sh
+ls -L /bin
+```
