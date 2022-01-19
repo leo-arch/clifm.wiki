@@ -494,7 +494,7 @@ p() {
 
 ## Files lister (ls-mode)
 
-_CliFM_ can be used as a simple (**ls**(1)-like) files lister via the `--list-and-quit` command line option. A few examples:
+_CliFM_ can be used as a simple (**ls**(1)-like) files lister via the `--list-and-quit` command line option. For example:
 
 ```sh
 # Emulate ls(1)
