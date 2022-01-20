@@ -283,7 +283,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-A` | `--show-hidden` | Show hidden files |
 | `-b` | `--bookmarks-file=FILE` | Specify an alternative [bookmarks file](https://github.com/leo-arch/clifm/wiki/Specifics#bookmarks-file) |
 | `-c` | `--config-file=FILE` | Specify an alternative [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
-| `-D` | `--config-dir=DIR` | Use `DIR/clifm` as an alternative configuration directory. Everything will be created anew in _DIR_ |
+| `-D` | `--config-dir=DIR` | Use `DIR` as an alternative configuration directory. If configuration files do not exist already, they will be  created anew here |
 | `-e` | `--no-eln` | Do not print [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) at the left of each file name |
 | `-f` | `--no-folders-first` | Do not list folders first |
 | `-F` | `--folders-first` | List folders first (default) |
