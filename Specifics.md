@@ -7,7 +7,6 @@
 * [_Lira_, the resource opener](#resource-opener)
 * [Expansions and completions](#expansions-completions-and-suggestions)
 * [_Gemini_, the auto-suggestions system](#auto-suggestions)
-* [The warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt)
 * [Syntax-highlighting](#syntax-highlighting)
 * [Actions/plugins](#actions)
 * [Autocommands](#autocommands)
@@ -563,7 +562,7 @@ The color of the suggested string could be customized in the [color schemes file
 
 _<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest file names using the corresponding file type color instead of the generic one defined by the `sf` code. This applies to checks 3-5 and 8-9 above.
 
-**NOTE**: Bear in mind that [the warning prompt]() depends on the suggestions system, so that it won't be available if the suggestions system is disabled.
+**NOTE**: Bear in mind that [the warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) depends on the suggestions system, so that it won't be available if this system is disabled.
 
 #### Known issues
 
