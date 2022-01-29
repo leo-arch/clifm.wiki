@@ -31,12 +31,12 @@
 ---
 ## _CliFM_ specifics
 [Security](https://github.com/leo-arch/clifm/wiki/Specifics#security) \
+[The prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) \
 [Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) \
 [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) \
 [Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) \
 [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
 [Auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) \
-[The warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt) \
 [Syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) \
 [Actions](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
 [Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) \
