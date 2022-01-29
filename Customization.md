@@ -173,7 +173,7 @@ The warning prompt could be customized by means of the same rules used by [the r
 
 To disable this feature use the `--no-warning-prompt` command line option or set the `WarningPrompt` option to `false` in the configuration file. 
 
-**NOTE**: Bear in mind that the warning prompt depends on the suggestions system, so that it won't be available if the suggestions system is disabled.
+**NOTE**: Bear in mind that the warning prompt depends on the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), so that it won't be available if this system is disabled.
 
 ### The dividing line
 
