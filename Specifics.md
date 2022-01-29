@@ -563,25 +563,7 @@ The color of the suggested string could be customized in the [color schemes file
 
 _<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest file names using the corresponding file type color instead of the generic one defined by the `sf` code. This applies to checks 3-5 and 8-9 above.
 
-#### The warning prompt
-
-<p align="center"><img src="https://i.postimg.cc/gjZ9StRH/wprompt.gif"></p>
-
-The suggestions system includes a secondary, warning prompt, used to highlight wrong/invalid/non-existent command names. Once an invalid command is entered, the regular prompt will be switched to the warning prompt and the whole input line will turn dimmed red (though it can be customized to fit your needs).
-
-The wrong command name check is omitted if the input string:
-
-* Is quoted (ex: `"string"` or `'string'`)
-* Is bracketed (ex: `(string)`, `[string]`, or `{string}`)
-* It starts with a stream redirection character (ex: `<string` or `>string`)
-* Is a comment (ex: `#string`)
-* It starts with one or more spaces
-* Is an assignment (ex: `foo=var`)
-* It is escaped (ex: `\string`)
-
-The warning prompt could be customized by means of the same rules used by [the regular prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt). To use a custom warning prompt just modify the `WarningPromptStr` line in the configuration file. It defaults to `\[\e[00;02;31m\](!) > `: the last line of the regular prompt will become "`(!) > `", printed in a dimmed red color, including the input string. To change the color of the input string while in the warning prompt add the corresponding color code to the end of the warning prompt string. For example: `\[\e[00;02;31m\](!) > \[\e[01;36m\]` makes the input text bold magenta, while `\[\e[00;02;31m\](!) > \[\e[0m\]` disables color (the input string uses the current foreground color of the running terminal).
-
-To disable this feature use the `--no-warning-prompt` command line option or set the `WarningPrompt` option to `false` in the configuration file. Bear in mind that the warning prompt depends on the suggestions system, so that it won't be available if the suggestions system is disabled.
+**NOTE**: Bear in mind that [the warning prompt]() depends on the suggestions system, so that it won't be available if the suggestions system is disabled.
 
 #### Known issues
 
