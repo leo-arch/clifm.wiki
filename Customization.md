@@ -47,7 +47,7 @@ Refer to the following sections for more information about each of these options
 
 ## The Prompt
 
-CliFM's prompt is built from the `Prompt` line in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), string literals, and escape codes can be used to build the prompt line and its colors. This is the list of supported escape codes:
+CliFM's regular prompt is built from the `Prompt` line in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), string literals, and escape codes can be used to build the prompt line and its colors. This is the list of supported escape codes:
 
 | Escape code | Description |
 | --- | --- |
@@ -94,6 +94,8 @@ or, using now command substitution:
 ```sh
 $(whoami)@$(hostname) $(pwd)> 
 ```
+
+**NOTE**: [The warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt) is built using the same rules described above.
 
 ### Advanced prompt customization
 
