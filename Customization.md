@@ -95,8 +95,6 @@ or, using now command substitution:
 $(whoami)@$(hostname) $(pwd)> 
 ```
 
-**NOTE**: [The warning prompt](https://github.com/leo-arch/clifm/wiki/Specifics#the-warning-prompt) is built using the same rules described above.
-
 ### Advanced prompt customization
 
 Besides commands substitution, which allows you to include in the prompt any information you like via shell scripts or simple shell commands, the use of Unicode characters allows you to build colorful and modern prompts.
@@ -154,6 +152,28 @@ By default, CliFM prints a few notification marks at the left of the prompt:
 | `E` | red | Error message |
 | `W` | yellow | Warning message |
 | `N` | green | A simple notice |
+
+#### The warning prompt
+
+<p align="center"><img src="https://i.postimg.cc/gjZ9StRH/wprompt.gif"></p>
+
+The suggestions system includes a secondary, warning prompt, used to highlight wrong/invalid/non-existent command names. Once an invalid command is entered, the regular prompt will be switched to the warning prompt and the whole input line will turn dimmed red (though it can be customized to fit your needs).
+
+The wrong command name check is omitted if the input string:
+
+* Is quoted (ex: `"string"` or `'string'`)
+* Is bracketed (ex: `(string)`, `[string]`, or `{string}`)
+* It starts with a stream redirection character (ex: `<string` or `>string`)
+* Is a comment (ex: `#string`)
+* It starts with one or more spaces
+* Is an assignment (ex: `foo=var`)
+* It is escaped (ex: `\string`)
+
+The warning prompt could be customized by means of the same rules used by [the regular prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt). To use a custom warning prompt just modify the `WarningPromptStr` line in the configuration file. It defaults to `\[\e[00;02;31m\](!) > `: the last line of the regular prompt will become "`(!) > `", printed in a dimmed red color, including the input string. To change the color of the input string while in the warning prompt add the corresponding color code to the end of the warning prompt string. For example: `\[\e[00;02;31m\](!) > \[\e[01;36m\]` makes the input text bold magenta, while `\[\e[00;02;31m\](!) > \[\e[0m\]` disables color (the input string uses the current foreground color of the running terminal).
+
+To disable this feature use the `--no-warning-prompt` command line option or set the `WarningPrompt` option to `false` in the configuration file. 
+
+**NOTE**: Bear in mind that the warning prompt depends on the suggestions system, so that it won't be available if the suggestions system is disabled.
 
 ### The dividing line
 
