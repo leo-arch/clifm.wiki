@@ -153,7 +153,7 @@ By default, CliFM prints a few notification marks at the left of the prompt:
 | `W` | yellow | Warning message |
 | `N` | green | A simple notice |
 
-#### The warning prompt
+### The warning prompt
 
 <p align="center"><img src="https://i.postimg.cc/gjZ9StRH/wprompt.gif"></p>
 
