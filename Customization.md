@@ -181,6 +181,8 @@ This tells us that in the current directory we have 24 SUID files (printed in bo
 
 **NOTE**: A predefined prompt with this files scanner integrated can be found in the [prompts.cfm file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm).
 
+**NOTE 2**: Most of the information these escape codes rely on depends on **stat**(3). Now, since **stat**(3) is not used when running in **light mode** (for performance reasons), this information won't be available either.
+
 ### Prompt notifications
 
 By default, CliFM prints a few notification marks at the left of the prompt:
