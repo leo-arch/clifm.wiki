@@ -57,3 +57,7 @@ https://owasp.org/www-community/attacks/Command_Injection
 https://ssd.eff.org/en/module/how-delete-your-data-securely-linux \
 https://www.howtogeek.com/425232/how-to-securely-delete-files-on-linux/ \
 https://www.geeksforgeeks.org/tools-to-securely-delete-files-from-linux/
+
+## File system security
+https://documentation.suse.com/sled/15-SP3/html/SLED-all/sec-sec-file-management.html#sec-sec-prot-general-s-bit \
+https://www.pentestpartners.com/security-blog/exploiting-suid-executables/
