@@ -60,4 +60,5 @@ https://www.geeksforgeeks.org/tools-to-securely-delete-files-from-linux/
 
 ## File system security
 https://documentation.suse.com/sled/15-SP3/html/SLED-all/sec-sec-file-management.html#sec-sec-prot-general-s-bit \
+https://www.adeptus-mechanicus.com/codex/dangfile/dangfile.php \
 https://www.pentestpartners.com/security-blog/exploiting-suid-executables/
