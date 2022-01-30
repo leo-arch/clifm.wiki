@@ -77,6 +77,30 @@ CliFM's regular prompt is built from the `Prompt` line in the [configuration fil
 | `\[` | Begin a sequence of non-printing characters. This is mostly used to add color to the prompt line |
 | `\]` | End a sequence of non-printing characters |
 
+The following files statistics escape sequences are available as well:
+
+| Escape code | Description |
+| --- | --- |
+| `\D` | Amount of **sub-directories** in the current directory |
+| `\R` | Amount of **regular** files in the current directory |
+| `\X` | Amount of **executable** files in the current directory |
+| `\.` | Amount of **hidden** files in the current directory |
+| `\U` | Amount of **SUID** files in the current directory |
+| `\G` | Amount of **SGID** files in the current directory |
+| `\F` | Amount of **FIFO/pipe** files in the current directory |
+| `\K` | Amount of **socket** files in the current directory |
+| `\B` | Amount of **block device** files in the current directory |
+| `\C` | Amount of **character device** files in the current directory |
+| `\x` | Amount of files with **capabilities** in the current directory |
+| `\L` | Amount of **symbolic links** in the current directory |
+| `\o` | Amount of **broken symbolic links** in the current directory |
+| `\M` | Amount of **multi-link** files in the current directory |
+| `\E` | Amount of files with **extended attributes** in the current directory |
+| `\O` | Amount of **other-writable** files in the current directory |
+| `\*` | Amount of files with the **sticky bit** set in the current directory |
+| `\?` | Amount of files of **unknown file type** in the current directory |
+| `\!` | Amount of **unstatable** files in the current directory |
+
 By default, for example, CliFM's prompt line is this: 
 
 | Code string | Look |
