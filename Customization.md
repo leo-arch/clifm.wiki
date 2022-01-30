@@ -163,6 +163,24 @@ b) Copy the corresponding prompt line to your configuration file.
 
 **Note**: Make sure to set `PromptStyle` in the configuration file to `custom`. In this way, prompt notifications (see below) won't be displayed: the corresponding information will be rather written to [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) to let the prompt line handle them itself (for example, via command substitution and shell commands and/or scripts).
 
+### A simple use case for the files statistics escape codes
+
+We all want to keep our systems safe. One of the many ways to get a bit of safety is by checking that there is not file in our file system that could somehow endanger our machines. SUID, SGID, executable, and other-writable files are to be count among these dangers. This is why it could be useful to build a little files scanner for our prompt using the above mentioned files statistics escape codes. This is the code for our scanner:
+
+```sh
+\[\e[0m\]\[\e[1;31m\]\U\[\e[0m\]:\[\e[1;33m\]\G\[\e[0m\]:\[\e[1;32m\]\O\[\e[0m\]:\[\e[1;34m\]\X\[\e[0m\]
+```
+
+By adding this code to our prompt line, we get something like this:
+
+```
+24:2:-:2389
+```
+
+This tells us that in the current directory we have 24 SUID files (printed in bold red), 2 SGID files (bold yellow), no other-writable file, and 2389 executable files.
+
+**NOTE**: A predefined prompt with this files scanner integrated can be found in the [prompts.cfm file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm).
+
 ### Prompt notifications
 
 By default, CliFM prints a few notification marks at the left of the prompt:
