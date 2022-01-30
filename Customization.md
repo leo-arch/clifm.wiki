@@ -55,21 +55,21 @@ CliFM's regular prompt is built from the `Prompt` line in the [configuration fil
 | `\u` | The username |
 | `\H` | The full hostname |
 | `\h` | The hostname, up to the first dot (.) |
-| `\s` | The name of the shell (everything after the last slash) currently used by CliFM
+| `\s` | The name of the shell (everything after the last slash) currently used by _CliFM_
 | `\S` | Current workspace number |
-| `\l` | Print an 'L' if in light mode |
+| `\l` | Print an `L` if running in light mode |
 | `\P` | The current profile name |
 | `\n` | A newline character |
 | `\r` | A carriage return |
 | `\a` | A bell character |
-| `\d` | The date, in abbreviated form (ex: “Tue May 26”) |
+| `\d` | The date, in abbreviated form (ex: `Tue May 26`) |
 | `\t` | The time, in 24-hour HH:MM:SS format |
 | `\T` | The time, in 12-hour HH:MM:SS format |
 | `\@` | The time, in 12-hour am/pm format |
 | `\A` | The time, in 24-hour HH:MM format |
 | `\w` | The full current working directory, with $HOME abbreviated with a tilde |
 | `\W` | The basename of $PWD, with $HOME abbreviated with a tilde |
-| `\p` | A mix of the two above, it abbreviates the current working directory only if longer than PathMax (a value defined in the configuration file). |
+| `\p` | A mix of the two above, it abbreviates the current working directory only if longer than `PathMax` (a value defined in the configuration file). |
 | `\z` | Exit code of the last executed command (printed in green in case of success and in bold red in case of error) |
 | `\$` | `#`, if the effective user ID is 0 (root), and `$` otherwise |
 | `\nnn` | The character whose ASCII code is the octal value `nnn` |
