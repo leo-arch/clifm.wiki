@@ -165,7 +165,7 @@ b) Copy the corresponding prompt line to your configuration file.
 
 ### A simple use case for the files statistics escape codes
 
-We all want to keep our systems safe. One of the many ways to get a bit of safety is by checking that there is not file in our file system that could somehow endanger our machines. SUID, SGID, executable, and other-writable files are to be count among these dangers. This is why it could be useful to build a little files scanner for our prompt using the above mentioned files statistics escape codes. This is the code for our scanner:
+We all want to keep our systems safe. One of the many ways to get a bit of safety is by checking that there is not file in our file system that could somehow endanger our machines. SUID, SGID, executable, and other-writable files are to be count among these dangers.<sup>1</sup> This is why it could be useful to build a little files scanner for our prompt using the above mentioned files statistics escape codes. This is the code for our scanner:
 
 ```sh
 \[\e[0m\]\[\e[1;31m\]\U\[\e[0m\]:\[\e[1;33m\]\G\[\e[0m\]:\[\e[1;32m\]\O\[\e[0m\]:\[\e[1;34m\]\X\[\e[0m\]
@@ -182,6 +182,8 @@ This tells us that in the current directory we have 24 SUID files (printed in bo
 **NOTE**: A predefined prompt with this files scanner integrated can be found in the [prompts.cfm file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm).
 
 **NOTE 2**: Most of the information these escape codes rely on depends on **stat**(3). Now, since **stat**(3) is not used when running in **light mode** (for performance reasons), this information won't be available in light mode either.
+
+<sup>1</sup> See our [resources page](https://github.com/leo-arch/clifm/wiki/Resources#file-system-security).
 
 ### Prompt notifications
 
