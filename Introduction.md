@@ -444,6 +444,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt-s</kbd> | [Here](#sb-selbox) |
 | | `splash` | | Show the splash screen | `splash` | [Here](#splash) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort-method-rev) |
+| | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
 | `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-del-files) |
 | `te` | | _FILE(s)_ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
 | | `tips` | |  Print the list of CliFM tips | `tips` | [Here](#tips) |
@@ -542,6 +543,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [sb, selbox](#sb-selbox)
 * [splash](#splash)
 * [st, sort](#st-sort-method-rev)
+* [stats](#stats)
 * [t, tr, trash](#t-tr-trash-elnfile--n-ls-list-clear-del-files)
 * [te](#te-files)
 * [tips](#tips)
@@ -1337,6 +1339,12 @@ With no argument, print the current sorting method. Else, set sorting method to 
 Both numbers and names are allowed. Bear in mind that methods 10 and 11 sort by owner and group ID number, not by owner and group names.
 
 By default, files are sorted from less to more (ex: from 'a' to 'z' if using the "name" method). Use the `rev` option to invert this order. Ex: `st rev` or `st 3 rev`. Switch back to the previous ordering running `st rev` again.
+
+---
+
+#### stats
+
+Print statistics (such as amount of directories, executable files, SUID, SGID, other-writable files, etc) for files in the current directory.
 
 ---
 
