@@ -302,7 +302,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-P` | `--profile=PROFILE` | Use (or create) _PROFILE_ as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) |
 | `-s` | `--splash` | Enable the splash screen |
 | `-S` | `--stealth-mode` | [Leave no trace on the host system](https://github.com/leo-arch/clifm/wiki/Advanced/_edit#stealth-mode). Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
-| `-t` | `--disk-usage-analyzer` | Run in disk usage analyzer mode. Equivalent to `--long-view --sort=2 --sort-reverse --full-dir-size` |
+| `-t` | `--disk-usage-analyzer` | Run in disk usage analyzer mode. Equivalent to `--long-view --sort=2 --sort-reverse --full-dir-size --no-folders-first`. The total size of the current directory, plus the name and size of the largest file will be printed after the list of files |
 | `-u` | `--no-unicode` | Disable unicode |
 | `-U` | `--unicode` | Enable unicode to correctly list file names containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
 | `-v` | `--version` | Show version details and exit |
