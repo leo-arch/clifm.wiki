@@ -303,8 +303,8 @@ If not specified, the first workspace will be used. To start in a different work
 | `-s` | `--splash` | Enable the splash screen |
 | `-S` | `--stealth-mode` | [Leave no trace on the host system](https://github.com/leo-arch/clifm/wiki/Advanced/_edit#stealth-mode). Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
 | `-t` | `--disk-usage-analyzer` | Run in disk usage analyzer mode. Equivalent to `--long-view --sort=2 --sort-reverse --full-dir-size --no-folders-first`. The total size of the current directory, plus the name and size of the largest file will be printed after the list of files |
-| `-u` | `--no-unicode` | Disable unicode |
-| `-U` | `--unicode` | Enable unicode to correctly list file names containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
+| `-u` | `--no-unicode` | Disable Unicode |
+| `-U` | `--unicode` | Enable Unicode to correctly list file names containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
 | `-v` | `--version` | Show version details and exit |
 | `-w` | `--workspace=NUM` | Start in [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) _NUM_ |
 | `-x` | `--no-ext-cmds` | Disallow the use of external, shell commands |
@@ -449,7 +449,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `te` | | _FILE(s)_ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
 | | `tips` | |  Print the list of CliFM tips | `tips` | [Here](#tips) |
 | `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all-files) |
-| `uc` | `unicode` | _[on, off, status]_ | Toggle unicode on/off | `uc off` | [Here](#uc-unicode-on-off-status) |
+| `uc` | `unicode` | _[on, off, status]_ | Toggle Unicode on/off | `uc off` | [Here](#uc-unicode-on-off-status) |
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
 | `v`, `vv` | `paste` | _sel [DESTINY]_ | Copy or paste (selected) files into _DESTINY_ (current directory if _DESTINY_ is omitted) | `v sel` - <kbd>Ctrl-Atl-v</kbd> | [Here](#v-vv-paste-sel-destiny) |
 | `ver` | `version` | | Show CliFM version details | `ver` | [Here](#ver-version) |
@@ -1378,7 +1378,7 @@ If file names are passed as parameters (usually via TAB completion), undelete th
 
 #### **uc, unicode** _[on, off, status]_
 
-Toggle unicode on/off.
+Toggle Unicode on/off.
 
 ---
 
