@@ -1091,9 +1091,9 @@ If no argument is provided, `mf` just prints the current value.
 
 #### **mm, mime** _[info ELN/FILENAME] [edit] [import]_
 
-This is `Lira`, CliFM's resource opener. The `info` option prints the MIME information about _ELN/FILENAME_: its MIME type, its file extension, if any, and the application associated to this MIME type or file extension.
+This is `Lira`, CliFM's resource opener. The `info` option prints the MIME information about _ELN/FILENAME_: its MIME type and, if any, the application associated to this file name or its MIME type.
 
-The `edit` option allows you to edit and customize the MIME list file. So, if a file has no default associated application, first get its MIME info or its file extension (running `mm info FILE`), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section for information about the mimelist file syntax.
+The `edit` option allows you to edit and customize the MIME list file. So, if a file has no default associated application, first get its MIME info (running `mm info FILE`), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section for information about the mimelist file syntax.
 
 Finally, via the `import` option CliFM will try to import MIME defintions from the system (checking those paths specified by the [Freedesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)). If at least one defintion is successfully imported, a backup of the current mimelist file will be stored as `mimelist.cfm.YYYYMMDDHHMMSS`. Otherwise, no change will be made. 
 
