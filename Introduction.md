@@ -309,7 +309,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-w` | `--workspace=NUM` | Start in [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) _NUM_ |
 | `-x` | `--no-ext-cmds` | Disallow the use of external, shell commands |
 | `-y` | `--light-mode` | Enable the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) |
-| `-z` | `--sort=METHOD` | Sort files by _[METHOD](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)_ |
+| `-z` | `--sort=METHOD` | Sort files by _[METHOD](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)_. Example: `--sort=inode` |
 | | `--apparent-size` | Use apparent sizes instead of actual device usage to calculate file sizes |
 | | `--case-sens-dirjump` | Do not ignore case when consulting the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) |
 | | `--case-sens-path-comp` | Do not ignore case when [completing file names](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) |
