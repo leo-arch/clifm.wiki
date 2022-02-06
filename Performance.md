@@ -35,9 +35,9 @@ Data retrieved via `htop`
 | fff | 6580 | 79M |
 | joshuto | 6492 | 38M |
 | df-show | 6476 | 78M |
-| **clifm** | **6304** | **42M** |
-| **clifm (stealth)** | **5520** | **42M** |
-| nnn | 3768 | 10M |
+| **clifm** | **6304** | **45M** |
+| **clifm (stealth)** | **5724** | **45M** |
+| nnn | 3564 | 10M |
 | cfiles | 3076 | 98M |
 | pilot | 3308 | 11M |
 
@@ -56,14 +56,13 @@ Data retrieved via: `du -h`
 | /usr/bin/mc | 1.3M |
 | /usr/bin/vifm | 1.1M |
 | /usr/bin/pilot | 736K |
-| /usr/bin/clex | 416K<sup>1</sup> |
-| **/usr/bin/clifm** | **416K**<sup>2</sup> |
+| **/usr/bin/clifm** | **616K**<sup>2</sup> |
+| /usr/bin/clex | 416K |
 | /usr/bin/show | 120K |
 | /usr/bin/nnn | 116K |
 | /usr/bin/cfiles | 44K |
 
-<sup>1</sup> Size in bytes: `422320  /usr/bin/clifm` and `424384  /usr/bin/clex` \
-<sup>2</sup> If compressed via `upx(1)` we get a much smaller binary size: 164k.
+<sup>1</sup> If compressed via `upx(1)` we get a much smaller binary size: 164k.
 
 ### b.2) Package size
 
@@ -78,7 +77,7 @@ Data retrieved via `pacman -Qi`
 | xplr | 3.34MiB |
 | vifm | 2.15 MiB |
 | ranger | 1.86 MiB |
-| **clifm** | **553.13 KiB** |
+| **clifm** | **725.62 KiB** |
 | clex | 435.13 KiB |
 | rnr | 418.37 KiB |
 | nnn | 326.52 KiB |
@@ -100,8 +99,8 @@ Data retrieved using `strace -c`
 | lsd | 72677 |
 | xplr | 29805 |
 | exa |  17604 |
-| **clifm** | **17061** |
 | ranger | 15942 |
+| **clifm** | **15841** |
 | clex | 13717 |
 | fff | 13485 |
 | rtfm | 12349 |
@@ -112,7 +111,7 @@ Data retrieved using `strace -c`
 | rnr | 4941 |
 | nnn | 4304 |
 | ls | 4156 |
-| **clifm (light)** | **3897** |
+| **clifm (light)** | **4116** |
 | lf | 237 |
 
 ### c.2) Listing time: CliFM vs ls (listing 100000 files)
