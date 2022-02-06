@@ -225,7 +225,7 @@ s *.conf -r :/etc
 Just as in the case of the search function, inverse matching is supported for patterns, either wildcards or regular expressions. To invert or reverse the meaning and action of a pattern, just prepend an exclamation mark (`!`). E.g., to select all non-hidden regular files in the `Documents` directory, issue this command:
 
 ```sh
-s !^. -r :Documents
+s !^\. -r :Documents
 ```
 
 or, to select all directories in `/etc`, except those ending with ".d":
