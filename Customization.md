@@ -244,8 +244,8 @@ Colors are specified using the same format used by [**dircolors**(1)](https://ww
 | `ca` | File with capabilities |
 | `cd` | Character device |
 | `di`  | Directory |
-| `ee` | Empty executable file |
 | `ed` | Empty directory |
+| `ee` | Empty executable file |
 | `ef` | Empty regular file |
 | `ex` | Executable file |
 | `fi` | Regular file |
@@ -255,9 +255,9 @@ Colors are specified using the same format used by [**dircolors**(1)](https://ww
 | `ne` | Empty directory with no read permission |
 | `nf` | File with no access permission |
 | `no` | Unknown file type |
-| `or` | Orphaned or broken symlink |
+| `or` | Orphaned or broken symbolic link |
 | `ow` | Other writable directory |
-| `pi` | FIFO, pipe |
+| `pi` | FIFO/pipe |
 | `so` | Socket |
 | `su` | SUID file |
 | `sg` | SGID file |
@@ -302,7 +302,6 @@ The following codes are used for different elements of [CliFM's interface](https
 | `ti` | Trash indicator |
 | `tx` | Command line text |
 | `wc` | Welcome message |
-| `wm` | Warning message indicator |
 
 **Miscellaneous interface elements**
 | Code | Description |
@@ -315,7 +314,7 @@ The following codes are used for different elements of [CliFM's interface](https
 | `el` | ELN's |
 | `em` | Error message indicator |
 | `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list<sup>2</sup>) |
-| `ts` | Matching suffix for TAB completed possible entries
+| `ts` | Matching prefix for TAB completed possible entries
 | `wsN` | Color for workspace N (1-8) |
 | `tt` | Tilde character (`~`) for trimmed file names |
 
