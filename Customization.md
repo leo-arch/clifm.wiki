@@ -105,7 +105,7 @@ By default, for example, CliFM's prompt line is this:
 
 | Code string | Look |
 | --- | --- |
-| `\[\e[0m\][\[\e[0;36m\]\S\[\e[0m\]]\l \A \u:\H \[\e[0;36m\]\w\n\[\e[0m\]<\z\[\e[0m\]> \[\e[0;34m\]\$ \[\e[0m\]` | ![prompt](https://i.postimg.cc/ZKNZVnxz/prompt2.png) |
+| `\[\e[0m\][\S\[\e[0m\]]\l \A \u:\H \[\e[0;36m\]\w\n\[\e[0m\]<\z\[\e[0m\]> \[\e[0;34m\]\$ \[\e[0m\]` | ![prompt](https://i.postimg.cc/ZKNZVnxz/prompt2.png) |
 
 A more "classic" prompt could be construed as follows:
 
