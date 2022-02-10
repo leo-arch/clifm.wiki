@@ -302,9 +302,8 @@ The following codes are used for different elements of [CliFM's interface](https
 | `nm` | Notice message indicator |
 | `si` | Stealth mode indicator |
 | `ti` | Trash indicator |
-| `tx` | Command line text |
-| `wc` | Welcome message |
-| `wp` | Input text of the warning prompt |
+| `tx` | Command line text (regular prompt) |
+| `wp` | Command line text (warning prompt) |
 
 **Miscellaneous interface elements**
 | Code | Description |
@@ -318,6 +317,7 @@ The following codes are used for different elements of [CliFM's interface](https
 | `em` | Error message indicator |
 | `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list<sup>2</sup>) |
 | `ts` | Matching prefix for TAB completed possible entries
+| `wc` | Welcome message |
 | `wsN` | Color for workspace N (1-8) |
 | `tt` | Tilde character (`~`) for trimmed file names |
 
