@@ -215,7 +215,7 @@ The wrong command name check is omitted if the input string:
 * Is an assignment (ex: `foo=var`)
 * It is escaped (ex: `\string`)
 
-The warning prompt could be customized by means of the same rules used by [the regular prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt). To use a custom warning prompt just modify the `WarningPromptStr` line in the configuration file. It defaults to `\[\e[00;02;31m\](!) > `: the last line of the regular prompt will become "`(!) > `", printed in a dimmed red color, including the input string. To change the color of the input string while in the warning prompt add the corresponding color code to the end of the warning prompt string. For example: `\[\e[00;02;31m\](!) > \[\e[01;36m\]` makes the input text bold magenta, while `\[\e[00;02;31m\](!) > \[\e[0m\]` disables color (the input string uses the current foreground color of the running terminal).
+The warning prompt could be customized by means of the same rules used by [the regular prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt). To use a custom warning prompt just modify the `WarningPromptStr` line in the configuration file. It defaults to `\[\e[00;02;31m\](!) > `: the last line of the regular prompt will become "`(!) > `", printed in a dimmed red color, including the input string. To change the color of the input text while in the warning prompt use the `wp` color code (which defaults to dimmed red, just as the warning prompt itself). Consult the [colors section](#colors)
 
 To disable this feature use the `--no-warning-prompt` command line option or set the `WarningPrompt` option to `false` in the configuration file. 
 
