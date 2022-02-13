@@ -300,6 +300,8 @@ The following codes are used for different elements of [CliFM's interface](https
 | --- | --- |
 | `li` | Selected files indicator |
 | `nm` | Notice message indicator |
+| `em` | Error message indicator |
+| `wm` | Warning message indicator |
 | `si` | Stealth mode indicator |
 | `ti` | Trash indicator |
 | `tx` | Command line text (regular prompt) |
@@ -314,7 +316,6 @@ The following codes are used for different elements of [CliFM's interface](https
 | `dh` | Directory history index |
 | `dl` | Dividing line |
 | `el` | ELN's |
-| `em` | Error message indicator |
 | `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list<sup>2</sup>) |
 | `ts` | Matching prefix for TAB completed possible entries
 | `wc` | Welcome message |
