@@ -284,7 +284,6 @@ The following codes are used for different elements of [CliFM's interface](https
 | `hr` | Redirection operator: `>` |
 | `hs` | Commands separator: `\| & ;` |
 | `hv` | Variables (environment and internal): `$FOO` |
-| `hw` | Input text for the warning prompt |
 
 **Auto-suggestions**
 | Code | Description |
