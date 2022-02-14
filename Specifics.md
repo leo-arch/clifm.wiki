@@ -504,6 +504,19 @@ Run **stat**(1) over all files tagged as `work` and all files tagged as `docs`:
 stat t:work t:docs
 ```
 
+#### 4.1 Operating on _specific_ tagged files
+
+**NOTE**: This feature, as always when multi-selection is involved, is only available when TAB completion mode is set to `FZF`. See the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion).
+
+You might not want to operate on _all_ files tagged as some specific tag, say `work`, but rather on _some_ files tagged as `work`. TAB completion is used to achieve this aim.
+
+Let's suppose you have a tag named `work` which contains ten tagged files, but you need to operate (say, print the file properties) only on two of them, say, `work1.odt` and `work2.odt`:
+
+```
+p t:work<TAB>
+```     
+The list of files tagged as `work` will be displayed via FZF. Now just mark the two files you need using <kbd>TAB</kbd>, press <kbd>Enter</kbd> or <kbd>Right</kbd>, and the full path of both files will be inserted into the command line. So, `p t:work` will be replaced by `p /path/to/work1.odt /path/to/work2.odt`.
+
 ---
 
 ## Expansions, completions, and suggestions
