@@ -11,7 +11,7 @@
 * [Actions/plugins](#actions)
 * [Autocommands](#autocommands)
 * [Workspaces](#workspaces)
-* [Etiqueta: the files tagger](#file-tags)
+* [_Etiqueta_, the files tagger](#file-tags)
 * [Profiles](#profiles)
 * [Light mode](#light-mode)
 * [Stealth mode](#stealth-mode)
