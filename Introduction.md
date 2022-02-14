@@ -447,6 +447,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort-method-rev) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
 | `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-del-files) |
+| | `tag` | [ls, list] [new] [rm, remove] [mv, rename] [untag] [merge] [FILE(s)] [[:]TAG] | Main command of the files tagging system | `tag file1 file2 :images` | [Here]() |
 | `te` | | _FILE(s)_ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
 | | `tips` | |  Print the list of CliFM tips | `tips` | [Here](#tips) |
 | `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all-files) |
@@ -546,6 +547,7 @@ Just like most shells out there, CliFM keeps a record, not only of [visited dire
 * [st, sort](#st-sort-method-rev)
 * [stats](#stats)
 * [t, tr, trash](#t-tr-trash-elnfile--n-ls-list-clear-del-files)
+* [tag](#tag)
 * [te](#te-files)
 * [tips](#tips)
 * [u, undel, untrash](#u-undel-untrash--a-all-files)
@@ -1356,6 +1358,12 @@ With no argument (or by passing the `ls` option), it prints a list of currently 
 The trash directory is `$XDG_DATA_HOME/Trash`, usually `~/.local/share/Trash`. Since this trash system follows the Freedesktop specification, it is able to handle files trashed by different Trash implementations.
 
 For a more detailed explanation see the [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) section.
+
+---
+
+#### **tag** _[ls, list] [new] [rm, remove] [mv, rename] [untag] [merge] [FILE(s)] [[:]TAG]_
+
+`tag` is the main `Etiqueta` command, CliFM's built-in files tagging system. For a complete desciption of this command see the [File tags](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) section.
 
 ---
 
