@@ -411,7 +411,7 @@ clifm https://some_domain
 
 #### 1. How _Etiqueta_ works?
 
-File tags are created via symlinks using an specific directory under the user's profile: `${XDG_CONFIG_DIR:-/home/USER/.config}/clifm/profiles/USER/tags`
+File tags are created via symbolic links using an specific directory under the user's profile: `${XDG_CONFIG_DIR:-/home/USER/.config}/clifm/profiles/USER/tags`.
 
 Every time a new tag is created, a new directory named as the tag itself is created in the `tags` directory. Tagged files are just symbolic links to the actual files created in the appropriate directory. For example, if you tag `~/myfile.txt` as `work`, a symbolic link to `~/myfile.txt`, named `myfile.txt` will be created in `tags/work`.
 
