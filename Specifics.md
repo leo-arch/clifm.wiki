@@ -409,15 +409,15 @@ clifm https://some_domain
 
 `Etiqueta` is CliFM's built-in file tags system.
 
-#### How 'Etiqueta' works?
+#### 1. How _Etiqueta_ works?
 
 File tags are created via symlinks using an specific directory under the user's profile: `${XDG_CONFIG_DIR:-/home/user/.config}/clifm/profiles/user/tags`
 
 Every time a new tag is created, a new directory named as the tag itself is created in the `tags` directory. Tagged files are just symbolic links to the actual files created in the appropriate directory. For example, if you tag `~/myfile.txt` as `work`, a symbolic link to `~/myfile.txt`, named `myfile.txt` will be created in `tags/work`.
 
-#### Handling file tags
+#### 2. Handling file tags
 
-`tag` is the command used to handle file tags. Its syntax is as follows:
+`tag` is the main `Etiqueta` command and is used to handle file tags. Its syntax is as follows:
 
 ```
 tag [ls, list] [new] [rm, remove] [mv, rename] [untag] [merge] [FILE(s)] [[:]TAG]
@@ -437,7 +437,7 @@ The following command shortcuts are available:
 | tu | Untag file(s) |
 | ty | Merge two tags |
 
-#### Usage examples
+#### 3. Usage examples
 
 List available tags:
 ```
@@ -485,7 +485,7 @@ tu file1 image.png dir2 :work
 
 **NOTE**: These files won't be tagged as `work` anymore
 
-#### Operating on tagged files:
+#### 4. Operating on tagged files
 
 The `t:TAG` construct is used to operate on tagged files via any command, be it internal or external. A few examples: 
 
