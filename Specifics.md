@@ -478,12 +478,11 @@ Remove the tag `images` (untag all files tagged as `images` and remove this tag)
 td images
 ```
 
-Untag a few files:
+Untag a few files from the `work` tag:
 ```
-tu file1 image.png dir2 :work
+tu :work file1 image.png dir2
 ```
-
-**NOTE**: These files won't be tagged as `work` anymore
+**NOTE**: TAB completion is available to complete tagged files. If using the FZF mode, multi-selection is available via the <kbd>TAB</kbd> key.
 
 #### 4. Operating on tagged files
 
@@ -503,6 +502,7 @@ Run **stat**(1) over all files tagged as `work` and all files tagged as `docs`:
 ```
 stat t:work t:docs
 ```
+**NOTE**: When using tag expressions (i.e. the `t:TAG` construct), TAB completion is available to expand the expression into one or more of the files tagged as the current tag. If using the FZF mode, multi-selection is available via the <kbd>TAB<\kbd> key.
 
 #### 4.1 Operating on _specific_ tagged files
 
