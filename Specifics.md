@@ -11,6 +11,7 @@
 * [Actions/plugins](#actions)
 * [Autocommands](#autocommands)
 * [Workspaces](#workspaces)
+* [Etiqueta: the files tagger](#file-tags)
 * [Profiles](#profiles)
 * [Light mode](#light-mode)
 * [Stealth mode](#stealth-mode)
@@ -400,6 +401,107 @@ Positional parameters could be used as well, provided the parameter does not poi
 ```sh
 clifm /path/to/my_file.jpg
 clifm https://some_domain
+```
+
+---
+
+## File tags
+
+`Etiqueta` is CliFM's built-in file tags system.
+
+#### How 'Etiqueta' works?
+
+File tags are created via symlinks using an specific directory under the user's profile: `${XDG_CONFIG_DIR:-/home/user/.config}/clifm/profiles/user/tags`
+
+Every time a new tag is created, a new directory named as the tag itself is created in the `tags` directory. Tagged files are just symbolic links to the actual files created in the appropriate directory. For example, if you tag `~/myfile.txt` as `work`, a symbolic link to `~/myfile.txt`, named `myfile.txt` will be created in `tags/work`.
+
+#### Handling file tags
+
+`tag` is the command used to handle file tags. Its syntax is as follows:
+
+```
+tag [ls, list] [new] [rm, remove] [mv, rename] [untag] [merge] [FILE(s)] [[:]TAG]
+```
+
+**NOTE**: the `:TAG` notation is used for commands taking both file and tag names: `tag FILES(s) :TAG ...`, to tag files, and `tag untag file1 file2 :TAG`, to untag files. Otherwise, `TAG` is used (without the leading colon). For example: `tag new docs`, to create a new tag named `docs`, or `tag remove png`, to delete the tag named `png`.
+
+The following command shortcuts are available:
+
+| Command | Description |
+| --- | --- |
+| ta | Tag files |
+| td | Delete tag(s) |
+| tl | List tags or tagged files |
+| tm | Rename (mv) tag |
+| tn | Create new tag(s) |
+| tu | Untag file(s) |
+| ty | Merge two tags |
+
+#### Usage examples
+
+List available tags:
+```
+tl
+```
+
+Tag all .PNG files in the current directory as both `images` and `png`:
+```
+ta *.png :images :png
+```
+
+**NOTE**: Tags are created if they do not exist
+
+Tag all selected files as `special`:
+```
+ta sel :special
+```
+
+List all files tagged as `work` and all files tagged as `documents`:
+```
+tl work documents
+```
+
+Rename tag `documents` as `docs`:
+```
+tm documents docs
+```
+
+Merge tag `png` into `images`:
+```
+ty png images
+```
+
+**NOTE**: All files tagged as  `png` will be now tagged as `images`, and the `png` tag will be removed.
+
+Remove the tag `images` (untag all files tagged as `images`):
+```
+td images
+```
+
+Untag a few files:
+```
+tu file1 image.png dir2 :work
+```
+
+**NOTE**: These files won't be tagged as `work` anymore
+
+#### Operating on tagged files:
+
+The `t:TAG` construct is used to operate on tagged files via any command, be it internal or external. A few examples: 
+
+Print the file properties of all files tagged as `docs`:
+```
+p t:docs
+```
+
+Remove all files tagged as `images`:
+```
+r t:images
+```
+
+Run **stat**(1) over all files tagged as `work` and all files tagged as `docs`:
+```
+stat t:work t:docs
 ```
 
 ---
