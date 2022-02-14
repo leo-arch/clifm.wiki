@@ -447,7 +447,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort-method-rev) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
 | `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-del-files) |
-| | `tag` | [ls, list] [new] [rm, remove] [mv, rename] [untag] [merge] [FILE(s)] [[:]TAG] | Main command of the files tagging system | `tag file1 file2 :images` | [Here]() |
+| | `tag` | _[ls, list] [new] [rm, remove] [mv, rename] [untag] [merge] [FILE(s)] [[:]TAG]_ | Main command of the files tagging system | `tag file1 file2 :images` | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) |
 | `te` | | _FILE(s)_ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
 | | `tips` | |  Print the list of CliFM tips | `tips` | [Here](#tips) |
 | `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all-files) |
