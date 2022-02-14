@@ -429,13 +429,13 @@ The following command shortcuts are available:
 
 | Command | Description |
 | --- | --- |
-| ta | Tag files |
-| td | Delete tag(s) |
-| tl | List tags or tagged files |
-| tm | Rename (mv) tag |
-| tn | Create new tag(s) |
-| tu | Untag file(s) |
-| ty | Merge two tags |
+| `ta` | Tag files |
+| `td` | Delete tag(s) |
+| `tl` | List tags or tagged files |
+| `tm` | Rename (mv) tag |
+| `tn` | Create new tag(s) |
+| `tu` | Untag file(s) |
+| `ty` | Merge two tags |
 
 #### 3. Usage examples
 
