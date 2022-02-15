@@ -423,7 +423,7 @@ Every time a new tag is created, a new directory named as the tag itself is crea
 tag [ls, list] [new] [rm, remove] [mv, rename] [untag] [merge] [FILE(s)] [[:]TAG]
 ```
 
-**NOTE**: the `:TAG` notation is used for commands taking both file and tag names: `tag FILES(s) :TAG ...`, to tag files, and `tag untag file1 file2 :TAG`, to untag files. Otherwise, `TAG` is used (without the leading colon). For example: `tag new docs`, to create a new tag named `docs`, or `tag remove png`, to delete the tag named `png`.
+**NOTE**: the `:TAG` notation is used for commands taking both file and tag names: `tag FILES(s) :TAG ...`, to tag files, and `tag untag :TAG file1 file2`, to untag files. Otherwise, `TAG` is used (without the leading colon). For example: `tag new docs`, to create a new tag named `docs`, or `tag remove png`, to delete the tag named `png`.
 
 The following command shortcuts are available:
 
