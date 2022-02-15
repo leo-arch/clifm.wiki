@@ -34,17 +34,17 @@
 [The prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) \
 [Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) \
 [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) \
-[Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) \
 [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
 [Auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) \
 [Syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) \
+[File tags](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) \
 [Actions](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
 [Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) \
-[File names cleaner](https://github.com/leo-arch/clifm/wiki/Introduction#bb-bleach-elnfile--n) \
-[File tags](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) \
-[Backdir](https://github.com/leo-arch/clifm/wiki/Introduction#bd-name) \
-[Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
 [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \
+[File names cleaner](https://github.com/leo-arch/clifm/wiki/Introduction#bb-bleach-elnfile--n) \
+[Backdir](https://github.com/leo-arch/clifm/wiki/Introduction#bd-name) \
+[Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) \
+[Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
 [Light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) \
 [Stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode) \
 [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment) \
