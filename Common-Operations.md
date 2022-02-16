@@ -460,6 +460,8 @@ Two important tips before starting:
 | `sb` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | List currently selected files |
 | `ds` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Deselect a few files |
 | `c sel` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Copy selected files into the current directory |
+| `ta *.pdf :mypdfs` | [Tagging files](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) | Tag all PDF files in the current directory as `mypdfs` |
+| `p t:mypdfs` | [Tagging files](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) | Print the file properties of all files tagged as `mypdfs` |
 | `c 34 file_copy` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Create a copy (named `file_copy`) of the file whose ELN is `34`. You can also use the [`d` command](https://github.com/leo-arch/clifm/wiki/Introduction#d-dup-source-dest) to duplicate a file |
 | `m 45 3` | [Move/rename files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Move the file whose ELN is `45` to the directory whose ELN is `3`. To rename the file just issue `m 45`: a secondary prompt will be displayed to edit the file name inline. `m 45 NEW_NAME` is also allowed |
 | `r sel mydir 27` | [Remove files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Remove all selected files, plus the directory named `mydir` and the file whose ELN is `27`. To remove files in bulk via a text editor use the [`rr` command](https://github.com/leo-arch/clifm/wiki/Introduction#rr-dir-editor). |
