@@ -1305,9 +1305,9 @@ Reload all settings, except those passed as command line arguments, from the [co
 
 #### *rr* _[DIR] [EDITOR]_
 
-Bulk remove files using a text editor.
+Remove files and/or directories in bulk using a text editor.
 
-`rr` sends all files in _DIR_ (or current directory if _DIR_ is ommited) to a temporary file and opens it using _EDITOR_ (or the default associated application for `text/plain` MIME type if _EDITOR_ is ommited).
+`rr` sends all files in _DIR_ (or in the current directory if _DIR_ is omitted) to a temporary file and opens it using _EDITOR_ (or the default associated application for `text/plain` MIME type if _EDITOR_ is omitted).
 
 Once in the editor, remove the lines corresponding to the files you want to delete, save changes and close the editor. Removed files will be listed and the user asked for confirmation. 
 
