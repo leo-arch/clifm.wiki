@@ -363,7 +363,7 @@ Otherwise, the search starts in `DIR`.
 
 ## File details
 
-By default, CliFM only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to output of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
+By default, _CliFM_ only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to output of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
 
 To get more detailed information about one or more files properties, use the `p` command (short for `prop`). For example:
 
@@ -371,7 +371,7 @@ To get more detailed information about one or more files properties, use the `p`
 p5 10
 ```
 
-to get information about those files whose ELN's are 5 and 10 (in the case of our image above, `Documents` and `.local` directories). The output format is based on the output of the [stat(1)](https://www.man7.org/linux/man-pages/man1/stat.1.html) shell command, but, again, it is completely independent from it.
+to get information about those files whose ELN's are 5 and 10. The output format is based on the output of the [stat(1)](https://www.man7.org/linux/man-pages/man1/stat.1.html) shell command, but, again, it is completely independent from it.
 
 In the case of directories, you can use the `pp` command to include the total directory size as well. Example:
 
