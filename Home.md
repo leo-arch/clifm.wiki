@@ -38,7 +38,7 @@
     - [Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)
     - [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)
     - [Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name)
-    - [Expansions and completions](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions)
+    - [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions)
     - [Auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions)
     - [Syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting)
     - [Actions](https://github.com/leo-arch/clifm/wiki/Specifics#actions)
