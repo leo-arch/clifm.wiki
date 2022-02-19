@@ -2,8 +2,8 @@
 
 ## Table of contents
 * [Theming](#theming)
-  - [The prompt](#the-prompt)
   - [Colors](#colors)
+  - [The prompt](#the-prompt)
 * [Files listing](#files-listing)
 * [Keybindings](#keybindings)
 * [Aliases](#aliases)
@@ -13,11 +13,175 @@
 
 ## Theming
 
-All customization settings (theming) are made from a single configuration file (the color scheme file). Multiple color scheme files are allowed, each specifying a full theme for CliFM. This file includes: file type colors, interface colors (including suggestions and highlighting), both the main and the warning prompt, and options to be used FZF TAB completion.
+All customization settings (theming) are made from a single configuration file (the color scheme file). Multiple color scheme files are allowed, each specifying a full theme for _CliFM_. This file includes:
 
-The color scheme file can be set either via the command line (`--color-scheme=NAME`) or using the `cs` command, for instance, `cs mytheme`.
+| Option | Description | Full description |
+| --- | --- | --- |
+| FiletypeColors | Colors for different file types, such as directory, regular files, and so on | [Here](#colors) |
+| InterfaceColors | Colors for CliFM's interface, such as ELN's, file properties bits, suggestions, syntax highlighting, etc. | [Here](#colors) |
+| ExtColors | Colors for files based of file name's extension | [Here](#colors) |
+| `DirIconColor` | Color for the directory icon (when [icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) are enabled) | [Here](#colors) | 
+| `Prompt` | Main prompt string | [Here](#the-prompt) |
+| `WarningPromptStr` | Warning prompt string | [Here](#the-prompt) |
+| `FzfTabOptions` | Options to be passed to `fzf` when using the fzf mode for TAB completion, including colors | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
+
+The color scheme (or just theme) can be set either via the command line (`--color-scheme=NAME`), via the `ColorScheme` option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or using the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-app-name), for instance, `cs mytheme`.
 
 By default, _CliFM_ includes two themes: `default` (dark) and `light`.
+
+---
+
+## Colors
+<p align="center"><img src="https://i.postimg.cc/cJFVstNj/colors.png"></p>
+<h4 align="center">Default colors used by CliFM</h4>
+<br />
+
+Colors are specified using the same format used by [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `filetype=color`. This is the list of file type codes:
+
+| Code | Reference |
+| --- | --- |
+| `bd` | Block device |
+| `ca` | File with capabilities |
+| `cd` | Character device |
+| `di` | Directory |
+| `ed` | Empty directory |
+| `ee` | Empty executable file |
+| `ef` | Empty regular file |
+| `ex` | Executable file |
+| `fi` | Regular file |
+| `ln` | Symlink |
+| `mh` | Multi-link file |
+| `nd` | Directory with no read permission |
+| `ne` | Empty directory with no read permission |
+| `nf` | File with no access permission |
+| `no` | Unknown file type |
+| `or` | Orphaned or broken symbolic link |
+| `ow` | Other writable directory |
+| `pi` | FIFO/pipe |
+| `so` | Socket |
+| `su` | SUID file |
+| `sg` | SGID file |
+| `st` | Sticky and not other writable directory |
+| `tw` | Sticky and other writable directory |
+| `uf` | Inaccessible files (**fstatat**(3) error) |
+
+**NOTE**: [LSCOLORS Generator](https://geoff.greer.fm/lscolors/) provides a nice and graphical way of constructing a LS_COLORS line.
+
+The following codes are used for different elements of [CliFM's interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface):
+
+**Syntax highlighting**
+| Code | Description |
+| --- | --- |
+| `hb` | Parenthesis, Brackets: `() [] {}` |
+| `hc` | Comments: `#comment` |
+| `hd` | Slashes: `/` |
+| `he` | Expansion operators: `* ~` |
+| `hn` | Numbers (including ELN's) |
+| `hp` | Commands parameters: `-p --parameter` |
+| `hq` | Quotes: `"str" 'str'` |
+| `hr` | Redirection operator: `>` |
+| `hs` | Commands separator: `\| & ;` |
+| `hv` | Variables (environment and internal): `$FOO` |
+
+**Auto-suggestions**
+| Code | Description |
+| --- | --- |
+| `sb` | Shell builtins |
+| `sc` | Aliases and shell command names |
+| `sf` | ELN's plus bookmark, file, tag, and directory names |
+| `sh` | Commands history entries |
+| `sp` | Suggestions pointer (ex: `12 > filename`, where `>` is the suggestion pointer) |
+| `sx` | CliFM's internal commands and parameters |
+
+**File properties**
+| Code | Description |
+| --- | --- |
+| `dn` | Dash (unset property) |
+| `dr` | Read permission bit |
+| `dw` | Write permission bit |
+| `dx` | Executable permission bit |
+| `dp` | SUID, SGID, sticky bit |
+| `dg` | File ID (UID, GID) whenever the current user owns the file or is in the file's group |
+| `dd` | Last modification time |
+| `dz` | Directories size |
+| `do` | Octal value for file properties |
+
+**Prompt elements**
+| Code | Description |
+| --- | --- |
+| `li` | Selected files indicator |
+| `nm` | Notice message indicator |
+| `em` | Error message indicator |
+| `wm` | Warning message indicator |
+| `si` | Stealth mode indicator |
+| `ti` | Trash indicator |
+| `tx` | Command line text (regular prompt) |
+| `wp` | Command line text (warning prompt) |
+
+**Miscellaneous interface elements**
+| Code | Description |
+| --- | --- |
+| `bm` | Entries in the bookmarks screen |
+| `fc` | Files counter |
+| `df` | Default color<sup>1</sup> |
+| `dl` | Dividing line |
+| `el` | ELN's |
+| `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list<sup>2</sup>) |
+| `ts` | Matching prefix for TAB completed possible entries
+| `wc` | Welcome message |
+| `wsN` | Color for workspace N (1-8) |
+| `tt` | Tilde character (`~`) for trimmed file names |
+
+<sup>1</sup> The default color is used when no specific color needs to be used, that is, as the base color of the interface. For example, after printing a file name, the color will be set back to `df`. As a rule of thumb and for consistency reasons, this color should be set to the foreground color of the console/terminal emulator, that is to say, `00`, which is the default.
+
+Color codes are just traditional [ANSI color codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#color-codes) less the escape character and the final `m`. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file:
+```sh
+di=01;34
+```
+
+If you want ELN's to be red, add this code to the `InterfaceColors` line:
+
+```sh
+el=00;31
+```
+
+Color codes can be used for file extensions as well using this format: `*.ext=color`. For example, to print C source files in bold green, add this to the `ExtColors` line in the corresponding color scheme file:
+
+```sh
+*.c=01;32
+```
+
+Though by default CliFM uses only 8 colors, you can use 256 and [RGB colors](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) as well. For example:
+
+```sh
+fi=04;38;2;245;76;00;48;2;00;00;255
+```
+
+will print regular files underlined and using a bold orange RGB color on a blue background. In this case, just make sure to use a terminal emulator supporting RGB colors. To test your terminal color capabilities use the [colors script](https://github.com/leo-arch/clifm/blob/master/plugins/colors.sh) (in the plugins directory). You can also run [msgcat(1)](https://www.man7.org/linux/man-pages/man1/msgcat.1.html) as follows:
+
+```sh
+msgcat --color=test
+```
+
+For more information about terminals and color support visit https://gist.github.com/XVilka/8346728.
+
+File type and file extension colors, just as interface colors, are specified by the current color scheme and can be modified as you wish using the above codes (see the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name)).
+
+To see a colored list of the currently used file color codes run `cc` or `colors` in CliFM.
+
+By default, CliFM ships only one color scheme, but more are provided by [clifm-colors](https://github.com/leo-arch/clifm-colors) (for Archlinux users, the package is available on the [AUR](https://aur.archlinux.org/packages/clifm-colors-git)).
+
+Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/share/clifm/colors`). To create your own modified and custom versions copy them to `$XDG_CONFIG_HOME/clifm/colors` and edit them to your liking (or create new ones if you like, in which case you can submit your cool theme to the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository).
+
+![colors](https://i.postimg.cc/HkRYTN4X/colors.gif)
+
+#### Running colorless
+
+To run colorless use the `--no-color` command line option or set `NO_COLOR` environment variable to any value. For more information about the no-color initiative see https://no-color.org/
+
+For a full no-color experience recall to edit your prompt removing all color codes.
+
+---
 
 ## The Prompt
 
@@ -208,158 +372,6 @@ Though not strictly part of the prompt, the line dividing the current list of fi
 `DividingLineChar` accepts one or more ASCII or Unicode characters (in both cases you only need to type/paste here the chosen character(s)). If only one character is specified (by default, "-"), it will be repeatedly printed to fulfill the current line up to the edge of the screen or terminal window. If you don't want to cover the whole line, just specify three or more characters, in which case only these characters (and no more) will be used as dividing line. For example: "------->". To use an empty line, set `DividingLineChar` to `"0"` (as a character, not as a number). Finally, if this value is not set, a special line drawn with box-drawing characters will be used (bow-drawing characters are not supported by all terminal emulators).
 
 The color of this line is set via the `dl` color code in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.cfm). Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
-
----
-
-## Colors
-<p align="center"><img src="https://i.postimg.cc/cJFVstNj/colors.png"></p>
-<h4 align="center">Default colors used by CliFM</h4>
-<br />
-
-Colors are specified using the same format used by [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `filetype=color`. This is the list of file type codes:
-
-| Code | Reference |
-| --- | --- |
-| `bd` | Block device |
-| `ca` | File with capabilities |
-| `cd` | Character device |
-| `di` | Directory |
-| `ed` | Empty directory |
-| `ee` | Empty executable file |
-| `ef` | Empty regular file |
-| `ex` | Executable file |
-| `fi` | Regular file |
-| `ln` | Symlink |
-| `mh` | Multi-link file |
-| `nd` | Directory with no read permission |
-| `ne` | Empty directory with no read permission |
-| `nf` | File with no access permission |
-| `no` | Unknown file type |
-| `or` | Orphaned or broken symbolic link |
-| `ow` | Other writable directory |
-| `pi` | FIFO/pipe |
-| `so` | Socket |
-| `su` | SUID file |
-| `sg` | SGID file |
-| `st` | Sticky and not other writable directory |
-| `tw` | Sticky and other writable directory |
-| `uf` | Inaccessible files (**fstatat**(3) error) |
-
-**NOTE**: [LSCOLORS Generator](https://geoff.greer.fm/lscolors/) provides a nice and graphical way of constructing a LS_COLORS line.
-
-The following codes are used for different elements of [CliFM's interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface):
-
-**Syntax highlighting**
-| Code | Description |
-| --- | --- |
-| `hb` | Parenthesis, Brackets: `() [] {}` |
-| `hc` | Comments: `#comment` |
-| `hd` | Slashes: `/` |
-| `he` | Expansion operators: `* ~` |
-| `hn` | Numbers (including ELN's) |
-| `hp` | Commands parameters: `-p --parameter` |
-| `hq` | Quotes: `"str" 'str'` |
-| `hr` | Redirection operator: `>` |
-| `hs` | Commands separator: `\| & ;` |
-| `hv` | Variables (environment and internal): `$FOO` |
-
-**Auto-suggestions**
-| Code | Description |
-| --- | --- |
-| `sb` | Shell builtins |
-| `sc` | Aliases and shell command names |
-| `sf` | ELN's plus bookmark, file, tag, and directory names |
-| `sh` | Commands history entries |
-| `sp` | Suggestions pointer (ex: `12 > filename`, where `>` is the suggestion pointer) |
-| `sx` | CliFM's internal commands and parameters |
-
-**File properties**
-| Code | Description |
-| --- | --- |
-| `dn` | Dash (unset property) |
-| `dr` | Read permission bit |
-| `dw` | Write permission bit |
-| `dx` | Executable permission bit |
-| `dp` | SUID, SGID, sticky bit |
-| `dg` | File ID (UID, GID) whenever the current user owns the file or is in the file's group |
-| `dd` | Last modification time |
-| `dz` | Directories size |
-| `do` | Octal value for file properties |
-
-**Prompt elements**
-| Code | Description |
-| --- | --- |
-| `li` | Selected files indicator |
-| `nm` | Notice message indicator |
-| `em` | Error message indicator |
-| `wm` | Warning message indicator |
-| `si` | Stealth mode indicator |
-| `ti` | Trash indicator |
-| `tx` | Command line text (regular prompt) |
-| `wp` | Command line text (warning prompt) |
-
-**Miscellaneous interface elements**
-| Code | Description |
-| --- | --- |
-| `bm` | Entries in the bookmarks screen |
-| `fc` | Files counter |
-| `df` | Default color<sup>1</sup> |
-| `dl` | Dividing line |
-| `el` | ELN's |
-| `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list<sup>2</sup>) |
-| `ts` | Matching prefix for TAB completed possible entries
-| `wc` | Welcome message |
-| `wsN` | Color for workspace N (1-8) |
-| `tt` | Tilde character (`~`) for trimmed file names |
-
-<sup>1</sup> The default color is used when no specific color needs to be used, that is, as the base color of the interface. For example, after printing a file name, the color will be set back to `df`. As a rule of thumb and for consistency reasons, this color should be set to the foreground color of the console/terminal emulator, that is to say, `00`, which is the default.
-
-Color codes are just traditional [ANSI color codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#color-codes) less the escape character and the final `m`. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file:
-```sh
-di=01;34
-```
-
-If you want ELN's to be red, add this code to the `InterfaceColors` line:
-
-```sh
-el=00;31
-```
-
-Color codes can be used for file extensions as well using this format: `*.ext=color`. For example, to print C source files in bold green, add this to the `ExtColors` line in the corresponding color scheme file:
-
-```sh
-*.c=01;32
-```
-
-Though by default CliFM uses only 8 colors, you can use 256 and [RGB colors](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) as well. For example:
-
-```sh
-fi=04;38;2;245;76;00;48;2;00;00;255
-```
-
-will print regular files underlined and using a bold orange RGB color on a blue background. In this case, just make sure to use a terminal emulator supporting RGB colors. To test your terminal color capabilities use the [colors script](https://github.com/leo-arch/clifm/blob/master/plugins/colors.sh) (in the plugins directory). You can also run [msgcat(1)](https://www.man7.org/linux/man-pages/man1/msgcat.1.html) as follows:
-
-```sh
-msgcat --color=test
-```
-
-For more information about terminals and color support visit https://gist.github.com/XVilka/8346728.
-
-File type and file extension colors, just as interface colors, are specified by the current color scheme and can be modified as you wish using the above codes (see the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name)).
-
-To see a colored list of the currently used file color codes run `cc` or `colors` in CliFM.
-
-By default, CliFM ships only one color scheme, but more are provided by [clifm-colors](https://github.com/leo-arch/clifm-colors) (for Archlinux users, the package is available on the [AUR](https://aur.archlinux.org/packages/clifm-colors-git)).
-
-Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/share/clifm/colors`). To create your own modified and custom versions copy them to `$XDG_CONFIG_HOME/clifm/colors` and edit them to your liking (or create new ones if you like, in which case you can submit your cool theme to the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository).
-
-![colors](https://i.postimg.cc/HkRYTN4X/colors.gif)
-
-#### Running colorless
-
-To run colorless use the `--no-color` command line option or set `NO_COLOR` environment variable to any value. For more information about the no-color initiative see https://no-color.org/
-
-For a full no-color experience recall to edit your prompt removing all color codes.
 
 ---
 
