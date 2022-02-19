@@ -47,7 +47,7 @@ Refer to the following sections for more information about each of these options
 
 ## The Prompt
 
-CliFM's regular prompt is built from the `Prompt` line in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), string literals, and escape codes can be used to build the prompt line and its colors. This is the list of supported escape codes:
+CliFM's regular prompt is built from the `Prompt` line in the color scheme file<sup>1</sup> following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), string literals, and escape codes can be used to build the prompt line and its colors. This is the list of supported escape codes:
 
 | Escape code | Description |
 | --- | --- |
@@ -100,6 +100,8 @@ The following files statistics escape sequences are available as well:
 | `\*` | Amount of files with the **sticky bit** set in the current directory |
 | `\?` | Amount of files of **unknown file type** in the current directory |
 | `\!` | Amount of **unstatable** files in the current directory |
+
+<sup>1</sup> The prompt line, just as the warning prompt string and FZF options, might be defined in the configuration file as well to keep backwards compatibility. However, this will be removed in a future release.
 
 By default, for example, CliFM's prompt line is this: 
 
@@ -215,7 +217,7 @@ The wrong command name check is omitted if the input string:
 * Is an assignment (ex: `foo=var`)
 * It is escaped (ex: `\string`)
 
-The warning prompt could be customized by means of the same rules used by [the regular prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt). To use a custom warning prompt just modify the `WarningPromptStr` line in the configuration file. It defaults to `\[\e[00;02;31m\](!) > `: the last line of the regular prompt will become "`(!) > `", printed in a dimmed red color, including the input string.
+The warning prompt could be customized by means of the same rules used by [the regular prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt). To use a custom warning prompt just modify the `WarningPromptStr` line in the color scheme file. It defaults to `\[\e[00;02;31m\](!) > `: the last line of the regular prompt will become "`(!) > `", printed in a dimmed red color, including the input string.
 
 To change the color of the input text while in the warning prompt use the `wp` color code (which defaults to dimmed red, just as the warning prompt itself). Consult the [colors section](#colors).
 
