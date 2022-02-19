@@ -1,49 +1,23 @@
 # Customization
 
 ## Table of contents
+* [Theming](#theming)
+  - [The prompt](#the-prompt)
+  - [Colors](#colors)
 * [Files listing](#files-listing)
-* [The prompt](#the-prompt)
-* [Colors](#colors)
 * [Keybindings](#keybindings)
 * [Aliases](#aliases)
 * [Profile and prompt commands](#profile-and-prompt-commands)
 
 ---
 
-## Files listing
+## Theming
 
-<p align="center"><img src="https://i.postimg.cc/Zqp4sgLK/clifm-interface8.png"></p>
+All customization settings (theming) are made from a single configuration file (the color scheme file). Multiple color scheme files are allowed, each specifying a full theme for CliFM. This file includes: file type colors, interface colors (including suggestions and highlighting), both the main and the warning prompt, and options to be used FZF TAB completion.
 
-Since this is file manager, listing files is one of the most important aspects of CliFM. Unlike most terminal file managers out there, CliFM does not make use of any menu-based interface (traditionally curses based): it rather lists files as any other files listing utility for the terminal (notably `ls(1)`) would do, using colors for different file types and ELN's (entry list numbers) for each listed file.
+The color scheme file can be set either via the command line (`--color-scheme=NAME`) or using the `cs` command, for instance, `cs mytheme`.
 
-Almost every aspect of the list of files can be customized to make this list look and behave as you want.
-
-| Feature | Default value | Command line option | Config file option | Command | Keybinding | 
-| --- | --- | --- | --- | -- | --- |
-| List mode | _Vertical list (ls-like)_ | `-H`, `--horizontal-list` | `ListingMode` | | |
-| Max file names length | _unset_ | | `MaxFilenameLen` | | | 
-| Display ELN's | _true_ | `--no-eln` | | | |
-| Columns | _enabled_ | `--no-columns` | | `cl`, `columns` | |
-| [Colors](#colors) | _enabled_ | `--no-colors` | `ColorScheme` | `cs`, `colorscheme` | |
-| Count files in directories | _enabled_ | `--no-files-counter` | `FilesCounter` | `fc` | |
-| Directories first | _true_ | `-f`, `--no-folders-first`, and `-F`, `--folders-first` | `ListFoldersFirst` | `ff`, `folders-first` | <kbd>Alt-g</kbd> |
-| [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) | _disabled_ | `--icons` | `Icons` | `icons` | |
-| Sorting method | _name_ | `-z`, `--sort` | `Sort`, `SortReverse` | `st`, `sort` | <kbd>Alt-z</kbd>, <kbd>Alt-x</kbd> |
-| Case (in)sensitive list | _Insensitive_ | `-i`, `--no-case-sensitive`, and `-I`, `--case-sensitive` | `CaseSensitiveList` | |
-| Hidden files | _Not shown_ | `-a`, `--no-hidden`, and `-A`, `--show-hidden` | `ShowHiddenFiles` | `hf`, `hidden` | <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> |
-| Long/detail view | _normal view_ | `-L`, `--long-view` | `LongView` | `lm` | <kbd>Alt-l</kbd>|
-| Filter files | _No filter_ | | `Filter` | `ft`, `filter` | |
-| Max displayed files | _No limit_ | `--max-files` | `MaxFiles` | `mf` | |
-
-Refer to the following sections for more information about each of these options: [Command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options), [Configuration file options](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), [Commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary), and [Keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings).
-
-#### Available list modes
-
-| Vertical list (ls-like) | Horizontal list |
-| --- | --- |
-![vlist](https://i.postimg.cc/BQtftgvg/vlist.png) | ![hlist](https://i.postimg.cc/SxM0fxCY/hlist.png) |
-
----
+By default, _CliFM_ includes two themes: `default` (dark) and `light`.
 
 ## The Prompt
 
@@ -386,6 +360,41 @@ Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/share/clifm
 To run colorless use the `--no-color` command line option or set `NO_COLOR` environment variable to any value. For more information about the no-color initiative see https://no-color.org/
 
 For a full no-color experience recall to edit your prompt removing all color codes.
+
+---
+
+## Files listing
+
+<p align="center"><img src="https://i.postimg.cc/Zqp4sgLK/clifm-interface8.png"></p>
+
+Since this is file manager, listing files is one of the most important aspects of CliFM. Unlike most terminal file managers out there, CliFM does not make use of any menu-based interface (traditionally curses based): it rather lists files as any other files listing utility for the terminal (notably `ls(1)`) would do, using colors for different file types and ELN's (entry list numbers) for each listed file.
+
+Almost every aspect of the list of files can be customized to make this list look and behave as you want.
+
+| Feature | Default value | Command line option | Config file option | Command | Keybinding | 
+| --- | --- | --- | --- | -- | --- |
+| List mode | _Vertical list (ls-like)_ | `-H`, `--horizontal-list` | `ListingMode` | | |
+| Max file names length | _unset_ | | `MaxFilenameLen` | | | 
+| Display ELN's | _true_ | `--no-eln` | | | |
+| Columns | _enabled_ | `--no-columns` | | `cl`, `columns` | |
+| [Colors](#colors) | _enabled_ | `--no-colors` | `ColorScheme` | `cs`, `colorscheme` | |
+| Count files in directories | _enabled_ | `--no-files-counter` | `FilesCounter` | `fc` | |
+| Directories first | _true_ | `-f`, `--no-folders-first`, and `-F`, `--folders-first` | `ListFoldersFirst` | `ff`, `folders-first` | <kbd>Alt-g</kbd> |
+| [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) | _disabled_ | `--icons` | `Icons` | `icons` | |
+| Sorting method | _name_ | `-z`, `--sort` | `Sort`, `SortReverse` | `st`, `sort` | <kbd>Alt-z</kbd>, <kbd>Alt-x</kbd> |
+| Case (in)sensitive list | _Insensitive_ | `-i`, `--no-case-sensitive`, and `-I`, `--case-sensitive` | `CaseSensitiveList` | |
+| Hidden files | _Not shown_ | `-a`, `--no-hidden`, and `-A`, `--show-hidden` | `ShowHiddenFiles` | `hf`, `hidden` | <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> |
+| Long/detail view | _normal view_ | `-L`, `--long-view` | `LongView` | `lm` | <kbd>Alt-l</kbd>|
+| Filter files | _No filter_ | | `Filter` | `ft`, `filter` | |
+| Max displayed files | _No limit_ | `--max-files` | `MaxFiles` | `mf` | |
+
+Refer to the following sections for more information about each of these options: [Command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options), [Configuration file options](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), [Commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary), and [Keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings).
+
+#### Available list modes
+
+| Vertical list (ls-like) | Horizontal list |
+| --- | --- |
+![vlist](https://i.postimg.cc/BQtftgvg/vlist.png) | ![hlist](https://i.postimg.cc/SxM0fxCY/hlist.png) |
 
 ---
 
