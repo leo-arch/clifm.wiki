@@ -298,6 +298,7 @@ The following codes are used for different elements of [CliFM's interface](https
 **File properties**
 | Code | Description |
 | --- | --- |
+| `dn` | Dash (unset property) |
 | `dr` | Read permission bit |
 | `dw` | Write permission bit |
 | `dx` | Executable permission bit |
