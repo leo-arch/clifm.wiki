@@ -103,7 +103,6 @@ The following is the list of options you'll find in the configuration file:
 | `FilesCounter` | _true_ | The amount of files contained by a directory is informed next to the directory name (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). However, this feature might slow things down when, for example, listing files on a remote server. The files counter can be disabled here, via the `--no-files-counter` option, or using the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status) while in the program itself |
 | `Filter` | _unset_ | Use a regular expression to [filter file names](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files |
 | `FullDirSize` | _false_ | When running in long view mode, print the size of directories and their contents |
-| `FzfTabOptions` | `--pointer='>' --color='16,gutter:-1,prompt:6,fg+:-1,pointer:4,hl:5,hl+:5,marker=2' --bind tab:accept,right:accept,left:abort --info=inline --layout=reverse-list` | If `TabCompletionMode` is set to `fzf`, customize `fzf` using these values. See the [TAB completion section](https://github.com/leo-arch/clifm/wiki/Specifics/_edit#expansions-completions-and-suggestions) for more details |
 | `Icons` | _false_ | Enable/disable icons |
 | `LightMode` | _false_ | Enable the light mode to get some extra performance. See the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section for details |
 | `ListFoldersFirst` | _true_ | Whether to list directories first or not |
@@ -123,7 +122,6 @@ The following is the list of options you'll find in the configuration file:
 | `Opener` | | Choose the resource opener to open files with their default associated application. If not set, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CliFM's built-in opener, is used |
 | `Pager` | _false_ | Enable `Mas`, the files list pager |
 | `PrintSelfiles` | _false_ | If set to _true_, always print the list of selected files. Since this list could become quite extensive, you can limit the number of printed entries using the `MaxPrintSelfiles` option (`-1 = no limit`, `0 = auto` (never print more than half terminal height), or any custom value) |
-| `Prompt` | `"\[\e[0;37m\][\[\e[0;36m\]\S\[\e[0;37m\]]\l \A \u:\H \[\e[00;36m\]\w\n\[\e[0;37m\]\z\[\e[0;34m\] \$\[\e[0m\] "` | For details see the [prompt section](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) |
 | `PromptStyle` | _default_ | If set to `default`, _CliFM_ state information such as selected and trashed files, system messages, user ID, and stealth mode, are automatically printed to the left of the prompt. If set to `custom`, by contrast, this information is stored in [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) to let the prompt string itself handle it. Setting this option to `custom` is mostly useful to build highly customized prompts |
 | `RestoreLastPath` | _false_ | If set to _true_, start _CliFM_ in the last visited directory (and in the last used workspace). This option overrides `StartingPath` |
 | `RlEditMode` | _1_ | Set readline editing mode: `0` for `vi` and `1` for `emacs` |
@@ -142,8 +140,7 @@ The following is the list of options you'll find in the configuration file:
 | `Tips` | _true_ | Print a usage tip at startup |
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions |
 | `Unicode` | _true_ | Whether to be Unicode aware or not. If using a 100% ASCII setup (e.g. English), you can turn this off |
-| `WarningPrompt` | _true_ | A [warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) to warn the user about invalid command names. This feature depends on `Suggestions` |
-| `WarningPromptStr` | `"\[\e[00;02;31m\](!) > "` | The string used by the warning prompt |
+| `WarningPrompt` | _true_ | A [warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) to warn the user about invalid command names. This feature depends on `Suggestions`. To customize this prompt consult the [Prompt section](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt). |
 | `WelcomeMessage` | _true_ | Print a welcome message at program startup |
 
 **<sup>1</sup>** List of file type indicators:
