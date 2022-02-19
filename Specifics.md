@@ -535,7 +535,7 @@ _CliFM_ provides two TAB completion modes: `standard` and `fzf`.
 
 To enable the `fzf` mode, which depends on [FZF](https://github.com/junegunn/fzf) (version 0.17.5 or later), start _CliFM_ with the `--fzftab` command line option, set `TabCompletionMode` to `fzf` in the color scheme file or set **CLIFM_USE_FZF** environment variable to either `1` or `true`. Example: `export CLIFM_USE_FZF=true`.
 
-If using  the `fzf` mode, the completions interface could be customized using the `FzfTabOptions` option in the configuration file. `--height`, `--margin`, `+i`/`-i`, `--query`, `--read0`, and `--ansi` will be appended to set up some details of the completions interface. Set this value to `none` to pass no option, to the empty string (`""`) to load the default values,<sup>1</sup> or to any other custom value. Unless set to `none`, any option specified here will override **FZF_DEFAULT_OPTS**.
+If using  the `fzf` mode, the completions interface could be customized using the `FzfTabOptions` option in the color scheme file.<sup>1</sup> `--height`, `--margin`, `+i`/`-i`, `--query`, `--read0`, and `--ansi` will be appended to set up some details of the completions interface. Set this value to `none` to pass no option, to the empty string (`""`) to load the default values,<sup>2</sup> or to any other custom value. Unless set to `none`, any option specified here will override **FZF_DEFAULT_OPTS**.
 
 If set neither in `FzfTabOptions` nor in **FZF_DEFAULT_OPTS** (in this order), the height of the FZF window is set to the default value: 40% of the current terminal amount of line/rows.
 
@@ -543,7 +543,9 @@ To use `fzf` global settings (defined in **FZF_DEFAULT_OPTS**), just set `FzfTab
 
 **NOTE**: For compatibility reasons, _CLiFM_ uses by default a simple 16 colors theme. For some nicer, more modern color schemes visit https://github.com/junegunn/fzf/wiki/Color-schemes.
 
-<sup>1</sup> Default values for this option are: `--color=16,prompt:6,fg+:-1,pointer:4,hl:5,hl+:5,gutter:-1,marker=2 --bind tab:accept,right:accept,left:abort --inline-info --layout=reverse-list`.
+<sup>1</sup> FZF options, just as the prompt and the warning prompt strings, might be defined in the configuration file as well to keep backwards compatibility. However, this will be removed in a future release.
+
+<sup>2</sup> Default values for this option are: `--color=16,prompt:6,fg+:-1,pointer:4,hl:5,hl+:5,gutter:-1,marker=2 --bind tab:accept,right:accept,left:abort --inline-info --layout=reverse-list`.
 
 ---
 
