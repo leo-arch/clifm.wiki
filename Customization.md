@@ -187,14 +187,14 @@ This tells us that in the current directory we have 24 SUID files (printed in bo
 
 ### Prompt notifications
 
-By default, CliFM prints a few notification marks at the left of the prompt:
+By default, _CliFM_ prints a few notification marks at the left of the prompt:
 
 | Mark | Default Color | Description |
 | --- | --- | --- |
-| `R` | red | CliFM is running as root |
+| `R` | red | _CliFM_ is running as root |
 | `*` | green | There are selected files |
 | `T` | yellow | There are trashed files |
-| `S` | blue | CliFM is running in stealth mode |
+| `S` | blue | _CliFM_ is running in stealth mode |
 | `E` | red | Error message |
 | `W` | yellow | Warning message |
 | `N` | green | A simple notice |
@@ -227,7 +227,7 @@ To disable this feature use the `--no-warning-prompt` command line option or set
 
 Though not strictly part of the prompt, the line dividing the current list of files and the prompt (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)) could be customized, via the `DividingLineChar` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), to fit your prompt design and/or color scheme.
 
-`DividingLineChar` accepts one or more ASCII or Unicode characters (in both cases you only need to type/paste here the chosen character(s)). If only one character is specified (by default, '-'), it will be repeatedly printed to fulfill the current line up to the edge of the screen or terminal window. If you don't want to cover the whole line, just specify three or more characters, in which case only these characters (and no more) will be used as dividing line. For example: `------->`. To use an empty line, set `DividingLineChar` to `'0'` (as a character, not as a number). Finally, if this value is not set, a special line drawn with box-drawing characters will be used (bow-drawing characters are not supported by all terminal emulators).
+`DividingLineChar` accepts one or more ASCII or Unicode characters (in both cases you only need to type/paste here the chosen character(s)). If only one character is specified (by default, "-"), it will be repeatedly printed to fulfill the current line up to the edge of the screen or terminal window. If you don't want to cover the whole line, just specify three or more characters, in which case only these characters (and no more) will be used as dividing line. For example: "------->". To use an empty line, set `DividingLineChar` to `"0"` (as a character, not as a number). Finally, if this value is not set, a special line drawn with box-drawing characters will be used (bow-drawing characters are not supported by all terminal emulators).
 
 The color of this line is set via the `dl` color code in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.cfm). Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
@@ -245,14 +245,14 @@ Colors are specified using the same format used by [**dircolors**(1)](https://ww
 | `bd` | Block device |
 | `ca` | File with capabilities |
 | `cd` | Character device |
-| `di`  | Directory |
+| `di` | Directory |
 | `ed` | Empty directory |
 | `ee` | Empty executable file |
 | `ef` | Empty regular file |
 | `ex` | Executable file |
 | `fi` | Regular file |
 | `ln` | Symlink |
-| `mh` | Multi-hardlink file |
+| `mh` | Multi-link file |
 | `nd` | Directory with no read permission |
 | `ne` | Empty directory with no read permission |
 | `nf` | File with no access permission |
@@ -295,6 +295,18 @@ The following codes are used for different elements of [CliFM's interface](https
 | `sp` | Suggestions pointer (ex: `12 > filename`, where `>` is the suggestion pointer) |
 | `sx` | CliFM's internal commands and parameters |
 
+**File properties**
+| Code | Description |
+| --- | --- |
+| `dr` | Read permission bit |
+| `dw` | Write permission bit |
+| `dx` | Executable permission bit |
+| `dp` | SUID, SGID, sticky bit |
+| `dg` | File ID (UID, GID) whenever the current user owns the file or is in the file's group |
+| `dd` | Last modification time |
+| `dz` | Directories size |
+| `do` | Octal value for file properties |
+
 **Prompt elements**
 | Code | Description |
 | --- | --- |
@@ -311,9 +323,8 @@ The following codes are used for different elements of [CliFM's interface](https
 | Code | Description |
 | --- | --- |
 | `bm` | Entries in the bookmarks screen |
-| `dc` | Files counter color |
+| `fc` | Files counter |
 | `df` | Default color<sup>1</sup> |
-| `dh` | Directory history index |
 | `dl` | Dividing line |
 | `el` | ELN's |
 | `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list<sup>2</sup>) |
