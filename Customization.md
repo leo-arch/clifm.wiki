@@ -4,6 +4,7 @@
 * [Theming](#theming)
   - [Colors](#colors)
   - [The prompt](#the-prompt)
+  - [Dividing line](#the-dividing-line)
   - [FZF window](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)
 * [Files listing](#files-listing)
 * [Keybindings](#keybindings)
@@ -24,7 +25,8 @@ All customization settings (theming) are made from a single configuration file (
 | `DirIconColor` | Color for the directory icon (when [icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) are enabled) | [Here](#colors) | 
 | `Prompt` | Main prompt string | [Here](#the-prompt) |
 | `WarningPromptStr` | Warning prompt string | [Here](#the-prompt) |
-| `FzfTabOptions` | Options to be passed to `fzf` when using the fzf mode for TAB completion, including colors | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
+| `DividingLine` | The line dividing the current list of files and the prompt | [Here](#the-dividing-line) |
+| `FzfTabOptions` | Options to be passed to `fzf` when using the [fzf mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion), including colors | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
 
 The color scheme (or just theme) can be set either via the command line (`--color-scheme=NAME`), via the `ColorScheme` option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or using the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-app-name), for instance, `cs mytheme`.
 
@@ -377,19 +379,22 @@ To disable this feature use the `--no-warning-prompt` command line option or set
 
 **NOTE**: Bear in mind that the warning prompt depends on the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), so that it won't be available if this system is disabled.
 
-### FZF window
-
-Consult the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion).
-
 ---
 
 ### The dividing line
 
-Though not strictly part of the prompt, the line dividing the current list of files and the prompt (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)) could be customized, via the `DividingLineChar` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), to fit your prompt design and/or color scheme.
+The line dividing the current list of files and the prompt (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). It can be customized via the `DividingLine` option in the current color scheme file to fit your prompt design and/or color scheme.
 
-`DividingLineChar` accepts one or more ASCII or Unicode characters (in both cases you only need to type/paste here the chosen character(s)). If only one character is specified (by default, "-"), it will be repeatedly printed to fulfill the current line up to the edge of the screen or terminal window. If you don't want to cover the whole line, just specify three or more characters, in which case only these characters (and no more) will be used as dividing line. For example: "------->". To use an empty line, set `DividingLineChar` to `"0"` (as a character, not as a number). Finally, if this value is not set, a special line drawn with box-drawing characters will be used (bow-drawing characters are not supported by all terminal emulators).
+`DividingLine` accepts one or more ASCII or Unicode characters (in both cases you only need to type/paste here the chosen character(s)). If only one character is specified (by default, "-"), it will be repeatedly printed to fulfill the current line up to the edge of the screen or terminal window. If you don't want to cover the whole line, just specify three or more characters, in which case only these characters (and no more) will be used as dividing line. For example: "------->". To use an empty line, set `DividingLine` to `"0"` (as a character, not as a number). Finally, if this value is not set, a special line drawn with box-drawing characters will be used (bow-drawing characters are not supported by all terminal emulators).
 
 The color of this line is set via the `dl` color code in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.cfm). Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
+
+
+---
+
+### FZF window
+
+Refer to the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion).
 
 ---
 
