@@ -96,7 +96,6 @@ The following is the list of options you'll find in the configuration file:
 | `ClearScreen` | _true_ | If set to _true_, clear the screen before listing files |
 | `ColorScheme` | _default_ | [Color schemes](https://github.com/leo-arch/clifm/wiki/Customization#colors) are stored in the colors directory. By default, the `default` color scheme is used. Visit https://github.com/leo-arch/clifm-colors to get a few more |
 | `cpCmd` | _0_ | Set the default copy command. Available options are: `0 = cp`, `1 = advcp`, and `2 = wcp`. Both 1 and 2 add a progress bar to `cp` |
-| `DividingLineChar` | empty | The string used to construct the line dividing the list of files and the prompt (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). For a detailed explanation consult the [prompt section](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) |
 | `DirhistMap` | _false_ | If set to _true_, print a map of the current position in the directory history list, showing previous, current, and next entries |
 | `DiskUsage` | _false_ | Print the disk usage of the file system the current directory belongs to |
 | `ExternalCommands` | _true_ | Should _CliFM_ be allowed to run external, shell commands? |
