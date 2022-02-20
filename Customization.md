@@ -191,9 +191,9 @@ Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/share/clifm
 
 #### Running colorless
 
-To run colorless use the `--no-color` command line option or set `NO_COLOR` environment variable to any value. For more information about the no-color initiative see https://no-color.org/
+To run colorless use the `--no-color` command line option or set either `CLIFM_NO_COLOR` or `NO_COLOR` environment variables to any value. For more information about the no-color initiative see https://no-color.org/
 
-For a full no-color experience recall to edit your prompt removing all color codes.
+For a full no-color experience recall to edit your prompt removing all color codes. _CliFM_ includes a colorless prompt in the default color scheme file.
 
 ---
 
