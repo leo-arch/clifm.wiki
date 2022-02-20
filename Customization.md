@@ -153,7 +153,7 @@ Color codes can be used for file extensions as well using this format: `*.ext=co
 *.c=01;32
 ```
 
-Though by default CliFM uses only 8 colors, you can use 256 and [RGB colors](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) as well. For example:
+Though by default _CliFM_ uses only 8 colors, you can use 256 and [RGB colors](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) as well. For example:
 
 ```sh
 fi=04;38;2;245;76;00;48;2;00;00;255
@@ -169,9 +169,18 @@ For more information about terminals and color support visit https://gist.github
 
 File type and file extension colors, just as interface colors, are specified by the current color scheme and can be modified as you wish using the above codes (see the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name)).
 
-To see a colored list of the currently used file color codes run `cc` or `colors` in CliFM.
+Bear in mind that a color scheme (or theme) does not need to specify all colors, but only those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directory color to, say, red, and ELN's to bold magenta, you can create a color scheme file (named for example `red.cfm`) under the `colors` directory with the following content:
 
-By default, CliFM ships only one color scheme, but more are provided by [clifm-colors](https://github.com/leo-arch/clifm-colors) (for Archlinux users, the package is available on the [AUR](https://aur.archlinux.org/packages/clifm-colors-git)).
+```
+FiletypeColors="di=01;31;ed=02;31"
+InterfaceColors="el=01;35"
+```
+
+Only `di`, `ed`, and `el` are defined. Undefined codes will be set to the default values. The same goes for the prompt (both regular and warning prompt), and FZF options.
+
+To see a colored list of the currently used file color codes run `cc` or `colors` in _CliFM_.
+
+By default, _CliFM_ ships only two color schemes (`default` and `light`), but more are provided by [clifm-colors](https://github.com/leo-arch/clifm-colors) (for Archlinux users, the package is available on the [AUR](https://aur.archlinux.org/packages/clifm-colors-git)).
 
 Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/share/clifm/colors`). To create your own modified and custom versions copy them to `$XDG_CONFIG_HOME/clifm/colors` and edit them to your liking (or create new ones if you like, in which case you can submit your cool theme to the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository).
 
