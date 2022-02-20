@@ -410,7 +410,9 @@ clifm https://some_domain
 
 File tags are created via symbolic links using an specific directory under the user's profile: `${XDG_CONFIG_DIR:-/home/USER/.config}/clifm/profiles/USER/tags`.
 
-Every time a new tag is created, a new directory named as the tag itself is created in the `tags` directory. Tagged files are just symbolic links to the actual files created in the appropriate directory. For example, if you tag `~/myfile.txt` as `work`, a symbolic link to `~/myfile.txt`, named `myfile.txt` will be created in `tags/work`.
+Every time a new tag is created, a new directory named as the tag itself is created in the `tags` directory. Tagged files are just symbolic links (named as the full path of the target file and replacing slashes by colons) to the actual files created in the appropriate directory. For example, if you tag `~/myfile.txt` as `work`, a symbolic link to `~/myfile.txt`, named `home:USER:myfile.txt` will be created in `tags/work`.
+
+**NOTE**: `Etiqueta` itself takes care of expanding these symlinks, so that you, as a user, should not worry at all about this colons notation.
 
 #### 2. Handling file tags
 
