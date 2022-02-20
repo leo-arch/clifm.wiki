@@ -96,24 +96,24 @@ The following codes are used for different elements of [CliFM's interface](https
 **File properties**
 | Code | Description |
 | --- | --- |
+| `dd` | Last modification time |
+| `dg` | File ID (UID, GID) whenever the current user owns the file or is in the file's group |
 | `dn` | Dash (unset property) |
+| `do` | Octal value for file properties |
+| `dp` | SUID, SGID, sticky bit |
 | `dr` | Read permission bit |
 | `dw` | Write permission bit |
 | `dx` | Executable permission bit |
-| `dp` | SUID, SGID, sticky bit |
-| `dg` | File ID (UID, GID) whenever the current user owns the file or is in the file's group |
-| `dd` | Last modification time |
 | `dz` | Directories size |
-| `do` | Octal value for file properties |
 
 **Prompt elements**
 | Code | Description |
 | --- | --- |
-| `li` | Selected files indicator |
-| `nm` | Notice message indicator |
 | `em` | Error message indicator |
+| `nm` | Notice message indicator |
 | `wm` | Warning message indicator |
 | `si` | Stealth mode indicator |
+| `li` | Selected files indicator |
 | `ti` | Trash indicator |
 | `tx` | Command line text (regular prompt) |
 | `wp` | Command line text (warning prompt) |
@@ -122,15 +122,17 @@ The following codes are used for different elements of [CliFM's interface](https
 | Code | Description |
 | --- | --- |
 | `bm` | Entries in the bookmarks screen |
-| `fc` | Files counter |
 | `df` | Default color<sup>1</sup> |
 | `dl` | Dividing line |
 | `el` | ELN's |
+| `fc` | Files counter |
 | `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list<sup>2</sup>) |
 | `ts` | Matching prefix for TAB completed possible entries
+| `tt` | Tilde character (`~`) for trimmed file names |
 | `wc` | Welcome message |
 | `wsN` | Color for workspace N (1-8) |
-| `tt` | Tilde character (`~`) for trimmed file names |
+| `xs` | Exit code: success |
+| `xf` | Exit code: failure |
 
 <sup>1</sup> The default color is used when no specific color needs to be used, that is, as the base color of the interface. For example, after printing a file name, the color will be set back to `df`. As a rule of thumb and for consistency reasons, this color should be set to the foreground color of the console/terminal emulator, that is to say, `00`, which is the default.
 
