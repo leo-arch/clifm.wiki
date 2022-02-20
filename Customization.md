@@ -4,6 +4,7 @@
 * [Theming](#theming)
   - [Colors](#colors)
   - [The prompt](#the-prompt)
+  - [FZF window](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)
 * [Files listing](#files-listing)
 * [Keybindings](#keybindings)
 * [Aliases](#aliases)
@@ -375,6 +376,12 @@ To change the color of the input text while in the warning prompt use the `wp` c
 To disable this feature use the `--no-warning-prompt` command line option or set the `WarningPrompt` option to `false` in the configuration file. 
 
 **NOTE**: Bear in mind that the warning prompt depends on the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), so that it won't be available if this system is disabled.
+
+### FZF window
+
+Consult the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion).
+
+---
 
 ### The dividing line
 
