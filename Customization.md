@@ -19,18 +19,18 @@ All customization settings (theming) are made from a single configuration file (
 
 | Option | Description | Full description |
 | --- | --- | --- |
-| FiletypeColors | Colors for different file types, such as directory, regular files, and so on | [Here](#colors) |
-| InterfaceColors | Colors for CliFM's interface, such as ELN's, file properties bits, suggestions, syntax highlighting, etc. | [Here](#colors) |
-| ExtColors | Colors for files based of file name's extension | [Here](#colors) |
-| `DirIconColor` | Color for the directory icon (when [icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) are enabled) | [Here](#colors) | 
+| `FiletypeColors` | Colors for different file types, such as directory, regular files, and so on | [Here](#colors) |
+| `InterfaceColors` | Colors for CliFM's interface, such as ELN's, file properties bits, suggestions, syntax highlighting, etc. | [Here](#colors) |
+| `ExtColors` | Colors for files based on file name's extension | [Here](#colors) |
+| `DirIconColor` | Color for directories icon (when [icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) are enabled) | [Here](#colors) | 
 | `Prompt` | Main prompt string | [Here](#the-prompt) |
 | `WarningPromptStr` | Warning prompt string | [Here](#the-prompt) |
 | `DividingLine` | The line dividing the current list of files and the prompt | [Here](#the-dividing-line) |
 | `FzfTabOptions` | Options to be passed to `fzf` when using the [fzf mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion), including colors | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
 
-The color scheme (or just theme) can be set either via the command line (`--color-scheme=NAME`), via the `ColorScheme` option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or using the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-app-name), for instance, `cs mytheme`.
+The color scheme (or just theme) can be set either via the command line (`--color-scheme=NAME`), via the `ColorScheme` option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or using the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-app-name), for instance, `cs mytheme`. To edit the current color scheme enter `cs edit`.
 
-By default, _CliFM_ includes two themes: `default` (dark) and `light`.
+By default, _CliFM_ includes two themes: `default` (dark) and `light`, though more can be found in our [colors repository](https://github.com/leo-arch/clifm-colors).
 
 ---
 
