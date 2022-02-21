@@ -39,7 +39,9 @@ By default, _CliFM_ includes two themes: `default` (dark) and `light`, though mo
 <h4 align="center">Default colors used by CliFM</h4>
 <br />
 
-Colors are specified using the same format used by [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `filetype=color`. This is the list of file type codes:
+Colors and interface elements are specified in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.cfm) and can be modified as you wish using the below codes (see the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name)).
+
+Colors are defined using the same format used by [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `filetype=color`. This is the list of file type codes:
 
 | Code | Reference |
 | --- | --- |
@@ -162,17 +164,9 @@ Though by default _CliFM_ uses only 8 colors, you can use 256 and [RGB colors](h
 fi=04;38;2;245;76;00;48;2;00;00;255
 ```
 
-will print regular files underlined and using a bold orange RGB color on a blue background. In this case, just make sure to use a terminal emulator supporting RGB colors. To test your terminal color capabilities use the [colors script](https://github.com/leo-arch/clifm/blob/master/plugins/colors.sh) (in the plugins directory). You can also run [msgcat(1)](https://www.man7.org/linux/man-pages/man1/msgcat.1.html) as follows:
+will print regular files underlined and using a bold orange RGB color on a blue background.
 
-```sh
-msgcat --color=test
-```
-
-For more information about terminals and color support visit https://gist.github.com/XVilka/8346728.
-
-File type and file extension colors, just as interface colors, are specified by the current color scheme and can be modified as you wish using the above codes (see the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name)).
-
-Bear in mind that a color scheme (or theme) does not need to specify all colors, but only those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directory color to, say, red, and ELN's to bold magenta, you can create a color scheme file (named for example `red.cfm`) under the `colors` directory with the following content:
+**NOTE**: Bear in mind that a color scheme (or theme) does not need to specify colors for each code, but only those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directories color to, say, red, and ELN's to bold magenta, you can create a color scheme file (named for example `red.cfm`) under the `colors` directory with the following content:
 
 ```
 FiletypeColors="di=01;31;ed=02;31"
@@ -180,6 +174,32 @@ InterfaceColors="el=01;35"
 ```
 
 Only `di`, `ed`, and `el` are defined. Undefined codes will be set to the default values. The same goes for the prompt (both regular and warning prompt), and FZF options.
+
+### Color variables
+
+Up to 64 custom color variables can be used via the `define` keyword to make it easier to build and read theme files.<sup>1</sup> Example:
+
+```
+define RED=00;31
+define MY_SPECIAL_COLOR=04;38;2;255;255;0;48;2;0;14;191
+
+FiletpeColors="di=RED:"
+InterfaceColors="el=MY_SPECIAL_COLOR:"
+```
+
+<sup>1</sup> This only applies to `FiletypeColors`, `InterfaceColors`, `ExtColors`, and `DirIconColor`. `Prompt` and `WarningPromptStr` lines use full ANSI escape sequences instead.
+
+### Terminal color capabilities
+
+To test your terminal color capabilities use the [colors script](https://github.com/leo-arch/clifm/blob/master/plugins/colors.sh) (in the plugins directory). You can also run [msgcat(1)](https://www.man7.org/linux/man-pages/man1/msgcat.1.html) as follows:
+
+```sh
+msgcat --color=test
+```
+
+For further information about terminals and color support visit https://gist.github.com/XVilka/8346728.
+
+---
 
 To see a colored list of the currently used file color codes run `cc` or `colors` in _CliFM_.
 
