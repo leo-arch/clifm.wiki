@@ -1525,7 +1525,7 @@ This function is only available for graphical environments.
 | <kbd>F12</kbd> | Quit | `quit` |
 
 <sup>1</sup> This column refers to the name of the function in the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.cfm). These names are used for [keybindings customization](https://github.com/leo-arch/clifm/wiki/Customization#keybindings). An empty value means that the keybinding for this particular function is not customizable \
-<sup>2</sup> Besides space, the following characters are taken as word delimiters: `/.-_=,:;@+*&|({[]})?!`
+<sup>2</sup> Besides space, the following characters are taken as word delimiters: `/.-_=,:;@+*&$#<>%~|({[]})¿?¡!`
 
 ### Keybindings issues
 
