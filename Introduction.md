@@ -1469,8 +1469,8 @@ This function is only available for graphical environments.
 | <kbd>Alt-q</kbd> | Delete last word (up to previous slash or space) | |
 | <kbd>Up</kbd> | Move to the previous entry in the commands history | |
 | <kbd>Down</kbd> | Move to the next entry in the commands history | |
-| <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> <sup>2</sup> | Accept the entire suggestion | |
-| <kbd>Alt-Right</kbd>, <kbd>Alt-f</kbd> <sup>2</sup> | Accept the first suggested word only | |
+| <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> | Accept the entire suggestion | |
+| <kbd>Alt-Right</kbd>, <kbd>Alt-f</kbd> | Accept the first suggested word only | |
 | <kbd>Alt-n</kbd> | Create new file or directory | `create-file` |
 | <kbd>Alt-g</kbd> | Toggle list-folders-first on/off | `folders-first` |
 | <kbd>Alt-,</kbd> | Toggle list only directories on/off | `only-dirs` |
@@ -1524,8 +1524,7 @@ This function is only available for graphical environments.
 | <kbd>F11</kbd> | Open the bookmarks file | `open-bookmarks` |
 | <kbd>F12</kbd> | Quit | `quit` |
 
-<sup>1</sup> This column refers to the name of the function in the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.cfm). These names are used for [keybindings customization](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) \
-<sup>2</sup> These keybindings are not customizable
+<sup>1</sup> This column refers to the name of the function in the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.cfm). These names are used for [keybindings customization](https://github.com/leo-arch/clifm/wiki/Customization#keybindings). An empty value means that the keybinding for this particular function is not customizable 
 
 ### Keybindings issues
 
