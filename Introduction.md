@@ -1465,8 +1465,8 @@ This function is only available for graphical environments.
 | <kbd>Ctrl-a</kbd> | Move the cursor to the beginning of the line | |
 | <kbd>Ctrl-e</kbd> | Move the cursor to the end of the line | |
 | <kbd>Ctrl-k</kbd> | Delete line starting form current cursor position | |
-| <kbd>Alt-c</kbd> | Clear the current command line buffer | `clear-line` |
-| <kbd>Alt-q</kbd> | Delete last word (up to previous slash or space) | |
+| <kbd>Alt-c</kbd> | Delete the entire line | `clear-line` |
+| <kbd>Alt-q</kbd> | Delete the last word<sup>2</sup> | |
 | <kbd>Up</kbd> | Move to the previous entry in the commands history | |
 | <kbd>Down</kbd> | Move to the next entry in the commands history | |
 | <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> | Accept the entire suggestion | |
@@ -1524,7 +1524,8 @@ This function is only available for graphical environments.
 | <kbd>F11</kbd> | Open the bookmarks file | `open-bookmarks` |
 | <kbd>F12</kbd> | Quit | `quit` |
 
-<sup>1</sup> This column refers to the name of the function in the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.cfm). These names are used for [keybindings customization](https://github.com/leo-arch/clifm/wiki/Customization#keybindings). An empty value means that the keybinding for this particular function is not customizable 
+<sup>1</sup> This column refers to the name of the function in the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.cfm). These names are used for [keybindings customization](https://github.com/leo-arch/clifm/wiki/Customization#keybindings). An empty value means that the keybinding for this particular function is not customizable \
+<sup>2</sup> The following characters are taken as word delimiters: `" /.-_=,:;@+*&|({[]})?!"`
 
 ### Keybindings issues
 
