@@ -199,6 +199,8 @@ msgcat --color=test
 
 For further information about terminals and color support visit https://gist.github.com/XVilka/8346728.
 
+**NOTE**: The OpenBSD console sets `TERM` to `vt220` by default, which, according to the `terminfo` database, does not support color. However, the OpenBSD console does actually support color. Setting `TERM` to a different value, say `xterm`, allows `CliFM` to run with colors.
+
 ---
 
 To see a colored list of the currently used file color codes run `cc` or `colors` in _CliFM_.
