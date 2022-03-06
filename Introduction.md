@@ -382,7 +382,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 
 **NOTE 2**: Arguments enclosed in square brackets (`[]`) are optional.
 
-**NOTE 3**: When running commands via `sudo` (or `doas`) no CliFM (internal) command will work, for the simple reason that `sudo` (or `doas`) doesn't know anything about these commands: they only know about commands in `PATH`. However, you can always run CliFM as root (e.g. `sudo clifm`) or run a new instance of the program via the [X command](https://github.com/leo-arch/clifm/wiki/Introduction/#x-x-dir) (note the uppercase).
+**NOTE 3**: When running commands via `sudo` (or `doas`) no _CliFM_ (internal) command will work, for the simple reason that `sudo` (or `doas`) doesn't know anything about these commands: they only know about commands in `PATH`. However, you can always run _CliFM_ as root (e.g. `sudo clifm`) or run a new instance of the program via the [X command](https://github.com/leo-arch/clifm/wiki/Introduction/#x-x-dir) (note the uppercase).
 
 | Short format | Long format | Options | Short description | Example | Full description |
 | --- | --- | --- | --- | --- | --- |
@@ -457,7 +457,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `v`, `vv` | `paste` | _sel [DESTINY]_ | Copy or paste (selected) files into _DESTINY_ (current directory if _DESTINY_ is omitted) | `v sel` - <kbd>Ctrl-Atl-v</kbd> | [Here](#v-vv-paste-sel-destiny) |
 | `ver` | `version` | | Show CliFM version details | `ver` | [Here](#ver-version) |
 | `ws` | | _[NUM, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt-n</kbd>, where `n` is the workspace number | [Here](#ws-num---) |
-| `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of CliFM (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl-x</kbd> | [Here](#x-x-dir) |
+| `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of _CliFM_ (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl-x</kbd> | [Here](#x-x-dir) |
 
 ## Commands: Detailed description
 
@@ -1450,7 +1450,7 @@ Every time an empty workspace is created, it starts in the path of the workspace
 
 #### **x, X** _[DIR]_
 
-Open _DIR_, or the current working directory if _DIR_ is not specified, in a new instance of CliFM, as root if `X` (uppercase), as unprivileged user if `x` (lowercase). `TerminalCmd` (see the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) will be used to launch the new instance. If it is not set, `xterm` will be used as fallback terminal emulator.
+Open _DIR_, or the current working directory if _DIR_ is not specified, in a new instance of _CliFM_, as root if `X` (uppercase), as unprivileged user if `x` (lowercase). `TerminalCmd` (see the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) will be used to launch the new instance. If it is not set, `xterm` will be used as fallback terminal emulator.
 
 This function is only available for graphical environments.
 
