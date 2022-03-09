@@ -225,7 +225,7 @@ make PREFIX=/usr install
 
 To compile features in/out consult the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#compiling-features-inout).
 
-#### d. macOS
+#### d. MacOS
 
 1. Install MacPorts from https://www.macports.org/
 2. Run the following commands from the project's root:
