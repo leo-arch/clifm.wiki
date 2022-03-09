@@ -98,7 +98,7 @@ However, this imposed us a challenge: how to remain fast and simple and, at the 
 
 * **Customization**: Customization is not really a need, or at least, not a program's need. It is however more like a good and friendly gesture towards the user. The ability of making the program fit my needs and preferences, to adapt it to my own system and environment, the ability to play and tinker with the program, is something that, for very good reasons, users really appreciate. The more a program is "mine", the less alien it feels to me. And after all, every piece of (free) software is (or at least should be) devoted to the users.
 
-* **Portability**: Portability is also important to us, but for the time being we have devoted much more attention to performance and features than to portability. Nonetheless, _CliFM_ works currently not only on Linux, but also on FreeBSD, NetBSD, OpenBSD, and Haiku, and not only on X86_64 architectures, but on i386 and ARM machines as well.
+* **Portability**: Portability is also important to us, but for the time being we have devoted much more attention to performance and features than to portability. Nonetheless, _CliFM_ works currently not only on Linux, but also on FreeBSD, NetBSD, OpenBSD, MacOS, and Haiku, and not only on X86_64 architectures, but on i386 and ARM machines as well.
 
 * Needles to say, to build **a friendly, collaborative community** around _CliFM_ is one of our main aims.
 
