@@ -225,6 +225,17 @@ make PREFIX=/usr install
 
 To compile features in/out consult the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#compiling-features-inout).
 
+#### d. macOS
+
+1. Install MacPorts from https://www.macports.org/
+2. Run the following commands from the project's root:
+
+```
+sudo port install gmake readline gettext libmagic
+gmake
+./clifm
+```
+
 ---
 
 **Note**: If you are a real DIY and prefer to skip the Makefile automation using some compiler like `gcc` or `clang`, take a look at the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation).
