@@ -218,6 +218,8 @@ To run colorless use the `--no-color` command line option or set either `CLIFM_N
 
 For a full no-color experience recall to edit your prompt removing all color codes. _CliFM_ includes a colorless prompt in the default color scheme file.
 
+When running colorless this way, no ANSI escape code is used (exception made of suggestions, which are dimmed by default). For a customizable colorless theme, i.e., to use other non-color attributes like bold, italic, and so on, you can use (and modify if you wish) the `nocolor` theme provided [here](https://github.com/leo-arch/clifm-colors/blob/main/colors/nocolor.cfm).
+
 ---
 
 ## The Prompt
