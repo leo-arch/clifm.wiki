@@ -1502,6 +1502,7 @@ This function is only available for graphical environments.
 | <kbd>Alt-n</kbd> | Create new file or directory | `create-file` |
 | <kbd>Alt-g</kbd> | Toggle list-folders-first on/off | `folders-first` |
 | <kbd>Alt-,</kbd> | Toggle list only directories on/off | `only-dirs` |
+| <kbd>Ctrl-Alt-l</kbd> | Toggle max file name length on/off | `toggle-max-name-len` |
 | <kbd>Ctrl-r</kbd> | Refresh the screen (reprint files in current directory and update prompt) | `refresh-screen` |
 | <kbd>Alt-t</kbd> | Clear program messages | `clear-msgs` |
 | <kbd>Alt-l</kbd> | Toggle long view mode on/off | `toggle-long` |
