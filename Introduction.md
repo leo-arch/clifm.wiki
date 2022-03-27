@@ -2,6 +2,7 @@
 
 ## Table of contents
 * [What is _CliFM_?](#what-is-clifm)
+* [Supported platforms](#supported-platforms)
 * [Is it for me?](#is-clifm-for-me)
 * [Main design and goals](#main-design-and-goals)
 * [Installation](#installation)
@@ -30,7 +31,7 @@ The difference between these two kinds of interfaces relies basically on the way
 
 * [CLI programs](https://en.wikipedia.org/wiki/Command-line_interface) use a command interpreter (or shell) to receive commands entered by the user and then execute the corresponding actions. In other words, a CLI program is a [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop). The basic structure is always the same: **R**ead (user input via a command line), **E**valuate/Execute the command, **P**rint the results, **L**oop (start all over again).<sup>2</sup> Your everyday shell (say Bash, ZSH or Fish) is such a REPL or command line program.
 
-Now, whenever we think of terminal file managers, we just do not think of a command line interface, but rather of a `TUI`; and the reason is quite simple: because *in fact*, almost all, if not all, terminal file managers happen to be TUI programs.<sup>3</sup> But this does not imply at all that these notions are actually the same thing; terminal file managers are not necessarily TUI applications. And _CliFM_ is the living proof of this: a truly command line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: bookmarks, files selection, bulk rename, directory jumper, auto-cd and auto-open, profiles, trash system, resource opener, git integration, plugins, and more.
+Now, whenever we think of terminal file managers, we just do not think of a command line interface, but rather of a TUI; and the reason is quite simple: because *in fact*, almost all, if not all, terminal file managers happen to be TUI programs.<sup>3</sup> But this does not imply at all that these notions are actually the same thing; terminal file managers are not necessarily TUI applications. And _CliFM_ is the living proof of this: a truly command line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: bookmarks, files selection, bulk rename, directory jumper, auto-cd and auto-open, profiles, trash system, resource opener, git integration, plugins, and more.
 
 Briefly put, _CliFM_ feels less like a program running on top of the shell and more like this very shell put into file management mode: it is indeed a **full-featured CLI file manager for the terminal**.
 
@@ -38,11 +39,7 @@ But, why do we want a command line file manager? Kernighan and Pike stated once:
 
 This is our motto indeed: **Stick to the CLI!**
 
-As a plus, and insofar as it is written in entirely C with performance in mind, _CliFM_ is really [fast and lightweight](https://github.com/leo-arch/clifm/wiki/Performance).
-
 <p align="center"><img src="https://i.postimg.cc/Zqp4sgLK/clifm-interface8.png"></p>
-
-_CliFM_ runs on Linux, FreeBSD, NetBSD, OpenBSD, MacOS, and Haiku, on x86 (both 32- and 64-bit) and ARM architectures.
 
 <sup>1</sup> Take a look at the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#gui-tui-and-cli)
 
@@ -54,12 +51,21 @@ _CliFM_ runs on Linux, FreeBSD, NetBSD, OpenBSD, MacOS, and Haiku, on x86 (both 
 
 ---
 
+## Supported platforms
+
+_CliFM_ runs on Linux, FreeBSD, NetBSD, OpenBSD, MacOS, and Haiku, on x86 (both 32- and 64-bit) and ARM architectures
+
+---
+
 ## Is _CliFM_ for me?
 
 The answer is quite straightforward: it all depends on your needs. However, you might want to consider the following points:
 
 Reasons to avoid _CliFM_:
-* I'm a GUI user: the command line is not for me
+
+* I'm a Windows user (don't even know what I'm doing here)
+
+* I'm a GUI user: the command line is just not for me
 
 * My current file manager does everything I need and in the way I want
 
@@ -67,7 +73,7 @@ Reasons to avoid _CliFM_:
 
 * I don't like new stuff: old, venerable programs are enough for me
 
-* _CliFM_ is a horrible name
+* _CliFM_ is a horrible name (and nobody wants a horrible name)
 
 Who is _CliFM_ aimed to then?
 
@@ -91,7 +97,7 @@ Who is _CliFM_ aimed to then?
 
 * [Keep it short and simple](https://en.wikipedia.org/wiki/KISS_principle); do whatever needs to be done in the easiest and shortest way. Overcomplexity is not allowed. _CliFM_ want's **simplicity**.
 
-* **Speed and performance**: We devoted much of our programming abilities to ensure the best possible performance. We wanted a really fast and lightweight file manager. Speed and performance is perhaps the main consequence of simplicity.
+* **Speed and performance**: We devoted much of our programming abilities to ensure the best possible [performance](https://github.com/leo-arch/clifm/wiki/Performance). We wanted a really fast and lightweight file manager. Speed and performance is perhaps the main consequence of simplicity.
 
 * **Power, features, and extensibility**: A file manager that can perform only basic file operations is just half file manager. If not a file manager, what is supposed to perform the remaining, non-basic file operations? _CliFM_ is intended to be thus a full-featured file manager. \
 However, this imposed us a challenge: how to remain fast and simple and, at the same time, provide advanced features? Some of these features (like the jump function or the suggestions system) are built into the source code (for performance reasons), and others are implemented externally, so to say, via a simple plugins system, in order not to over complicate and overload what should remain as simple as possible. This plugins system is what makes _CliFM_ a flexible and extensible file manager.
