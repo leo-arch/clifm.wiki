@@ -325,7 +325,6 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--case-sens-path-comp` | Do not ignore case when [completing file names](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) |
 | | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be accessed later by a [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) |
 | | `--color-scheme=NAME` | Use [color scheme](https://github.com/leo-arch/clifm/wiki/Customization#colors) NAME |
-| | `--control-d-exits` | In addition to <kbd>F12</kbd>, use <kbd>Ctrl-d</kbd> (EOF) to quit _CliFM_
 | | `--cwd-in-title` | Print the current directory in terminal window title |
 | | `--disk-usage` | Show disk usage (free/total) for the filesystem the current directory belongs to |
 | | `--enable-logs` | Enable program logs |
@@ -345,6 +344,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
 | | `--no-color` | Disable colors<sup>1</sup> |
 | | `--no-columns` | Disable columned files listing |
+| | `--no-control-d-exit` | Do not allow exit on EOF (<kbd>Control-d</kbd>) |
 | | `--no-eln` | Do not print ELN's |
 | | `--no-file-cap` | Do not check for files capabilities when listing files |
 | | `--no-file-ext` | Do not check files extension when listing files |
@@ -1319,7 +1319,7 @@ Remove files and/or directories in bulk using a text editor.
 
 `rr` sends all files in _DIR_ (or in the current directory if _DIR_ is omitted) to a temporary file and opens it using _EDITOR_ (or the default associated application for `text/plain` MIME type if _EDITOR_ is omitted).
 
-Once in the editor, remove the lines corresponding to the files you want to delete, save changes and close the editor. Removed files will be listed and the user asked for confirmation. 
+Once in the editor, remove the lines corresponding to the files you want to delete, save changes and close the editor. Removed file names will be listed and the user asked for confirmation to actually remove these files. 
 
 ---
 
