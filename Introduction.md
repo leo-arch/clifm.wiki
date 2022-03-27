@@ -121,7 +121,7 @@ For Archlinux users, the last released (stable) version is available on the [AUR
 
 FreeBSD users can find the package on the [FreeBSD Freesh Ports Collection](https://www.freshports.org/misc/clifm).
 
-## Compiling and Installing _CliFM_
+## :gear: Compiling and Installing _CliFM_
 
 If you prefer to build and install the package yourself (it should take less than a minute), or if you want to try the latest version, or if there is no binary package available for your distribution, follow these steps.
 
@@ -148,7 +148,7 @@ If you prefer to build and install the package yourself (it should take less tha
 
 ### 2. Compile and install
 
-#### a. Arch Linux
+#### :small_blue_diamond: a. Arch Linux
 
 You'll find the corresponding packages on the AUR: the [stable](https://aur.archlinux.org/packages/clifm) and the [development](https://aur.archlinux.org/packages/clifm-git) version. 
 
@@ -164,7 +164,7 @@ makepkg -si
 <!--
 #### b.1 Other Linux distributions, FreeBSD, NetBSD, and OpenBSD (make)
 -->
-#### b. Other Linux distributions, FreeBSD, NetBSD, and OpenBSD
+#### :small_blue_diamond: b. Other Linux distributions, FreeBSD, NetBSD, and OpenBSD
 
 Clone the repository, cd to `clifm` directory, and run `make`:
 
@@ -180,7 +180,7 @@ To uninstall the package just run
 sudo make uninstall
 ```
 <!---
-#### b.2 Other Linux distributions, FreeBSD, NetBSD, and OpenBSD (cmake)
+#### :small_blue_diamond: b.2 Other Linux distributions, FreeBSD, NetBSD, and OpenBSD (cmake)
 
 Clone the repository, cd to `clifm` directory, and issue these commands:
 
@@ -202,7 +202,7 @@ sudo make -f misc/cmake/Makefile uninstall
 
 **NOTE**: If using OpenBSD, you probably need to replace `sudo` by `doas`.
 
-#### c. Haiku
+#### :small_blue_diamond: c. Haiku
 
 Clone the repository, cd to `clifm` directory, and run `make`:
 
@@ -226,7 +226,7 @@ make PREFIX=/usr install
 
 To compile features in/out consult the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#compiling-features-inout).
 
-#### d. MacOS
+#### :small_blue_diamond: d. MacOS
 
 1. Install MacPorts from https://www.macports.org/
 2. Install CliFM:
@@ -239,7 +239,7 @@ sudo port install clifm
 
 **Note**: If you are a real DIY and prefer to skip the Makefile automation using some compiler like `gcc` or `clang`, take a look at the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation).
 
-## Getting help
+## :grey_question: Getting help
 
 There are several ways of getting help in _CliFM_.
 
