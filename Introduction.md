@@ -26,7 +26,7 @@ Though there is no general agreement regarding the distinction between CLI and T
 
 The difference between these two kinds of interfaces relies basically on the way the user interacts with the program, and ultimately, with the resources the program is able to handle (in our case, the files system): 
 
-* A [TUI program](https://en.wikipedia.org/wiki/Text-based_user_interface) (_aka_ text-menu driven or curses-based interface) interacts with the user mainly via text menus and keyboard shortcuts (controlled usually via the arrow keys and the mouse). [Midnight Commander](https://midnight-commander.org/) is perhaps the most iconic representative TUI program, and not only among terminal file managers.
+* A [TUI program](https://en.wikipedia.org/wiki/Text-based_user_interface) (_aka_ text-menu driven or curses-based interface) interacts with the user mainly via text menus and keyboard shortcuts (controlled usually via the arrow keys and the mouse). [Midnight Commander](https://midnight-commander.org/) is perhaps the most iconic TUI program, and not only among terminal file managers.
 
 * [CLI programs](https://en.wikipedia.org/wiki/Command-line_interface) use a command interpreter (or shell) to receive commands entered by the user and then execute the corresponding actions. In other words, a CLI program is a [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop). The basic structure is always the same: **R**ead (user input via a command line), **E**valuate/Execute the command, **P**rint the results, **L**oop (start all over again).<sup>2</sup> Your everyday shell (say Bash, ZSH or Fish) is such a REPL or command line program.
 
