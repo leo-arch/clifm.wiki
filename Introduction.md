@@ -229,28 +229,10 @@ To compile features in/out consult the [compilation page](https://github.com/leo
 #### d. MacOS
 
 1. Install MacPorts from https://www.macports.org/
-2. Clone this repository
+2. Install CliFM:
 
 ```
-git clone https://github.com/leo-arch/clifm.git
-cd clifm
-```
-
-3. Install dependencies:
-
-```
-sudo port install gmake readline gettext libmagic
-```
-
-4. Compile via `gmake`
-
-```
-gmake
-```
-5. Run `clifm`
-
-```
-./clifm
+sudo port install clifm
 ```
 
 ---
