@@ -42,7 +42,7 @@ As a plus, and insofar as it is written in entirely C with performance in mind, 
 
 <p align="center"><img src="https://i.postimg.cc/Zqp4sgLK/clifm-interface8.png"></p>
 
-_CliFM_ works flawlessly on Linux, FreeBSD, NetBSD, OpenBSD, MacOS, and Haiku, on x86 (both 32- and 64-bit) and ARM architectures.
+_CliFM_ runs on Linux, FreeBSD, NetBSD, OpenBSD, MacOS, and Haiku, on x86 (both 32- and 64-bit) and ARM architectures.
 
 <sup>1</sup> Take a look at the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#gui-tui-and-cli)
 
