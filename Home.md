@@ -12,7 +12,7 @@
 
 ---
 
-## Table of contents
+## :clipboard: Table of contents
 
 - [Basics](https://github.com/leo-arch/clifm/wiki/Introduction)
   - [What is _CliFM_?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm)
