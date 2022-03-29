@@ -21,17 +21,17 @@
 | --- | --- |
 ![CLI](https://i.postimg.cc/mgWChcgd/cli.png) | ![TUI](https://i.postimg.cc/fLy01m8b/tui.png) |
 
-_CliFM_ is, as its very name suggests, a **C**ommand **L**ine **I**nterface **F**ile **M**anager for the Unix terminal.
+_CliFM_ is, as its very name suggests, a **C**ommand **L**ine **I**nterface **F**ile **M**anager for the Unix terminal.<sup>1</sup>
 
-Though there is no general agreement regarding the distinction between CLI and TUI interfaces,<sup>1</sup> we can stick to the following brief explanation in order to understand what _CliFM_ is.
+Though there is no general agreement regarding the distinction between CLI and TUI interfaces,<sup>2</sup> we can stick to the following brief explanation in order to understand what _CliFM_ is.
 
 The difference between these two kinds of interfaces relies basically on the way the user interacts with the program, and ultimately, with the resources the program is able to handle (in our case, the files system): 
 
 * A [TUI program](https://en.wikipedia.org/wiki/Text-based_user_interface) (_aka_ text-menu driven or curses-based interface) interacts with the user mainly via text menus and keyboard shortcuts (controlled usually via the arrow keys and the mouse). [Midnight Commander](https://midnight-commander.org/) is perhaps the most iconic TUI program, and not only among terminal file managers.
 
-* [CLI programs](https://en.wikipedia.org/wiki/Command-line_interface) use a command interpreter (or shell) to receive commands entered by the user and then execute the corresponding actions. In other words, a CLI program is a [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop). The basic structure is always the same: **R**ead (user input via a command line), **E**valuate/Execute the command, **P**rint the results, **L**oop (start all over again).<sup>2</sup> Your everyday shell (say Bash, ZSH or Fish) is such a REPL or command line program.
+* [CLI programs](https://en.wikipedia.org/wiki/Command-line_interface) use a command interpreter (or shell) to receive commands entered by the user and then execute the corresponding actions. In other words, a CLI program is a [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop). The basic structure is always the same: **R**ead (user input via a command line), **E**valuate/Execute the command, **P**rint the results, **L**oop (start all over again).<sup>3</sup> Your everyday shell (say Bash, ZSH or Fish) is such a REPL or command line program.
 
-Now, whenever we think of terminal file managers, we just do not think of a command line interface, but rather of a TUI; and the reason is quite simple: because *in fact*, almost all, if not all, terminal file managers happen to be TUI programs.<sup>3</sup> But this does not imply at all that these notions are actually the same thing; terminal file managers are not necessarily TUI applications. And _CliFM_ is the living proof of this: a truly command line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: bookmarks, files selection, bulk rename, directory jumper, auto-cd and auto-open, profiles, trash system, resource opener, git integration, plugins, and more.
+Now, whenever we think of terminal file managers, we just do not think of a command line interface, but rather of a TUI; and the reason is quite simple: because *in fact*, almost all, if not all, terminal file managers happen to be TUI programs.<sup>4</sup> But this does not imply at all that these notions are actually the same thing; terminal file managers are not necessarily TUI applications. And _CliFM_ is the living proof of this: a truly command line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: bookmarks, files selection, bulk rename, directory jumper, auto-cd and auto-open, profiles, trash system, resource opener, git integration, plugins, and more.
 
 Briefly put, _CliFM_ feels less like a program running on top of the shell and more like this very shell put into file management mode: it is indeed a **full-featured CLI file manager for the terminal**.
 
@@ -41,11 +41,14 @@ This is our motto indeed: **Stick to the CLI!**
 
 <p align="center"><img src="https://i.postimg.cc/Zqp4sgLK/clifm-interface8.png"></p>
 
-<sup>1</sup> Take a look at the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#gui-tui-and-cli)
 
-<sup>2</sup> It is in this sense that Aanand Prasad _et al_ state that the metaphor ruling CLI programs is the **conversation**. See their excellent [Command Line Interface Guidelines](https://clig.dev).
+<sup>1</sup> CliFM was born sometime in 2015 and first made publicly available on September 8, 2016, as a [Bash script](https://github.com/leo-arch/clifm-bash). Development of the C port (and the complete abandonment of the previous Bash version) started on February 19, 2018. Version 1.0 (Mario) was released on April 10, 2021.
 
-<sup>3</sup> Some TUI file managers allow the user to invoke a built-in shell (or CLI) to run shell commands. However, precisely because it needs to be invoked first, the command line is here normally hidden. This is why a CLI workflow do not play well with TUI applications: the command line, if present at all, is there only indirectly, as a secondary feature. With _CliFM_, by contrast, the command line is always already there. In [this link](https://github.com/leo-arch/clifm/wiki/Resources#nix-terminal-file-managers) you will find a list of sites reviewing some of the most popular file managers for the Unix terminal.
+<sup>2</sup> Take a look at the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#gui-tui-and-cli)
+
+<sup>3</sup> It is in this sense that Aanand Prasad _et al_ state that the metaphor ruling CLI programs is the **conversation**. See their excellent [Command Line Interface Guidelines](https://clig.dev).
+
+<sup>4</sup> Some TUI file managers allow the user to invoke a built-in shell (or CLI) to run shell commands. However, precisely because it needs to be invoked first, the command line is here normally hidden. This is why a CLI workflow do not play well with TUI applications: the command line, if present at all, is there only indirectly, as a secondary feature. With _CliFM_, by contrast, the command line is always already there. In [this link](https://github.com/leo-arch/clifm/wiki/Resources#nix-terminal-file-managers) you will find a list of sites reviewing some of the most popular file managers for the Unix terminal.
 
 <sup>4</sup> _The Unix Programming Environment_, Prentice-Hall, 1984, p. viii. Cf. pp. 71, 100, and 170 as well. You can also take a look a [this excellent article](http://etutorials.org/linux+systems/red+hat/chapter+13.+advanced+shell+usage+and+shell+scripts/13.1+the+power+of+the+unix+shell/).
 
