@@ -196,15 +196,14 @@ Clone the repository, cd to `clifm` directory, and issue these commands:
 ```sh
 git clone https://github.com/leo-arch/clifm.git
 cd clifm
-cmake . -B../clifm-build
-cmake --build ../clifm-build -j`nproc`
-sudo make -f misc/cmake/Makefile install
+cmake . -B cmake-build
+sudo cmake --build  cmake-build -t install
 ```
 
 To uninstall, run:
 
 ```sh
-sudo make -f misc/cmake/Makefile uninstall
+sudo make uninstall
 ```
 
 -->
