@@ -40,6 +40,7 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 | [clip.sh](https://github.com/leo-arch/clifm/tree/master/plugins/clip.sh) | `clip` | Send/get files from the primary clipboard | xclip |
 | [colors.sh](https://github.com/leo-arch/clifm/tree/master/plugins/colors.sh) | | Check your terminal color capabilities | |
 | [dragondrop.sh](https://github.com/leo-arch/clifm/tree/master/plugins/dragondrop.sh) | `dragon` | Drag and drop files | [dragon](https://github.com/mwh/dragon) or dragon-drag-and-drop |
+| [fdups.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fdups.sh) | `fdups` | Find and remove duplicate files | find, md5sum, sort, uniq, xargs, sed, stat |
 | [finder.sh](https://github.com/leo-arch/clifm/tree/master/plugins/finder.sh) | `+` | Fuzzy files finder | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
 | [git_status.sh](https://github.com/leo-arch/clifm/tree/master/plugins/git_status.sh) | | Print current git repository status | git |
 | [fzcd.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzcd.sh) | `_` | Fuzzy directory changer | [fzf](https://github.com/junegunn/fzf) |
