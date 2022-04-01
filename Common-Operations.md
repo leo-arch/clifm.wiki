@@ -425,6 +425,8 @@ You can also open a bookmark by typing `bm SHORTCUT` or `bm NAME` (in which latt
 
 A handy use for the bookmarks function, provided the `expand-bookmarks` option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion and the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions).
 
+**NOTE**: If you are a Ranger user, you can import Ranger bookmarks using the [bm_import.sh](https://github.com/leo-arch/clifm/blob/master/plugins/bm_import.sh) plugin, bound by default to the `bmi` action. Just run `bmi RANGER_BOOKMARKS_FILE` (usually `~/.local/share/ranger/bookmarks`).
+
 ---
 
 ## Basic usage examples
