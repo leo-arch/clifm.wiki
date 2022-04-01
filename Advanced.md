@@ -37,7 +37,7 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 | --- | --- | --- | --- |
 | [batch_copy.sh](https://github.com/leo-arch/clifm/tree/master/plugins/batch_copy.sh) | `bcp` | Copy multiple files and/or directories into multiple files and/or directories at once |
 | [batch_create.sh](https://github.com/leo-arch/clifm/tree/master/plugins/batch_create.sh) | `bn` | Create multiple files and/or directories at once |
-| [bm_import.sh](https://github.com/leo-arch/clifm/tree/master/plugins/bm_import.sh) | `bmi` | Import bookmarks from Ranger |
+| [bm_import.sh](https://github.com/leo-arch/clifm/tree/master/plugins/bm_import.sh) | `bmi` | Import bookmarks from either Ranger or Midnight Commander |
 | [clip.sh](https://github.com/leo-arch/clifm/tree/master/plugins/clip.sh) | `clip` | Send/get files from the primary clipboard | xclip |
 | [colors.sh](https://github.com/leo-arch/clifm/tree/master/plugins/colors.sh) | | Check your terminal color capabilities | |
 | [dragondrop.sh](https://github.com/leo-arch/clifm/tree/master/plugins/dragondrop.sh) | `dragon` | Drag and drop files | [dragon](https://github.com/mwh/dragon) or dragon-drag-and-drop |
