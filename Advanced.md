@@ -25,11 +25,11 @@
 
 ### A. Description
 
-Plugins are just POSIX scripts or programs (written in any language) able to add, extend or improve _CliFM_ functionalities. Plugins are found in `DATADIR/clifm/plugins` (usually `/usr/share/clifm/plugins` or `/usr/local/share/clifm/plugins`).
+Plugins are just shell scripts or programs (written in any language) able to add, extend or improve _CliFM_ functionalities. Plugins are found in `DATADIR/clifm/plugins` (usually `/usr/local/share/clifm/plugins` or `/usr/share/clifm/plugins`).
 
-You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/clifm/plugins`) and modify them to fit your needs. The local plugins directory takes precedence over the system-wide one. Of course, you can also write new plugins, in which case you can [create a pull request](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) to share your cool plugins. See below the [writing plugins](#writing-plugins) section.
+You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/clifm/plugins`) and modify them to fit your needs. The local plugins directory takes precedence over the system-wide one. Of course, you can also write new plugins, in which case you can [create a pull request](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) to share your cool creations. See below the [writing plugins](#writing-plugins) section.
 
-**NOTE**: All plugins provide a `--help` parameter for a brief usage description.
+**NOTE**: All plugins provide a `-h,--help` parameter for a brief usage description.
 
 **NOTE 2**: Whereas some distributions have a packaged version of `fzf`, it could be a bit outdated. Since some options were renamed and/or modified in newer releases, this might cause some plugins not to work. It is recommended thereby to install the latest version directly from the Github repository by downloading the [executable tarball](https://github.com/junegunn/fzf/releases), decompressing it, and copying the executable file somewhere in your `PATH` (e.g., `/usr/local/bin`).
 
