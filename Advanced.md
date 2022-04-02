@@ -27,7 +27,7 @@
 
 Plugins are just shell scripts or programs (written in any language) able to add, extend or improve _CliFM_ functionalities. Plugins are found in `DATADIR/clifm/plugins` (usually `/usr/local/share/clifm/plugins` or `/usr/share/clifm/plugins`).
 
-You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/clifm/plugins`) and modify them to fit your needs. The local plugins directory takes precedence over the system-wide one. Of course, you can also write new plugins, in which case you can [create a pull request](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) to share your cool creations. See below the [writing plugins](#writing-plugins) section.
+You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/clifm/plugins`) and modify them to fit your needs. The local plugins directory takes precedence over the system-wide one. Of course, you can also write new plugins, in which case you can [create a pull request](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) to share your cool creations. See below the [writing plugins](#c-writing-plugins) section.
 
 **NOTE**: All plugins provide a `-h,--help` parameter for a brief usage description.
 
