@@ -40,7 +40,7 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 | [bm_import.sh](https://github.com/leo-arch/clifm/tree/master/plugins/bm_import.sh) | `bmi` | Import bookmarks from either Ranger or Midnight Commander |
 | [clip.sh](https://github.com/leo-arch/clifm/tree/master/plugins/clip.sh) | `clip` | Send/get files from the primary clipboard | xclip |
 | [colors.sh](https://github.com/leo-arch/clifm/tree/master/plugins/colors.sh) | | Check your terminal color capabilities | |
-| [disk_analyzer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/disk_analyzer.sh) | `da` | Navigate the file system with FZF and print (sub)directories size via `du(1)` |
+| [disk_analyzer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/disk_analyzer.sh) | `da` | Navigate the file system with FZF and print (sub)directories size via `du(1)` | [fzf](https://github.com/junegunn/fzf), du |
 | [dragondrop.sh](https://github.com/leo-arch/clifm/tree/master/plugins/dragondrop.sh) | `dragon` | Drag and drop files | [dragon](https://github.com/mwh/dragon) or dragon-drag-and-drop |
 | [fdups.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fdups.sh) | `fdups` | Find and remove duplicate files | find, md5sum, sort, uniq, xargs, sed, stat |
 | [finder.sh](https://github.com/leo-arch/clifm/tree/master/plugins/finder.sh) | `+` | Fuzzy files finder | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
