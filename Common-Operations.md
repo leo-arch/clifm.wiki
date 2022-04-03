@@ -123,9 +123,9 @@ The URI file scheme for local file systems is also supported. For example, `file
 | --- | --- | --- |
 | Create `FILE`(s) and/or `DIR`(s) | `n FILE(s) DIR(s)/` | <kbd>Alt-n</kbd> |
 | Open `FILE`<sup>1</sup> | `FILE` | |
-| Copy `FILE1` to `FILE2` | `c FILE1 FILE2` | |
-| Move `FILE1` to `FILE2` | `m FILE1 FILE2` | |
-| Delete `FILE`(s) | `r FILE(s)` | |
+| Copy `FILE1` to `FILE2` | `c FILE1 FILE2`<sup>2</sup> | |
+| Move `FILE1` to `FILE2` | `m FILE1 FILE2`<sup>2</sup> | |
+| Delete `FILE`(s) | `r FILE(s)`<sup>2</sup> | |
 | Rename `FILE1` into `FILE2` | `m FILE1 FILE2` | |
 | Symlink `FILE2` to `FILE1` | `l FILE1 FILE2` | |
 | Trash `FILE`(s) | `t FILE(s)` | |
@@ -154,6 +154,8 @@ The URI file scheme for local file systems is also supported. For example, `file
 | Bookmark last selected file | | <kbd>Ctrl-Alt-b</kbd> |
 
 <sup>1</sup> Files are opened using the application associated to either the file name or the file's MIME type. `Lira`, CliFM's built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener).
+
+<sup>2</sup> For more information about these commands consult the corresponding [description page](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r).
 
 ---
 
