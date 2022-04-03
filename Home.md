@@ -43,7 +43,7 @@
     - [Syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting)
     - [Actions](https://github.com/leo-arch/clifm/wiki/Specifics#actions)
     - [Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands)
-    - [File tags](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags)
+    - [File tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files)
     - [File names cleaner](https://github.com/leo-arch/clifm/wiki/Introduction#bb-bleach-elnfile--n)
     - [Backdir](https://github.com/leo-arch/clifm/wiki/Introduction#bd-name)
     - [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces)
