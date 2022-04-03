@@ -84,7 +84,7 @@ For more information about the suggestions system, consult the [suggestions page
 
 ## Navigation
 
-By default, and unlike the **ls**(1) shell command, CliFM lists files automatically for each entered directory (a feature know as `autols`). To disable this function, run CliFM with the `-o, --no-autols` option or set `AutoLs` to `false` in the configuration file (<kbd>F10</kbd>).<sup>1</sup>
+By default, and unlike the **ls**(1) shell command, _CliFM_ lists files automatically for each entered directory (a feature know as `autols`). To disable this function, run _CliFM_ with the `-o, --no-autols` option or set `AutoLs` to `false` in the configuration file (<kbd>F10</kbd>).<sup>1</sup>
 
 | Action | Command | Keybinding
 |---|---|---|
@@ -161,7 +161,7 @@ The URI file scheme for local file systems is also supported. For example, `file
 ---
 
 ## Trashing files
-CliFM implements a built-in and [FreeDesktop compliant](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html) trash system.
+_CliFM_ implements a built-in and [FreeDesktop compliant](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html) trash system.
 
 Only two commands are involved: [t (standing for `trash`)](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash-elnfile--n-ls-list-clear-del-files) and [u (standing for `undelete` or `untrash`)](https://github.com/leo-arch/clifm/wiki/Introduction#u-undel-untrash--a-all-files).
 
@@ -181,6 +181,9 @@ Only two commands are involved: [t (standing for `trash`)](https://github.com/le
 **NOTE**: In order to prevent accidental deletions, the [remove command (r)](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) could be instructed to always trash files instead of simply remove them. To achieve this use the `--trash-as-rm` command line option or the `TrashAsRm` option in the configuration file.
 
 ## Selection
+
+### 1. General concepts
+
 Three commands are used to control files selection: 
 
 | Command | Description |
@@ -253,7 +256,7 @@ To deselect selected files, use the `ds` command: you'll be prompted to select f
 
 Use the `sb` command (or <kbd>Alt-s</kbd>) to show the entries currently contained in the `Selection Box`.
 
-### Operating on selected files
+### 2. Operating on selected files
 <p align="center"><img src="https://i.postimg.cc/TwdZxYb1/sel.gif"></p>
 
 In order to operate on selected files the `sel` keyword is used: indeed, `sel` amounts to `all selected files`. In this way, you can use the `sel` keyword with any command, be it internal or external. For example:
@@ -269,6 +272,8 @@ or
 ls -l sel
 ```
 to print the properties of all selected files
+
+#### 2.1 Operating on _some_ selected files
 
 If using the FZF mode for TAB completion, you can operate only on _some_ selected files as follows: type `CMD sel` and, without appending any space char, press <kbd>TAB</kbd>: the list of selected files will be displayed. Choose one or more of them (use <kbd>TAB</kbd> to mark entries) to operate only on those specific files. For example, to print the file properties of some specific selected files: `p sel`<kbd>TAB</kbd>, select the files you want via <kbd>TAB</kbd>, press Enter or Right (marked files will be inserted in the command line), and the press Enter, as usual.
 
@@ -410,13 +415,13 @@ The list of files tagged as `work` will be displayed via FZF. Now just mark the 
 
 <p align="center"><img src="https://i.postimg.cc/KYFW7vJf/search.gif"></p>
 
-Files searching is performed in CliFM using the slash character (`/`). The general usage of the search function is as follows:
+Files searching is performed in _CliFM_ using the slash character (`/`). The general usage of the search function is as follows:
 
 ```sh
 /PATTERN [-filetype] [-x] [DIR]
 ```
 
-Just type `/` followed by a glob or regular (or extended regular) expression, and CliFM will list all matches in the current working directory. For example, both
+Just type `/` followed by a glob or regular (or extended regular) expression, and _CliFM_ will list all matches in the current working directory. For example, both
 
 ```sh
 /*.pdf
@@ -566,7 +571,7 @@ Two important tips before starting:
 | `5` | [Change directory](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Change to the directory whose **ELN**<sup>1</sup> is `5`. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `5` is the directory you want |
 | `myfile.txt` | [Open files](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Open `myfile.txt`. The default associated application will be used to open the file. See the [resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) and the [`mm` command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import) to manage default opening applications. The [`open` command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application) could be used as well: `o myfile.txt` |
 | `12` | [Open files](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `12` is the file you want. Use the ampersand character to open the file in the background. Example: `12&` |
-| `n myfile` | [Create files](https://github.com/leo-arch/clifm/wiki/Introduction#n-new-file-dir-n) | Create a new file named `myfile`. Since CliFM is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` |
+| `n myfile` | [Create files](https://github.com/leo-arch/clifm/wiki/Introduction#n-new-file-dir-n) | Create a new file named `myfile`. Since _CliFM_ is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` |
 | `n mydir/` / `md mydir` | [Create files](https://github.com/leo-arch/clifm/wiki/Introduction#n-new-file-dir-n) | Create a new directory named `mydir` (note the ending slash in the `n` command). You can also use [mkdir(1)](https://www.man7.org/linux/man-pages/man1/mkdir.1.html) |
 | `n mydir/ && mydir` | | Create a directory named `mydir` and cd into it at once (provided the first operation was successful). If the second command does not depend on the success of the first, use the semicolon instead: `cmd1; cmd2` |
 | `j xproj` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | The `j` command allows you to fuzzy jump to already visited directories. In this example, jump to `~/media/data/docs/work/mike/xproject`, provided this directory has been already visited (that is, it is in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)). For more accuracy you can try `j mike xproj`. Suggestions are available for this command to make the search easier |
