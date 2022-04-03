@@ -5,7 +5,7 @@
 * [Navigation](#navigation)
 * [Basic file operations](#file-operations)
 * [Trashing files](#trashing-files)
-* [Files selection](#selection)
+* [Selecting files](#selection)
 * [Tagging files](#tagging-files)
 * [Searching files](#searching)
 * [Bookmarks](#bookmarks)
