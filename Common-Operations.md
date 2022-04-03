@@ -175,7 +175,7 @@ Only two commands are involved: [t (standing for `trash`)](https://github.com/le
 **<sup>2<sup>** The user will be presented with a screen to chose files to be removed from the trash can. TAB completion is also available: `t del` <kbd>TAB</kbd> \
 **<sup>3<sup>** The user will be presented with a screen to chose files to be restored to their original location. TAB completion is also available: `u` <kbd>TAB</kbd>
 
-**NOTE**: In order to prevent accidental deletions, the remove command ([r](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r)) could be instructed to always trash files instead of simply remove them. To achieve this use the `--trash-as-rm` command line option or the `TrashAsRm` option in the configuration file.
+**NOTE**: In order to prevent accidental deletions, the [remove command (r)](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) could be instructed to always trash files instead of simply remove them. To achieve this use the `--trash-as-rm` command line option or the `TrashAsRm` option in the configuration file.
 
 ## Selection
 Three commands are used to control files selection: 
