@@ -153,7 +153,7 @@ The URI file scheme for local file systems is also supported. For example, `file
 | Open/change to last selected file | | <kbd>Ctrl-Alt-g</kbd> | |
 | Bookmark last selected file | | <kbd>Ctrl-Alt-b</kbd> |
 
-<sup>1</sup> Files are opened using the application associated to either the file extension or the file's MIME type. `Lira`, CliFM's built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener).
+<sup>1</sup> Files are opened using the application associated to either the file name or the file's MIME type. `Lira`, CliFM's built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener).
 
 ---
 
