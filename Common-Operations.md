@@ -6,6 +6,7 @@
 * [Basic file operations](#file-operations)
 * [Trashing files](#trashing-files)
 * [Files selection](#selection)
+* [Tagging files](#tagging-files)
 * [Searching files](#searching)
 * [Bookmarks](#bookmarks)
 * [File details](#file-details)
@@ -286,6 +287,122 @@ If you need to specify a specific position for marked selected files in your com
 ```
 
 Marked selected files will be inserted in the place of `%f`. If `%f` is not specified, marked files will be inserted at the end of your command.
+
+---
+
+## Tagging files
+
+`Etiqueta` is CliFM's built-in files tagging system
+
+#### 1. How _Etiqueta_ works?
+
+File tags are created via symbolic links using an specific directory under the user's profile: `${XDG_CONFIG_DIR:-/home/USER/.config}/clifm/profiles/USER/tags`.
+
+Every time a new tag is created, a new directory named as the tag itself is created in the `tags` directory. Tagged files are just symbolic links (named as the full path of the target file and replacing slashes by colons) to the actual files created in the appropriate directory. For example, if you tag `~/myfile.txt` as `work`, a symbolic link to `~/myfile.txt`, named `home:USER:myfile.txt` will be created in `tags/work`.
+
+**NOTE**: `Etiqueta` itself takes care of expanding these symlinks, so that you, as a user, should not worry at all about this colons notation.
+
+#### 2. Handling file tags
+
+`tag` is the main `Etiqueta` command and is used to handle file tags. Its syntax is as follows:
+
+```
+tag [ls, list] [new] [rm, remove] [mv, rename] [untag] [merge] [FILE(s)] [[:]TAG]
+```
+
+**NOTE**: the `:TAG` notation is used for commands taking both file and tag names: `tag FILES(s) :TAG ...`, to tag files, and `tag untag :TAG file1 file2`, to untag files. Otherwise, `TAG` is used (without the leading colon). For example: `tag new docs`, to create a new tag named `docs`, or `tag remove png`, to delete the tag named `png`.
+
+The following command shortcuts are available:
+
+| Command | Description |
+| --- | --- |
+| `ta` | Tag files |
+| `td` | Delete tag(s) |
+| `tl` | List tags or tagged files |
+| `tm` | Rename (mv) tag |
+| `tn` | Create new tag(s) |
+| `tu` | Untag file(s) |
+| `ty` | Merge two tags |
+
+#### 3. Usage examples
+
+List available tags:
+```
+tl
+```
+
+Tag all .PNG files in the current directory as both `images` and `png`:
+```
+ta *.png :images :png
+```
+
+**NOTE**: Tags are created if they do not exist
+
+Tag all selected files as `special`:
+```
+ta sel :special
+```
+
+List all files tagged as `work` and all files tagged as `documents`:
+```
+tl work documents
+```
+
+Rename the tag `documents` as `docs`:
+```
+tm documents docs
+```
+
+Merge the tag `png` into `images`:
+```
+ty png images
+```
+
+**NOTE**: All files tagged as  `png` will be now tagged as `images`, and the `png` tag will be removed.
+
+Remove the tag `images` (untag all files tagged as `images` and remove this tag):
+```
+td images
+```
+
+Untag a few files from the `work` tag:
+```
+tu :work file1 image.png dir2
+```
+**NOTE**: TAB completion is available to complete tagged files. If using the FZF mode, multi-selection is available via the <kbd>TAB</kbd> key.
+
+#### 4. Operating on tagged files
+
+Tag expressions, that is, the `t:TAG` construct, are used to operate on tagged files via any command, be it internal or external. A few examples: 
+
+Print the file properties of all files tagged as `docs`:
+```
+p t:docs
+```
+
+Remove all files tagged as `images`:
+```
+r t:images
+```
+
+Run **stat**(1) over all files tagged as `work` and all files tagged as `docs`:
+```
+stat t:work t:docs
+```
+**NOTE**: When using tag expressions (i.e. the `t:TAG` construct), TAB completion is available to expand the expression into one or more of the files tagged as the current tag. If using the FZF mode, multi-selection is available via the <kbd>TAB<\kbd> key.
+
+#### 4.1 Operating on _specific_ tagged files
+
+**NOTE**: This feature, as always when multi-selection is involved, is only available when TAB completion mode is set to `FZF`. See the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion).
+
+You might not want to operate on _all_ files tagged as some specific tag, say `work`, but rather on _some_ files tagged as `work`. TAB completion is used to achieve this aim.
+
+Let's suppose you have a tag named `work` which contains ten tagged files, but you need to operate (say, print the file properties) only on two of them, say, `work1.odt` and `work2.odt`:
+
+```
+p t:work<TAB>
+```     
+The list of files tagged as `work` will be displayed via FZF. Now just mark the two files you need using <kbd>TAB</kbd>, press <kbd>Enter</kbd> or <kbd>Right</kbd>, and the full path of both files will be inserted into the command line. So, `p t:work` will be replaced by `p /path/to/work1.odt /path/to/work2.odt`.
 
 ---
 
