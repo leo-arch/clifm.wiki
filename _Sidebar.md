@@ -37,7 +37,7 @@
 [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
 [Auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) \
 [Syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) \
-[File tags](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) \
+[File tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) \
 [Actions](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
 [Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) \
 [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \
