@@ -838,7 +838,7 @@ This built-in bulk rename function won't deal with deletions, replacements, file
 | --- | --- | --- |
 | `c` | `cp -iRp`<sup>1</sup> | When using the `sel` keyword and no destiny is provided, `c` will copy selected files into the current directory |
 | `l` | `ln -sn` | This command allows the use of the `e, edit` option to modify the destination of a symbolic link. For example: `l e 12` or `le 12`, to relink the symbolic link corresponding to the ELN 12. |
-| `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files into the current directory. Otherwise, whenever `sel` is not used, but just a source file name (and no destiny is provided), the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package), providing an interactive renaming function: it prompts the user to enter a new name using the source file name as base, so that it does not need to be typed twice. For this alternative prompt, only TAB completion for file names is available. |
+| `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files into the current directory (i.e. `m FILE` amounts to `m FILE .`). Otherwise, whenever `sel` is not used, but just a source file name (and no destiny is provided), the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package), providing an interactive renaming function: it prompts the user to enter a new name using the source file name as base, so that it does not need to be typed twice. For this alternative prompt, only TAB completion for file names is available. |
 | `md` | `mkdir -p` | |
 | `r` | `rm -I` (for files), and `rm -dIr` (for directories)<sup>2</sup> <sup>3</sup> | |
 
@@ -846,12 +846,17 @@ This built-in bulk rename function won't deal with deletions, replacements, file
 <sup>2</sup> On POSIX compliant systems, like _NetBSD_, the `r` command amounts to `rm -r` for directories and `rm -f` for files, since the `-I` option is not available and `-i` is too intrusive. \
 <sup>3</sup> If the `TrashAsRm` option is set to `true` in the configuration file (or the `--trash-as-rm` option was specified in the command line), `r` amounts to `t` to prevent accidental deletions. See the [trash command](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash-elnfile--n-ls-list-clear-del-rm).
 
-To use these commands without any of these arguments, or with any other argument you need, just use the corresponding shell command, for instance, `cp` instead of `c`.
+* To use these commands without any of these arguments, or with any other argument you need, just use the corresponding shell command, for instance, `cp` instead of `c`.
 
-CliFM supports `advcp` and `wcp` to copy files (to add a progress bar to `cp`). To use them instead of `cp` set the corresponding option (`cpCmd`) in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). If `advcp` is selected, the command used is `advcp -giRp`. `wcp` takes no argument.
-
+* _CliFM_ supports `advcp` and `wcp` to copy files (to add a progress bar to `cp`). To use them instead of `cp` set the corresponding option (`cpCmd`) in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). If `advcp` is selected, the command used is `advcp -giRp`. `wcp` takes no argument.\
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi`.
 
+* [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) can be used as well to customize these commands as much as you want. For example:
+
+```
+alias c='cp -arf'
+alias r='rm -rdf'
+```
 ---
 
 #### **cc, colors**
