@@ -237,7 +237,7 @@ To compile features in/out consult the [compilation page](https://github.com/leo
 #### :small_blue_diamond: d. MacOS
 
 1. Install MacPorts from https://www.macports.org/
-2. Install CliFM:
+2. Install _CliFM_:
 
 ```
 sudo port install clifm
@@ -347,7 +347,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if `\z` is used in the prompt) |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media) |
 | | `--no-dir-jumper` | Disable the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function |
-| | `--no-cd-auto` | By default, CliFM changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
+| | `--no-cd-auto` | By default, _CliFM_ changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
 | | `--no-classify` | Do not append file type indicators<sup>1</sup> |
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
 | | `--no-color` | Disable colors<sup>1</sup> |
@@ -456,7 +456,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-prof-profile-ls-list-set-add-del-profile) |
 | `pg` | `pager` | _[on, off, status]_ | Toggle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager, on/off | `pg on` | [Here](#pg-pager-on-off-status) |
 | | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin-filedir) |
-| `q`, `Q`, | `quit`, `exit` | | Gracefully quit CliFM. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
+| `q`, `Q`, | `quit`, `exit` | | Gracefully quit _CliFM_. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
 | `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` | `rf` - <kbd>Ctrl-r</kbd> | [Here](#rf-refresh) |
 | `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file | `rl` | [Here](#rl-reload) |
 | `rr` | | _[DIR] [EDITOR]_ | Bulk remove files via a text editor | `rr mydir vi` | [Here](#rr-dir-editor) | 
@@ -468,12 +468,12 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-del-files) |
 | | `tag` | _[ls, list] [new] [rm, remove] [mv, rename] [untag] [merge] [FILE(s)] [[:]TAG]_ | Main command of the files tagging system | `tag file1 file2 :images` | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) |
 | `te` | | _FILE(s)_ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
-| | `tips` | |  Print the list of CliFM tips | `tips` | [Here](#tips) |
+| | `tips` | |  Print the list of _CliFM_ tips | `tips` | [Here](#tips) |
 | `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all-files) |
 | `uc` | `unicode` | _[on, off, status]_ | Toggle Unicode on/off | `uc off` | [Here](#uc-unicode-on-off-status) |
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
 | `v`, `vv` | `paste` | _sel [DESTINY]_ | Copy or paste (selected) files into _DESTINY_ (current directory if _DESTINY_ is omitted) | `v sel` - <kbd>Ctrl-Atl-v</kbd> | [Here](#v-vv-paste-sel-destiny) |
-| `ver` | `version` | | Show CliFM version details | `ver` | [Here](#ver-version) |
+| `ver` | `version` | | Show _CliFM_ version details | `ver` | [Here](#ver-version) |
 | `ws` | | _[NUM, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt-n</kbd>, where `n` is the workspace number | [Here](#ws-num---) |
 | `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of _CliFM_ (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl-x</kbd> | [Here](#x-x-dir) |
 
@@ -485,17 +485,17 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 `ELN` stands for `Entry List Number`. For example: in the line `12 openbox` (when listing files), `12` is the ELN corresponding to the file named `openbox`. The slash followed by a number (`/xx`) after directories and symbolic links to directories (the files counter) indicates the amount of files contained by the corresponding directory, excluding self and parent directories (`.` and `..` respectively).
 
 #### ELN-filename conflict
-In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files, and one of them in named `2`, then CliFM cannot know in advance if the command refers to the ELN `2` or to the file named `2`. In we want the ELN, we just write the ELN number, for example: `s2`. But if we want the file name, we need to escape the file name using the backlash character: `s \2`.
+In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files, and one of them in named `2`, then _CliFM_ cannot know in advance if the command refers to the ELN `2` or to the file named `2`. In we want the ELN, we just write the ELN number, for example: `s2`. But if we want the file name, we need to escape the file name using the backlash character: `s \2`.
 
 #### Fused parameters
-CliFM supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion and auto-suggestions for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a CliFM command, escape the file name to prevent the split; for example: `s \o12`.
+_CliFM_ supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion and auto-suggestions for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a _CliFM_ command, escape the file name to prevent the split; for example: `s \o12`.
 
 #### Fastback function
-CliFM implements a fastback function, that is to say, the conversion of `... n` or `cmd ... n` into `../.. n` or `cmd ../.. n`. In other words, subsequent dots after `..` will be converted each into `/..`. For example, if you are in your home directory and type `...` or `cd ...`, and since `...` amounts to `../..`, you will be taken to the root directory. TAB completion is available for the fastback function: `....bin` -> <kbd>TAB</kbd> -> `../../../bin`.
+_CliFM_ implements a fastback function, that is to say, the conversion of `... n` or `cmd ... n` into `../.. n` or `cmd ../.. n`. In other words, subsequent dots after `..` will be converted each into `/..`. For example, if you are in your home directory and type `...` or `cd ...`, and since `...` amounts to `../..`, you will be taken to the root directory. TAB completion is available for the fastback function: `....bin` -> <kbd>TAB</kbd> -> `../../../bin`.
 
 #### Commands history
 
-Just like most shells out there, CliFM keeps a record, not only of [visited directories](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln), but also of entered commands. Use the <kbd>Up</kbd> and <kbd>Down</kbd> keys to move backwards and forwards through this list. However, not everything is recorded: there is no need to fullfil this list with useless commands. This is the list of excluded entries:
+Just like most shells out there, _CliFM_ keeps a record, not only of [visited directories](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln), but also of entered commands. Use the <kbd>Up</kbd> and <kbd>Down</kbd> keys to move backwards and forwards through this list. However, not everything is recorded: there is no need to fullfil this list with useless commands. This is the list of excluded entries:
 
 1) Commands starting with space: usefull when you want to explictly avoid recording your command
 2) A few fixed commands: `rf`, `history`, and `.`
@@ -588,7 +588,7 @@ If the **autocd** and **auto-open** functions are enabled, which is the default,
 
 #### /_PATTERN [-filetype] [-x] [DIR]_
 
-This is the **quick search** function. Just type `/` followed by a glob or regular (or extended regular) expression, and CliFM will list all matches in the current working directory. For example, both `/*.pdf` and `/.pdf$` expressions will list all PDF files in the current working directory, the former using wildcards, and the second a regular expression.
+This is the **quick search** function. Just type `/` followed by a glob or regular (or extended regular) expression, and _CliFM_ will list all matches in the current working directory. For example, both `/*.pdf` and `/.pdf$` expressions will list all PDF files in the current working directory, the former using wildcards, and the second a regular expression.
 
 Bear in mind that search patterns are evaluated first as glob expressions, and then, if no matches are found, as regular expressions.
 
@@ -628,7 +628,7 @@ To perform a recursive search use the `-x` parameter, and, optionally, a search 
 
 #### **;**_[CMD]_, **:**_[CMD]_
 
-If no _CMD_, but just `;` or `:`, run the default shell (see below the `shell` command) in the current working directory. If _CMD_ is specified, skip all CliFM expansions and run the input string (_CMD_) as is via the default system shell. For example, `;ls 2` will not expand `2` to the filename whose ELN is `2`, but will pass the entire string to the system shell, say Bash as follows: `sh -c 'ls 2'`.
+If no _CMD_, but just `;` or `:`, run the default shell (see below the `shell` command) in the current working directory. If _CMD_ is specified, skip all _CliFM_ expansions and run the input string (_CMD_) as is via the default system shell. For example, `;ls 2` will not expand `2` to the filename whose ELN is `2`, but will pass the entire string to the system shell, say Bash as follows: `sh -c 'ls 2'`.
 
 ---
 
@@ -666,7 +666,7 @@ myaction=myscript.sh
 
 All arguments passed to the action command are passed to the script or program as well (which is run via the system shell).
 
-The [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) provided with CliFM could be used as a starting point to create custom plugins.
+The [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) provided with _CliFM_ could be used as a starting point to create custom plugins.
 
 ---
 
@@ -706,7 +706,7 @@ Toggle the auto-open function on/off. If set to on, `FILE` amounts to `open FILE
 
 Unlike `cd ..`, which sends you to the parent directory of the current directory, the `back` command (with no argument) sends you back to the previously visited directory.
 
-CliFM keeps a record of all visited directories. You can see this list by typing `b hist`, `b h` or `bh`, and you can access any element in this list by simply passing the corresponding ELN in this list (preceded by an exclamation mark) to the back command. Example:
+_CliFM_ keeps a record of all visited directories. You can see this list by typing `b hist`, `b h` or `bh`, and you can access any element in this list by simply passing the corresponding ELN in this list (preceded by an exclamation mark) to the back command. Example:
 
 ```sh
 :) > ~ $ bh
@@ -846,17 +846,11 @@ This built-in bulk rename function won't deal with deletions, replacements, file
 <sup>2</sup> On POSIX compliant systems, like _NetBSD_, the `r` command amounts to `rm -r` for directories and `rm -f` for files, since the `-I` option is not available and `-i` is too intrusive. \
 <sup>3</sup> If the `TrashAsRm` option is set to `true` in the configuration file (or the `--trash-as-rm` option was specified in the command line), `r` amounts to `t` to prevent accidental deletions. See the [trash command](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash-elnfile--n-ls-list-clear-del-rm).
 
-* To use these commands without any of these arguments, or with any other argument you need, just use the corresponding shell command, for instance, `cp` instead of `c`.
+* To use these commands without any of these arguments, or with any other argument you need, just use the corresponding shell command. For instance, enter `cp -arf sel` instead of `c sel`.
 
 * _CliFM_ supports `advcp` and `wcp` to copy files (to add a progress bar to `cp`). To use them instead of `cp` set the corresponding option (`cpCmd`) in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). If `advcp` is selected, the command used is `advcp -giRp`. `wcp` takes no argument.\
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi`.
 
-* [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) can be used as well to customize these commands as much as you want. For example:
-
-```
-alias c='cp -arf'
-alias r='rm -rdf'
-```
 ---
 
 #### **cc, colors**
@@ -879,7 +873,7 @@ You can use either ELN's or a string to indicate the directory you want. Ex: `cd
 
 Unlike the shell **cd**(1) command, CliFM's built-in `cd` function not only changes the current directory, but also lists its content (provided the option `AutoLs` is enabled, which is the default) according to a comprehensive list of [color codes](https://github.com/leo-arch/clifm/wiki/Customization#colors). By default, the output of `cd` is much like this shell command: `cd DIR && ls \-\-color=auto \-\-group\-directories\-first`.
 
-Automatic files listing can be disabled either setting `AutoLs` to `false` in the configuration file or running CliFM with the `-o` or `--no-autols` option.
+Automatic files listing can be disabled either setting `AutoLs` to `false` in the configuration file or running _CliFM_ with the `-o` or `--no-autols` option.
 
 ---
 
@@ -891,7 +885,7 @@ Toggle columns on/off.
 
 #### **cmd, commands**
 
-Show this list of commands. A more convenient way of getting information about CliFM commands is via the interactive help plugin (depends on `FZF`), by default bound to the `ihelp` action name.
+Show this list of commands. A more convenient way of getting information about _CliFM_ commands is via the interactive help plugin (depends on `FZF`), by default bound to the `ihelp` action name.
 
 ---
 
@@ -949,7 +943,7 @@ The `forth` command works just like the [back function](https://github.com/leo-a
 
 #### **fc, filescounter** _[on, off, status]_
 
-By default, CliFM prints the amount of files contained by listed directories next to directories name. However, since this is an expensive feature, It might be desirable, for example, when listing files in a remote machine, to disable this feature. Use the `off` option to disable it. To permanently disable it, use the `FilesCounter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file).
+By default, _CliFM_ prints the amount of files contained by listed directories next to directories name. However, since this is an expensive feature, It might be desirable, for example, when listing files in a remote machine, to disable this feature. Use the `off` option to disable it. To permanently disable it, use the `FilesCounter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file).
 
 ---
 
@@ -1028,7 +1022,7 @@ Basic usage of the `j` command:
 
 <sup>1</sup> Both the slash and te backslash could be used together in one command. For example, `j a\ b/` tells `Kangaroo` to search for an entry whose first path segment contains `a` and whose last segment contains `b`.
 
-**NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, CliFM will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion. Otherwise, it will be ignored. You can also use TAB completion to print the list of matches for the current query string. For example: `j - c`<kbd>TAB</kbd> to list all entries in the directory history list containing a dash (`-`) and a `c`.
+**NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, _CliFM_ will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion. Otherwise, it will be ignored. You can also use TAB completion to print the list of matches for the current query string. For example: `j - c`<kbd>TAB</kbd> to list all entries in the directory history list containing a dash (`-`) and a `c`.
 
 <p align="center"><img src="https://i.postimg.cc/T293np07/jcmd-suggestion.png"></p>
 
@@ -1069,7 +1063,7 @@ To reset or modify the jump database as you wish, simply open the jump file usin
 
 #### **kb, keybinds** _[edit [APP]] [reset] [readline]_
 
-With no argument, prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise). If you somehow messed up your keybinds, use the `reset` option to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by CliFM, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
+With no argument, prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise). If you somehow messed up your keybinds, use the `reset` option to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by _CliFM_, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
 
 ---
 
@@ -1122,7 +1116,7 @@ This is `Lira`, CliFM's resource opener. The `info` option prints the MIME infor
 
 The `edit` option allows you to edit and customize the MIME list file. So, if a file has no default associated application, first get its MIME info (running `mm info FILE`), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section for information about the mimelist file syntax.
 
-Finally, via the `import` option CliFM will try to import MIME defintions from the system (checking those paths specified by the [Freedesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)). If at least one defintion is successfully imported, a backup of the current mimelist file will be stored as `mimelist.cfm.YYYYMMDDHHMMSS`. Otherwise, no change will be made. 
+Finally, via the `import` option _CliFM_ will try to import MIME defintions from the system (checking those paths specified by the [Freedesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)). If at least one defintion is successfully imported, a backup of the current mimelist file will be stored as `mimelist.cfm.YYYYMMDDHHMMSS`. Otherwise, no change will be made. 
 
 ---
 
@@ -1134,7 +1128,7 @@ List available mountpoints and change the current working directory to the selec
 
 #### **msg, messages** _[clear]_
 
-With no arguments, prints the list of messages in the current session. The `clear` option tells CliFM to empty the messages list.
+With no arguments, prints the list of messages in the current session. The `clear` option tells _CliFM_ to empty the messages list.
 
 ---
 
@@ -1310,7 +1304,7 @@ At program exit, the pinned file is written to a file in the configuration direc
 
 #### **q, quit, exit, Q**
 
-Gracefully quit CliFM. Use `Q` to gracefully quit and enable the CD on quit functionality (write last visited directory to `$XDG_CONFIG/clifm/.last` to be later read by a shell function. See the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) section).
+Gracefully quit _CliFM_. Use `Q` to gracefully quit and enable the CD on quit functionality (write last visited directory to `$XDG_CONFIG/clifm/.last` to be later read by a shell function. See the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) section).
 
 ---
 
@@ -1409,7 +1403,7 @@ Toggle executable bit (on user, group, and others) on _FILE(s)_. It is equivalen
 
 #### **tips**
 
-Print the list of CliFM tips
+Print the list of _CliFM_ tips
 
 ---
 
@@ -1457,13 +1451,13 @@ vv sel DIR
 
 #### **ver, version**
 
-Show CliFM version details.
+Show _CliFM_ version details.
 
 ---
 
 #### **ws** _[NUM, +, -]_
 
-CliFM offers up to eight workspaces, each with its own independent path.
+_CliFM_ offers up to eight workspaces, each with its own independent path.
 
 With no argument, the `ws` command prints the list of workspaces and its corresponding paths, highlighting the current workspace. Use `NUM` to switch to workspace _NUM_, the plus sign (`+`) to switch to the next workspace, and the minus sign (`-`) to switch to the previous workspace. Four keyboard shortcuts are available to easily switch to any of the first four workspaces: <kbd>Alt-[1-4]</kbd>.
 
@@ -1578,7 +1572,7 @@ Finally, add this line to `/etc/rc.conf`:
 keymap="us.clifm.kbd"
 ```
 **Note**: For more information about this issue, consult [this article](https://www.emacswiki.org/emacs/MetaKeyProblems) from the `EmacsWiki` \
-**Note 2**: CliFM provides a copy of [us.clifm.kbd](https://github.com/leo-arch/clifm/blob/master/misc/freebsd/us.clifm.kbd). For other keymaps, you need to manually create the keymap file as described here. \
+**Note 2**: _CliFM_ provides a copy of [us.clifm.kbd](https://github.com/leo-arch/clifm/blob/master/misc/freebsd/us.clifm.kbd). For other keymaps, you need to manually create the keymap file as described here. \
 **Note 3**: If you prefer not to go through all this hassle, you can just use <kbd>Esc</kbd> instead of <kbd>Alt</kbd>, for example, <kbd>Esc-.</kbd> instead of <kbd>Alt-.</kbd> to toggle hidden files on-off.
 
 * On _OpenBSD_:
@@ -1607,7 +1601,7 @@ mod_meta_mode = esc
 
 * On some terminal emulators, some keybindings might be already bound to specific terminal functions, so that you only need to unbind them or rebind the corresponding functions to different key sequences.
 
-* Window managers: In case some of these keybindings are already used by your window manager, you only need to unbind the key or rebind the corresponding function to another key (either in your window manager on in CliFM itself). Since each window manager uses its own mechanisms to set/unset keybindings, you should consult the appropriate manual.
+* Window managers: In case some of these keybindings are already used by your window manager, you only need to unbind the key or rebind the corresponding function to another key (either in your window manager on in _CliFM_ itself). Since each window manager uses its own mechanisms to set/unset keybindings, you should consult the appropriate manual.
 
 ### Summarizing
 
