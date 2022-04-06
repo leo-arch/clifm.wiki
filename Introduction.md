@@ -374,6 +374,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--secure-env` | Run _CliFM_ in a secure environment (regular mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
 | | `--secure-env-full` | Run _CliFM_ in a secure environment (full mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
+| | `--si` | Calculate sizes in powers of 1000 instead of 1024, as defnied in the International System of Units (SI) | 
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
 
