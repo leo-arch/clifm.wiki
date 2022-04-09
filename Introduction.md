@@ -435,6 +435,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `ff` |  `folders-first` | _[on, off, status]_ | Toggle list folders first on/off | `ff on` - <kbd>Alt-g</kbd> | [Here](#ff-folders-first-on-off-status) |
 | `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman | `fs` | [Here](#fs) |
 | `ft` | `filter` | _[unset] [REGEX]_ | Unset or set files filter to _REGEX_ | `ft .*\.` (list only hidden files) or `ft !.*\.` (list only NON hidden files) | [Here](#ft-filter-unset-regex) |
+| `fz` | | _[on, off]_ | Toggle full directory size on/off (only for long view mode) | `fz on` | [Here](#fz-on-off) |
 | `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hf off` - <kbd>Alt-.</kbd> | [Here](#hf-hidden-on-off-status) |
 | | `history` | _[edit] [clear] [-n]_ | List, edit or clear the commands history list | `history -10` (list last 10 entries) | [Here](#history-edit-clear--n) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons-on-off) |
@@ -536,6 +537,7 @@ Just like most shells out there, _CliFM_ keeps a record, not only of [visited di
 * [ff, folfder-first](#ff-folders-first-on-off-status)
 * [fs](#fs)
 * [ft, filter](#ft-filter-unset-regex)
+* [fz](#fz-on-off)
 * [hf, hidden](#hf-hidden-on-off-status)
 * [history](#history-edit-clear--n)
 * [icons](#icons-on-off)
@@ -975,6 +977,12 @@ ft .*~$
 to exclude backup or temporary files.
 
 The filter will be lost at program exit. To permanently set a files filter use the `Filter` option (in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)). You can also use the `CLIFM_FILTER` environment variable (see below), though the value of this variable will be lost at system shutdown or reboot.
+
+---
+
+#### **fz** _[on, off]_
+
+Toggle full directory size on/off (long view mode only)
 
 ---
 
