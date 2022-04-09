@@ -335,7 +335,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--color-scheme=NAME` | Use [color scheme](https://github.com/leo-arch/clifm/wiki/Customization#colors) NAME |
 | | `--cwd-in-title` | Print the current directory in terminal window title |
 | | `--disk-usage` | Show disk usage (free/total) for the filesystem the current directory belongs to |
-| | `--enable-logs` | Enable program logs |
+| | `--enable-logs` | Enable program logs. See the [log](https://github.com/leo-arch/clifm/wiki/Introduction#log-clear-on-off-status) command for more information |
 | | `--expand-bookmarks` | Expand [bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) names into the corresponding bookmark paths. TAB completion and auto-suggestions for bookmark names are also available |
 | | `--full-dir-size` | If running in long view mode, print the size of directories _and their contents_ |
 | | `--fzftab` | Enable [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) |
