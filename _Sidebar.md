@@ -47,6 +47,7 @@
 [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
 [Light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) \
 [Stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode) \
+[Disk usage analyzer](https://github.com/leo-arch/clifm/wiki/Specifics#disk-usage-analyzer) \
 [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment) \
 [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files)
 
