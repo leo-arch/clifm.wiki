@@ -419,7 +419,7 @@ to select all C source (`.c`) and header (`.h`) files in the current directory.
 
 ## Multiple instances
 
-Sometimes it is useful to have several open windows each running a terminal, and, in our case, _CliFM_. Indeed, you can browse files in one instance of the program, pick or select a few files, and then operate on these files using a second (or third) instance, for example, to copy or move selected files into a new directory, or whatever you like. Multiple terminal windows is not the only way though: you can also use some terminal mutiplexer like Tmux, GNU Screen or [dvtm](https://github.com/martanne/dvtm).
+Sometimes it is useful to have several open windows each running a terminal, and, in our case, _CliFM_. Indeed, you can browse files in one instance of the program, pick or select a few files, and then operate on these files using a second (or third) instance, for example, to copy or move selected files into a new directory, or whatever you like. Using multiple terminal windows is not the only way though: you can also use some terminal multiplexer like Tmux, GNU Screen or [dvtm](https://github.com/martanne/dvtm).
 
 **NOTE**: An alternative to this procedure would be via the use of [workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces).
 
