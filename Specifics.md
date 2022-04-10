@@ -15,6 +15,7 @@
 * [Profiles](#profiles)
 * [Light mode](#light-mode)
 * [Stealth mode](#stealth-mode)
+* [Disk usage analyzer](#disk-usage-analyzer)
 * [Security](#security)
 
 ---
@@ -812,6 +813,14 @@ inotifywait -m -r /usr/share/clifm/ ~/.config/clifm
 Leave `inotiofywait` running and then launch _CliFM_ as usual (in stealth mode, of course). If some file is somehow accessed, `inotifywait` will immediately let you know.
 
 <sup>1</sup> You can also use `fswatch`.
+
+## Disk usage analyzer
+
+When running in disk usage analyzer mode (`-t, --disk-usage-analyzer`), _CliFM_ allows you to navigate the files system having file sizes for each entry in the current directory in view: here you can operate on files as usual, for example, to remove unneeded large files. It is equivalent to `--long-view --sort=size --full-dir-size --no-folders-first`.
+
+The total size of the current directory, plus the name and size of the largest file will be printed after the list of files. Sizes are calculated as _actual_ device usage (rather than apparent size) in powers of 1024. To use apparent sizes instead add the `--apparent-size` switch, and to use powers of 1000 instead of 1024 use the `--si` switch. It could be a good idea to run with the `--disk-usage` command line switch to keep in sight free/total size of the current files system as well.
+
+A plugin, [disk_analizer.sh](https://github.com/leo-arch/clifm/blob/master/plugins/disk_analyzer.sh), bound by default to the `da` action, is also available to perform a similar function using `du(1)` and fzf.
 
 ## Security
 
