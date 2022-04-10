@@ -320,7 +320,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-P` | `--profile=PROFILE` | Use (or create) _PROFILE_ as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) |
 | `-s` | `--splash` | Enable the splash screen |
 | `-S` | `--stealth-mode` | [Leave no trace on the host system](https://github.com/leo-arch/clifm/wiki/Advanced/_edit#stealth-mode). Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
-| `-t` | `--disk-usage-analyzer` | Run in disk usage analyzer mode. Equivalent to `--long-view --sort=size --sort-reverse --full-dir-size --no-folders-first`. The total size of the current directory, plus the name and size of the largest file will be printed after the list of files. Sizes are calculated as _actual_ device usage (rather than apparent size) in powers of 1024. To use apparent sizes instead add the `--apparent-size` switch, and to use powers of 1000 instead of 1024 use the `--si` switch. A plugin, [disk_analizer.sh](https://github.com/leo-arch/clifm/blob/master/plugins/disk_analyzer.sh), bound by default to the `da` action, is also available to perform a similar function using `du(1)` and fzf |
+| `-t` | `--disk-usage-analyzer` | Run in [disk usage analyzer mode](https://github.com/leo-arch/clifm/wiki/Specifics#disk-usage-analyzer) |
 | `-u` | `--no-unicode` | Disable Unicode |
 | `-U` | `--unicode` | Enable Unicode to correctly list file names containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
 | `-v` | `--version` | Show version details and exit |
