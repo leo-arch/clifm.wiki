@@ -777,6 +777,8 @@ pf del my_profile
 
 **NOTE**: TAB completion is available for profile names.
 
+---
+
 ## Light mode
 
 In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**_<sup>1</sup>_ was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, _CliFM_ in light mode list files **40% faster**._<sup>2</sup>_
@@ -789,6 +791,8 @@ In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man
 <sup>1</sup> Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file or the [`lm` command](https://github.com/leo-arch/clifm/wiki/Introduction#lm-on-off).
 
 <sup>2</sup> For more performance information consult the [statistics section]().
+
+---
 
 ## Stealth mode
 
@@ -814,6 +818,8 @@ Leave `inotiofywait` running and then launch _CliFM_ as usual (in stealth mode, 
 
 <sup>1</sup> You can also use `fswatch`.
 
+---
+
 ## Disk usage analyzer
 
 When running in disk usage analyzer mode (`-t, --disk-usage-analyzer`), _CliFM_ allows you to navigate the files system having file sizes for each entry in the current directory in view: here you can operate on files as usual, for example, removing unneeded/old large files. It is equivalent to `--long-view --sort=size --full-dir-size --no-folders-first`.
@@ -821,6 +827,8 @@ When running in disk usage analyzer mode (`-t, --disk-usage-analyzer`), _CliFM_ 
 The total size of the current directory, plus the name and size of the largest file will be printed after the list of files. Sizes are calculated as _actual_ device usage (rather than apparent size) in powers of 1024. To use apparent sizes instead add the `--apparent-size` switch, and to use powers of 1000 instead of 1024 use the `--si` switch. It could be a good idea to run with the `--disk-usage` command line switch to keep in sight free/total size of the current files system as well.
 
 A plugin, [disk_analizer.sh](https://github.com/leo-arch/clifm/blob/master/plugins/disk_analyzer.sh), bound by default to the `da` action, is also available to perform a similar function using `du(1)` and fzf.
+
+---
 
 ## Security
 
