@@ -50,7 +50,7 @@ This is our motto indeed: **Stick to the CLI!**
 
 <sup>4</sup> Some TUI file managers allow the user to invoke a built-in shell (or CLI) to run shell commands. However, precisely because it needs to be invoked first, the command line is here normally hidden. This is why a CLI workflow do not play well with TUI applications: the command line, if present at all, is there only indirectly, as a secondary feature. With _CliFM_, by contrast, the command line is always already there. In [this link](https://github.com/leo-arch/clifm/wiki/Resources#nix-terminal-file-managers) you will find a list of sites reviewing some of the most popular file managers for the Unix terminal.
 
-<sup>4</sup> _The Unix Programming Environment_, Prentice-Hall, 1984, p. viii. Cf. pp. 71, 100, and 170 as well. You can also take a look a [this excellent article](http://etutorials.org/linux+systems/red+hat/chapter+13.+advanced+shell+usage+and+shell+scripts/13.1+the+power+of+the+unix+shell/).
+<sup>4</sup> _The Unix Programming Environment_, Prentice-Hall, 1984, p. viii. Cf. pp. 71, 100, and 170 as well. You can also take a look at [this excellent article](http://etutorials.org/linux+systems/red+hat/chapter+13.+advanced+shell+usage+and+shell+scripts/13.1+the+power+of+the+unix+shell/).
 
 ---
 
