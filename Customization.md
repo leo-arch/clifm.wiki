@@ -538,7 +538,7 @@ or, to alias a file or directory name:
 alias myalias='/path/to/file'
 ```
 
-After saving the file (CliFM automatically updates aliases and settings), you can run your alias as any other command. For example:
+After saving the file (_CliFM_ automatically updates aliases and settings), you can run your alias as any other command. For example:
 
 ```sh
 cd myalias` (or just `myalias`)
