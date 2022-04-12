@@ -411,7 +411,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `ac`, `ad` | | _ELN/FILE ... n_ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl-Alt-a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad-elnfile--n) |
 | `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | `acd off` | [Here](#acd-autocd-on-off-status) |
 | | `actions` | _[edit [APP]]_ | List actions or edit the actions file | `actions edit` | [Here](#actions-edit-app) |
-| | `alias` | _[import FILE] [ls,list] [NAME]_ | Print, list, or import aliases from FILE | `alias import ~/.bashrc` | [Here](#alias-import-file) |
+| | `alias` | _[import FILE] [ls,list] [NAME]_ | Print, list, or import aliases from FILE | `alias import ~/.bashrc` | [Here](#alias-import-file-lslist-name) |
 | `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open-on-off-status) |
 | `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back-h-hist-clear-eln) |
 | `bb` | `bleach` | _ELN/FILE ... n_ | Rename file names using only safe characters | `bb Downloads/*` | [Here](#bb-bleach-elnfile--n) |
@@ -514,7 +514,7 @@ Just like most shells out there, _CliFM_ keeps a record, not only of [visited di
 * [ac, ad](#ac-ad-elnfile--n)
 * [acd, autocd](#acd-autocd-on-off-status)
 * [actions](#actions-edit-app)
-* [alias](#alias-import-file)
+* [alias](#alias-import-file-lslist-name)
 * [ao auto-open](#ao-auto-open-on-off-status)
 * [b, back](#b-back-h-hist-clear-eln)
 * [bb, bleach](#bb-bleach-elnfile--n)
