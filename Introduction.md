@@ -411,7 +411,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `ac`, `ad` | | _ELN/FILE ... n_ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl-Alt-a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad-elnfile--n) |
 | `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | `acd off` | [Here](#acd-autocd-on-off-status) |
 | | `actions` | _[edit [APP]]_ | List actions or edit the actions file | `actions edit` | [Here](#actions-edit-app) |
-| | `alias` | _[import FILE]_ | List aliases or import them from FILE | `alias import ~/.bashrc` | [Here](#alias-import-file) |
+| | `alias` | _[import FILE] [ls,list] [NAME]_ | Print, list, or import aliases from FILE | `alias import ~/.bashrc` | [Here](#alias-import-file) |
 | `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open-on-off-status) |
 | `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back-h-hist-clear-eln) |
 | `bb` | `bleach` | _ELN/FILE ... n_ | Rename file names using only safe characters | `bb Downloads/*` | [Here](#bb-bleach-elnfile--n) |
@@ -673,9 +673,9 @@ The [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) provided 
 
 ---
 
-#### **alias** _[import FILE]_
+#### **alias** _[import FILE] [ls,list] [NAME]_
 
-With no argument, it prints the list of available aliases, if any. To write a new alias simply enter `edit` (or press <kbd>F10</kbd>) to open the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
+With no argument (or with `ls,list`), it prints the list of available aliases, if any. To get information about a specific alias, just type `alias` followed by the corresponding alias name. To write a new alias simply enter `edit` (or press <kbd>F10</kbd>) to open the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
 
 To import aliases from a file, provided it contains aliases in the specified form, use the `import` option. Aliases conflicting with some of the internal commands won't be imported.
 
