@@ -518,13 +518,13 @@ In case of issues, consult the [keybindings issues section](https://github.com/l
 
 ## Aliases
 
-Aliases are another way of customization, though this time we are customizing, not interface, graphical elements, but commands. Much like in traditional shells, _CliFM_ allows you to set aliases for any command, be it internal or external.
+Aliases are another way of customization, though this time we are customizing, not interface, graphical elements, but commands. Much like in traditional shells, _CliFM_ allows you to set aliases for any command, be it internal or external. See the [`alias`](https://github.com/leo-arch/clifm/wiki/Introduction#alias-import-file-lslist-name) command.
 
-To list available aliases just run `alias` (see the [alias](https://github.com/leo-arch/clifm/wiki/Introduction#alias-import-file-lslist-name) command).
+To list available aliases just run `alias`.
 
 To create a new alias, just add it to the configuration file as follows:
 
-1) Open the configuration file, either by entering `edit` or by pressing <kbd>F10</kbd>.
+1) Open the configuration file, either by entering `edit` or pressing <kbd>F10</kbd>.
 
 2) Add the new alias using this syntax:
 
