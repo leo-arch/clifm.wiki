@@ -818,7 +818,7 @@ Leave `inotiofywait` running and then launch _CliFM_ as usual (in stealth mode, 
 
 <sup>1</sup> You can also use `fswatch`.
 
-**NOTE**: If you only need to temporarily disable history, because you'll enter some sentive information in the command line, you can prevent your commands from being written into the history file by just disabling history. Just enter `history off`, that's all. Once you're done, reenable history: `history on`.
+**NOTE**: If you only need to temporarily disable history, because you'll enter some sentive information in the command line, you can prevent your commands from being written into the history file by just disabling history. Just enter `history off`, that's all. Once you're done, reenable history: `history on`. To disable history for the whole session use the `--no-history` switch.
 
 ---
 
