@@ -363,7 +363,8 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
 | | `--no-follow-symlink` | Do not follow symlinks when listing files |
 | | `--no-highlight` | Disable [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) |
-| | `--no-open-auto` | Same as `no-cd-auto`, but for files |
+| | `--no-history` | Do not write commands into the history file |
+| | `--no-open-auto` | Same as `no-cd-auto`, but for regular files |
 | | `--no-suggestions` | Disable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | | `--no-tips` | Disable startup tips |
 | | `--no-restore-last-path` | By default, _CliFM_ saves the last visited directory to be restored in the next session. Use this option to disable this feature |
