@@ -1247,6 +1247,8 @@ If the device data is unknown, as it often happens when it comes to removable de
 | `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` using the mount command and the mounpoint specified in the confifuration file, and automatically cd into the corresponding mountpoint. `m, mount` could be omitted, so that `net smb_work` amounts to `net m smb_work`. TAB completion is available for this function |
 | `u, unmount NAME` | `net u smb_work` | Unmount the remote named `smb_work` using the unmount command specified in the configuration file. TAB completion is available for this function too |
 
+**NOTE**: If you only need to copy some files to a remote location (including mobile phones) without the need to mount the resource, you can make use of the [cprm.sh](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) plugin, bound by default to the `cr` action. Just set up your remotes (`cr edit`) and then simply send the file you want (`cr FILE`). That's all.
+
 ---
 
 #### **o, open** _ELN/FILE [APPLICATION]_
