@@ -109,6 +109,10 @@ However, this imposed us a challenge: how to remain fast and simple and, at the 
 
 * **Portability**: Portability is also important to us, but for the time being we have devoted much more attention to performance and features than to portability. Nonetheless, _CliFM_ works currently not only on Linux, but also on FreeBSD, NetBSD, OpenBSD, MacOS, and Haiku, and not only on X86_64 architectures, but on i386 and ARM machines as well.
 
+* **Privacy and security**: Zero data collection. By itself, _CliFM_ will never submit any data over the Internet, simply because it's not connected to the outside world at all. You can even run incognito via the [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode), or just disable commands history by simply entering `history off`. Concerned about security? We too. Take a look at our [security section](https://github.com/leo-arch/clifm/wiki/Specifics#security). 
+
+* **Code quality**: Though perfect, bug-free code is nearly impossible, we do try to do our best in this field. Consult our [code quality standards](https://github.com/leo-arch/clifm/tree/master/src#2-code-quality) for more details.
+
 * Needles to say, to build **a friendly, collaborative community** around _CliFM_ is one of our main aims.
 
 ---
