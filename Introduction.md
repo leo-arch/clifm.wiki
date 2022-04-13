@@ -437,7 +437,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `ft` | `filter` | _[unset] [REGEX]_ | Unset or set files filter to _REGEX_ | `ft .*\.` (list only hidden files) or `ft !.*\.` (list only NON hidden files) | [Here](#ft-filter-unset-regex) |
 | `fz` | | _[on, off]_ | Toggle full directory size on/off (only for long view mode) | `fz on` | [Here](#fz-on-off) |
 | `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hf off` - <kbd>Alt-.</kbd> | [Here](#hf-hidden-on-off-status) |
-| | `history` | _[edit] [clear] [-n] [on, off, status]_ | List, edit or clear the commands history list | `history -10` (list last 10 entries) | [Here](#history-edit-clear--n) |
+| | `history` | _[edit] [clear] [-n] [on, off, status]_ | List, edit or clear the commands history list | `history -10` (list last 10 entries) | [Here](#history-edit-clear--n-on-off-status) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons-on-off) |
 | `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-str--jo-num-je) |
 | `kb` | `keybinds` | _[edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-app-reset-readline) |
@@ -539,7 +539,7 @@ Just like most shells out there, _CliFM_ keeps a record, not only of [visited di
 * [ft, filter](#ft-filter-unset-regex)
 * [fz](#fz-on-off)
 * [hf, hidden](#hf-hidden-on-off-status)
-* [history](#history-edit-clear--n)
+* [history](#history-edit-clear--n-on-off-status)
 * [icons](#icons-on-off)
 * [j, jump](#j-jc-jl-jp-str--jo-num-je)
 * [kb, keybinds](#kb-keybinds-edit-app-reset-readline)
