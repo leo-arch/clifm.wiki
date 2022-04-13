@@ -437,7 +437,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `ft` | `filter` | _[unset] [REGEX]_ | Unset or set files filter to _REGEX_ | `ft .*\.` (list only hidden files) or `ft !.*\.` (list only NON hidden files) | [Here](#ft-filter-unset-regex) |
 | `fz` | | _[on, off]_ | Toggle full directory size on/off (only for long view mode) | `fz on` | [Here](#fz-on-off) |
 | `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hf off` - <kbd>Alt-.</kbd> | [Here](#hf-hidden-on-off-status) |
-| | `history` | _[edit] [clear] [-n]_ | List, edit or clear the commands history list | `history -10` (list last 10 entries) | [Here](#history-edit-clear--n) |
+| | `history` | _[edit] [clear] [-n] [on, off, status]_ | List, edit or clear the commands history list | `history -10` (list last 10 entries) | [Here](#history-edit-clear--n) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons-on-off) |
 | `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-str--jo-num-je) |
 | `kb` | `keybinds` | _[edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-app-reset-readline) |
@@ -992,9 +992,9 @@ Toggle hidden files on/off.
 
 ---
 
-#### **history** _[edit] [clear] [-n]_
+#### **history** _[edit] [clear] [-n] [on, off, status]_
 
-With no arguments, it shows the history list. If `clear` is passed as argument, it will delete all entries in the history file. Use `edit` to open the history file and modify it if needed. Finally, `-n` tells the history command to list only the last 'n' commands in the history list.
+With no arguments, it shows the history list. If `clear` is passed as argument, it will delete all entries in the history file. Use `edit` to open the history file and modify it if needed. `-n` tells the history command to list only the last 'n' commands in the history list. Finally, you can temporarilly disable history (until you turn it on again) via `history off`.
 
 You can use the exclamation mark (<kbd>!</kbd>) to perform some history commands:
 
