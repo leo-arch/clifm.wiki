@@ -436,7 +436,7 @@ TAB completion is available for the following commands/cases:
 
 | | Observation | Multi-selection in FZF mode |
 | --- | --- | --- |
-| Command names | | No |
+| Command names | Both internal commands (_CliFM_ specific) and program names in `PATH` | No |
 | Environment variables | | No |
 | Paths | | Yes<sup>1</sup> <sup>2</sup> |
 | ELN's | Example: `s 12` -> <kbd>TAB</kbd> -> `s filename` (or, if 12 refers to a directory, `s dir/`). See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | No |
@@ -451,6 +451,7 @@ TAB completion is available for the following commands/cases:
 | Open-with | Via the [`ow` command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application) | No |
 | Directory history | Via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | No |
 | Commands history | Via the [`!` command](https://github.com/leo-arch/clifm/wiki/Introduction#history-edit-clear--n) | No |
+| Aliases | Via the [`alias` command](https://github.com/leo-arch/clifm/wiki/Introduction#alias-import-file-lslist-name) | No | 
 | Network resources | Via the [`net` command](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) | No |
 | Remove from trash | Via the [`trash del` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Yes<sup>1</sup> |
 | Undelete trashed file | Via the [`undel` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Yes<sup>1</sup> |
