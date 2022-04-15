@@ -1183,7 +1183,7 @@ In this case, just a few examples are enough:
 
 **a)** A Samba share:
 
-```sh
+```ini
 [samba_share]
 Comment=My samba share
 Mountpoint="~/.config/clifm/mounts/smb_share"
@@ -1195,7 +1195,7 @@ AutoMount=false
 
 **b)** A SSH file system (sshfs):
 
-```sh
+```ini
 [ssh_share]
 Comment=My ssh share
 Mountpoint="/media/ssh"
@@ -1217,7 +1217,7 @@ MountCmd=sudo mount -U c98d91g4-6781... %m
 
 Here's an example of how to set up `net` to mount USB devices, one with a FAT file system, and another one with an ISO9660 file system:
 
-```sh
+```ini
 [Sandisk USB]
 Comment=Sandisk USB drive
 Mountpoint="/media/usb"
