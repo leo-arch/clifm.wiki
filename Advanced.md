@@ -509,14 +509,14 @@ p() {
 
 _CliFM_ can be used as a simple (**ls**(1)-like) files lister via the `--list-and-quit` command line option. For example:
 
-```sh
+```bash
 # Emulate ls(1)
 clifm --list-and-quit --stealth-mode --no-eln --no-classify --no-files-counter --show-hidden /bin
 ```
 
 To simplify this long command, just write an alias in the corresponding shell configuration file (say `~/.bashrc`):
 
-```sh
+```bash
 alias ls='clifm --list-and-quit --stealth-mode --no-eln --no-classify --no-files-counter --show-hidden'
 ```
 Now run your alias as any other command (adding some extra options if needed):
@@ -642,9 +642,9 @@ There are three steps involved in this procedure (1 and 2 need to be done only o
 
 **b**. In _CliFM_, run `cr --edit`<sup>1</sup> to set up the details of our remote location (the Android device). It should be something like this:
 
-```
+```ini
 [Android phone]
-Options="-P 2222 -o HostKeyAlgorithms=+ssh-dss"
+Options="-P 2222 -o HostKeyAlgorithms=+ssh-dss" # These options will be passed as parameters to scp(1)
 Target="android@192.168.0.165:/storage/emulated/0/Download"
 ```
 
