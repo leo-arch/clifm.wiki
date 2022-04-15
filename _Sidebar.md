@@ -58,6 +58,7 @@
 [Files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) \
 [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) \
 [Customization](https://github.com/leo-arch/clifm/wiki/Customization) \
+[Send files to Android device](https://github.com/leo-arch/clifm/wiki/Advanced#send-files-to-android-device) \
 [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration) \
 [Wildcards and REGEX](https://github.com/leo-arch/clifm/wiki/Advanced#wildcards-and-regex) \
 [Multiple instances](https://github.com/leo-arch/clifm/wiki/Advanced#multiple-instances) \
@@ -68,8 +69,7 @@
 [Subshell notification](https://github.com/leo-arch/clifm/wiki/Advanced#subshell-notification) \
 [Standard input](https://github.com/leo-arch/clifm/wiki/Advanced#standard-input) \
 [Bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-rename) \
-[Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives) \
-[Send files to Android device](https://github.com/leo-arch/clifm/wiki/Advanced#send-files-to-android-device)
+[Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
 
 ---
 [Performance](https://github.com/leo-arch/clifm/wiki/Performance)
