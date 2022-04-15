@@ -648,11 +648,11 @@ Options="-P 2222 -o HostKeyAlgorithms=+ssh-dss" # These options will be passed a
 Target="android@192.168.0.165:/storage/emulated/0/Download"
 ```
 
-`[Android phone]` is the name used to identify this connection. You can set up as many connections as you want, so that a descriptive name is a good idea.\
-`2222` is the default port used by `SSH Server`.\
-`HostKeyAlgorithms=+ssh-dss` instructs `scp` to use the DSA algorithm to connect to the SSH server.\
-`android@192.168.0.165:` is the user name (the one used while setting up the SSH server) and the IP address of the Android device.\
-`/storage/emulated/0/Download` is the home directory set in SSH Server. Files will be copied here.
+* `[Android phone]` is the name used to identify this connection. You can set up as many connections as you want, so that a descriptive name is a good idea.\
+* `2222` is the default port used by `SSH Server`.\
+* `HostKeyAlgorithms=+ssh-dss` instructs `scp` to use the DSA algorithm to connect to the SSH server (though insecure and deprecated, this is the algorithm used by `SSH Server`).\
+* `android@192.168.0.165:` is the user name (the one used while setting up the SSH server) and the IP address of the Android device.\
+* `/storage/emulated/0/Download` is the home directory set in SSH Server. Files will be copied here.
 
 <sup>1</sup> `cr` is an [action name](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) linked to the [cprm.sh](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) plugin.
 
