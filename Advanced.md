@@ -624,6 +624,8 @@ The user will be presented with the following menu:
 
 Just select the desired operation. That's it.
 
+---
+
 ## Send files to Android device
 
 There are three steps involved in this procedure (1 and 2 need to be done only once):
@@ -632,13 +634,13 @@ There are three steps involved in this procedure (1 and 2 need to be done only o
 
 **a**. Install [SSH Server](https://play.google.com/store/apps/details?id=com.theolivetree.sshserver&gl=US) from Google Play.
 
-**b**. Run the app, set up your server, and start it. Write down your user name, password, and home directory; you'll need them later to set up the client. You'll also need the device's IP address.
+**b**. Run the app, set up your server, and start it. Write down your user name, password, and home directory; you'll need them later to set up the client. You'll also need the device's [IP address](https://www.virtuallocation.com/android-location/find-ip-address-of-android-phone.html).
 
 ### 2. Set up the client
 
-**a**. Install `openssh`; it provides `scp`, used by this plugin to remotely copy files. \
+**a**. Install `openssh`; it provides `scp`, used by this plugin to remotely copy files.
 
-**b**. In _CliFM_, run `cr --edit` to set up the details of our remote location (the Android device). It should be something like this:
+**b**. In _CliFM_, run `cr --edit`<sup>1</sup> to set up the details of our remote location (the Android device). It should be something like this:
 
 ```
 [Android phone]
@@ -652,6 +654,10 @@ Target="android@192.168.0.165:/storage/emulated/0/Download"
 `android@192.168.0.165:` is the user name (the one used while setting up the SSH server) and the IP address of the Android device.\
 `/storage/emulated/0/Download` is the home directory set in SSH Server. Files will be copied here.
 
+<sup>1</sup> `cr` is an [action name](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) linked to the [cprm.sh](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) plugin.
+
 ### 3. Copy files
 
-Run `cr FILE/DIR`, where FILE/DIR is the regular file or directory you want to copy (to copy multiple files at once you can either archive them and the use this archive as FILE, or copy them into an empty directory and then pass this directory as DIR). You'll be asked for the remote location by name (using FZF). Finally, you'll be asked for the SSH server password and the file will be copied into the Target (as specified in step 2).
+Run `cr FILE/DIR`, where `FILE/DIR` is the regular file or directory you want to copy.<sup>1</sup> You'll be asked for the remote location by name (using FZF). Finally, you'll be asked for the SSH server password and the file will be copied into the Target (as specified in step 2).
+
+<sup>1</sup> To copy multiple files at once you can either archive them (see the [ac command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad-elnfile--n)) and then use this archive as `FILE`, or copy them into an empty directory and then pass this directory as `DIR`.
