@@ -78,6 +78,7 @@
   - [Standard input](https://github.com/leo-arch/clifm/wiki/Advanced#standard-input)
   - [Bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-rename)
   - [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
+  - [Send files to Android device](https://github.com/leo-arch/clifm/wiki/Advanced#send-files-to-android-device)
 
 - [Performance](https://github.com/leo-arch/clifm/wiki/Performance)
 - [Miscellaneous resources](https://github.com/leo-arch/clifm/wiki/Resources)
