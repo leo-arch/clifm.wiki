@@ -5,7 +5,7 @@
 * [Files](#files)
 * [_Kangaroo_, the directory jumper](#kangaroos-frecency-algorithm)
 * [_Lira_, the resource opener](#resource-opener)
-* [Expansions and completions](#expansions-completions-and-suggestions)
+* [TAB completion](#expansions-completions-and-suggestions)
 * [_Gemini_, the auto-suggestions system](#auto-suggestions)
 * [Syntax-highlighting](#syntax-highlighting)
 * [Actions/plugins](#actions)
