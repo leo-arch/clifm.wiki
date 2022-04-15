@@ -658,6 +658,6 @@ Target="android@192.168.0.165:/storage/emulated/0/Download"
 
 ### 3. Copy files
 
-Run `cr FILE/DIR`, where `FILE/DIR` is the regular file or directory you want to copy.<sup>1</sup> You'll be asked for the remote location by name (using FZF). Finally, you'll be asked for the SSH server password and the file will be copied into the Target (as specified in step 2).
+Run `cr FILE/DIR`, where `FILE/DIR` is the regular file or directory you want to copy.<sup>1</sup> You'll be asked for the remote location by name (using FZF). Finally, you'll be asked for the SSH server password and the file will be copied into `Target` (as specified in step 2).
 
 <sup>1</sup> To copy multiple files at once you can either archive them (see the [ac command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad-elnfile--n)) and then use this archive as `FILE`, or copy them into an empty directory and then pass this directory as `DIR`.
