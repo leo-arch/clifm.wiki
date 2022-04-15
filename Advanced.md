@@ -239,7 +239,7 @@ However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pisto
 
 The `git_status.sh` plugin is not intended to be used as a normal plugin, that is, executed via an action name, but rather to be executed as a [prompt command](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just call the script as a prompt command as follows:
 
-```
+```bash
 promptcmd /usr/share/clifm/plugins/git_status.sh
 ```
 
