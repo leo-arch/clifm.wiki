@@ -67,6 +67,7 @@
     - [Keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings)
     - [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases)
     - [Profile and prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands)
+  - [Send files to Android device](https://github.com/leo-arch/clifm/wiki/Advanced#send-files-to-android-device)
   - [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration)
   - [Wildcards and REGEX](https://github.com/leo-arch/clifm/wiki/Advanced#wildcards-and-regex)
   - [Multiple instances](https://github.com/leo-arch/clifm/wiki/Advanced#multiple-instances)
@@ -78,7 +79,6 @@
   - [Standard input](https://github.com/leo-arch/clifm/wiki/Advanced#standard-input)
   - [Bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-rename)
   - [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
-  - [Send files to Android device](https://github.com/leo-arch/clifm/wiki/Advanced#send-files-to-android-device)
 
 - [Performance](https://github.com/leo-arch/clifm/wiki/Performance)
 - [Miscellaneous resources](https://github.com/leo-arch/clifm/wiki/Resources)
