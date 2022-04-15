@@ -18,6 +18,7 @@
 * [Subshell notification](#subshell-notification)
 * [Bulk rename](#bulk-rename)
 * [Archives](#archives)
+* [Send files to Android device](#send-files-to-android-device)
 
 ---
 
@@ -40,7 +41,7 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 | [bm_import.sh](https://github.com/leo-arch/clifm/tree/master/plugins/bm_import.sh) | `bmi` | Import bookmarks from either Ranger or Midnight Commander |
 | [clip.sh](https://github.com/leo-arch/clifm/tree/master/plugins/clip.sh) | `clip` | Send/get files from the primary clipboard | xclip |
 | [colors.sh](https://github.com/leo-arch/clifm/tree/master/plugins/colors.sh) | | Check your terminal color capabilities | |
-| [cprm.sh](https://github.com/leo-arch/clifm/tree/master/plugins/cprm.sh) | `cr` | Copy a file or directory to a remote location via `scp(1)` | scp, [fzf](https://github.com/junegunn/fzf) |
+| [cprm.sh](https://github.com/leo-arch/clifm/tree/master/plugins/cprm.sh)<sup>1</sup> | `cr` | Copy a file or directory to a remote location via `scp(1)` | scp, [fzf](https://github.com/junegunn/fzf) |
 | [disk_analyzer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/disk_analyzer.sh) | `da` | Navigate the file system with FZF and print (sub)directories size via `du(1)` | du, [fzf](https://github.com/junegunn/fzf) |
 | [dragondrop.sh](https://github.com/leo-arch/clifm/tree/master/plugins/dragondrop.sh) | `dragon` | Drag and drop files | [dragon](https://github.com/mwh/dragon) or dragon-drag-and-drop |
 | [fdups.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fdups.sh) | `fdups` | Find and remove duplicate files | find, md5sum, sort, uniq, xargs, sed, stat |
@@ -55,7 +56,7 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 | [ihelp.sh](https://github.com/leo-arch/clifm/tree/master/plugins/ihelp.sh) | `ih` | Interactive manpage navigation | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
 | [img_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/img_viewer.sh) | `i` | View images as thumbnails | [sxiv](https://github.com/muennich/sxiv), feh or [lsix](https://github.com/hackerb9/lsix) |
 | [jumper.sh](https://github.com/leo-arch/clifm/tree/master/plugins/jumper.sh) | `++` | Fuzzy directory jumper | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
-| [kbgen](https://github.com/leo-arch/clifm/tree/master/plugins/kbgen.c)<sup>1</sup> | `kbgen` | Generate escape sequences for keyboard presses to customize _CliFM_ keybindings | |
+| [kbgen](https://github.com/leo-arch/clifm/tree/master/plugins/kbgen.c)<sup>2</sup> | `kbgen` | Generate escape sequences for keyboard presses to customize _CliFM_ keybindings | |
 | [mime_list.sh](https://github.com/leo-arch/clifm/tree/master/plugins/mime_list.sh) | `ml` | List files by MIME type | |
 | [music_player.sh](https://github.com/leo-arch/clifm/tree/master/plugins/music_player.sh) | `music` | Reproduce music playlists | mplayer |
 | [pdf_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/pdf_viewer.sh) | `ptot` | View PDF files as text | [pdftotext](https://github.com/jalan/pdftotext) |
@@ -64,7 +65,9 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 | [vid_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/vid_viewer.sh) | `vid` | View video thumbnails | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
 | [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | Set image as wallpaper | feh, xloadimage or hsetroot |
 
-<sup>1</sup> The `kbgen` plugin is a C program, and as such needs to be compiled first. Go to the plugins directory and compile as follows:
+<sup>1</sup> Consult the [Send files to Android device](#send-files-to-android-device) section for details.
+
+<sup>2</sup> The `kbgen` plugin is a C program, and as such needs to be compiled first. Go to the plugins directory and compile as follows:
 
 ```sh
 gcc -o kbgen kbgen.c -lcurses
@@ -620,3 +623,35 @@ The user will be presented with the following menu:
 ```
 
 Just select the desired operation. That's it.
+
+## Send files to Android device
+
+There are three steps involved in this procedure (1 and 2 need to be done only once):
+
+### 1. Set up a SSH server on your Android device
+
+**a**. Install [SSH Server](https://play.google.com/store/apps/details?id=com.theolivetree.sshserver&gl=US) from Google Play.
+
+**b**. Run the app, set up your server, and start it. Write down your user name, password, and home directory; you'll need them later to set up the client. You'll also need the device's IP address.
+
+### 2. Set up the client
+
+**a**. Install `openssh`; it provides `scp`, used by this plugin to remotely copy files. \
+
+**b**. In _CliFM_, run `cr --edit` to set up the details of our remote location (the Android device). It should be something like this:
+
+```
+[Android phone]
+Options="-P 2222 -o HostKeyAlgorithms=+ssh-dss"
+Target="android@192.168.0.165:/storage/emulated/0/Download"
+```
+
+`[Android phone]` is the name used to identify this connection. You can set up as many connections as you want, so that a descriptive name is a good idea.\
+`2222` is the default port used by `SSH Server`.\
+`HostKeyAlgorithms=+ssh-dss` instructs `scp` to use the DSA algorithm to connect to the SSH server.\
+`android@192.168.0.165:` is the user name (the one used while setting up the SSH server) and the IP address of the Android device.\
+`/storage/emulated/0/Download` is the home directory set in SSH Server. Files will be copied here.
+
+### 3. Copy files
+
+Run `cr FILE/DIR`, where FILE/DIR is the regular file or directory you want to copy (to copy multiple files at once you can either archive them and the use this archive as FILE, or copy them into an empty directory and then pass this directory as DIR). You'll be asked for the remote location by name (using FZF). Finally, you'll be asked for the SSH server password and the file will be copied into the Target (as specified in step 2).
