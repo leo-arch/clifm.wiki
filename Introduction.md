@@ -1507,13 +1507,14 @@ This function is only available for graphical environments.
 | <kbd>Alt-n</kbd> | Create new file or directory | `create-file` |
 | <kbd>Alt-g</kbd> | Toggle list-folders-first on/off | `folders-first` |
 | <kbd>Alt-,</kbd> | Toggle list only directories on/off | `only-dirs` |
+| <kbd>Alt-l</kbd> | Toggle long view mode on/off | `toggle-long` |
+| <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> | Toggle hidden files on/off | `toggle-hidden` |
 | <kbd>Ctrl-Alt-l</kbd> | Toggle max file name length on/off | `toggle-max-name-len` |
+| <kbd>Ctrl-Alt-i</kbd> | Toggle disk usage analyzer mode on/off | `toggle-disk-usage` |
 | <kbd>Ctrl-r</kbd> | Refresh the screen (reprint files in current directory and update prompt) | `refresh-screen` |
 | <kbd>Alt-t</kbd> | Clear program messages | `clear-msgs` |
-| <kbd>Alt-l</kbd> | Toggle long view mode on/off | `toggle-long` |
 | <kbd>Alt-m</kbd> | List mountpoints | `mountpoints` |
 | <kbd>Alt-b</kbd> | Launch the Bookmarks Manager | `bookmarks` |
-| <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> | Toggle hidden files on/off | `toggle-hidden` |
 | <kbd>Alt-h</kbd> | Show directory history | `show-dirhist` |
 | <kbd>Alt-s</kbd> | Open the Selection Box | `selbox` |
 | <kbd>Alt-a</kbd> | Select all files in the current working directory | `select-all` |
