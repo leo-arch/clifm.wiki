@@ -546,7 +546,7 @@ The order of these checks could be customized via the `SuggestionStrategy` optio
 | `j` | The directory jumper database |
 | `-` | Skip a check |
 
-The value taken by `SuggestionStrategy` is a string of seven characters containing the above letters. The letters order in this string specifies the order in which the suggestion checks will be performed. For example, to perform all checks in the same order above, the value of the string should be `abcefhj` (without quotes). Or, if you prefer to run the history check first: `habcefj`. Finally, you can ignore one or more checks using a dash (`-`). So, to ignore the bookmarks and aliases checks, set `SuggestionStrategy` to `h--cefj`. The default value for this option is `ehfjbac`.
+The value taken by `SuggestionStrategy` is a string of seven characters containing the above letters. The letters order in this string specifies the order in which the suggestion checks will be performed. For example, to perform all checks in the same order above, the value of the string should be `abcefhj`. Or, if you prefer to run the history check first: `habcefj`. Finally, you can ignore one or more checks using a dash (`-`). So, to ignore the bookmarks and aliases checks, set `SuggestionStrategy` to `h--cefj`. The default value for this option is `ehfjbac`.
 
 **Note**: The check for program names in `PATH` is always executed at last, except when the `ExternalCommands` option (see also the `--no-ext` command line option or the `ext` command) is disabled, in which case suggestions for them are simply not displayed.
 
@@ -782,16 +782,16 @@ pf del my_profile
 
 ## Light mode
 
-In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**_<sup>1</sup>_ was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, _CliFM_ in light mode list files **40% faster**._<sup>2</sup>_
+In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**<sup>1</sup> was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, _CliFM_ in light mode list files **40% faster**.<sup>2</sup>
 \
 \
 **Note**: When running in light mode, however, only basic file classification is performed, namely, that provided by the `d_type` field of a `dirent` struct (see [readdir(3)](https://linux.die.net/man/3/readdir)), so that we cannot know in advance if a file is readable by the current user, if it is executable, if it has capabilities, if it is SUID, SGID, if a symlink is broken, and so on. The file extension check is ignored as well, so that the color per extension feature is disabled.
 
 **Note 2**: Bear in mind, however, that in case of `d_type` returning a value of `DT_UNKNOWN`, _CliFM_ will fall back to **stat**(3) to get basic file classification: we might be facing a file system not returning the `d_type` value (in which case `DT_UNKNOWN` is returned for all file types), for example, loop devices.
 
-<sup>1</sup> Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file or the [`lm` command](https://github.com/leo-arch/clifm/wiki/Introduction#lm-on-off).
+<sup>1</sup> Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file, the [`lm` command](https://github.com/leo-arch/clifm/wiki/Introduction#lm-on-off) or pressing <kbd>Alt-y</kbd>.
 
-<sup>2</sup> For more performance information consult the [statistics section]().
+<sup>2</sup> For more performance information consult the [statistics section](https://github.com/leo-arch/clifm/wiki/Performance).
 
 ---
 
@@ -819,7 +819,7 @@ Leave `inotiofywait` running and then launch _CliFM_ as usual (in stealth mode, 
 
 <sup>1</sup> You can also use `fswatch`.
 
-**NOTE**: If you only need to temporarily disable history, because you'll enter some sentive information in the command line, you can prevent your commands from being written into the history file by just disabling history. Just enter `history off`, that's all. Once you're done, reenable history: `history on`. To disable history for the whole session use the `--no-history` switch.
+**NOTE**: If you only need to temporarily disable history, because you'll enter some sentive information in the command line, you can prevent your commands from being written into the history file by just disabling history. Just enter `history off`, that's all. Once you're done, reenable history: `history on`. Also, commands entered with a leading space will not be recorded at all. To disable history for the whole session use the `--no-history` switch.
 
 ---
 
