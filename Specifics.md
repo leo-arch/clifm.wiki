@@ -188,7 +188,7 @@ The file used to define custom actions is `$XDG_CONFIG_HOME/clifm/profiles/PROFI
 
 #### MIMELIST FILE
 
-The [mime list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.cfm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.cfm`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`). This file, used by [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), is just a list of file types and file extensions and their associated applications. Regular expressions are allowed.
+The [mime list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.cfm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.cfm`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`). This file, used by [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), is just a list of file types and file names/extensions and their associated opening applications. Regular expressions are allowed.
 
 #### BOOKMARKS FILE
 
