@@ -297,9 +297,9 @@ Each line in the MIME list file consists of:
 
 Note that the syntax departs here from the _Freedesktop_ specification in that we do not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
 
-~~[!]X[:E]:REGEX=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...~~
+~~[!]X[:E]:REGEX=CMD [ARGS] [%f]; ...~~
 ```sh
-[!]X[:N]:REGEX=CMD [ARGS] [%f];CMD [ARGS] [%f]; ...
+[!]X[:N]:REGEX=CMD [ARGS] [%f] [![E,O]] [&]; ...
 ```
 
 #### The %f placeholder
@@ -329,6 +329,10 @@ TERM -e APP %f &
 Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respectively). The `-e` option might vary depending on the terminal emulator used.
 
 **NOTE**: In case of archives, the built-in [`ad` command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad-elnfile--n) could be used as opening application.
+
+#### STDERR and STDOUT
+
+Sometimes you might want to silence either standard error (STDERR), standard output (STDOUT), or both. Use `!E` and `!O` to silence them respectively. Both could be used together, for example, `!EO`.
 
 #### Examples
 
@@ -368,6 +372,18 @@ X:^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem
 * In case of MIME types, you can also write the entire expression without relying on any regular expression. For example:
 ```sh
 !X:text/plain=$TERM -e $EDITOR %f &;$VISUAL;nano;vi
+```
+
+* Open the file in the foreground and silence STDERR:
+```
+X:^video/.*=mpv %f !E
+```
+
+* Open the file in the background and silence both STDERR and STDOUT:
+```
+X:^video/.*=mpv %f !E !O &
+# or
+X:^video/.*=mpv %f !EO &
 ```
 
 #### Environment variables
