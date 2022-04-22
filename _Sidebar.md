@@ -58,6 +58,7 @@
 [Files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) \
 [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) \
 [Customization](https://github.com/leo-arch/clifm/wiki/Customization) \
+[cp/mv progress bar](https://github.com/leo-arch/clifm/wiki/Advanced#cpmv-with-a-progress-bar) \
 [Send files to Android device](https://github.com/leo-arch/clifm/wiki/Advanced#send-files-to-android-device) \
 [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration) \
 [Wildcards and REGEX](https://github.com/leo-arch/clifm/wiki/Advanced#wildcards-and-regex) \
