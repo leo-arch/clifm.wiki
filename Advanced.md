@@ -668,16 +668,16 @@ Run `cr FILE/DIR`, where `FILE/DIR` is the regular file or directory you want to
 
 ## `cp`/`mv` With a Progress Bar
 
-By default, [`c` and `m` commands](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) are used to copy and move files. However, neither of them include a progress bar: just wait patiently until they finish their work. There are nonetheless a few alternative implementations able to do precisely this: inform the user about the command progress. _CliFM_ offers built-in support for two of these implementations, namely, [advcpmv](https://github.com/jarun/advcpmv) and [wcp](https://github.com/wheybags/wcp).
+By default, [`c` and `m` commands](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) invoke **cp**(1) and **mv**(1) commands. However, none of them includes a progress bar: just wait patiently until they finish their work. There are nonetheless a few alternative implementations able to do precisely this: inform the user about the command progress. _CliFM_ offers built-in support for three of these implementations, namely, [advcpmv](https://github.com/jarun/advcpmv), [wcp](https://github.com/wheybags/wcp), and **rsync**(1).
 
-Via CliFM's configuration file you can set what implementation to invoke when using the `c` and `m` commands:
+Via CliFM's configuration file you can choose which implementation to invoke when using the `c` and `m` commands:
 
-* `cpCmd`: Available options are: 0 = regular `cp`, 1 = `advcp`, and 2 = `wcp`. Parameters passed to `advcp` are `-giRp SOURCE DEST`. `wcp` takes no option, so that we can only pass `SOURCE DEST`.
+* `cpCmd`: Available options are: 0 = regular `cp`, 1 = `advcp`, 2 = `wcp`. Parameters passed to `advcp` are `-giRp SOURCE DEST`. `wcp` takes no option, so that we can only pass `SOURCE DEST`. Parameters passed to `rsync` are `-avP`.
 
 * `mvCmd`: Only two options are available: 0 = regular `mv`, and 1 = `advmv`. Parameters passed to `advmv` are `-gi SOURCE DEST`.
 
 **NOTE**: If you prefer a different implementation, or just a different command/parameters to copy or move files, just can make use of [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases). For example, if you want to use `rsync` instead of `cp` to copy big files, set an alias like this:
 
 ```bash
-alias bcp='rsync -av -P'
+alias bcp='rsync -avP'
 ```
