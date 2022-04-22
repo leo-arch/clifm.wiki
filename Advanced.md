@@ -19,6 +19,7 @@
 * [Bulk rename](#bulk-rename)
 * [Archives](#archives)
 * [Send files to Android device](#send-files-to-android-device)
+* [cp/mv with a progress bar](#cpmv-with-a-progress-bar)
 
 ---
 
@@ -662,3 +663,21 @@ Target="android@192.168.0.165:/storage/emulated/0/Download"
 Run `cr FILE/DIR`, where `FILE/DIR` is the regular file or directory you want to copy.<sup>1</sup> You'll be asked for the remote location by name (using FZF). Finally, you'll be asked for the SSH server password and the file will be copied into `Target` (as specified in step 2).
 
 <sup>1</sup> To copy multiple files at once you can either archive them (see the [ac command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad-elnfile--n)) and then use this archive as `FILE`, or copy them into an empty directory and then pass this directory as `DIR`.
+
+---
+
+## `cp`/`mv` With a Progress Bar
+
+By default, [`c` and `m` commands](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) are used to copy and move files. However, neither of them include a progress bar: just wait patiently until they finish their work. There are nonetheless a few alternative implementations able to do precisely this: inform the user about the command progress. _CliFM_ offers built-in support for two of these implementations, namely, [advcpmv](https://github.com/jarun/advcpmv) and [wcp](https://github.com/wheybags/wcp).
+
+Via CliFM's configuration file you can set what implementation to invoke when using the `c` and `m` commands:
+
+* `cpCmd`: Available options are: 0 = regular `cp`, 1 = `advcp`, and 2 = `wcp`. Parameters passed to `advcp` are `-giRp SOURCE DEST`. `wcp` takes no option, so that we can only pass `SOURCE DEST`.
+
+* `mvCmd`: Only two options are available: 0 = regular `mv`, and 1 = `advmv`. Parameters passed to `advmv` are `-gi SOURCE DEST`.
+
+**NOTE**: If you prefer a different implementation, or just a different command/parameters to copy or move files, just can make use of [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases). For example, if you want to use `rsync` instead of `cp` to copy big files, set an alias like this:
+
+```bash
+alias bcp='rsync -vp'
+```
