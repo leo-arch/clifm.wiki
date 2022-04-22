@@ -856,7 +856,7 @@ This built-in bulk rename function won't deal with deletions, replacements, file
 
 * To use these commands without any of these arguments, or with any other argument you need, just use the corresponding shell command. For instance, enter `cp -arf sel` instead of `c sel`.
 
-* _CliFM_ supports `advcp` and `wcp` to copy files (to add a progress bar to `cp`). To use them instead of `cp` set the corresponding option (`cpCmd`) in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). If `advcp` is selected, the command used is `advcp -giRp`. `wcp` takes no argument.\
+* _CliFM_ supports `advcp`, `wcp`, and `rsync` to copy files (they include a progress bar). To use them instead of `cp` set the corresponding option (`cpCmd`) in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). If `advcp` is selected, the command used is `advcp -giRp`. If `rsync` is selected instead, the command used is `rsync -avP`. `wcp` takes no argument.\
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi`.
 
 ---
