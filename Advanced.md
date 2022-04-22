@@ -679,5 +679,5 @@ Via CliFM's configuration file you can set what implementation to invoke when us
 **NOTE**: If you prefer a different implementation, or just a different command/parameters to copy or move files, just can make use of [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases). For example, if you want to use `rsync` instead of `cp` to copy big files, set an alias like this:
 
 ```bash
-alias bcp='rsync -vp'
+alias bcp='rsync -av -P'
 ```
