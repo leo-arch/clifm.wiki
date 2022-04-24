@@ -367,6 +367,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-open-auto` | Same as `no-cd-auto`, but for regular files |
 | | `--no-suggestions` | Disable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | | `--no-tips` | Disable startup tips |
+| | `--no-refresh-on-resize` | Do not attempt to refresh the files list upon window's resize |
 | | `--no-restore-last-path` | By default, _CliFM_ saves the last visited directory to be restored in the next session. Use this option to disable this feature |
 | | `--no-warning-prompt` | Disable the [warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) (used to highlight invalid command names) |
 | | `--no-welcome-message` | Disable the welcome message |
