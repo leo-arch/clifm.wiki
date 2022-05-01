@@ -17,6 +17,7 @@
 * [Stealth mode](#stealth-mode)
 * [Disk usage analyzer](#disk-usage-analyzer)
 * [Security](#security)
+* [Tiling WM's and terminal multiplexers](#a-note-on-tiling-window-managers-and-terminal-multiplexers)
 
 ---
 
@@ -926,7 +927,7 @@ Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources
 
 ---
 
-### A note about secure deletion
+### A Note about Secure Deletion
 
 When security is at stake, securely deleting files is one of those things that always comes to the forefront, and for very good reasons: deleting a file is not as simple or clear as it might seem at first sight. You don't simply delete a file, at least not with standard commands or applications, such as **rm**(1).
 
@@ -946,3 +947,25 @@ Now, why don't we provide a built-in mechanism to securely delete files?
 
 <sup>1</sup> https://www.howtogeek.com/425232/how-to-securely-delete-files-on-linux/ \
 <sup>2</sup> Consult the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#secure-deletion) for more information
+
+---
+
+### A Note on Tiling Window Managers and Terminal Multiplexers
+
+Since version 1.6, CliFM will attempt to keep the contents of the screen, mostly the files list, in sync with the terminal window's size. This feature is specially relevant for tiling window managers and terminal multiplexers, where opening applications and/or files usually implies creating new windows and resizing existing ones.
+
+The procedure is quite simply, but twofold (depending on whether the application/file was opened in foreground or in the background):
+
+#### a. Foreground applications:
+
+The application is be opened as usual. CliFM's screen remains untouched while the process is running (in a separate window). Once it finishes, the screen (provided it has been resized by the window manager) is automatically updated and put in sync with the new terminal window size.
+
+#### b. Background applications:
+
+Just like in the case above, the application is opened in a new window and CliFM's screen remains untouched. Normally, the focus will be on the new window. Change the focus to CliFM's window and just press <kbd>Enter</kbd> to update the screen.
+
+The same thing applies when you close the window of the application running in the background: the window manager will automatically switch the focus to CliFM's window, and you only need to press <kbd>Enter</kbd> to udate the screen contents.
+
+If creating new windows (usually by pressing <kbd>MOD-Enter</kbd>), the procedure is the same: go back to CliFM's window and press <kbd>Enter</kbd> to update the screen.
+
+Briefly put, **when running applications in the foreground everything should be automatic. If running in the background, by contrast, just press <kbd>Enter</kbd>**.
