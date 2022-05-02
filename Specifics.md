@@ -952,7 +952,7 @@ Now, why don't we provide a built-in mechanism to securely delete files?
 
 ### A Note on Tiling Window Managers and Terminal Multiplexers
 
-Since version 1.6, CliFM will attempt to keep the contents of the screen, mostly the files list, in sync with the terminal window's size. This feature is specially relevant for tiling window managers and terminal multiplexers, where opening applications and/or files usually implies creating new windows and resizing existing ones.
+Since version 1.6, CliFM implements a feature called `refresh-on-resize`: it will attempt to keep the contents of the screen, mostly the files list, in sync with the terminal window's size. This feature is specially relevant for tiling window managers and terminal multiplexers, where opening applications and/or files usually implies creating new windows and resizing existing ones.
 
 The procedure is quite simply, but twofold (depending on whether the application/file was opened in foreground or in the background):
 
@@ -969,3 +969,5 @@ The same thing applies when you close the window of the application running in t
 If creating new windows (usually by pressing <kbd>MOD-Enter</kbd>), the procedure is the same: go back to CliFM's window and press <kbd>Enter</kbd> to update the screen.
 
 Briefly put, **when running applications in the foreground everything should be automatic. If running in the background, by contrast, just press <kbd>Enter</kbd>**.
+
+The `refresh-on-resize` feature can be disabled via the `--no-refresh-on-resize` command line switch.
