@@ -141,6 +141,8 @@ The following codes are used for different elements of [CliFM's interface](https
 
 <sup>1</sup> The default color is used when no specific color needs to be used, that is, as the base color of the interface. For example, after printing a file name, the color will be set back to `df`. As a rule of thumb and for consistency reasons, this color should be set to the foreground color of the console/terminal emulator, that is to say, `00`, which is the default.
 
+### Color specification
+
 Color codes are just traditional [ANSI color codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#color-codes) less the escape character and the final `m`. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file:
 ```sh
 di=01;34
@@ -158,15 +160,17 @@ Color codes can be used for file extensions as well using this format: `*.ext=co
 *.c=01;32
 ```
 
-Though by default _CliFM_ uses only 8 colors, you can use 256 and [RGB colors](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) as well. For example:
+### Supported colors
+
+Though by default _CliFM_ uses only 8 colors, you can use 256 and true colors as well (both the [RGB](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) and the [HEX](https://en.wikipedia.org/wiki/Web_colors) format are supported). For example:
 
 ```sh
 fi=04;38;2;245;76;00;48;2;00;00;255
 ```
 
-will print regular files underlined and using a bold orange RGB color on a blue background.
+will print regular files underlined and using a bold orange foreground color on a blue background.
 
-**NOTE**: Bear in mind that a color scheme (or theme) does not need to specify colors for each code, but only those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directories color to, say, red, and ELN's to bold magenta, you can create a color scheme file (named for example `red.cfm`) under the `colors` directory with the following content:
+**NOTE**: Bear in mind that a color scheme (or theme) does not need to specify colors for each code, but only for those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directories color to, say, red, and ELN's to bold magenta, you can create a color scheme file (named for example `red.cfm`) under the `colors` directory with the following content:
 
 ```
 FiletypeColors="di=01;31;ed=02;31"
@@ -174,6 +178,34 @@ InterfaceColors="el=01;35"
 ```
 
 Only `di`, `ed`, and `el` are defined. Undefined codes will be set to the default values. The same goes for the prompt (both regular and warning prompt), and FZF options.
+
+#### Hex color codes
+
+Six digits hexadecimal color codes are also supported using this format: `#RRGGBB[-[1-9]]`, where 1-9 is a display attribute (only one is allowed):
+
+| Number | Name |
+| --- | --- |
+| `1` | Bold or increased intensity |
+| `2` | Faint, decreased intensity or dim |
+| `3` | Italic (Not widely supported) |
+| `4` | Underline |
+| `5` | Slow blink |
+| `6` | Rapid blink |
+| `7` | Reverse video or invert |
+| `8` | Conceal or hide (Not widely supported) |
+| `9` | Crossed-out, or strike |
+
+For example, to get underlined red ELN's:
+
+```
+el=#ff0000-1
+```
+
+or, if you prefer directories to be printed in Royal Blue:
+
+```
+di=#4169e1
+```
 
 ### Color variables
 
