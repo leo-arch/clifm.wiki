@@ -800,15 +800,22 @@ pf del my_profile
 ## Light mode
 
 In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**<sup>1</sup> was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, _CliFM_ in light mode list files **40% faster**.<sup>2</sup>
-\
-\
-**Note**: When running in light mode, however, only basic file classification is performed, namely, that provided by the `d_type` field of a `dirent` struct (see [readdir(3)](https://linux.die.net/man/3/readdir)), so that we cannot know in advance if a file is readable by the current user, if it is executable, if it has capabilities, if it is SUID, SGID, if a symlink is broken, and so on. The file extension check is ignored as well, so that the color per extension feature is disabled.
-
-**Note 2**: Bear in mind, however, that in case of `d_type` returning a value of `DT_UNKNOWN`, _CliFM_ will fall back to **stat**(3) to get basic file classification: we might be facing a file system not returning the `d_type` value (in which case `DT_UNKNOWN` is returned for all file types), for example, loop devices.
 
 <sup>1</sup> Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file, the [`lm` command](https://github.com/leo-arch/clifm/wiki/Introduction#lm-on-off) or pressing <kbd>Alt-y</kbd>.
 
 <sup>2</sup> For more performance information consult the [statistics section](https://github.com/leo-arch/clifm/wiki/Performance).
+
+### What is lost when running in light mode?
+
+Since we cannot rely on the information provided by **fstatat(3)**: 
+
+* Only basic file classification is performed, namely, that provided by the `d_type` field of a `dirent` struct (see [readdir(3)](https://linux.die.net/man/3/readdir)), so that we cannot know in advance if a file is readable by the current user, if it is executable, if it has capabilities, if it is SUID, SGID, if a symlink is broken, and so on.
+
+* The marker for selected files (`*`) is disabled: we use files inode and device number to identify selected files, but this information, again, is provided by **fstatat(3)**.
+
+* The file extension check is ignored as well for performance reasons, so that the color per extension feature is disabled.
+
+**Note**: Bear in mind, however, that in case of `d_type` returning a value of `DT_UNKNOWN`, _CliFM_ will fall back to **stat**(3) to get basic file classification: we might be facing a file system not returning the `d_type` value (in which case `DT_UNKNOWN` is returned for all file types), for example, loop devices.
 
 ---
 
