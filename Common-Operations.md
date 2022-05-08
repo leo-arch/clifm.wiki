@@ -172,7 +172,7 @@ Only two commands are involved: [t (standing for `trash`)](https://github.com/le
 | Permanently remove some trashed files<sup>2</sup> | `t del` | 
 | Restore (undelete) all trashed files | <kbd>Ctrl-Alt-u</kbd> |
 | Restore (undelete) some trashed files<sup>3</sup> | `u`
-| Empty the trash can | `t clear` |
+| Empty the trash can | `t clear` or `t empty` |
 
 **<sup>1<sup>** Trashed files are stored in `${XDG_DATA_HOME:-$HOME/.local/share}/Trash` \
 **<sup>2<sup>** The user will be presented with a screen to chose files to be removed from the trash can. TAB completion is also available: `t del` <kbd>TAB</kbd> \
@@ -593,6 +593,7 @@ Two important tips before starting:
 | `r sel mydir 27` | [Remove files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Remove all selected files, plus the directory named `mydir` and the file whose ELN is `27`. To remove files in bulk via a text editor use the [`rr` command](https://github.com/leo-arch/clifm/wiki/Introduction#rr-dir-editor). |
 | `t 12-18` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Send the files whose ELN's are `12` through `18` to the trash can |
 | `t del` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Select trashed files and remove them permanently |
+| `t empty` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Empty the trash can |
 | `u` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Undelete trashed files (restore them to their original location)
 | `bm` / <kbd>Alt-b</kbd> | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Open the bookmarks screen. Here you can select the desired bookmark by just entering the corresponding ELN or shortcut.<sup>2</sup> You can also specify the desired bookmark in the command line as follows: `bm NAME`, where `NAME` is a bookmark name |
 | `bm a mydir` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Bookmark the directory named `mydir/`. Regular files can also be bookmarked. To delete a bookmark run `bm d` and the press <kbd>TAB</kbd> to select the bookmark name to be deleted<sup>2</sup> |
