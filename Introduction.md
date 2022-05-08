@@ -576,7 +576,7 @@ Just like most shells out there, _CliFM_ keeps a record, not only of [visited di
 * [splash](#splash)
 * [st, sort](#st-sort-method-rev)
 * [stats](#stats)
-* [t, tr, trash](#t-tr-trash-elnfile--n-ls-list-clear-del-files)
+* [t, tr, trash](#t-tr-trash-elnfile--n-ls-list-clear-empty-del-files)
 * [tag](#tag)
 * [te](#te-files)
 * [tips](#tips)
@@ -1397,9 +1397,9 @@ Print statistics (such as amount of directories, executable files, SUID, SGID, o
 
 ---
 
-#### **t, tr, trash** _[ELN/FILE ... n] [ls, list] [clear] [del [FILE(s)]]_
+#### **t, tr, trash** _[ELN/FILE ... n] [ls, list] [clear, empty] [del [FILE(s)]]_
 
-With no argument (or by passing the `ls` option), it prints a list of currently trashed files. The `clear` option removes all files from the trash can, while the `del` option lists trashed files allowing you to remove one or more of them (TAB completion is avaiable for the `del` parameters to list currently trashed files). To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/#u-undel-untrash--a-all-files).
+With no argument (or by passing the `ls` option), it prints a list of currently trashed files. The `clear` or `empty` option removes all files from the trash can, while the `del` option lists trashed files allowing you to remove one or more of them (TAB completion is avaiable for the `del` parameters to list currently trashed files). To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/#u-undel-untrash--a-all-files).
 
 The trash directory is `$XDG_DATA_HOME/Trash`, usually `~/.local/share/Trash`. Since this trash system follows the Freedesktop specification, it is able to handle files trashed by different Trash implementations.
 
