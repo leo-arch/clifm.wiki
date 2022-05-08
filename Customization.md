@@ -524,6 +524,8 @@ open-config:\e[24~ (Symbol)
 
 GNU emacs escape sequences are also allowed (ex: `\M-a`, <kbd>Alt-a</kbd> in most keyboards, or `\C-r` for <kbd>Ctrl-r</kbd>). Some codes, especially those involving keys like <kbd>Ctrl</kbd> or the <kbd>arrow keys</kbd>, vary depending on the terminal emulator and the system settings. These keybindings should be set up thus on a per terminal basis. You can also consult the terminfo database via the `infocmp` command. See [**terminfo**(5)](https://www.man7.org/linux/man-pages/man5/terminfo.5.html) and [**infocmp**(1)](https://linux.die.net/man/1/infocmp).
 
+**NOTE**: You can also try [this program](https://gist.github.com/osa1/86015faeb92f840f9328080dd9276bd9), but it only provides hex codes for the corresponding key presses.
+
 ### Readline keybindings
 
 Keybindings provided by `readline` (e.g. <kbd>Ctrl-a</kbd>, to move the cursor to the beginning of the line, or <kbd>Ctrl-e</kbd>, to move it to the end) are controlled via a custom configuration file to prevent conflicts with CliFM's own keybindings. This file, `readline.cfm`, is located in the main configuration directory (usually, `~/.config/clifm`) and can be customized using the same rules used by readline's `inputrc` file. See http://tiswww.case.edu/php/chet/readline/readline.html#SEC9. 
@@ -542,7 +544,7 @@ CliFM provides four customizable keybindings for custom plugins. The procedure f
 plugin1=myplugin.sh
 ```
 
-**3)** Set a keybinding for `pluginx` using the `kb edit` command. For example: `plugin1:\M-7`
+**3)** Set a keybinding for `pluginx` using the `kb edit` command. For example: `plugin1:\M-7`, that is to say, `Alt-7`.
 
 In case of issues, consult the [keybindings issues section](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings-issues). 
 
