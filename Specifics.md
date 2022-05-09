@@ -433,7 +433,9 @@ _CliFM_ provides two TAB completion modes: `standard` and `fzf`.
 
 ![fzftabcomp](https://i.postimg.cc/hv9yQkT6/fzf-tabcomp.png)
 
-To enable the `fzf` mode, which depends on [FZF](https://github.com/junegunn/fzf) (version 0.18.0 or later), start _CliFM_ with the `--fzftab` command line option, set `TabCompletionMode` to `fzf` in the color scheme file or set **CLIFM_USE_FZF** environment variable to either `1` or `true`. Example: `export CLIFM_USE_FZF=true`.
+By default, _CliFM_ uses the `fzf` mode if the `fzf` binary is found in **PATH**.<sup>1</sup> Otherwise, the standard mode (readline) is used. To force the use of the standard completion mode, run _CliFM_ with `--std-tab-comp` or set `TabCompletionMode` to `standard` in the configuration file.
+
+<sup>1</sup> You can get `fzf` from the [git repository](https://github.com/junegunn/fzf) or install it via your distribution's package manager.
 
 If using  the `fzf` mode, the completions interface could be customized using the `FzfTabOptions` option in the color scheme file.<sup>1</sup> `--height`, `--margin`, `+i`/`-i`, `--query`, `--read0`, and `--ansi` will be appended to set up some details of the completions interface. Set this value to `none` to pass no option, to the empty string (`""`) to load the default values,<sup>2</sup> or to any other custom value. Unless set to `none`, any option specified here will override **FZF_DEFAULT_OPTS**.
 
