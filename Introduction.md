@@ -343,7 +343,6 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--enable-logs` | Enable program logs. See the [log](https://github.com/leo-arch/clifm/wiki/Introduction#log-clear-on-off-status) command for more information |
 | | `--expand-bookmarks` | Expand [bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) names into the corresponding bookmark paths. TAB completion and auto-suggestions for bookmark names are also available |
 | | `--full-dir-size` | If running in long view mode, print the size of directories _and their contents_ |
-| | `--fzftab` | Enable [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
 | | `--icons-use-file-color` | Icons color follow the corresponding file color |
 | | `--list-and-quit` | List files and quit. Example: `clifm --list-and-quit /media` |
@@ -383,6 +382,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
 | | `--si` | Calculate sizes in powers of 1000 instead of 1024, as defnied in the International System of Units (SI) | 
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
+| | `--std-tab-comp` | Use the standard mode (readline) for TAB completion.
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
 
 <sup>1</sup> When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
