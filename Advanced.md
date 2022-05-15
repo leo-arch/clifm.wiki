@@ -283,7 +283,7 @@ That's it.
 
 For the time being there is no option to customize icons. However, if you feel adventurous, you can edit the source code and [recompile the program](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation). Icons are defined in the [icons.h](https://github.com/leo-arch/clifm/blob/master/src/icons.h) header file in the form of constants taken from [icons-in-terminal.h](https://github.com/leo-arch/clifm/blob/master/src/icons-in-terminal.h) (provided by the [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) project), [icons-nerdfont.h](https://github.com/leo-arch/clifm/blob/master/src/icons-nerdfont.h), and [icons-emoji.h](https://github.com/leo-arch/clifm/blob/master/src/icons-emoji.h).
 
-Changing icons is as simple as replacing the Unicode value (ex: `\u1234`) for each icon you want to change. For example, the `icons.h` file specifies that (when using `icons-in-terminal` icons) the icon for files ending with `.pdf` is `ICON_PDF`, whose value is set to `FA_FILE_PDF_O`, a macro with value `\ue27a` defined in the file `icons-in-terminal.h`. So, to change the icon for file names ending with `.pdf` you only need to edit the value of `ICON_PDF` in `icons.h`. You can choose one of the following procedures:
+Changing icons is as simple as replacing the appropriate value for each icon you want to change (codepoints for `nerdonts` and `icons-in-terminal`, for example, `\u1234`, or the actual emoji if using rather `emoji-icons`). For example, the `icons.h` file specifies that (when using `icons-in-terminal` icons) the icon for files ending with `.pdf` is `ICON_PDF`, whose value is set to `FA_FILE_PDF_O`, defined as `\ue27a` in `icons-in-terminal.h`. So, to change the icon for file names ending with `.pdf` you only need to edit the value of `ICON_PDF` in `icons.h`. You can choose one of the following procedures:
 
 1) change the value of `ICON_PDF` to the Unicode code point you want, say `\u1234`:
 ```c
@@ -302,7 +302,11 @@ As you can see, the icons color could be easily customized in this same file, us
 {"pdf", "\u1234", "\x1b[1;34m"},
 ```
 
-**NOTE**: `emoji-icons` use their own color, so that there is no need to specify any color manually.
+**NOTE**: `emoji-icons` use their own color, so that there is no need to manually specify any color. \
+**NOTE 2**: The icons check precedence is performed from greater to lesser specificity:
+1. Filename or filename.extension (try to match exact file names)
+2. Extension
+3. File type
 
 ### Issues with icons
 
