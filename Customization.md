@@ -438,9 +438,17 @@ To disable this feature use the `--no-warning-prompt` command line option or set
 
 ### The dividing line
 
-The line dividing the current list of files and the prompt (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). It can be customized via the `DividingLine` option in the current color scheme file to fit your prompt design and/or color scheme.
+This is the line dividing the current list of files and the prompt (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). It can be customized via the `DividingLine` option in the current color scheme file to fit your prompt design and/or color scheme.
 
-`DividingLine` accepts one or more ASCII or Unicode characters (in both cases you only need to type/paste here the chosen character(s)). If only one character is specified (by default, "-"), it will be repeatedly printed to fulfill the current line up to the edge of the screen or terminal window. If you don't want to cover the whole line, just specify three or more characters, in which case only these characters (and no more) will be used as dividing line. For example: "------->". To use an empty line, set `DividingLine` to `"0"` (as a character, not as a number). Finally, if this value is not set, a special line drawn with box-drawing characters will be used (bow-drawing characters are not supported by all terminal emulators).
+`DividingLine` accepts one or more ASCII or Unicode characters (in both cases you only need to type/paste here the chosen character(s)).
+
+If only one character is specified (by default, "-"), it will be repeatedly printed to fulfill the current line up to the edge of the screen or terminal window.
+
+If you don't want to cover the whole line, just specify three or more characters, in which case only these characters (and no more) will be used as dividing line. For example: "------->", or "💀💀💀💀".
+
+To use an empty line, set `DividingLine` to `"0"` (as a character, not as a number).
+
+Finally, if this value is not set (or set to an empty string), a special line drawn with box-drawing characters will be used (bow-drawing characters are not supported by all terminal emulators).
 
 The color of this line is set via the `dl` color code in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.cfm). Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
