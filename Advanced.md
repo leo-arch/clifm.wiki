@@ -302,11 +302,13 @@ As you can see, the icons color could be easily customized in this same file, us
 {"pdf", "\u1234", "\x1b[1;34m"},
 ```
 
-**NOTE**: `emoji-icons` use their own color, so that there is no need to manually specify any color. \
-**NOTE 2**: The icons check precedence is performed from greater to lesser specificity:
+**Note**: `emoji-icons` use their own color, so that there is no need to manually specify any color. \
+**Note 2**: The icons check precedence is performed from greater to lesser specificity:
 1. Filename or filename.extension (try to match exact file names)
 2. Extension
 3. File type
+
+Bear in mind that, if running in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode), on the file type check (3) is performed.
 
 ### Issues with icons
 
