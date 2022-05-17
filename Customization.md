@@ -238,7 +238,7 @@ The OpenBSD console, for example, sets `TERM` to `vt220` by default, which, acco
 
 To see a colored list of the currently used file color codes run `cc` or `colors` in _CliFM_.
 
-By default, _CliFM_ ships only two color schemes (`default` and `light`), but more are provided by [clifm-colors](https://github.com/leo-arch/clifm-colors) (for Archlinux users, the package is available on the [AUR](https://aur.archlinux.org/packages/clifm-colors-git)).
+By default, _CliFM_ ships several themes. Some extra themes however are provided by [clifm-colors](https://github.com/leo-arch/clifm-colors) (for Archlinux users, the package is available on the [AUR](https://aur.archlinux.org/packages/clifm-colors-git)).
 
 Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/share/clifm/colors`). To create your own modified and custom versions copy them to `$XDG_CONFIG_HOME/clifm/colors` and edit them to your liking (or create new ones if you like, in which case you can submit your cool theme to the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository).
 
