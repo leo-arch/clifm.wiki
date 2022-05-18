@@ -367,12 +367,10 @@ A few examples:
 | `Green beret` | ![green-beret](https://i.postimg.cc/MKf3hrTh/green-beret.png) |
 | `Cold winter` | ![cold-winter](https://i.postimg.cc/SRJ1QgGY/cold-winter.png) |
 
-The code for each of these prompts can be found in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm). To try some of them: 
+The code for each of these prompts can be found in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm). To try them you can use the [prompt command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload).
 
-a) Install a patched [Nerdfont](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk). \
-b) Copy the corresponding prompt line to your color scheme file (`cs edit`).
-
-**Note**: Make sure to set `PromptStyle` in the configuration file to `custom`. In this way, prompt notifications (see below) won't be displayed: the corresponding information will be rather written to [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) to let the prompt line handle them itself (for example, via command substitution and shell commands and/or scripts).
+**Note**: Some of these prompts require a patched [Nerdfont](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk). \
+**Note 2**: Make sure to set `PromptStyle` in the configuration file to `custom`. In this way, prompt notifications (see below) won't be displayed: the corresponding information will be rather written to [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) to let the prompt line handle them itself (for example, via command substitution and shell commands and/or scripts).
 
 ### A simple use case for the files statistics escape codes
 
