@@ -465,6 +465,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-prof-profile-ls-list-set-add-del-profile) |
 | `pg` | `pager` | _[on, off, status]_ | Toggle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager, on/off | `pg on` | [Here](#pg-pager-on-off-status) |
 | | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin-filedir) |
+| | `prompt` | _[NAME, list, edit, reload]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt-name-list-edit-reload) |
 | `q`, `Q`, | `quit`, `exit` | | Gracefully quit _CliFM_. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
 | `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` | `rf` - <kbd>Ctrl-r</kbd> | [Here](#rf-refresh) |
 | `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file | `rl` | [Here](#rl-reload) |
@@ -567,6 +568,7 @@ Just like most shells out there, _CliFM_ keeps a record, not only of [visited di
 * [pf, prof, profile](#pf-prof-profile-ls-list-set-add-del-profile) 
 * [pg, pager](#pg-pager-on-off-status)
 * [pin](#pin-filedir)
+* [prompt](#prompt-name-list-edit-reload)
 * [q, quit, exit, Q](#q-quit-exit-q)
 * [rf](#rf-refresh)
 * [rl](#rl-reload)
@@ -1317,6 +1319,14 @@ With no arguments, the `pin` command prints the current pinned file, if any. If 
 An easy alternative to create as many pins or shortcuts as you want, and how you want, is to use the [alias function](https://github.com/leo-arch/clifm/wiki/Customization#aliases). [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) could also be used to achieve a very similar result.
 
 At program exit, the pinned file is written to a file in the configuration directory (as `.pin`) to be loaded in the next session.
+
+---
+
+#### **prompt** _[NAME, list, edit, reload]_
+
+The `prompt` command is an easy means of temporarily changing the current prompt. Enter `prompt` or `prompt list` to list available prompts (taken from the prompts file: `$HOME/.config/clifm/prompts.cfm`)
+
+To try a new prompt just issue this command: `prompt cool_prompt`. The current prompt will be changed to `cool_prompt`. Use the `edit` parameter to edit prompts to your liking. Once done, you can permanently set your cool prompt in the color schemes file (via the `cs edit` command): here just set `Prompt` to whatever you like, either prompt codes or prompt names (as defined in the prompts file, e.g. `Prompt="cool_prompt"`).
 
 ---
 
