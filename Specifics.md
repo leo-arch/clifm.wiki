@@ -466,6 +466,7 @@ TAB completion is available for the following commands/cases:
 | File tags | Via the [`tag` command and the `t:TAG` construct](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) | Yes<sup>1</sup> (only for the `t:TAG` construct and for tagged files when using the untag `tu` command) |
 | Color schemes | Via the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name) | No |
 | Profiles | Via the [`pf` command](https://github.com/leo-arch/clifm/wiki/Introduction#pf-prof-profile-ls-list-set-add-del-profile) | No |
+| Prompts | Via the [`prompt` command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload) | No |
 | Sort method | Via the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) | No |
 | Open-with | Via the [`ow` command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application) | No |
 | Directory history | Via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | No |
