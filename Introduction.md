@@ -1324,9 +1324,13 @@ At program exit, the pinned file is written to a file in the configuration direc
 
 #### **prompt** _[NAME, list, edit, reload]_
 
-The `prompt` command is an easy means of temporarily changing the current prompt. Enter `prompt` or `prompt list` to list available prompts (taken from the prompts file: `$HOME/.config/clifm/prompts.cfm`)
+The `prompt` command is an easy means of temporarily changing the current prompt. Enter `prompt` or `prompt list` to list available prompts (taken from the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm): `$HOME/.config/clifm/prompts.cfm`).
 
-To try a new prompt just issue this command: `prompt cool_prompt`. The current prompt will be changed to `cool_prompt`. Use the `edit` parameter to edit prompts to your liking. Once done, you can permanently set your cool prompt in the color schemes file (via the `cs edit` command): here just set `Prompt` to whatever you like, either prompt codes or prompt names (as defined in the prompts file, e.g. `Prompt="cool_prompt"`).
+To try a new prompt just issue this command: `prompt cool_prompt`. The current prompt will be changed to `cool_prompt`.
+
+Use the `edit` parameter to edit prompts to your liking. The current prompt will be automatically updated to reflect the changes.
+
+You can permanently set your cool prompt in the color schemes file (via the `cs edit` command): just set the `Prompt` line to whatever you like, either prompt codes or prompt names (as defined in the prompts file). For example, `Prompt="\x1b[0m\$ > "` or `Prompt="cool_prompt"`.
 
 ---
 
