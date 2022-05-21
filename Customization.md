@@ -108,7 +108,8 @@ The following codes are used for different elements of [CliFM's interface](https
 | `dp` | SUID, SGID, sticky bit |
 | `dr` | Read permission bit |
 | `dw` | Write permission bit |
-| `dx` | Executable permission bit |
+| `dxd` | Executable permission bit (directories) |
+| `dxr` | Executable permission bit (regular files) |
 | `dz` | Directories size |
 
 **Prompt elements**
