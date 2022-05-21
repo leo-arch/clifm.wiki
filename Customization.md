@@ -266,7 +266,7 @@ CliFM's regular prompt is built from the `Prompt` line in the color scheme file<
 | `\H` | The full hostname |
 | `\h` | The hostname, up to the first dot (.) |
 | `\s` | The name of the shell (everything after the last slash) currently used by _CliFM_
-| `\S` | Current workspace number |
+| `\S` | Current workspace number (colored according to `wsN` codes (in `InterfaceColors`) in the color scheme file) |
 | `\l` | Print an `L` if running in light mode |
 | `\P` | The current profile name |
 | `\n` | A newline character |
@@ -280,7 +280,7 @@ CliFM's regular prompt is built from the `Prompt` line in the color scheme file<
 | `\w` | The full current working directory, with $HOME abbreviated with a tilde |
 | `\W` | The basename of $PWD, with $HOME abbreviated with a tilde |
 | `\p` | A mix of the two above, it abbreviates the current working directory only if longer than `PathMax` (a value defined in the configuration file). |
-| `\z` | Exit code of the last executed command (printed in green in case of success and in bold red in case of error) |
+| `\z` | Exit code of the last executed command (colored according to `xs` (success) and `xf` (failure) codes in the `InterfaceColors` section in the color scheme file) |
 | `\$` | `#`, if the effective user ID is 0 (root), and `$` otherwise |
 | `\nnn` | The character whose ASCII code is the octal value `nnn` |
 | `\\` | A literal backslash |
@@ -310,6 +310,20 @@ The following files statistics escape sequences are available as well:
 | `\*` | Amount of files with the **sticky bit** set in the current directory |
 | `\?` | Amount of files of **unknown file type** in the current directory |
 | `\!` | Amount of **unstatable** files in the current directory |
+
+Escape codes for prompt notifications (mostly used for custom prompts which need to handle notifications themselves, in which case
+`PromptStyle` should be set to `custom` in the color scheme file to prevent automatic insertion of notifications at the left of the prompt):
+
+| Escape code | Description |
+| --- | --- |
+| `\*` | An `*` + amount of selected files |
+| `\%` | An `T` + amount of trashed files |
+| `\#` | `R` if root user |
+| `\)` | An `W` + amount of warning messages |
+| `\(` | An `E` + amount of error messages |
+| `\=` | An `N` + amount of notice messages |
+
+**Note**: Except for `\#`, nothing is printed if the number is zero (i.e. no selected, no trashed files, and so on).
 
 <sup>1</sup> The prompt line, just as the warning prompt string and FZF options, might be defined in the configuration file as well to keep backwards compatibility. However, this will be removed in a future release.
 
