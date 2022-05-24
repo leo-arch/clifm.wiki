@@ -494,6 +494,8 @@ By default, path completion via the <kbd>TAB</kbd> key is performed ignoring cas
 
 _CliFM_ can perform fuzzy completion (just as suggestions) for file names and paths. For example `dwn`<kbd>TAB</kbd> will be completed as `Downloads` and suggested as `dwn > Downloads`. To enable this feature use the `--fuzzy-match` command line switch.
 
+Note that, even if fuzzy matching is enabled, regular matching is preformed anyways before attempting to fuzzy match the current query string. For example, `down` will return `Downloads` (regular matching) instead of `Docs-without-notes` (fuzzy matching).
+
 ---
 
 ### The _sel_ keyword
