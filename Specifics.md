@@ -484,6 +484,8 @@ _CliFM_ uses a Bash-style quoting system, so that this file name: `this is a tes
 
 By default, path completion via the <kbd>TAB</kbd> key is performed ignoring case. To change this behavior, set `CaseSensPathComp` to `true` in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or run _CliFM_ using the `--case-sens-path-comp` command line option.
 
+_CliFM_ can perform fuzzy completion (just as suggestions) for file names and paths. For example `dwn`<kbd>TAB</kbd> will be completed as `Downloads` and suggested as `dwn > Downloads`. To enable this feature use the `--fuzzy-match` command line switch.
+
 ### The _sel_ keyword
 
 _CliFM_ will automatically expand the `sel` keyword: `sel` indeed amounts to `file1 file2 file3 ...`. In this way, you can use the `sel` keyword with any command.
