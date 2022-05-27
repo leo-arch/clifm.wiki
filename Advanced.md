@@ -593,7 +593,7 @@ Each file name to be renamed will copied into a text file and opened via the def
 
 By invoking some external tools, CliFM provides archiving and compression support. This is the list of dependencies:
 
-| Dependecies | Functions |
+| Dependencies | Functions |
 | --- | --- |
 | `zstd` | Everything related to Zstandard |
 | `mkisofs` (provided by cdrtools) | Create an ISO 9660 file |
