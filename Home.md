@@ -31,6 +31,7 @@
     - [Selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection)
     - [Search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching)
     - [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks)
+    - [Archives](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
     - [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)
 
 - [_CliFM_ specifics](https://github.com/leo-arch/clifm/wiki/Specifics)
