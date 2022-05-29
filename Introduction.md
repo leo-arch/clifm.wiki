@@ -307,8 +307,8 @@ If not specified, the first workspace will be used. To start in a different work
 | `-c` | `--config-file=FILE` | Specify an alternative [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
 | `-D` | `--config-dir=DIR` | Use `DIR` as an alternative configuration directory. If configuration files do not exist already, they will be  created anew here |
 | `-e` | `--no-eln` | Do not print [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) at the left of each file name |
-| `-f` | `--no-folders-first` | Do not list folders first |
-| `-F` | `--folders-first` | List folders first (default) |
+| `-f` | `--no-dirs-first` | Do not list directories first |
+| `-F` | `--dirs-first` | List directories first (default) |
 | `-g` | `--pager` | Enable [Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status), the files list pager |
 | `-G` | `--no-pager` | Disable the [pager](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status) (default) |
 | `-h` | `--help` | Print a help summary and exit. For the complete help consult the manpage |
@@ -439,7 +439,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `ext` | | _[on, off, status]_ | Toggle external commands on/off | `ext off` | [Here](#ext-on-off-status) |
 | `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | `f` - <kbd>Shift-Right</kbd> or <kbd>Alt-k</kbd> | [Here](#f-forth-h-hist-clear-eln) |
 | `fc` | `filescounter` | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt-g</kbd> | [Here](#fc-filescounter-on-off-status) |
-| `ff` |  `folders-first` | _[on, off, status]_ | Toggle list folders first on/off | `ff on` - <kbd>Alt-g</kbd> | [Here](#ff-folders-first-on-off-status) |
+| `ff` |  `dirs-first` | _[on, off, status]_ | Toggle list directories first on/off | `ff on` - <kbd>Alt-g</kbd> | [Here](#ff-dirs-first-on-off-status) |
 | `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman | `fs` | [Here](#fs) |
 | `ft` | `filter` | _[unset] [REGEX]_ | Unset or set files filter to _REGEX_ | `ft .*\.` (list only hidden files) or `ft !.*\.` (list only NON hidden files) | [Here](#ft-filter-unset-regex) |
 | `fz` | | _[on, off]_ | Toggle full directory size on/off (only for long view mode) | `fz on` | [Here](#fz-on-off) |
@@ -542,7 +542,7 @@ Just like most shells out there, _CliFM_ keeps a record, not only of [visited di
 * [ext](#ext-on-off-status)
 * [f, forth](#f-forth-h-hist-clear-eln)
 * [fc, filescounter](#fc-filescounter-on-off-status)
-* [ff, folfder-first](#ff-folders-first-on-off-status)
+* [ff, dirs-first](#ff-dirs-first-on-off-status)
 * [fs](#fs)
 * [ft, filter](#ft-filter-unset-regex)
 * [fz](#fz-on-off)
@@ -959,9 +959,9 @@ By default, _CliFM_ prints the amount of files contained by listed directories n
 
 ---
 
-#### **ff, folders-first** _[on, off, status]_
+#### **ff, dirs-first** _[on, off, status]_
 
-Toggle list folders first on/off.
+Toggle list directories first on/off.
 
 ---
 
@@ -1521,7 +1521,7 @@ This function is only available for graphical environments.
 | <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> | Accept the entire suggestion | |
 | <kbd>Alt-Right</kbd>, <kbd>Alt-f</kbd> | Accept the first suggested word only | |
 | <kbd>Alt-n</kbd> | Create new file or directory | `create-file` |
-| <kbd>Alt-g</kbd> | Toggle list-folders-first on/off | `folders-first` |
+| <kbd>Alt-g</kbd> | Toggle list-directories-first on/off | `dirs-first` |
 | <kbd>Alt-,</kbd> | Toggle list only directories on/off | `only-dirs` |
 | <kbd>Alt-l</kbd> | Toggle long view mode on/off | `toggle-long` |
 | <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> | Toggle hidden files on/off | `toggle-hidden` |
