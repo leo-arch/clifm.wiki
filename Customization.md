@@ -490,7 +490,7 @@ Almost every aspect of the list of files can be customized to make this list loo
 | Columns | _enabled_ | `--no-columns` | | `cl`, `columns` | |
 | [Colors](#colors) | _enabled_ | `--no-colors` | `ColorScheme` | `cs`, `colorscheme` | |
 | Count files in directories | _enabled_ | `--no-files-counter` | `FilesCounter` | `fc` | |
-| Directories first | _true_ | `-f`, `--no-folders-first`, and `-F`, `--folders-first` | `ListFoldersFirst` | `ff`, `folders-first` | <kbd>Alt-g</kbd> |
+| Directories first | _true_ | `-f`, `--no-dirs-first`, and `-F`, `--dirs-first` | `ListDirsFirst` | `ff`, `dirs-first` | <kbd>Alt-g</kbd> |
 | [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) | _disabled_ | `--icons` | `Icons` | `icons` | |
 | Sorting method | _name_ | `-z`, `--sort` | `Sort`, `SortReverse` | `st`, `sort` | <kbd>Alt-z</kbd>, <kbd>Alt-x</kbd> |
 | Case (in)sensitive list | _Insensitive_ | `-i`, `--no-case-sensitive`, and `-I`, `--case-sensitive` | `CaseSensitiveList` | |
@@ -634,7 +634,7 @@ echo "This is a profile command"
 Open the main configuration file (`edit` or <kbd>F10</kbd>) and add your command to the preceded by the `promptcmd` keyword. For example:
 
 ```sh
-promptcmd if [ "$PWD" == "/home/user/Downloads" ]; then printf "Welcome to my Downloads folder"; fi
+promptcmd if [ "$PWD" == "/home/user/Downloads" ]; then printf "Welcome to my Downloads directory"; fi
 ```
 
 A nice example of the usage of prompt commands is provided by the [git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration) procedure.

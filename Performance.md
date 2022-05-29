@@ -130,7 +130,7 @@ Note: We have benchmarked two modern ls replacements as well (lsd and exa), and 
 
 #### b) **time(1)**
 
-**`/usr/bin/clifm --list-and-quit --no-eln --no-files-counter --no-folders-first --no-classify --no-colors`:**
+**`/usr/bin/clifm --list-and-quit --no-eln --no-files-counter --no-dirs-first --no-classify --no-colors`:**
 ```sh
 0.33user 0.55system 0:01.13elapsed 78%CPU (0avgtext+0avgdata 42576maxresident)k
 0inputs+16outputs (0major+16782minor)pagefaults 0swaps
@@ -142,7 +142,7 @@ Note: We have benchmarked two modern ls replacements as well (lsd and exa), and 
 0inputs+0outputs (0major+6055minor)pagefaults 0swaps
 ```
 
-**`/usr/bin/clifm --list-and-quit --no-eln --no-files-counter --no-folders-first --no-classify --no-colors --light-mode`:**
+**`/usr/bin/clifm --list-and-quit --no-eln --no-files-counter --no-dirs-first --no-classify --no-colors --light-mode`:**
 ```sh
 0.18user 0.18system 0:00.63elapsed 59%CPU (0avgtext+0avgdata 44496maxresident)k
 0inputs+16outputs (0major+17263minor)pagefaults 0swaps
@@ -156,28 +156,28 @@ Benchmark #1: /bin/ls -A ~/Documents/test/test2/testdir/
   Time (mean ± σ):     285.6 ms ±   4.3 ms    [User: 223.7 ms, System: 60.5 ms]
   Range (min … max):   281.7 ms … 297.1 ms    10 runs
  
-Benchmark #2: ./clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-folders-first ~/Documents/test/test2/testdir/
+Benchmark #2: ./clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-dirs-first ~/Documents/test/test2/testdir/
   Time (mean ± σ):     753.8 ms ±  10.4 ms    [User: 287.0 ms, System: 464.8 ms]
   Range (min … max):   740.0 ms … 771.0 ms    10 runs
  
 Summary
   '/bin/ls -A ~/Documents/test/test2/testdir/' ran
-    2.64 ± 0.05 times faster than './clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-folders-first ~/Documents/test/test2/testdir/'
+    2.64 ± 0.05 times faster than './clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-dirs-first ~/Documents/test/test2/testdir/'
 ```
 
 **c.2) ls vs CliFM (light mode)**:
 ```sh
-hyperfine '/bin/ls -A ~/Documents/test/test2/testdir/' './clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-folders-first --light-mode ~/Documents/test/test2/testdir/'
+hyperfine '/bin/ls -A ~/Documents/test/test2/testdir/' './clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-dirs-first --light-mode ~/Documents/test/test2/testdir/'
 Benchmark #1: /bin/ls -A ~/Documents/test/test2/testdir/
   Time (mean ± σ):     285.1 ms ±   3.4 ms    [User: 222.4 ms, System: 62.0 ms]
   Range (min … max):   282.1 ms … 292.1 ms    10 runs
  
-Benchmark #2: ./clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-folders-first --light-mode ~/Documents/test/test2/testdir/
+Benchmark #2: ./clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-dirs-first --light-mode ~/Documents/test/test2/testdir/
   Time (mean ± σ):     244.9 ms ±   0.5 ms    [User: 169.0 ms, System: 75.1 ms]
   Range (min … max):   244.0 ms … 245.9 ms    12 runs
  
 Summary
-  './clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-folders-first --light-mode ~/Documents/test/test2/testdir/' ran
+  './clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-dirs-first --light-mode ~/Documents/test/test2/testdir/' ran
     1.16 ± 0.01 times faster than '/bin/ls -A ~/Documents/test/test2/testdir/'
 ```
 
@@ -197,7 +197,7 @@ As you can see, CliFM is by itself quite fast by default. But if speed is still 
 **2. Disable some features**: icons (if enabled), columns, sorted files, directories first, files capabilities check, files extension check, symlinks resolution, Unicode, colors, and, if already running without colors, file type indicators (classification):
 
 ```sh
-clifm --no-colors --no-columns --no-classify --no-files-counter --no-unicode --no-folders-first --sort=0 --no-file-cap --no-file-ext --no-follow-symlink
+clifm --no-colors --no-columns --no-classify --no-files-counter --no-unicode --no-dirs-first --sort=0 --no-file-cap --no-file-ext --no-follow-symlink
 ```
 
 **3. Run in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode)**

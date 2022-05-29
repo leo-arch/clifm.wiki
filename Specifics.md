@@ -106,7 +106,7 @@ The following is the list of options you'll find in the configuration file:
 | `FullDirSize` | _false_ | When running in long view mode, print the size of directories and their contents |
 | `Icons` | _false_ | Enable/disable icons |
 | `LightMode` | _false_ | Enable the light mode to get some extra performance. See the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section for details |
-| `ListFoldersFirst` | _true_ | Whether to list directories first or not |
+| `ListDirsFirst` | _true_ | Whether to list directories first or not |
 | `ListingMode` | _0_ | How should files be listed. This option accepts two values: `0` (vertically - `ls(1)`-like), and `1` (horizontally) |
 | `LongViewMode` | _false_ | List files properties next to file names instead of just file names |
 | `LogCmds` | _false_ | Keep a record of both external commands and internal commands able to modify the files system (e.g. `r`, `c`, `m`, and so on) |
@@ -159,9 +159,9 @@ The following is the list of options you'll find in the configuration file:
 The profile file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`.  In this file you can add those commands you want to be executed at startup, even before files listing. You can also permanently set here some custom variables. For instance:
 
 ```sh
-dir="/path/to/folder"
+dir="/path/to/dir"
 ```
-This variable may be used as a shortcut to the specified folder, for instance: `cd $dir`.
+This variable may be used as a shortcut to the specified directory, for instance: `cd $dir`.
 
 Custom variables could also be temporarily defined via the command prompt:
 
@@ -672,7 +672,7 @@ For more information about actions and plugins, see the [plugins](https://github
 
 Heavily inspired by [vifm](https://vifm.info/vimdoc.shtml), the `autocommands` function allows the user a fine-grained control over _CliFM_ settings.
 
-This function was mostly devised as a way to improve performance for remote file systems (usually slower than local ones) by allowing you to turn off some features (like the files counter) that might greatly affect performance under some circumstances (like remote connections). However, this function is not restricted to this use: use it for whatever purpose you find useful, for example, to display a kind welcome message for your documents folder, or some friendly reminder like "Do not touch!".
+This function was mostly devised as a way to improve performance for remote file systems (usually slower than local ones) by allowing you to turn off some features (like the files counter) that might greatly affect performance under some circumstances (like remote connections). However, this function is not restricted to this use: use it for whatever purpose you find useful, for example, to display a kind welcome message for your documents directory, or some friendly reminder like "Do not touch!".
 
  Add a line preceded by the `autocmd` keyword to the config file. The general syntax is:
 
@@ -705,7 +705,7 @@ To recursivelly match a directory and all subirectories, use the double asterisk
 A few example lines:
 
 ```sh
-#1. Run in light mode and disable the files counter for the remotes folder
+#1. Run in light mode and disable the files counter for the remotes directory
 autocmd /media/remotes/** lm=1,fc=0
 
 #2. Just a friendly reminder
@@ -872,7 +872,7 @@ Leave `inotiofywait` running and then launch _CliFM_ as usual (in stealth mode, 
 
 ## Disk usage analyzer
 
-When running in disk usage analyzer mode (`-t, --disk-usage-analyzer` or <kbd>Ctrl-Alt-i</kbd>) _CliFM_ allows you to navigate the files system having file sizes for each entry in the current directory in view: here you can operate on files as usual, for example, removing unneeded/old large files. It is equivalent to `--long-view --sort=size --full-dir-size --no-folders-first`.
+When running in disk usage analyzer mode (`-t, --disk-usage-analyzer` or <kbd>Ctrl-Alt-i</kbd>) _CliFM_ allows you to navigate the files system having file sizes for each entry in the current directory in view: here you can operate on files as usual, for example, removing unneeded/old large files. It is equivalent to `--long-view --sort=size --full-dir-size --no-dirs-first`.
 
 The total size of the current directory, plus the name and size of the largest file will be printed after the list of files. Sizes are calculated as _actual_ device usage (rather than apparent size) in powers of 1024. To use apparent sizes instead add the `--apparent-size` switch, and to use powers of 1000 instead of 1024 use the `--si` switch. It could be a good idea to run with the `--disk-usage` command line switch to keep in sight free/total size of the current files system as well.
 
