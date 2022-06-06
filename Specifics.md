@@ -444,9 +444,10 @@ TAB completion is available for the following commands/cases:
 | | Observation | Multi-selection in FZF mode |
 | --- | --- | --- |
 | Command names | Both internal commands (_CliFM_ specific) and program names in `PATH` | No |
-| Environment variables | | No |
+| Environment variables | Example: `$t` ➔ <kbd>TAB</kbd> ➔ `$TERM` | No |
+| Users home directory | Example: `~r` ➔ <kbd>TAB</kbd> ➔ `~root/` | No |
 | Paths | | Yes<sup>1</sup> <sup>2</sup> |
-| ELN's | Example: `s 12` -> <kbd>TAB</kbd> -> `s filename` (or, if 12 refers to a directory, `s dir/`). See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | No |
+| ELN's | Example: `s 12` ➔ <kbd>TAB</kbd> ➔ `s filename` (or, if 12 refers to a directory, `s dir/`). See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | No |
 | ELN ranges | See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | Yes<sup>1</sup> |
 | `sel` keyword | See [the sel keyword](#the-sel-keyword) | Yes<sup>1</sup> |
 | Deselection | Via the [`ds, desel` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel--a-all-file-) | Yes<sup>1</sup> |
@@ -552,7 +553,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 | 2 | Entries in the commands history list (already used commands) | First word |
 | 3 | File names in the current working directory | Always<sup>1</sup> |
 | 4 | Directories in the jump database | Always<sup>1</sup> |
-| 5 | Possible completions | Always<sup>1</sup> |
+| 5 | Path completion | Always<sup>1</sup> |
 | 6 | Program names in `PATH`<sup>3</sup> | First word |
 | 7 | Shell builtins<sup>2</sup>  <sup>3</sup> | First word |
 | 8 | Aliases names | Always |
@@ -579,7 +580,7 @@ The order of these checks could be customized via the `SuggestionStrategy` optio
 | --- | --- |
 | `a` | Aliases names |
 | `b` | Bookmarks names |
-| `c` | Possible completions |
+| `c` | Path completion |
 | `e` | ELN's |
 | `f` | Files in the current directory |
 | `h` | Commands history |
@@ -588,7 +589,7 @@ The order of these checks could be customized via the `SuggestionStrategy` optio
 
 The value taken by `SuggestionStrategy` is a string of seven characters containing the above letters. The letters order in this string specifies the order in which the suggestion checks will be performed. For example, to perform all checks in the same order above, the value of the string should be `abcefhj`. Or, if you prefer to run the history check first: `habcefj`. Finally, you can ignore one or more checks using a dash (`-`). So, to ignore the bookmarks and aliases checks, set `SuggestionStrategy` to `h--cefj`. The default value for this option is `ehfjbac`.
 
-**Note**: The check for program names in `PATH` is always executed at last, except when the `ExternalCommands` option (see also the `--no-ext` command line option or the `ext` command) is disabled, in which case suggestions for them are simply not displayed.
+**Note**: The check for program names in `PATH` is always executed at last, except when the `ExternalCommands` option (see also the `--no-ext` command line option or the `ext` command) is disabled, in which case suggestions for them are simply skipped.
 
 #### Suggestions color
 
