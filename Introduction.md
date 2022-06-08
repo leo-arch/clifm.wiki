@@ -323,6 +323,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-O` | `--autols` | `cd` lists files automatically (default) |
 | `-p` | `--path=DIR` | Use _DIR_ as _CliFM_ starting path. **This option is deprecated**: use positional parameters instead. For example: `clifm /some/dir` |
 | `-P` | `--profile=PROFILE` | Use (or create) _PROFILE_ as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) |
+| `-r` | `--refresh-on-emtpy-line` | Refresh the current list of files when pressing <kbd>Enter</kbd> on an empty line |
 | `-s` | `--splash` | Enable the splash screen |
 | `-S` | `--stealth-mode` | [Leave no trace on the host system](https://github.com/leo-arch/clifm/wiki/Advanced/_edit#stealth-mode). Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
 | `-t` | `--disk-usage-analyzer` | Run in [disk usage analyzer mode](https://github.com/leo-arch/clifm/wiki/Specifics#disk-usage-analyzer) |
