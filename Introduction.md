@@ -307,6 +307,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-c` | `--config-file=FILE` | Specify an alternative [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
 | `-D` | `--config-dir=DIR` | Use `DIR` as an alternative configuration directory. If configuration files do not exist already, they will be  created anew here |
 | `-e` | `--no-eln` | Do not print [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) at the left of each file name |
+| `-E` | `--eln-use-workspace-color` | ELN's use the current workspace color |
 | `-f` | `--no-dirs-first` | Do not list directories first |
 | `-F` | `--dirs-first` | List directories first (default) |
 | `-g` | `--pager` | Enable [Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status), the files list pager |
