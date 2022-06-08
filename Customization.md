@@ -130,7 +130,7 @@ The following codes are used for different elements of [CliFM's interface](https
 | `bm` | Entries in the bookmarks screen |
 | `df` | Default color<sup>1</sup> |
 | `dl` | Dividing line<sup>2</sup> |
-| `el` | ELN's |
+| `el` | ELN's<sup>3</sup> |
 | `fc` | Files counter |
 | `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list<sup>2</sup>) |
 | `ts` | Matching prefix for TAB completed possible entries
@@ -142,7 +142,9 @@ The following codes are used for different elements of [CliFM's interface](https
 
 <sup>1</sup> The default color is used when no specific color needs to be used, that is, as the base color of the interface. For example, after printing a file name, the color will be set back to `df`. As a rule of thumb and for consistency reasons, this color should be set to the foreground color of the console/terminal emulator, that is to say, `00`, which is the default.
 
-<sup>2</sup> By default, this color is unset, in which case the color of the current workspace will be used. To use a fixed color, set it to any valid color code.
+<sup>2</sup> If unset, the color of the current workspace will be used.
+
+<sup>3</sup> If running _CliFM_ with the `-E, --eln-use-workspace-color` command line switch, the color of the current workspace will be used instead of this color.
 
 ### Color specification
 
