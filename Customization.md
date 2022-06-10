@@ -15,7 +15,9 @@
 
 ## Theming
 
-All customization settings (theming) are made from a single configuration file (the color scheme file). Multiple color scheme files are allowed, each specifying a full theme for _CliFM_. This file includes:
+All customization settings (theming) are made from a single configuration file (the color scheme file). They are installed by default in `XDG_DATA_DIRS/clifm/colors` (usually `/usr/local/share/clifm/colors` or `/usr/share/clifm/colors`), though color scheme files found in `XDG_CONFIG_HOME/clifm/colors` (usually `HOME/.config/clifm/colors`) take precedence. This latter could be used to store custom color schemes.
+
+Each color scheme file includes:
 
 | Option | Description | Full description |
 | --- | --- | --- |
@@ -28,9 +30,21 @@ All customization settings (theming) are made from a single configuration file (
 | `DividingLine` | The line dividing the current list of files and the prompt | [Here](#the-dividing-line) |
 | `FzfTabOptions` | Options to be passed to `fzf` when using the [fzf mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion), including colors | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
 
-The color scheme (or just theme) can be set either via the command line (`--color-scheme=NAME`), via the `ColorScheme` option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or using the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-app-name), for instance, `cs mytheme`. To edit the current color scheme enter `cs edit`.
+The color scheme (or just theme) can be set either via the command line (`--color-scheme=NAME`), via the `ColorScheme` option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or using the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-app-name), for instance,
 
-By default, _CliFM_ includes two themes: `default` (dark) and `light`, though more can be found in our [colors repository](https://github.com/leo-arch/clifm-colors).
+```
+cs mytheme
+```
+
+Enter `cs` to get a list of available color schemes.
+
+To edit the current color scheme enter
+
+```
+cs edit
+```
+
+By default, _CliFM_ ships several themes, though more can be found in our [colors repository](https://github.com/leo-arch/clifm-colors).
 
 ---
 
