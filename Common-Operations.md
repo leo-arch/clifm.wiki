@@ -252,7 +252,7 @@ It is important to note that glob expressions are evaluated before regular expre
 
 The Selection Box is accessible to different instances of the program, provided they use the same profile (see the [profiles section](https://github.com/leo-arch/clifm/wiki/Specifics#profiles)). By default, indeed, each profile keeps a private Selection Box, being thus not accessible to other profiles. You can nonetheless modify this behavior via the `ShareSelbox` option in the configuration file. If the `ShareSelbox` option is enabled, selected files are stored in `/tmp/clifm/username/.selbox.cfm`. Otherwise, `/tmp/clifm/username/.selbox_profilename.cfm` is used (this is the default).
 
-To deselect selected files, use the `ds` command: you'll be prompted to select files to be deselected. To deselect all selected files at once, enter `ds *` or press <kbd>Alt-d</kbd>.
+To deselect selected files consult the [deselecting files](#22-deselecting-files) section.
 
 Use the `sb` command (or <kbd>Alt-s</kbd>) to show the entries currently contained in the `Selection Box`.
 
@@ -292,6 +292,21 @@ If you need to specify a specific position for marked selected files in your com
 ```
 
 Marked selected files will be inserted in the place of `%f`. If `%f` is not specified, marked files will be inserted at the end of your command.
+
+#### 2.2 Deselecting files
+There are several ways of deselecting files, all of them involving the `ds` command:
+
+**a**. Just enter `ds`: you'll be prompted to select files to be deselected. To deselect all selected files at once, enter `ds *` or press <kbd>Alt-d</kbd>.
+
+**b**. Type `ds`, and then press <kbd>TAB</kbd>: if using FZF for TAB completion, you'll see the list of currently selected files. Mark (using the <kbd>TAB</kbd> key) those files to be deselected and then press <kbd>Enter</kbd>.
+
+**c**. Via the `fzfdesel` plugin, bound by default to the `**` action. To invoke this plugin, just enter `**`. Here you can fuzzy search/filter  selected files and easily mark those you want for deselection. You can mark individual files, all of them, just as invert the current selection. Once done, just press <kbd>Enter</kbd>.
+
+**NOTE**: Given the flexibility of the `fzfdesel`, you might want to replace the `ds` command by this plugin. To do so, just edit the configuration file (<kbd>F10</kbd> or `edit`) and create the corresponding alias:
+
+```sh
+ds='**'
+```
 
 ---
 
