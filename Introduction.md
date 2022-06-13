@@ -602,13 +602,19 @@ If the **autocd** and **auto-open** functions are enabled, which is the default,
 
 #### /_PATTERN [-filetype] [-x] [DIR]_
 
-This is the **quick search** function. Just type `/` followed by a glob or regular (or extended regular) expression, and _CliFM_ will list all matches in the current working directory. For example, both `/*.pdf` and `/.pdf$` expressions will list all PDF files in the current working directory, the former using wildcards, and the second a regular expression.
+This is the **quick search** function. Just type `/` followed by a search pattern and _CliFM_ will list all matches in the current working directory (or in _DIR_, if specified).
 
-Bear in mind that search patterns are evaluated first as glob expressions, and then, if no matches are found, as regular expressions.
+Three search strategies are available: `glob-only`, `regex-only`, and `glob-regex` (default). The first evaluates search patterns only as glob expressions (e.g. `/*.pdf`), the second only as regular expressions (e.g. `/.*\.pdf$`), and the third first as glob and, if no matches are found, as regular expressions. This behavior can be customized in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), via the `SearchStrategy` option.
 
-Expressions containing no pattern metacharacter are automatically replaced by `/*EXP*`. For example `/test` becomes `/*test*`.
+Expressions containing no pattern metacharacter are automatically replaced by `/.*EXP.*`. For example `/test` becomes `/.*test.*` (or `/*test*` if the search strategy is `glob-only`).
 
-To search for files in any directory other than the current one, specify the directory name as a further argument. This argument (DIR) could be an absolute path, a relative path, or an ELN. For example, enter `/^A 7` to search for all files starting with 'A' in the directory whose ELN is `7`.
+To search for files in any directory other than the current one, specify the directory name as a further argument. This argument (_DIR_) could be an absolute path, a relative path, or an ELN. For example, enter
+
+```sh
+/^A 7
+```
+
+to search for all files starting with `A` in the directory whose ELN is `7`.
 
 The result of the search could be further filtered by specifying a filter type: 
 
@@ -627,16 +633,20 @@ For example,
 ```sh
 /[.-].*d$ -d Documents/
 ```
-will list all directories containing a dot or a dash and ending with 'd' in the directory named "Documents".
+will list all _directories_ containing a dot or a dash and ending with `d` in the directory named `Documents`.
 
-The quick search function also supports invert search: prepend the exclamation mark (!) to negate a given search pattern. For example:
+**Invert match**
+
+The quick search function also supports invert match, in which case only _non-matching_ entries will be displayed: prepend the exclamation mark (`!`) to negate a given search pattern. For example:
 
 ```sh
 !.*s$ -d /etc
 ```
-will match all directories in `/etc` NOT ending with `s`, just as `!D*` will match all files in the current directory NOT starting with `D`.
+will match all directories in `/etc` **not** ending with `s`, just as `!D*` will match all files in the current directory **not** starting with `D`.
 
-To perform a recursive search use the `-x` parameter, and, optionally, a search path (_DIR_). The search will be performed using **find**(1) as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory. Otherwise, the search starts in _DIR_.
+**Recursive search**
+
+To perform a recursive search use the `-x` parameter, and, optionally, a search path (_DIR_). The search will be performed using **find**(1) as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory.
 
 ---
 
