@@ -94,7 +94,7 @@ By default, and unlike the **ls**(1) shell command, _CliFM_ lists files automati
 | Go back | `b` | <kbd>Shift-Left</kbd> / <kbd>Alt-j</kbd> |
 | Go forward | `f` | <kbd>Shift-Right</kbd> / <kbd>Alt-k</kbd> | 
 | Switch workspaces | `ws[1-8]` | <kbd>Alt-[1-4]</kbd> |
-| Reprint files in current directory | `rf` / `.` | <kbd>Ctrl-r</kbd> |
+| Reprint files in current directory | `rf` / `.` | <kbd>Enter</kbd> / <kbd>Ctrl-r</kbd> |
 | Go to parent directory | `..` | <kbd>Shift-up</kbd> / <kbd>Alt-u</kbd> |
 | Jump to /some/deep/directory<sup>2</sup> | `j so dir` |
 | Go up 2 directories<sup>3</sup> | `...` | |
@@ -125,6 +125,7 @@ The URI file scheme for local file systems is also supported. For example, `file
 | Create `FILE`(s) and/or `DIR`(s) | `n FILE(s) DIR(s)/` | <kbd>Alt-n</kbd> |
 | Open `FILE`<sup>1</sup> | `FILE` | |
 | Copy `FILE1` to `FILE2` | `c FILE1 FILE2`<sup>2</sup> | |
+| Copy `FILE` to a remote location | `cr FILE`<sup>2</sup> <sup>3</sup> | |
 | Move `FILE1` to `FILE2` | `m FILE1 FILE2`<sup>2</sup> | |
 | Delete `FILE`(s) | `r FILE(s)`<sup>2</sup> | |
 | Rename `FILE1` into `FILE2` | `m FILE1 FILE2` | |
@@ -157,6 +158,8 @@ The URI file scheme for local file systems is also supported. For example, `file
 <sup>1</sup> Files are opened using the application associated to either the file name or the file's MIME type. `Lira`, CliFM's built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener).
 
 <sup>2</sup> For more information about these commands consult the corresponding [description page](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r).
+
+<sup>2</sup> `cr` is the invocation name (action name) of the [`cprm`](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) [plugin](https://github.com/leo-arch/clifm/wiki/Advanced#plugins). Enter `cr --help` for more information. Remote locations need to be configured first (`cr --edit`).
 
 ---
 
@@ -592,7 +595,7 @@ Two important tips before starting:
 | <kbd>Alt-l</kbd> | | Toggle detail/long view mode on/off |
 | `p4` | [Files properties](https://github.com/leo-arch/clifm/wiki/Introduction#p-pr-prop-elnfile--n) | Print the properties of the file whose ELN is `4`. To include directories size as well, use the `pp` command: `pp4` |
 | `chmod 644 4` | | Change permissions of the file whose ELN is `4` to `644`. To just change the executable bit of a file, you can use the [`te` command](https://github.com/leo-arch/clifm/wiki/Introduction#te-files): `te4`. Any shell command can make use of ELN's. Ex: `diff 1 2` |
-| `rf` / `.` | | Reprint the list of files in the current directory |
+| `rf` / `.` / <kbd>Enter</kbd> | | Reprint the list of files in the current directory |
 | `/*.png` / `/.*png$` | [Files search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) | Search for files ending with `.png` in the current directory. To just search for files containing `query` in their names, issue `/query` |
 | `s *.c :my_project/` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select all C files in the directory `my_project/` |
 | `s 1-4 8 19-26` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select multiple files in the current directory by ELN |
