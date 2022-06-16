@@ -705,6 +705,7 @@ To recursivelly match a directory and all subirectories, use the double asterisk
 | `lv` | Long/detail view | `lm=0` |
 | `mf` | Max files | `mf=100` |
 | `mn` | Max file name length | `mn=20` |
+| `od` | Only directories | `od=1` |
 | `pg` | Pager | `pg=0` |
 | `st` | Sort method | `st=5` |
 | `sr` | Reverse sort | `sr=1` |
