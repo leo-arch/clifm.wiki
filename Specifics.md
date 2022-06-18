@@ -453,6 +453,7 @@ TAB completion is available for the following commands/cases:
 | Environment variables | Example: `$t` ➔ <kbd>TAB</kbd> ➔ `$TERM` | No |
 | Users home directory | Example: `~r` ➔ <kbd>TAB</kbd> ➔ `~root/` | No |
 | Paths | | Yes<sup>1</sup> <sup>2</sup> |
+| Wildcards | Example: `s *.[ch]`  ➔ <kbd>TAB</kbd> ➔ All files ending with `.c` and `.h` will be listed | Yes |
 | ELN's | Example: `s 12` ➔ <kbd>TAB</kbd> ➔ `s filename` (or, if 12 refers to a directory, `s dir/`). See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | No |
 | ELN ranges | See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | Yes<sup>1</sup> |
 | `sel` keyword | See [the sel keyword](#the-sel-keyword) | Yes<sup>1</sup> |
