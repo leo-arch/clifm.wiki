@@ -472,7 +472,11 @@ TAB completion is available for the following commands/cases:
 | Remove from trash | Via the [`trash del` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Yes<sup>1</sup> |
 | Undelete trashed file | Via the [`undel` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Yes<sup>1</sup> |
 
-<sup>1</sup> Press <kbd>TAB</kbd> to expand possible selections, then press <kbd>TAB</kbd> again to mark desired entries. Once desired entries are marked, press <kbd>Enter</kbd> or <kbd>Right</kbd>: marked entries will be inserted into the command line.
+<sup>1</sup> Press <kbd>TAB</kbd> to expand possible matches, then press <kbd>TAB</kbd> again over the desired entry to select it. Once desired entries are selected, press <kbd>Enter</kbd> or <kbd>Right</kbd>: selected entries will be inserted into the command line. The following keybindings are available:
+
+  **Ctrl-s**: select all entries \
+  **Ctrl-d**: deselect all entries \
+  **Ctrl-t**: toggle selected entries
 
 <sup>2</sup> Multi-selection, provided there is no slash in the query string, is available for the following commands: `ac`, `ad`, `bb`, `br`, `d`/`dup`, `p`/`pr`/`prop`, `r`, `s`, `t`/`tr`/`trash` , and `te`. 
 
