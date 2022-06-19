@@ -115,7 +115,7 @@ In this way, <kbd>Alt-7</kbd> will now execute `myplugin.sh`.
 
 ### C. Writing plugins
 
-Though the above plugins are provided at installation time, you can write your owns as you like, with any language you like, and for whatever goal you want. Writing plugins is generally quite easy; but your mileage may vary depending on what you are trying to achieve. A good place to start is examining the provided [plugins](https://github.com/leo-arch/clifm/tree/master/plugins) and reading the `actions` command description, just as the [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment) and [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files) sections.
+Though the above plugins are provided at installation time, you can write your owns as you like, with any language you like, and for whatever goal you want. Writing plugins is generally quite easy, but your mileage may vary depending on what you are trying to achieve. A good place to start is examining the provided [plugins](https://github.com/leo-arch/clifm/tree/master/plugins) and reading the `actions` command description, just as the [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment) and [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files) sections.
 
 A convenient [helper script](https://github.com/leo-arch/clifm/blob/master/plugins/plugins-helper) is provided to get a consistent look across all plugins, specially those running FZF. Edit this file is you want to change the way FZF plugins look. This helper script is located in `DATADIR/clifm/plugins/plugins-helper`, but it will be overridden by `XDG_CONFIG_HOME/clifm/plugins/plugins-helper` if found. The location of this file is set by _CliFM_ itself in the **CLIFM_PLUGINS_HELPER** environment variable to be used by plugins. Source the file and use any of the functions and variables provided by it to write a new FZF plugin: 
 
@@ -133,28 +133,17 @@ fi
 
 ### D. General description of the plugins system
 
-**1)** Plugins and _CliFM_ communicate via environment variables.
+**1)** Plugins and _CliFM_ communicate via [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment). Once the value of these variables is known, almost any other value could be obtained from here: almost everything in _CliFM_ is stored in the corresponding profile directory.
 
-**2)** Most of them could be inspected by plugins in order to get some state values of the current instance of _CliFM_:
+**2)** Plugins talk to _CliFM_ mainly via a pipe specifically created for this purpose. The path to this pipe can be found in the **CLIFM_BUS** environment variable.
 
-| Variable | Description |
-| --- | --- |
-`CLIFM` | This variable is set to `1` whenever the current process (the plugin) has been spawned by _CliFM_ |
-| `CLIFM_PROFILE` | Since _CliFM_ works with profiles, it is necessary to know what profile is currently active. This variable contains the currently active profile |
-| `CLIFM_SELFILE` | The path to the current selection file (containing currently selected files). If the file is not found, there are no selected files |
-| `CLIFM_PLUGINS_HELPER` | The path to the `plugins-helper` file (see above) |
+A plugin can [write to this pipe](https://github.com/leo-arch/clifm/wiki/Specifics#writing-to-clifm_bus), which, after the plugin's execution, will be immediately read (and then deleted) by _CliFM_. After reading this pipe, if not empty, _CliFM_ could take two possible actions:
 
-Once we know these values, almost any other value could be obtained from here: almost everything in _CliFM_ is stored in the corresponding profile directory.
+**a)** If the content of the pipe is a directory, it will change to that directory (as if `cd DIR` were executed from within _CliFM_ itself).
 
-**3)** Finally, plugins communicate with _CliFM_ mainly via a pipe created specifically for this purpose. The path to this pipe can be found in the **CLIFM_BUS** environment variable.
+**b)** Else, this content will be taken as a command (just as any command executed in _CliFM_ itself) and executed as such. For example: `s *` to select all non-hidden files in the current directory.
 
-A plugin can write to this pipe, which, after the plugin's execution, will be read immediately by _CliFM_. After reading this pipe, if not empty, _CliFM_ could take two possible actions:
-
-a) If the content of the pipe is a directory, it will change to that directory (as if `cd DIR` were executed from within _CliFM_ itself).
-
-b) Else, this content will be taken as a command (just as any command executed in _CliFM_ itself) and executed as such. For example: `s *` to select all non-hidden files in the current directory.
-
-Plugins can also communicate with _CliFM_ by just editing or modifying _CliFM_ files. For example, to select some files, just add those files to `CLIFM_SELFILE` (or delete this file to deselect all files). For example:
+Plugins can also talk to _CliFM_ by just editing or modifying _CliFM_ files. For example, to select some files, just add those files to `CLIFM_SELFILE` (or delete this file to deselect all files):
 
 ```sh
 printf "%s" "$files" > "$CLIFM_SELFILE"
@@ -177,13 +166,12 @@ _If we have a ranger, and a rifle, and a pistol, why not a BFG?_
 
 The `fzfnav` plugin uses [FZF](https://github.com/junegunn/fzf) to navigate the filesystem and [BFG](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.sh) (a script similar to Ranger's `scope.sh` located in the plugins directory) to show files previews.
 
-A [configuration file](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.cfg), located in the plugins directory itself, is available to customize `BFG`. This is the list of available options:
+A [configuration file](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.cfg), located in the plugins directory itself, is available to customize `BFG`. This is the list of general options:
 
 | Option | Default value | Description |
 | --- | --- | --- |
 | `BFG_FILE` | `${XDG_CONFIG_HOME:-$HOME/.config}/clifm/plugins/BFG.sh` | Location of the `BFG` script |
 | `OPENER` | `clifm` | Resource opener used to open files |
-| `LS` | `posix` | Whether to use the POSIX or the GNU version of **ls**(1) |
 | `PREVIEWDIR` | `${XDG_CACHE_HOME:-$HOME/.cache}/clifm/previews` | `BFG` caches images to speed up the previewing process. Specify here where to store these cached files |
 | `USE_SCOPE` | `0` | Set to `1` to use Ranger's scope previewer |
 | `SCOPE_FILE` | `${XDG_CONFIG_HOME:-$HOME/.config}/ranger/scope.sh` | Location of the `scope.sh` script |
@@ -195,10 +183,10 @@ A [configuration file](https://github.com/leo-arch/clifm/blob/master/plugins/BFG
 
 The `BFG` configuration file also allows you to specify applications to preview different kinds of files. It is highly recommended to set these values to prevent `BFG` from scanning the system looking for available applications. Setting these values will thus speed up the previewing process. Of course, you can also edit both `fzfnav` and `BFG` scripts to your liking, for example, adding custom previewing applications. If you decide to do this, bear in mind the logical structure of the previewing process:
 
-1) The `fzfnav` script will first read the configuration file (`BFG.cfg`) looking for user defined values.
-2) If no value was set for a given option, `fzfnav` will scan the system looking for an appropriate application.
-3) Once the application was found (either via `1)` or `2)`), an environment variable will be used to store the corresponding value.
-4) `BFG.sh` will be executed: it will launch the previewing application as specified by the corresponding environment variable.  
+**1)** The `fzfnav` script will first read the configuration file (`BFG.cfg`) looking for user defined values.\
+**2)** If no value was set for a given option, `fzfnav` will scan the system looking for an appropriate application.\
+**3)** Once the application was found (either via `1` or `2`), an environment variable will be used to store the corresponding value.\
+**4)** `BFG.sh` will be executed: it will launch the previewing application as specified by the corresponding environment variable.  
 
 #### Files previewing dependencies
 
