@@ -1002,11 +1002,11 @@ The procedure is quite simply, but twofold (depending on whether the application
 
 #### a. Foreground applications:
 
-The application is be opened as usual. CliFM's screen remains untouched while the process is running (in a separate window). Once it finishes, the screen (provided it has been resized by the window manager) is automatically updated and put in sync with the new terminal window size.
+The opening application is executed as usual. CliFM's screen remains untouched while the process is running (in a separate window). Once it finishes, the screen (provided it has been resized by the window manager) is automatically updated and put in sync with the new terminal window size.
 
 #### b. Background applications:
 
-Just like in the case above, the application is opened in a new window and CliFM's screen remains untouched. Normally, the focus will be on the new window. Change the focus to CliFM's window and just press <kbd>Enter</kbd> to update the screen.
+Just like in the case above, the opening application is executed in a new window and CliFM's screen remains untouched. Normally, the focus will be on the new window. Change the focus to CliFM's window and just press <kbd>Enter</kbd> to update the screen.
 
 The same thing applies when you close the window of the application running in the background: the window manager will automatically switch the focus to CliFM's window, and you only need to press <kbd>Enter</kbd> to udate the screen contents.
 
