@@ -499,6 +499,10 @@ will match all directories in `/etc` **NOT** ending with 's', just as `/!D*` wil
 To perform a *recursive search* use the `-x` parameter, and, optionally, a search path (`DIR`). The search will be performed using **find**(1) as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory.
 Otherwise, the search starts in `DIR`.
 
+### Search history
+
+Search entries (stored in the general history file) can be accessed via the TAB key. Just type `/` an then press <kbd>TAB</kbd> to get the list of already used search patterns.
+
 ---
 
 ## File details
