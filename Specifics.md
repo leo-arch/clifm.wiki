@@ -485,7 +485,7 @@ TAB completion is available for the following commands/cases:
 
 If using  the `fzf` mode, the completions interface could be customized using the `FzfTabOptions` option in the color scheme file.<sup>1</sup> `--height`, `--margin`, `+i`/`-i`, `--query`, `--read0`, and `--ansi` will be appended to set up some details of the completions interface. Set this value to `none` to pass no option, to the empty string (`""`) to load the default values,<sup>2</sup> or to any other custom value. Unless set to `none`, any option specified here will override **FZF_DEFAULT_OPTS**.
 
-If set neither in `FzfTabOptions` nor in **FZF_DEFAULT_OPTS** (in this order), the height of the FZF window is set to the default value: 40% of the current terminal amount of line/rows.
+If set neither in `FzfTabOptions` nor in **FZF_DEFAULT_OPTS** (in this order), the height of the FZF window is set to the default value: 40% of the current terminal amount of lines/rows.
 
 To use `fzf` global settings (defined in **FZF_DEFAULT_OPTS**), just set `FzfTabOptions` to `none`.
 
@@ -531,6 +531,8 @@ To trash or remove selected files, simply run `t sel` or `r sel` respectively.
 
 The same goes for wildcards and braces: `chmod +x *`, for example, will set the executable bit on all files (excluding hidden files) in the current working directory, while `chmod +x file{1,2,3}` will do it for `file1`, `file2`, and `file3` respectively.
 
+---
+
 ### ELN ranges
 
 ELN's and ELN ranges will be also automatically expanded, provided the corresponding ELN's actually exist, that is to say, provided some file name is listed on the screen under those numbers.
@@ -545,6 +547,8 @@ Of course, combinations of all these features is also possible. Example: `c sel 
 
 To make it easier to identify which files are contained in a range, TAB completion for ranges is available, not to complete though, but to list the file names comprised in a given range of ELN's.
 
+---
+
 ### Auto-suggestions
 
 `Gemini` is a built-in auto-suggestions system (similar to the one provided by the [Fish shell](https://fishshell.com/docs/2.3/index.html#autosuggestions)). As you type, `Gemini` will suggest already used commands, internal parameters (fixed and non-fixed parameters like profiles, color schemes, and remotes names), file names, visited directories, bookmarks, aliases, and programs in your `PATH`.
@@ -555,7 +559,7 @@ The white text before the cursor is what is actually typed so far, while the tex
 
 To accept the entire suggestion just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> (otherwise, keep typing and the suggestion will be ignored). The whole line will turn white (or whatever is the color you use for the text typed in the command line) and the cursor will be moved to the end of the line. Then you can press <kbd>Enter</kbd> as usual to execute the suggested command.
 
-To accept the _first suggested word only_ (up to first slash or space), press <kbd>Alt-Right</kbd> or <kbd>Alt-f</kbd>.
+To accept the _first suggested word only_, press <kbd>Alt-Right</kbd> or <kbd>Alt-f</kbd>.
 
 When looking for suggestions, `Gemini` will perform one or more of the following checks:
 
@@ -564,7 +568,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 | 1 | _CliFM_ commands and parameters (including the `sel` keyword)<sup>3</sup> | First word for commands and second or more for parameters |
 | 2 | Entries in the commands history list (already used commands) | First word |
 | 3 | File names in the current working directory | Always<sup>1</sup> |
-| 4 | Directories in the jump database | Always<sup>1</sup> |
+| 4 | Directories in the jump database (already visited directories) | Always<sup>1</sup> |
 | 5 | Path completion | Always<sup>1</sup> |
 | 6 | Program names in `PATH`<sup>3</sup> | First word |
 | 7 | Shell builtins<sup>2</sup>  <sup>3</sup> | First word |
