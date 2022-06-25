@@ -1015,11 +1015,9 @@ Use the `=` keyword followed by a file type filter char and then hit <kbd>TAB</k
 =d<TAB>
 ```
 
+to get a list of all directories in the current directory (specially useful when you have a long list of files)
+
 <sup>1</sup> _Multi-selection is available if using the [FZF TAB completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_.
-
-to get a list of all directories in the current directory (specially usefull when you have a long list of files)
-
-Type `=` and immediately hit <kbd>TAB</kbd> to get a list of available file types chars.
 
 This is the complete list of available file types chars:
 
@@ -1039,6 +1037,8 @@ This is the complete list of available file types chars:
 | `t` | File with the sticky bit set |
 | `u` | SUID files |
 | `x` | Executable files |
+
+**Note**: Type `=` and immediately hit <kbd>TAB</kbd> to get a list of available file types chars.
 
 ---
 
