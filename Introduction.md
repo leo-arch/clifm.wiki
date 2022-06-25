@@ -6,7 +6,7 @@
 * [Is it for me?](#is-clifm-for-me)
 * [Main design and goals](#main-design-and-goals)
 * [Installation](#installation)
-* [Getting help](#getting-help)
+* [Getting help](#grey_question-getting-help)
 * [Interface](#interface)
 * [Command line options](#command-line-options)
 * [Commands: Short summary](#commands-short-summary)
