@@ -266,8 +266,8 @@ The following commands/keybindings are also available:
 | Command / Keybinding | Action |
 | --- | --- |
 | `?` / `help` | Print some basic usage examples |
-| CMD `-h` / `--help` | Access the help section for `CMD` |
 | `help TOPIC` | Get help for a given topic. Type `help` and then hit <kbd>TAB</kbd> to get a list of available help topics |
+| CMD `-h` / `--help` | Access the help section for the command `CMD` |
 | <kbd>F1</kbd> | Access the manpage (the full description/help is here) |
 | <kbd>F2</kbd> | Jump to the **COMMANDS** section of the manpage |
 | <kbd>F3</kbd> | Jump to the **KEYBOARD SHORTCUTS** section |
