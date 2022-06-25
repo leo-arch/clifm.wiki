@@ -450,12 +450,13 @@ TAB completion is available for the following commands/cases:
 | | Observation | Multi-selection in FZF mode |
 | --- | --- | --- |
 | Command names | Both internal commands (_CliFM_ specific) and program names in `PATH` | No |
-| Command parameters | Both internal and command names in `PATH`. Nested parameters, just as paramters not starting with a dash, are not supported | No |
+| Command parameters | Both internal and command names in `PATH`. Nested parameters, just as parameters not starting with a dash, are not supported | No |
 | Environment variables | Example: `$t` ➔ <kbd>TAB</kbd> ➔ `$TERM` | No |
 | Users home directory | Example: `~r` ➔ <kbd>TAB</kbd> ➔ `~root/` | No |
 | Paths | | Yes<sup>1</sup> <sup>2</sup> |
 | Search patterns | Example: `/` ➔ <kbd>TAB</kbd> | No |
-| Wildcards | Example: `s *.[ch]`  ➔ <kbd>TAB</kbd> ➔ All files ending with `.c` and `.h` will be listed. Only glob expressions in the _last path component_ will be expanded | Yes |
+| Wildcards | Example: `s *.[ch]` ➔ <kbd>TAB</kbd> ➔ All files ending with `.c` and `.h` will be listed. Only glob expressions in the _last path component_ will be expanded | Yes |
+| File types | Example: `=x` ➔ <kbd>TAB</kbd> ➔ List all executable files in the current directory. See the [files filter](https://github.com/leo-arch/clifm/wiki/Introduction/#filter-files-with-the-tab-key) section for more information | Yes |
 | ELN's | Example: `s 12` ➔ <kbd>TAB</kbd> ➔ `s filename` (or, if 12 refers to a directory, `s dir/`). See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | No |
 | ELN ranges | See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | Yes<sup>1</sup> |
 | `sel` keyword | See [the sel keyword](#the-sel-keyword) | Yes<sup>1</sup> |
