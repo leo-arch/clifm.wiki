@@ -1015,7 +1015,7 @@ Use the `=` keyword followed by a file type filter char and then hit <kbd>TAB</k
 =d<TAB>
 ```
 
-<sup>1</sup> _Multi-selection is available if using the FZF TAB completion mode_.
+<sup>1</sup> _Multi-selection is available if using the [FZF TAB completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_.
 
 to get a list of all directories in the current directory (specially usefull when you have a long list of files)
 
