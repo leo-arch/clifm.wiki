@@ -11,7 +11,7 @@
 [Is it for me?](https://github.com/leo-arch/clifm/wiki/Introduction#is-clifm-for-me) \
 [Main design and goals](https://github.com/leo-arch/clifm/wiki/Introduction#main-design-and-goals) \
 [Installation](https://github.com/leo-arch/clifm/wiki/Introduction#installation) \
-[Getting help](https://github.com/leo-arch/clifm/wiki/Introduction#getting-help) \
+[Getting help](https://github.com/leo-arch/clifm/wiki/Introduction#grey_question-getting-help) \
 [Interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) \
 [Configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) \
 [Command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) \
