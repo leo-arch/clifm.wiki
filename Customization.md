@@ -329,8 +329,8 @@ The following files statistics escape sequences are available as well:
 | `\?` | Amount of files of **unknown file type** in the current directory |
 | `\!` | Amount of **unstatable** files in the current directory |
 
-Escape codes for prompt notifications (mostly used for custom prompts which need to handle notifications themselves, in which case
-`PromptStyle` should be set to `custom` in the color scheme file to prevent automatic insertion of notifications at the left of the prompt):
+Escape codes for prompt notifications (mostly used for custom prompts which need to handle notifications themselves; in this case,
+`Notifications` should be set to `false` in the color scheme file to prevent automatic insertion of notifications at the left of the prompt):
 
 | Escape code | Description |
 | --- | --- |
