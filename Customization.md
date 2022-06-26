@@ -25,8 +25,7 @@ Each color scheme file includes:
 | `InterfaceColors` | Colors for CliFM's interface, such as ELN's, file properties bits, suggestions, syntax highlighting, etc. | [Here](#colors) |
 | `ExtColors` | Colors for files based on file name's extension | [Here](#colors) |
 | `DirIconColor` | Color for directories icon (when [icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) are enabled) | [Here](#colors) | 
-| `Prompt` | Main prompt string | [Here](#the-prompt) |
-| `WarningPromptStr` | Warning prompt string | [Here](#the-prompt) |
+| `Prompt` | CliFM's prompt | [Here](#the-prompt) |
 | `DividingLine` | The line dividing the current list of files and the prompt | [Here](#the-dividing-line) |
 | `FzfTabOptions` | Options to be passed to `fzf` when using the [fzf mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion), including colors | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
 
@@ -275,7 +274,36 @@ When running colorless this way, no ANSI escape code is used (exception made of 
 
 ## The Prompt
 
-CliFM's regular prompt is built from the `Prompt` line in the color scheme file<sup>1</sup> following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), string literals, and escape codes can be used to build the prompt line and its colors. This is the list of supported escape codes:
+### 1. Setting your prompt
+
+The prompt (both regular and warning ones) is taken from the `Prompt` line in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.cfm). This line could be set to either a prompt name or a prompt code.
+
+Prompt names are defined in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm) and can be listed via the `prompt list` (or just `prompt <TAB>`) command. \
+To test a given prompt just run `prompt PROMPT_NAME`.
+
+These prompts can be edited and tweaked to your liking using the `prompt edit` command.
+
+Each prompt includes these values:
+
+| Option | Description |
+| --- | --- |
+| | The name of the prompt (in square brackets). Example: `[my_cool_prompt]`. This name is to be used to invoke this prompt in the color scheme file as described below |
+| `RegularPrompt` | The code used to build the regular prompt. Consult the [prompt code](#2-the-prompt-code) and [advanced prompt customization](#3-advanced-prompt-customization) sections below |
+| `Notifications` | Set to either `true` or `false`, it tells _CliFM_ whether to automatically insert [notifications](#4-prompt-notifications) at the left of the prompt. You might need to set this option to `false` if building a custom prompt. See the examples provided by the prompt file |
+| `EnableWarningPrompt` | Set to either `true`  or `false`, it says whether _CliFM_ should switch to an alternative prompt used to highlight invalid/non-existent command names as you type. See the [warning prompt section](#5-the-warning-prompt) below |
+| `WarningPrompt` | The code used to build the warning prompt. If `EnableWarningPrompt` is set to `false`, this line will be ignored |
+
+To permanently set a given prompt, set `Prompt` in the color scheme file (via `cs edit`) to the name of the prompt you like, for example:
+
+```sh
+Prompt="security-scanner"
+```
+
+**Note**: The remaining prompt lines, if any, should be commented out to avoid overriding the values defined in the prompts file.
+
+### 2. The prompt code
+
+A prompt code, both for the regular and the warning ones, is build following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), string literals, and escape codes can be used to build the prompt line and its colors. This is the list of supported escape codes:
 
 | Escape code | Description |
 | --- | --- |
@@ -329,21 +357,19 @@ The following files statistics escape sequences are available as well:
 | `\?` | Amount of files of **unknown file type** in the current directory |
 | `\!` | Amount of **unstatable** files in the current directory |
 
-Escape codes for prompt notifications (mostly used for custom prompts which need to handle notifications themselves; in this case,
-`Notifications` should be set to `false` in the color scheme file to prevent automatic insertion of notifications at the left of the prompt):
+Escape codes for prompt notifications, mostly used for custom prompts which need to handle notifications themselves. In this case,
+`Notifications` should be set to `false` in the prompts file to prevent the automatic insertion of notifications at the left of the prompt (a few examples are given in the prompts file).
 
 | Escape code | Description |
 | --- | --- |
-| `\*` | An `*` + amount of selected files |
-| `\%` | An `T` + amount of trashed files |
+| `\*` | `*` + amount of selected files |
+| `\%` | `T` + amount of trashed files |
 | `\#` | `R` if root user |
-| `\)` | An `W` + amount of warning messages |
-| `\(` | An `E` + amount of error messages |
-| `\=` | An `N` + amount of notice messages |
+| `\)` | `W` + amount of warning messages |
+| `\(` | `E` + amount of error messages |
+| `\=` | `N` + amount of notice messages |
 
 **Note**: Except for `\#`, nothing is printed if the number is zero (i.e. no selected, no trashed files, and so on).
-
-<sup>1</sup> The prompt line, just as the warning prompt string and FZF options, might be defined in the configuration file as well to keep backwards compatibility. However, this will be removed in a future release.
 
 By default, for example, CliFM's prompt line is this: 
 
@@ -363,7 +389,7 @@ or, using now command substitution:
 $(whoami)@$(hostname) $(pwd)> 
 ```
 
-### Advanced prompt customization
+### 3. Advanced prompt customization
 
 Besides commands substitution, which allows you to include in the prompt any information you like via shell scripts or simple shell commands, the use of Unicode characters allows you to build colorful and modern prompts.
 
@@ -400,10 +426,9 @@ A few examples:
 | `Green beret` | ![green-beret](https://i.postimg.cc/MKf3hrTh/green-beret.png) |
 | `Cold winter` | ![cold-winter](https://i.postimg.cc/SRJ1QgGY/cold-winter.png) |
 
-The code for each of these prompts can be found in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm). To try them you can use the [prompt command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload).
+The code for each of these prompts can be found in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm). To try them out you can use the [prompt command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload).
 
-**Note**: Some of these prompts require a patched [Nerdfont](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk). \
-**Note 2**: Make sure to set `PromptStyle` in the configuration file to `custom`. In this way, prompt notifications (see below) won't be displayed: the corresponding information will be rather written to [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) to let the prompt line handle them itself (for example, via command substitution and shell commands and/or scripts).
+**Note**: Some of these prompts require a patched [Nerdfont](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk).
 
 ### A simple use case for the files statistics escape codes
 
@@ -427,7 +452,7 @@ This tells us that in the current directory we have 24 SUID files (printed in bo
 
 <sup>1</sup> See our [resources page](https://github.com/leo-arch/clifm/wiki/Resources#file-system-security).
 
-### Prompt notifications
+### 4. Prompt notifications
 
 By default, _CliFM_ prints a few notification marks at the left of the prompt:
 
@@ -441,7 +466,7 @@ By default, _CliFM_ prints a few notification marks at the left of the prompt:
 | `W` | yellow | Warning message |
 | `N` | green | A simple notice |
 
-### The warning prompt
+### 5. The warning prompt
 
 <p align="center"><img src="https://i.postimg.cc/gjZ9StRH/wprompt.gif"></p>
 
@@ -457,11 +482,11 @@ The wrong command name check is omitted if the input string:
 * Is an assignment (ex: `foo=var`)
 * It is escaped (ex: `\string`)
 
-The warning prompt could be customized by means of the same rules used by [the regular prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt). To use a custom warning prompt just modify the `WarningPromptStr` line in the color scheme file.<sup>1</sup> It defaults to `\[\e[00;02;31m\](!) > `: the last line of the regular prompt will become "`(!) > `", printed in a dimmed red color, including the input string.
+The warning prompt could be customized by means of the same rules used by [the regular prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt). To use a custom warning prompt just modify the `WarningPrompt` line in the prompts file.<sup>1</sup> It defaults to `\[\e[00;02;31m\](!) > `: the last line of the regular prompt will become "`(!) > `", printed in a dimmed red color, including the input string.
 
 To change the color of the input text while in the warning prompt use the `wp` color code (which defaults to dimmed red, just as the warning prompt itself). Consult the [colors section](#colors).
 
-To disable this feature use the `--no-warning-prompt` command line option or set the `WarningPrompt` option to `false` in the configuration file. 
+To disable this feature use the `--no-warning-prompt` command line option or set the `WarningPrompt` option to `false` in prompts file. 
 
 **NOTE**: Bear in mind that the warning prompt depends on the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), so that it won't be available if this system is disabled.
 
