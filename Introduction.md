@@ -1384,7 +1384,9 @@ To try a new prompt just issue this command: `prompt cool_prompt`. The current p
 
 Use the `edit` parameter to edit prompts to your liking. The current prompt will be automatically updated to reflect the changes.
 
-You can permanently set your cool prompt in the color schemes file (via the `cs edit` command): just set the `Prompt` line to whatever you like, either prompt codes or prompt names (as defined in the prompts file). For example, `Prompt="\x1b[0m\$ > "` or `Prompt="cool_prompt"`.
+You can permanently set your cool prompt in the color schemes file (via the `cs edit` command): just set the `Prompt` line to whatever you like, either a prompt code or a prompt name (as defined in the prompts file). For example, `Prompt="\x1b[0m\$ > "` or `Prompt="cool_prompt"`.
+
+Consult the [prompt section](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) for more information.
 
 ---
 
