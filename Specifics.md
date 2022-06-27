@@ -74,7 +74,7 @@ If `Notifications` is set to `false` for the current prompt (see the [prompt pag
 
 The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/local/share/clifm`), and if not found, it will be created anew with default values. In this file you can permanently set up _CliFM_ options, define [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases), [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands), and [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands).
 
-The following is the list of options you'll find in the configuration file:
+The following is the list of options provided by the configuration file:
 
 | Option | Default value | Description |
 | --- | --- | --- |
@@ -150,7 +150,7 @@ The following is the list of options you'll find in the configuration file:
 
 #### PROFILE FILE
 
-The profile file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`.  In this file you can add those commands you want to be executed at startup, even before files listing. You can also permanently set here some custom variables. For instance:
+The profile file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`.  In this file you can add those commands you want to be executed at startup, even before files listing. You can also permanently set here some custom variables (enable the use of internal variables using the `--int-vars` command line switch). For instance:
 
 ```sh
 dir="/path/to/dir"
@@ -165,25 +165,31 @@ user@hostname ~ $ var="This is a test"
 
 These temporary variables, unlike those defined in the profile file, will be removed at program exit.
 
+#### PROMPTS FILE
+
+This file contains prompts defintions and is found in `DATADIR/clifm/prompts.cfm`. It is automatically copied as `$XDG_CONFIG_HOME/clifm/prompts.cfm`. See the [prompt section](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) for more information.
+
 #### KEYBINDINGS FILE
 
-The keybindings file is `$XDG_CONFIG_HOME/clifm/keybindings.cfm`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`), and if not found, it will be created anew with default values. This file is used to specify the keyboard shortcuts used for some _ClifM_'s functions. The format for each keybinding is always `keyseq:function`, where `keyseq` is an escape sequence in GNU emacs style. A more detailed explanation can be found in the keybindings file itself.
+The keybindings file is `$XDG_CONFIG_HOME/clifm/keybindings.cfm`. It will be copied from `DATADIR/clifm` (usually `/usr/local/share/clifm`), and if not found, it will be created anew with default values. This file is used to specify the keyboard shortcuts used for some _ClifM_'s functions. The format for each keybinding is always `keyseq:function`, where `keyseq` is an escape sequence in GNU emacs style. A more detailed explanation can be found in the keybindings file itself.
 
 #### PLUGINS DIRECTORY
 
-The directory used to store programs or scripts pointed to by actions (in other words, [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)) is `DATADIR/clifm/plugins` (usually `/usr/share/clifm/plugins`). To modify one of these plugins, copy the corresponding plugin to the local plugins directory (`$XDG_CONFIG_HOME/clifm/plugins`) and edit it to your liking. This local plugins directory takes precedence over the system-wide one.
+The directory used to store programs or scripts pointed to by actions (in other words, [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)) is `DATADIR/clifm/plugins`. To modify one of these plugins, copy the corresponding plugin to the local plugins directory (`$XDG_CONFIG_HOME/clifm/plugins`) and edit it to your liking. This local plugins directory takes precedence over the system-wide one.
 
 #### COLORS DIRECTORY
 
-This directory, `DATADIR/clifm/colors` (usually `/usr/share/clifm/colors`), contains available [color schemes](https://github.com/leo-arch/clifm-colors) as files with a `.cfm` extension. You can create as many color schemes as you want by just dropping them in this directory. The default color scheme file (`default.cfm`) could be used as a guide. Color schemes could be copied to `$XDG_CONFIG_HOME/clifm/colors`: this local directory takes precedence over the system-wide one.
+This directory, `DATADIR/clifm/colors`, contains available [color schemes](https://github.com/leo-arch/clifm-colors) as files with a `.cfm` extension. Color schemes are automatically copied into the local directory (`$XDG_CONFIG_HOME/clifm/colors`) as soon as you ask to edit the current color scheme (via the `cs edit` command).
+
+If designing or editing a color scheme, the default one (`default.cfm`) could be used as a guide. Color schemes found in the local directory takes precedence over those in the data directory.
 
 #### ACTIONS FILE
 
-The file used to define custom actions is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/actions.cfm`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`), and if not found, it will be created anew with default values.
+The file used to define custom actions is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/actions.cfm`. It will be copied from `DATADIR/clifm`, and if not found, it will be created anew with default values.
 
 #### MIMELIST FILE
 
-The [mime list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.cfm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.cfm`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`). This file, used by [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), is just a list of file types and file names/extensions and their associated opening applications. Regular expressions are allowed.
+The [mime list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.cfm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.cfm`. It will be copied from `DATADIR/clifm`. This file, used by [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), is just a list of file types and file names/extensions and their associated opening applications.
 
 #### BOOKMARKS FILE
 
