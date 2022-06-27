@@ -46,34 +46,23 @@ Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Adv
 | `CLIFM_SELFILE` | The path to the current selection file |
 | `CLIFM_COLORLESS` | Set to `1` if running colorless (either via the **NO_COLOR** or **CLIFM_NO_COLOR** environment variables, or the `--no-color` command line option) |
 | `CLIFM_PLUGINS_HELPER` | Location of the `plugins-helper` file |
-| `CLIFM_BUS` | This variable contains the path of a pipe by means of which plugins can talk to _CliFM_. Just write to the pipe and _CliFM_ will hear and handle the message immediately after the plugin's execution. If the message is a path, _CliFM_ will run the open function, changing the current directory to the new path, if a directory, or opening it with the resource opener, if a file. Otherwise, if the message is not a path, it will be taken and executed as a command. |
+| `CLIFM_BUS` | This variable contains the path of a pipe by means of which plugins can talk to _CliFM_. See the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information. |
 
-If `PromptStyle` is set to `custom` (see the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) and its [description](https://github.com/leo-arch/clifm/wiki/Specifics/_edit#configuration-file)), the following environment variables are set to the corresponding value, allowing the prompt string itself to handle this information:
+If `Notifications` is set to `false` for the current prompt (see the [prompt page](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) for more information), the following environment variables are set to the corresponding value, allowing the prompt string itself to handle this information:
 
 | Variable name | Description |
 | --- | --- |
 | `CLIFM_STAT_SEL` | Current amount of selected files |
 | `CLIFM_STAT_TRASH` | Current amount of trashed files |
-| `CLIFM_STAT_MSG` | Current amount of system messages |
+| `CLIFM_STAT_ERROR_MSGS` | Current amount of error messages |
+| `CLIFM_STAT_WARNING_MSGS` | Current amount of warning messages |
+| `CLIFM_STAT_NOTICE_MSGS` | Current amount of notice messages |
 | `CLIFM_STAT_WS` | Current workspace number |
 | `CLIFM_STAT_EXIT` | Exit code of the last executed command |
 | `CLIFM_STAT_ROOT` | `1` if user is root (UID = 0), `0` otherwise |
 | `CLIFM_STAT_STEALTH` | `1` if running in stealth mode, `0` otherwise |
 
-### Writing to _CLIFM_BUS_
-
-```sh
-echo "/tmp" > "$CLIFM_BUS"
-```
-tells _CliFM_ to change the current directory to `/tmp`
-
-
-```sh
-echo "s *.png" > "$CLIFM_BUS"
-```
-instructs _CliFM_ to select all files in the current directory ending with ".png"
-
-The pipe (`CLIFM_BUS`) is deleted immediately after the execution of its content and recreated before running any other plugin.
+**Note**: Besides these environment variables, escape codes for state information are also available. See the prompt section referenced above.
 
 ---
 
