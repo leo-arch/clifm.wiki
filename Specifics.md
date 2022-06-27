@@ -89,6 +89,7 @@ The following is the list of options you'll find in the configuration file:
 
 | Option | Default value | Description |
 | --- | --- | --- |
+| `ApparentSize` | _false_ | Print files apparent size instead of actual device usage (Linux only) |
 | `Autocd` | _true_ | If set to _true_, a command name that is the name of a directory is executed as if it were the argument to the [`cd` command](https://github.com/leo-arch/clifm/wiki/Introduction#cd-elndir): `DIR` works just like `cd DIR` |
 | `AutoLs` | _true_ | Should files be listed automatically when changing the current directory? |
 | `AutoOpen` | _true_ | If set to _true_, a command name that is the name of a file is executed as if it were the argument to the [`open` command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application): `FILE` works just like `open FILE` |
@@ -101,7 +102,7 @@ The following is the list of options you'll find in the configuration file:
 | `CdOnQuit` | _false_ | Write the last visited directory to `$XDG_CONFIG_HOME/clifm/.last` to be later accessed by the corresponding [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) at program exit |
 | `Classify` | _true_ | If running with colors, append directory indicator and files counter to directories. If running without colors (via the `--no-colors` command line option), append file type indicator at the end of file names._<sup>1</sup>_ Bear in mind that when running in light mode the check for executable files won't be performed, and thereby no indicator will be added to executable files |
 | `ClearScreen` | _true_ | If set to _true_, clear the screen before listing files |
-| `ColorScheme` | _default_ | [Color schemes](https://github.com/leo-arch/clifm/wiki/Customization#colors) are stored in the colors directory. By default, the `default` color scheme is used. Visit https://github.com/leo-arch/clifm-colors to get a few more |
+| `ColorScheme` | _default_ | [Color schemes](https://github.com/leo-arch/clifm/wiki/Customization#colors) are stored in the colors directory. By default, the `default` color scheme is used. Visit https://github.com/leo-arch/clifm-colors to get some more |
 | `cpCmd` | _0_ | Set the default copy command. Available options are: `0` = cp, `1` = advcp, and `2` = wcp. Both 1 and 2 add a progress bar to `cp` |
 | `DirhistMap` | _false_ | If set to _true_, print a map of the current position in the directory history list, showing previous, current, and next entries |
 | `DiskUsage` | _false_ | Print the disk usage of the file system the current directory belongs to |
@@ -115,7 +116,7 @@ The following is the list of options you'll find in the configuration file:
 | `ListingMode` | _0_ | How should files be listed. This option accepts two values: `0` (vertically - `ls(1)`-like), and `1` (horizontally) |
 | `LongViewMode` | _false_ | List files properties next to file names instead of just file names |
 | `LogCmds` | _false_ | Keep a record of both external commands and internal commands able to modify the files system (e.g. `r`, `c`, `m`, and so on) |
-| `MaxFilenameLen` | _unset_ | Maximum file name length for listed files. File names larger than `MaxFilenameLen` will be trimmed at `MaxFilenameLen` using a tilde. If unset, no file name is trimmed. If running in long mode this setting is overriden by `MinFilenameTrim` |
+| `MaxFilenameLen` | _unset_ | Maximum file name length for listed files. File names larger than `MaxFilenameLen` will be trimmed at `MaxFilenameLen` using a tilde. If unset, no file name is trimmed. If running in long mode this setting is overridden by `MinFilenameTrim` |
 | `MaxDirhist` | _100_ | Maximum amount of visited directories to remember |
 | `MaxHistory` | _1000_ | Maximum amount of commands to remember |
 | `MaxLog` | _500_ | Maximum amount of logs to keep |
@@ -128,26 +129,24 @@ The following is the list of options you'll find in the configuration file:
 | `Opener` | | Choose the resource opener to open files with their default associated application. If not set, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CliFM's built-in opener, is used |
 | `Pager` | _false_ | Enable `Mas`, the files list pager |
 | `PrintSelfiles` | _false_ | If set to _true_, always print the list of selected files. Since this list could become quite extensive, you can limit the number of printed entries using the `MaxPrintSelfiles` option (`-1` = no limit, `0` = auto (never print more than half terminal height), or any custom value) |
-| `PromptStyle` | _default_ | If set to `default`, _CliFM_ state information such as selected and trashed files, system messages, user ID, and stealth mode, are automatically printed to the left of the prompt. If set to `custom`, by contrast, this information is stored in [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) to let the prompt string itself handle it. Setting this option to `custom` is mostly useful to build highly customized prompts |
 | `RestoreLastPath` | _false_ | If set to _true_, start _CliFM_ in the last visited directory (and in the last used workspace). This option overrides `StartingPath` |
 | `RlEditMode` | _1_ | Set readline editing mode: `0` for `vi` and `1` for `emacs` |
 | `SearchStrategy` | _2_ | _CliFM_ provides three search strategies: `0` = glob-only, `1` = regex-only, and `2` = glob-regex. This applies to the [quick search function](https://github.com/leo-arch/clifm/wiki/Introduction#pattern--filetype--x-dir). |
 | `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
-| `ShowHiddenFiles` | _false_ | |
+| `ShowHiddenFiles` | _false_ | Whether to show or not dot-files (file names starting with a dot) |
 | `Sort` | _1_ | Choose [sorting method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev). Only numbers are allowed |
 | `SortReverse` | _false_ | By default, _CliFM_ sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)) | 
 | `SplashScreen` | _false_ | Print CliFM's logo screen at startup |
 | `StartingPath` | Current working directory | Specify CliFM's starting path. This option is overridden by `RestoreLastPath` |
-| `Suggestions` | _true_ | Enable auto-suggestions |
+| `Suggestions` | _true_ | Enable [auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | `SuggestFiletypeColor` | _false_ | It set to true, suggest file names using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SuggestionStrategy` | _ehfjbac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SyntaxHighlighting` | _true_ | Enable/disable [syntax highlighting](#syntax-highlighting) | 
-| `TabCompletionMode` | _standard_ | The method used to display possible completions. Available options: `standard` and `fzf`. Consult the [TAB completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
+| `TabCompletionMode` | | The method used to display possible completions. Available options: `standard` and `fzf`. If unset, defaults to `fzf`, and, if the `fzf` binary is not found in **PATH**, it falls back to `standard`. Consult the [TAB completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
 | `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new _CliFM_ instance (with the [`x` command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x-dir)), this option specifies the command to be used to launch a terminal emulator to run _CliFM_ on it |
 | `Tips` | _true_ | Print a usage tip at startup |
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions |
 | `Unicode` | _true_ | Whether to be Unicode aware or not. If using a 100% ASCII setup (e.g. English), you can turn this off |
-| `WarningPrompt` | _true_ | A [warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) to warn the user about invalid command names. This feature depends on `Suggestions`. To customize this prompt consult the [Prompt section](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt). |
 | `WelcomeMessage` | _true_ | Print a welcome message at program startup |
 
 **<sup>1</sup>** List of file type indicators:
