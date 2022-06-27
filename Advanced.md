@@ -137,11 +137,26 @@ fi
 
 **2)** Plugins talk to _CliFM_ mainly via a pipe specifically created for this purpose. The path to this pipe can be found in the **CLIFM_BUS** environment variable.
 
-A plugin can [write to this pipe](https://github.com/leo-arch/clifm/wiki/Specifics#writing-to-clifm_bus), which, after the plugin's execution, will be immediately read (and then deleted) by _CliFM_. After reading this pipe, if not empty, _CliFM_ could take two possible actions:
+A plugin can write to this pipe, which, after the plugin's execution, will be immediately read (and then deleted) by _CliFM_. After reading this pipe, if not empty, _CliFM_ could take two possible actions:
 
 **a)** If the content of the pipe is a directory, it will change to that directory (as if `cd DIR` were executed from within _CliFM_ itself).
 
 **b)** Else, this content will be taken as a command (just as any command executed in _CliFM_ itself) and executed as such. For example: `s *` to select all non-hidden files in the current directory.
+
+Example:
+
+```sh
+echo "/tmp" > "$CLIFM_BUS"
+```
+tells _CliFM_ to change the current directory to `/tmp`
+
+
+```sh
+echo "s *.png" > "$CLIFM_BUS"
+```
+instructs _CliFM_ to select all files in the current directory ending with ".png"
+
+The pipe (`CLIFM_BUS`) is deleted immediately after the execution of its content and recreated before running any other plugin.
 
 Plugins can also talk to _CliFM_ by just editing or modifying _CliFM_ files. For example, to select some files, just add those files to `CLIFM_SELFILE` (or delete this file to deselect all files):
 
