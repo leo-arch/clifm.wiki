@@ -72,7 +72,7 @@ If `Notifications` is set to `false` for the current prompt (see the [prompt pag
 
 #### CONFIGURATION FILE
 
-The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/share/clifm`), and if not found, it will be created anew with default values. In this file you can permanently set up _CliFM_ options, add [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) and some [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just recall that in order to use prompt commands you must allow the use of external commands. See the [`-x` command line option](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and the [`ext` command](https://github.com/leo-arch/clifm/wiki/Introduction#ext-on-off-status).
+The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/local/share/clifm`), and if not found, it will be created anew with default values. In this file you can permanently set up _CliFM_ options, define [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases), [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands), and [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands).
 
 The following is the list of options you'll find in the configuration file:
 
