@@ -276,7 +276,13 @@ to print the properties of all selected files
 
 #### 2.1 Operating on _specific_ selected files
 
-If using the FZF mode for TAB completion, you can operate only on _some_ selected files as follows: type `CMD sel` and, without appending any space char, press <kbd>TAB</kbd>: the list of selected files will be displayed. Choose one or more of them (use <kbd>TAB</kbd> to mark entries) to operate only on those specific files. For example, to print the file properties of some specific selected files: `p sel`<kbd>TAB</kbd>, select the files you want via <kbd>TAB</kbd>, press Enter or Right (marked files will be inserted in the command line), and the press Enter, as usual.
+If using the FZF mode for TAB completion, you can operate only on _some_ selected files as follows: 
+
+```sh
+CMD sel<TAB>
+```
+
+The list of selected files will be displayed. Choose one or more of them (use <kbd>TAB</kbd> to mark entries) to operate only on those specific files. For example, to print the file properties of some specific selected files: `p sel<TAB>`, select the files you want via <kbd>TAB</kbd>, press <kbd>Enter</kbd> or <kbd>Right</kbd> (marked files will be inserted into the command line), and the press <kbd>Enter</kbd> to run the command, as usual.
 
 The [fzfsel plugin](https://github.com/leo-arch/clifm/blob/master/plugins/fzfsel.sh) (invoked via the `*` action name) can be used as well:
 
