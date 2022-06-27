@@ -410,7 +410,7 @@ Run **stat**(1) over all files tagged as `work` and all files tagged as `docs`:
 ```
 stat t:work t:docs
 ```
-**NOTE**: When using tag expressions (i.e. the `t:TAG` construct), TAB completion is available to expand the expression into one or more of the files tagged as the current tag. If using the FZF mode, multi-selection is available via the <kbd>TAB<\kbd> key.
+**NOTE**: When using tag expressions (i.e. the `t:TAG` construct), TAB completion is available to expand the expression into one or more of the files tagged as the current tag. If using the FZF mode, multi-selection is available via the <kbd>TAB</kbd> key.
 
 #### 4.1 Operating on _specific_ tagged files
 
@@ -420,7 +420,7 @@ You might not want to operate on _all_ files tagged as some specific tag, say `w
 
 Let's suppose you have a tag named `work` which contains ten tagged files, but you need to operate (say, print the file properties) only on two of them, say, `work1.odt` and `work2.odt`:
 
-```
+```sh
 p t:work<TAB>
 ```     
 The list of files tagged as `work` will be displayed via FZF. Now just mark the two files you need using <kbd>TAB</kbd>, press <kbd>Enter</kbd> or <kbd>Right</kbd>, and the full path of both files will be inserted into the command line. So, `p t:work` will be replaced by `p /path/to/work1.odt /path/to/work2.odt`.
