@@ -1204,7 +1204,7 @@ With no arguments, prints the list of messages in the current session. The `clea
 
 ---
 
-#### **n, new** _[FILE, DIR/ ...n]_
+#### **n, new** _[FILE, DIR/]..._
 
 Create new files and/or directories. File names ending with a slash (`/`) will be taken as directory names and created via the shell command `mkdir -p`. Otherwise, they will be created using the `touch` shell command. Example:
 
@@ -1212,7 +1212,7 @@ Create new files and/or directories. File names ending with a slash (`/`) will b
 n myfile mydir/
 ```
 
-If no file name is specified, the user will be asked for one. If one or more of the specified file names already exist, `.new` will be appended to the file name.
+If no file name is specified, the user will be prompted to enter one.
 
 ---
 
