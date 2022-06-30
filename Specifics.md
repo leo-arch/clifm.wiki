@@ -622,6 +622,8 @@ _<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration
 
 #### Known issues
 
+#### 1. FreeBSD
+
 Suggestions won't work on the default FreeBSD console (`vt`, _AKA_ `Newcons`), since it does not support `ECMA-48` status report commands, necessary to get the current cursor position to print suggestions. As a workaround, you can switch to the `sc` console (_AKA_ `syscons`), which does support `ECMA-48` commands. Edit `/boot/loader.conf` and set `kern.vty` to `sc`:
 
 ```sh
@@ -632,12 +634,17 @@ You might need to reboot the computer for changes to take effect.
 Now, set `CLIFM_FREEBSD_CONSOLE_SC` environment variable to `1` and run _CliFM_:
 
 ```sh
-export CLIFM_FREEBSD_CONSOLE_SC=1 && clifm
+export CLIFM_FREEBSD_CONSOLE_SC=1
+clifm
 ```
 
 However, there are two drawbacks with this workaround:
 1) X won't work
 2) <kbd>Alt</kbd> keybindings won't work either. To fix this issue consult the [Keybindings issues section](https://github.com/leo-arch/clifm/wiki/Introduction/#keybindings-issues).
+
+#### 2. NetBSD
+
+For the time being, suggestions won't work for the default NetBSD console (`wsvt25`).
 
 ---
 
