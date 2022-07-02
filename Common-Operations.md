@@ -459,7 +459,9 @@ will list all PDF files in the current working directory, the former using wildc
 
 Bear in mind that search patterns (if containing metacharacters) are evaluated first as glob expressions, and then, if no matches are found, as regular expressions.
 
-Expressions containing no pattern metacharacter are automatically transformed into a regular expression: `/.*EXP.*`. For example, `/test` becomes `/.*test.*`. By default, regular expressions (and thereby expressions containing no metacharacter) are case insensitive (glob expressions, by contrast, are always case sensitive). However, you can enable case sensitive search via the `CaseSensitiveSearch` option in the configuration file. 
+Expressions containing no pattern metacharacter are automatically transformed into a regular expression: `/.*EXP.*`. For example, `/test` becomes `/.*test.*`.<sup>1</sup>
+
+By default, regular expressions (and thereby expressions containing no metacharacter) are case insensitive (glob expressions, by contrast, are always case sensitive). However, you can enable case sensitive search via the `CaseSensitiveSearch` option in the configuration file. 
 
 To search for files in any directory other than the current one, specify the directory name as a further argument. This argument (DIR) could be an absolute path, a relative path, or an ELN. For example, 
 
@@ -506,9 +508,11 @@ will match all directories in `/etc` **NOT** ending with 's', just as `/!D*` wil
 To perform a *recursive search* use the `-x` parameter, and, optionally, a search path (`DIR`). The search will be performed using **find**(1) as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory.
 Otherwise, the search starts in `DIR`.
 
+<sup>1</sup> _CliFM_ provides three search strategies: glob-only, regex-only, and glob-regex (default). Set the desired search strategy via the `SearchStrategy` option in the configuration file.
+
 ### Search history
 
-Search entries (stored in the general history file) can be accessed via the TAB key. Just type `/` an then press <kbd>TAB</kbd> to get the list of already used search patterns.
+Search patterns (stored in the general history file) can be accessed via the TAB key. Just type `/` an then press <kbd>TAB</kbd> to get the list of already used search patterns.
 
 ---
 
