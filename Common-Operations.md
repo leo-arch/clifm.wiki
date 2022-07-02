@@ -275,6 +275,8 @@ ls -l sel
 ```
 to print the properties of all selected files
 
+**Note**: If there is a file named `sel` in the current directory, use `./sel` to distinguish it from the `sel` keyword. For example, enter `p ./sel` to tell _CliFM_ that you want to get the properties of the file named `sel` rather than the properties of the currently selected files.
+
 #### 2.1 Operating on _specific_ selected files
 
 If using the FZF mode for TAB completion, you can operate only on _some_ selected files as follows: 
