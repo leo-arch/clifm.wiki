@@ -418,15 +418,15 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | | _FILE/DIR_ | Open _FILE_ or change to _DIR_. Auto-open (`ao`) and autocd (`acd`) must be set to on (default) | `/media` or `12` (provided `12` is a valid ELN) | [Here](#filedir) |
 | `/` | | _PATTERN [-filetype] [-x] [DIR]_ | Search for files | `/*.png` | [Here](#pattern--filetype--x-dir) |
 | `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell | `;chmod 644 45` (change permissions of the file whose ELN is 45) | [Here](#cmd-cmd) |
-| `ac`, `ad` | | _ELN/FILE ... n_ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl-Alt-a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad-elnfile--n) |
+| `ac`, `ad` | | _ELN/FILE..._ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl-Alt-a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad-elnfile--n) |
 | `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | `acd off` | [Here](#acd-autocd-on-off-status) |
 | | `actions` | _[edit [APP]]_ | List actions or edit the actions file | `actions edit` | [Here](#actions-edit-app) |
 | | `alias` | _[import FILE] [ls,list] [NAME]_ | Print, list, or import aliases from FILE | `alias import ~/.bashrc` | [Here](#alias-import-file-lslist-name) |
 | `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open-on-off-status) |
 | `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back-h-hist-clear-eln) |
-| `bb` | `bleach` | _ELN/FILE ... n_ | Rename file names using only safe characters | `bb Downloads/*` | [Here](#bb-bleach-elnfile--n) |
+| `bb` | `bleach` | _ELN/FILE..._ | Rename file names using only safe characters | `bb Downloads/*` | [Here](#bb-bleach-elnfile--n) |
 | `bd` | | _NAME_ | Change to parent directory matching _NAME_ | `bd git` | [Here](#bd-name) |
-| `bl` | | _ELN/FILE ... n_ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl-elnfile--n) |
+| `bl` | | _ELN/FILE..._ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl-elnfile--n) |
 | `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_ | Manage bookmarks | `bm mybookmark` - <kbd>Alt-b</kbd> | [Here](#bm-bookmarks-a-add-path-d-del-edit-shortcut-name) |
 | `br` | `bulk` | _ELN/FILE ... n_ | Bulk rename files | `br sel` | [Here](#br-bulk-elnfile--n) |
 |  `c`, `l`, `m`, `md`, `r` | | | Copy, create a symlink, move/rename files, create a directory, and delete files respectively | `m 34 2` (move the file whose ELN is `34` to the directory whose ELN is `2`) | [Here](#c-l-e-edit-m-md-r) |
@@ -435,10 +435,10 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns-on-off) |
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
 | `cs` | `colorschemes` | _[edit [APP]] [NAME]_ | List, set or edit color schemes | `cs green-256` (change color scheme to `green-256`) | [Here](#cs-colorschemes-edit-app-name) |
-| `d` | `dup` | _SOURCE [DEST]_ | Duplicate files | `d file1 file2` | [Here](#d-dup-files) |
+| `d` | `dup` | _FILE..._ | Duplicate files | `d file1 file2` | [Here](#d-dup-files) |
 | `ds` | `desel` | _[*, a, all] [FILE ...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt-d</kbd> | [Here](#ds-desel--a-all-file-) |
 | | `edit` | _[reset] [APPLICATION]_ | Edit or generate a new configuration file | `edit` - <kbd>F10</kbd> | [Here](#edit-reset-application) |
-| `exp` | | _[FILE ...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl-Alt-e</kbd> | [Here](#exp-export-file-) |
+| `exp` | | _[FILE...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl-Alt-e</kbd> | [Here](#exp-export-file-) |
 | `ext` | | _[on, off, status]_ | Toggle external commands on/off | `ext off` | [Here](#ext-on-off-status) |
 | `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | `f` - <kbd>Shift-Right</kbd> or <kbd>Alt-k</kbd> | [Here](#f-forth-h-hist-clear-eln) |
 | `fc` | `filescounter` | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt-g</kbd> | [Here](#fc-filescounter-on-off-status) |
@@ -463,7 +463,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ | `o5` | [Here](#o-open-elnfile-application) |
 | | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) | `opener xdg-open` | [Here](#opener-default-application) |
 | `ow` | | _ELN/FILE [APPLICATION]_ | Open _FILE_ with selected application | `ow 5` | [Here](#ow-elnfilename-application)
-| `p`, `pr` | `prop` | _FILE ... n_ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-pr-prop-elnfile--n) |
+| `p`, `pr` | `prop` | _FILE..._ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-pr-prop-elnfile--n) |
 | | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
 | `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-prof-profile-ls-list-set-add-del-profile) |
 | `pg` | `pager` | _[on, off, status]_ | Toggle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager, on/off | `pg on` | [Here](#pg-pager-on-off-status) |
@@ -473,14 +473,14 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` | `rf` - <kbd>Ctrl-r</kbd> | [Here](#rf-refresh) |
 | `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file | `rl` | [Here](#rl-reload) |
 | `rr` | | _[DIR] [EDITOR]_ | Bulk remove files via a text editor | `rr mydir vi` | [Here](#rr-dir-editor) | 
-| `s` | `sel` | _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel-elnfile--n-pattern--filetype-path) |
+| `s` | `sel` | _ELN/FILE... [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel-elnfile--n-pattern--filetype-path) |
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt-s</kbd> | [Here](#sb-selbox) |
 | | `splash` | | Show the splash screen | `splash` | [Here](#splash) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort-method-rev) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
 | `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear, empty] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-empty-del-files) |
 | | `tag` | _[ls, list] [new] [rm, remove] [mv, rename] [untag] [merge] [FILE(s)] [[:]TAG]_ | Main command of the files tagging system | `tag file1 file2 :images` | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) |
-| `te` | | _FILE(s)_ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
+| `te` | | _FILE..._ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
 | | `tips` | |  Print the list of _CliFM_ tips | `tips` | [Here](#tips) |
 | `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all-files) |
 | `uc` | `unicode` | _[on, off, status]_ | Toggle Unicode on/off | `uc off` | [Here](#uc-unicode-on-off-status) |
@@ -922,7 +922,7 @@ With no arguments, list available color schemes. Use the `edit` option to open/e
 
 #### d, dup _FILE(s)_
 
-Create a duplicate of _FILE_, where _FILE_ could be either a directory or a regular file. The duplicated file name is generated by appending `.copy` to the basename of _FILE_. For example: `d /my/file` will copy `/my/file` into the current directory as `file.copy`. If `file.copy` already exists, an extra suffix will be added as follows: `file.copy-N`, where _N_ is an integer value greater than zero.
+Duplicate the file _FILE_, where _FILE_ could be either a directory or a regular file. The user will be asked for a destiny directory. The duplicated file names are generated by appending `.copy` to the basename of each source file. For example: `d /my/file` will copy `/my/file` into the directory selected by the user as `file.copy`. If `file.copy` already exists, an extra suffix will be added as follows: `file.copy-N`, where _N_ is a positive integer (starting at 1).
 
 If **rsync**(1) is found, it will be used as follows: `rsync -aczvAXHS --progress`. Else, **cp**(1) will be used: `cp -a`.
 
