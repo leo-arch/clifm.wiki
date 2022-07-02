@@ -135,6 +135,7 @@ The URI file scheme for local file systems is also supported. For example, `file
 | Restore (undelete) trashed files | `u` |  <kbd>Ctrl-Alt-u</kbd> |
 | Empty the trash can | `t clear` | |
 | Remove `FILE` from trash | `t del` | |
+| Duplicate `FILE`(s) | `d FILE(s)` | |
 | Archive/compress `FILE`(s) | `ac FILE(s)` | |
 | Dearchive/decompress `FILE` | `ad FILE` | |
 | Bulk rename `FILE`(s) | `br FILE(s)` | |
