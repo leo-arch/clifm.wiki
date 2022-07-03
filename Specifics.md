@@ -115,7 +115,7 @@ The following is the list of options provided by the configuration file:
 | `MaxPath` | _40_ | `MaxPath` is only used for the `/p` option of the prompt: the current working directory will be abbreviated to its basename (everything after last slash) whenever the current path is longer than `MaxPath` | 
 | `MinFilenameTrim` | _20_ | Minimum length at which a file name can be trimmed in long view mode (including ELN length and spaces). If running in long mode this setting overrides `MaxFilenameLen` |
 | `MinJumpRank` | _10_ | When a directory rank in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) falls below `MinJumpRank`, it will be forgotten (exception made of directories in workspaces, bookmarked and pinned directories) |
-| `Opener` | | Choose the resource opener to open files with their default associated application. If not set, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CliFM's built-in opener, is used |
+| `Opener` | _unset_ | Choose the resource opener to open files with their default associated application. If unset, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CliFM's built-in opener, is used |
 | `Pager` | _false_ | Enable `Mas`, the files list pager |
 | `PrintSelfiles` | _false_ | If set to _true_, always print the list of selected files. Since this list could become quite extensive, you can limit the number of printed entries using the `MaxPrintSelfiles` option (`-1` = no limit, `0` = auto (never print more than half terminal height), or any custom value) |
 | `RestoreLastPath` | _false_ | If set to _true_, start _CliFM_ in the last visited directory (and in the last used workspace). This option overrides `StartingPath` |
@@ -131,12 +131,13 @@ The following is the list of options provided by the configuration file:
 | `SuggestFiletypeColor` | _false_ | It set to true, suggest file names using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SuggestionStrategy` | _ehfjbac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SyntaxHighlighting` | _true_ | Enable/disable [syntax highlighting](#syntax-highlighting) | 
-| `TabCompletionMode` | | The method used to display possible completions. Available options: `standard` and `fzf`. If unset, defaults to `fzf`, and, if the `fzf` binary is not found in **PATH**, it falls back to `standard`. Consult the [TAB completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
+| `TabCompletionMode` | _unset_ | The method used to display possible completions. Available options: `standard` and `fzf`. If unset, defaults to `fzf`, and, if the `fzf` binary is not found in **PATH**, it falls back to `standard`. Consult the [TAB completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
 | `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new _CliFM_ instance (with the [`x` command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x-dir)), this option specifies the command to be used to launch a terminal emulator to run _CliFM_ on it |
 | `Tips` | _true_ | Print a usage tip at startup |
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions |
 | `Unicode` | _true_ | Whether to be Unicode aware or not. If using a 100% ASCII setup (e.g. English), you can turn this off |
 | `WelcomeMessage` | _true_ | Print a welcome message at program startup |
+| `WorkspacesNames` | _unset_ | A comma separated list of workspaces names in the form `NUM=NAME`. Example: `"1=Main,2=Extra,3=GIT"`. If unset, workspaces are unnamed |
 
 **<sup>1</sup>** List of file type indicators:
 | Indicator | File type |
