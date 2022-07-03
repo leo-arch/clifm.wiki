@@ -1551,6 +1551,8 @@ With no argument, the `ws` command prints the list of workspaces and its corresp
 
 Every time an empty workspace is created, it starts in the path of the workspace from which it was invoked (in other words, in the current working directory).
 
+Though workspaces are unnamed by default, you can name your workspaces wathever you like using the `WorkspacesNames` option in the configuration file.
+
 ---
 
 #### **x, X** _[DIR]_
