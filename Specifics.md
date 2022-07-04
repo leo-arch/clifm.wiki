@@ -457,7 +457,7 @@ TAB completion is available for the following commands/cases:
 | `sel` keyword | See [the sel keyword](#the-sel-keyword) | Yes<sup>1</sup> |
 | Deselection | Via the [`ds, desel` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel--a-all-file-) | Yes<sup>1</sup> |
 | Bookmarks | Via the [`bm` command](https://github.com/leo-arch/clifm/wiki/Introduction#bm-bookmarks-a-add-path-d-del-edit-shortcut-name). To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function | No |
-| Workspaces | Via the [`ws` command]() | No |
+| Workspaces | Via the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws-numname---) | No |
 | File tags | Via the [`tag` command and the `t:TAG` construct](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) | Yes<sup>1</sup> (only for the `t:TAG` construct and for tagged files when using the untag `tu` command) |
 | Color schemes | Via the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name) | No |
 | Profiles | Via the [`pf` command](https://github.com/leo-arch/clifm/wiki/Introduction#pf-prof-profile-ls-list-set-add-del-profile) | No |
