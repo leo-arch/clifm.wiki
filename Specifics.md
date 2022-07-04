@@ -137,7 +137,7 @@ The following is the list of options provided by the configuration file:
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions |
 | `Unicode` | _true_ | Whether to be Unicode aware or not. If using a 100% ASCII setup (e.g. English), you can turn this off |
 | `WelcomeMessage` | _true_ | Print a welcome message at program startup |
-| `WorkspacesNames` | _unset_ | A comma separated list of workspaces names in the form `NUM=NAME`. Example: `"1=Main,2=Extra,3=GIT"`. If unset, workspaces are unnamed |
+| `WorkspaceNames` | _unset_ | A comma separated list of workspace names in the form `NUM=NAME`. Example: `"1=Main,2=Extra,3=GIT"`. If unset, workspaces are unnamed |
 
 **<sup>1</sup>** List of file type indicators:
 | Indicator | File type |
@@ -791,7 +791,7 @@ or
 
 <kbd>Alt-3</kbd>
 
-Via the `WorkspacesNames` option in the configuration file you can name your workspaces whatever you like. For example, setting `WorkspacesNames` to `"1=α,2=β,3=γ"` you have the frist three workspaces named as the first three greek letters. Workspace names can be used in place of workspace numbers:
+Via the `WorkspaceNames` option in the configuration file you can name your workspaces whatever you like. For example, setting `WorkspaceNames` to `"1=α,2=β,3=γ"` you have the frist three workspaces named as the first three greek letters. Workspace names can be used in place of workspace numbers:
 
 ```sh
 ws NAME
