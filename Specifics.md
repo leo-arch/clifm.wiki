@@ -781,7 +781,7 @@ Note: The above image shows _CliFM_ running in the first workspace (`[1]`)
 
 _CliFM_ supports up to eight workspaces (also known as `tabs`). Each workspace has its own persistent path (or current directory), though everything else, like profile, settings, and selected files, is shared among workspaces. Workspaces allows the user to easily switch between the most used directories: do one thing in a workspace and then switch to a second or third one to continue working.
 
-To switch between workspaces you can use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws-num---) or press <kbd>Alt-[1-4]</kbd>. For example, to switch to workspace 3:
+To switch between workspaces you can use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws-numname---) or press <kbd>Alt-[1-4]</kbd>. For example, to switch to workspace 3:
 
 ```sh
 ws3
