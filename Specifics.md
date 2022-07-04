@@ -457,6 +457,7 @@ TAB completion is available for the following commands/cases:
 | `sel` keyword | See [the sel keyword](#the-sel-keyword) | Yes<sup>1</sup> |
 | Deselection | Via the [`ds, desel` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel--a-all-file-) | Yes<sup>1</sup> |
 | Bookmarks | Via the [`bm` command](https://github.com/leo-arch/clifm/wiki/Introduction#bm-bookmarks-a-add-path-d-del-edit-shortcut-name). To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function | No |
+| Workspaces | Via the [`ws` command]() | No |
 | File tags | Via the [`tag` command and the `t:TAG` construct](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) | Yes<sup>1</sup> (only for the `t:TAG` construct and for tagged files when using the untag `tu` command) |
 | Color schemes | Via the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name) | No |
 | Profiles | Via the [`pf` command](https://github.com/leo-arch/clifm/wiki/Introduction#pf-prof-profile-ls-list-set-add-del-profile) | No |
@@ -776,7 +777,7 @@ printf "Leaving %s ...\n" "$OLDPWD"
 
 <p align="center"><img src="https://i.postimg.cc/ZKNZVnxz/prompt2.png"></p>
 
-Note: The above image shows _CliFM_ running in the second workspace (`[2]`)
+Note: The above image shows _CliFM_ running in the first workspace (`[1]`)
 
 _CliFM_ supports up to eight workspaces (also known as `tabs`). Each workspace has its own persistent path (or current directory), though everything else, like profile, settings, and selected files, is shared among workspaces. Workspaces allows the user to easily switch between the most used directories: do one thing in a workspace and then switch to a second or third one to continue working.
 
@@ -790,13 +791,21 @@ or
 
 <kbd>Alt-3</kbd>
 
+Via the `WorkspacesNames` option in the configuration file you can name your workspaces whatever you like. For example, setting `WorkspacesNames` to `"1=α,2=β,3=γ"` you have the frist three workspaces named as the first three greek letters. Workspace names can be used in place of workspace numbers:
+
+```sh
+ws NAME
+``` 
+
+TAB completion is available for workspaces. Just type `ws` and the hit <kbd>TAB</kbd> to get the list of available workspaces (by name, if defined, of by number).
+
 You can also select your starting workspace via command line parameters using the `-w`, `--workspace` option. This option could be used in combination with positional parameters to set the starting path as well. So, to start in `/etc` in the workspace 4, run _CliFM_ as follows:
 
 ```sh
 clifm -w4 /etc
 ```
 
-By default, the prompt shows the current workspace number enclosed in square brackets, as shown in [interface description image](https://github.com/leo-arch/clifm/wiki/Introduction#interface).
+By default, the prompt displays the current workspace number (or name, if defined) enclosed in square brackets, as shown in [interface description image](https://github.com/leo-arch/clifm/wiki/Introduction#interface).
 
 Each workspace path is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/.last`, so that workspaces paths are persistent across _CliFM_ runs.
 
