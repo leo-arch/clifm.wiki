@@ -332,6 +332,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-U` | `--unicode` | Enable Unicode to correctly list file names containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
 | `-v` | `--version` | Show version details and exit |
 | `-w` | `--workspace=NUM` | Start in [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) _NUM_ |
+| `-W` | `--no-toggle-workspaces` | Workspace keybindings (by default Alt-[1-4]) do not toggle current and previous workspaces |
 | `-x` | `--no-ext-cmds` | Disallow the use of external, shell commands |
 | `-y` | `--light-mode` | Enable the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) |
 | `-z` | `--sort=METHOD` | Sort files by _[METHOD](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)_. Example: `--sort=inode` |
