@@ -584,6 +584,21 @@ A handy use for the bookmarks function, provided the `expand-bookmarks` option i
 
 **NOTE**: If you are a Ranger or a Midnight Commander user, you can import bookmarks using the [bm_import.sh](https://github.com/leo-arch/clifm/blob/master/plugins/bm_import.sh) plugin, bound by default to the `bmi` action. Just run `bmi BOOKMARKS_FILE` (usually `~/.local/share/ranger/bookmarks` for Ranger and `~/.config/mc/hotlist` for Midnight Commander).
 
+### Operating on specific bookmarks
+
+Via the `b:` construct (mostly useful if using [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)) you can operate on one or more specific bookmark paths as you normally do on any other file. For examples, issue
+
+```sh
+p b:<TAB>
+```
+to print the file properties of selected bookmarks (multi-selection is available)
+
+If fuzzy matching is enabled (via the `--fuzzy-match` command line switch), you can get a list of bookmarks filtered by the corresponding query string:
+
+```sh
+s b:work<TAB>
+```
+
 ---
 
 ## Basic usage examples
