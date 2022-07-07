@@ -836,11 +836,13 @@ Example:
 [d]documents:/home/user/documents
 ```
 
-If you want to add or remove a bookmark directly from the command line, use the 'a' and 'd' arguments respectively. Example: `bm a /media/misc` or `bm d`. You can also open a bookmark by typing `bm SHORTCUT` or `bm NAME` (in which latter case TAB completion and auto-suggestions are available).
+If you want to add or remove a bookmark directly from the command line, use the `a` and `d` arguments respectively. Example: `bm a /media/misc` or `bm d`. You can also open a bookmark by typing `bm SHORTCUT` or `bm NAME` (in which latter case TAB completion and auto-suggestions are available).
 
 A handy use for the bookmarks function, provided the expand-bookmarks option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion (and auto-suggestions).
 
----https://github.com/leo-arch/clifm/wiki/Introduction#u-undel-untrash--a-all-files
+To operate on specific bookmarks (just as if they were any other file) use the [`b:` construct](https://github.com/leo-arch/clifm/wiki/Common-Operations#operating-on-specific-bookmarks).
+
+---
 
 #### **br, bulk** _ELN/FILE ... n_
 
