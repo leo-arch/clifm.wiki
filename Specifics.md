@@ -168,6 +168,10 @@ cd arttime
 ~/.local/bin/artprint -t "Welcome to CliFM" -a $(ls ~/.local/share/arttime/textart | shuf | sed -n 1p); read -r
 ```
 
+This will print a random ascii art (taken from the `arttime` gallery) followed by a "Welcome to CliFM" message.
+
+#### Custom variables
+
 You can also permanently set here some custom variables (enable the use of internal variables using the `--int-vars` command line switch). For instance:
 
 ```sh
