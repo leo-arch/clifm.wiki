@@ -151,7 +151,24 @@ The following is the list of options provided by the configuration file:
 
 #### PROFILE FILE
 
-The profile file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`.  In this file you can add those commands you want to be executed at startup, even before files listing. You can also permanently set here some custom variables (enable the use of internal variables using the `--int-vars` command line switch). For instance:
+The profile file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`.  In this file you can add those commands you want to be executed at startup, even before files listing, for example, to display some ascii art, which can be done as follows:
+
+1. Install [arttime](https://github.com/reportaman/arttime):
+
+```sh
+mkdir build && cd build
+git clone https://github.com/reportaman/arttime
+cd arttime
+./install.sh
+```
+
+2. Add this line to the profile file:
+
+```sh
+~/.local/bin/artprint -t "Welcome to CliFM" -a $(ls ~/.local/share/arttime/textart | shuf | sed -n 1p); read -r
+```
+
+You can also permanently set here some custom variables (enable the use of internal variables using the `--int-vars` command line switch). For instance:
 
 ```sh
 dir="/path/to/dir"
