@@ -1421,6 +1421,8 @@ Remove files and/or directories in bulk using a text editor.
 
 Once in the editor, remove the lines corresponding to the files you want to delete, save changes and close the editor. Removed file names will be listed and the user asked for confirmation to actually remove these files. 
 
+An alternative way of removing files in bulk is via the selection function: [select a few files here and there](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection), and then just enter `r sel`.
+
 ---
 
 #### **s, sel** _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_
