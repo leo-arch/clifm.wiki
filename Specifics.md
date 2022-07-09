@@ -535,6 +535,30 @@ When fuzzy matching is enabled the matching process is as follows (where NEEDLE 
 
 If any of the above steps (in this order) is true, we have a match.
 
+#### No FZF? Try with FZY
+
+If FZF is not available for any reason, or if you just want to try a different fuzzy finder, _CliFM_ provides support for [a forked version of fzy](https://github.com/leo-arch/fzy) (forked, hacked, and maintained by _CliFM_ devs themselves). The procedure is quite straightforward:
+
+1. Install fzy
+
+```sh
+mkdir build && cd build
+git clone https://github.com/leo-arch/fzy
+cd fzy
+sudo make install
+```
+2. Tell _CliFM_ to run with fzy
+```sh
+clifm --fzytab
+```
+
+_CliFM_ runs fzy with the following options:
+```sh
+--read-null --pad=NUM --query="STR" --reverse --tab-accepts --right-accepts --left-aborts --lines=NUM
+```
+
+For more information about this fzy fork consult the manpage.
+
 ---
 
 ### The _sel_ keyword
