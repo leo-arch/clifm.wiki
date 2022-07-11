@@ -445,7 +445,7 @@ clifm https://some_domain
 
 ### TAB completion
 
-_CliFM_ provides two main TAB completion modes: `standard` and `fzf`.
+_CliFM_ provides two main TAB completion modes: `standard` and `fzf` (though `fzy` and `smenu` are also supported. See below)
 
 **Standard mode**
 
@@ -546,7 +546,7 @@ smenu -t -d -nNUM -P$'\n'
 
 Use the `t` key to select multiple entries.
 
-**Note**: Unlike `fzf` and `fzy`, `smenu` does not support ANSI escape codes to colorize entries nor any kind of filter to reduce the number of entries while in finder's interface.
+Type `/QUERY` to search for entries matching QUERY in the list of matches (a fuzzy search is performed by default, but can be customized via a configuration file). Consult **smenu**(1) for more information.
 
 #### Quoting system
 
