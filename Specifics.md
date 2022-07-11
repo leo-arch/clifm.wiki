@@ -544,6 +544,8 @@ For more information about this fzy fork consult the manpage.
 smenu -t -d -nNUM -P$'\n'
 ```
 
+Use the `t` key to select multiple entries.
+
 **Note**: Unlike `fzf` and `fzy`, `smenu` does not support ANSI escape codes to colorize entries nor any kind of filter to reduce the number of entries while in finder's interface.
 
 #### Quoting system
