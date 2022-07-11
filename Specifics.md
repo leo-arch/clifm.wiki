@@ -533,7 +533,7 @@ _CliFM_ runs fzy with the following options:
 --read-null --pad=NUM --query="STR" --reverse --tab-accepts --right-accepts --left-aborts --lines=NUM
 ```
 
-For more information about this fzy fork consult the manpage.
+For more information about this fzy fork consult the **fzy**(1).
 
 #### _smenu_, a different alternative
 
@@ -547,6 +547,18 @@ smenu -t -d -nNUM -P$'\n'
 Use the `t` key to select multiple entries.
 
 Type `/QUERY` to search for entries matching QUERY in the list of matches (a fuzzy search is performed by default, but can be customized via a configuration file). Consult **smenu**(1) for more information.
+
+The `smenu` interface can be customized via the **CLIFM_SMENU_OPTIONS** environment variable. For example:
+
+```sh
+-a t:1,b b:3 c:r ct:2,r sf:5,r st:6,r mt:6,b
+```
+
+If this variable is unset, the following options are used instead:
+
+```sh
+-a t:2,b b:4 c:r ct:2,r sf:6,r st:5,r mt:5,b
+```
 
 #### Quoting system
 
