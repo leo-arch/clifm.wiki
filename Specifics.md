@@ -445,7 +445,7 @@ clifm https://some_domain
 
 ### TAB completion
 
-_CliFM_ provides two TAB completion modes: `standard` and `fzf`.
+_CliFM_ provides two main TAB completion modes: `standard` and `fzf`.
 
 **Standard mode**
 
@@ -515,6 +515,37 @@ To use `fzf` global settings (defined in **FZF_DEFAULT_OPTS**), just set `FzfTab
 
 <sup>2</sup> Default values for this option are: `--color=16,prompt:6,fg+:-1,pointer:4,hl:5,hl+:5,gutter:-1,marker=2 --bind tab:accept,right:accept,left:abort --inline-info --layout=reverse-list`.
 
+#### No FZF? Try with FZY
+
+If FZF is not available for any reason, or if you just want to try a different fuzzy finder, _CliFM_ provides support for [a forked version of fzy](https://github.com/leo-arch/fzy) (forked, hacked, and maintained by _CliFM_ devs themselves). The procedure is quite straightforward:
+
+1. [Install fzy](https://github.com/leo-arch/fzy#installation)
+
+2. Tell _CliFM_ to run with fzy
+```sh
+clifm --fzytab
+```
+
+or set `TabCompletionMode` in the configuration file to `fzy`.
+
+_CliFM_ runs fzy with the following options:
+```sh
+--read-null --pad=NUM --query="STR" --reverse --tab-accepts --right-accepts --left-aborts --lines=NUM
+```
+
+For more information about this fzy fork consult the manpage.
+
+#### _smenu_, a different alternative
+
+[smenu](https://github.com/p-gen/smenu) can also be used to display TAB completion matches. Just run _CliFM_ with the `--smenutab` switch, or set `TabCompletionMode` to `smenu` in the configuration file.
+
+`smenu` is executed using the following parameters:
+```sh
+smenu -t -d -nNUM -P$'\n'
+```
+
+**Note**: Unlike `fzf` and `fzy`, `smenu` does not support ANSI escape codes to colorize entries nor any kind of filter to reduce the number of entries while in finder's interface.
+
 #### Quoting system
 
 _CliFM_ uses a Bash-style quoting system, so that this file name: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
@@ -534,26 +565,6 @@ When fuzzy matching is enabled the matching process is as follows (where NEEDLE 
 3. Check whether each character in NEEDLE is contained in HAYSTACK (in the same order they appear in NEEDLE). Ex: `doc` matches "nee<u>d</u>le-<u>o</u>n-<u>c</u>up"
 
 If any of the above steps (in this order) is true, we have a match.
-
-#### No FZF? Try with FZY
-
-If FZF is not available for any reason, or if you just want to try a different fuzzy finder, _CliFM_ provides support for [a forked version of fzy](https://github.com/leo-arch/fzy) (forked, hacked, and maintained by _CliFM_ devs themselves). The procedure is quite straightforward:
-
-1. [Install fzy](https://github.com/leo-arch/fzy#installation)
-
-2. Tell _CliFM_ to run with fzy
-```sh
-clifm --fzytab
-```
-
-_CliFM_ runs fzy with the following options:
-```sh
---read-null --pad=NUM --query="STR" --reverse --tab-accepts --right-accepts --left-aborts --lines=NUM
-```
-
-For more information about this fzy fork consult the manpage.
-
----
 
 ### The _sel_ keyword
 
