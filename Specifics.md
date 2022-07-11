@@ -535,7 +535,7 @@ _CliFM_ runs fzy with the following options:
 
 For more information about this fzy fork consult the **fzy**(1).
 
-#### _smenu_, a different alternative
+#### A different alternative: _smenu_
 
 [smenu](https://github.com/p-gen/smenu) can also be used to display TAB completion matches. Just run _CliFM_ with the `--smenutab` switch, or set `TabCompletionMode` to `smenu` in the configuration file.
 
