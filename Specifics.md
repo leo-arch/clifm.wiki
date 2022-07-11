@@ -455,7 +455,7 @@ _CliFM_ provides two main TAB completion modes: `standard` and `fzf` (though `fz
 
 ![fzftabcomp](https://i.postimg.cc/hv9yQkT6/fzf-tabcomp.png)
 
-By default, _CliFM_ uses the `fzf` mode if the `fzf` binary is found in **PATH**.<sup>1</sup> Otherwise, the standard mode (readline) is used. To force the use of the standard completion mode, run _CliFM_ with `--std-tab-comp` or set `TabCompletionMode` to `standard` in the configuration file.
+By default, _CliFM_ uses the `fzf` mode if the `fzf` binary is found in **PATH**.<sup>1</sup> Otherwise, if neither `--fzytab` nor `--smenutab` are set, the standard mode (readline's built-in) is used. To force the use of the standard completion mode, run _CliFM_ with `--stdtab` or set `TabCompletionMode` to `standard` in the configuration file.
 
 <sup>1</sup> You can get `fzf` from the [git repository](https://github.com/junegunn/fzf) or install it via your distribution's package manager.
 
