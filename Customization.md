@@ -199,7 +199,7 @@ Only `di`, `ed`, and `el` are defined. Undefined codes will be set to the defaul
 
 #### Hex color codes
 
-Six digits hexadecimal color codes are also supported using this format: `#RRGGBB[-[1-9]]`, where 1-9 is a display attribute (only one is allowed):
+Six digits hexadecimal color codes are also supported using this format: `#RRGGBB[-[1-9]]`, where 1-9 is a display attribute (only one attribute is allowed):
 
 | Number | Name |
 | --- | --- |
