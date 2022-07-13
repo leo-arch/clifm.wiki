@@ -610,7 +610,7 @@ Three search strategies are available: `glob-only`, `regex-only`, and `glob-rege
 
 Expressions containing no pattern metacharacter are automatically replaced by `/.*EXP.*`. For example `/test` becomes `/.*test.*` (or `/*test*` if the search strategy is `glob-only`).
 
-**Note**: If no parameter is provided (see below) the search expression can be expanded via the TAB key. For example, if you want to list all C files in the current directory:
+**Note**: If no parameter is provided (see below), but only a glob pattern (wildrcards) this pattern can be expanded into the corresponding matches via the TAB key. For example, if you want to list all C files in the current directory:
 
 ```sh
 /*.c<TAB>
