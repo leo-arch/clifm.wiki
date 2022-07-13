@@ -598,7 +598,7 @@ Just like most shells out there, _CliFM_ keeps a record, not only of [visited di
 
 #### _FILE/DIR_
 
-If the **autocd** and **auto-open** functions are enabled, which is the default, open _FILE_ or change directory to _DIR_. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. See the [open](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application) and [cd](https://github.com/leo-arch/clifm/wiki/Introduction#cd-elndir) commands respectively. If the file is not a directory, it will be opened with the default associated application (see the [mime command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import)). To open the file with a different application, use the [ow command](#ow-elnfilename-application) or append the desired application to the end of the input string. Ex: `file app`. Of course, `app file` also works.
+If the **autocd** and **auto-open** functions are enabled, which is the default, open _FILE_ or change directory to _DIR_. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. See the [open](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application) and [cd](https://github.com/leo-arch/clifm/wiki/Introduction#cd-elndir) commands respectively. If the file is not a directory, it will be opened with the default associated application (see the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import)). To open the file with a different application, use the [`ow` command](#ow-elnfilename-application) or append the desired application to the end of the input string. Ex: `file app`. Of course, `app file` also works.
 
 ---
 
@@ -610,7 +610,13 @@ Three search strategies are available: `glob-only`, `regex-only`, and `glob-rege
 
 Expressions containing no pattern metacharacter are automatically replaced by `/.*EXP.*`. For example `/test` becomes `/.*test.*` (or `/*test*` if the search strategy is `glob-only`).
 
-To search for files in any directory other than the current one, specify the directory name as a further argument. This argument (_DIR_) could be an absolute path, a relative path, or an ELN. For example, enter
+**Note**: If no parameter is provided (see below) the search expression can be expanded via the TAB key. For example, if you want to list all C files in the current directory:
+
+```sh
+/*.c<TAB>
+```
+
+To search for files in any directory other than the current one, specify the directory name as a further parameter. This parameter (_DIR_) could be an absolute path, a relative path, or an ELN. For example, enter
 
 ```sh
 /^A 7
