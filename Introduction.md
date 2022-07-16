@@ -1176,7 +1176,7 @@ Enable these logs via the `Logs` option in the configuration file, the `--enable
 c:[DATE] CURRENT_DIRECTORY:CMD
 ```
 
-Enable command logs using the `CmdLogs` option in the configuration file.
+Enable command logs using the `CmdLogs` option in the configuration file. Logs must be enabled.
 
 ---
 
