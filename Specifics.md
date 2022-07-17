@@ -171,6 +171,12 @@ cd arttime
 
 This will print a random ascii art (taken from the `arttime` gallery) followed by a "Welcome to CliFM" message.
 
+Or, maybe you want to make cow say a few smart lines:
+
+```sh
+fortune | cowsay; read -r
+```
+
 #### Custom variables
 
 You can also permanently set here some custom variables (enable the use of internal variables using the `--int-vars` command line switch). For instance:
