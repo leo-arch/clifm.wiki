@@ -23,7 +23,9 @@
 
 ## Environment
 
-The following variables are read at initialization time:
+The environment (if not running in [secure environment mode](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment)) is inherited from the currently running shell. Once in _CliFM_, use [**env**(1)](https://www.unix.com/man-page/posix/1posix/env/) to get the list of currently set environment variables.
+
+The following variables are read (if set) at initialization time:
 
 | Variable name | Description |
 | --- | --- |
