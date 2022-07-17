@@ -70,7 +70,7 @@ If `Notifications` is set to `false` for the current prompt (see the [prompt pag
 
 ## Files
 
-**NOTE**: If `$XDG_CONFIG_HOME` is not set, `$HOME/.config/` is used instead.
+**Note**: If `$XDG_CONFIG_HOME` is not set, `$HOME/.config/` is used instead.
 
 #### CONFIGURATION FILE
 
