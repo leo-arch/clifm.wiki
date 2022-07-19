@@ -66,6 +66,7 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 | [rgfind.sh](https://github.com/leo-arch/clifm/tree/master/plugins/rgfind.sh) | `//` | Recursively search files by content | [fzf](https://github.com/junegunn/fzf) and [ripgrep](https://github.com/BurntSushi/ripgrep) |
 | [update.sh](https://github.com/leo-arch/clifm/tree/master/plugins/update.sh) | `update` | Check for _CliFM_ updates | |
 | [vid_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/vid_viewer.sh) | `vid` | View video thumbnails | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
+| [virtualize.sh](https://github.com/leo-arch/clifm/tree/master/plugins/virtualize.sh) | `vt` | Create a virtual directory for a set of files | | 
 | [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | Set image as wallpaper | feh, xloadimage or hsetroot |
 
 <sup>1</sup> Consult the [Send files to Android device](#send-files-to-android-device) section for details.
