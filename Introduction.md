@@ -384,11 +384,12 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--secure-env` | Run _CliFM_ in a secure environment (regular mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
 | | `--secure-env-full` | Run _CliFM_ in a secure environment (full mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
-| | `--si` | Calculate sizes in powers of 1000 instead of 1024, as defnied in the International System of Units (SI) | 
+| | `--si` | Calculate sizes in powers of 1000 instead of 1024, as defined by the International System of Units (SI) | 
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
 | | `--std-tab-comp` | Use the standard mode (readline) for TAB completion.
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
-| | `--virtual-dir-full-paths` | Print file names in [virtual directories]() as full paths instead of just base names |
+| | `--virtual-dir=PATH` | Use `PATH` as CliFM's [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) |
+| | `--virtual-dir-full-paths` | Print file names in [virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) as full paths instead of just base names |
 
 <sup>1</sup> When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
 
