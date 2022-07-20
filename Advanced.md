@@ -9,7 +9,7 @@
 * [Git integration](#git-integration)
 * [Icons](#icons-smirk)
 * [Files filters](#files-filters)
-* [Standard input](#standard-input)
+* [Virtual directories](#virtual-directories)
 * [Wildcards and REGEX](#wildcards-and-regex)
 * [Multiple instances](#multiple-instances)
 * [CD on quit](#cd-on-quit)
@@ -387,13 +387,28 @@ Use the quick search function (supporting both regular expressions, wildcards, a
 
 ---
 
-## Standard input
+## Virtual directories
 
-_CliFM_ is able to read and list paths from the input stream (**STDIN**). Each path in the list should be an absolute path, terminated with a new line character (\n) and stripped from extra characters not belonging to the path itself. The size of the input stream buffer is 262MiB (65536
-paths, provided each path takes **PATH_MAX** bytes (4096 by default)).
+_CliFM_ is able to read and list files from the standard input stream (**STDIN**). Each file in the list should be an absolute path, terminated with a new line character (\n) and stripped from extra characters not belonging to the path itself. The size of the input stream buffer is 262MiB (65536 paths, provided each path takes **PATH_MAX** bytes (4096 by default)).
 
-Each file passed via standard input will be stored as a symbolic link pointing to the original file in a temporary directory (which will be
-deleted at program exit) and listed on startup. Bear in mind that the restore last path function is disabled when listing in this way. Examples:
+Each file passed via standard input is stored as a symbolic link pointing to the original file in a temporary directory (called here virtual directory) with read-only (0500) permissions. This directory, and all its contents, will be deleted at program exit.
+
+The user can operate on these files as if they were any other regular file, since **all operations performed on these symbolic links** (provided the current working directory is the virtual directory where all these files are stored) **are performed on the target files and NOT on the symbolic links themselves**.
+
+Once in the virtual directory, files are listed by default using only the base name of the target file. For example, if the target file is `/home/user/Downloads/myfile.tar.gz`, this file will be listed as `myfile.tar.gz`. If this file already exists in the virtual directory (because there is another target file with the same base name, say, `/home/user/Documents/tars/myfile.tar.gz`), a random six digits suffix will be appended to the file (for instance, `myfile.tar.gz.12Rgj6`).
+
+Since this listing mode does not allow the user to get a clear idea of the actual location of each listed file, a keybinding (by default <kbd>Alt-w</kbd>) is available to toggle short (base names only) and long file names: in this latter case, file names are listed using the full path of the target file, replacing slashes by colons (`:`). For example, if the target file is `/home/user/Downloads/myfile.tar.gz`, it will be listed in the virtual directory as `home:user:Downloads:myfile.tar.gz`.
+ 
+**Note**: Bear in mind that the restore last path function is disabled when listing in this way.
+
+_CliFM_ provides to ways of using virtual directories:
+
+1. Reading files from the standard input
+2. Listing sets of files via the [virtualize.sh](https://github.com/leo-arch/clifm/blob/master/plugins/virtualize.sh) plugin (which is in fact a special use case of point 1)
+
+### 1. Standard input
+
+Examples:
 
 ```sh
 ls -Ad /var/* | clifm
@@ -416,7 +431,29 @@ ls -Ad $PWD/* > list.txt
 clifm < list.txt
 ```
 
-All operations performed on these symbolic links (provided the current working directory is the temporary directory where all these files are stored) will be performed on the target files and NOT on the symbolic links themselves.
+### 2. The virtualization plugin
+
+The [virtualize.sh](https://github.com/leo-arch/clifm/blob/master/plugins/virtualize.sh) plugin, bound by default to the `vt` action name, is intended to provide an easy way of listing sets or collections of files, such as selected, tagged, or bookmarked files. For example, to send all selected files to a virtual directory, you can issue this command:
+
+```sh
+vt sel
+```
+
+and, if you want rather files tagged as `PDF`:
+
+```sh
+vt t:PDF
+```
+
+Of course, individual files can also be used:
+
+```sh
+vt file1 file2 file3
+```
+
+Once executed, the `vt` plugin will launch a new instance of _CliFM_ (on a new terminal emulator window)<sup>1</sup> where you can operate on the specified files as if they were just normal files. Once done, quit this new instance (via the `q` command) to return to the primary instance of _CliFM_.
+
+<sup>1</sup> By default, the terminal emulator used is `xterm`, but can easily be customized by just editing the plugin script (`virtualize.sh`).
 
 ---
 
