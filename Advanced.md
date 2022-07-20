@@ -383,15 +383,15 @@ Use the quick search function (supporting both regular expressions, wildcards, a
 
 ```
 // strncmp
-``` 
+```
 
 ---
 
 ## Virtual directories
 
-_CliFM_ is able to read and list files from the standard input stream (**STDIN**). Each file in the list should be an absolute path, terminated with a new line character (\n) and stripped from extra characters not belonging to the path itself. The size of the input stream buffer is 262MiB (65536 paths, provided each path takes **PATH_MAX** bytes (4096 by default)).
+_CliFM_ is able to read and list files from the standard input stream (**STDIN**). Each file in the list should be an absolute path, terminated with a new line character (`\n`) and stripped from extra characters not belonging to the path itself. The size of the input stream buffer is 262MiB (65536 paths, provided each path takes **PATH_MAX** bytes (4096 by default)).
 
-Each file passed via standard input is stored as a symbolic link pointing to the original file in a temporary directory (called here virtual directory) with read-only (0500) permissions. This directory, and all its contents, will be deleted at program exit.
+Each file passed via standard input is stored as a symbolic link pointing to the original file in a temporary directory (called here virtual directory) with read-only (0500) permissions. By default, the system temporary directory (usually `/tmp/clifm/USER/vdir.XXXXXX`, where XXXXXX is a random six digits string) is used. To specify a custom virtual directory use the `--virtual-dir` command line flag. This directory, and all its contents, will be deleted at program exit.
 
 The user can operate on these files as if they were any other regular file, since **all operations performed on these symbolic links** (provided the current working directory is the virtual directory where all these files are stored) **are performed on the target files and NOT on the symbolic links themselves**.
 
