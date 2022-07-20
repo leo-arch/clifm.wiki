@@ -399,6 +399,8 @@ Once in the virtual directory, files are listed by default using only the base n
 
 Since this listing mode does not allow the user to get a clear idea of the actual location of each listed file, a keybinding (by default <kbd>Alt-w</kbd>) is available to toggle short (base names only) and long file names: in this latter case, file names are listed using the full path of the target file, replacing slashes by colons (`:`). For example, if the target file is `/home/user/Downloads/myfile.tar.gz`, it will be listed in the virtual directory as `home:user:Downloads:myfile.tar.gz`.
  
+If you prefer the long names approach, you can use the `--virtual-dir-full-paths` command line flag. 
+
 **Note**: Bear in mind that the restore last path function is disabled when listing in this way.
 
 _CliFM_ provides to ways of using virtual directories:
