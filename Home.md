@@ -70,6 +70,7 @@
     - [Keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings)
     - [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases)
     - [Profile and prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands)
+  - [Virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories)
   - [cp/mv progress bar](https://github.com/leo-arch/clifm/wiki/Advanced#cpmv-with-a-progress-bar)
   - [Send files to Android device](https://github.com/leo-arch/clifm/wiki/Advanced#send-files-to-android-device)
   - [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration)
@@ -80,7 +81,6 @@
   - [File picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker)
   - [Files lister (ls-mode)](https://github.com/leo-arch/clifm/wiki/Advanced#files-lister-ls-mode)
   - [Subshell notification](https://github.com/leo-arch/clifm/wiki/Advanced#subshell-notification)
-  - [Standard input](https://github.com/leo-arch/clifm/wiki/Advanced#standard-input)
   - [Bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-rename)
   - [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
 
