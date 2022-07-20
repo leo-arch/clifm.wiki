@@ -388,6 +388,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
 | | `--std-tab-comp` | Use the standard mode (readline) for TAB completion.
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
+| | `--virtual-dir-full-paths` | Print file names in [virtual directories]() as full paths instead of just base names |
 
 <sup>1</sup> When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
 
@@ -1611,6 +1612,7 @@ This function is only available for graphical environments.
 | <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> | Toggle hidden files on/off | `toggle-hidden` |
 | <kbd>Ctrl-Alt-l</kbd> | Toggle max file name length on/off | `toggle-max-name-len` |
 | <kbd>Ctrl-Alt-i</kbd> | Toggle disk usage analyzer mode on/off | `toggle-disk-usage` |
+| <kbd>Alt-w</kbd> | Toggle full path file names in virtual directories | `toggle-virtualdir-full-paths` |
 | <kbd>Ctrl-r</kbd> | Refresh the screen (reprint files in current directory and update prompt) | `refresh-screen` |
 | <kbd>Alt-t</kbd> | Clear program messages | `clear-msgs` |
 | <kbd>Alt-m</kbd> | List mountpoints | `mountpoints` |
