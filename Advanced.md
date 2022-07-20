@@ -401,7 +401,9 @@ Since this listing mode does not allow the user to get a clear idea of the actua
  
 If you prefer the long names approach, you can use the `--virtual-dir-full-paths` command line flag. 
 
-**Note**: Bear in mind that the restore last path function is disabled when listing in this way.
+**Tip**: If file names are too long, specially if using the long name mode, you can toggle max name length on/off pressing <kbd>Ctrl-Alt-l</kbd>.
+
+**Note**: Since the virtual directory is deleted at program exit, the restore last path function is disabled when listing in this way.
 
 _CliFM_ provides to ways of using virtual directories:
 
