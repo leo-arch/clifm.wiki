@@ -982,6 +982,26 @@ The total size of the current directory, plus the name and size of the largest f
 
 ---
 
+## Desktop notifications
+
+Errors, warnings, and notices are sent to the notification daemon instead of being printed immediately before the next prompt.
+
+To enable this feature use the `--desktop-notifications` command line flag or set `DesktopNotifications` to `true` in the configuration file (< kbd>F10</kbd>).
+
+Notifications are sent using the following command:
+
+| OS | Command |
+| --- | --- |
+| `Linux/BSD` | `notify-send -u "TYPE" "TITLE" "MSG"` |
+| `MacOS` |  `osascript -e 'display notification "MSG" subtitle "TYPE" with title "TITLE"'`
+| `Haiku` | `notify --type "TYPE" --title "TITLE" "MSG"` |
+
+**Note**: It is the notification daemon itself who takes care of actually printing notifications on your screen. For troubleshoting, consult your daemon's documentation.
+
+**Tip**: You can always check notifications using the [`msg` command](https://github.com/leo-arch/clifm/wiki/Introduction#msg-messages-clear).
+
+---
+
 ## Security
 
 Since _CliFM_ executes OS commands, it needs to provide a way to securely run these commands, specially when it comes to untrusted environments. Two features are provided to achieve this aim:
