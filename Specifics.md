@@ -16,6 +16,7 @@
 * [Light mode](#light-mode)
 * [Stealth mode](#stealth-mode)
 * [Disk usage analyzer mode](#disk-usage-analyzer)
+* [Desktop notifications](#desktop-notifications)
 * [Security](#security)
 * [Tiling WM's and terminal multiplexers](#a-note-on-tiling-window-managers-and-terminal-multiplexers)
 
