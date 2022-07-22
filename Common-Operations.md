@@ -520,7 +520,45 @@ Search patterns (stored in the general history file) can be accessed via the TAB
 
 ## File details
 
-By default, _CliFM_ only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to output of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
+### Long/detail view mode
+
+By default, _CliFM_ only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
+
+Five fields are displayed by default (in this order)
+1. File name
+2. File attributes
+3. User/group IDs
+4. Last modification time
+5. File size
+
+Exception made of the first field, which is always displayed, the remaining four fields could be toggled on/off using the `PropFields` option in the configuration file. `Propfields` takes a string of four characters specifying which fields should be displayed. These characters are:
+
+| Character | Description |
+| --- | --- |
+| `a` | File Attributes |
+| `i` | User/group IDs |
+| `t` | Last modification time |
+| `s` | File size |
+
+For example, to display all of these fields (which is the default):
+
+```sh
+PropFields="aits"
+```
+
+or, if you prefer to list only file attributes and file size:
+
+```sh
+PropFields="as"
+```
+
+Use a single dash to disable all fields (except for file name):
+
+```sh
+PropFields="-"
+```
+
+### More details?
 
 To get more detailed information about one or more files properties, use the `p` command (short for `prop`). For example:
 
