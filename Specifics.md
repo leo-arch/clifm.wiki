@@ -987,7 +987,7 @@ The total size of the current directory, plus the name and size of the largest f
 
 Errors, warnings, and notices are sent to the notification daemon instead of being printed immediately before the next prompt.
 
-To enable this feature use the `--desktop-notifications` command line flag or set `DesktopNotifications` to `true` in the configuration file (< kbd>F10</kbd>).
+To enable this feature use the `--desktop-notifications` command line flag or set `DesktopNotifications` to `true` in the configuration file (<kbd>F10</kbd>).
 
 Notifications are sent using the following command:
 
