@@ -504,14 +504,7 @@ Sometimes it is useful to have several open windows each running a terminal, and
 
 This shell function allows your shell to cd into the last directory visited by _CliFM_ to keep directories in sync. The general procedure is quite simple: run _CliFM_ and, after exit, read the .last file and cd into the path specified there.
 
-1) Customize the below function (you can find it in `/usr/share/clifm/functions/cd_on_quit.sh`) as you need and source the file from your shell configuration file (e.g., `.bashrc`, `.zshrc`, etc):
-
-```sh
-source /usr/share/clifm/functions/cd_on_quit.sh
-```
-
-2) Restart your shell (for changes to take effect)
-3) Run _CliFM_ using the name of the function below instead of the usual `clifm`: `c [OPTIONS] [PATH]`
+1) Customize the below function (you can find it in `/usr/share/clifm/functions/cd_on_quit.sh`) as you need:
 
 ```sh
 c() {
@@ -524,48 +517,78 @@ c() {
 	fi
 }
 ```
+
+2) Source the file:
+
+```sh
+source /usr/share/clifm/functions/cd_on_quit.sh
+```
+
+or just copy the function to your shell configuration file (e.g., `.bashrc`, `.zshrc`, etc).
+
+3) Restart your shell (for changes to take effect)
+4) Run _CliFM_ using the name of the function below instead of the usual `clifm`:
+
+```sh
+c [OPTIONS] [PATH]
+```
+
+Once you quit _CliFM_, your shell will change to the last visited directory.
+
 ---
 
 ## File picker
 
 This file picker function allows you to use _CliFM_ as a file selector or picker for another shell command.
 
-**Usage**: p CMD [ARGS ...], where CMD (plus its corresponding parameters) is the command that should pick selected files. For example, `p ls -l`. _CliFM_ will be executed: select the files you need and quit. Finally, selected files will be passed to CMD.
-
-1) Customize the below function (you can find it in `/usr/share/clifm/functions/file_picker.sh`) as you need and source the file from you shell configuration file (`.bashrc`, `.zshrc`, etc):
-
-```sh
-source /usr/share/clifm/functions/file_picker.sh
-```
-
-2) Restart your shell for changes to take effect.
-3) Run the `p` function as specified above in the usage notice.
+1) Customize the below function (you can find it in `/usr/share/clifm/functions/file_picker.sh`) as you need:
 
 ```sh
 p() {
-
-	if [ -z "$1" ]; then
-		printf "Usage: p CMD [ARGS ...]\n" >&2
-		return
-	fi
-
+	# Options to be passed to clifm
 	CLIFM_OPTIONS=""
 
-	# shellcheck disable=SC2086
 	clifm $CLIFM_OPTIONS
-	file="$(find "${XDG_CONFIG_HOME:=${HOME}/.config}/clifm" -name 'selbox*')"
-	if [ -z "$file" ]; then
-		file="$(find /tmp/clifm -name 'selbox*')"
+	sel_file="$(find "${XDG_CONFIG_HOME:=${HOME}/.config}/clifm" -name 'selbox*')"
+	if [ -z "$sel_file" ]; then
+		sel_file="$(find /tmp/clifm -name 'selbox*')"
 	fi
 
-	if [ -f "$file" ]; then
-		"$@" "$(cat "$file")"
-		rm -- "$file"
+	if [ -f "$sel_file" ]; then
+		cmd=""
+		while [ -z "$cmd" ]; do
+			printf "Enter command ('q' to quit): "
+			read -r cmd
+		done
+
+		[ "$cmd" != "q" ] && sed 's/ /\\ /g' "$sel_file" | xargs $cmd
+		rm -- "$sel_file"
 	else
 		printf "No selected files\n" >&2
 	fi
 }
 ```
+
+2) Source the file:
+
+```sh
+source /usr/share/clifm/functions/file_picker.sh
+```
+
+or just copy the function to your shell configuration file (e.g., `.bashrc`, `.zshrc`, etc).
+
+3) Restart your shell for changes to take effect.
+4) Run the `p` function:
+
+```sh
+p
+```
+
+(yes, just `p`)
+
+_CliFM_ will be executed: select the files you need and quit via the `q` command \
+You will be asked for a command to execute over selected files, for example: `ls -l`
+
 ---
 
 ## Files lister (ls-mode)
