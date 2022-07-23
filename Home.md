@@ -53,6 +53,7 @@
   - [Light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode)
   - [Stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode)
   - [Disk usage analyzer](https://github.com/leo-arch/clifm/wiki/Specifics#disk-usage-analyzer)
+  - [Desktop notifications](https://github.com/leo-arch/clifm/wiki/Specifics#desktop-notifications)
   - [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment)
   - [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files)
   - [Tiling WM's and terminal multiplexers](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-on-tiling-window-managers-and-terminal-multiplexers)
