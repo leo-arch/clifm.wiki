@@ -524,14 +524,14 @@ Search patterns (stored in the general history file) can be accessed via the TAB
 
 By default, _CliFM_ only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
 
-Five fields are displayed by default (in this order)
+Five fields are displayed by default (in this order) for each listed file:
 1. File name
 2. File attributes
-3. User/group IDs
+3. User/group IDs (numeric values)
 4. Last modification time
 5. File size
 
-Exception made of the first field, which is always displayed, the remaining four fields could be toggled on/off using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of four characters specifying which fields should be displayed. These characters are:
+Exception made of the first field, which is always displayed, the remaining four fields could be toggled on/off using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of four or less characters specifying which fields should be displayed. These characters are:
 
 | Character | Description |
 | --- | --- |
