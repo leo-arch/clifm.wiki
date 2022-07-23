@@ -999,6 +999,8 @@ Notifications are sent using the following command:
 
 **Note**: It is the notification daemon itself who takes care of actually printing notifications on your screen. For troubleshoting, consult your daemon's documentation.
 
+**Disclaimer**: A working notification system is required for this feature to work. See https://wiki.archlinux.org/title/Desktop_notifications
+
 **Tip**: You can always check notifications using the [`msg` command](https://github.com/leo-arch/clifm/wiki/Introduction#msg-messages-clear).
 
 ---
