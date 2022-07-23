@@ -531,7 +531,7 @@ Five fields are displayed by default (in this order)
 4. Last modification time
 5. File size
 
-Exception made of the first field, which is always displayed, the remaining four fields could be toggled on/off using the `PropFields` option in the configuration file. `Propfields` takes a string of four characters specifying which fields should be displayed. These characters are:
+Exception made of the first field, which is always displayed, the remaining four fields could be toggled on/off using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of four characters specifying which fields should be displayed. These characters are:
 
 | Character | Description |
 | --- | --- |
