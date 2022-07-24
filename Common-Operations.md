@@ -526,7 +526,7 @@ By default, _CliFM_ only lists file names. To toggle to detail or long view mode
 
 Five fields are displayed by default (in this order) for each listed file:
 1. File name
-2. File attributes
+2. File permissions
 3. User/group IDs (numeric values)
 4. Last modification time
 5. File size
@@ -535,7 +535,7 @@ Exception made of the first field, which is always displayed, the remaining four
 
 | Character | Description |
 | --- | --- |
-| `a` | File Attributes |
+| `p` | File permissions |
 | `i` | User/group IDs |
 | `t` | Last modification time |
 | `s` | File size |
@@ -543,13 +543,13 @@ Exception made of the first field, which is always displayed, the remaining four
 For example, to display all of these fields (which is the default):
 
 ```sh
-PropFields="aits"
+PropFields="pits"
 ```
 
-or, if you prefer to list only file attributes and file size:
+or, if you prefer to list only file permissions and file size:
 
 ```sh
-PropFields="as"
+PropFields="ps"
 ```
 
 Use a single dash to disable all fields (except for file name):
