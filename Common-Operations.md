@@ -558,7 +558,7 @@ Use a single dash to disable all fields (except for file name):
 PropFields="-"
 ```
 
-<sup>1</sup> The file's size is affected by the `--si` and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz-on-off) can also be used to toggle full-dir-size on/off on the fly.
+<sup>1</sup> The file's size is affected by the `--si`, `--apparent-size`, and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz-on-off) can also be used to toggle full-dir-size on/off on the fly.
 
 ### More details?
 
