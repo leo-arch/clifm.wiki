@@ -537,7 +537,7 @@ Exception made of the first field, which is always displayed, the remaining four
 | --- | --- |
 | `p`\|`n` | File permissions: either symbolic (`p`) or numeric/octal (`n`) notation |
 | `i` | User/group IDs (numeric) |
-| `a`\|`c`\|`m` | Time stamp: either last (m)odification, (a)ccess, or status (c)hange time |
+| `a`\|`m`\|`c` | Time stamp: either last (a)ccess, (m)odification, or status (c)hange time |
 | `s` | File size<sup>1</sup> |
 
 For example, to display all of these fields (symbolic permissions and modification time, which is the default):
