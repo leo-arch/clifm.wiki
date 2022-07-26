@@ -536,6 +536,7 @@ Exception made of the first field, which is always displayed, the remaining four
 | Character | Description |
 | --- | --- |
 | `p` | File permissions |
+| `n` | Same as `p`, but uses numeric/octal notation |
 | `i` | User/group IDs |
 | `t` | Last modification time |
 | `s` | File size |
@@ -546,10 +547,10 @@ For example, to display all of these fields (which is the default):
 PropFields="pits"
 ```
 
-or, if you prefer to list only file permissions and file size:
+or, if you prefer to list only file permissions (numeric) and file size:
 
 ```sh
-PropFields="ps"
+PropFields="ns"
 ```
 
 Use a single dash to disable all fields (except for file name):
