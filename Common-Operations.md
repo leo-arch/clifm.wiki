@@ -528,17 +528,17 @@ Five fields are displayed by default (in this order) for each listed file:
 1. File name
 2. File permissions
 3. User/group IDs (numeric values)
-4. Last modification time
+4. Time stamp
 5. File size
 
 Exception made of the first field, which is always displayed, the remaining four fields could be toggled on/off using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of four or less characters specifying which fields should be displayed. These characters are:
 
 | Character | Description |
 | --- | --- |
-| `p`\|`n` | File permissions. Either symbolic (`p`) or numeric/octal (`n`) notation |
+| `p`\|`n` | File permissions: either symbolic (`p`) or numeric/octal (`n`) notation |
 | `i` | User/group IDs (numeric) |
-| `a`\|`c`\|`m` | Last (m)odification, (a)ccess, or status (c)hange time |
-| `s` | File size |
+| `a`\|`c`\|`m` | Time stamp: either last (m)odification, (a)ccess, or status (c)hange time |
+| `s` | File size<sup>1</sup> |
 
 For example, to display all of these fields (symbolic permissions and modification time, which is the default):
 
@@ -557,6 +557,8 @@ Use a single dash to disable all fields (except for file name):
 ```sh
 PropFields="-"
 ```
+
+<sup>1</sup> The file's size is affected by the `--si` and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz-on-off) can also be used to toggle full-dir-size on/off on the fly.
 
 ### More details?
 
