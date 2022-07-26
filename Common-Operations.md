@@ -535,16 +535,15 @@ Exception made of the first field, which is always displayed, the remaining four
 
 | Character | Description |
 | --- | --- |
-| `p` | File permissions |
-| `n` | Same as `p`, but uses numeric/octal notation |
-| `i` | User/group IDs |
-| `t` | Last modification time |
+| `p`\|`n` | File permissions. Either symbolic (`p`) or numeric/octal (`n`) notation |
+| `i` | User/group IDs (numeric) |
+| `a`\|`c`\|`m` | Last (m)odification, (a)ccess, or status (c)hange time |
 | `s` | File size |
 
-For example, to display all of these fields (which is the default):
+For example, to display all of these fields (symbolic permissions and modification time, which is the default):
 
 ```sh
-PropFields="pits"
+PropFields="pims"
 ```
 
 or, if you prefer to list only file permissions (numeric) and file size:
