@@ -648,33 +648,35 @@ abc3
 ...
 ```
 
-It is clear that renaming the files one by one with the shell `mv` command is not a great solution. This is where a bulk rename function comes in handy. To invoke this function in CliFM use the `br` command followed by the names of those files to be renamed. Wildcards and regular expressions are allowed. For example:
+It is clear that renaming the files one by one with the shell `mv` command is not a great solution. This is where a bulk rename function comes in handy. To invoke this function in _CliFM_ use the `br` command followed by the names of those files to be renamed. Wildcards and regular expressions are allowed. For example:
 
 ```
 br abc*
 ```
 
-Each file name to be renamed will copied into a text file and opened via the default associated application. Here you can modify each file name as you please. Once the file is saved and the editor is closed, CLiFM will ask you for confirmation: if you accept, all files will be renamed at once.
+Each file name to be renamed will copied into a text file and opened via the default associated application. Here you can modify each file name as you please. Once the file is saved and the editor is closed, _CliFM_ will ask you for confirmation: if you accept, all files will be renamed at once.
 
 ---
 
 ## Archives
 
-By invoking some external tools, CliFM provides archiving and compression support. This is the list of dependencies:
+By invoking some external tools, _CliFM_ provides archiving and compression support. This is the list of dependencies:
 
 | Dependencies | Functions |
 | --- | --- |
 | `zstd` | Everything related to Zstandard |
 | `mkisofs` (provided by cdrtools) | Create an ISO 9660 file |
-| `7z` (provided by `p7zip`) and `mount` | Operate on ISO 9660 files | 
+| `7z` (provided by `p7zip`) and `mount` <sup>1</sup> | Operate on ISO 9660 files | 
 | [archivemount](https://github.com/cybernoid/archivemount) | Mount archives |
 | `atool` | Extraction/decompression, listing, and repacking archives |
+
+<sup>1</sup> Mounting ISO files is restricted to Linux only
 
 The commands used to manage archives are `ac` and `ad`, the former for compression/archiving and the latter for decompression/dearchiving.
 
 ### 1. Archiving
 
-Archiving files, via the `ac` command, is quite straghtforward and involves only two steps:
+Archiving files, via the `ac` command, is quite straightforward and involves only two steps:
 
 1) Select files to be archived. This can be done either via the [selection function](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) (`s`) or directly telling `ac` what files are to be archived:
 
