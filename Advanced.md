@@ -423,10 +423,12 @@ This command will pass all files in `/var` to _CliFM_
 If you need to perform more specific queries, you can use **find**(1) as follows:
 
 ```sh
-find -maxdepth 1 -size +500k -print0 | tr '\0' '\n' | sed 's/\.\///g' | clifm
+find -maxdepth 1 -size +500k -print0 | tr '\0' '\n' | sed 's/\.\///g' | clifm --no-restore-last-path
 ```
 
 The above command will pass all files in the current directory bigger than 500KiB to _CliFM_.
+
+**Note**: If restore-last-path is enabled in the configuration file, and you pass to _CliFM_ relative paths, and CliFM's last path is not the current directory, then it has no way to locate those files in the file system. To avoid this scenario, always run with `--no-restore-last-path`.
 
 You can also use stream redirection:
 
