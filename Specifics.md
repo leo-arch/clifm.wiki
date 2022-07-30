@@ -960,7 +960,7 @@ To start _CliFM_ in stealth mode use the `-S, --stealth-mode` command line optio
 
 An uppercase `s` (by default bold blue) at the left of the prompt indicates that you are running in stealth mode.
 
-<sup>1</sup> Though not required by the [POSIX](http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap10.html) nor the [FSH](https://www.pathname.com/fhs/pub/fhs-2.3.html#TMPTEMPORARYFILES) standards, `/tmp` is nowadays almost always mounted as a `tmpfs` (RAM) file system.
+<sup>1</sup> Nowadays, `/tmp` is almost always mounted as a `tmpfs` (RAM) file system. However, bear in mind that this is required neither by the [POSIX](http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap10.html) nor the [FSH](https://www.pathname.com/fhs/pub/fhs-2.3.html#TMPTEMPORARYFILES) standards: even running in stealth mode, _CliFM_ might be writing to disk after all.
 
 ### Testing stealth mode
 
