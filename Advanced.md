@@ -459,6 +459,12 @@ vt file1 file2 file3
 
 Once executed, the `vt` plugin will launch a new instance of _CliFM_ (on a new terminal emulator window)<sup>1</sup> where you can operate on the specified files as if they were just normal files. Once done, quit this new instance (via the `q` command) to return to the primary instance of _CliFM_.
 
+If navigating the file system, you can quickly go back to the virtual directory using the `-d` option:
+
+```sh
+vt -d
+```
+
 <sup>1</sup> By default, the terminal emulator used is `xterm`, but can easily be customized by just editing the plugin script (`virtualize.sh`).
 
 ---
