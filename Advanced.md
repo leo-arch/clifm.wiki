@@ -31,9 +31,9 @@ Plugins are just shell scripts or programs (written in any language) able to add
 
 You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/clifm/plugins`) and modify them to fit your needs. The local plugins directory takes precedence over the system-wide one. Of course, you can also write new plugins, in which case you can [create a pull request](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) to share your cool creations. See below the [writing plugins](#c-writing-plugins) section.
 
-**NOTE**: All plugins provide a `-h,--help` parameter for a brief usage description.
+Plugins are linked to action names via a simple [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/actions.cfm): you only need to enter the action name to execute the plugin (see the table below).
 
-**NOTE 2**: Whereas some distributions have a packaged version of `fzf`, it could be a bit outdated. Since some options were renamed and/or modified in newer releases, this might cause some plugins not to work. It is recommended thereby to install the latest version directly from the Github repository by downloading the [executable tarball](https://github.com/junegunn/fzf/releases), decompressing it, and copying the executable file somewhere in your `PATH` (e.g., `/usr/local/bin`).
+**NOTE**: When running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode), since no configuration file is read, plugins are disabled.
 
 | Plugin | Default action name | Brief description | Dependencies |
 | --- | --- | --- | --- |
@@ -68,6 +68,10 @@ You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/cli
 | [vid_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/vid_viewer.sh) | `vid` | View video thumbnails | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
 | [virtualize.sh](https://github.com/leo-arch/clifm/tree/master/plugins/virtualize.sh) | `vt` | Create a virtual directory for a set of files | | 
 | [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | Set image as wallpaper | feh, xloadimage or hsetroot |
+
+**NOTE**: All plugins provide a `-h,--help` parameter for a brief usage description.
+
+**NOTE 2**: Whereas some distributions have a packaged version of `fzf`, it could be a bit outdated. Since some options were renamed and/or modified in newer releases, this might cause some plugins not to work. It is recommended thereby to install the latest version directly from the Github repository by downloading the [executable tarball](https://github.com/junegunn/fzf/releases), decompressing it, and copying the executable file somewhere in your `PATH` (e.g., `/usr/local/bin`).
 
 <sup>1</sup> Consult the [Send files to Android device](#send-files-to-android-device) section for details.
 
