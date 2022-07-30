@@ -69,6 +69,8 @@ Plugins are linked to action names via a simple [configuration file](https://git
 | [virtualize.sh](https://github.com/leo-arch/clifm/tree/master/plugins/virtualize.sh) | `vt` | Create a virtual directory for a set of files | | 
 | [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | Set image as wallpaper | feh, xloadimage or hsetroot |
 
+To run a plugin, say `pager.sh`, you only need to enter its corresponding action name, in this case, `gg`. To list available plugins and associated action names just run the [`actions` command](https://github.com/leo-arch/clifm/wiki/Introduction#actions-edit-app).
+
 **NOTE**: All plugins provide a `-h,--help` parameter for a brief usage description.
 
 **NOTE 2**: Whereas some distributions have a packaged version of `fzf`, it could be a bit outdated. Since some options were renamed and/or modified in newer releases, this might cause some plugins not to work. It is recommended thereby to install the latest version directly from the Github repository by downloading the [executable tarball](https://github.com/junegunn/fzf/releases), decompressing it, and copying the executable file somewhere in your `PATH` (e.g., `/usr/local/bin`).
@@ -91,8 +93,6 @@ gcc -o kbgen kbgen.c -lncurses
 
 This will produce the `kbgen` binary file necessary to run the plugin.
 <br />
-
-To list available plugins and associated action names just run the `actions` command.
 
 The `fzfnav` plugin implements a files preview functionality. For more information see the [files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) section
 <br />
