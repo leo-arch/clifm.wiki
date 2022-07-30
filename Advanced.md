@@ -465,6 +465,8 @@ If navigating the file system, you can quickly go back to the virtual directory 
 vt -d
 ```
 
+The navigation keys (see the [Navigation section](https://github.com/leo-arch/clifm/wiki/Common-Operations#navigation)) and the **CLIFM_VIRTUAL_DIR** environment variable are also available.
+
 <sup>1</sup> By default, the terminal emulator used is `xterm`, but can easily be customized by just editing the plugin script (`virtualize.sh`).
 
 ---
