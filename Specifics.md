@@ -948,7 +948,9 @@ Since we cannot rely on the information provided by **fstatat(3)**:
 
 ## Stealth mode
 
-CliFM's commitment to privacy and anonymity is reflected not only in the complete lack of spying and anti-privacy features in the source code (no data collection at all), but also via the so called `stealth mode`. When running in stealth mode indeed no file is read, just as no file is written to the filesystem: _CliFM_ runs entirely in memory, so that no trace of your presence is left on the host system (besides whatever remains in memory itself). Of course, the user still can modify the file system as she pleases via regular file management commands, but needles to say, this is not CliFM's responsibility.
+CliFM's commitment to privacy and anonymity is reflected not only in the complete lack of spying and anti-privacy features in the source code (no data collection at all), but also via the so called `stealth mode`.
+
+When running in stealth mode indeed no file is read, just as no file is written to the filesystem: _CliFM_ runs entirely in memory, so that no trace of your presence is left on the host system (besides whatever remains in memory itself, including temporary files, stored in `P_tmpdir`, usually `/tmp`, and removed immediately after use). Of course, the user still can modify the file system as she pleases via regular file management commands, but needles to say, this is not CliFM's responsibility.
 
 Because no file is read, options and settings are set to the default values. However, this does not mean that customization isn't possible in stealth mode. In fact, [command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and several [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) have been implemented to make this possible. Note, however, that the use of environment variables, if not properly unset after use, somehow defeats the idea of a program running in stealth mode.
 
