@@ -38,7 +38,7 @@ The following variables are read (if set) at initialization time:
 | `CLIFM_FORCE_COLOR` | Force _CliFM_ to use colors (even if the terminal informs that it does not support colors) |
 | `CLIFM_FILTER` | Define a [files filter](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters). If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
 | `CLIFM_SUDO_CMD` | Define the authentication program to use (mostly used to mount an archive or by the `prepend-sudo` function, by default bound to <kbd>Alt-v</kbd>). If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD) |
-| CLIFM_VIRTUAL_DIR | This variable is set to the path to the currently used virtual directory only if (and while) the [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) function is executed |
+| `CLIFM_VIRTUAL_DIR` | This variable is set to the path to the currently used virtual directory only if (and while) the [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) function is executed |
 | `FZF_DEFAULT_OPTS` | Options to be passed to FZF (if used for TAB completion) |
 
 Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Advanced#stealth-mode), _CliFM_ sets the following environment variables:
