@@ -44,12 +44,12 @@ Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Adv
 
 | Variable name | Description |
 | --- | --- |
-| `CLIFM` | This variable is set to the path of the configuration directory. By inspecting this variable other programs can find out if they were spawned by _CliFM_. It can also be used to quickly jump into the configuration directory: `cd $CLIFM` or just `$CLIFM` |
+| `CLIFM` | This variable is set to the path to the configuration directory. By inspecting this variable other programs can find out if they were spawned by _CliFM_. It can also be used to quickly jump into the configuration directory: `cd $CLIFM` or just `$CLIFM` |
 | `CLIFM_PROFILE` | This variable is set to the current profile of _CliFM_ (if using two or more instances of _CliFM_ under different profiles, the last one will be used). Specially useful to develop _CliFM_ [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) on a per profile basis |
 | `CLIFM_SELFILE` | The path to the current selection file |
 | `CLIFM_COLORLESS` | Set to `1` if running colorless (either via the **NO_COLOR** or **CLIFM_NO_COLOR** environment variables, or the `--no-color` command line option) |
 | `CLIFM_PLUGINS_HELPER` | Location of the `plugins-helper` file |
-| `CLIFM_BUS` | This variable contains the path of a pipe by means of which plugins can talk to _CliFM_. See the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information. |
+| `CLIFM_BUS` | This variable contains the path to a pipe by means of which plugins can talk to _CliFM_. See the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information. |
 | `CLIFM_VIRTUAL_DIR` | This variable is set to the path to the currently used virtual directory only if (and while) the [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) function is executed |
 
 If `Notifications` is set to `false` for the current prompt (see the [prompt page](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) for more information), the following environment variables are set to the corresponding value, allowing the prompt string itself to handle this information:
@@ -253,7 +253,7 @@ The information stored in the database, always per directory, is:
 **a)** `Number of visits` \
 **b)** `Date of first visit` (seconds since the Unix epoch) \
 **c)** `Date of the last visit` \
-**d)** `The full path of each visited directory`
+**d)** `The full path to each visited directory`
 
 With this information it is possible to construct a ranking of directories to offer the user the most accurate matches for each query string. The matching algorithm takes into account mainly two factors: frequency and recency (which is why this kind of algorithm is often called a `frecency` algorithm).
 
