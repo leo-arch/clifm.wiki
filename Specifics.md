@@ -38,7 +38,6 @@ The following variables are read (if set) at initialization time:
 | `CLIFM_FORCE_COLOR` | Force _CliFM_ to use colors (even if the terminal informs that it does not support colors) |
 | `CLIFM_FILTER` | Define a [files filter](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters). If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
 | `CLIFM_SUDO_CMD` | Define the authentication program to use (mostly used to mount an archive or by the `prepend-sudo` function, by default bound to <kbd>Alt-v</kbd>). If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD) |
-| `CLIFM_VIRTUAL_DIR` | This variable is set to the path of the currently used virtual directory only if (and while) the [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) function is executed |
 | `FZF_DEFAULT_OPTS` | Options to be passed to FZF (if used for TAB completion) |
 
 Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Advanced#stealth-mode), _CliFM_ sets the following environment variables:
@@ -51,6 +50,7 @@ Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Adv
 | `CLIFM_COLORLESS` | Set to `1` if running colorless (either via the **NO_COLOR** or **CLIFM_NO_COLOR** environment variables, or the `--no-color` command line option) |
 | `CLIFM_PLUGINS_HELPER` | Location of the `plugins-helper` file |
 | `CLIFM_BUS` | This variable contains the path of a pipe by means of which plugins can talk to _CliFM_. See the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information. |
+| `CLIFM_VIRTUAL_DIR` | This variable is set to the path to the currently used virtual directory only if (and while) the [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) function is executed |
 
 If `Notifications` is set to `false` for the current prompt (see the [prompt page](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) for more information), the following environment variables are set to the corresponding value, allowing the prompt string itself to handle this information:
 
