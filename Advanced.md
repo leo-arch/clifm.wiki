@@ -469,7 +469,7 @@ vt -d
 
 The navigation keys (see the [Navigation section](https://github.com/leo-arch/clifm/wiki/Common-Operations#navigation)) and the **CLIFM_VIRTUAL_DIR** environment variable are also available: <kbd>Shift-Left</kbd>/<kbd>Shift-Right</kbd> or `cd $CLIFM_VIRTUAL_DIR`.
 
-**Tip**: Write an alias to make this even easier:
+**Tip**: [Write an alias](https://github.com/leo-arch/clifm/wiki/Customization#aliases) to make this even easier:
 
 ```sh
 alias vtd='cd $CLIFM_VIRTUAL_DIR'
