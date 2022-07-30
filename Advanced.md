@@ -94,9 +94,6 @@ gcc -o kbgen kbgen.c -lncurses
 This will produce the `kbgen` binary file necessary to run the plugin.
 <br />
 
-The `fzfnav` plugin implements a files preview functionality. For more information see the [files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) section.
-<br />
-
 ### B. Keybindings for plugins
 
 _CliFM_ provides four customizable keybindings for custom plugins. The procedure for setting a keybinding for a plugin is the following:
