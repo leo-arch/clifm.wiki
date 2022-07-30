@@ -52,7 +52,7 @@ By default, _CliFM_ ships several themes, though more can be found in our [color
 <h4 align="center">Default colors used by CliFM</h4>
 <br />
 
-Colors and interface elements are specified in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.cfm) and can be modified as you wish using the below codes (see the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name)).
+Colors and interface elements are specified in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.cfm) and can be modified as you wish using the below codes (see the [`colors` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name)).
 
 Colors are defined using the same format used by [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `filetype=color`. This is the list of file type codes:
 
@@ -254,7 +254,7 @@ The OpenBSD console, for example, sets `TERM` to `vt220` by default, which, acco
 
 ---
 
-To see a colored list of the currently used file color codes run `cc` or `colors` in _CliFM_.
+To see a colored list of the currently used file color codes run `colors` in _CliFM_.
 
 By default, _CliFM_ ships several themes. Some extra themes however are provided by the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository (for Archlinux users, the package is available on the [AUR](https://aur.archlinux.org/packages/clifm-colors-git)).
 
