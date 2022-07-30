@@ -1577,7 +1577,7 @@ _CliFM_ offers up to eight workspaces, each with its own independent path.
 
 With no argument, the `ws` command prints the list of workspaces (names, if defined) and its corresponding paths, highlighting the current workspace. Use `NUM` to switch to workspace _NUM_, _NAME_ to swith to the workspace named _NAME_, the plus sign (`+`) to switch to the next workspace, and the minus sign (`-`) to switch to the previous workspace. Four keyboard shortcuts are available to easily switch to any of the first four workspaces: <kbd>Alt-[1-4]</kbd>.
 
-Every time an empty workspace is created, it starts in the path of the workspace from which it was invoked (in other words, in the current working directory).
+Every time an empty workspace is created, it starts in the path to the workspace from which it was invoked (in other words, in the current working directory).
 
 Though workspaces are unnamed by default, you can name your workspaces wathever you like using the `WorkspaceNames` option in the configuration file.
 
