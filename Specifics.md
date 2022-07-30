@@ -950,7 +950,7 @@ Since we cannot rely on the information provided by **fstatat(3)**:
 
 CliFM's commitment to privacy and anonymity is reflected not only in the complete lack of spying and anti-privacy features in the source code (no data collection at all), but also via the so called `stealth mode`.
 
-When running in stealth mode indeed no file is read, just as no file is written to the filesystem: _CliFM_ runs entirely in memory, so that no trace of your presence is left on the host system (besides whatever remains in memory itself, including temporary files, stored in `P_tmpdir`, usually `/tmp`, and removed immediately after use). Of course, the user still can modify the file system as she pleases via regular file management commands, but needles to say, this is not CliFM's responsibility.
+When running in stealth mode indeed no file is read, just as no file is written to the filesystem: _CliFM_ runs entirely in memory, so that no trace of your presence is left on the host system (besides whatever remains in memory itself, including temporary files, stored in `P_tmpdir`, usually `/tmp`, and removed immediately after use).<sup>1</sup> Of course, the user still can modify the file system as she pleases via regular file management commands, but needles to say, this is not CliFM's responsibility.
 
 Because no file is read, options and settings are set to the default values. However, this does not mean that customization isn't possible in stealth mode. In fact, [command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and several [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) have been implemented to make this possible. Note, however, that the use of environment variables, if not properly unset after use, somehow defeats the idea of a program running in stealth mode.
 
@@ -959,6 +959,8 @@ There is however one drawback: Since no file is read, all those features dependi
 To start _CliFM_ in stealth mode use the `-S, --stealth-mode` command line option.
 
 An uppercase `s` (by default bold blue) at the left of the prompt indicates that you are running in stealth mode.
+
+<sup>1</sup> Though not required by the [POSIX](http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap10.html) nor the [FSH](https://www.pathname.com/fhs/pub/fhs-2.3.html#TMPTEMPORARYFILES) standards, `/tmp` is nowadays almost always mounted as a RAM file system.
 
 ### Testing stealth mode
 
