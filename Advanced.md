@@ -459,15 +459,21 @@ vt file1 file2 file3
 
 Once executed, the `vt` plugin will launch a new instance of _CliFM_ (on a new terminal emulator window)<sup>1</sup> where you can operate on the specified files as if they were just normal files. Once done, quit this new instance (via the `q` command) to return to the primary instance of _CliFM_.
 
+<sup>1</sup> By default, the terminal emulator used is `xterm`, but can easily be customized by just editing the plugin script (`virtualize.sh`).
+
 If navigating the file system, you can quickly go back to the virtual directory using the `-d` option:
 
 ```sh
 vt -d
 ```
 
-The navigation keys (see the [Navigation section](https://github.com/leo-arch/clifm/wiki/Common-Operations#navigation)) and the **CLIFM_VIRTUAL_DIR** environment variable are also available.
+The navigation keys (see the [Navigation section](https://github.com/leo-arch/clifm/wiki/Common-Operations#navigation)) and the **CLIFM_VIRTUAL_DIR** environment variable are also available: <kbd>Shift-Left</kbd>/<kbd>Shift-Right</kbd> or `cd $CLIFM_VIRTUAL_DIR`.
 
-<sup>1</sup> By default, the terminal emulator used is `xterm`, but can easily be customized by just editing the plugin script (`virtualize.sh`).
+**Tip**: Write an alias to make this even easier:
+
+```sh
+alias vtd='cd $CLIFM_VIRTUAL_DIR'
+```
 
 ---
 
