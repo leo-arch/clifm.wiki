@@ -328,7 +328,7 @@ ds='**'
 
 File tags are created via symbolic links using an specific directory under the user's profile: `${XDG_CONFIG_DIR:-/home/USER/.config}/clifm/profiles/USER/tags`.
 
-Every time a new tag is created, a new directory named as the tag itself is created in the `tags` directory. Tagged files are just symbolic links (named as the full path of the target file and replacing slashes by colons) to the actual files created in the appropriate directory. For example, if you tag `~/myfile.txt` as `work`, a symbolic link to `~/myfile.txt`, named `home:USER:myfile.txt` will be created in `tags/work`.
+Every time a new tag is created, a new directory named as the tag itself is created in the `tags` directory. Tagged files are just symbolic links (named as the full path to the target file and replacing slashes by colons) to the actual files created in the appropriate directory. For example, if you tag `~/myfile.txt` as `work`, a symbolic link to `~/myfile.txt`, named `home:USER:myfile.txt` will be created in `tags/work`.
 
 **NOTE**: `Etiqueta` itself takes care of expanding these symlinks, so that you, as a user, should not worry at all about this colons notation.
 
@@ -432,7 +432,7 @@ Let's suppose you have a tag named `work` which contains ten tagged files, but y
 ```sh
 p t:work<TAB>
 ```     
-The list of files tagged as `work` will be displayed via FZF. Now just mark the two files you need using <kbd>TAB</kbd>, press <kbd>Enter</kbd> or <kbd>Right</kbd>, and the full path of both files will be inserted into the command line. So, `p t:work` will be replaced by `p /path/to/work1.odt /path/to/work2.odt`.
+The list of files tagged as `work` will be displayed via FZF. Now just mark the two files you need using <kbd>TAB</kbd>, press <kbd>Enter</kbd> or <kbd>Right</kbd>, and the full path to both files will be inserted into the command line. So, `p t:work` will be replaced by `p /path/to/work1.odt /path/to/work2.odt`.
 
 ---
 
