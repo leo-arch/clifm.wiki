@@ -1212,7 +1212,7 @@ This is `Lira`, CliFM's resource opener. The `info` option prints the MIME infor
 
 The `edit` option allows you to edit and customize the MIME list file. So, if a file has no default associated application, first get its MIME info (running `mm info FILE`), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section for information about the mimelist file syntax.
 
-Finally, via the `import` option _CliFM_ will try to import MIME defintions from the system (checking those paths specified by the [Freedesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)). If at least one defintion is successfully imported, a backup of the current mimelist file will be stored as `mimelist.cfm.YYYYMMDDHHMMSS`. Otherwise, no change will be made. 
+Finally, via the `import` option _CliFM_ will try to import MIME associations from the system (checking those paths specified by the [Freedesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)). If at least one association is successfully imported, it will be stored as `mimelist.cfm.YYYYMMDDHHMMSS`. Afterwards, you can add these new associations to your mimelist file using the `mm edit` command.
 
 ---
 
