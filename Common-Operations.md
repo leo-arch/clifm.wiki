@@ -535,15 +535,16 @@ Exception made of the first field, which is always displayed, the remaining four
 
 | Character | Description |
 | --- | --- |
+| `d` | File inode number |
 | `p`\|`n` | File permissions: either symbolic (`p`) or numeric/octal (`n`) notation |
 | `i` | User/group IDs (numeric) |
 | `a`\|`m`\|`c` | Time stamp: either last (a)ccess, (m)odification, or status (c)hange time |
 | `s` | File size<sup>1</sup> |
 
-For example, to display all of these fields (symbolic permissions and modification time, which is the default):
+For example, to display all of these fields (symbolic permissions and modification time):
 
 ```sh
-PropFields="pims"
+PropFields="dpims"
 ```
 
 or, if you prefer to list only file permissions (numeric) and file size:
@@ -557,6 +558,8 @@ Use a single dash to disable all fields (except for file name):
 ```sh
 PropFields="-"
 ```
+
+The default value is `"pims"`.
 
 <sup>1</sup> The file's size is affected by the `--si`, `--apparent-size`, and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz-on-off) can also be used to toggle full-dir-size on/off on the fly.
 
