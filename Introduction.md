@@ -1424,7 +1424,7 @@ Gracefully quit _CliFM_. Use `Q` to gracefully quit and enable the CD on quit fu
 
 #### **rf, refresh**
 
-Refresh the screen, that is, reprint files in the current directory and update the prompt. If the current directory is not accessible for any reason, `rf` will go up until it finds an accessible one, and  then will change to that directory.
+Refresh the screen, that is, reprint files in the current directory and update the prompt (<kbd>Ctrl-l</kbd> is also available). If the current directory is not accessible for any reason, `rf` will go up until it finds an accessible one, and  then will change to that directory.
 
 ---
 
@@ -1614,7 +1614,7 @@ This function is only available for graphical environments.
 | <kbd>Ctrl-Alt-l</kbd> | Toggle max file name length on/off | `toggle-max-name-len` |
 | <kbd>Ctrl-Alt-i</kbd> | Toggle disk usage analyzer mode on/off | `toggle-disk-usage` |
 | <kbd>Alt-w</kbd> | Toggle full path file names in virtual directories | `toggle-virtualdir-full-paths` |
-| <kbd>Ctrl-r</kbd> | Refresh the screen (reprint files in current directory and update prompt) | `refresh-screen` |
+| <kbd>Ctrl-l</kbd> | Refresh the screen (reprint files in current directory and update prompt) | `refresh-screen` |
 | <kbd>Alt-t</kbd> | Clear program messages | `clear-msgs` |
 | <kbd>Alt-m</kbd> | List mountpoints | `mountpoints` |
 | <kbd>Alt-b</kbd> | Launch the Bookmarks Manager | `bookmarks` |
