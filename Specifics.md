@@ -156,7 +156,7 @@ The following is the list of options provided by the configuration file:
 
 #### PROFILE FILE
 
-The profile file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`.  In this file you can add those commands you want to be executed at startup, even before files listing, for example, to display some ascii art, which can be done as follows:
+The profile file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.clifm`.  In this file you can add those commands you want to be executed at startup, even before files listing, for example, to display some ascii art, which can be done as follows:
 
 1. Install [arttime](https://github.com/reportaman/arttime):
 
@@ -200,11 +200,11 @@ These temporary variables, unlike those defined in the profile file, will be rem
 
 #### PROMPTS FILE
 
-This file contains prompts defintions and is found in `DATADIR/clifm/prompts.cfm`. It is automatically copied as `$XDG_CONFIG_HOME/clifm/prompts.cfm`. See the [prompt section](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) for more information.
+This file contains prompts defintions and is found in `DATADIR/clifm/prompts.clifm`. It is automatically copied as `$XDG_CONFIG_HOME/clifm/prompts.clifm`. See the [prompt section](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) for more information.
 
 #### KEYBINDINGS FILE
 
-The keybindings file is `$XDG_CONFIG_HOME/clifm/keybindings.cfm`. It will be copied from `DATADIR/clifm` (usually `/usr/local/share/clifm`), and if not found, it will be created anew with default values. This file is used to specify the keyboard shortcuts used for some _ClifM_'s functions. The format for each keybinding is always `keyseq:function`, where `keyseq` is an escape sequence in GNU emacs style. A more detailed explanation can be found in the keybindings file itself.
+The keybindings file is `$XDG_CONFIG_HOME/clifm/keybindings.clifm`. It will be copied from `DATADIR/clifm` (usually `/usr/local/share/clifm`), and if not found, it will be created anew with default values. This file is used to specify the keyboard shortcuts used for some _ClifM_'s functions. The format for each keybinding is always `keyseq:function`, where `keyseq` is an escape sequence in GNU emacs style. A more detailed explanation can be found in the keybindings file itself.
 
 #### PLUGINS DIRECTORY
 
@@ -212,33 +212,33 @@ The directory used to store programs or scripts pointed to by actions (in other 
 
 #### COLORS DIRECTORY
 
-This directory, `DATADIR/clifm/colors`, contains available [color schemes](https://github.com/leo-arch/clifm-colors) as files with a `.cfm` extension. Color schemes are automatically copied into the local directory (`$XDG_CONFIG_HOME/clifm/colors`) as soon as you ask to edit the current color scheme (via the `cs edit` command).
+This directory, `DATADIR/clifm/colors`, contains available [color schemes](https://github.com/leo-arch/clifm-colors) as files with a `.clifm` extension. Color schemes are automatically copied into the local directory (`$XDG_CONFIG_HOME/clifm/colors`) as soon as you ask to edit the current color scheme (via the `cs edit` command).
 
-If designing or editing a color scheme, the default one (`default.cfm`) could be used as a guide. Color schemes found in the local directory takes precedence over those in the data directory.
+If designing or editing a color scheme, the default one (`default.clifm`) could be used as a guide. Color schemes found in the local directory takes precedence over those in the data directory.
 
 #### ACTIONS FILE
 
-The file used to define custom actions is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/actions.cfm`. It will be copied from `DATADIR/clifm`, and if not found, it will be created anew with default values.
+The file used to define custom actions is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/actions.clifm`. It will be copied from `DATADIR/clifm`, and if not found, it will be created anew with default values.
 
 #### MIMELIST FILE
 
-The [mime list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.cfm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.cfm`. It will be copied from `DATADIR/clifm`. This file, used by [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), is just a list of file types and file names/extensions and their associated opening applications.
+The [mime list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.clifm`. It will be copied from `DATADIR/clifm`. This file, used by [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), is just a list of file types and file names/extensions and their associated opening applications.
 
 #### BOOKMARKS FILE
 
-The bookmarks file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/bookmarks.cfm`. Just the list of the user's bookmarks used by the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) function.
+The bookmarks file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/bookmarks.clifm`. Just the list of the user's bookmarks used by the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) function.
 
 #### HISTORY FILE
 
-The history file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/history.cfm`.  A list of commands entered by the user and used by the [history](https://github.com/leo-arch/clifm/wiki/Introduction#history-clear--n) function.
+The history file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/history.clifm`.  A list of commands entered by the user and used by the [history](https://github.com/leo-arch/clifm/wiki/Introduction#history-clear--n) function.
 
 #### LOGS FILE
 
-The logs file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/log.cfm`. For more information see the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction/#log-clear-on-off-status).
+The logs file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/log.clifm`. For more information see the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction/#log-clear-on-off-status).
 
 #### KANGAROO'S DATABASE
 
-The [directory jumper database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/jump.cfm`.
+The [directory jumper database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/jump.clifm`.
 
 ---
 
@@ -304,7 +304,7 @@ As CliFM's built-in resource opener, `Lira` takes care of opening files when no 
 
 `Lira` is controlled via the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the MIME list file.
 
-When running for the first time, or whenever the MIME list file cannot be found, _CliFM_ will copy the MIME definitions file from the **DATADIR** system directory (usually `/usr/share/clifm/mimelist.cfm`). 
+When running for the first time, or whenever the MIME list file cannot be found, _CliFM_ will copy the MIME definitions file from the **DATADIR** system directory (usually `/usr/share/clifm/mimelist.clifm`). 
 
 `Lira` will check this file line by line, and if a matching line is found, and if at least one of the specified applications exists, this application will be used to open the corresponding associated file. Else, the next line will be checked. In other words, the precedence order is top to bottom (for lines) and left to right (for applications).
 
