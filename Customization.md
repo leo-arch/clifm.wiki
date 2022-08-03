@@ -52,7 +52,7 @@ By default, _CliFM_ ships several themes, though more can be found in our [color
 <h4 align="center">Default colors used by CliFM</h4>
 <br />
 
-Colors and interface elements are specified in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.cfm) and can be modified as you wish using the below codes (see the [`colors` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name)).
+Colors and interface elements are specified in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm) and can be modified as you wish using the below codes (see the [`colors` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name)).
 
 Colors are defined using the same format used by [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `filetype=color`. This is the list of file type codes:
 
@@ -188,7 +188,7 @@ fi=04;38;2;245;76;00;48;2;00;00;255
 
 will print regular files underlined and using a bold orange foreground color on a blue background.
 
-**NOTE**: Bear in mind that a color scheme (or theme) does not need to specify colors for each code, but only for those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directories color to, say, red, and ELN's to bold magenta, you can create a color scheme file (named for example `red.cfm`) under the `colors` directory with the following content:
+**NOTE**: Bear in mind that a color scheme (or theme) does not need to specify colors for each code, but only for those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directories color to, say, red, and ELN's to bold magenta, you can create a color scheme file (named for example `red.clifm`) under the `colors` directory with the following content:
 
 ```
 FiletypeColors="di=01;31;ed=02;31"
@@ -266,9 +266,9 @@ Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/local/share
 
 To run colorless use the `--no-color` command line option or set either `CLIFM_NO_COLOR` or `NO_COLOR` environment variables to any value. For more information about the no-color initiative see https://no-color.org/
 
-For a full no-color experience recall to edit your prompt removing all color codes. _CliFM_ includes a colorless prompt in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm) (see the [`prompt` command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload)).
+For a full no-color experience recall to edit your prompt removing all color codes. _CliFM_ includes a colorless prompt in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm) (see the [`prompt` command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload)).
 
-When running colorless this way, no ANSI escape code is used (exception made of suggestions, which are dimmed by default). For a customizable colorless theme, i.e., to use other non-color attributes like bold, italic, and so on, you can tinker with the [`nocolor` theme](https://github.com/leo-arch/clifm/blob/master/misc/colors/nocolor.cfm).
+When running colorless this way, no ANSI escape code is used (exception made of suggestions, which are dimmed by default). For a customizable colorless theme, i.e., to use other non-color attributes like bold, italic, and so on, you can tinker with the [`nocolor` theme](https://github.com/leo-arch/clifm/blob/master/misc/colors/nocolor.clifm).
 
 ---
 
@@ -276,9 +276,9 @@ When running colorless this way, no ANSI escape code is used (exception made of 
 
 ### 1. Setting your prompt
 
-The prompt (both regular and warning ones) is taken from the `Prompt` line in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.cfm). This line could be set to either a prompt name or a prompt code.
+The prompt (both regular and warning ones) is taken from the `Prompt` line in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm). This line could be set to either a prompt name or a prompt code.
 
-Prompt names are defined in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm) and can be listed via the `prompt list` (or just `prompt <TAB>`) command. \
+Prompt names are defined in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm) and can be listed via the `prompt list` (or just `prompt <TAB>`) command. \
 To test a given prompt just run `prompt PROMPT_NAME`.
 
 These prompts can be edited and tweaked to your liking using the `prompt edit` command.
@@ -426,7 +426,7 @@ A few examples:
 | `Green beret` | ![green-beret](https://i.postimg.cc/MKf3hrTh/green-beret.png) |
 | `Cold winter` | ![cold-winter](https://i.postimg.cc/SRJ1QgGY/cold-winter.png) |
 
-The code for each of these prompts can be found in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm). To try them out you can use the [prompt command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload).
+The code for each of these prompts can be found in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm). To try them out you can use the [prompt command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload).
 
 **Note**: Some of these prompts require a patched [Nerdfont](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk).
 
@@ -446,7 +446,7 @@ By adding this code to our prompt line, we get something like this:
 
 This tells us that in the current directory we have 24 SUID files (printed in bold red), 2 SGID files (bold yellow), no world-writable file, and 2389 executable files.
 
-**NOTE**: A predefined prompt with this files scanner integrated can be found in the [prompts.cfm file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.cfm).
+**NOTE**: A predefined prompt with this files scanner integrated can be found in the [prompts.clifm file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm).
 
 **NOTE 2**: Most of the information these escape codes rely on depends on **stat**(3). Now, since **stat**(3) is not used when running in **light mode** (for performance reasons), this information won't be available in light mode either.
 
@@ -506,7 +506,7 @@ To use an empty line, set `DividingLine` to `"0"` (as a character, not as a numb
 
 Finally, if this value is not set (or set to an empty string), a special line drawn with box-drawing characters will be used (bow-drawing characters are not supported by all terminal emulators).
 
-The color of this line is set via the `dl` color code in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.cfm). Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
+The color of this line is set via the `dl` color code in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm). Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
 
 ---
@@ -592,7 +592,7 @@ GNU emacs escape sequences are also allowed (ex: `\M-a`, <kbd>Alt-a</kbd> in mos
 
 ### Readline keybindings
 
-Keybindings provided by `readline` (e.g. <kbd>Ctrl-a</kbd>, to move the cursor to the beginning of the line, or <kbd>Ctrl-e</kbd>, to move it to the end) are controlled via a custom configuration file to prevent conflicts with CliFM's own keybindings. This file, `readline.cfm`, is located in the main configuration directory (usually, `~/.config/clifm`) and can be customized using the same rules used by readline's `inputrc` file. See http://tiswww.case.edu/php/chet/readline/readline.html#SEC9. 
+Keybindings provided by `readline` (e.g. <kbd>Ctrl-a</kbd>, to move the cursor to the beginning of the line, or <kbd>Ctrl-e</kbd>, to move it to the end) are controlled via a custom configuration file to prevent conflicts with CliFM's own keybindings. This file, `readline.clifm`, is located in the main configuration directory (usually, `~/.config/clifm`) and can be customized using the same rules used by readline's `inputrc` file. See http://tiswww.case.edu/php/chet/readline/readline.html#SEC9. 
 
 If this file cannot not be found for any reason, `readline` falls back to `~/.inputrc`, and then to `/etc/inputrc`. 
 
@@ -666,7 +666,7 @@ _CliFM_ allows you to automatically run shell commands in two different ways:
 
 1) Via profile commands (in which case commands will be executed at startup, even before listing files):
 
-Open the profile file (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.cfm`) and add there whatever shell command you want, for example:
+Open the profile file (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.clifm`) and add there whatever shell command you want, for example:
 
 ```sh
 echo "This is a profile command"
