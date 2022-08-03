@@ -72,6 +72,37 @@ If `Notifications` is set to `false` for the current prompt (see the [prompt pag
 
 ## Files
 
+### New extension for configuration files
+
+Up to version 1.6, most config files (exception made of `clifmrc`, the main configuration file) used the `.cfm` file extension. However, in order to avoid conflicts with [ColdFusion Markup Language](https://en.wikipedia.org/wiki/ColdFusion_Markup_Language) files, which uses the same file extension, we moved to a different and unused file extension: `.clifm`.<sup>1</sup>
+
+<sup>1</sup> For more details see [this issue](https://github.com/leo-arch/clifm/issues/146).
+
+#### Automatic transition (recommended)
+
+Those already using previous versions of _CliFM_ will be asked, after installing and running the latest version for the first time, whether they want to automatically rename their configuration files using the new file extension. Files will only be renamed, so that nothing will be lost and the transition should be as smooth as possible.
+
+**Note**: In case some keyboard bindings do not work, just restart _CliFM_.
+
+#### Manual transition
+
+In case you wish to perform the transition manually instead, follow these steps:
+
+1. Run _CliFM_, and, after being asked whether to automatically rename config files, press `n`. _CliFM_ will start as usual, but using the new configuration files. Old config files will be kept, but won't be read.
+2. cd into the appropriate directories (those containing `.cfm` files, i.e, `clifm`, `clifm/colors`, and `/clifm/profiles`)
+3. Bulk rename old `.cfm` files as `.clifm` files (new config files will be replaced by the old ones, but using now the new names): 
+```sh
+br *.cfm
+```
+
+or, file by file:
+```sh
+m FILE.cfm FILE.clifm
+```
+4. Restart _CliFM_
+
+---
+
 **Note**: If `$XDG_CONFIG_HOME` is not set, `$HOME/.config/` is used instead.
 
 #### CONFIGURATION FILE
