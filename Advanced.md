@@ -31,7 +31,7 @@ Plugins are just shell scripts or programs (written in any language) able to add
 
 You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/clifm/plugins`) and modify them to fit your needs. The local plugins directory takes precedence over the system-wide one. Of course, you can also write new plugins, in which case you can [create a pull request](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) to share your cool creations. See below the [writing plugins](#c-writing-plugins) section.
 
-Plugins are linked to action names via a simple [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/actions.cfm): you only need to enter the action name to execute the plugin (see the table below).
+Plugins are linked to action names via a simple [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/actions.clifm): you only need to enter the action name to execute the plugin (see the table below).
 
 **NOTE**: When running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode), since no configuration file is read, plugins are disabled.
 
