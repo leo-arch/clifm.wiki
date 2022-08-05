@@ -244,9 +244,11 @@ make PREFIX=/usr install
 
 <sup>1</sup> In Termux it is rather `/data/data/com.termux/files/usr`.
 
+---
+
 ### Compile features in-out
 
-To compile features in/out consult the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#compiling-features-inout).
+Consult the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#compiling-features-inout).
 
 ---
 
