@@ -142,7 +142,7 @@ If you prefer to build and install the package yourself (it should take less tha
 
 | Package(s) | Operating system | Install reason |  Description |
 | --- | --- | --- | --- |
-| `git`, `make` / `cmake`, `gcc` / `clang` / `tcc` | | Compilation | |
+| `git`, `make` / `cmake`, `gcc` / `clang` | | Compilation | |
 | `coreutils` | | Base | [Basic file operation commands](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-operations) |
 | `libcap`, `acl`, `readline`, `file` | _Archlinux_-based | Base | |
 | `acl-dev`, `file-dev`, `gettext-tiny-dev`, `libcap-dev`, `readline-dev`, `musl-dev` | _Alpine_ | Base | |
