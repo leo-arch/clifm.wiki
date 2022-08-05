@@ -246,13 +246,11 @@ make PREFIX=/usr install
 
 ---
 
-### Compile features in-out
+### Manual compilation
 
-Consult the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#compiling-features-inout).
+If you are a real DIY and prefer to skip the Makefile automation using some compiler like `gcc` or `clang`, or if you want to compile some feature in-out, take a look at the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation).
 
 ---
-
-**Note**: If you are a real DIY and prefer to skip the Makefile automation using some compiler like `gcc` or `clang`, take a look at the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation).
 
 ## :grey_question: Getting help
 
