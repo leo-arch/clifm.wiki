@@ -56,7 +56,7 @@ This is our motto indeed: **Stick to the CLI!**
 
 ## Supported platforms
 
-_CliFM_ runs on Linux (including Termux), FreeBSD, NetBSD, OpenBSD, MacOS, and Haiku, on x86 (both 32- and 64-bit) and ARM architectures
+_CliFM_ runs on Linux, Termux (Android), FreeBSD, NetBSD, OpenBSD, MacOS, and Haiku, on x86 (both 32- and 64-bit) and ARM architectures
 
 ---
 
@@ -107,7 +107,7 @@ However, this imposed us a challenge: how to remain fast and simple and, at the 
 
 * **Customization**: Customization is not really a need, or at least, not a program's need. It is however more like a good and friendly gesture towards the user. The ability of making the program fit my needs and preferences, to adapt it to my own system and environment, the ability to play and tinker with the program, is something that, for very good reasons, users really appreciate. The more a program is "mine", the less alien it feels to me. And after all, every piece of (free) software is (or at least should be) devoted to the users.
 
-* **Portability**: Portability is also important to us, but for the time being we have devoted much more attention to performance and features than to portability. Nonetheless, _CliFM_ works currently not only on Linux (including Termux), but also on FreeBSD, NetBSD, OpenBSD, MacOS, and Haiku, and not only on X86_64 architectures, but on i386 and ARM machines as well.
+* **Portability**: Portability is also important to us, but for the time being we have devoted much more attention to performance and features than to portability. Nonetheless, _CliFM_ works currently not only on Linux, but also on Termux (Android), FreeBSD, NetBSD, OpenBSD, MacOS, and Haiku, and not only on X86_64 architectures, but on i386 and ARM machines as well.
 
 * **Privacy and security**: Zero data collection. By itself, _CliFM_ will never submit any data over the Internet, simply because it's not connected to the outside world at all. You can even run incognito via the [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode), or just disable commands history by simply entering `history off`. Concerned about security? We too. Take a look at our [security section](https://github.com/leo-arch/clifm/wiki/Specifics#security). 
 
@@ -132,7 +132,7 @@ Ubuntu
 
 For Archlinux users, the last released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)) is available on the AUR. A binary package of `clifm-git` can be found in the [chaotic-aur](https://github.com/chaotic-aur) repo.
 
-FreeBSD users can find the package on the [FreeBSD Freesh Ports Collection](https://www.freshports.org/misc/clifm).
+FreeBSD users can find the package in the [FreeBSD Freesh Ports Collection](https://www.freshports.org/misc/clifm).
 
 ## :gear: Compiling and Installing _CliFM_
 
@@ -207,7 +207,6 @@ To uninstall the package just run
 make -f misc/termux/Makefile uninstall
 ```
 
-
 #### :small_blue_diamond: d. Haiku
 
 Clone the repository, cd to `clifm` directory, and run `make`:
@@ -233,11 +232,19 @@ make -f misc/haiku/Makefile uninstall
 sudo port install clifm
 ```
 
-By default, files are installed in `/usr/local`. To install somewhere else you can pass a different path to `make` via `PREFIX`. For example, Archlinux installs binaries in `/usr/bin` instead of `/usr/local/bin`. In this case, run `make` as follows:
+---
+
+### Custom installation directory
+
+By default, files are installed in `/usr/local`.<sup>1</sup> To install somewhere else you can pass a different path to `make` via `PREFIX`. For example, Archlinux installs binaries in `/usr/bin` instead of `/usr/local/bin`. In this case, run `make` as follows:
 
 ```sh
 make PREFIX=/usr install
 ```
+
+<sup>1</sup> In Termux it is rather `/data/data/com.termux/files/usr`.
+
+### Compile features in-out
 
 To compile features in/out consult the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#compiling-features-inout).
 
