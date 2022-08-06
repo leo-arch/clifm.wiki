@@ -707,6 +707,9 @@ The [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) provided 
 
 #### **alias** _[import FILE] [ls,list] [NAME]_
 
+Consult the [aliases section](https://github.com/leo-arch/clifm/wiki/Customization#aliases).
+
+<!---
 With no argument (or with `ls,list`), it prints the list of available aliases, if any. To get information about a specific alias, just type `alias` followed by the corresponding alias name. To write a new alias simply enter `edit` (or press <kbd>F10</kbd>) to open the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
 
 To import aliases from a file, provided it contains aliases in the specified form, use the `import` option. Aliases conflicting with some of the internal commands won't be imported.
@@ -728,6 +731,7 @@ alias c1='file3'
 **NOTE**: Make sure alias names do not conflict with other commands, either internal or external. To bypass the conflicts check, performed automatically by the `alias import` command, you can just edit the aliases file manually.
 
 4) Finally, import this file with the alias function: `alias import tmp_file`. Now, you can access any of these files by entering just a few characters: a1, b1, and c1.
+-->
 
 ---
 
