@@ -156,8 +156,8 @@ If you prefer to build and install the package yourself (it should take less tha
 |  `libcap`, `libacl`, `readline`, `file` | _Termux_ | Base | |
 | `MacPorts`, `gmake`, `gettext`, `readline`, `libmagic` | _MacOS_ | Compilation/Base | |
 | `atool`, `archivemount`, `p7zip`, `cdrtools` / `cdrkit` | | Optional | [Archiving and compression support](https://github.com/leo-arch/clifm/wiki/Advanced#archives) |
-| `icons-in-terminal` | | Optional | [Icons support](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) |
-| `fzf` | | Optional | [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) and several [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) |
+| [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) / [Nerd Fonts](https://www.nerdfonts.com/) | | Optional | [Icons support](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) |
+| [fzf](https://github.com/junegunn/fzf) / [smenu](https://github.com/p-gen/smenu) / [fzy](https://github.com/leo-arch/fzy) | | Optional | [Alternative modes for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). FZF is used by several [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) |
 | `udevil` / `udisks2` | | Optional (Linux only) | Mount/unmount local file systems without password (via the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media)) |
 
 ### 2. Compile and install
