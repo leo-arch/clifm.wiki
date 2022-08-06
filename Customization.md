@@ -616,15 +616,19 @@ In case of issues, consult the [keybindings issues section](https://github.com/l
 
 ## Aliases
 
-Aliases are another way of customization, though this time we are customizing, not interface, graphical elements, but commands. Much like in traditional shells, _CliFM_ allows you to set aliases for any command, be it internal or external. See the [`alias`](https://github.com/leo-arch/clifm/wiki/Introduction#alias-import-file-lslist-name) command.
+Aliases are another way of customization, though this time we are customizing, not interface, graphical elements, but commands. Much like in traditional shells, _CliFM_ allows you to set aliases for any command, be it internal or external.
+
+### 1. Listing aliases
 
 To list available aliases just run `alias`.
+
+### 2. Adding new aliases
 
 To create a new alias, just add it to the configuration file as follows:
 
 1) Open the configuration file, either by entering `edit` or pressing <kbd>F10</kbd>.
 
-2) Add the new alias using this syntax:
+2) Add a new alias using the [POSIX syntax for the `alias` shell command](https://www.unix.com/man-page/posix/1p/alias/):
 
 ```sh
 alias myalias='command arguments'
@@ -658,7 +662,25 @@ alias a='/my/very/important/directory'
 
 Afterwards, access your top directory by just entering the corresponding alias, in this case, `a`
 
-**NOTE**: When creating aliases always make sure it won't conflict with other commands. Since aliases are evaluated before command names as such, aliases has priority over them. If you set an alias named `c`, you won't be able to use the `c` command.
+### 3. Importing aliases
+
+You can also import aliases from the system using the `import` parameter as follows:
+
+```sh
+alias import FILE
+```
+
+where `FILE` can be any file containing aliases defined according to the [POSIX specification for the `alias` shell command](https://www.unix.com/man-page/posix/1p/alias/). You usually want some of the below, depending on your shell:
+
+| Shell | Command |
+| --- | --- |
+| Bash | `alias import ~/.bashrc` |
+| ZSH | `alias import ~/.zshrc` |
+| Fish | `alias import ~/.config/fish/config.fish` |
+
+**Note**: When creating aliases always make sure they won't conflict with other commands. Since aliases are evaluated before command names as such, aliases has priority over them. If you set an alias named `c`, for example, you won't be able to use the [`c` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r), unless you create another alias for this latter, say `cc` or whatever alias you prefer.
+
+---
 
 ## Profile and prompt commands
 
