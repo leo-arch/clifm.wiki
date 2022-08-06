@@ -136,9 +136,11 @@ FreeBSD users can find the package in the [FreeBSD Freesh Ports Collection](http
 
 ## :gear: Compiling and Installing _CliFM_
 
-If you prefer to build and install the package yourself (it should take less than a minute), or if you want to try the latest version, or if there is no binary package available for your distribution, follow these steps.
+If you prefer to build and install the package yourself (it should take less than a minute), or if you want to try the latest version, or if there is no binary package available for your OS/distribution, follow these steps.
 
 ### 1. Satisfy dependencies
+
+Install the following dependencies using the package manager provided by your OS/distribution:
 
 | Package(s) | Operating system | Install reason |  Description |
 | --- | --- | --- | --- |
