@@ -620,7 +620,8 @@ Aliases are another way of customization, though this time we are customizing, n
 
 ### 1. Listing aliases
 
-To list available aliases just run `alias`.
+To list available aliases just run `alias`. \
+To get information about some specific alias enter `alias MY_ALIAS_NAME`.
 
 ### 2. Adding new aliases
 
