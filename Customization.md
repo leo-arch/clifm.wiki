@@ -45,6 +45,8 @@ cs edit
 
 By default, _CliFM_ ships several themes, though more can be found in our [colors repository](https://github.com/leo-arch/clifm-colors).
 
+**Note**: The [default theme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm) includes documentation on how to read/build custom themes.
+
 ---
 
 ## Colors
