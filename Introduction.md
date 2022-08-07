@@ -151,6 +151,7 @@ Install the following dependencies using the package manager provided by your OS
 | `libcap-dev`, `libacl1-dev`, `libreadline-dev`, `libmagic-dev` | _Debian/Ubuntu_-based | Base | |
 | `libcap-devel`, `libacl-devel`, `readline-devel`, `file-devel` | _Fedora_ / _RHEL_ / _CentOS_ | Base | |
 | `libcap-devel`, `acl-devel`, `readline-devel`, `file-devel` | _OpenSUSE_ | Base | |
+| `sys-libs/libcap`, `sys-libs/readline`, `sys-apps/acl`, `sys-apps/file` | _Gentoo_-based | Base | |
 | `devel/gettext-runtime`, `devel/readline`, `file` | _FreeBSD_ | Base | |
 | `gettext`, `readline`, `file` | _NetBSD_ | Base | |
 | `gettext-runtime`, `readline`, `libmagic` | _OpenBSD_ | Base | |
