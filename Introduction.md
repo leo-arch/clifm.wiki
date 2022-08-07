@@ -171,6 +171,7 @@ You'll find the corresponding packages on the AUR: the [stable](https://aur.arch
 Of course, you can also build and install the package using the [PKGBUILD file](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=clifm):
 
 ```sh
+sudo pacman -Syu libcap acl readline file
 mkdir -p build/clifm
 cd build/clifm
 wget -O PKGBUILD https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=clifm
@@ -179,7 +180,9 @@ makepkg -si
 
 #### :small_blue_diamond: b. Other Linux distributions, FreeBSD, NetBSD, and OpenBSD
 
-Clone the repository, cd to `clifm` directory, and run `make`:
+First, make sure [dependencies](#1-satisfy-dependencies) are met.
+
+Now clone the repository, cd to `clifm` directory, and run **make**(1):
 
 ```sh
 git clone https://github.com/leo-arch/clifm.git
@@ -193,11 +196,12 @@ To uninstall the package just run
 sudo make uninstall
 ```
 
-**NOTE**: If using OpenBSD, you probably need to replace `sudo` by `doas`.
+**NOTE**: If running on OpenBSD, you probably need to replace `sudo` by `doas`.
 
 #### :small_blue_diamond: c. Termux
 
 ```sh
+pkg install libcap libacl readline file
 git clone https://github.com/leo-arch/clifm.git
 cd clifm
 make -f misc/termux/Makefile install
@@ -211,9 +215,8 @@ make -f misc/termux/Makefile uninstall
 
 #### :small_blue_diamond: d. Haiku
 
-Clone the repository, cd to `clifm` directory, and run `make`:
-
 ```sh
+pkgman install gettext readline7 readline7_devel file_devel
 git clone https://github.com/leo-arch/clifm.git
 cd clifm
 make -f misc/haiku/Makefile install
