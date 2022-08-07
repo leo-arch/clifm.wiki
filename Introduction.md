@@ -130,9 +130,9 @@ Fedora \
 OpenSUSE \
 Ubuntu
 
-For Archlinux users, the last released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)) is available on the AUR. A binary package of `clifm-git` can be found in the [chaotic-aur](https://github.com/chaotic-aur) repo.
+For Archlinux users, the last released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)), is available on the AUR. A binary package of `clifm-git` can be found in the [chaotic-aur](https://github.com/chaotic-aur) repo.
 
-FreeBSD users can find the package in the [FreeBSD Freesh Ports Collection](https://www.freshports.org/misc/clifm).
+_CliFM_ can also be found in [several package repositories](https://repology.org/project/clifm/versions).
 
 ## :gear: Compiling and Installing _CliFM_
 
