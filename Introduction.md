@@ -816,7 +816,7 @@ bb Downloads/*
 ```
 
 <sup>1</sup> [pathchk(1)](https://linux.die.net/man/1/pathchk) is another useful tool when it comes to unsafe file names. \
-<sup>1</sup> To keep the convention, the german vowels `ä`, `ö`, `ü` (and upper case variants) are translated as `ae`, `oe`, and `ue`, respectively.
+<sup>1</sup> Following the convention, the german vowels `ä`, `ö`, `ü` (and upper case variants) are translated as `ae`, `oe`, and `ue`, respectively.
 
 ---
 
