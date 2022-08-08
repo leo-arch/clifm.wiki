@@ -785,7 +785,7 @@ These following simple rules are used to compose clean/safe file names:
 * NUL (`\0`) and slash (`/`) characters are completely disallowed
 * Only characters from the [Portable Filename Characters Set](https://dwheeler.com/essays/fixing-unix-linux-filenames.html#standards) (a-zA-Z0-9._-) are allowed
 * { [ ( ) ] } are replaced by a dash (`-`). Everything else is replaced by an underscore (`_`)
-* Unicode characters are translated, whenever possible, into an ASCII replacement. Otherwise, they are just ignored. For example, `Ä` will be replaced by `A` (`ě` by `e`, `Ĭ` by `I`, and so on), but 😀 (the smiley face) will be simply ignored. A few special signs will be translated into text, for instance, `£` will be replaced by `_pound_` and `€` by `EUR`. Translations are made via a [translation table](https://github.com/leo-arch/clifm/blob/master/src/cleaner_table.h)
+* Unicode characters are translated, whenever possible, into an ASCII replacement. Otherwise, they are just ignored. For example, `Á` will be replaced by `A` (`ě` by `e`, `Ĭ` by `I`, and so on),<sup>2</sup> but 😀 (the smiley face) will be simply ignored. A few special signs will be translated into text, for instance, `£` will be replaced by `_pound_` and `€` by `EUR`. Translations are made via a [translation table](https://github.com/leo-arch/clifm/blob/master/src/cleaner_table.h)
 * File names never start with a dash (`-`)
 * Files named `.` and `..` are not allowed
 * Append `.bleach` to one character long file names
@@ -815,7 +815,8 @@ Since downloaded files are often a source of issues:
 bb Downloads/*
 ```
 
-<sup>1</sup> [pathchk(1)](https://linux.die.net/man/1/pathchk) is another useful tool when it comes to unsafe file names.
+<sup>1</sup> [pathchk(1)](https://linux.die.net/man/1/pathchk) is another useful tool when it comes to unsafe file names. \
+<sup>1</sup> To keep the convention, the german vowels `ä`, `ö`, `ü` (and upper case variants) are translated as `ae`, `oe`, and `ue`, respectively.
 
 ---
 
