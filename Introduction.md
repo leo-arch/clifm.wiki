@@ -896,7 +896,7 @@ By default, the `c`, `m`, and `r` commands execute **cp**(1), **mv**(1), and **r
 
 **b)** _Permanently_. Use the `cpCmd`, `mvCmd`, and `rmForce` options in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to permanently set any of these commands to non-interactive mode.
 
-To use these commands without any of these arguments, or with any other argument you need, just use the corresponding shell command. For instance, enter `cp -arf sel` instead of `c sel`.
+To use these commands without any of these arguments, or with any other argument you need, just use the corresponding shell command. For instance, enter `cp -arf sel` instead of `c sel`. Of course, you can also write some [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) to use your preferred shell commands, for example, `c='cp -avp'`.
 
 _CliFM_ supports `advcp`, `wcp`, and `rsync` to copy files (they include a progress bar). To use them instead of `cp` set the corresponding option (`cpCmd`) in the configuration file. If `advcp` is selected, the command used is `advcp -giRp` (or `advcp -gRp` for non-interactive mode). If `rsync` is selected instead, the command used is `rsync -avP`. `wcp` takes no argument.\
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi` (`advmv -g` for non-interactive mode).
