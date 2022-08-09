@@ -884,20 +884,25 @@ This built-in bulk rename function won't deal with deletions, replacements, file
 
 | Internal command | Shell command | Observations |
 | --- | --- | --- |
-| `c` | `cp -iRp`<sup>1</sup> | When using the `sel` keyword and no destiny is provided, `c` will copy selected files into the current directory |
-| `l` | `ln -sn` | This command allows the use of the `e, edit` option to modify the destination of a symbolic link. For example: `l e 12` or `le 12`, to relink the symbolic link corresponding to the ELN 12. |
-| `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files into the current directory (i.e. `m FILE` amounts to `m FILE .`). Otherwise, whenever `sel` is not used, but just a source file name (and no destiny is provided), the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package), providing an interactive renaming function: it prompts the user to enter a new name using the source file name as base, so that it does not need to be typed twice. For this alternative prompt, only TAB completion for file names is available. |
+| `c` | `cp -iRp`<sup>1</sup> | When using the `sel` keyword and no destiny is provided, `c` will copy selected files into the current directory. |
+| `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files into the current directory (i.e. `m sel` amounts to `m sel .`). Otherwise, whenever `sel` is not used, but just a source file name (and no destiny is provided), the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package), providing an interactive renaming function: it prompts the user to enter a new name using the source file name as base, so that it does not need to be typed twice. For this alternative prompt, only TAB completion for file names is available. |
+| `r` | `rm -I` (for files) and `rm -dIr` (for directories)<sup>2</sup> | Whenever the `-I` switch is not available (NetBSD, OpenBSD, and MacOS), we use `-f` for files and `-drf` for directories instead. Note that, if compiled with **_BE_POSIX** (see the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#5-compilation)), the `-d` switch is not available, in which case `-drf` becomes just `-rf`. |
 | `md` | `mkdir -p` | |
-| `r` | `rm -I` (for files), and `rm -dIr` (for directories)<sup>2</sup> <sup>3</sup> | |
+| `l` | `ln -sn` | This command allows the use of the `e, edit` option to modify the destination of a symbolic link. For example: `l e 12` or `le 12`, to relink the symbolic link corresponding to the ELN 12. |
 
-<sup>1</sup> See also the [paste command](https://github.com/leo-arch/clifm/wiki/Introduction#v-vv-paste-sel-destiny) \
-<sup>2</sup> On POSIX compliant systems, like _NetBSD_, the `r` command amounts to `rm -r` for directories and `rm -f` for files, since the `-I` option is not available and `-i` is too intrusive. \
-<sup>3</sup> If the `TrashAsRm` option is set to `true` in the configuration file (or the `--trash-as-rm` option was specified in the command line), `r` amounts to `t` to prevent accidental deletions. See the [trash command](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash-elnfile--n-ls-list-clear-del-rm).
+By default, the `c`, `m`, and `r` commands execute **cp**(1), **mv**(1), and **rm**(1) respectively in interactive mode (using the `-i`/`-I` switch) to prompt the user before operations. Since this might sometimes be intrusive, it is possible to turn interactivity off in two different ways:
 
-* To use these commands without any of these arguments, or with any other argument you need, just use the corresponding shell command. For instance, enter `cp -arf sel` instead of `c sel`.
+**a)** _For the current command only_: via the `-f, --force` switch. Example: `c -f sel`, `m -f sel`, or `r -f *`.
 
-* _CliFM_ supports `advcp`, `wcp`, and `rsync` to copy files (they include a progress bar). To use them instead of `cp` set the corresponding option (`cpCmd`) in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). If `advcp` is selected, the command used is `advcp -giRp`. If `rsync` is selected instead, the command used is `rsync -avP`. `wcp` takes no argument.\
-`advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi`.
+**b)** _Permanently_. Use the `cpCmd`, `mvCmd`, and `rmForce` options in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to permanently set any of these commands to non-interactive mode.
+
+To use these commands without any of these arguments, or with any other argument you need, just use the corresponding shell command. For instance, enter `cp -arf sel` instead of `c sel`.
+
+_CliFM_ supports `advcp`, `wcp`, and `rsync` to copy files (they include a progress bar). To use them instead of `cp` set the corresponding option (`cpCmd`) in the configuration file. If `advcp` is selected, the command used is `advcp -giRp` (or `advcp -gRp` for non-interactive mode). If `rsync` is selected instead, the command used is `rsync -avP`. `wcp` takes no argument.\
+`advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi` (`advmv -g` for non-interactive mode).
+
+<sup>1</sup> See also the [paste command](https://github.com/leo-arch/clifm/wiki/Introduction#v-vv-paste-sel-destiny). \
+<sup>2</sup> If the `TrashAsRm` option is set to `true` in the configuration file (or the `--trash-as-rm` option was specified in the command line), `r` amounts to `t` to prevent accidental deletions. See the [trash command](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash-elnfile--n-ls-list-clear-del-rm).
 
 ---
 
