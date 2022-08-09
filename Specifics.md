@@ -127,7 +127,7 @@ The following is the list of options provided by the configuration file:
 | `Classify` | _true_ | If running with colors, append directory indicator and files counter to directories. If running without colors (via the `--no-colors` command line option), append file type indicator at the end of file names._<sup>1</sup>_ Bear in mind that when running in light mode the check for executable files won't be performed, and thereby no indicator will be added to executable files. Note: Setting this option to `false` disables the files counter as well. |
 | `ClearScreen` | _true_ | If set to _true_, clear the screen before listing files |
 | `ColorScheme` | _default_ | [Color schemes](https://github.com/leo-arch/clifm/wiki/Customization#colors) are stored in the colors directory. By default, the `default` color scheme is used. Visit https://github.com/leo-arch/clifm-colors to get some more |
-| `cpCmd` | _0_ | Set the default copy command. Available options are: `0` = cp, `1` = advcp, and `2` = wcp. Both 1 and 2 add a progress bar to `cp` |
+| `cpCmd` | _0_ | Set the default copy command. Available options are: `0` = `cp -iRp`, `1` = `cp -Rp`, `2` = `advcp -giRp`, `3` = `advcp -gRp`, `4` = `wcp`, and `5` = `rsync -avP`. Options 2-5 include a progress bar for the copy command. |
 | `DirhistMap` | _false_ | If set to _true_, print a map of the current position in the directory history list, showing previous, current, and next entries |
 | `DiskUsage` | _false_ | Print the disk usage of the file system the current directory belongs to |
 | `ExternalCommands` | _true_ | Should _CliFM_ be allowed to run external, shell commands? |
@@ -146,7 +146,7 @@ The following is the list of options provided by the configuration file:
 | `MaxHistory` | _1000_ | Maximum amount of commands to remember |
 | `MaxLog` | _1000_ | Maximum amount of logs to keep |
 | `MaxPrintSelfiles` | _0_ | See description for `PrintSelfiles` below | 
-| `mvCmd` | _0_ | Set the default command to move files. Available options are: `0` = mv, and `1` = advmv. `1` adds a progress bar to `mv` |
+| `mvCmd` | _0_ | Set the default command to move files. Available options are: `0` = `mv -i`, `1` = `mv`, `2` = `advmv -gi`, and `3` = `advmv -g`. Options 2 and 3 include a progress bar for the move command. |
 | `MaxJumpTotalRank` | _100000_ | When the sum of all ranks in the jump database reaches `MaxJumpTotalRank`, all ranks will be reduced 10%, and those falling below `MinJumpRank` will be deleted (exception made of directories in workspaces, bookmarked and pinned directories) |
 | `MaxPath` | _40_ | `MaxPath` is only used for the `/p` option of the prompt: the current working directory will be abbreviated to its basename (everything after last slash) whenever the current path is longer than `MaxPath` | 
 | `MinFilenameTrim` | _20_ | Minimum length at which a file name can be trimmed in long view mode (including ELN length and spaces). If running in long mode this setting overrides `MaxFilenameLen` |
@@ -156,6 +156,7 @@ The following is the list of options provided by the configuration file:
 | `PrintSelfiles` | _false_ | If set to _true_, always print the list of selected files. Since this list could become quite extensive, you can limit the number of printed entries using the `MaxPrintSelfiles` option (`-1` = no limit, `0` = auto (never print more than half terminal height), or any custom value) |
 | `RestoreLastPath` | _false_ | If set to _true_, start _CliFM_ in the last visited directory (and in the last used workspace). This option overrides `StartingPath` |
 | `RlEditMode` | _1_ | Set readline editing mode: `0` for `vi` and `1` for `emacs` |
+| `rmForce` | _false_ | If set to true, the `r` command will never prompt before removals: **rm**(1) is invoked with the `-f` flag. |
 | `SearchStrategy` | _2_ | _CliFM_ provides three search strategies: `0` = glob-only, `1` = regex-only, and `2` = glob-regex. This applies to the [quick search function](https://github.com/leo-arch/clifm/wiki/Introduction#pattern--filetype--x-dir). |
 | `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
 | `ShowHiddenFiles` | _false_ | Whether to show or not dot-files (file names starting with a dot) |
