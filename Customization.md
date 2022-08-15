@@ -180,7 +180,7 @@ Color codes can be used for file extensions as well using this format: `*.ext=co
 *.c=01;32
 ```
 
-**Note**: Colors for file extension apply only to regular files, provided they are accessible (readable) by the current user, non-executable (including SUID and SGID), and have no capabilities. Otherwise, the corresponding color code will be used instead to print the file name. For example, the file `file.mp3`, if executable, will be printed using the color code associated to executable files (`ex`) even if there is a color code associated to `.mp3` files.
+**Note**: Non-accessible (non-readable by the current user), executable (including SUID and SGID) files, and files with capabilities take precedence over file extensions. For example, the file `file.mp3`, if executable, will be printed using the color code associated to executable files (`ex`) even if there is a color code associated to `.mp3` files.
 
 ### Supported colors
 
