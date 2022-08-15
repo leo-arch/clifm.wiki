@@ -1115,6 +1115,8 @@ Commands containing _at least one_ unsafe character will be rejected. Of course,
 | `DISPLAY`, `TZ`, `LANG`, `TERM` | Imported from the environment and sanitized |
 | `LC_ALL` | Same as `LANG` |
 
+To enable this mode use the `--secure-cmds` command line switch.
+
 Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources#secure-commands) for more information.
 
 ---
