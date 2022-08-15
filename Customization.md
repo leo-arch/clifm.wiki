@@ -174,7 +174,7 @@ If you want ELN's to be red, add this code to the `InterfaceColors` line:
 el=00;31
 ```
 
-Color codes can be used for file extensions as well using this format: `*.ext=color`. For example, to print C source files in bold green, add this to the `ExtColors` line in the corresponding color scheme file:
+Color codes can be used for file extensions as well (regular files only) using this format: `*.ext=color`. For example, to print C source files in bold green, add this to the `ExtColors` line in the corresponding color scheme file:
 
 ```sh
 *.c=01;32
