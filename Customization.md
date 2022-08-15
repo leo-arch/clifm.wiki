@@ -180,6 +180,8 @@ Color codes can be used for file extensions as well using this format: `*.ext=co
 *.c=01;32
 ```
 
+**Note**: Colors for file extension apply only to regular files, provided they are accessible (readable) by the current user, non-executable (including SUID and SGID), and have no capabilities. Otherwise, the corresponding color code will be used instead to print the file name. For example, the file `file.mp3`, if executable, will be printed using the color code associated to executable files (`ex`) even if there is a color code associated to `.mp3` files.
+
 ### Supported colors
 
 Though by default _CliFM_ uses only 8 colors, you can use 256 and true colors as well (both the [RGB](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) and the [HEX](https://en.wikipedia.org/wiki/Web_colors) format are supported). For example:
