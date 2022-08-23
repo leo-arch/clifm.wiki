@@ -528,7 +528,7 @@ Five fields are displayed by default (in this order) for each listed file:
 1. File name
 2. File permissions
 3. User/group IDs (numeric values)
-4. Time stamp
+4. Time stamp ([ISO 8601 date format](https://www.iso.org/iso-8601-date-and-time-format.html) plus time: `YYYY-MM-DD HH:MM`)
 5. File size
 
 Exception made of the first field, which is always displayed, the remaining four fields could be toggled on/off using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of four or less characters specifying which fields should be displayed. These characters are:
