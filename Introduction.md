@@ -157,6 +157,7 @@ Install the following dependencies using the package manager provided by your OS
 | `gettext-runtime`, `readline`, `libmagic` | _OpenBSD_ | Base | |
 | `gettext`, `readline7`, `readline7_devel`, `file_devel` | _Haiku_ | Base | |
 |  `libcap`, `libacl`, `readline`, `file` | _Termux_ | Base | |
+|  `gcc-g++`, `git`, `make`, `file-devel`, `gettext-devel`, `libreadline-devel`, `file-devel` | _Cygwin_ | Compilation/Base | |
 | `MacPorts`, `gmake`, `gettext`, `readline`, `libmagic` | _MacOS_ | Compilation/Base | |
 | `atool`, `archivemount`, `p7zip`, `cdrtools` / `cdrkit` | | Optional | [Archiving and compression support](https://github.com/leo-arch/clifm/wiki/Advanced#archives) |
 | [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) / [Nerd Fonts](https://www.nerdfonts.com/) | | Optional | [Icons support](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) |
@@ -214,7 +215,25 @@ To uninstall the package just run
 make -f misc/termux/Makefile uninstall
 ```
 
-#### :small_blue_diamond: d. Haiku
+#### :small_blue_diamond: d. Cygwin
+
+1. Install the following packages: `gcc-g++`, `git`, `make`, `file-devel`, `gettext-devel`, `libreadline-devel`, and `file-devel`.
+
+2. Run these commands:
+
+```sh
+git clone https://github.com/leo-arch/clifm.git
+cd clifm
+make -f misc/cygwin/Makefile install
+```
+
+To uninstall the package just run
+
+```sh
+make -f misc/cygwin/Makefile uninstall
+```
+
+#### :small_blue_diamond: e. Haiku
 
 ```sh
 pkgman install gettext readline7 readline7_devel file_devel
@@ -229,7 +248,7 @@ To uninstall the package just run
 make -f misc/haiku/Makefile uninstall
 ```
 
-#### :small_blue_diamond: e. MacOS
+#### :small_blue_diamond: f. MacOS
 
 1. Install MacPorts from https://www.macports.org/
 2. Install _CliFM_:
