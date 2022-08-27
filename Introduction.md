@@ -232,6 +232,8 @@ To uninstall the package just run
 ```sh
 make -f misc/cygwin/Makefile uninstall
 ```
+**Note**: The `fzf` package provided by Cygwin is quite outdated. If you cannot install the latest version, try one of the [alternative TAB completion modes](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion): `standard`, `smenu`, or `fzy`.
+
 
 #### :small_blue_diamond: e. Haiku
 
