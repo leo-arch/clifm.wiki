@@ -616,13 +616,13 @@ _CliFM_ can be used as a simple (**ls**(1)-like) files lister via the `--list-an
 
 ```bash
 # Emulate ls(1)
-clifm --list-and-quit --stealth-mode --no-eln --no-classify --no-files-counter --show-hidden /bin
+clifm --list-and-quit --no-clear-screen --no-eln --no-classify --no-files-counter --show-hidden /bin
 ```
 
 To simplify this long command, just write an alias in the corresponding shell configuration file (say `~/.bashrc`):
 
 ```bash
-alias ls='clifm --list-and-quit --stealth-mode --no-eln --no-classify --no-files-counter --show-hidden'
+alias ls='clifm --list-and-quit --no-clear-screen --no-eln --no-classify --no-files-counter --show-hidden'
 ```
 Now run your alias as any other command (adding some extra options if needed):
 
