@@ -19,4 +19,4 @@ Consult the [keybindings section](https://github.com/leo-arch/clifm/wiki/Introdu
 
 ## Image previews
 
-Issue are normally caused by some non-installed dependency. Consult the [image previews section](https://github.com/leo-arch/clifm/wiki/Advanced/#files-previewing-dependencies).
+Issues are normally caused by some non-installed dependency. Consult the [image previews section](https://github.com/leo-arch/clifm/wiki/Advanced/#files-previewing-dependencies).
