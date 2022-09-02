@@ -88,7 +88,7 @@ Who is _CliFM_ aimed to then?
 
 ### Design decisions
 
-* The main key to CliFM's design is, as you can guess, the decision **not to rely on the TUI (curses-based interface)**. Do we avoid the TUI because it is bad? **not at all**. The TUI is in fact an amazing interface, and TUI file managers are just great. We decided to leave this interface aside mainly because of two reasons: 1) a non-TUI, purely CLI file manager simply deserves to exist, and 2) we just love the command line, as simple as that. After all, Unix and FLOSS software is the land of freedom, and freedom implies choices, and choices imply alternatives.
+* The main key to CliFM's design is, as you can guess, the decision **not to rely on the TUI (curses-based interface)**. Do we avoid the TUI because it is bad? **not at all**. The TUI is in fact an amazing interface, and TUI file managers are just great. We decided to leave this interface aside mainly because of two reasons: 1) a non-TUI, purely CLI file manager simply deserves to exist, and 2) we just love the command line, as simple as that. After all, Unix and FLOSS is the land of freedom, and freedom implies choices, and choices imply alternatives.
 
 * So, without the TUI, the question is: how do we access files? The obvious answer is: "Like in the shell, via file names." But there's still another option: numbers, that is to say, numbers corresponding to each listed file name: it is easier to type just `1` than an entire file name. This is what we call [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns), namely, `Entry List Number`. And thereby, the TUI was replaced by **a fully command line interface using both file names and ELN's**.
 
