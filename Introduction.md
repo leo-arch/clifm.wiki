@@ -421,6 +421,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
 | | `--virtual-dir=PATH` | Use `PATH` as CliFM's [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) |
 | | `--virtual-dir-full-paths` | Print file names in [virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) as full paths instead of just base names |
+| | `--vt100` | Run in [VT100 mode](https://github.com/leo-arch/clifm/wiki/Extra#clifm-running-on-a-dec-vt100-terminal-1978) |
 
 <sup>1</sup> When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
 
