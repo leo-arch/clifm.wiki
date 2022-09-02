@@ -1,4 +1,4 @@
-### CliFM running on a DEC-VT100 terminal
+### CliFM running on a DEC-VT100 terminal (1978)
 
 <!---
 <p align="center"><img src="https://i.postimg.cc/yWCNmFQL/clifm-vt100.png"></p>
