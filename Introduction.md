@@ -716,7 +716,7 @@ Toggle the autocd function on/off. If set to on, `DIR` amounts to `cd DIR`.
 
 #### **actions** _[edit [APP]]_
 
-With no argument, lists available custom actions (_AKA_, plugins). Use the 'edit' option to add, remove or modify custom actions (using `APP` is specified or the default associated application otherwise). The aim of this function is to allow the user to easily add custom commands and functions to _CliFM_. In other words, the actions function is a plugins capability.
+With no argument, lists available custom actions (_aka_ plugins). Use the 'edit' option to add, remove or modify custom actions (using `APP` is specified or the default associated application otherwise). The aim of this function is to allow the user to easily add custom commands and functions to _CliFM_. In other words, the actions function is a plugins capability.
 
 The general procedure is quite simple:
 
