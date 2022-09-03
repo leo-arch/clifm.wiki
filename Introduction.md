@@ -39,7 +39,7 @@ But, why do we want a command line file manager? Kernighan and Pike stated once:
 
 This is our motto indeed: **Stick to the CLI!**
 
-<p align="center"><img src="https://i.postimg.cc/Zqp4sgLK/clifm-interface8.png"></p>
+<p align="center"><img src="https://i.postimg.cc/BZMv62VP/interface1-7-5.png"></p>
 
 
 <sup>1</sup> _CliFM_ was born sometime in 2015 and first made publicly available on September 8, 2016, as a [Bash script](https://github.com/leo-arch/clifm-bash). Development of the C port (and the complete abandonment of the previous Bash version) started on February 19, 2018. Version 1.0 (Mario) was released on April 10, 2021.
