@@ -133,7 +133,7 @@ Fedora \
 OpenSUSE \
 Ubuntu
 
-3. For Archlinux users, the last released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)), is available on the AUR. Binary packages can be found in the following unofficial repositories: [chaotic-aur](https://github.com/chaotic-aur), [andontie-aur](https://aur.andontie.net/), and [TheRepoClub](https://arch.therepo.club).
+3. For Archlinux users, the last released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)), is available in the AUR. Binary packages can be found in the following unofficial repositories: [chaotic-aur](https://github.com/chaotic-aur), [andontie-aur](https://aur.andontie.net/), and [TheRepoClub](https://arch.therepo.club).
 
 4. _CliFM_ can also be found in [several package repositories](https://repology.org/project/clifm/versions).
 
