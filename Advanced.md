@@ -675,6 +675,12 @@ br abc*
 
 Each file name to be renamed will copied into a text file and opened via the default associated application. Here you can modify each file name as you please. Once the file is saved and the editor is closed, _CliFM_ will ask you for confirmation: if you accept, all files will be renamed at once.
 
+**Note**: It is also possible to remove files in bulk using the same method outlined above via the [`rr` command](https://github.com/leo-arch/clifm/wiki/Introduction#rr-dir-editor). Note that both things, bulk remove/rename, can be achieved at once using the [**vidir**(1)](https://linux.die.net/man/1/vidir) shell command. If **vidir**(1) is preferred over `br` and `rr`, you can make use of an [alias](https://github.com/leo-arch/clifm/wiki/Customization#aliases):
+
+```sh
+br="vidir"
+```
+
 ---
 
 ## Archives
