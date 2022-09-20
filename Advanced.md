@@ -5,7 +5,7 @@
 
 ## Table of contents
 * [Plugins](#plugins)
-* [Files preview](#files-prewiew)
+* [Files preview](#files-preview)
 * [Git integration](#git-integration)
 * [Icons](#icons-smirk)
 * [Files filters](#files-filters)
@@ -181,7 +181,7 @@ rm "$CLIFM_SELFILE"
 
 ### BFG - CliFM's files previewer
 
-_If we have a ranger, and a rifle, and a pistol, why not a BFG?_
+_If we have a ranger, and a rifle, and a pistol, why not a [BFG](https://en.wikipedia.org/wiki/BFG_(weapon))?_
 
 The `fzfnav` plugin uses [FZF](https://github.com/junegunn/fzf) to navigate the filesystem and [BFG](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.sh) (a script similar to Ranger's `scope.sh` located in the plugins directory) to show files previews.
 
