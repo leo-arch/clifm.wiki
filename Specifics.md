@@ -463,12 +463,12 @@ For more information take a look at the [mimelist file](https://github.com/leo-a
 
 This can be done in two ways:
 
-a. Set `Opener` in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) to the name of the desired opener. For example, to use Ranger's **rifle**(1):
+a. Set `Opener` in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) to the name of the desired opener. For example, to use Ranger's [**rifle**(1)](https://manpages.org/rifle):
 
 ```sh
 Opener=rifle
 ```
-or, if you prefer **xdg-open**(1):
+or, if you prefer [**xdg-open**(1)](https://manpages.org/xdg-open):
 
 ```sh
 Opener=xdg-open
