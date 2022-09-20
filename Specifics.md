@@ -459,6 +459,29 @@ X:N:.*\.pdf$=$CLIFM_PDF %f &
 
 For more information take a look at the [mimelist file](https://github.com/leo-arch/clifm/wiki/Specifics#mimelist-file) itself. Access this file by pressing <kbd>F6</kbd> or entering `mm edit`.
 
+#### Using a third-party opener
+
+This can be done in two ways:
+
+a. Set `Opener` in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) to the name of the desired opener. For example, to use Ranger's **rifle**(1):
+
+```sh
+Opener=rifle
+```
+or, if you prefer **xdg-open**(1):
+
+```sh
+Opener=xdg-open
+```
+
+b. Tell `Lira` to open all files, no matter the MIME type or file name, via the desired opener. For example:
+
+```sh
+X:N:.*=rifle
+X:!N:.*=rifle
+```
+
+
 #### Using _CliFM_ as a standalone resource opener
 
 Thought _CliFM_ is a file manager, it can be used as a simple resource opener via the `--open` command line option. For example:
@@ -477,7 +500,6 @@ Positional parameters could be used as well, provided the parameter does not poi
 clifm /path/to/my_file.jpg
 clifm https://some_domain
 ```
-
 ---
 
 ## Expansions, completions, and suggestions
