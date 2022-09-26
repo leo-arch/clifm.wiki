@@ -316,7 +316,7 @@ As you can see, the icons color could be easily customized in this same file, us
 2. Extension
 3. File type
 
-Bear in mind that, if running in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode), on the file type check (3) is performed.
+Bear in mind that, if running in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode), only the file type check (3) is performed.
 
 ### Issues with icons
 
