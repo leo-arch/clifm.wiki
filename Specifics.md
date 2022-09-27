@@ -314,9 +314,9 @@ Once all entries in the initial list of matches have been filtered via the above
 
 ### Shrinking the database
 
-Automatic maintenance is done on the database applying two simple procedures:
+Automatic maintenance is done on the database as follows:
 
-**a)** Each entry in the database is checked at startup to remove non-existent directories.
+**a)** If `PurgeJumpDB` is set to `true` (see the [main configuration file]()), each entry in the database is checked at startup to remove non-existent directories. This option is set to `false` by default to avoid removing paths pointing to unmounted file systems (like removable devices and remote locations) which you still might want to keep for later access.
 
 **b)** Once the sum total of ranks reaches `MaxJumpTotalRank` (by default `100000`), each individual rank is divided by a dynamic factor so that the total rank becomes less than or equal to `MaxJumpTotalRank`. If some directory rank falls in the process below `MinJumpRank` (by default `10`), the directory is removed from the database. 
 
