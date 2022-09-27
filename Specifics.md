@@ -154,6 +154,7 @@ The following is the list of options provided by the configuration file:
 | `Opener` | _unset_ | Choose the resource opener to open files with their default associated application, for example, Ranger's [**rifle**(1)](https://manpages.org/rifle) or [**xdg-open**(1)](https://manpages.org/xdg-open). If unset, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CliFM's built-in opener, is used instead |
 | `Pager` | _false_ | Enable `Mas`, the files list pager |
 | `PrintSelfiles` | _false_ | If set to _true_, always print the list of selected files. Since this list could become quite extensive, you can limit the number of printed entries using the `MaxPrintSelfiles` option (`-1` = no limit, `0` = auto (never print more than half terminal height), or any custom value) |
+| `PurgeJumpDB` | `false` | If set to _true_, remove non-existent directories from the jump database. Note that this will remove paths pointing to unmounted file systems (like removable devices or remote locations) which you still might want to keep for later access. |
 | `RestoreLastPath` | _false_ | If set to _true_, start _CliFM_ in the last visited directory (and in the last used workspace). This option overrides `StartingPath` |
 | `RlEditMode` | _1_ | Set readline editing mode: `0` for `vi` and `1` for `emacs` |
 | `rmForce` | _false_ | If set to true, the `r` command will never prompt before removals: **rm**(1) is invoked with the `-f` flag. |
