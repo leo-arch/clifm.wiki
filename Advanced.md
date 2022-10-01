@@ -214,7 +214,7 @@ Consult [fzf(1)](https://www.mankier.com/1/fzf) for more information.
 
 _If we have a ranger, and a rifle, and a pistol (and now a shotgun as well), why not a [BFG](https://en.wikipedia.org/wiki/BFG_(weapon))?_
 
-The `fzfnav` plugin uses [FZF](https://github.com/junegunn/fzf) to navigate the filesystem and [BFG](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.sh) (a script similar to Ranger's `scope.sh` located in the plugins directory) to show files previews.
+The `fzfnav` plugin uses [FZF](https://github.com/junegunn/fzf) to navigate the filesystem and [BFG](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.sh) (a script similar to Ranger's `scope.sh` located in the plugins directory) to show file previews. Bear in mind that, though much more complete and capable than `shotgun`, `BFG` is a shell script and completely external to _CliFM_, and thereby much slower than `shotgun` (more limited, but quite faster).
 
 A [configuration file](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.cfg), located in the plugins directory itself, is available to customize `BFG`. This is the list of general options:
 
