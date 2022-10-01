@@ -185,7 +185,7 @@ _CliFM_ provides two file preview methods:
 
 ### Shotgun
 
-Executed via the `--preview` command line switch, `shotgun` performs file preview for any file passed as parameter. For example:
+Executed via the `--preview` command line switch, `shotgun` performs file preview for any file passed as argument. For example:
 
 ```sh
 clifm --preview myfile.txt
@@ -193,7 +193,7 @@ clifm --preview myfile.txt
 
 Previewing applications (based on either MIME type or file name) are defined in a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`) using the same syntax used by [`Lira` (the built-in resource opener)](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener).
 
-Though `shotgun` may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by CliFM's TAB completion for files (only when running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions)). Set `FzfPreview` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `true` (or run with `--fzfpreview`) to enable this feature: every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as parameter (as specified above).
+Though `shotgun` may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by CliFM's TAB completion for files (only when running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions)). Set `FzfPreview` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `true` (or run with `--fzfpreview`) to enable this feature: every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as specified above).
 
 To customize the appearance of the previewing window, use the `--preview-window` option in the `FzfOptions` line in the current [color scheme file](https://github.com/leo-arch/clifm/wiki/Customization#theming). For example, if you want the preview window _down_ the files list (instead of to the right):
 
