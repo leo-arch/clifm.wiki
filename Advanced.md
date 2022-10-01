@@ -176,12 +176,43 @@ rm "$CLIFM_SELFILE"
 ---
 
 ## Files preview
-<p align="center"><img src="https://i.postimg.cc/PfWnw9Xd/file-preview.png"></p>
-<h3 align="center">The <i>fzfnav</i> plugin doing its previewing stuff</h3>
+
+_CliFM_ provides two file preview methods:
+
+**a**. Via `shotgun`, a built-in files previewer
+
+**b**. Via the `BFG` script (supports image preview)
+
+### Shotgun
+
+Executed via the `--preview` command line switch, `shotgun` performs file preview for any file passed as parameter. For example:
+
+```sh
+clifm --preview myfile.txt
+```
+
+Previewing applications (based on either MIME type or file name) are defined in a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`) using the same syntax used by [`Lira` (the built-in resource opener)](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener).
+
+Though `shotgun` may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by CliFM's TAB completion for files when running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions). Set `FzfPreview` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `true` (or run with `--fzfpreview`) to enable this feature: every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as parameter (as specified above).
+
+To customize the appearance of the previewing window, use the `--preview-window` option in the `FzfOptions` line in the current [color scheme file](https://github.com/leo-arch/clifm/wiki/Customization#theming). For example, if you want the preview window _down_ the files list (instead of to the right):
+
+```
+--preview-window=down
+```
+
+Consult [fzf(1)](https://www.mankier.com/1/fzf) for more information.
+
+**Note**: By default, <kbd>Alt-p</kbd> toggles the preview window on/off.
+
+**Note 2**: The border drawn at the left of the preview window uses Unicode characters by default. If you experience some issue (most likely due to the absence of a proper Unicode font), you can either disable Unicode (via the `--no-unicode` option) or the border itself (`--preview-window=border-none`). Installing a Unicode font, of course, should also do the trick.
 
 ### BFG - CliFM's files previewer
 
-_If we have a ranger, and a rifle, and a pistol, why not a [BFG](https://en.wikipedia.org/wiki/BFG_(weapon))?_
+<p align="center"><img src="https://i.postimg.cc/PfWnw9Xd/file-preview.png"></p>
+<h3 align="center">The <i>fzfnav</i> plugin doing its previewing stuff</h3>
+
+_If we have a ranger, and a rifle, and a pistol (and now a shotgun as well), why not a [BFG](https://en.wikipedia.org/wiki/BFG_(weapon))?_
 
 The `fzfnav` plugin uses [FZF](https://github.com/junegunn/fzf) to navigate the filesystem and [BFG](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.sh) (a script similar to Ranger's `scope.sh` located in the plugins directory) to show files previews.
 
