@@ -134,7 +134,7 @@ The following is the list of options provided by the configuration file:
 | `FilesCounter` | _true_ | The amount of files contained by a directory is informed next to the directory name (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). However, this feature might slow things down when, for example, listing files on a remote server. The files counter can be disabled here, via the `--no-files-counter` option, or using the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status) while in the program itself. The `Classify` option must be set to `true`. |
 | `Filter` | _unset_ | Use a regular expression to [filter file names](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files |
 | `FullDirSize` | _false_ | When running in long view mode, print the size of directories and their contents |
-| `FzfPreview` | _false_ | Enable file previews for TAB completion (fzf mode only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) |
+| `FzfPreview` | _false_ | Enable file previews for TAB completion ([fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) |
 | `Icons` | _false_ | Enable/disable icons |
 | `LightMode` | _false_ | Enable the light mode to get some extra performance. See the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section for details |
 | `ListDirsFirst` | _true_ | Whether to list directories first or not |
@@ -260,7 +260,7 @@ The [mime list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist
 
 #### PREVIEW FILE
 
-The [preview file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`. It will be copied from `DATADIR/clifm`. This file is [shotgun](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) confguration file and using the same syntax used by `Lira` in the `mimelist.clifm` file.
+The [preview file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`. It will be copied from `DATADIR/clifm`. This file is [shotgun](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) configuration file and makes use of the same syntax used by `Lira` in the `mimelist.clifm` file.
 
 #### BOOKMARKS FILE
 
