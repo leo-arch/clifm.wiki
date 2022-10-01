@@ -185,6 +185,9 @@ _CliFM_ provides two file preview methods:
 
 ### Shotgun
 
+<p align="center"><img src="https://i.postimg.cc/mks6Ygs2/file-previewer.png"></p>
+<h4 align="center">FZF TAB completion using Shotgun</h4>
+
 Executed via the `--preview` command line switch, `shotgun` performs file preview for any file passed as argument. For example:
 
 ```sh
@@ -210,7 +213,7 @@ Consult [fzf(1)](https://www.mankier.com/1/fzf) for more information.
 ### BFG - CliFM's files previewer
 
 <p align="center"><img src="https://i.postimg.cc/PfWnw9Xd/file-preview.png"></p>
-<h3 align="center">The <i>fzfnav</i> plugin doing its previewing stuff</h3>
+<h4 align="center">The <i>fzfnav</i> plugin doing its previewing stuff</h4>
 
 _If we have a ranger, and a rifle, and a pistol (and now a shotgun as well), why not a [BFG](https://en.wikipedia.org/wiki/BFG_(weapon))?_
 
