@@ -258,6 +258,10 @@ The file used to define custom actions is `$XDG_CONFIG_HOME/clifm/profiles/PROFI
 
 The [mime list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.clifm`. It will be copied from `DATADIR/clifm`. This file, used by [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), is just a list of file types and file names/extensions and their associated opening applications.
 
+#### PREVIEW FILE
+
+The [preview file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`. It will be copied from `DATADIR/clifm`. This file is [shotgun](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) confguration file and using the same syntax used by `Lira` in the `mimelist.clifm` file.
+
 #### BOOKMARKS FILE
 
 The bookmarks file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/bookmarks.clifm`. Just the list of the user's bookmarks used by the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) function.
