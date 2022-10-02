@@ -346,6 +346,12 @@ When running for the first time, or whenever the MIME list file cannot be found,
 
 `Lira` will check this file line by line, and if a matching line is found, and if at least one of the specified applications exists, this application will be used to open the corresponding associated file. Else, the next line will be checked. In other words, the precedence order is top to bottom (for lines) and left to right (for applications).
 
+Bear in mind that these commands will be executed directly without shell intervention, so that no shell goodies (like pipes, conditions, loops, etc) are available. In case you need something more complex than a single command (including shell capabilities) write your own script and place the path to the script in place of the command. For example:
+
+```sh
+X:^text/.*:~/scripts/my_cool_script.sh
+```
+
 **NOTE**: In case of directories (whose MIME type is `inode/directory`), the entry will be used _only_ for the [open-with command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application).
 
 This file follows a few simple syntax rules:
@@ -354,7 +360,7 @@ This file follows a few simple syntax rules:
 
 Each line in the MIME list file consists of:
 
-**a)** `X` or `!X` to specify GUI and non-GUI environments respectively;
+**a)** `X` or `!X` to specify GUI and non-GUI environments respectively. Omit it if the corresponding command works on both, GUI and non-GUI environements
 
 ~~**b)** `E`, to instruct `Lira` to match a file extension instead of a MIME type;~~ \
 **b)** `N`, to instruct `Lira` to match a file name instead of a MIME type;
@@ -365,9 +371,9 @@ Each line in the MIME list file consists of:
 
 Note that the syntax departs here from the _Freedesktop_ specification in that we do not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
 
-~~[!]X[:E]:REGEX=CMD [ARGS] [%f]; ...~~
+~~[!][X][:E]:REGEX=CMD [ARGS] [%f]; ...~~
 ```sh
-[!]X[:N]:REGEX=CMD [ARGS] [%f] [![E,O]] [&]; ...
+[!][X][:N]:REGEX=CMD [ARGS] [%f] [![E,O]] [&]; ...
 ```
 
 #### The %f placeholder
@@ -405,11 +411,18 @@ Sometimes you might want to silence either standard error (STDERR), standard out
 #### Examples
 
 * Match a file name exactly:
+
+```sh
 X:N:some_filename:leafpad;mousepad;kate;gedit
+```
+
 **Note**: If the file name contains a dot, quote it like this: `some_file\.ext` to prevent the REGEX parser from interpreting it.
 
 * Match a file name partially (every file name starting with `str`):
+
+```sh
 X:N:^str.*:leafpad;mousepad;kate;gedit
+```
 
 * Match single file extension: \
 ~~X:E:^txt$:leafpad;mousepad;kate;gedit~~ \
@@ -456,7 +469,7 @@ X:^video/.*=mpv %f !EO &
 
 #### Environment variables
 
-Environment variables (e.g. `$TERM`, `$EDITOR`, `$VISUAL`, `$BROWSER`, and even `$PAGER`) are also recognized by `Lira`. You can even set custom environment variables to be used exclusively by _CliFM_. For example, you can set `CLIFM_TERM`, `CLIFM_EDITOR`, and `CLIFM_PDF`, and the use them to define some associations:
+Environment variables (e.g. `$TERM`, `$EDITOR`, `$VISUAL`, `$BROWSER`, and even `$PAGER`) are also recognized by `Lira`. You can even set custom environment variables to be used exclusively by _CliFM_. For example, you can set `CLIFM_TERM`, `CLIFM_EDITOR`, and `CLIFM_PDF`, and then use them to define some associations:
 
 ```sh
 X:text/plain=$CLIFM_TERM -e $CLIFM_EDITOR %f &
@@ -483,8 +496,7 @@ Opener=xdg-open
 b. Tell `Lira` to open all files, no matter the MIME type or file name, via the desired opener. For example:
 
 ```sh
-X:N:.*=rifle
-X:!N:.*=rifle
+.*=rifle
 ```
 
 
