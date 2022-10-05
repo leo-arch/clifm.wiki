@@ -525,6 +525,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
 | `v`, `vv` | `paste` | _sel [DESTINY]_ | Copy or paste (selected) files into _DESTINY_ (current directory if _DESTINY_ is omitted) | `v sel` - <kbd>Ctrl-Atl-v</kbd> | [Here](#v-vv-paste-sel-destiny) |
 | `ver` | `version` | | Show _CliFM_ version details | `ver` | [Here](#ver-version) |
+| | `view` | | Preview files in the current directory in full screen | `view` | [Here](#view) |
 | `ws` | | _[NUM/NAME, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt-n</kbd>, where `n` is the workspace number | [Here](#ws-numname---) |
 | `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of _CliFM_ (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl-x</kbd> | [Here](#x-x-dir) |
 
@@ -628,6 +629,7 @@ Just like most shells out there, _CliFM_ keeps a record, not only of [visited di
 * [unpin](#unpin)
 * [v, vv, paste](#v-vv-paste-sel-destiny)
 * [ver](#ver-version)
+* [view](#view)
 * [ws](ws-numname---)
 * [x, X](#x-x-dir)
 
@@ -1613,6 +1615,14 @@ vv sel DIR
 #### **ver, version**
 
 Show _CliFM_ version details.
+
+---
+
+#### **view**
+
+Preview files in the current directory in full screen. **fzf**(1) is required. The [`clifimg` plugin](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug) can be used to make `view` display images as well.
+
+For more information see the [shotgun section](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun).
 
 ---
 
