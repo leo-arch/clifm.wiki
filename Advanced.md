@@ -1,6 +1,6 @@
 # Advanced tricks
 
-<p align="center"><img src="https://i.postimg.cc/44Vs1n5k/img-viewer.png"></p>
+<p align="center"><img src="https://i.postimg.cc/WbMyGCZ7/img-viewer.png"></p>
 <h3 align="center">The <i>img_viewer</i> plugin in action</h3>
 
 ## Table of contents
