@@ -599,6 +599,8 @@ To use `fzf` global settings (defined in **FZF_DEFAULT_OPTS**), just set `FzfTab
 
 Yes, if running in fzf mode file previews are available. Enable this feature via the `--fzfpreview` command line switch or setting  the`FzfPreview` option in the main configuration file to `true`. See the [shotgun section](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) for more information.
 
+Image previews are also available via the [`clifmimg` plugin](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug).
+
 #### No FZF? Try with FZY
 
 If FZF is not available for any reason, or if you just want to try a different fuzzy finder, _CliFM_ provides support for [a forked version of fzy](https://github.com/leo-arch/fzy) (forked, hacked, and maintained by _CliFM_ devs themselves). The procedure is quite straightforward:
