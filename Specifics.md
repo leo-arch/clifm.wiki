@@ -595,6 +595,10 @@ To use `fzf` global settings (defined in **FZF_DEFAULT_OPTS**), just set `FzfTab
 
 <sup>2</sup> Default values for this option are: `--color=16,prompt:6,fg+:-1,pointer:4,hl:5,hl+:5,gutter:-1,marker=2,border:8 --bind tab:accept,right:accept,left:abort,alt-p:toggle-preview --inline-info --layout=reverse-list --preview-window=wrap,border-left`.
 
+#### TAB completion with file previews?
+
+Yes, if running in fzf mode file previews are available. Enable this feature via the `--fzfpreview` command line switch or setting  the`FzfPreview` option in the main configuration file to `true`. See the [shotgun section](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) for more information.
+
 #### No FZF? Try with FZY
 
 If FZF is not available for any reason, or if you just want to try a different fuzzy finder, _CliFM_ provides support for [a forked version of fzy](https://github.com/leo-arch/fzy) (forked, hacked, and maintained by _CliFM_ devs themselves). The procedure is quite straightforward:
