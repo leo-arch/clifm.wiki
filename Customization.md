@@ -528,7 +528,7 @@ By default, no Unicode characters are used to build the _clifm_ interface. Howev
 
 ![unicode_look](https://i.postimg.cc/vH9qnGJY/unicode.png)
 
-To get this, we have only changed three values in our color scheme file (`cs edit` or <kbd>F8</kbd>):
+To get this look, we have only changed three values in our color scheme file (`cs edit` or <kbd>F8</kbd>):
 
 1. Use box drawing characters (not supported by all terminals) instead of an ASCII dash (`-`) to construct the dividing line:
 
