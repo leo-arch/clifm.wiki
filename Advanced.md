@@ -179,14 +179,16 @@ rm "$CLIFM_SELFILE"
 
 _CliFM_ provides two file preview methods:
 
-**a**. Via `shotgun`, a built-in files previewer
+**a**. Internally, via `shotgun`, a built-in files previewer
 
-**b**. Via the `BFG` script (supports image preview)
+**b**. Externally, via the `BFG` script
 
 ### Shotgun
 
 <p align="center"><img src="https://i.postimg.cc/mks6Ygs2/file-previewer.png"></p>
 <h4 align="center">FZF TAB completion using Shotgun</h4>
+
+#### a. Usage
 
 Executed via the `--preview` command line switch, `shotgun` performs file preview for any file passed as argument. For example:
 
@@ -194,11 +196,15 @@ Executed via the `--preview` command line switch, `shotgun` performs file previe
 clifm --preview myfile.txt
 ```
 
-Previewing applications (based on either MIME type or file name) are defined in a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`) using the same syntax used by [`Lira` (the built-in resource opener)](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener). By default, <kbd>F7</kbd> opens the configuration file with the default associated application. Otherwise, just edit the file manually, as usual.
+Though it may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by CliFM's TAB completion running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions). Set `FzfPreview` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `true` (or run with `--fzfpreview`) to enable this feature: every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as described above), generating a preview of the corresponding file as defined in the configuration file (see below). `Shotgun` is also used by the [`view` command](https://github.com/leo-arch/clifm/wiki/Introduction#view) to preview files in the current directory in full screen.
 
-Though `shotgun` may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by CliFM's TAB completion running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions). Set `FzfPreview` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `true` (or run with `--fzfpreview`) to enable this feature: every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as specified above). `Shotgun` is also used by the [`view` command](https://github.com/leo-arch/clifm/wiki/Introduction#view).
+#### b. Configuration file
 
-To customize the appearance of the previewing window, use the `--preview-window` option in the `FzfTabOptions` line in the current [color scheme file](https://github.com/leo-arch/clifm/wiki/Customization#theming). For example, if you want the preview window _down_ the files list (instead of to the right):
+Previewing applications (based on either MIME type or file name) are defined in a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`) using the same syntax used by [`Lira` (the built-in resource opener)](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener). By default, <kbd>F7</kbd> opens the configuration file with the default associated application. Otherwise, just edit `preview.clifm` manually, as usual.
+
+#### c. Customization
+
+To customize the appearance of the previewing window, use the `--preview-window` option in the `FzfTabOptions` line in the current [color scheme file](https://github.com/leo-arch/clifm/wiki/Customization#theming) (`cs edit` or <kbd>F8</kbd>). For example, if you want the preview window _down_ the files list (instead of to the right):
 
 ```
 --preview-window=down
@@ -208,7 +214,7 @@ Consult [fzf(1)](https://www.mankier.com/1/fzf) for more information.
 
 **Note**: By default, <kbd>Alt-p</kbd> toggles the preview window on/off.
 
-#### Getting image previews with the shotgun
+#### d. Getting image previews with the shotgun
 
 By default, `shotgun` performs only text based previews (including ASCII previews for image files). However, it is possible to make it display proper 24-bit images using the [`clifmimg` plugin](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug).
 
@@ -280,6 +286,8 @@ Cached images are stored using `MD5` hashes instead of the original file names t
 ### Replacing BFG
 
 However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pistol` instead of `BFG` definitions for files previews. To use `scope`,just edit the `BFG.sh` script and set **USE_SCOPE** to 1 and **SCOPE_FILE** to the correct path to the scope.sh file (normally `$HOME/.config/ranger/scope.sh`). To use `pistol` instead, set **USE_PISTOL** to 1.
+
+Of course, you can always replace the `BFG` by the [shotgun](#shotgun).
 
 ---
 
