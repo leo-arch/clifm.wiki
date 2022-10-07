@@ -524,7 +524,7 @@ Refer to the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specif
 
 ### Unicode
 
-By default, no Unicode characters are used to build the _clifm_ interface. However, this is not a technical limitation, but a design decision (mainly for portability reasons). Indeed, you can easily get a more stylish and modern interface by just tweaking a few values. For example:
+By default, no Unicode characters are used to build the _clifm_ interface. However, this is not a technical limitation, but a design decision (mainly for portability reasons). Indeed, you can easily get a more sleek and modern interface by just tweaking a few values. For example:
 
 ![unicode_look](https://i.postimg.cc/vH9qnGJY/unicode.png)
 
