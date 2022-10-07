@@ -6,6 +6,7 @@
   - [The prompt](#the-prompt)
   - [Dividing line](#the-dividing-line)
   - [FZF window](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)
+  - [A modern look](#unicode)
 * [Files listing](#files-listing)
 * [Keybindings](#keybindings)
 * [Aliases](#aliases)
@@ -520,6 +521,32 @@ The color of this line is set via the `dl` color code in the [color scheme file]
 Refer to the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion).
 
 ---
+
+### Unicode
+
+By default, no Unicode characters are used to build the _clifm_ interface. However, this is not a technical limitation, but a design decision (mainly for portability reasons). Indeed, you can easily get a more stylish and modern interface, by just tweaking a few values. For example:
+
+![unicode_look](https://i.postimg.cc/vH9qnGJY/unicode.png)
+
+To get this, we have only changed three values in our color scheme file (`cs edit` or <kbd>F8</kbd>):
+
+1. Use box drawing characters (not supported by all terminals) instead of an ASCII dash (`-`) to construct the dividing line:
+
+```
+DividingLine=""
+```
+
+**Note**: Unicode characters can also be used, for example, `DividingLine="─"`, or, if you are in a good mood, `DividingLine="😎"`.
+
+2. Change the prompt to a Unicode one (in this case `curves`). See the [prompt section](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) for more information.
+
+```
+Prompt="curves"
+```
+
+3. If `FzfPreview` is enabled, remove the `--no-unicode` option from `FfzTabOptions` (bottom of the color scheme file) to tell fzf to draw the preview window using Unicode characters.
+
+**Note**: Here we are using TAB completion in [fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) with [file previews](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion-with-file-previews) enabled and [image preview](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug) support.
 
 ## Files listing
 
