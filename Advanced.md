@@ -198,8 +198,6 @@ Previewing applications (based on either MIME type or file name) are defined in 
 
 Though `shotgun` may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by CliFM's TAB completion running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions). Set `FzfPreview` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `true` (or run with `--fzfpreview`) to enable this feature: every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as specified above). `Shotgun` is also used by the [`view` command](https://github.com/leo-arch/clifm/wiki/Introduction#view).
 
-By default, shotgun performs only text based previews (including ASCII previews for image files). However, it is possible to make it display images using the [`clifmimg` plugin](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug).
-
 To customize the appearance of the previewing window, use the `--preview-window` option in the `FzfTabOptions` line in the current [color scheme file](https://github.com/leo-arch/clifm/wiki/Customization#theming). For example, if you want the preview window _down_ the files list (instead of to the right):
 
 ```
@@ -209,6 +207,10 @@ To customize the appearance of the previewing window, use the `--preview-window`
 Consult [fzf(1)](https://www.mankier.com/1/fzf) for more information.
 
 **Note**: By default, <kbd>Alt-p</kbd> toggles the preview window on/off.
+
+#### Getting image previews with the shotgun
+
+By default, `shotgun` performs only text based previews (including ASCII previews for image files). However, it is possible to make it display images using the [`clifmimg` plugin](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug).
 
 ### BFG - CliFM's files previewer
 
