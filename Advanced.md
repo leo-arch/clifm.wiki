@@ -212,6 +212,8 @@ Consult [fzf(1)](https://www.mankier.com/1/fzf) for more information.
 
 By default, `shotgun` performs only text based previews (including ASCII previews for image files). However, it is possible to make it display images using the [`clifmimg` plugin](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug).
 
+![image_previews](https://i.postimg.cc/vH9qnGJY/unicode.png)
+
 ### BFG - CliFM's files previewer
 
 <p align="center"><img src="https://i.postimg.cc/PfWnw9Xd/file-preview.png"></p>
