@@ -5,7 +5,7 @@
 
 ## Table of contents
 * [Plugins](#plugins)
-* [Files preview](#files-preview)
+* [File previews](#files-preview)
 * [Git integration](#git-integration)
 * [Icons](#icons-smirk)
 * [Files filters](#files-filters)
