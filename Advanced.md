@@ -210,8 +210,6 @@ Consult [fzf(1)](https://www.mankier.com/1/fzf) for more information.
 
 **Note**: By default, <kbd>Alt-p</kbd> toggles the preview window on/off.
 
-**Note 2**: The border drawn at the left of the preview window uses Unicode characters by default. If you experience some issue (most likely due to the absence of a proper Unicode font), you can either disable Unicode (via the `--no-unicode` option) or the border itself (`--preview-window=border-none`). Installing a Unicode font, of course, should also do the trick.
-
 ### BFG - CliFM's files previewer
 
 <p align="center"><img src="https://i.postimg.cc/PfWnw9Xd/file-preview.png"></p>
