@@ -179,14 +179,14 @@ rm "$CLIFM_SELFILE"
 
 _CliFM_ provides two file preview methods:
 
-**a**. Internally, via `shotgun`, a built-in files previewer
+**1**. Internally, via `shotgun`, a built-in files previewer
 
-**b**. Externally, via the `BFG` script
+**2**. Externally, via the `BFG` script (as a plugin)
 
 ### Shotgun
 
 <p align="center"><img src="https://i.postimg.cc/mks6Ygs2/file-previewer.png"></p>
-<h4 align="center">FZF TAB completion using Shotgun</h4>
+<h4 align="center">FZF TAB completion with file previews using the shotgun</h4>
 
 #### a. Usage
 
@@ -196,7 +196,9 @@ Executed via the `--preview` command line switch, `shotgun` performs file previe
 clifm --preview myfile.txt
 ```
 
-Though it may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by CliFM's TAB completion running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions). Set `FzfPreview` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `true` (or run with `--fzfpreview`) to enable this feature: every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as described above), generating a preview of the corresponding file as defined in the configuration file (see below). `Shotgun` is also used by the [`view` command](https://github.com/leo-arch/clifm/wiki/Introduction#view) to preview files in the current directory in full screen.
+Though it may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by CliFM's TAB completion running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions). Set `FzfPreview` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `true` (or run with `--fzfpreview`) to enable this feature: every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as described above), generating a preview of the corresponding file as defined in the configuration file (see below).
+
+`Shotgun` is also used by the [`view` command](https://github.com/leo-arch/clifm/wiki/Introduction#view) to preview files in the current directory in full screen.
 
 #### b. Configuration file
 
@@ -227,7 +229,7 @@ By default, `shotgun` performs only text based previews (including ASCII preview
 
 _If we have a ranger, and a rifle, and a pistol (and now a shotgun as well), why not a [BFG](https://en.wikipedia.org/wiki/BFG_(weapon))?_
 
-The `fzfnav` plugin uses [FZF](https://github.com/junegunn/fzf) to navigate the filesystem and [BFG](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.sh) (a script similar to Ranger's `scope.sh` located in the plugins directory) to show file previews. Bear in mind that, though much more complete and capable than `shotgun`, `BFG` is a shell script and completely external to _CliFM_, and thereby much slower than `shotgun` (more limited, but quite faster).
+The `fzfnav` plugin uses [FZF](https://github.com/junegunn/fzf) to navigate the filesystem and [BFG](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.sh) (a script similar to Ranger's `scope.sh` located in the plugins directory) to show file previews. Bear in mind that, though as capable as `shotgun`, `BFG` is a shell script completely external to _clifm_, and thereby much slower than the shotgun.
 
 A [configuration file](https://github.com/leo-arch/clifm/blob/master/plugins/BFG.cfg), located in the plugins directory itself, is available to customize `BFG`. This is the list of general options:
 
