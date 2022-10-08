@@ -396,7 +396,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-color` | Disable colors<sup>1</sup> |
 | | `--no-columns` | Disable columned files listing |
 | | `--no-control-d-exit` | Do not allow exit on EOF (<kbd>Control-d</kbd>) |
-| | `--no-eln` | Do not print ELN's |
+| | `--no-eln` | Do not print [ELN's](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) |
 | | `--no-file-cap` | Do not check for files capabilities when listing files |
 | | `--no-file-ext` | Do not check files extension when listing files |
 | | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
