@@ -380,7 +380,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--enable-logs` | Enable program logs. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log-clear-on-off-status) for more information |
 | | `--expand-bookmarks` | Expand [bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) names into the corresponding bookmark paths. TAB completion and auto-suggestions for bookmark names are also available |
 | | `--fzfpreview` | Enable file preview for TAB completion (fzf mode only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) |
-| | `--fzytab` | Use fzy for TAB completion | |
+| | `--fzytab` | Use fzy for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | |
 | | `--full-dir-size` | If running in long view mode, print the size of directories _and their contents_ |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
 | | `--icons-use-file-color` | Icons color follow the corresponding file color |
@@ -414,7 +414,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--open=FILE` | Run as a standalone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open FILE and exit, where FILE could be a regular file or a directory, using either standard notation (`/dir/file`) or the URI file scheme (`file:///dir/file`), or a URL (`www.domain` or `https://domain`) |
 | | `--opener=APPLICATION` | Resource opener to use instead of [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CliFM's built-in opener |
 | | `--preview=FILE` | Run as a standalone file previewer: display a preview of FILE (via [shotgun](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun)) and exit. It can be used with `--shotgun-file` to set a custom configuration file for shotgun |
-| | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any other positive value |
+| | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any positive value |
 | | `--rl-vi-mode` | Set readline to `vi` editing mode (defaults to `emacs` editing mode) |
 | | `--secure-cmds` | Filter commands sent to the OS to minimize the danger of command injection when running in untrusted environments. Consult the [secure commands section](https://github.com/leo-arch/clifm/wiki/Specifics#b-secure-commands)
 | | `--secure-env` | Run _CliFM_ in a secure environment (regular mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
@@ -422,9 +422,9 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
 | | `--shotgun-file=FILE` | Set FILE as [shotgun's](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) configuration file. Only effective if used with `--preview` |
 | | `--si` | Calculate sizes in powers of 1000 instead of 1024, as defined by the International System of Units (SI) | 
-| | `--smenutab` | Use smenu for TAB completion |
+| | `--smenutab` | Use smenu for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
-| | `--stdtab` | Use the standard mode (readline) for TAB completion
+| | `--stdtab` | Use the standard mode (readline) for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
 | | `--virtual-dir=PATH` | Use `PATH` as CliFM's [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) |
 | | `--virtual-dir-full-paths` | Print file names in [virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) as full paths instead of just base names |
