@@ -11,8 +11,8 @@
 [Is it for me?](https://github.com/leo-arch/clifm/wiki/Introduction#is-clifm-for-me) \
 [Main design and goals](https://github.com/leo-arch/clifm/wiki/Introduction#main-design-and-goals) \
 [Installation](https://github.com/leo-arch/clifm/wiki/Introduction#installation) \
-[Getting help](https://github.com/leo-arch/clifm/wiki/Introduction#grey_question-getting-help) \
 [Interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) \
+[Getting help](https://github.com/leo-arch/clifm/wiki/Introduction#grey_question-getting-help) \
 [Configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) \
 [Command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) \
 [Commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary) \
@@ -32,15 +32,14 @@
 
 ---
 ## _CliFM_ specifics
-[Security](https://github.com/leo-arch/clifm/wiki/Specifics#security) \
 [The prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) \
-[Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) \
 [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) \
-[TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
+[TAB completion (with _fzf_ integration)](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
 [Auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) \
 [Syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) \
 [File tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) \
-[Actions](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
+[Actions (plugins)](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
+[Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) \
 [Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) \
 [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \
 [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) \
@@ -54,13 +53,14 @@
 [Desktop notifications](https://github.com/leo-arch/clifm/wiki/Specifics#desktop-notifications) \
 [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment) \
 [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files) \
+[Security](https://github.com/leo-arch/clifm/wiki/Specifics#security) \
 [Tiling WM's and terminal multiplexers](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-on-tiling-window-managers-and-terminal-multiplexers)
 
 ---
 ## Advanced tricks
 [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
 [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)  \
-[Files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) \
+[File previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) \
 [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) \
 [Customization](https://github.com/leo-arch/clifm/wiki/Customization) \
 [Virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) \
@@ -71,7 +71,7 @@
 [Multiple instances](https://github.com/leo-arch/clifm/wiki/Advanced#multiple-instances) \
 [Files filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) \
 [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) \
-[File picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker) \
+[Files picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker) \
 [Files lister (ls-mode)](https://github.com/leo-arch/clifm/wiki/Advanced#files-lister-ls-mode) \
 [Subshell notification](https://github.com/leo-arch/clifm/wiki/Advanced#subshell-notification) \
 [Bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-rename) \
