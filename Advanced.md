@@ -225,6 +225,8 @@ To customize the appearance of the previewing window, use the `--preview-window`
 | <kbd>Alt-p</kbd> | Toggle the preview window on/off |
 | <kbd>Ctrl-Up</kbd> / <kbd>Shift-Up</kbd> | Scroll the preview window up one line |
 | <kbd>Ctrl-Down</kbd> / <kbd>Shift-Down</kbd> | Scroll the preview window down one line |
+| <kbd>Alt-Up</kbd> | Scroll the preview window up one page |
+| <kbd>Alt-Down</kbd> | Scroll the preview window down one page |
 
 Keybindings can be customized using the `--bind` option in the `FzfTabOptions` field in the color scheme file.
 
