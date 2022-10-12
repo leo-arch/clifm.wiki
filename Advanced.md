@@ -564,12 +564,19 @@ However, the true power of glob and regular expressions is manifested by the [se
 /*.png
 ```
 
-(`/.*png$` also works) to list all files in the current directory ending with `.png`
+or (using now a regular expression)
+
+```sh
+/.*png$
+```
+to list all files in the current directory ending with `.png`. Another simple example:
 
 ```sh
 s .*\.[ch]
 ```
 to select all C source (`.c`) and header (`.h`) files in the current directory.
+
+For more information consult the [search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) and [selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) sections.
 
 ---
 
