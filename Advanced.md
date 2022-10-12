@@ -218,9 +218,17 @@ To customize the appearance of the previewing window, use the `--preview-window`
 --preview-window=down
 ```
 
-Consult [fzf(1)](https://www.mankier.com/1/fzf) for more information.
+#### c.1. Keybindings for the preview window
 
-**Note**: By default, <kbd>Alt-p</kbd> toggles the preview window on/off.
+| Key | Action |
+| --- | --- |
+| <kbd>Alt-p</kbd> | Toggle the preview window on/off |
+| <kbd>Ctrl-Up</kbd> / <kbd>Shift-Up</kbd> | Scroll the preview window up one line |
+| <kbd>Ctrl-Down</kbd> / <kbd>Shift-Down</kbd> | Scroll the preview window down one line |
+
+Keybindings can be customized using the `--bind` option in the `FzfTabOptions` field in the color scheme file.
+
+Consult [fzf(1)](https://www.mankier.com/1/fzf) for more information.
 
 #### d. Getting image previews with the shotgun
 
