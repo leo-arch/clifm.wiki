@@ -250,9 +250,9 @@ Glob and regular expressions could be used together. For example:
 s ^[r|R].*d$ /etc/*.conf
 ```
 
-will select all files starting with either 'r' or 'R' and ending with 'd' in the current working directory, plus all `.conf` files in the `/etc` directory. However, this use is discouraged if both patterns refer to the same directory, since the second one will probably override the result of the first one.
+will select all files starting with either `r` or `R` and ending with `d` in the current working directory, plus all `.conf` files in the `/etc` directory. However, this use is discouraged if both patterns refer to the same directory, since the second one might override the result of the first one.
 
-It is important to note that glob expressions are evaluated before regular expressions, in such a way that any pattern that could be understood by both kinds of pattern matching mechanisms will be evaluated first according to the former, that is, as a glob expression. For example, `.*`, as regular expression, should match all files. However, since glob expressions are evaluated first, it will only match hidden files. To select all files using a glob expression, try `.* *`, or, with a regular expression: `^` or `(.*?)`. The keyboard shortcut <kbd>Alt-a</kbd> is also available to perform the same operation.
+It is important to note that glob expressions are evaluated before regular expressions, in such a way that any pattern that could be understood by both kinds of pattern matching mechanisms will be evaluated first according to the former, that is, as a glob expression. For example, `.*`, as regular expression, should match all files. However, since glob expressions are evaluated first, it will only match hidden files (files starting with a dot). To select all files using a glob expression, try `.* *`, or, with a regular expression: `^` or `(.*?)`. The keyboard shortcut <kbd>Alt-a</kbd> is also available to perform the same operation.
 
 The Selection Box is accessible to different instances of the program, provided they use the same profile (see the [profiles section](https://github.com/leo-arch/clifm/wiki/Specifics#profiles)). By default, indeed, each profile keeps a private Selection Box, being thus not accessible to other profiles. You can nonetheless modify this behavior via the `ShareSelbox` option in the configuration file. If the `ShareSelbox` option is enabled, selected files are stored in `/tmp/clifm/username/.selbox.clifm`. Otherwise, `/tmp/clifm/username/.selbox_profilename.clifm` is used (this is the default).
 
@@ -312,7 +312,7 @@ There are several ways of deselecting files, all of them involving the `ds` comm
 
 **c**. Via the `fzfdesel` plugin, bound by default to the `**` action. To invoke this plugin, just enter `**`. Here you can fuzzy search/filter  selected files and easily mark those you want for deselection. You can mark individual files, all of them, just as invert the current selection. Once done, just press <kbd>Enter</kbd>.
 
-**NOTE**: Given the flexibility of the `fzfdesel`, you might want to replace the `ds` command by this plugin. To do so, just edit the configuration file (<kbd>F10</kbd> or `edit`) and create the corresponding alias:
+**NOTE**: Given the flexibility of `fzfdesel`, you might want to replace the `ds` command by this plugin. To do so, just edit the configuration file (<kbd>F10</kbd> or `edit`) and create the corresponding alias:
 
 ```sh
 ds='**'
@@ -454,10 +454,10 @@ Just type `/` followed by a glob or regular (or extended regular) expression, an
 
 and
 ```sh
-/.pdf$
+/.*\.pdf$
 ```
 
-will list all PDF files in the current working directory, the former using wildcards, and the second a regular expression.
+will list all PDF files in the current directory, the former using wildcards, and the latter a regular expression.
 
 Bear in mind that search patterns (if containing metacharacters) are evaluated first as glob expressions, and then, if no matches are found, as regular expressions.
 
@@ -497,7 +497,7 @@ For example:
 /[.-].*d$ -d Documents/
 ```
 
-will list all directories containing a dot or a dash and ending with 'd' in the directory named `Documents`.
+will list all directories containing a dot or a dash and ending with `d` in the directory named `Documents`.
 
 The quick search function also supports invert search: prepend the exclamation mark (`!`) to negate a given search pattern. For example:
 
@@ -505,7 +505,7 @@ The quick search function also supports invert search: prepend the exclamation m
 /!.*s$ -d /etc
 ```
 
-will match all directories in `/etc` **NOT** ending with 's', just as `/!D*` will match all files in the current directory **NOT** starting with 'D'.
+will match all directories in `/etc` **NOT** ending with `s`, just as `/!D*` will match all files in the current directory **NOT** starting with `D`.
 
 To perform a *recursive search* use the `-x` parameter, and, optionally, a search path (`DIR`). The search will be performed using **find**(1) as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory.
 Otherwise, the search starts in `DIR`.
@@ -531,7 +531,7 @@ Five fields are displayed by default (in this order) for each listed file:
 4. Time stamp ([ISO 8601 date format](https://www.iso.org/iso-8601-date-and-time-format.html) plus time: `YYYY-MM-DD HH:MM`)
 5. File size
 
-Exception made of the first field, which is always displayed, the remaining four fields could be toggled on/off using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of four or less characters specifying which fields should be displayed. These characters are:
+Exception made of the first field, which is always displayed, the remaining four fields could be toggled on/off using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of four or less characters specifying which fields are to be displayed. These characters are:
 
 | Character | Description |
 | --- | --- |
