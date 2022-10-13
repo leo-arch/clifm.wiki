@@ -601,6 +601,17 @@ Yes, if running in fzf mode file previews are available. Enable this feature via
 
 Image previews are also available via the [`clifmimg` plugin](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug).
 
+#### Troubleshooting fzf
+
+With default options, _clifm_ should work without any hassle with _fzf_ version 0.27 (released April 6, 2021). As far as we know, the only option not supported by _fzf_ 0.18 (at least) is the `border-left` argument used in the `--preview-window` option. Removing this argument from `FzfTabOptions` should result in full 0.18 compatibility.
+
+If doing so and using image previews, you might need to tweak the values of `X` and `Y` variables in the `clifmimg` script (more precisely in the `display` function) to correct the image screen coordinates:
+
+```sh
+X=$((CLIFM_TERM_COLUMNS - FZF_PREVIEW_COLUMNS - 2))
+Y=$((CLIFM_FZF_LINE + 1))
+```
+
 #### No FZF? Try with FZY
 
 If FZF is not available for any reason, or if you just want to try a different fuzzy finder, _CliFM_ provides support for [a forked version of fzy](https://github.com/leo-arch/fzy) (forked, hacked, and maintained by _CliFM_ devs themselves). The procedure is quite straightforward:
