@@ -2,6 +2,7 @@
 * [Icons](#icons)
 * [Keybindings](#keybindings)
 * [Image previews](#image-previews)
+* [FZF](#fzf)
 
 ---
 
@@ -20,3 +21,7 @@ Consult the [keybindings section](https://github.com/leo-arch/clifm/wiki/Introdu
 ## Image previews
 
 Issues are normally caused by some missing dependency. Consult the [image previews section](https://github.com/leo-arch/clifm/wiki/Advanced/#files-preview).
+
+## FZF
+
+Consult the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specifics#troubleshooting-fzf).
