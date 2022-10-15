@@ -605,14 +605,11 @@ Image previews are also available via the [`clifmimg` plugin](https://github.com
 
 #### Troubleshooting fzf
 
-With default options, _clifm_ should work without any hassle with _fzf_ version 0.27 (released April 6, 2021). As far as we know, the only option not supported by _fzf_ 0.18 (at least) is the `border-left` argument used in the `--preview-window` option. Removing this argument from `FzfTabOptions` should result in full 0.18 compatibility.
+* With default options, _clifm_ should work without any hassle with _fzf_ version 0.27 (released April 6, 2021). As far as we know, the only option not supported by _fzf_ 0.18 (at least) is the `border-left` argument used in the `--preview-window` option. Removing this argument from `FzfTabOptions` should result in full 0.18 compatibility.
 
-If doing so and using image previews, you might need to tweak the values of `X` and `Y` variables in the `clifmimg` script (more precisely in the `display` function) to correct the image screen coordinates:
+* The window borders (mostly the preview window) are drawn with weird characters: you might need to install a proper Unicode font. In case this is not possible, add `--no-unicode` to `FzfTabOptions` to run _fzf_ without Unicode support.
 
-```sh
-X=$((CLIFM_TERM_COLUMNS - FZF_PREVIEW_COLUMNS - 2))
-Y=$((CLIFM_FZF_LINE + 1))
-```
+* Image previews are wrongly placed: _clifm_ uses `CPR` (cursor position report) [escape code](https://www.xfree86.org/current/ctlseqs.html) to get the current position of the cursor on the screen (which then is passed to the [`clifmimg` script](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev) to generate the preview). If your terminal does not support `CPR` (most do), just try another terminal. As a workaround, however, you can try tweaking the `X` and `Y` variables in the `display` function of the `clifmimg` script.
 
 #### No FZF? Try with FZY
 
