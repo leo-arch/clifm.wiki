@@ -542,36 +542,36 @@ By default, _CliFM_ uses the `fzf` mode if the `fzf` binary is found in **PATH**
 
 TAB completion is available for the following commands/cases:
 
-| | Observation | Multi-selection in FZF mode |
-| --- | --- | --- |
-| Command names | Both internal commands (_CliFM_ specific) and program names in `PATH` | No |
-| Command parameters | Both internal and command names in `PATH`. Nested parameters, just as parameters not starting with a dash, are not supported | No |
-| Environment variables | Example: `$t` ➔ <kbd>TAB</kbd> ➔ `$TERM` | No |
-| Users home directory | Example: `~r` ➔ <kbd>TAB</kbd> ➔ `~root/` | No |
-| Paths | | Yes<sup>1</sup> <sup>2</sup> |
-| Search patterns history | Example: `/` ➔ <kbd>TAB</kbd> | No |
-| Search patterns (quick search) | Example: `/*.pdf` ➔ <kbd>TAB</kbd> | Yes |
-| Wildcards | Example: `s *.[ch]` ➔ <kbd>TAB</kbd> ➔ All files ending with `.c` and `.h` will be listed. Only glob expressions in the _last path component_ will be expanded | Yes |
-| File types | Example: `=x` ➔ <kbd>TAB</kbd> ➔ List all executable files in the current directory. See the [files filter](https://github.com/leo-arch/clifm/wiki/Introduction/#filter-files-with-the-tab-key) section for more information | Yes |
-| ELN's | Example: `s 12` ➔ <kbd>TAB</kbd> ➔ `s filename` (or, if 12 refers to a directory, `s dir/`). See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | No |
-| ELN ranges | See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | Yes<sup>1</sup> |
-| `sel` keyword | See [the sel keyword](#the-sel-keyword) | Yes<sup>1</sup> |
-| Deselection | Via the [`ds, desel` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel--a-all-file-) (only for second word or more) | Yes<sup>1</sup> |
-| Bookmark paths | Via the [`b:` construct](https://github.com/leo-arch/clifm/wiki/Common-Operations#operating-on-specific-bookmarks) | Yes |
-| Bookmark names | Via the [`bm` command](https://github.com/leo-arch/clifm/wiki/Introduction#bm-bookmarks-a-add-path-d-del-edit-shortcut-name). To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function | No |
-| Workspaces | Via the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws-numname---) | No |
-| File tags | Via the [`tag` command and the `t:TAG` construct](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) | Yes<sup>1</sup> (only for the `t:TAG` construct and for tagged files when using the untag `tu` command) |
-| Color schemes | Via the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name) | No |
-| Profiles | Via the [`pf` command](https://github.com/leo-arch/clifm/wiki/Introduction#pf-prof-profile-ls-list-set-add-del-profile) | No |
-| Prompts | Via the [`prompt` command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload) | No |
-| Sort method | Via the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) | No |
-| Open-with | Via the [`ow` command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application) | No |
-| Directory history | Via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | No |
-| Commands history | Via the [`!` command](https://github.com/leo-arch/clifm/wiki/Introduction#history-edit-clear--n) | No |
-| Aliases | Via the [`alias` command](https://github.com/leo-arch/clifm/wiki/Introduction#alias-import-file-lslist-name) | No | 
-| Network resources | Via the [`net` command](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) | No |
-| Remove from trash | Via the [`trash del` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Yes<sup>1</sup> |
-| Undelete trashed file | Via the [`undel` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Yes<sup>1</sup> |
+| | Observation | Multi-selection (fzf/fzy mode) | File previews (fzf mode)<sup>3</sup> |
+| --- | --- | --- | --- |
+| Command names | Both internal commands (_CliFM_ specific) and program names in `PATH` | :x: | :x: |
+| Command parameters | Both internal and command names in `PATH`. Nested parameters, just as parameters not starting with a dash, are not supported | :x: | :x: |
+| Environment variables | Example: `$t` ➔ <kbd>TAB</kbd> ➔ `$TERM` | :x: | :x: |
+| Users home directory | Example: `~r` ➔ <kbd>TAB</kbd> ➔ `~root/` | :x: | :x: |
+| Paths | | :heavy_check_mark: <sup>1</sup> <sup>2</sup> | :heavy_check_mark: |
+| Search patterns history | Example: `/` ➔ <kbd>TAB</kbd> | :x: | :x: |
+| Search patterns (quick search) | Example: `/*.pdf` ➔ <kbd>TAB</kbd> | :heavy_check_mark: | :heavy_check_mark: |
+| Wildcards | Example: `s *.[ch]` ➔ <kbd>TAB</kbd> ➔ All files ending with `.c` and `.h` will be listed. Only glob expressions in the _last path component_ will be expanded | :heavy_check_mark: | :heavy_check_mark: |
+| File types | Example: `=x` ➔ <kbd>TAB</kbd> ➔ List all executable files in the current directory. See the [files filter](https://github.com/leo-arch/clifm/wiki/Introduction/#filter-files-with-the-tab-key) section for more information | :heavy_check_mark: | :heavy_check_mark: |
+| ELN's | Example: `s 12` ➔ <kbd>TAB</kbd> ➔ `s filename` (or, if 12 refers to a directory, `s dir/`). See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | :x: | :x: |
+| ELN ranges | See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | :heavy_check_mark: <sup>1</sup> | :heavy_check_mark: |
+| `sel` keyword | See [the sel keyword](#the-sel-keyword) | :heavy_check_mark: <sup>1</sup> | :heavy_check_mark: |
+| Deselection | Via the [`ds, desel` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel--a-all-file-) (only for second word or more) | :heavy_check_mark: <sup>1</sup> | :heavy_check_mark: |
+| Bookmark paths | Via the [`b:` construct](https://github.com/leo-arch/clifm/wiki/Common-Operations#operating-on-specific-bookmarks) | :heavy_check_mark: | :heavy_check_mark: |
+| Bookmark names | Via the [`bm` command](https://github.com/leo-arch/clifm/wiki/Introduction#bm-bookmarks-a-add-path-d-del-edit-shortcut-name). To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function | :x: | :x: |
+| Workspaces | Via the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws-numname---) | :x: | :x: |
+| File tags | Via the [`tag` command and the `t:TAG` construct](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) | :heavy_check_mark: <sup>1</sup> (only for the `t:TAG` construct and for tagged files when using the untag `tu` command) | :heavy_check_mark: (only for `t:TAG:`) |
+| Color schemes | Via the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name) | :x: | :x: |
+| Profiles | Via the [`pf` command](https://github.com/leo-arch/clifm/wiki/Introduction#pf-prof-profile-ls-list-set-add-del-profile) | :x: | :x: |
+| Prompts | Via the [`prompt` command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload) | :x: | :x: |
+| Sort method | Via the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) | :x: | :x: |
+| Open-with | Via the [`ow` command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application) | :x: | :x: |
+| Directory history | Via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | :x: | :x: |
+| Commands history | Via the [`!` command](https://github.com/leo-arch/clifm/wiki/Introduction#history-edit-clear--n) | :x: | :x: |
+| Aliases | Via the [`alias` command](https://github.com/leo-arch/clifm/wiki/Introduction#alias-import-file-lslist-name) | :x: | :x: | 
+| Network resources | Via the [`net` command](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) | :x: | :x: |
+| Remove from trash | Via the [`trash del` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | :heavy_check_mark: <sup>1</sup> | :x: |
+| Undelete trashed file | Via the [`undel` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | :heavy_check_mark: <sup>1</sup> | :x: |
 
 <sup>1</sup> Press <kbd>TAB</kbd> to expand possible matches, then press <kbd>TAB</kbd> again over the desired entry to select it. Once desired entries are selected, press <kbd>Enter</kbd> or <kbd>Right</kbd>: selected entries will be inserted into the command line. The following keybindings are available:
 
@@ -580,6 +580,8 @@ TAB completion is available for the following commands/cases:
   **Ctrl-t**: toggle selected entries
 
 <sup>2</sup> Multi-selection, provided there is no slash in the query string, is available for the following commands: `ac`, `ad`, `bb`, `br`, `d`/`dup`, `p`/`pr`/`prop`, `r`, `s`, `t`/`tr`/`trash` , and `te`. 
+
+<sup>3</sup> See the [file previews section](#tab-completion-with-file-previews) below for further information.
 
 #### The FZF mode
 
