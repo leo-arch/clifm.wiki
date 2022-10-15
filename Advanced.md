@@ -212,13 +212,11 @@ clifm --shotgun-file=/path/to/shotgun/file --preview=/path/to/file
 
 #### c. Customization
 
-To customize the appearance of the preview window, use the `--preview-window` option in the `FzfTabOptions` line in the current [color scheme file](https://github.com/leo-arch/clifm/wiki/Customization#theming) (`cs edit` or <kbd>F8</kbd>). For example, if you want the preview window _down_ the files list (instead of to the right):
+To customize the appearance of the preview window, use the `--preview-window` option (plus `--color` if you want to set the border color as well) in the `FzfTabOptions` line in the current [color scheme file](https://github.com/leo-arch/clifm/wiki/Customization#theming) (`cs edit` or <kbd>F8</kbd>). For example, if you want bold red top and bottom borders for the preview window:
 
 ```
---preview-window=down
+--preview-window=border-horizontal --color='border:1:bold'
 ```
-By default, _clifm_ runs _fzf_ without Unicode support, which impacts directly on the appearance of the preview window. To enable Unicode support just remove the `--no-unicode` option from `FzfTabOptions`.
-
 
 #### c.1. Keybindings for the preview window
 
