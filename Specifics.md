@@ -609,14 +609,7 @@ Image previews are also available via the [`clifmimg` plugin](https://github.com
 
 * The window borders (mostly the preview window) are drawn with weird characters: you might need to install a proper Unicode font. In case this is not possible, add `--no-unicode` to `FzfTabOptions` to run _fzf_ without Unicode support.
 
-* Image previews are wrongly placed: This is mostly the case when your terminal emulator is using menu bar and/or a scrollbar. `Konsole`, for example, displays by default a menu bar and a main toolbar on the top of the window, plus a scrollbar on the right, which is the cause of the image misplacement. To fix this, tweak the `X` and `Y` variables in the `display` function of the `clifmimg` script as follows:
-
-```sh
-X=$((CLIFM_TERM_COLUMNS - FZF_PREVIEW_COLUMNS - 1)) # 1 extra column: the scroll bar
-Y=$((CLIFM_FZF_LINE + 2)) # 2 extra lines: menu and main bars
-```
-
-If the issue persists, bear in mind that _clifm_ uses the `CPR` (cursor position report) [escape code](https://www.xfree86.org/current/ctlseqs.html) to get the current position of the cursor on the screen (which then is passed to the [`clifmimg` script](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev) to generate the preview). If your terminal does not support `CPR` (most do), you are out of look: just try another terminal.
+* Image previews are wrongly placed: Consult the [image previews section](https://github.com/leo-arch/clifm/blob/master/misc/tools/imgprev/README.md#troubleshooting).
 
 #### No FZF? Try with FZY
 
