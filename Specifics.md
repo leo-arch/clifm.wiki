@@ -609,7 +609,7 @@ Image previews are also available via the [`clifmimg` plugin](https://github.com
 
 * The window borders (mostly the preview window) are drawn with weird characters: you might need to install a proper Unicode font. In case this is not possible, add `--no-unicode` to `FzfTabOptions` to run _fzf_ without Unicode support.
 
-* Image previews are wrongly placed: Consult the [image previews section](https://github.com/leo-arch/clifm/blob/master/misc/tools/imgprev/README.md#troubleshooting).
+* Image previews are misplaced: Consult the [image previews section](https://github.com/leo-arch/clifm/blob/master/misc/tools/imgprev/README.md#troubleshooting).
 
 #### No FZF? Try with FZY
 
