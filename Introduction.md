@@ -1715,6 +1715,7 @@ This function is only available for graphical environments.
 | <kbd>F2</kbd> | List commands | `show-cmds` |
 | <kbd>F3</kbd> | List keybindings | `show-kbinds` |
 | <kbd>F6</kbd> | Open the MIME list file | `open-mime` |
+| _unset_ | Open the jump database file | `open-jump-db` |
 | <kbd>F7</kbd> | Open the shotgun's configuration file | `open-preview` |
 | <kbd>F8</kbd> | Open the current color scheme file | `edit-color-scheme` |
 | <kbd>F9</kbd> | Open the keybindings file | `open-keybinds` |
