@@ -155,7 +155,7 @@ The following is the list of options provided by the configuration file:
 | `Opener` | _unset_ | Choose the resource opener to open files with their default associated application, for example, Ranger's [**rifle**(1)](https://manpages.org/rifle) or [**xdg-open**(1)](https://manpages.org/xdg-open). If unset, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CliFM's built-in opener, is used instead |
 | `Pager` | _false_ | Enable `Mas`, the files list pager |
 | `PrintSelfiles` | _false_ | If set to _true_, always print the list of selected files. Since this list could become quite extensive, you can limit the number of printed entries using the `MaxPrintSelfiles` option (`-1` = no limit, `0` = auto (never print more than half terminal height), or any custom value) |
-| `PurgeJumpDB` | _false_ | If set to _true_, remove non-existent directories from the jump database at startup. Note that this will remove paths pointing to unmounted file systems (like removable devices or remote locations) which you still might want to keep for later access. Non-existent directories, however, will be removed anyway due to their low rank value (see the [frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm)) |
+| `PurgeJumpDB` | _false_ | If set to _true_, remove non-existent directories from the jump database at startup. Note that this will remove paths pointing to unmounted file systems (like removable devices or remote locations) which you still might want to keep for later access. Non-existent directories, however, will be eventually removed anyway due to their low rank value (see the [frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm)) |
 | `RestoreLastPath` | _false_ | If set to _true_, start _CliFM_ in the last visited directory (and in the last used workspace). This option overrides `StartingPath` |
 | `RlEditMode` | _1_ | Set readline editing mode: `0` for `vi` and `1` for `emacs` |
 | `rmForce` | _false_ | If set to _true_, the `r` command will never prompt before removals: **rm**(1) is invoked with the `-f` flag. |
@@ -1064,7 +1064,7 @@ Leave `inotiofywait` running and then launch _CliFM_ as usual (in stealth mode, 
 
 <sup>1</sup> You can also use `fswatch`.
 
-**NOTE**: If you only need to temporarily disable history, because you'll enter some sentive information in the command line, you can prevent your commands from being written into the history file by just disabling history. Just enter `history off`, that's all. Once you're done, reenable history: `history on`. Also, commands entered with a leading space will not be recorded at all. To disable history for the whole session use the `--no-history` switch.
+**NOTE**: If you only need to temporarily disable history, because you will enter some sentive information in the command line, you can prevent your commands from being written into the history file by just disabling history. Just enter `history off`, that's all. Once you're done, reenable history: `history on`. Also, commands entered with a leading space will not be recorded at all. To disable history for the whole session use the `--no-history` switch.
 
 ---
 
