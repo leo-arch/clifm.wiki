@@ -121,10 +121,12 @@ However, this imposed us a challenge: how to remain fast and simple and, at the 
 
 The following installation methods are available:
 
+<!---
 **1**. Linux users do not need to compile/install anything: just download the [AppImage file](https://github.com/leo-arch/clifm/releases/download/v1.7/clifm-1.7-x86_64.AppImage) from the [Releases section](https://github.com/leo-arch/clifm/releases), make it executable, and run it, that's all. \
 **Note**: Only available since version `1.7`.
+--->
 
-**2**. Binary packages for some of the major Linux distributions are also available via the [OpenSUSE Build System](https://software.opensuse.org//download.html?project=home%3Aarchcrack&package=clifm). 
+**1**. Binary packages for some of the major Linux distributions are also available via the [OpenSUSE Build System](https://software.opensuse.org//download.html?project=home%3Aarchcrack&package=clifm). 
 
 This is the list of supported distributions:
 
@@ -135,9 +137,9 @@ Fedora \
 OpenSUSE \
 Ubuntu
 
-**3**. For Archlinux users, the last released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)), is available in the AUR. Binary packages can be found in the following unofficial repositories: [chaotic-aur](https://github.com/chaotic-aur), [andontie-aur](https://aur.andontie.net/), [TheRepoClub](https://arch.therepo.club), and [userrepository](https://blog.userrepository.eu/about/).
+**2**. For Archlinux users, the last released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)), is available in the AUR. Binary packages can be found in the following unofficial repositories: [chaotic-aur](https://github.com/chaotic-aur), [andontie-aur](https://aur.andontie.net/), [TheRepoClub](https://arch.therepo.club), and [userrepository](https://blog.userrepository.eu/about/).
 
-**4**. _CliFM_ can also be found in [several package repositories](https://repology.org/project/clifm/versions).
+**3**. _CliFM_ can also be found in [several package repositories](https://repology.org/project/clifm/versions).
 
 ## :gear: Compiling and Installing _CliFM_
 
