@@ -21,9 +21,9 @@
 | --- | --- |
 ![CLI](https://i.postimg.cc/mgWChcgd/cli.png) | ![TUI](https://i.postimg.cc/fLy01m8b/tui.png) |
 
-_CliFM_ is, as its very name suggests, a **C**ommand **L**ine **I**nterface **F**ile **M**anager for the Unix terminal.<sup>1</sup>
+_Clifm_ is, as its very name suggests, a **C**ommand **L**ine **I**nterface **F**ile **M**anager for the Unix terminal.<sup>1</sup>
 
-Though there is no general agreement regarding the distinction between CLI and TUI interfaces,<sup>2</sup> we can stick to the following brief explanation in order to understand what _CliFM_ is.
+Though there is no general agreement regarding the distinction between CLI and TUI interfaces,<sup>2</sup> we can stick to the following brief explanation in order to understand what _clifm_ is.
 
 The difference between these two kinds of interfaces relies basically on the way the user interacts with the program, and ultimately, with the resources the program is able to handle (in our case, the files system): 
 
@@ -31,9 +31,9 @@ The difference between these two kinds of interfaces relies basically on the way
 
 * [CLI programs](https://en.wikipedia.org/wiki/Command-line_interface) use a command interpreter (or shell) to receive commands entered by the user and then execute the corresponding actions: the user-program interaction is made entirely via text. In other words, a CLI program is a [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop). The basic structure is always the same: **R**ead (user input via a command line), **E**valuate/Execute the command, **P**rint the results, **L**oop (start all over again).<sup>3</sup> Your everyday shell (say Bash, ZSH or Fish) is such a REPL or command line program.
 
-Now, whenever we think of terminal file managers, we just do not think of a command line interface, but rather of a TUI; and the reason is quite simple: because *in fact*, almost all, if not all, terminal file managers happen to be TUI programs.<sup>4</sup> But this does not imply at all that these notions are actually the same thing; terminal file managers are not necessarily TUI applications. And _CliFM_ is the living proof of this: a truly command line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: bookmarks, files selection, bulk rename, directory jumper, auto-cd and auto-open, profiles, trash system, resource opener, git integration, plugins, and more.
+Now, whenever we think of terminal file managers, we just do not think of a command line interface, but rather of a TUI; and the reason is quite simple: because *in fact*, almost all, if not all, terminal file managers happen to be TUI programs.<sup>4</sup> But this does not imply at all that these notions are actually the same thing; terminal file managers are not necessarily TUI applications. And _clifm_ is the living proof of this: a truly command line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: bookmarks, files selection, bulk rename, directory jumper, auto-cd and auto-open, profiles, trash system, resource opener, git integration, plugins, and more.
 
-Briefly put, _CliFM_ feels less like a program running on top of the shell and more like this very shell put into file management mode: it is indeed a **full-featured CLI file manager for the terminal**.
+Briefly put, _clifm_ feels less like a program running on top of the shell and more like this very shell put into file management mode: it is indeed a **full-featured CLI file manager for the terminal**.
 
 But, why do we want a command line file manager? Kernighan and Pike stated once: "The power of a system comes more from the relationships among programs than from the programs themselves."<sup>4</sup> In other words, **the power of Unix comes not from the TUI, even less from the GUI, but from the shell, from the command line**. Therefore, a file manager entirely based on the command line is no doubt an advantageous way of managing files in a Unix environment.
 
@@ -42,13 +42,13 @@ This is our motto indeed: **Stick to the CLI!**
 <p align="center"><img src="https://i.postimg.cc/BZMv62VP/interface1-7-5.png"></p>
 
 
-<sup>1</sup> _CliFM_ was born sometime in 2015 and first made publicly available on September 8, 2016, as a [Bash script](https://github.com/leo-arch/clifm-bash). Development of the C port (and the complete abandonment of the previous Bash version) started on February 19, 2018. Version 1.0 (Mario) was released on April 10, 2021.
+<sup>1</sup> _clifm_ was born sometime in 2015 and first made publicly available on September 8, 2016, as a [Bash script](https://github.com/leo-arch/clifm-bash). Development of the C port (and the complete abandonment of the previous Bash version) started on February 19, 2018. Version 1.0 (Mario) was released on April 10, 2021.
 
 <sup>2</sup> Take a look at the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#gui-tui-and-cli).
 
 <sup>3</sup> It is in this sense that Aanand Prasad _et al_ state that the metaphor ruling CLI programs is the **conversation**. See their excellent [Command Line Interface Guidelines](https://clig.dev).
 
-<sup>4</sup> Some TUI file managers allow the user to invoke a built-in shell (or CLI) to run shell commands. However, precisely because it needs to be invoked first, the command line is here normally hidden. This is why a CLI workflow do not play well with TUI applications: the command line, if present at all, is there only indirectly, as a secondary feature. With _CliFM_, by contrast, the command line is always already there. In [this link](https://github.com/leo-arch/clifm/wiki/Resources#nix-terminal-file-managers) you will find a list of sites reviewing some of the most popular file managers for the Unix terminal.
+<sup>4</sup> Some TUI file managers allow the user to invoke a built-in shell (or CLI) to run shell commands. However, precisely because it needs to be invoked first, the command line is here normally hidden. This is why a CLI workflow do not play well with TUI applications: the command line, if present at all, is there only indirectly, as a secondary feature. With _clifm_, by contrast, the command line is always already there. In [this link](https://github.com/leo-arch/clifm/wiki/Resources#nix-terminal-file-managers) you will find a list of sites reviewing some of the most popular file managers for the Unix terminal.
 
 <sup>4</sup> _The Unix Programming Environment_, Prentice-Hall, 1984, p. viii. Cf. pp. 71, 100, and 170 as well. You can also take a look at [this excellent article](http://etutorials.org/linux+systems/red+hat/chapter+13.+advanced+shell+usage+and+shell+scripts/13.1+the+power+of+the+unix+shell/).
 
@@ -56,15 +56,15 @@ This is our motto indeed: **Stick to the CLI!**
 
 ## Supported platforms
 
-_CliFM_ runs on Linux, Termux (Android), FreeBSD, NetBSD, OpenBSD, MacOS, Cygwin, and Haiku, on x86 (both 32- and 64-bit) and ARM architectures
+_Clifm_ runs on Linux, Termux (Android), FreeBSD, NetBSD, OpenBSD, MacOS, Cygwin, and Haiku, on x86 (both 32- and 64-bit) and ARM architectures
 
 ---
 
-## Is _CliFM_ for me?
+## Is _clifm_ for me?
 
 The answer is quite straightforward: it all depends on your needs. However, you might want to consider the following points:
 
-Reasons to avoid _CliFM_:
+Reasons to avoid _clifm_:
 
 * I'm a Windows user (don't even know what I'm doing here)
 
@@ -76,11 +76,11 @@ Reasons to avoid _CliFM_:
 
 * I don't like new stuff: old, venerable programs are enough for me
 
-* _CliFM_ is a horrible name (and nobody wants a horrible name)
+* _Clifm_ is a horrible name (and nobody wants a horrible name)
 
-Who is _CliFM_ aimed to then?
+Who is _clifm_ aimed to then?
 
-* If your workflow is mainly based on the command line, then a command line file manager is naturally a coherent choice. There is no need to hide it: _CliFM_ is mainly aimed to advanced, power users, programmers, and system administrators who perform most (if not all) their work in the command line.
+* If your workflow is mainly based on the command line, then a command line file manager is naturally a coherent choice. There is no need to hide it: _clifm_ is mainly aimed to advanced, power users, programmers, and system administrators who perform most (if not all) their work in the command line.
 
 ---
 
