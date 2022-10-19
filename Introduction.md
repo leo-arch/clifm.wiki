@@ -1,7 +1,7 @@
 # Introduction
 
 ## Table of contents
-* [What is _CliFM_?](#what-is-clifm)
+* [What is _clifm_?](#what-is-clifm)
 * [Supported platforms](#supported-platforms)
 * [Is it for me?](#is-clifm-for-me)
 * [Main design and goals](#main-design-and-goals)
@@ -15,7 +15,7 @@
 
 ---
 
-## What is _CliFM_?
+## What is _clifm_?
 
 | Command line interface (CLI) | Text-based user interface (TUI) |
 | --- | --- |
