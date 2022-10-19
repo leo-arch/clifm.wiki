@@ -673,6 +673,7 @@ Two important tips before starting:
 | `rf` / `.` / <kbd>Enter</kbd> | | Reprint the list of files in the current directory |
 | `/*.png` / `/.*png$` | [Files search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) | Search for files ending with `.png` in the current directory. To just search for files containing `query` in their names, issue `/query` |
 | `s *.c :my_project/` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select all C files in the directory `my_project/` |
+| `s /media/*<TAB>` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) and [Wildcards expansion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) | Interactively select files in the directory `/media` using wildcards expansion (non-standard TAB completion mode only, i.e., `fzf`, `fzy`, or `smenu`) |
 | `s 1-4 8 19-26` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select multiple files in the current directory by ELN |
 | `sb` / <kbd>Alt-s</kbd> | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | List currently selected files |
 | `ds` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Deselect a few files. Use `ds *` or <kbd>Alt-d</kbd> to deselect all files at once |
