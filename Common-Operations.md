@@ -695,13 +695,13 @@ Two important tips before starting:
 | `hf on` / <kbd>Alt-.</kbd> | | Show hidden files. Press <kbd>Alt-.</kbd> to hide these files again |
 | `st size rev` | [Sort files](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) | Sort the current list of files by size in reverse order. You can use <kbd>Alt-z</kbd> and <kbd>Alt-x</kbd> to quickly switch sorting methods | 
 | `actions` | [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) | List available actions/plugins |
-| `-` | [Files preview](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) | Navigate the file system via `fzf`, including files preview<sup>3</sup> |
+| `view` | [File previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) | Preview files in the current directory (depends on `fzf`). File previews are also available for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion-with-file-previews) |
 | `icons on` | [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) | Enable icons<sup>3</sup> |
 | `q` | [Quit](https://github.com/leo-arch/clifm/wiki/Introduction#q-quit-exit-q) | I'm tired, quit |
 
 <sup>1</sup> `ELN` amounts to `Entry List Number`, that is, the number at the left of each listed file name. Consult the [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) and the [interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) sections for more details. \
 <sup>2</sup> You can also enter `bm edit` or press <kbd>F11</kbd> to open the bookmarks file and manually add/remove/edit the desired bookmark. \
-<sup>3</sup> Both files preview and icons depend on third-party software. See the corresponding links in the `Full description` column.
+<sup>3</sup> The icons feature depends on third-party software. See the corresponding link in the `Full description` column.
 
 **Note**: If you experience any problem with the default keybindings, consult the [Keybindings issues](https://github.com/leo-arch/clifm/wiki/Introduction/#keybindings-issues) section.
 
