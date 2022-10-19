@@ -88,7 +88,7 @@ Who is _clifm_ aimed to then?
 
 ### Design decisions
 
-* The main key to CliFM's design is, as you can guess, the decision **not to rely on the TUI (curses-based interface)**. Do we avoid the TUI because it is bad? **not at all**. The TUI is in fact an amazing interface, and TUI file managers are just great. We decided to leave this interface aside mainly because of two reasons: 1) a non-TUI, purely CLI file manager simply deserves to exist, and 2) we just love the command line, as simple as that. After all, Unix and FLOSS is the land of freedom, and freedom implies choices, and choices imply alternatives.
+* The main key to clifm's design is, as you can guess, the decision **not to rely on the TUI (curses-based interface)**. Do we avoid the TUI because it is bad? **not at all**. The TUI is in fact an amazing interface, and TUI file managers are just great. We decided to leave this interface aside mainly because of two reasons: 1) a non-TUI, purely CLI file manager simply deserves to exist, and 2) we just love the command line, as simple as that. After all, Unix and FLOSS is the land of freedom, and freedom implies choices, and choices imply alternatives.
 
 * So, without the TUI, the question is: how do we access files? The obvious answer is: "Like in the shell, via file names." But there's still another option: numbers, that is to say, numbers corresponding to each listed file name: it is easier to type just `1` than an entire file name. This is what we call [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns), namely, `Entry List Number`. And thereby, the TUI was replaced by **a fully command line interface using both file names and ELN's**.
 
@@ -98,22 +98,22 @@ Who is _clifm_ aimed to then?
 
 ### Goals
 
-* [Keep it short and simple](https://en.wikipedia.org/wiki/KISS_principle); do whatever needs to be done in the easiest and shortest way. Overcomplexity is not allowed. _CliFM_ want's **simplicity**.
+* [Keep it short and simple](https://en.wikipedia.org/wiki/KISS_principle); do whatever needs to be done in the easiest and shortest way. Overcomplexity is not allowed. _Clifm_ wants **simplicity**.
 
 * **Speed and performance**: We devoted much of our programming abilities to ensure the best possible [performance](https://github.com/leo-arch/clifm/wiki/Performance). We wanted a really fast and lightweight file manager. Speed and performance is perhaps the main consequence of simplicity.
 
-* **Power, features, and extensibility**: A file manager that can perform only basic file operations is just half file manager. If not a file manager, what is supposed to perform the remaining, non-basic file operations? _CliFM_ is intended to be thus a full-featured file manager. \
-However, this imposed us a challenge: how to remain fast and simple and, at the same time, provide advanced features? Some of these features (like the jump function or the suggestions system) are built into the source code (for performance reasons), and others are implemented externally, so to say, via a simple plugins system, in order not to over complicate and overload what should remain as simple as possible. This plugins system is what makes _CliFM_ a flexible and extensible file manager.
+* **Power, features, and extensibility**: A file manager that can perform only basic file operations is just half file manager. If not a file manager, what is supposed to perform the remaining, non-basic file operations? _Clifm_ is intended to be thus a full-featured file manager. \
+However, this imposed us a challenge: how to remain fast and simple and, at the same time, provide advanced features? Some of these features (like the jump function or the suggestions system) are built into the source code (for performance reasons), and others are implemented externally, so to say, via a simple plugins system, in order not to over complicate and overload what should remain as simple as possible. This plugins system is what makes _clifm_ a flexible and extensible file manager.
 
 * **Customization**: Customization is not really a need, or at least, not a program's need. It is however more like a good and friendly gesture towards the user. The ability of making the program fit my needs and preferences, to adapt it to my own system and environment, the ability to play and tinker with the program, is something that, for very good reasons, users really appreciate. The more a program is "mine", the less alien it feels to me. And after all, every piece of (free) software is (or at least should be) devoted to the users.
 
-* **Portability**: Portability is also important to us, but for the time being we have devoted much more attention to performance and features than to portability. Nonetheless, _CliFM_ works currently not only on Linux, but also on Termux (Android), FreeBSD, NetBSD, OpenBSD, MacOS, Cygwin, and Haiku, and not only on X86_64 architectures, but on i386 and ARM machines as well.
+* **Portability**: Portability is also important to us, but for the time being we have devoted much more attention to performance and features than to portability. Nonetheless, _clifmM_ works currently not only on Linux, but also on Termux (Android), FreeBSD, NetBSD, OpenBSD, MacOS, Cygwin, and Haiku, and not only on X86_64 architectures, but on i386 and ARM machines as well.
 
-* **Privacy and security**: Zero data collection. By itself, _CliFM_ will never submit any data over the Internet, simply because it's not connected to the outside world at all. You can even run incognito via the [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode), or just disable commands history by simply entering `history off`. Concerned about security? We too. Take a look at our [security section](https://github.com/leo-arch/clifm/wiki/Specifics#security). 
+* **Privacy and security**: Zero data collection. By itself, _clifm_ will never submit any data over the Internet, simply because it's not connected to the outside world at all. You can even run incognito via the [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode), or just disable commands history by simply entering `history off`. Concerned about security? We too. Take a look at our [security section](https://github.com/leo-arch/clifm/wiki/Specifics#security). 
 
 * **Code quality**: Though perfect, bug-free code is nearly impossible, we do try to do our best in this field. Consult our [code quality standards](https://github.com/leo-arch/clifm/tree/master/src#2-code-quality) for more details.
 
-* Needles to say, to build **a friendly, collaborative community** around _CliFM_ is one of our main aims.
+* Needles to say, to build **a friendly, collaborative community** around _clifm_ is one of our main aims.
 
 ---
 
@@ -139,9 +139,9 @@ Ubuntu
 
 **2**. For Archlinux users, the last released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)), is available in the AUR. Binary packages can be found in the following unofficial repositories: [chaotic-aur](https://github.com/chaotic-aur), [andontie-aur](https://aur.andontie.net/), [TheRepoClub](https://arch.therepo.club), and [userrepository](https://blog.userrepository.eu/about/).
 
-**3**. _CliFM_ can also be found in [several package repositories](https://repology.org/project/clifm/versions).
+**3**. _Clifm_ can also be found in [several package repositories](https://repology.org/project/clifm/versions).
 
-## :gear: Compiling and Installing _CliFM_
+## :gear: Compiling and Installing _clifm_
 
 If you prefer to build and install the package yourself (it should take less than a minute), or if you want to try the latest version, or if there is no binary package available for your OS/distribution, follow these steps.
 
@@ -260,7 +260,7 @@ make -f misc/haiku/Makefile uninstall
 #### :small_blue_diamond: f. MacOS
 
 1. Install MacPorts from https://www.macports.org/
-2. Install _CliFM_:
+2. Install _clifm_:
 
 ```
 sudo port install clifm
@@ -288,7 +288,7 @@ If you are a real DIY and prefer to skip the Makefile automation using some comp
 
 ## :grey_question: Getting help
 
-There are several ways of getting help in _CliFM_.
+There are several ways of getting help in _clifm_.
 
 First and foremost, consult the [manpage](https://github.com/leo-arch/clifm/blob/master/misc/clifm.1.pdf) as usual:
 
@@ -307,7 +307,7 @@ The following commands/keybindings are also available:
 | <kbd>F2</kbd> | Jump to the **COMMANDS** section of the manpage |
 | <kbd>F3</kbd> | Jump to the **KEYBOARD SHORTCUTS** section |
 
-A convenient way of getting full information about _CliFM_ commands is via the `ih` action, bound by default to the interactive help plugin ([ihelp.sh](https://github.com/leo-arch/clifm/blob/master/plugins/ihelp.sh)).
+A convenient way of getting full information about _clifm_ commands is via the `ih` action, bound by default to the interactive help plugin ([ihelp.sh](https://github.com/leo-arch/clifm/blob/master/plugins/ihelp.sh)).
 
 Just type `ih` to run the plugin (it depends on [FZF](https://github.com/junegunn/fzf)) and select the command you want to obtain information about.
 
@@ -327,11 +327,11 @@ Though this is the default interface, it could be heavily customized. Consult th
 
 ### Positional parameters
 
-If the first non-option parameter is a directory, _CliFM_ will start in this directory. Otherwise, if not a directory, it will open the file via the default associated application and exit (working thus as a stand-alone resource opener).
+If the first non-option parameter is a directory, _clifm_ will start in this directory. Otherwise, if not a directory, it will open the file via the default associated application and exit (working thus as a stand-alone resource opener).
 
-For example, by running `clifm /etc/hosts`, the _hosts_ file will be opened and _CliFM_ will immediately exit.
+For example, by running `clifm /etc/hosts`, the _hosts_ file will be opened and _clifm_ will immediately exit.
 
-On the other side, the command `clifm /etc` instructs _CliFM_ to start in the directory `/etc`.
+On the other side, the command `clifm /etc` instructs _clifm_ to start in the directory `/etc`.
 
 If not specified, the first workspace will be used. To start in a different workspace, use the `-w` option. For instance: `clifm -w4 /etc`.
 
@@ -357,7 +357,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-m` | `--dirhist-map` | Enable the directory history map |
 | `-o` | `--no-autols` | `cd` works as the shell **cd**(1) command |
 | `-O` | `--autols` | `cd` lists files automatically (default) |
-| `-p` | `--path=DIR` | Use _DIR_ as _CliFM_ starting path. **This option is deprecated**: use positional parameters instead. For example: `clifm /some/dir` |
+| `-p` | `--path=DIR` | Use _DIR_ as _clifm_ starting path. **This option is deprecated**: use positional parameters instead. For example: `clifm /some/dir` |
 | `-P` | `--profile=PROFILE` | Use (or create) _PROFILE_ as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) |
 | `-r` | `--no-refresh-on-emtpy-line` | Do not refresh the current list of files when pressing <kbd>Enter</kbd> on an empty line |
 | `-s` | `--splash` | Enable the default splash screen. A custom splash screen can be set using the [profile file](https://github.com/leo-arch/clifm/wiki/Specifics#profile-file). |
@@ -394,7 +394,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if `\z` is used in the prompt) |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media) |
 | | `--no-dir-jumper` | Disable the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function |
-| | `--no-cd-auto` | By default, _CliFM_ changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
+| | `--no-cd-auto` | By default, _clifm_ changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
 | | `--no-classify` | Do not append file type indicators<sup>1</sup> |
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
 | | `--no-color` | Disable colors<sup>1</sup> |
@@ -411,18 +411,18 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-suggestions` | Disable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | | `--no-tips` | Disable startup tips |
 | | `--no-refresh-on-resize` | Do not attempt to [refresh the files list upon window's resize](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-on-tiling-window-managers-and-terminal-multiplexers) |
-| | `--no-restore-last-path` | By default, _CliFM_ saves the last visited directory to be restored in the next session. Use this option to disable this feature |
+| | `--no-restore-last-path` | By default, _clifm_ saves the last visited directory to be restored in the next session. Use this option to disable this feature |
 | | `--no-warning-prompt` | Disable the [warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) (used to highlight invalid command names) |
 | | `--no-welcome-message` | Disable the welcome message |
 | | `--only-dirs` | List only directories and symbolic links to directories |
 | | `--open=FILE` | Run as a standalone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open FILE and exit, where FILE could be a regular file or a directory, using either standard notation (`/dir/file`) or the URI file scheme (`file:///dir/file`), or a URL (`www.domain` or `https://domain`) |
-| | `--opener=APPLICATION` | Resource opener to use instead of [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CliFM's built-in opener |
+| | `--opener=APPLICATION` | Resource opener to use instead of [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), clifm's built-in opener |
 | | `--preview=FILE` | Run as a standalone file previewer: display a preview of FILE (via [shotgun](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun)) and exit. It can be used with `--shotgun-file` to set a custom configuration file for shotgun |
 | | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any positive value |
 | | `--rl-vi-mode` | Set readline to `vi` editing mode (defaults to `emacs` editing mode) |
 | | `--secure-cmds` | Filter commands sent to the OS to minimize the danger of command injection when running in untrusted environments. Consult the [secure commands section](https://github.com/leo-arch/clifm/wiki/Specifics#b-secure-commands)
-| | `--secure-env` | Run _CliFM_ in a secure environment (regular mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
-| | `--secure-env-full` | Run _CliFM_ in a secure environment (full mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
+| | `--secure-env` | Run _clifm_ in a secure environment (regular mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
+| | `--secure-env-full` | Run _clifm_ in a secure environment (full mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
 | | `--shotgun-file=FILE` | Set FILE as [shotgun's](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) configuration file. Only effective if used with `--preview` |
 | | `--si` | Calculate sizes in powers of 1000 instead of 1024, as defined by the International System of Units (SI) | 
@@ -430,7 +430,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
 | | `--stdtab` | Use the standard mode (readline) for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
-| | `--virtual-dir=PATH` | Use `PATH` as CliFM's [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) |
+| | `--virtual-dir=PATH` | Use `PATH` as clifm's [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) |
 | | `--virtual-dir-full-paths` | Print file names in [virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) as full paths instead of just base names |
 | | `--vt100` | Run in [VT100 mode](https://github.com/leo-arch/clifm/wiki/Extra#clifm-running-on-a-dec-vt100-terminal-1978) |
 
@@ -457,7 +457,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 
 **NOTE 2**: Arguments enclosed in square brackets (`[]`) are optional.
 
-**NOTE 3**: When running commands via `sudo` (or `doas`) no _CliFM_ (internal) command will work, for the simple reason that `sudo` (or `doas`) doesn't know anything about these commands: they only know about commands in `PATH`. However, you can always run _CliFM_ as root (e.g. `sudo clifm`) or run a new instance of the program via the [X command](https://github.com/leo-arch/clifm/wiki/Introduction/#x-x-dir) (note the uppercase).
+**NOTE 3**: When running commands via `sudo` (or `doas`) no _clifm_ (internal) command will work, for the simple reason that `sudo` (or `doas`) doesn't know anything about these commands: they only know about commands in `PATH`. However, you can always run _clifm_ as root (e.g. `sudo clifm`) or run a new instance of the program via the [X command](https://github.com/leo-arch/clifm/wiki/Introduction/#x-x-dir) (note the uppercase).
 
 | Short format | Long format | Options | Short description | Example | Full description |
 | --- | --- | --- | --- | --- | --- |
@@ -515,7 +515,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `pg` | `pager` | _[on, off, status]_ | Toggle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager, on/off | `pg on` | [Here](#pg-pager-on-off-status) |
 | | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin-filedir) |
 | | `prompt` | _[NAME, list, edit, reload]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt-name-list-edit-reload) |
-| `q`, `Q`, | `quit`, `exit` | | Gracefully quit _CliFM_. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
+| `q`, `Q`, | `quit`, `exit` | | Gracefully quit _clifm_. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
 | `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` | `rf` - <kbd>Ctrl-r</kbd> | [Here](#rf-refresh) |
 | `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file | `rl` | [Here](#rl-reload) |
 | `rr` | | _[DIR] [EDITOR]_ | Bulk remove files via a text editor | `rr mydir vi` | [Here](#rr-dir-editor) | 
@@ -527,15 +527,15 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear, empty] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-empty-del-files) |
 | | `tag` | _[ls, list] [new] [rm, remove] [mv, rename] [untag] [merge] [FILE(s)] [[:]TAG]_ | Main command of the files tagging system | `tag file1 file2 :images` | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) |
 | `te` | | _FILE..._ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
-| | `tips` | |  Print the list of _CliFM_ tips | `tips` | [Here](#tips) |
+| | `tips` | |  Print the list of _clifm_ tips | `tips` | [Here](#tips) |
 | `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all-files) |
 | `uc` | `unicode` | _[on, off, status]_ | Toggle Unicode on/off | `uc off` | [Here](#uc-unicode-on-off-status) |
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
 | `v`, `vv` | `paste` | _sel [DESTINY]_ | Copy or paste (selected) files into _DESTINY_ (current directory if _DESTINY_ is omitted) | `v sel` - <kbd>Ctrl-Atl-v</kbd> | [Here](#v-vv-paste-sel-destiny) |
-| `ver` | `version` | | Show _CliFM_ version details | `ver` | [Here](#ver-version) |
+| `ver` | `version` | | Show _clifm_ version details | `ver` | [Here](#ver-version) |
 | | `view` | | Preview files in the current directory in full screen | `view` | [Here](#view) |
 | `ws` | | _[NUM/NAME, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt-n</kbd>, where `n` is the workspace number | [Here](#ws-numname---) |
-| `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of _CliFM_ (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl-x</kbd> | [Here](#x-x-dir) |
+| `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of _clifm_ (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl-x</kbd> | [Here](#x-x-dir) |
 
 ## Commands: Detailed description
 
@@ -545,17 +545,17 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 `ELN` stands for `Entry List Number`. For example: in the line `12 openbox` (when listing files), `12` is the ELN corresponding to the file named `openbox`. The slash followed by a number (`/xx`) after directories and symbolic links to directories (the files counter) indicates the amount of files contained by the corresponding directory, excluding self and parent directories (`.` and `..` respectively).
 
 #### ELN-filename conflict
-In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files, and one of them in named `2`, then _CliFM_ cannot know in advance if the command refers to the ELN `2` or to the file named `2`. In we want the ELN, we just write the ELN number, for example: `s2`. But if we want the file name, we need to escape the file name using the backlash character: `s \2`.
+In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files, and one of them in named `2`, then _clifm_ cannot know in advance if the command refers to the ELN `2` or to the file named `2`. In we want the ELN, we just write the ELN number, for example: `s2`. But if we want the file name, we need to escape the file name using the backlash character: `s \2`.
 
 #### Fused parameters
-_CliFM_ supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion and auto-suggestions for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a _CliFM_ command, escape the file name to prevent the split; for example: `s \o12`.
+_Clifm_ supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion and auto-suggestions for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a _clifm_ command, escape the file name to prevent the split; for example: `s \o12`.
 
 #### Fastback function
-_CliFM_ implements a fastback function, that is to say, the conversion of `... n` or `cmd ... n` into `../.. n` or `cmd ../.. n`. In other words, subsequent dots after `..` will be converted each into `/..`. For example, if you are in your home directory and type `...` or `cd ...`, and since `...` amounts to `../..`, you will be taken to the root directory. TAB completion is available for the fastback function: `....bin` -> <kbd>TAB</kbd> -> `../../../bin`.
+_Clifm_ implements a fastback function, that is to say, the conversion of `... n` or `cmd ... n` into `../.. n` or `cmd ../.. n`. In other words, subsequent dots after `..` will be converted each into `/..`. For example, if you are in your home directory and type `...` or `cd ...`, and since `...` amounts to `../..`, you will be taken to the root directory. TAB completion is available for the fastback function: `....bin` -> <kbd>TAB</kbd> -> `../../../bin`.
 
 #### Commands history
 
-Just like most shells out there, _CliFM_ keeps a record, not only of [visited directories](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln), but also of entered commands. Use the <kbd>Up</kbd> and <kbd>Down</kbd> keys to move backwards and forwards through this list. However, not everything is recorded: there is no need to fullfil this list with useless commands. This is the list of excluded entries:
+Just like most shells out there, _clifm_ keeps a record, not only of [visited directories](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln), but also of entered commands. Use the <kbd>Up</kbd> and <kbd>Down</kbd> keys to move backwards and forwards through this list. However, not everything is recorded: there is no need to fullfil this list with useless commands. This is the list of excluded entries:
 
 1) Commands starting with space: usefull when you want to explictly avoid recording your command
 2) A few fixed commands: `rf`, `history`, and `.`
@@ -651,7 +651,7 @@ If the **autocd** and **auto-open** functions are enabled, which is the default,
 
 #### /_PATTERN [-filetype] [-x] [DIR]_
 
-This is the **quick search** function. Just type `/` followed by a search pattern and _CliFM_ will list all matches in the current working directory (or in _DIR_, if specified).
+This is the **quick search** function. Just type `/` followed by a search pattern and _clifm_ will list all matches in the current working directory (or in _DIR_, if specified).
 
 Three search strategies are available: `glob-only`, `regex-only`, and `glob-regex` (default). The first evaluates search patterns only as glob expressions (e.g. `/*.pdf`), the second only as regular expressions (e.g. `/.*\.pdf$`), and the third first as glob and, if no matches are found, as regular expressions. This behavior can be customized in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), via the `SearchStrategy` option.
 
@@ -707,7 +707,7 @@ To perform a recursive search use the `-x` parameter, and, optionally, a search 
 
 #### **;**_[CMD]_, **:**_[CMD]_
 
-If no _CMD_, but just `;` or `:`, run the default shell (see below the `shell` command) in the current working directory. If _CMD_ is specified, skip all _CliFM_ expansions and run the input string (_CMD_) as is via the default system shell. For example, `;ls 2` will not expand `2` to the filename whose ELN is `2`, but will pass the entire string to the system shell, say Bash as follows: `sh -c 'ls 2'`.
+If no _CMD_, but just `;` or `:`, run the default shell (see below the `shell` command) in the current working directory. If _CMD_ is specified, skip all _clifm_ expansions and run the input string (_CMD_) as is via the default system shell. For example, `;ls 2` will not expand `2` to the filename whose ELN is `2`, but will pass the entire string to the system shell, say Bash as follows: `sh -c 'ls 2'`.
 
 ---
 
@@ -729,7 +729,7 @@ Toggle the autocd function on/off. If set to on, `DIR` amounts to `cd DIR`.
 
 #### **actions** _[edit [APP]]_
 
-With no argument, lists available custom actions (_aka_ plugins). Use the 'edit' option to add, remove or modify custom actions (using `APP` is specified or the default associated application otherwise). The aim of this function is to allow the user to easily add custom commands and functions to _CliFM_. In other words, the actions function is a plugins capability.
+With no argument, lists available custom actions (_aka_ plugins). Use the 'edit' option to add, remove or modify custom actions (using `APP` is specified or the default associated application otherwise). The aim of this function is to allow the user to easily add custom commands and functions to _clifm_. In other words, the actions function is a plugins capability.
 
 The general procedure is quite simple:
 
@@ -745,7 +745,7 @@ myaction=myscript.sh
 
 All arguments passed to the action command are passed to the script or program as well (which is run via the system shell).
 
-The [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) provided with _CliFM_ could be used as a starting point to create custom plugins.
+The [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) provided with _clifm_ could be used as a starting point to create custom plugins.
 
 ---
 
@@ -789,7 +789,7 @@ Toggle the auto-open function on/off. If set to on, `FILE` amounts to `open FILE
 
 Unlike `cd ..`, which sends you to the parent directory of the current directory, the `back` command (with no argument) sends you back to the previously visited directory.
 
-_CliFM_ keeps a record of all visited directories. You can see this list by typing `b hist`, `b h` or `bh`, and you can access any element in this list by simply passing the corresponding ELN in this list (preceded by an exclamation mark) to the back command. Example:
+_Clifm_ keeps a record of all visited directories. You can see this list by typing `b hist`, `b h` or `bh`, and you can access any element in this list by simply passing the corresponding ELN in this list (preceded by an exclamation mark) to the back command. Example:
 
 ```sh
 :) > ~ $ bh
@@ -936,7 +936,7 @@ By default, the `c`, `m`, and `r` commands execute **cp**(1), **mv**(1), and **r
 
 To use these commands without any of these arguments, or with any other argument you need, just use the corresponding shell command. For instance, enter `cp -arf sel` instead of `c sel`. Of course, you can also write some [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) to use your preferred shell commands, for example, `c='cp -avp'`.
 
-_CliFM_ supports `advcp`, `wcp`, and `rsync` to copy files (they include a progress bar). To use them instead of `cp` set the corresponding option (`cpCmd`) in the configuration file. If `advcp` is selected, the command used is `advcp -giRp` (or `advcp -gRp` for non-interactive mode). If `rsync` is selected instead, the command used is `rsync -avP`. `wcp` takes no argument.\
+_Clifm_ supports `advcp`, `wcp`, and `rsync` to copy files (they include a progress bar). To use them instead of `cp` set the corresponding option (`cpCmd`) in the configuration file. If `advcp` is selected, the command used is `advcp -giRp` (or `advcp -gRp` for non-interactive mode). If `rsync` is selected instead, the command used is `rsync -avP`. `wcp` takes no argument.\
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi` (`advmv -g` for non-interactive mode).
 
 <sup>1</sup> See also the [paste command](https://github.com/leo-arch/clifm/wiki/Introduction#v-vv-paste-sel-destiny). \
@@ -962,9 +962,9 @@ Directories check order:
 
 You can use either ELN's or a string to indicate the directory you want. Ex: `cd 12` or `cd ~/media`. If `autocd` is enabled (default), `cd 12` and `cd ~/media` could be written as `12` and `~/media` respectively as well.
 
-Unlike the shell **cd**(1) command, CliFM's built-in `cd` function not only changes the current directory, but also lists its content (provided the option `AutoLs` is enabled, which is the default) according to a comprehensive list of [color codes](https://github.com/leo-arch/clifm/wiki/Customization#colors). By default, the output of `cd` is much like this shell command: `cd DIR && ls \-\-color=auto \-\-group\-directories\-first`.
+Unlike the shell **cd**(1) command, clifm's built-in `cd` function not only changes the current directory, but also lists its content (provided the option `AutoLs` is enabled, which is the default) according to a comprehensive list of [color codes](https://github.com/leo-arch/clifm/wiki/Customization#colors). By default, the output of `cd` is much like this shell command: `cd DIR && ls \-\-color=auto \-\-group\-directories\-first`.
 
-Automatic files listing can be disabled either setting `AutoLs` to `false` in the configuration file or running _CliFM_ with the `-o` or `--no-autols` option.
+Automatic files listing can be disabled either setting `AutoLs` to `false` in the configuration file or running _clifm_ with the `-o` or `--no-autols` option.
 
 ---
 
@@ -976,7 +976,7 @@ Toggle columns on/off.
 
 #### **cmd, commands**
 
-Show this list of commands. A more convenient way of getting information about _CliFM_ commands is via the interactive help plugin (depends on `FZF`), by default bound to the `ihelp` action name.
+Show this list of commands. A more convenient way of getting information about _clifm_ commands is via the interactive help plugin (depends on `FZF`), by default bound to the `ihelp` action name.
 
 ---
 
@@ -1034,7 +1034,7 @@ The `forth` command works just like the [back function](https://github.com/leo-a
 
 #### **fc, filescounter** _[on, off, status]_
 
-By default, _CliFM_ prints the amount of files contained by listed directories next to directories name. However, since this is an expensive feature, It might be desirable, for example, when listing files in a remote machine, to disable this feature. Use the `off` option to disable it. To permanently disable it, use the `FilesCounter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file).
+By default, _clifm_ prints the amount of files contained by listed directories next to directories name. However, since this is an expensive feature, It might be desirable, for example, when listing files in a remote machine, to disable this feature. Use the `off` option to disable it. To permanently disable it, use the `FilesCounter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file).
 
 ---
 
@@ -1160,7 +1160,7 @@ Basic usage of the `j` command:
 
 <sup>1</sup> Both the slash and te backslash could be used together in one command. For example, `j a\ b/` tells `Kangaroo` to search for an entry whose first path segment contains `a` and whose last segment contains `b`.
 
-**NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, _CliFM_ will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion. Otherwise, it will be ignored. You can also use TAB completion to print the list of matches for the current query string. For example: `j - c`<kbd>TAB</kbd> to list all entries in the directory history list containing a dash (`-`) and a `c`.
+**NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, _clifm_ will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion. Otherwise, it will be ignored. You can also use TAB completion to print the list of matches for the current query string. For example: `j - c`<kbd>TAB</kbd> to list all entries in the directory history list containing a dash (`-`) and a `c`.
 
 <p align="center"><img src="https://i.postimg.cc/T293np07/jcmd-suggestion.png"></p>
 
@@ -1201,7 +1201,7 @@ To reset or modify the jump database as you wish, simply open the jump file usin
 
 #### **kb, keybinds** _[edit [APP]] [reset] [readline]_
 
-With no argument, prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise). If you somehow messed up your keybinds, use the `reset` option to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by _CliFM_, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
+With no argument, prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise). If you somehow messed up your keybinds, use the `reset` option to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by _clifm_, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
 
 ---
 
@@ -1217,7 +1217,7 @@ With no arguments, it just prints available logs. If `clear` is passed as argume
 
 If logs are enabled, they are written to the [logs file](https://github.com/leo-arch/clifm/wiki/Specifics#logs-file) (usually `~/.config/clifm/profiles/PROFILE/log.clifm`). This file contains two kinds of logs: messages, and commands.
 
-1. Message logs are just a record of errors and warnings generated by _CliFM_.
+1. Message logs are just a record of errors and warnings generated by _clifm_.
 
 These logs have the following form:
 
@@ -1243,9 +1243,9 @@ Enable command logs using the `CmdLogs` option in the configuration file. Logs m
 
 List available storage devices and mount/unmount the selected one using either [udevil](https://github.com/IgnorantGuru/udevil) or [udisks2](https://github.com/storaged-project/udisks) (at least one of these must be installed. `udevil` will be preferred over `udisks2`). If the device is unmounted, it will be automatically mounted, and if mounted, it will be automatically unmounted.
 
-Though mountpoints are determined by the mounting application itself (`udevil` or `udisks2`), _CliFM_ will automatically cd into the corresponding mountpoint whenever the mount operation was succesfull.
+Though mountpoints are determined by the mounting application itself (`udevil` or `udisks2`), _clifm_ will automatically cd into the corresponding mountpoint whenever the mount operation was succesfull.
 
-When unmounting, and if the current directory is inside the mountpoint, _CliFM_ will attempt to cd into the previous visited directory, and, if none, into the home directory, before unmounting the device.
+When unmounting, and if the current directory is inside the mountpoint, _clifm_ will attempt to cd into the previous visited directory, and, if none, into the home directory, before unmounting the device.
 
 To get information about a device, enter and `i` followed by the ELN of the desired device. For example: `i12`.
 
@@ -1263,11 +1263,11 @@ If no argument is provided, `mf` just prints the current value.
 
 #### **mm, mime** _[info ELN/FILENAME] [edit] [import]_
 
-This is `Lira`, CliFM's resource opener. The `info` option prints the MIME information about _ELN/FILENAME_: its MIME type and, if any, the application associated to this file name or its MIME type.
+This is `Lira`, clifm's resource opener. The `info` option prints the MIME information about _ELN/FILENAME_: its MIME type and, if any, the application associated to this file name or its MIME type.
 
 The `edit` option allows you to edit and customize the MIME list file. So, if a file has no default associated application, first get its MIME info (running `mm info FILE`), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section for information about the mimelist file syntax.
 
-Finally, via the `import` option _CliFM_ will try to import MIME associations from the system (checking those paths specified by the [Freedesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)). If at least one association is successfully imported, it will be stored as `mimelist.clifm.XXXXXX`, where `XXXXXX` is a random six characters alphanumerical string. Afterwards, you can add these new associations to your mimelist file using the `mm edit` command.
+Finally, via the `import` option _clifm_ will try to import MIME associations from the system (checking those paths specified by the [Freedesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)). If at least one association is successfully imported, it will be stored as `mimelist.clifm.XXXXXX`, where `XXXXXX` is a random six characters alphanumerical string. Afterwards, you can add these new associations to your mimelist file using the `mm edit` command.
 
 ---
 
@@ -1279,7 +1279,7 @@ List available mountpoints and change the current working directory to the selec
 
 #### **msg, messages** _[clear]_
 
-With no arguments, prints the list of messages in the current session. The `clear` option tells _CliFM_ to empty the messages list.
+With no arguments, prints the list of messages in the current session. The `clear` option tells _clifm_ to empty the messages list.
 
 ---
 
@@ -1312,7 +1312,7 @@ The `net` command manages connections to remote file systems via a simple samba-
 | `AutoUnmount` | Boolean | `AutoUnmount=false` | If true, unmount this remote at exit |
 
 <sup>1</sup> `%m` is used as a placeholder for `Mountpoint`. `%m` will be replaced by the value of `Mountpoint`. \
-<sup>2</sup> If running _CliFM_ as a normal, unprivileged user, you will probably need to run the mount and unmount commands as root. 
+<sup>2</sup> If running _clifm_ as a normal, unprivileged user, you will probably need to run the mount and unmount commands as root. 
 
 **1.a. Mounting remote file systems**
 
@@ -1403,7 +1403,7 @@ If the file to be opened is an archive/compressed file, the archive function (se
 
 #### **opener** _[default] [APPLICATION]_
 
-With no argument, prints the currently used resource opener (by default, `Lira`, CliFM's built-in opener). Otherwise, set _APPLICATION_ as opener or, if `default` is passed instead, use `Lira`.
+With no argument, prints the currently used resource opener (by default, `Lira`, clifm's built-in opener). Otherwise, set _APPLICATION_ as opener or, if `default` is passed instead, use `Lira`.
 
 ---
 
@@ -1473,7 +1473,7 @@ Consult the [prompt section](https://github.com/leo-arch/clifm/wiki/Customizatio
 
 #### **q, quit, exit, Q**
 
-Gracefully quit _CliFM_. Use `Q` to gracefully quit and enable the CD on quit functionality (write last visited directory to `$XDG_CONFIG/clifm/.last` to be later read by a shell function. See the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) section).
+Gracefully quit _clifm_. Use `Q` to gracefully quit and enable the CD on quit functionality (write last visited directory to `$XDG_CONFIG/clifm/.last` to be later read by a shell function. See the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) section).
 
 ---
 
@@ -1562,7 +1562,7 @@ For a more detailed explanation see the [Trashing files](https://github.com/leo-
 
 #### **tag** _[ls, list] [new] [rm, remove] [mv, rename] [untag] [merge] [FILE(s)] [[:]TAG]_
 
-`tag` is the main `Etiqueta` command, CliFM's built-in files tagging system. For a complete desciption of this command see the [File tags](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) section.
+`tag` is the main `Etiqueta` command, clifm's built-in files tagging system. For a complete desciption of this command see the [File tags](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) section.
 
 ---
 
@@ -1574,7 +1574,7 @@ Toggle executable bit (on user, group, and others) on _FILE(s)_. It is equivalen
 
 #### **tips**
 
-Print the list of _CliFM_ tips
+Print the list of _clifm_ tips
 
 ---
 
@@ -1622,7 +1622,7 @@ vv sel DIR
 
 #### **ver, version**
 
-Show _CliFM_ version details.
+Show _clifm_ version details.
 
 ---
 
@@ -1636,7 +1636,7 @@ For more information see the [shotgun section](https://github.com/leo-arch/clifm
 
 #### **ws** _[NUM/NAME, +, -]_
 
-_CliFM_ offers up to eight workspaces, each with its own independent path.
+_Clifm_ offers up to eight workspaces, each with its own independent path.
 
 With no argument, the `ws` command prints the list of workspaces (names, if defined) and its corresponding paths, highlighting the current workspace. Use `NUM` to switch to workspace _NUM_, _NAME_ to swith to the workspace named _NAME_, the plus sign (`+`) to switch to the next workspace, and the minus sign (`-`) to switch to the previous workspace. Four keyboard shortcuts are available to easily switch to any of the first four workspaces: <kbd>Alt-[1-4]</kbd>.
 
@@ -1648,7 +1648,7 @@ Though workspaces are unnamed by default, you can name your workspaces wathever 
 
 #### **x, X** _[DIR]_
 
-Open _DIR_, or the current working directory if _DIR_ is not specified, in a new instance of _CliFM_, as root if `X` (uppercase), as unprivileged user if `x` (lowercase). `TerminalCmd` (see the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) will be used to launch the new instance. If it is not set, `xterm` will be used as fallback terminal emulator.
+Open _DIR_, or the current working directory if _DIR_ is not specified, in a new instance of _clifm_, as root if `X` (uppercase), as unprivileged user if `x` (lowercase). `TerminalCmd` (see the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) will be used to launch the new instance. If it is not set, `xterm` will be used as fallback terminal emulator.
 
 This function is only available for graphical environments.
 
@@ -1741,7 +1741,7 @@ Some of the above keybindings might not work on your console/terminal emulator, 
 
 #### 2) Keybindings are not bound/recognized by the console/terminal emulator:
 
-**a)** _Tmux_ / _Screen_: If running _CliFM_ on Tmux/Screen, and Tmux/Screen is running on top of an Xterm, keybindings won't work. To fix this make sure to set the following resource in your `.Xresources` file and then restart Xterm:
+**a)** _Tmux_ / _Screen_: If running _clifm_ on Tmux/Screen, and Tmux/Screen is running on top of an Xterm, keybindings won't work. To fix this make sure to set the following resource in your `.Xresources` file and then restart Xterm:
 
 ```
 echo "XTerm*metaSendsEscape: true" >> ~/.Xresources
@@ -1763,7 +1763,7 @@ Finally, add this line to `/etc/rc.conf`:
 keymap="us.clifm.kbd"
 ```
 **Note**: For more information about this issue, consult [this article](https://www.emacswiki.org/emacs/MetaKeyProblems) from the `EmacsWiki` \
-**Note 2**: _CliFM_ provides a copy of [us.clifm.kbd](https://github.com/leo-arch/clifm/blob/master/misc/freebsd/us.clifm.kbd). For other keymaps, you need to manually create the keymap file as described here. \
+**Note 2**: _Clifm_ provides a copy of [us.clifm.kbd](https://github.com/leo-arch/clifm/blob/master/misc/freebsd/us.clifm.kbd). For other keymaps, you need to manually create the keymap file as described here. \
 **Note 3**: If you prefer not to go through all this hassle, you can just use <kbd>Esc</kbd> instead of <kbd>Alt</kbd>, for example, <kbd>Esc-.</kbd> instead of <kbd>Alt-.</kbd> to toggle hidden files on-off.
 
 * On _OpenBSD_:
@@ -1792,7 +1792,7 @@ mod_meta_mode = esc
 
 * On some terminal emulators, some keybindings might be already bound to specific terminal functions, so that you only need to unbind them or rebind the corresponding functions to different key sequences.
 
-* Window managers: In case some of these keybindings are already used by your window manager, you only need to unbind the key or rebind the corresponding function to another key (either in your window manager on in _CliFM_ itself). Since each window manager uses its own mechanisms to set/unset keybindings, you should consult the appropriate manual.
+* Window managers: In case some of these keybindings are already used by your window manager, you only need to unbind the key or rebind the corresponding function to another key (either in your window manager on in _clifm_ itself). Since each window manager uses its own mechanisms to set/unset keybindings, you should consult the appropriate manual.
 
 ### Summarizing
 
@@ -1800,8 +1800,8 @@ Keybindings might not work for several reasons:
 
 | Cause | Solution/workaround
 | --- | --- |
-| The keybinding is hard-coded (or it isn't convenient to modify) in another application, either the operating system itself (Haiku case), or the terminal/console (kernel console case) | Bind CliFM's corresponding function to some other key/key-sequence or use some of the provided alternative key sequences |
+| The keybinding is hard-coded (or it isn't convenient to modify) in another application, either the operating system itself (Haiku case), or the terminal/console (kernel console case) | Bind clifm's corresponding function to some other key/key-sequence or use some of the provided alternative key sequences |
 | The keybinding is not bound/recognized by the console/terminal emulator itself | Bound the keybinding from the console/terminal emulator settings |
-| The keybinding is already taken by other application (Window Manager or console/terminal emulator) | Rebind the corresponding key from the application or change CliFM's keybinding for that function |
+| The keybinding is already taken by other application (Window Manager or console/terminal emulator) | Rebind the corresponding key from the application or change clifm's keybinding for that function |
 
 ### Next: [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
