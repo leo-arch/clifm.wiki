@@ -1,4 +1,4 @@
-# _CliFM_ Specifics
+# Clifm Specifics
 
 ## Table of contents
 * [Environment](#environment)
@@ -24,7 +24,7 @@
 
 ## Environment
 
-The environment (if not running in [secure environment mode](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment)) is inherited from the currently running shell. Once in _CliFM_, use [**env**(1)](https://www.unix.com/man-page/posix/1posix/env/) to get the list of currently set environment variables.
+The environment (if not running in [secure environment mode](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment)) is inherited from the currently running shell. Once in **clifm**, use [**env**(1)](https://www.unix.com/man-page/posix/1posix/env/) to get the list of currently set environment variables.
 
 The following variables are read (if set) at initialization time:
 
@@ -32,24 +32,24 @@ The following variables are read (if set) at initialization time:
 | --- | --- |
 | `CLIFM_FILE_COLORS` | A colon separated list of file type color codes in the same form specified in the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) |
 | `CLIFM_EXT_COLORS` | Same as above, but for file extensions |
-| `CLIFM_IFACE_COLORS` | Same as above, but for different elements of [CliFM's interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) |
-| `NO_COLOR` | Instructs _CliFM_ to run colorless |
-| `CLIFM_NO_COLOR` | Instructs _CliFM_ to run colorless |
-| `CLIFM_FORCE_COLOR` | Force _CliFM_ to use colors (even if the terminal informs that it does not support colors) |
+| `CLIFM_IFACE_COLORS` | Same as above, but for different elements of [**clifm**'s interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) |
+| `NO_COLOR` | Instruct **clifm** to run colorless |
+| `CLIFM_NO_COLOR` | Instruct **clifm** to run colorless |
+| `CLIFM_FORCE_COLOR` | Force **clifm** to use colors (even if the terminal informs that it does not support colors) |
 | `CLIFM_FILTER` | Define a [files filter](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters). If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
 | `CLIFM_SUDO_CMD` | Define the authentication program to use (mostly used to mount an archive or by the `prepend-sudo` function, by default bound to <kbd>Alt-v</kbd>). If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD) |
 | `FZF_DEFAULT_OPTS` | Options to be passed to FZF (if used for TAB completion) |
 
-Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Advanced#stealth-mode), _CliFM_ sets the following environment variables:
+Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Advanced#stealth-mode), **clifm** sets the following environment variables:
 
 | Variable name | Description |
 | --- | --- |
-| `CLIFM` | This variable is set to the path to the configuration directory. By inspecting this variable other programs can find out if they were spawned by _CliFM_. It can also be used to quickly jump into the configuration directory: `cd $CLIFM` or just `$CLIFM` |
-| `CLIFM_PROFILE` | This variable is set to the current profile of _CliFM_ (if using two or more instances of _CliFM_ under different profiles, the last one will be used). Specially useful to develop _CliFM_ [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) on a per profile basis |
+| `CLIFM` | This variable is set to the path to the configuration directory. By inspecting this variable other programs can find out if they were spawned by **clifm**. It can also be used to quickly jump into the configuration directory: `cd $CLIFM` or just `$CLIFM` |
+| `CLIFM_PROFILE` | This variable is set to the current profile of **clifm** (if using two or more instances of **clifm** under different profiles, the last one will be used). Specially useful to develop **clifm** [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) on a per profile basis |
 | `CLIFM_SELFILE` | The path to the current selection file |
 | `CLIFM_COLORLESS` | Set to `1` if running colorless (either via the **NO_COLOR** or **CLIFM_NO_COLOR** environment variables, or the `--no-color` command line option) |
 | `CLIFM_PLUGINS_HELPER` | Location of the `plugins-helper` file |
-| `CLIFM_BUS` | This variable contains the path to a pipe by means of which plugins can talk to _CliFM_. See the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information. |
+| `CLIFM_BUS` | This variable contains the path to a pipe by means of which plugins can talk to **clifm**. See the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information. |
 | `CLIFM_VIRTUAL_DIR` | This variable is set to the path to the currently used virtual directory only if (and while) the [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) function is executed |
 
 If `Notifications` is set to `false` for the current prompt (see the [prompt page](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) for more information), the following environment variables are set to the corresponding value, allowing the prompt string itself to handle this information:
@@ -80,15 +80,15 @@ Up to version 1.6, most config files (exception made of `clifmrc`, the main conf
 
 #### Automatic transition (recommended)
 
-Those already using previous versions of _CliFM_ will be asked, after installing and running the latest version for the first time, whether they want to automatically rename their configuration files using the new file extension. Files will only be renamed, so that nothing will be lost and the transition should be as smooth as possible.
+Those already using previous versions of **clifm** will be asked, after installing and running the latest version for the first time, whether they want to automatically rename their configuration files using the new file extension. Files will only be renamed, so that nothing will be lost and the transition should be as smooth as possible.
 
-**Note**: In case some keyboard bindings do not work, just restart _CliFM_.
+**Note**: In case some keyboard bindings do not work, just restart**clifm**.
 
 #### Manual transition
 
 In case you wish to perform the transition manually instead, follow these steps:
 
-1. Run _CliFM_, and, after being asked whether to automatically rename config files, press `n`. _CliFM_ will start as usual, but using the new configuration files. Old config files will be kept, but won't be read.
+1. Run **clifm**, and, after being asked whether to automatically rename config files, press `n`. **Clifm** will start as usual, but using the new configuration files. Old config files will be kept, but won't be read.
 2. cd into the appropriate directories (those containing `.cfm` files, i.e, `clifm`, `clifm/colors`, and `/clifm/profiles`)
 3. Bulk rename old `.cfm` files as `.clifm` files (new config files will be replaced by the old ones, but using now the new names): 
 ```sh
@@ -99,7 +99,7 @@ or, file by file:
 ```sh
 m FILE.cfm FILE.clifm
 ```
-4. Restart _CliFM_
+4. Restart **clifm**
 
 ---
 
@@ -107,7 +107,7 @@ m FILE.cfm FILE.clifm
 
 #### CONFIGURATION FILE
 
-The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/local/share/clifm`), and if not found, it will be created anew with default values. In this file you can permanently set up _CliFM_ options, define [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases), [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands), and [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands).
+The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/local/share/clifm`), and if not found, it will be created anew with default values. In this file you can permanently set up **clifm** options, define [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases), [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands), and [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands).
 
 The following is the list of options provided by the configuration file:
 
@@ -130,7 +130,7 @@ The following is the list of options provided by the configuration file:
 | `cpCmd` | _0_ | Set the default copy command. Available options are: `0` = `cp -iRp`, `1` = `cp -Rp`, `2` = `advcp -giRp`, `3` = `advcp -gRp`, `4` = `wcp`, and `5` = `rsync -avP`. Options 2-5 include a progress bar for the copy command. |
 | `DirhistMap` | _false_ | If set to _true_, print a map of the current position in the directory history list, showing previous, current, and next entries |
 | `DiskUsage` | _false_ | Print the disk usage of the file system the current directory belongs to |
-| `ExternalCommands` | _true_ | Should _CliFM_ be allowed to run external, shell commands? |
+| `ExternalCommands` | _true_ | Should **clifm** be allowed to run external, shell commands? |
 | `FilesCounter` | _true_ | The amount of files contained by a directory is informed next to the directory name (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). However, this feature might slow things down when, for example, listing files on a remote server. The files counter can be disabled here, via the `--no-files-counter` option, or using the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status) while in the program itself. The `Classify` option must be set to `true`. |
 | `Filter` | _unset_ | Use a regular expression to [filter file names](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files |
 | `FullDirSize` | _false_ | When running in long view mode, print the size of directories and their contents |
@@ -140,7 +140,7 @@ The following is the list of options provided by the configuration file:
 | `ListDirsFirst` | _true_ | Whether to list directories first or not |
 | `ListingMode` | _0_ | How should files be listed. This option accepts two values: `0` (vertically - `ls(1)`-like), and `1` (horizontally) |
 | `LongViewMode` | _false_ | List files properties next to file names instead of just file names |
-| `Logs` | _false_ | Record errors and warnings generated by _CliFM_. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log-clear-on-off-status) for more information |
+| `Logs` | _false_ | Record errors and warnings generated by **clifm**. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log-clear-on-off-status) for more information |
 | `LogCmds` | _false_ | Keep a record of both external commands and internal commands able to modify the files system (e.g. `r`, `c`, `m`, and so on). The `Logs` option must be set to _true_. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log-clear-on-off-status) for more information |
 | `MaxFilenameLen` | _unset_ | Maximum file name length for listed files. File names larger than `MaxFilenameLen` will be trimmed at `MaxFilenameLen` using a tilde. If unset, no file name is trimmed |
 | `MaxDirhist` | _100_ | Maximum amount of visited directories to remember |
@@ -152,26 +152,26 @@ The following is the list of options provided by the configuration file:
 | `MaxPath` | _40_ | `MaxPath` is only used for the `/p` option of the prompt: the current working directory will be abbreviated to its basename (everything after last slash) whenever the current path is longer than `MaxPath` | 
 | `MinFilenameTrim` | _20_ | Minimum length at which a file name can be trimmed in long view mode (including ELN length and spaces) |
 | `MinJumpRank` | _10_ | When a directory rank in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) falls below `MinJumpRank`, it will be forgotten (exception made of directories in workspaces, bookmarked and pinned directories) |
-| `Opener` | _unset_ | Choose the resource opener to open files with their default associated application, for example, Ranger's [**rifle**(1)](https://manpages.org/rifle) or [**xdg-open**(1)](https://manpages.org/xdg-open). If unset, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), CliFM's built-in opener, is used instead |
+| `Opener` | _unset_ | Choose the resource opener to open files with their default associated application, for example, Ranger's [**rifle**(1)](https://manpages.org/rifle) or [**xdg-open**(1)](https://manpages.org/xdg-open). If unset, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), **clifm**'s built-in opener, is used instead |
 | `Pager` | _false_ | Enable `Mas`, the files list pager |
 | `PrintSelfiles` | _false_ | If set to _true_, always print the list of selected files. Since this list could become quite extensive, you can limit the number of printed entries using the `MaxPrintSelfiles` option (`-1` = no limit, `0` = auto (never print more than half terminal height), or any custom value) |
 | `PurgeJumpDB` | _false_ | If set to _true_, remove non-existent directories from the jump database at startup. Note that this will remove paths pointing to unmounted file systems (like removable devices or remote locations) which you still might want to keep for later access. Non-existent directories, however, will be eventually removed anyway due to their low rank value (see the [frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm)) |
-| `RestoreLastPath` | _false_ | If set to _true_, start _CliFM_ in the last visited directory (and in the last used workspace). This option overrides `StartingPath` |
+| `RestoreLastPath` | _false_ | If set to _true_, start **clifm** in the last visited directory (and in the last used workspace). This option overrides `StartingPath` |
 | `RlEditMode` | _1_ | Set readline editing mode: `0` for `vi` and `1` for `emacs` |
 | `rmForce` | _false_ | If set to _true_, the `r` command will never prompt before removals: **rm**(1) is invoked with the `-f` flag. |
-| `SearchStrategy` | _2_ | _CliFM_ provides three search strategies: `0` = glob-only, `1` = regex-only, and `2` = glob-regex. This applies to the [quick search function](https://github.com/leo-arch/clifm/wiki/Introduction#pattern--filetype--x-dir). |
+| `SearchStrategy` | _2_ | **Clifm** provides three search strategies: `0` = glob-only, `1` = regex-only, and `2` = glob-regex. This applies to the [quick search function](https://github.com/leo-arch/clifm/wiki/Introduction#pattern--filetype--x-dir). |
 | `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
 | `ShowHiddenFiles` | _false_ | Whether to show or not dot-files (file names starting with a dot) |
 | `Sort` | _1_ | Choose [sorting method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev). Only numbers are allowed |
-| `SortReverse` | _false_ | By default, _CliFM_ sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)) | 
-| `SplashScreen` | _false_ | Print CliFM's logo screen at startup |
-| `StartingPath` | Current working directory | Specify CliFM's starting path. This option is overridden by `RestoreLastPath` |
+| `SortReverse` | _false_ | By default, **clifm** sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)) | 
+| `SplashScreen` | _false_ | Print **clifm**'s logo screen at startup |
+| `StartingPath` | Current working directory | Specify **clifm**'s starting path. This option is overridden by `RestoreLastPath` |
 | `Suggestions` | _true_ | Enable [auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | `SuggestFiletypeColor` | _false_ | It set to true, suggest file names using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SuggestionStrategy` | _ehfjbac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SyntaxHighlighting` | _true_ | Enable/disable [syntax highlighting](#syntax-highlighting) | 
 | `TabCompletionMode` | _unset_ | The method used to display possible completions. Available options: `standard` and `fzf`. If unset, defaults to `fzf`, and, if the `fzf` binary is not found in **PATH**, it falls back to `standard`. Consult the [TAB completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
-| `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new _CliFM_ instance (with the [`x` command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x-dir)), this option specifies the command to be used to launch a terminal emulator to run _CliFM_ on it |
+| `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new **clifm** instance (with the [`x` command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x-dir)), this option specifies the command to be used to launch a terminal emulator to run **clifm** on it |
 | `Tips` | _true_ | Print a usage tip at startup |
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions |
 | `Unicode` | _true_ | Whether to be Unicode aware or not. If using a 100% ASCII setup (e.g. English), you can turn this off |
@@ -338,11 +338,11 @@ Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration 
 
 #### NOTE: Since version 1.4, there have been a few modifications to Lira's configuration file [syntax](#syntax).
 
-As CliFM's built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as [standalone resource opener](#using-clifm-as-a-standalone-resource-opener)). It does this by automatically parsing a MIME list file (see the [files section](https://github.com/leo-arch/clifm/wiki/Specifics#files)): it looks first for a matching pattern (either a MIME type or a file name), then checks the existence of the command associated with this pattern, and finally executes it.
+As **clifm**'s built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as [standalone resource opener](#using-clifm-as-a-standalone-resource-opener)). It does this by automatically parsing a MIME list file (see the [files section](https://github.com/leo-arch/clifm/wiki/Specifics#files)): it looks first for a matching pattern (either a MIME type or a file name), then checks the existence of the command associated with this pattern, and finally executes it.
 
 `Lira` is controlled via the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the MIME list file.
 
-When running for the first time, or whenever the MIME list file cannot be found, _CliFM_ will copy the MIME definitions file from the **DATADIR** system directory (usually `/usr/share/clifm/mimelist.clifm`). 
+When running for the first time, or whenever the MIME list file cannot be found, **clifm** will copy the MIME definitions file from the **DATADIR** system directory (usually `/usr/share/clifm/mimelist.clifm`). 
 
 `Lira` will check this file line by line, and if a matching line is found, and if at least one of the specified applications exists, this application will be used to open the corresponding associated file. Else, the next line will be checked. In other words, the precedence order is top to bottom (for lines) and left to right (for applications).
 
@@ -469,7 +469,7 @@ X:^video/.*=mpv %f !EO &
 
 #### Environment variables
 
-Environment variables (e.g. `$TERM`, `$EDITOR`, `$VISUAL`, `$BROWSER`, and even `$PAGER`) are also recognized by `Lira`. You can even set custom environment variables to be used exclusively by _CliFM_. For example, you can set `CLIFM_TERM`, `CLIFM_EDITOR`, and `CLIFM_PDF`, and then use them to define some associations:
+Environment variables (e.g. `$TERM`, `$EDITOR`, `$VISUAL`, `$BROWSER`, and even `$PAGER`) are also recognized by `Lira`. You can even set custom environment variables to be used exclusively by **clifm**. For example, you can set `CLIFM_TERM`, `CLIFM_EDITOR`, and `CLIFM_PDF`, and then use them to define some associations:
 
 ```sh
 X:text/plain=$CLIFM_TERM -e $CLIFM_EDITOR %f &
@@ -500,9 +500,9 @@ b. Tell `Lira` to open all files, no matter the MIME type or file name, via the 
 ```
 
 
-#### Using _CliFM_ as a standalone resource opener
+#### Using _clifm_ as a standalone resource opener
 
-Thought _CliFM_ is a file manager, it can be used as a simple resource opener via the `--open` command line option. For example:
+Thought **clifm** is a file manager, it can be used as a simple resource opener via the `--open` command line option. For example:
 
 ```sh
 clifm --open /path/to/my_file.jpg
@@ -510,9 +510,9 @@ clifm --open /path/to/my_dir
 clifm --open https://some_domain
 ```
 
-**NOTE**: When opening web resources _CliFM_ will query the mimelist file using `text/html` as MIME type. Whatever association it finds for this specific MIME type will be used to open the web resource.
+**NOTE**: When opening web resources **clifm** will query the mimelist file using `text/html` as MIME type. Whatever association it finds for this specific MIME type will be used to open the web resource.
 
-Positional parameters could be used as well, provided the parameter does not point to a directory name, in which case it will be used as _CliFM_ starting path. For instance:
+Positional parameters could be used as well, provided the parameter does not point to a directory name, in which case it will be used as **clifm** starting path. For instance:
 
 ```sh
 clifm /path/to/my_file.jpg
@@ -524,7 +524,7 @@ clifm https://some_domain
 
 ### TAB completion
 
-_CliFM_ provides two main TAB completion modes: `standard` and `fzf` (though `fzy` and `smenu` are also supported. See below)
+**Clifm** provides two main TAB completion modes: `standard` and `fzf` (though `fzy` and `smenu` are also supported. See below)
 
 **Standard mode**
 
@@ -544,7 +544,7 @@ TAB completion is available for the following commands/cases:
 
 | | Observation | Multi-selection (fzf/fzy mode) | File previews (fzf mode)<sup>3</sup> |
 | --- | --- | --- | --- |
-| Command names | Both internal commands (_CliFM_ specific) and program names in `PATH` | :x: | :x: |
+| Command names | Both internal commands (**clifm** specific) and program names in `PATH` | :x: | :x: |
 | Command parameters | Both internal and command names in `PATH`. Nested parameters, just as parameters not starting with a dash, are not supported | :x: | :x: |
 | Environment variables | Example: `$t` ➔ <kbd>TAB</kbd> ➔ `$TERM` | :x: | :x: |
 | Users home directory | Example: `~r` ➔ <kbd>TAB</kbd> ➔ `~root/` | :x: | :x: |
@@ -613,18 +613,18 @@ Image previews are also available via the [`clifmimg` plugin](https://github.com
 
 #### No FZF? Try with FZY
 
-If FZF is not available for any reason, or if you just want to try a different fuzzy finder, _CliFM_ provides support for [a forked version of fzy](https://github.com/leo-arch/fzy) (forked, hacked, and maintained by _CliFM_ devs themselves). The procedure is quite straightforward:
+If FZF is not available for any reason, or if you just want to try a different fuzzy finder, **clifm** provides support for [a forked version of fzy](https://github.com/leo-arch/fzy) (forked, hacked, and maintained by **clifm** devs themselves). The procedure is quite straightforward:
 
 1. [Install fzy](https://github.com/leo-arch/fzy#installation)
 
-2. Tell _CliFM_ to run with fzy
+2. Tell **clifm** to run with fzy
 ```sh
 clifm --fzytab
 ```
 
 or set `TabCompletionMode` in the configuration file to `fzy`.
 
-_CliFM_ runs fzy with the following options:
+**Clifm** runs _fzy_ with the following options:
 ```sh
 --read-null --pad=NUM --query="STR" --reverse --tab-accepts --right-accepts --left-aborts --lines=NUM
 ```
@@ -633,7 +633,7 @@ For more information about this fzy fork consult the **fzy**(1).
 
 #### A different alternative: _smenu_
 
-[smenu](https://github.com/p-gen/smenu) can also be used to display TAB completion matches. Just run _CliFM_ with the `--smenutab` switch, or set `TabCompletionMode` to `smenu` in the configuration file.
+[smenu](https://github.com/p-gen/smenu) can also be used to display TAB completion matches. Just run **clifm** with the `--smenutab` switch, or set `TabCompletionMode` to `smenu` in the configuration file.
 
 `smenu` is executed using the following parameters:
 ```sh
@@ -658,15 +658,15 @@ If this variable is unset, the following options are used instead:
 
 #### Quoting system
 
-_CliFM_ uses a Bash-style quoting system, so that this file name: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
+**Clifm** uses a Bash-style quoting system, so that this file name: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
 
 #### Case sensitivity
 
-By default, path completion via the <kbd>TAB</kbd> key is performed ignoring case. To change this behavior, set `CaseSensPathComp` to `true` in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or run _CliFM_ using the `--case-sens-path-comp` command line option.
+By default, path completion via the <kbd>TAB</kbd> key is performed ignoring case. To change this behavior, set `CaseSensPathComp` to `true` in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or run **clifm** using the `--case-sens-path-comp` command line option.
 
 #### Fuzzy match
 
-_CliFM_ can perform fuzzy completion (just as suggestions) for file names and paths. For example `dwn`<kbd>TAB</kbd> will be completed as `Downloads` and suggested as `dwn > Downloads`. To enable this feature use the `--fuzzy-match` command line switch.
+**Clifm** can perform fuzzy completion (just as suggestions) for file names and paths. For example `dwn`<kbd>TAB</kbd> will be completed as `Downloads` and suggested as `dwn > Downloads`. To enable this feature use the `--fuzzy-match` command line switch.
 
 When fuzzy matching is enabled the matching process is as follows (where NEEDLE is the query string and HAYSTACK is the string to be compared to):
 
@@ -678,7 +678,7 @@ If any of the above steps (in this order) is true, we have a match.
 
 ### The _sel_ keyword
 
-_CliFM_ will automatically expand the `sel` keyword: `sel` indeed amounts to `file1 file2 file3 ...`. In this way, you can use the `sel` keyword with any command.
+**Clifm** will automatically expand the `sel` keyword: `sel` indeed amounts to `file1 file2 file3 ...`. In this way, you can use the `sel` keyword with any command.
 
 TAB completion is available for this keyword. Just type `sel` and, without appending a space char, press <kbd>TAB</kbd>: selected files will be listed. Choose one to operate on one specific selected file. If you want to operate rather on _all_ selected files, just use the `sel` keyword, without TAB completing it.
 
@@ -700,7 +700,7 @@ For example: `diff 1 118` will only expand `1`, but not `118`, if there is no EL
 
 In the same way, the range `1-118` will only be expanded provided there are 118 or more entries listed on the screen.
 
-If this feature somehow conflicts with the command you want to run, say, `chmod 644 ...`, because the current amount of files is equal or larger than 644 (in which case _CliFM_ will expand that number), then you can simply run the command as external: `;chmod 644...`
+If this feature somehow conflicts with the command you want to run, say, `chmod 644 ...`, because the current amount of files is equal or larger than 644 (in which case **clifm** will expand that number), then you can simply run the command as external: `;chmod 644...`
 
 Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELN's `2`, and `23` to `31`, into the current working directory.
 
@@ -724,7 +724,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 
 |  | Description | When |
 | --- | --- | --- |
-| 1 | _CliFM_ commands and parameters (including the `sel` keyword)<sup>3</sup> | First word for commands and second or more for parameters |
+| 1 | **Clifm** commands and parameters (including the `sel` keyword)<sup>3</sup> | First word for commands and second or more for parameters |
 | 2 | Entries in the commands history list (already used commands) | First word |
 | 3 | File names in the current working directory | Always<sup>1</sup> |
 | 4 | Directories in the jump database (already visited directories) | Always<sup>1</sup> |
@@ -739,7 +739,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 
 <sup>2</sup> The shell name is taken from `/bin/sh`. The following shells are supported: bash, dash, fish, ksh, tcsh, and zsh.
 
-<sup>3</sup> Command names are checked in the following order: _CliFM_ internal commands, command names in `PATH`, shell builtins.
+<sup>3</sup> Command names are checked in the following order: **clifm** internal commands, command names in `PATH`, shell builtins.
 
 Bear in mind that suggestions for ELN's, aliases and bookmarks names, and the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
 
@@ -777,7 +777,7 @@ The color of the suggested string could be customized in the [color schemes file
 | `sf` | Bookmarks, file and directory names suggestions (_3-5, and 8-9 above_) | `02;04;36` (dimmed underlined cyan)_<sup>1</sup>_ |
 | `sh` | Command history suggestions (_2 above_) | `02;35` (dimmed magenta) |
 | `sp` | Suggestions pointer: Greater-than sign (`>`) used when suggesting ELN's, bookmarks and aliases names | `02;31` (dimmed red) |
-| `sx` | Suggestions for _CliFM_ internal commands and parameters (_1 above_) | `02;32` (dimmed green) |
+| `sx` | Suggestions for **clifm** internal commands and parameters (_1 above_) | `02;32` (dimmed green) |
 
 _<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest file names using the corresponding file type color instead of the generic one defined by the `sf` code. This applies to checks 3-5 and 8-9 above.
 
@@ -796,7 +796,7 @@ kern.vty="sc"
 ```
 You might need to reboot the computer for changes to take effect.
 
-Now, set `CLIFM_FREEBSD_CONSOLE_SC` environment variable to `1` and run _CliFM_:
+Now, set `CLIFM_FREEBSD_CONSOLE_SC` environment variable to `1` and run **clifm**:
 
 ```sh
 export CLIFM_FREEBSD_CONSOLE_SC=1
@@ -817,7 +817,7 @@ For the time being, suggestions won't work for the default NetBSD console (`wsvt
 
 <p align="center"><img src="https://i.postimg.cc/dVzygLzR/highlight.png"></p>
 
-_CliFM_ provides syntax highlighting for the following cases:
+**Clifm** provides syntax highlighting for the following cases:
 
 | Element | Default color | Color code |
 | --- | --- | --- |
@@ -839,7 +839,7 @@ Highlighting colors could be customized editing the corresponding color code in 
 
 To edit the color scheme file just press <kbd>F8</kbd> or enter `cs edit`.
 
-To disable syntax highlighting you can either set `SyntaxHighlighting` to `false` in the configuration file (<kbd>F10</kbd>), or run _CliFM_ with the `--no-highlight` command line option. 
+To disable syntax highlighting you can either set `SyntaxHighlighting` to `false` in the configuration file (<kbd>F10</kbd>), or run **clifm** with the `--no-highlight` command line option. 
 
 ---
 
@@ -855,7 +855,7 @@ For more information about actions and plugins, see the [plugins](https://github
 
 ## Autocommands
 
-Heavily inspired by [vifm](https://vifm.info/vimdoc.shtml), the `autocommands` function allows the user a fine-grained control over _CliFM_ settings.
+Heavily inspired by [vifm](https://vifm.info/vimdoc.shtml), the `autocommands` function allows the user a fine-grained control over **clifm** settings.
 
 This function was mostly devised as a way to improve performance for remote file systems (usually slower than local ones) by allowing you to turn off some features (like the files counter) that might greatly affect performance under some circumstances (like remote connections). However, this function is not restricted to this use: use it for whatever purpose you find useful, for example, to display a kind welcome message for your documents directory, or some friendly reminder like "Do not touch!".
 
@@ -872,7 +872,7 @@ To recursivelly match a directory and all subirectories, use the double asterisk
 `PATTERN` is followed by a comma separated list of commands:
 
 * `!CMD`: The exclamation mark allows you to run shell commands, custom binaries or scripts 
-* The following codes are used to control CliFM's files list:
+* The following codes are used to control **clifm**'s files list:
 
 | Code | Description | Example |
 | --- | --- | -- |
@@ -912,15 +912,15 @@ The first example is the recommended configuration for directories containing re
 
 As seen in the fifth example, plugins could be used here as well: in this case, we want to run `fzfnav` (to make use of the files preview capability) whenever we enter into the `Downloads` directory, usually containing videos, music, and images.
 
-**NOTE**: If you decide to use a plugin, bear in mind that it won't be able to communicate with _CliFM_, because `autocommands` always executes commands as external applications using the system shell.
+**NOTE**: If you decide to use a plugin, bear in mind that it won't be able to communicate with **clifm**, because `autocommands` always executes commands as external applications using the system shell.
 
 #### Autocommand files: `.cfm.in` and `.cfm.out`
 
 Two files are specifically checked by the autocommands function: `.cfm.in` and `.cfm.out`. 
 
-The content of these files is a _single_ instruction, either a shell command or, if you need more elaborated stuff, a script (or custom binary). Note that codes to modify CliFM's settings (as described above) are not available here.
+The content of these files is a _single_ instruction, either a shell command or, if you need more elaborated stuff, a script (or custom binary). Note that codes to modify **clifm**'s settings (as described above) are not available here.
 
-If a directory contains a file named `.cfm.in`, _CliFM_ will execute (via the system shell) its content when **entering** this directory (before listing files). If the file is named rather `.cfm.out`, its content will be executed immediately after **leaving** this directory (and before listing the new directory's content).
+If a directory contains a file named `.cfm.in`, **clifm** will execute (via the system shell) its content when **entering** this directory (before listing files). If the file is named rather `.cfm.out`, its content will be executed immediately after **leaving** this directory (and before listing the new directory's content).
 
 For example, if you want a simple notification whenever you enter or leave your home directory, just create both `.cfm.in` and `.cfm.out` in the home directory with the following content:
 
@@ -940,9 +940,9 @@ printf "Leaving %s ...\n" "$OLDPWD"
 
 <p align="center"><img src="https://i.postimg.cc/ZKNZVnxz/prompt2.png"></p>
 
-Note: The above image shows _CliFM_ running in the first workspace (`[1]`)
+Note: The above image shows **clifm** running in the first workspace (`[1]`)
 
-_CliFM_ supports up to eight workspaces (also known as `tabs`). Each workspace has its own persistent path (or current directory), though everything else, like profile, settings, and selected files, is shared among workspaces. Workspaces allows the user to easily switch between the most used directories: do one thing in a workspace and then switch to a second or third one to continue working.
+**Clifm** supports up to eight workspaces (also known as `tabs`). Each workspace has its own persistent path (or current directory), though everything else, like profile, settings, and selected files, is shared among workspaces. Workspaces allows the user to easily switch between the most used directories: do one thing in a workspace and then switch to a second or third one to continue working.
 
 To switch between workspaces you can use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws-numname---) or press <kbd>Alt-[1-4]</kbd>. For example, to switch to workspace 3:
 
@@ -962,7 +962,7 @@ ws NAME
 
 TAB completion is available for workspaces. Just type `ws` and the hit <kbd>TAB</kbd> to get the list of available workspaces (by name, if defined, of by number).
 
-You can also select your starting workspace via command line parameters using the `-w`, `--workspace` option. This option could be used in combination with positional parameters to set the starting path as well. So, to start in `/etc` in the workspace 4, run _CliFM_ as follows:
+You can also select your starting workspace via command line parameters using the `-w`, `--workspace` option. This option could be used in combination with positional parameters to set the starting path as well. So, to start in `/etc` in the workspace 4, run **clifm** as follows:
 
 ```sh
 clifm -w4 /etc
@@ -970,7 +970,7 @@ clifm -w4 /etc
 
 By default, the prompt displays the current workspace number (or name, if defined) enclosed in square brackets, as shown in [interface description image](https://github.com/leo-arch/clifm/wiki/Introduction#interface).
 
-Each workspace path is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/.last`, so that workspaces paths are persistent across _CliFM_ runs.
+Each workspace path is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/.last`, so that workspaces paths are persistent across **clifm** runs.
 
 When switching to a new, empty workspace, the current working directory is used as the new workspace path.
 
@@ -978,7 +978,7 @@ When switching to a new, empty workspace, the current working directory is used 
 
 ## Profiles
 
-A profile is an independent and isolated set of settings for _CliFM_. Though by default all new profiles are created with the default settings, each profile may have its own color color scheme (useful to clearly distinguish among profiles), its own command and directory history, files and interface settings, and so on.
+A profile is an independent and isolated set of settings for **clifm**. Though by default all new profiles are created with the default settings, each profile may have its own color color scheme (useful to clearly distinguish among profiles), its own command and directory history, files and interface settings, and so on.
 
 There is no limit for the number of existent profiles.
 
@@ -986,7 +986,7 @@ Profile data is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE`.
 
 ### Creating profiles
 
-To create a new profile you can start _CliFM_ with the `-P`, `--profile` option, specifying the profile name (for instance: `clifm -P new_profile`), or using the `pf` command as follows:
+To create a new profile you can start **clifm** with the `-P`, `--profile` option, specifying the profile name (for instance: `clifm -P new_profile`), or using the `pf` command as follows:
 
 ```
 pf add new_profile
@@ -994,7 +994,7 @@ pf add new_profile
 
 ### Switching profiles
 
-To switch between profiles while running _CliFM_, issue this command:
+To switch between profiles while running **clifm**, issue this command:
 
 ```
 pf set my_profile
@@ -1016,7 +1016,7 @@ pf del my_profile
 
 ## Light mode
 
-In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**<sup>1</sup> was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, _CliFM_ in light mode list files **40% faster**.<sup>2</sup>
+In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**<sup>1</sup> was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, **clifm** in light mode list files **40% faster**.<sup>2</sup>
 
 <sup>1</sup> Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file, the [`lm` command](https://github.com/leo-arch/clifm/wiki/Introduction#lm-on-off) or pressing <kbd>Alt-y</kbd>.
 
@@ -1032,35 +1032,35 @@ Since we cannot rely on the information provided by **fstatat(3)**:
 
 * The file extension check is ignored as well for performance reasons, so that the color per extension feature is disabled.
 
-**Note**: Bear in mind, however, that in case of `d_type` returning a value of `DT_UNKNOWN`, _CliFM_ will fall back to **stat**(3) to get basic file classification: we might be facing a file system not returning the `d_type` value (in which case `DT_UNKNOWN` is returned for all file types), for example, loop devices.
+**Note**: Bear in mind, however, that in case of `d_type` returning a value of `DT_UNKNOWN`, **clifm** will fall back to **stat**(3) to get basic file classification: we might be facing a file system not returning the `d_type` value (in which case `DT_UNKNOWN` is returned for all file types), for example, loop devices.
 
 ---
 
 ## Stealth mode
 
-CliFM's commitment to privacy and anonymity is reflected not only in the complete lack of spying and anti-privacy features in the source code (no data collection at all), but also via the so called `stealth mode`.
+**Clifm**'s commitment to privacy and anonymity is reflected not only in the complete lack of spying and anti-privacy features in the source code (no data collection at all), but also via the so called `stealth mode`.
 
-When running in stealth mode indeed no file is read, just as no file is written to the filesystem: _CliFM_ runs entirely in memory, so that no trace of your presence is left on the host system (besides whatever remains in memory itself, including temporary files, stored in `P_tmpdir`, usually `/tmp`, and removed immediately after use).<sup>1</sup> Of course, the user still can modify the file system as she pleases via regular file management commands, but needles to say, this is not CliFM's responsibility.
+When running in stealth mode indeed no file is read, just as no file is written to the filesystem: **clifm** runs entirely in memory, so that no trace of your presence is left on the host system (besides whatever remains in memory itself, including temporary files, stored in `P_tmpdir`, usually `/tmp`, and removed immediately after use).<sup>1</sup> Of course, the user still can modify the file system as she pleases via regular file management commands, but needles to say, this is not **clifm**'s responsibility.
 
 Because no file is read, options and settings are set to the default values. However, this does not mean that customization isn't possible in stealth mode. In fact, [command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and several [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) have been implemented to make this possible. Note, however, that the use of environment variables, if not properly unset after use, somehow defeats the idea of a program running in stealth mode.
 
 There is however one drawback: Since no file is read, all those features depending on files will not be available in stealth mode. Among these features we find: _permanent_ directory history and files selection, just as bookmarks, the jump database, logs, plugins, etc. 
 
-To start _CliFM_ in stealth mode use the `-S, --stealth-mode` command line option.
+To start **clifm** in stealth mode use the `-S, --stealth-mode` command line option.
 
 An uppercase `s` (by default bold blue) at the left of the prompt indicates that you are running in stealth mode.
 
-<sup>1</sup> Nowadays, `/tmp` is almost always mounted as a `tmpfs` (RAM) file system. However, bear in mind that this is required neither by the [POSIX](http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap10.html) nor the [FSH](https://www.pathname.com/fhs/pub/fhs-2.3.html#TMPTEMPORARYFILES) standards: even running in stealth mode, _CliFM_ might be writing to disk after all.
+<sup>1</sup> Nowadays, `/tmp` is almost always mounted as a `tmpfs` (RAM) file system. However, bear in mind that this is required neither by the [POSIX](http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap10.html) nor the [FSH](https://www.pathname.com/fhs/pub/fhs-2.3.html#TMPTEMPORARYFILES) standards: even running in stealth mode, **clifm** might be writing to disk after all.
 
 ### Testing stealth mode
 
-To make sure _CliFM_ won't access the file system while running in stealth mode, you can use **inotifywait**(1), from the  `inotify-tools` package, to monitor CliFM's directories as follows:<sup>1</sup>
+To make sure **clifm** won't access the file system while running in stealth mode, you can use **inotifywait**(1), from the  `inotify-tools` package, to monitor **clifm**'s directories as follows:<sup>1</sup>
 
 ```sh
 inotifywait -m -r /usr/share/clifm/ ~/.config/clifm
 ```
 
-Leave `inotiofywait` running and then launch _CliFM_ as usual (in stealth mode, of course). If some file is somehow accessed, `inotifywait` will immediately let you know.
+Leave `inotiofywait` running and then launch **clifm** as usual (in stealth mode, of course). If some file is somehow accessed, `inotifywait` will immediately let you know.
 
 <sup>1</sup> You can also use `fswatch`.
 
@@ -1070,7 +1070,7 @@ Leave `inotiofywait` running and then launch _CliFM_ as usual (in stealth mode, 
 
 ## Disk usage analyzer
 
-When running in disk usage analyzer mode (`-t, --disk-usage-analyzer` or <kbd>Alt-TAB</kbd> / <kbd>Ctrl-Alt-i</kbd>) _CliFM_ allows you to navigate the files system having file sizes for each entry in the current directory in view: here you can operate on files as usual, for example, removing unneeded/old large files. It is equivalent to `--long-view --sort=size --full-dir-size --no-dirs-first --apparent-size`.
+When running in disk usage analyzer mode (`-t, --disk-usage-analyzer` or <kbd>Alt-TAB</kbd> / <kbd>Ctrl-Alt-i</kbd>) **clifm** allows you to navigate the files system having file sizes for each entry in the current directory in view: here you can operate on files as usual, for example, removing unneeded/old large files. It is equivalent to `--long-view --sort=size --full-dir-size --no-dirs-first --apparent-size`.
 
 The total size of the current directory, plus the name and size of the largest file, will be printed after the list of files. Sizes are apparent sizes (rather than actual device usage (blocks)) and calculated using powers of 1024. To use powers of 1000 instead use the `--si` switch. It could be a good idea to run with the `--disk-usage` command line switch to keep in sight free/total size of the current files system as well.
 
@@ -1102,18 +1102,18 @@ Notifications are sent using the following command:
 
 ## Security
 
-Since _CliFM_ executes OS commands, it needs to provide a way to securely run these commands, specially when it comes to untrusted environments. Two features are provided to achieve this aim:
+Since **clifm** executes OS commands, it needs to provide a way to securely run these commands, specially when it comes to untrusted environments. Two features are provided to achieve this aim:
 
 * Secure environment
 * Secure commands
 
 Both features are aimed to protect the program and the system as such from malicious input, either coming from environment variables or from indirect input, that is to say, input coming not from the command line (which is to be taken as trusted input), but from files: this is the case of default associated applications (the `mime` command), autocommands, (un)mount commands (via the `net` command), just as profile and prompt commands.
 
-In an untrusted environment, an attacker could cause unexpected and insecure behavior (even command injection) using environment variables,<sup>1</sup> or inject malicious commands via indirect input, commands which will be later executed by _CliFM_ without the user's consent (i.e. automatically). This is why we provide a mechanism to _minimize_ this danger: if running in an untrusted environment, the secure environment and secure commands features are there to prevent (at least as far as possible) this kind of attacks.<sup>2</sup>
+In an untrusted environment, an attacker could cause unexpected and insecure behavior (even command injection) using environment variables,<sup>1</sup> or inject malicious commands via indirect input, commands which will be later executed by **clifm** without the user's consent (i.e. automatically). This is why we provide a mechanism to _minimize_ this danger: if running in an untrusted environment, the secure environment and secure commands features are there to prevent (at least as far as possible) this kind of attacks.<sup>2</sup>
 
 <sup>1</sup> See the [Shellshock vulnerability](https://en.wikipedia.org/wiki/Shellshock_(software_bug))
 
-<sup>2</sup> For increased security you can run _CliFM_ sandboxed via some application like [firejail](https://github.com/netblue30/firejail) (the `ranger` profile, provided by default by `firejail`, can be used for CliFM as well):
+<sup>2</sup> For increased security you can run **clifm** sandboxed via some application like [firejail](https://github.com/netblue30/firejail) (the `ranger` profile, provided by default by `firejail`, can be used for **clifm** as well):
 
 ```
 firejail --proflie=ranger clifm
@@ -1125,11 +1125,11 @@ firejail --proflie=ranger clifm
 
 Programs inherit the environment from the parent process. However, if this inherited environment is not trusted, not secure, it is always a good idea to sanitize it using only sane values, preventing thus undesired and uncontrolled input that might endanger the program and the system itself.
 
-The `secure-environment` function forces _CliFM_ to run on such a sanitized environment.
+The `secure-environment` function forces **clifm** to run on such a sanitized environment.
 
-There are two secure-environment modes, the regular, and the full one. To enable the regular mode, run _CliFM_ with the `--secure-env` command line option. Otherwise, enable the full mode using `--secure-env-full`.
+There are two secure-environment modes, the regular, and the full one. To enable the regular mode, run **clifm** with the `--secure-env` command line option. Otherwise, enable the full mode using `--secure-env-full`.
 
-**a)** `Regular`: in this mode, the inherited environment is cleared, though a few variables are preserved to keep _CliFM_ running as stable as possible. These preserved variables are: **TERM**, **DISPLAY**, **LANG**, **TZ**, and, if FZF TAB completion mode is enabled, **FZF_DEFAULT_OPTS**.
+**a)** `Regular`: in this mode, the inherited environment is cleared, though a few variables are preserved to keep **clifm** running as stable as possible. These preserved variables are: **TERM**, **DISPLAY**, **LANG**, **TZ**, and, if FZF TAB completion mode is enabled, **FZF_DEFAULT_OPTS**.
 
 The following variables are set in an environment agnostic way (that is, securely):
 * **HOME**, **SHELL**, and **USER** are retrieved using **getpwuid(3)**
@@ -1146,7 +1146,7 @@ Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources
 
 ### B) Secure commands
 
-Some commands are automatically executed by _CliFM_: (un)mount commands (via the `net` command), opening applications (via `Lira`), just as prompt, profile, and autocommands. These commands are read from a configuration file and then executed. Now, if an attacker has access to any of these files, she might force _CliFM_ to run any arbitrary command, and thereby possibly exposing the whole system. 
+Some commands are automatically executed by **clifm**: (un)mount commands (via the `net` command), opening applications (via `Lira`), just as prompt, profile, and autocommands. These commands are read from a configuration file and then executed. Now, if an attacker has access to any of these files, she might force **clifm** to run any arbitrary command, and thereby possibly exposing the whole system. 
 
 Every time a command is thus _automatically_ executed via the system shell (i.e. without the user's direct consent), the secure commands function performs three different, though intrinsically related tasks aimed to mitigate command injection and/or unexpected behavior:
 
@@ -1195,7 +1195,7 @@ Now, why don't we provide a built-in mechanism to securely delete files?
 
 **3)** Even if we decide to implement such mechanism, we could only wrap some external command (like `shred`): writing a secure deletion algorithm from scratch is simply a bad idea: not only it is hard to implement, but there are good, perfectly valid alternatives out there. Wrapping a command is mostly aimed to simplify the command's operation under some specific circunstance or environment by taking some sane, default decisions (regarding option parameters, for example). But when it comes to sensible operations like securely deleting files, such decisions should not be made in advance.
 
-**4)** If, despite all the above, you really want to securely delete some files, you still can use the command line as usual from within _CliFM_ itself: just issue the command you want, that's all. Take a look at [shred(1)](https://linux.die.net/man/1/shred), [wipe(1)](https://linux.die.net/man/1/wipe), and the `secure-delete` suite.
+**4)** If, despite all the above, you really want to securely delete some files, you still can use the command line as usual from within **clifm** itself: just issue the command you want, that's all. Take a look at [shred(1)](https://linux.die.net/man/1/shred), [wipe(1)](https://linux.die.net/man/1/wipe), and the `secure-delete` suite.
 
 <sup>1</sup> https://www.howtogeek.com/425232/how-to-securely-delete-files-on-linux/ \
 <sup>2</sup> Consult the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#secure-deletion) for more information
@@ -1204,21 +1204,21 @@ Now, why don't we provide a built-in mechanism to securely delete files?
 
 ### A Note on Tiling Window Managers and Terminal Multiplexers
 
-Since version 1.6, _CliFM_ implements a feature called `refresh-on-resize`: it will attempt to keep the contents of the screen, mostly the files list, in sync with the terminal window's size. This feature is specially relevant for tiling window managers and terminal multiplexers, where opening applications and/or files usually implies creating new windows and resizing existing ones.
+Since version 1.6, **clifm** implements a feature called `refresh-on-resize`: it will attempt to keep the contents of the screen, mostly the files list, in sync with the terminal window's size. This feature is specially relevant for tiling window managers and terminal multiplexers, where opening applications and/or files usually implies creating new windows and resizing existing ones.
 
 The procedure is quite simply, but twofold (depending on whether the application/file was opened in foreground or in the background):
 
 #### a. Foreground applications:
 
-The opening application is executed as usual. CliFM's screen remains untouched while the process is running (in a separate window). Once it finishes, the screen (provided it has been resized by the window manager) is automatically updated and put in sync with the new terminal window size.
+The opening application is executed as usual. **clifm**'s screen remains untouched while the process is running (in a separate window). Once it finishes, the screen (provided it has been resized by the window manager) is automatically updated and put in sync with the new terminal window size.
 
 #### b. Background applications:
 
-Just like in the case above, the opening application is executed in a new window and CliFM's screen remains untouched. Normally, the focus will be on the new window. Change the focus to CliFM's window and just press <kbd>Enter</kbd> to update the screen.
+Just like in the case above, the opening application is executed in a new window and **clifm**'s screen remains untouched. Normally, the focus will be on the new window. Change the focus to **clifm**'s window and just press <kbd>Enter</kbd> to update the screen.
 
-The same thing applies when you close the window of the application running in the background: the window manager will automatically switch the focus to CliFM's window, and you only need to press <kbd>Enter</kbd> to udate the screen contents.
+The same thing applies when you close the window of the application running in the background: the window manager will automatically switch the focus to **clifm**'s window, and you only need to press <kbd>Enter</kbd> to udate the screen contents.
 
-If creating new windows (usually by pressing <kbd>MOD-Enter</kbd>), the procedure is the same: go back to CliFM's window and press <kbd>Enter</kbd> to update the screen.
+If creating new windows (usually by pressing <kbd>MOD-Enter</kbd>), the procedure is the same: go back to **clifm**'s window and press <kbd>Enter</kbd> to update the screen.
 
 Briefly put, **when running applications in the foreground everything should be automatic. If running in the background, by contrast, just press <kbd>Enter</kbd>**.
 
