@@ -7,7 +7,7 @@
 
 ---
 ## Basics
-[What is _clifm_?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm) \
+[What is **clifm**?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm) \
 [Is it for me?](https://github.com/leo-arch/clifm/wiki/Introduction#is-clifm-for-me) \
 [Main design and goals](https://github.com/leo-arch/clifm/wiki/Introduction#main-design-and-goals) \
 [Installation](https://github.com/leo-arch/clifm/wiki/Introduction#installation) \
@@ -31,7 +31,7 @@
 [Basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples)
 
 ---
-## _Clifm_ specifics
+## **Clifm** specifics
 [The prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) \
 [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) \
 [TAB completion (with _fzf_ integration)](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
@@ -87,4 +87,4 @@
 [Hacking](https://github.com/leo-arch/clifm/blob/master/src/README.md#3-general-code-structure) \
 [Compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#5-compilation) \
 [Improve this wiki](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages#editing-wiki-pages) \
-[Translate _clifm_]()
+[Translate **clifm**]()
