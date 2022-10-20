@@ -16,7 +16,7 @@
 
 ## ELN's
 
-The expression `ELN` is crucial for CliFM.<sup>1</sup> It stands for `Entry List Number` and could be used for any operation involving file names in the current directory. For example, given the following list of files:
+The expression `ELN` is crucial for **clifm**.<sup>1</sup> It stands for `Entry List Number` and could be used for any operation involving file names in the current directory. For example, given the following list of files:
 
 <p align="center"><img src="https://i.postimg.cc/zfZrsrpH/elns.png" /></p>
 
@@ -84,7 +84,7 @@ For more information about the suggestions system, consult the [suggestions page
 
 ## Navigation
 
-By default, and unlike the **ls**(1) shell command, _CliFM_ lists files automatically for each entered directory (a feature know as `autols`). To disable this function, run _CliFM_ with the `-o, --no-autols` option or set `AutoLs` to `false` in the configuration file (<kbd>F10</kbd>).<sup>1</sup>
+By default, and unlike the **ls**(1) shell command, **clifm** lists files automatically for each entered directory (a feature know as `autols`). To disable this function, run **clifm** with the `-o, --no-autols` option or set `AutoLs` to `false` in the configuration file (<kbd>F10</kbd>).<sup>1</sup>
 
 | Action | Command | Keybinding
 |---|---|---|
@@ -156,7 +156,7 @@ The URI file scheme for local file systems is also supported. For example, `file
 | Open/change to last selected file | | <kbd>Ctrl-Alt-g</kbd> | |
 | Bookmark last selected file | | <kbd>Ctrl-Alt-b</kbd> |
 
-<sup>1</sup> Files are opened using the application associated to either the file name or the file's MIME type. `Lira`, CliFM's built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener).
+<sup>1</sup> Files are opened using the application associated to either the file name or the file's MIME type. `Lira`, **clifm**'s built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener).
 
 <sup>2</sup> For more information about these commands consult the corresponding [description page](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r).
 
@@ -165,7 +165,7 @@ The URI file scheme for local file systems is also supported. For example, `file
 ---
 
 ## Trashing files
-_CliFM_ implements a built-in and [FreeDesktop compliant](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html) trash system.
+**Clifm** implements a built-in and [FreeDesktop compliant](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html) trash system.
 
 Only two commands are involved: [t (standing for `trash`)](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash-elnfile--n-ls-list-clear-del-files) and [u (standing for `undelete` or `untrash`)](https://github.com/leo-arch/clifm/wiki/Introduction#u-undel-untrash--a-all-files).
 
@@ -275,7 +275,7 @@ ls -l sel
 ```
 to print the properties of all selected files
 
-**Note**: If there is a file named `sel` in the current directory, use `./sel` to distinguish it from the `sel` keyword. For example, enter `p ./sel` to tell _CliFM_ that you want to get the properties of the file named `sel` rather than the properties of the currently selected files.
+**Note**: If there is a file named `sel` in the current directory, use `./sel` to distinguish it from the `sel` keyword. For example, enter `p ./sel` to tell **clifm** that you want to get the properties of the file named `sel` rather than the properties of the currently selected files.
 
 #### 2.1 Operating on _specific_ selected files
 
@@ -322,7 +322,7 @@ ds='**'
 
 ## Tagging files
 
-`Etiqueta` is CliFM's built-in files tagging system
+`Etiqueta` is **clifm**'s built-in files tagging system
 
 #### 1. How _Etiqueta_ works?
 
@@ -440,13 +440,13 @@ The list of files tagged as `work` will be displayed via FZF. Now just mark the 
 
 <p align="center"><img src="https://i.postimg.cc/KYFW7vJf/search.gif"></p>
 
-Files searching is performed in _CliFM_ using the slash character (`/`). The general usage of the search function is as follows:
+Files searching is performed in **clifm** using the slash character (`/`). The general usage of the search function is as follows:
 
 ```sh
 /PATTERN [-filetype] [-x] [DIR]
 ```
 
-Just type `/` followed by a glob or regular (or extended regular) expression, and _CliFM_ will list all matches in the current working directory. For example, both
+Just type `/` followed by a glob or regular (or extended regular) expression, and **clifm** will list all matches in the current working directory. For example, both
 
 ```sh
 /*.pdf
@@ -510,7 +510,7 @@ will match all directories in `/etc` **NOT** ending with `s`, just as `/!D*` wil
 To perform a *recursive search* use the `-x` parameter, and, optionally, a search path (`DIR`). The search will be performed using **find**(1) as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory.
 Otherwise, the search starts in `DIR`.
 
-<sup>1</sup> _CliFM_ provides three search strategies: glob-only, regex-only, and glob-regex (default). Set the desired search strategy via the `SearchStrategy` option in the configuration file.
+<sup>1</sup> **Clifm** provides three search strategies: glob-only, regex-only, and glob-regex (default). Set the desired search strategy via the `SearchStrategy` option in the configuration file.
 
 ### Search history
 
@@ -522,7 +522,7 @@ Search patterns (stored in the general history file) can be accessed via the TAB
 
 ### Long/detail view mode
 
-By default, _CliFM_ only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
+By default, **clifm** only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
 
 Five fields are displayed by default (in this order) for each listed file:
 1. File name
@@ -654,7 +654,7 @@ Two important tips before starting:
 
 **1)** Always try <kbd>TAB</kbd>: [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) is available for many things.
 
-**2)** Pay attention to CliFM's `suggestions`: whenever a possible completion/expansion is available, `Gemini`, the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), will print it next to the current cursor position: if that is what you want, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion: the text typed so far will be automatically replaced by the given suggestion. Otherwise, the suggestion will be ignored. You can disable suggestions via the `--no-suggestions` command line option or setting `Suggestions` to `false`in the configuration file. 
+**2)** Pay attention to **clifm**'s `suggestions`: whenever a possible completion/expansion is available, `Gemini`, the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), will print it next to the current cursor position: if that is what you want, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion: the text typed so far will be automatically replaced by the given suggestion. Otherwise, the suggestion will be ignored. You can disable suggestions via the `--no-suggestions` command line option or setting `Suggestions` to `false`in the configuration file. 
 
 | Command | Full description | Brief description |
 | --- | --- | --- |
@@ -662,7 +662,7 @@ Two important tips before starting:
 | `5` | [Change directory](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Change to the directory whose **ELN**<sup>1</sup> is `5`. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `5` is the directory you want |
 | `myfile.txt` | [Open files](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Open `myfile.txt`. The default associated application will be used to open the file. See the [resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) and the [`mm` command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import) to manage default opening applications. The [`open` command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application) could be used as well: `o myfile.txt` |
 | `12` | [Open files](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `12` is the file you want. Use the ampersand character to open the file in the background. Example: `12&` |
-| `n myfile` | [Create files](https://github.com/leo-arch/clifm/wiki/Introduction#n-new-file-dir-n) | Create a new file named `myfile`. Since _CliFM_ is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` |
+| `n myfile` | [Create files](https://github.com/leo-arch/clifm/wiki/Introduction#n-new-file-dir-n) | Create a new file named `myfile`. Since **clifm** is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` |
 | `n mydir/` / `md mydir` | [Create files](https://github.com/leo-arch/clifm/wiki/Introduction#n-new-file-dir-n) | Create a new directory named `mydir` (note the ending slash). You can also use [mkdir(1)](https://www.man7.org/linux/man-pages/man1/mkdir.1.html) |
 | `n mydir/ && mydir` | | Create a directory named `mydir` and cd into it at once (provided the first operation was successful). If the second command does not depend on the success of the first, use the semicolon instead: `cmd1; cmd2` |
 | `j xproj` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | The `j` command allows you to fuzzy jump to already visited directories. In this example, jump to `~/media/data/docs/work/mike/xproject`, provided this directory has been already visited (that is, it is in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)). For more accuracy you can try `j mike xproj`. Suggestions are available for this command to make the search easier |
