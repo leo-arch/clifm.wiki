@@ -647,8 +647,8 @@ s b:work<TAB>
 ## Basic usage examples
 
 If looking for information about some specific command, take a look at the [complete list of commands](https://github.com/leo-arch/clifm/wiki/Introduction#list-of-commands). \
-Help for all internal commands can be accessed via the `-h` or `--help` options. \
-You can also make use of help topics: just type `help` and then hit <kbd>TAB</kbd> to get a list of topics.
+Help for all internal commands is available via the `-h` or `--help` options. \
+You can also make use of help topics: just type `help` (followed by a space) and then hit <kbd>TAB</kbd> to get a list of topics.
 
 Two important tips before starting:
 
