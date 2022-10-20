@@ -23,10 +23,10 @@ Each color scheme file includes:
 | Option | Description | Full description |
 | --- | --- | --- |
 | `FiletypeColors` | Colors for different file types, such as directory, regular files, and so on | [Here](#colors) |
-| `InterfaceColors` | Colors for CliFM's interface, such as ELN's, file properties bits, suggestions, syntax highlighting, etc. | [Here](#colors) |
+| `InterfaceColors` | Colors for **clifm**'s interface, such as ELN's, file properties bits, suggestions, syntax highlighting, etc. | [Here](#colors) |
 | `ExtColors` | Colors for files based on file name's extension | [Here](#colors) |
 | `DirIconColor` | Color for directories icon (when [icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) are enabled) | [Here](#colors) | 
-| `Prompt` | CliFM's prompt | [Here](#the-prompt) |
+| `Prompt` | **Clifm**'s prompt | [Here](#the-prompt) |
 | `DividingLine` | The line dividing the current list of files and the prompt | [Here](#the-dividing-line) |
 | `FzfTabOptions` | Options to be passed to `fzf` when using the [fzf mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion), including colors | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
 
@@ -44,7 +44,7 @@ To edit the current color scheme enter
 cs edit
 ```
 
-By default, _CliFM_ ships several themes, though more can be found in our [colors repository](https://github.com/leo-arch/clifm-colors).
+By default, **clifm** ships several themes, though more can be found in our [colors repository](https://github.com/leo-arch/clifm-colors).
 
 **Note**: The [default theme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm) includes documentation on how to read/build custom themes.
 
@@ -88,7 +88,7 @@ Colors are defined using the same format used by [**dircolors**(1)](https://www.
 
 **NOTE**: [LSCOLORS Generator](https://geoff.greer.fm/lscolors/) provides a nice and graphical way of constructing a LS_COLORS line.
 
-The following codes are used for different elements of [CliFM's interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface):
+The following codes are used for different elements of [**clifm**'s interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface):
 
 **Syntax highlighting**
 | Code | Description |
@@ -112,7 +112,7 @@ The following codes are used for different elements of [CliFM's interface](https
 | `sf` | ELN's plus bookmark, file, tag, and directory names |
 | `sh` | Commands history entries |
 | `sp` | Suggestions pointer (ex: `12 > filename`, where `>` is the suggestion pointer) |
-| `sx` | CliFM's internal commands and parameters |
+| `sx` | **Clifm**'s internal commands and parameters |
 
 **File properties**
 | Code | Description |
@@ -160,7 +160,7 @@ The following codes are used for different elements of [CliFM's interface](https
 
 <sup>2</sup> If unset, the color of the current workspace will be used.
 
-<sup>3</sup> If running _CliFM_ with the `-E, --eln-use-workspace-color` command line switch, the color of the current workspace will be used instead of this color.
+<sup>3</sup> If running **clifm** with the `-E, --eln-use-workspace-color` command line switch, the color of the current workspace will be used instead of this color.
 
 ### Color specification
 
@@ -185,7 +185,7 @@ Color codes can be used for file extensions as well (regular files only) using t
 
 ### Supported colors
 
-Though by default _CliFM_ uses only 8 colors, you can use 256 and true colors as well (both the [RGB](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) and the [HEX](https://en.wikipedia.org/wiki/Web_colors) format are supported). For example:
+Though by default **clifm** uses only 8 colors, you can use 256 and true colors as well (both the [RGB](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) and the [HEX](https://en.wikipedia.org/wiki/Web_colors) format are supported). For example:
 
 ```sh
 fi=04;38;2;245;76;00;48;2;00;00;255
@@ -254,14 +254,14 @@ msgcat --color=test
 
 For further information about terminals and color support visit https://gist.github.com/XVilka/8346728.
 
-**NOTE**: It might happen that, for some reason, you need to force _CliFM_ to use colors despite the value of the `TERM` variable.
+**NOTE**: It might happen that, for some reason, you need to force **clifm** to use colors despite the value of the `TERM` variable.
 The OpenBSD console, for example, sets `TERM` to `vt220` by default, which, according to the `terminfo` database, does not support color. However, the OpenBSD console does actually support color. In this case, you can set the `CLIFM_FORCE_COLOR` to either `true` or `1` to use color even if the value of `TERM` says otherwise.
 
 ---
 
-To see a colored list of the currently used file color codes run `colors` in _CliFM_.
+To see a colored list of the currently used file color codes run `colors` in **clifm**.
 
-By default, _CliFM_ ships several themes. Some extra themes however are provided by the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository (for Archlinux users, the package is available on the [AUR](https://aur.archlinux.org/packages/clifm-colors-git)).
+By default, **clifm** ships several themes. Some extra themes however are provided by the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository (for Archlinux users, the package is available on the [AUR](https://aur.archlinux.org/packages/clifm-colors-git)).
 
 Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/local/share/clifm/colors`). To create your own modified and custom versions copy them to `$XDG_CONFIG_HOME/clifm/colors` and edit them to your liking (or create new ones if you like, in which case you can submit your cool theme to the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository).
 
@@ -271,7 +271,7 @@ Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/local/share
 
 To run colorless use the `--no-color` command line option or set either `CLIFM_NO_COLOR` or `NO_COLOR` environment variables to any value. For more information about the no-color initiative see https://no-color.org/
 
-For a full no-color experience recall to edit your prompt removing all color codes. _CliFM_ includes a colorless prompt in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm) (see the [`prompt` command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload)).
+For a full no-color experience recall to edit your prompt removing all color codes. **Clifm** includes a colorless prompt in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm) (see the [`prompt` command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload)).
 
 When running colorless this way, no ANSI escape code is used (exception made of suggestions, which are dimmed by default). For a customizable colorless theme, i.e., to use other non-color attributes like bold, italic, and so on, you can tinker with the [`nocolor` theme](https://github.com/leo-arch/clifm/blob/master/misc/colors/nocolor.clifm).
 
@@ -294,8 +294,8 @@ Each prompt includes these values:
 | --- | --- |
 | | The name of the prompt (in square brackets). Example: `[my_cool_prompt]`. This name is to be used to invoke this prompt in the color scheme file as described below |
 | `RegularPrompt` | The code used to build the regular prompt. Consult the [prompt code](#2-the-prompt-code) and [advanced prompt customization](#3-advanced-prompt-customization) sections below |
-| `Notifications` | Set to either `true` or `false`, it tells _CliFM_ whether to automatically insert [notifications](#4-prompt-notifications) at the left of the prompt. You might need to set this option to `false` if building a custom prompt. See the examples provided by the prompt file |
-| `EnableWarningPrompt` | Set to either `true`  or `false`, it says whether _CliFM_ should switch to an alternative prompt used to highlight invalid/non-existent command names as you type. See the [warning prompt section](#5-the-warning-prompt) below |
+| `Notifications` | Set to either `true` or `false`, it tells **clifm** whether to automatically insert [notifications](#4-prompt-notifications) at the left of the prompt. You might need to set this option to `false` if building a custom prompt. See the examples provided by the prompt file |
+| `EnableWarningPrompt` | Set to either `true`  or `false`, it says whether **clifm** should switch to an alternative prompt used to highlight invalid/non-existent command names as you type. See the [warning prompt section](#5-the-warning-prompt) below |
 | `WarningPrompt` | The code used to build the warning prompt. If `EnableWarningPrompt` is set to `false`, this line will be ignored |
 
 To permanently set a given prompt, set `Prompt` in the color scheme file (via `cs edit`) to the name of the prompt you like, for example:
@@ -316,7 +316,7 @@ A prompt code, both for the regular and the warning ones, is build following alm
 | `\u` | The username |
 | `\H` | The full hostname |
 | `\h` | The hostname, up to the first dot (.) |
-| `\s` | The name of the shell (everything after the last slash) currently used by _CliFM_
+| `\s` | The name of the shell (everything after the last slash) currently used by **clifm**
 | `\S` | Current workspace number (colored according to `wsN` codes (in `InterfaceColors`) in the color scheme file) |
 | `\l` | Print an `L` if running in light mode |
 | `\P` | The current profile name |
@@ -376,7 +376,7 @@ Escape codes for prompt notifications, mostly used for custom prompts which need
 
 **Note**: Except for `\#`, nothing is printed if the number is zero (i.e. no selected, no trashed files, and so on).
 
-By default, for example, CliFM's prompt line is this: 
+By default, for example, **clifm**'s prompt line is this: 
 
 | Code string | Look |
 | --- | --- |
@@ -459,14 +459,14 @@ This tells us that in the current directory we have 24 SUID files (printed in bo
 
 ### 4. Prompt notifications
 
-By default, _CliFM_ prints a few notification marks at the left of the prompt:
+By default, **clifm** prints a few notification marks at the left of the prompt:
 
 | Mark | Default Color | Description |
 | --- | --- | --- |
-| `R` | red | _CliFM_ is running as root |
+| `R` | red | **Clifm** is running as root |
 | `*` | green | There are selected files |
 | `T` | yellow | There are trashed files |
-| `S` | blue | _CliFM_ is running in stealth mode |
+| `S` | blue | **Clifm** is running in stealth mode |
 | `E` | red | Error message |
 | `W` | yellow | Warning message |
 | `N` | green | A simple notice |
@@ -554,7 +554,7 @@ Prompt="curves"
 
 <p align="center"><img src="https://i.postimg.cc/Zqp4sgLK/clifm-interface8.png"></p>
 
-Since this is file manager, listing files is one of the most important aspects of CliFM. Unlike most terminal file managers out there, CliFM does not make use of any menu-based interface (traditionally curses based): it rather lists files as any other files listing utility for the terminal (notably `ls(1)`) would do, using colors for different file types and ELN's (entry list numbers) for each listed file.
+Since this is file manager, listing files is one of the most important aspects of **clifm**. Unlike most terminal file managers out there, **clifm** does not make use of any menu-based interface (traditionally curses based): it rather lists files as any other files listing utility for the terminal (notably `ls(1)`) would do, using colors for different file types and ELN's (entry list numbers) for each listed file.
 
 Almost every aspect of the list of files can be customized to make this list look and behave as you want.
 
@@ -587,9 +587,9 @@ Refer to the following sections for more information about each of these options
 
 ## Keybindings
 
-CliFM ships [these keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) by default. However, they can be freely modified using the `kb edit` command (or pressing <kbd>F9</kbd>) or just editing the keybindings file to your liking. See the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section.
+**Clifm** ships [these keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) by default. However, they can be freely modified using the `kb edit` command (or pressing <kbd>F9</kbd>) or just editing the keybindings file to your liking. See the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section.
 
-Since CliFM does not depend on the curses library, keybindings are set up via [ANSI escape codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797), for example, `\[17~` for <kbd>F6</kbd> key. The two main difficulties with ANSI escape codes are: 1) They are not intuitive at all, and 2) They vary depending on the terminal emulator used. This is why we provide a plugin (`kbgen`) to more easily configure your keybindings.
+Since **clifm** does not depend on the curses library, keybindings are set up via [ANSI escape codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797), for example, `\[17~` for <kbd>F6</kbd> key. The two main difficulties with ANSI escape codes are: 1) They are not intuitive at all, and 2) They vary depending on the terminal emulator used. This is why we provide a plugin (`kbgen`) to more easily configure your keybindings.
 
 The plugin can be found in the plugins directory as a C source file. The first step, therefore, is to compile this source file to produce a binary file. Compile as follows:
 
@@ -625,13 +625,13 @@ GNU emacs escape sequences are also allowed (ex: `\M-a`, <kbd>Alt-a</kbd> in mos
 
 ### Readline keybindings
 
-Keybindings provided by `readline` (e.g. <kbd>Ctrl-a</kbd>, to move the cursor to the beginning of the line, or <kbd>Ctrl-e</kbd>, to move it to the end) are controlled via a custom configuration file to prevent conflicts with CliFM's own keybindings. This file, `readline.clifm`, is located in the main configuration directory (usually, `~/.config/clifm`) and can be customized using the same rules used by readline's `inputrc` file. See http://tiswww.case.edu/php/chet/readline/readline.html#SEC9. 
+Keybindings provided by `readline` (e.g. <kbd>Ctrl-a</kbd>, to move the cursor to the beginning of the line, or <kbd>Ctrl-e</kbd>, to move it to the end) are controlled via a custom configuration file to prevent conflicts with **clifm**'s own keybindings. This file, `readline.clifm`, is located in the main configuration directory (usually, `~/.config/clifm`) and can be customized using the same rules used by readline's `inputrc` file. See http://tiswww.case.edu/php/chet/readline/readline.html#SEC9. 
 
 If this file cannot not be found for any reason, `readline` falls back to `~/.inputrc`, and then to `/etc/inputrc`. 
 
 ### Keybindings for plugins
 
-CliFM provides four customizable keybindings for custom plugins. The procedure for setting a keybinding for a plugin is the following:
+**Clifm** provides four customizable keybindings for custom plugins. The procedure for setting a keybinding for a plugin is the following:
 
 **1)** Copy your plugin to the plugins directory (or use any of the plugins already in there)
 
@@ -649,7 +649,7 @@ In case of issues, consult the [keybindings issues section](https://github.com/l
 
 ## Aliases
 
-Aliases are another way of customization, though this time we are customizing, not interface, graphical elements, but commands. Much like in traditional shells, _CliFM_ allows you to set aliases for any command, be it internal or external.
+Aliases are another way of customization, though this time we are customizing, not interface, graphical elements, but commands. Much like in traditional shells, **clifm** allows you to set aliases for any command, be it internal or external.
 
 ### 1. Listing aliases
 
@@ -674,7 +674,7 @@ or, to alias a file or directory name:
 alias myalias='/path/to/file'
 ```
 
-After saving the file (_CliFM_ automatically updates aliases and settings), you can run your alias as any other command. For example:
+After saving the file (**clifm** automatically updates aliases and settings), you can run your alias as any other command. For example:
 
 ```sh
 cd myalias` (or just `myalias`)
@@ -718,7 +718,7 @@ where `FILE` can be any file containing aliases defined according to the [POSIX 
 
 ## Profile and prompt commands
 
-_CliFM_ allows you to automatically run shell commands in two different ways:
+**Clifm** allows you to automatically run shell commands in two different ways:
 
 1) Via profile commands (in which case commands will be executed at startup, even before listing files):
 
