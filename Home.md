@@ -39,7 +39,7 @@
     - [Archives](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
     - [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)
 
-- [_Clifm_ specifics](https://github.com/leo-arch/clifm/wiki/Specifics)
+- [**Clifm** specifics](https://github.com/leo-arch/clifm/wiki/Specifics)
   - [The prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt)
   - [_Lira_, the resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)
   - [_Shotgun_, the files previewer](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun)
