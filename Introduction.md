@@ -1628,7 +1628,11 @@ Show **clifm** version details.
 
 #### **view**
 
-Preview files in the current directory in full screen. **fzf**(1) is required. The [`clifimg` plugin](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug) can be used to make `view` display images as well.
+Preview files in the current directory in full screen (**fzf**(1) is required).
+
+Since version 1.8.1, this command allows files selection. Mark files with <kbd>TAB</kbd> and then press <kbd>Enter</kbd> or <kbd>Right</kbd> to confirm: marked files will be automatically sent to the Selection box.
+
+The [`clifimg` plugin](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug) can be used to make `view` display images as well.
 
 For more information see the [shotgun section](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun).
 
