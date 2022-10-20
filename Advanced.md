@@ -27,7 +27,7 @@
 
 ### A. Description
 
-Plugins are just shell scripts or programs (written in any language) able to add, extend or improve _CliFM_ functionalities. Plugins are found in `DATADIR/clifm/plugins` (usually `/usr/local/share/clifm/plugins` or `/usr/share/clifm/plugins`).
+Plugins are just shell scripts or programs (written in any language) able to add, extend or improve **clifm** functionalities. Plugins are found in `DATADIR/clifm/plugins` (usually `/usr/local/share/clifm/plugins` or `/usr/share/clifm/plugins`).
 
 You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/clifm/plugins`) and modify them to fit your needs. The local plugins directory takes precedence over the system-wide one. Of course, you can also write new plugins, in which case you can [create a pull request](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) to share your cool creations. See below the [writing plugins](#c-writing-plugins) section.
 
@@ -57,7 +57,7 @@ Plugins are linked to action names via a simple [configuration file](https://git
 | [ihelp.sh](https://github.com/leo-arch/clifm/tree/master/plugins/ihelp.sh) | `ih` | Interactive manpage navigation | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
 | [img_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/img_viewer.sh) | `i` | View images as thumbnails | [sxiv](https://github.com/muennich/sxiv), feh or [lsix](https://github.com/hackerb9/lsix) |
 | [jumper.sh](https://github.com/leo-arch/clifm/tree/master/plugins/jumper.sh) | `++` | Fuzzy directory jumper | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
-| [kbgen](https://github.com/leo-arch/clifm/tree/master/plugins/kbgen.c)<sup>2</sup> | `kbgen` | Generate escape sequences for keyboard presses to customize _CliFM_ keybindings | |
+| [kbgen](https://github.com/leo-arch/clifm/tree/master/plugins/kbgen.c)<sup>2</sup> | `kbgen` | Generate escape sequences for keyboard presses to customize **clifm** keybindings | |
 | [decrypt.sh](https://github.com/leo-arch/clifm/tree/master/plugins/decrypt.sh) | `kd` | Decrypt a GnuPG encrypted file (usually encrypted via the [encryption plugin](https://github.com/leo-arch/clifm/tree/master/plugins/encrypt.sh) (see below)) | gpg, tar, sed, grep |
 | [encrypt.sh](https://github.com/leo-arch/clifm/tree/master/plugins/encrypt.sh) | `ke` | Encrypt files/dirs using GnuPG | gpg, tar, sed, [fzf](https://github.com/junegunn/fzf), awk, xargs |
 | [mime_list.sh](https://github.com/leo-arch/clifm/tree/master/plugins/mime_list.sh) | `ml` | List files by MIME type | |
@@ -66,7 +66,7 @@ Plugins are linked to action names via a simple [configuration file](https://git
 | [pdf_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/pdf_viewer.sh) | `ptot` | View PDF files as text | [pdftotext](https://github.com/jalan/pdftotext) |
 | [recur_rm.sh](https://github.com/leo-arch/clifm/tree/master/plugins/recur_rm.sh) | `rrm` | Recursively remove files using FZF | find, [fzf](https://github.com/junegunn/fzf) |
 | [rgfind.sh](https://github.com/leo-arch/clifm/tree/master/plugins/rgfind.sh) | `//` | Recursively search files by content | [fzf](https://github.com/junegunn/fzf) and [ripgrep](https://github.com/BurntSushi/ripgrep) |
-| [update.sh](https://github.com/leo-arch/clifm/tree/master/plugins/update.sh) | `update` | Check for _CliFM_ updates | |
+| [update.sh](https://github.com/leo-arch/clifm/tree/master/plugins/update.sh) | `update` | Check for **clifm** updates | |
 | [vid_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/vid_viewer.sh) | `vid` | View video thumbnails | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
 | [virtualize.sh](https://github.com/leo-arch/clifm/tree/master/plugins/virtualize.sh) | `vt` | Create a virtual directory for a set of files | | 
 | [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | Set image as wallpaper | feh, xloadimage or hsetroot |
@@ -98,7 +98,7 @@ This will produce the `kbgen` binary file necessary to run the plugin.
 
 ### B. Keybindings for plugins
 
-_CliFM_ provides four customizable keybindings for custom plugins. The procedure for setting a keybinding for a plugin is the following:
+**Clifm** provides four customizable keybindings for custom plugins. The procedure for setting a keybinding for a plugin is the following:
 
 **1)** Copy your plugin to the plugins directory (or use any of the plugins already in there)
 
@@ -121,12 +121,12 @@ In this way, <kbd>Alt-7</kbd> will now execute `myplugin.sh`.
 
 Though the above plugins are provided at installation time, you can write your owns as you like, with any language you like, and for whatever goal you want. Writing plugins is generally quite easy, but your mileage may vary depending on what you are trying to achieve. A good place to start is examining the provided [plugins](https://github.com/leo-arch/clifm/tree/master/plugins) and reading the `actions` command description, just as the [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment) and [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files) sections.
 
-A convenient [helper script](https://github.com/leo-arch/clifm/blob/master/plugins/plugins-helper) is provided to get a consistent look across all plugins, specially those running FZF. Edit this file is you want to change the way FZF plugins look. This helper script is located in `DATADIR/clifm/plugins/plugins-helper`, but it will be overridden by `XDG_CONFIG_HOME/clifm/plugins/plugins-helper` if found. The location of this file is set by _CliFM_ itself in the **CLIFM_PLUGINS_HELPER** environment variable to be used by plugins. Source the file and use any of the functions and variables provided by it to write a new FZF plugin: 
+A convenient [helper script](https://github.com/leo-arch/clifm/blob/master/plugins/plugins-helper) is provided to get a consistent look across all plugins, specially those running FZF. Edit this file is you want to change the way FZF plugins look. This helper script is located in `DATADIR/clifm/plugins/plugins-helper`, but it will be overridden by `XDG_CONFIG_HOME/clifm/plugins/plugins-helper` if found. The location of this file is set by **clifm** itself in the **CLIFM_PLUGINS_HELPER** environment variable to be used by plugins. Source the file and use any of the functions and variables provided by it to write a new FZF plugin: 
 
 ```sh
 # Source our plugins helper
 if [ -z "$CLIFM_PLUGINS_HELPER" ] || ! [ -f "$CLIFM_PLUGINS_HELPER" ]; then
-	printf "CliFM: Unable to find plugins-helper file\n" >&2
+	printf "clifm: Unable to find plugins-helper file\n" >&2
 	exit 1
 fi
 # shellcheck source=/dev/null
@@ -137,32 +137,32 @@ fi
 
 ### D. General description of the plugins system
 
-**1)** Plugins and _CliFM_ communicate via [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment). Once the value of these variables is known, almost any other value could be obtained from here: almost everything in _CliFM_ is stored in the corresponding profile directory.
+**1)** Plugins and **clifm** communicate via [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment). Once the value of these variables is known, almost any other value could be obtained from here: almost everything in **clifm** is stored in the corresponding profile directory.
 
-**2)** Plugins talk to _CliFM_ mainly via a pipe specifically created for this purpose. The path to this pipe can be found in the **CLIFM_BUS** environment variable.
+**2)** Plugins talk to **clifm** mainly via a pipe specifically created for this purpose. The path to this pipe can be found in the **CLIFM_BUS** environment variable.
 
-A plugin can write to this pipe, which, after the plugin's execution, will be immediately read (and then deleted) by _CliFM_. After reading this pipe, if not empty, _CliFM_ could take two possible actions:
+A plugin can write to this pipe, which, after the plugin's execution, will be immediately read (and then deleted) by **clifm**. After reading this pipe, if not empty, **clifm** could take two possible actions:
 
-**a)** If the content of the pipe is a directory, it will change to that directory (as if `cd DIR` were executed from within _CliFM_ itself).
+**a)** If the content of the pipe is a directory, it will change to that directory (as if `cd DIR` were executed from within **clifm** itself).
 
-**b)** Else, this content will be taken as a command (just as any command executed in _CliFM_ itself) and executed as such. For example: `s *` to select all non-hidden files in the current directory.
+**b)** Else, this content will be taken as a command (just as any command executed in **clifm** itself) and executed as such. For example: `s *` to select all non-hidden files in the current directory.
 
 Example:
 
 ```sh
 echo "/tmp" > "$CLIFM_BUS"
 ```
-tells _CliFM_ to change the current directory to `/tmp`
+tells **clifm** to change the current directory to `/tmp`
 
 
 ```sh
 echo "s *.png" > "$CLIFM_BUS"
 ```
-instructs _CliFM_ to select all files in the current directory ending with ".png"
+instructs **clifm** to select all files in the current directory ending with ".png"
 
 The pipe (`CLIFM_BUS`) is deleted immediately after the execution of its content and recreated before running any other plugin.
 
-Plugins can also talk to _CliFM_ by just editing or modifying _CliFM_ files. For example, to select some files, just add those files to `CLIFM_SELFILE` (or delete this file to deselect all files):
+Plugins can also talk to **clifm** by just editing or modifying **clifm** files. For example, to select some files, just add those files to `CLIFM_SELFILE` (or delete this file to deselect all files):
 
 ```sh
 printf "%s" "$files" > "$CLIFM_SELFILE"
@@ -177,7 +177,7 @@ rm "$CLIFM_SELFILE"
 
 ## Files preview
 
-_CliFM_ provides two file preview methods:
+**Clifm** provides two file preview methods:
 
 **1**. Internally, via `shotgun`, a built-in files previewer
 
@@ -196,7 +196,7 @@ Executed via the `--preview` command line switch, `shotgun` performs file previe
 clifm --preview myfile.txt
 ```
 
-Though it may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by CliFM's TAB completion running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions). Set `FzfPreview` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `true` (or run with `--fzfpreview`) to enable this feature: every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as described above), generating a preview of the corresponding file as defined in the configuration file (see below).
+Though it may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by **clifm**'s TAB completion running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions). Set `FzfPreview` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `true` (or run with `--fzfpreview`) to enable this feature: every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as described above), generating a preview of the corresponding file as defined in the configuration file (see below).
 
 `Shotgun` is also used by the [`view` command](https://github.com/leo-arch/clifm/wiki/Introduction#view) to preview files in the current directory in full screen.
 
@@ -238,7 +238,7 @@ By default, `shotgun` performs only text based previews (including ASCII preview
 
 ![image_previews](https://i.postimg.cc/vH9qnGJY/unicode.png)
 
-### BFG - CliFM's files previewer
+### BFG - **Clifm**'s files previewer
 
 <p align="center"><img src="https://i.postimg.cc/PfWnw9Xd/file-preview.png"></p>
 <h4 align="center">The <i>fzfnav</i> plugin doing its previewing stuff</h4>
@@ -329,26 +329,26 @@ Whereas this plugin provides basic Git integration, it could be easily modified 
 <h4 align="center"><i>CliFM</i> using <i>icons-in-terminal</i></h4>
 <p align="center"><img src="https://i.postimg.cc/PxnFff8Y/icons-rounded.png"></p>
 
-Though _CliFM_ natively supports the use of icons, it is not enabled by default. However, enabling icons is just a few steps away. Both `icons-in-terminal` and `Nerdfonts`, just as `emoji-icons` (Unicode characters as icons) are supported.
+Though **clifm** natively supports the use of icons, it is not enabled by default. However, enabling icons is just a few steps away. Both `icons-in-terminal` and `Nerdfonts`, just as `emoji-icons` (Unicode characters as icons) are supported.
 
 **1)** Get your icons set
 
 1.a) **emoji-icons**:
 * If using some major desktop environment you are more likely ready to go, since desktop environments usually provide emoji fonts by default. If not, just install the appropriate package: `noto-fonts-emoji` for Arch-based distributions, `fonts-noto-color-emoji` for Debian-based distros, and `google-noto-emoji-fonts`for those based on RedHat.
-* By default, _CliFM_ is compiled with support for `emoji-icons`, so that no further action is required: it should work out of the box. 
+* By default, **clifm** is compiled with support for `emoji-icons`, so that no further action is required: it should work out of the box. 
 
 1.b) **icons-in-terminal**: 
 * Install [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) following the [official instructions](https://github.com/sebastiencs/icons-in-terminal#installation)
-* Recompile _CliFM_ passing `-D_ICONS_IN_TERMINAL` to the compiler. Consult the [compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) page for more information.
+* Recompile **clifm** passing `-D_ICONS_IN_TERMINAL` to the compiler. Consult the [compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) page for more information.
 
 1.c) **Nerdfonts**:
 
 * [Download some patched Nerdfont](https://www.nerdfonts.com/)
 * Install it, normally copying the font file to `~/.fonts`, and then running `fc-cache -f ~/.fonts`. Restart your terminal emulator.
 * Change your terminal emulator's font to the patched Nerdfont. Some GUI menu should do the trick. If no GUI is available, you need to rely on the `.Xresources` file.
-* Clone this repository and recompile _CliFM_ passing the `-D_NERD` option to the compiler.
+* Clone this repository and recompile **clifm** passing the `-D_NERD` option to the compiler.
 
-**2)** Once the icons are set, using any of the methods described above, run _CliFM_ with the `--icons` command line option, or, once in the program itself, just enter `icons on`. \
+**2)** Once the icons are set, using any of the methods described above, run **clifm** with the `--icons` command line option, or, once in the program itself, just enter `icons on`. \
 That's it.
 
 ### Customizing icons
@@ -401,7 +401,7 @@ URxvt*font: xft:NAME:size=12
 
 ## Files filters
 
-_CliFM_ offers three kinds of files filters:
+**Clifm** offers three kinds of files filters:
 
 ### 1. Dot filter
 Used to permanently exclude/include hidden files from the files list. There are a few ways of setting the hidden files filter:
@@ -456,7 +456,7 @@ Use the quick search function (supporting both regular expressions, wildcards, a
 
 ## Virtual directories
 
-_CliFM_ is able to read and list files from the standard input stream (**STDIN**). Each file in the list should be an absolute path, terminated with a new line character (`\n`) and stripped from extra characters not belonging to the path itself. The size of the input stream buffer is 262MiB (65536 paths, provided each path takes **PATH_MAX** bytes (4096 by default)).
+**Clifm** is able to read and list files from the standard input stream (**STDIN**). Each file in the list should be an absolute path, terminated with a new line character (`\n`) and stripped from extra characters not belonging to the path itself. The size of the input stream buffer is 262MiB (65536 paths, provided each path takes **PATH_MAX** bytes (4096 by default)).
 
 Each file passed via standard input is stored as a symbolic link pointing to the original file in a temporary directory (called here virtual directory) with read-only (0500) permissions. By default, the system temporary directory (usually `/tmp/clifm/USER/vdir.XXXXXX`, where XXXXXX is a random six digits string) is used. To specify a custom virtual directory use the `--virtual-dir` command line flag. This directory, and all its contents, will be deleted at program exit.
 
@@ -472,7 +472,7 @@ If you prefer the long names approach, you can use the `--virtual-dir-full-paths
 
 **Note**: Since the virtual directory is deleted at program exit, the restore last path function is disabled when listing in this way.
 
-_CliFM_ provides to ways of using virtual directories:
+**Clifm** provides to ways of using virtual directories:
 
 1. Reading files from the standard input
 2. Listing sets of files via the [virtualize.sh](https://github.com/leo-arch/clifm/blob/master/plugins/virtualize.sh) plugin (which is in fact a special use case of point 1)
@@ -485,7 +485,7 @@ Examples:
 ls -Ad /var/* | clifm
 ```
 
-This command will pass all files in `/var` to _CliFM_
+This command will pass all files in `/var` to **clifm**
 
 If you need to perform more specific queries, you can use **find**(1) as follows:
 
@@ -493,9 +493,9 @@ If you need to perform more specific queries, you can use **find**(1) as follows
 find -maxdepth 1 -size +500k -print0 | tr '\0' '\n' | sed 's/\.\///g' | clifm --no-restore-last-path
 ```
 
-The above command will pass all files in the current directory bigger than 500KiB to _CliFM_.
+The above command will pass all files in the current directory bigger than 500KiB to **clifm**.
 
-**Note**: If restore-last-path is enabled in the configuration file, and you pass to _CliFM_ relative paths, and CliFM's last path is not the current directory, then it has no way to locate those files in the file system. To avoid this scenario, always run with `--no-restore-last-path`.
+**Note**: If restore-last-path is enabled in the configuration file, and you pass to **clifm** relative paths, and **clifm**'s last path is not the current directory, then it has no way to locate those files in the file system. To avoid this scenario, always run with `--no-restore-last-path`.
 
 You can also use stream redirection:
 
@@ -524,7 +524,7 @@ Of course, individual files can also be used:
 vt file1 file2 file3
 ```
 
-Once executed, the `vt` plugin will launch a new instance of _CliFM_ (on a new terminal emulator window)<sup>1</sup> where you can operate on the specified files as if they were just normal files. Once done, quit this new instance (via the `q` command) to return to the primary instance of _CliFM_.
+Once executed, the `vt` plugin will launch a new instance of **clifm** (on a new terminal emulator window)<sup>1</sup> where you can operate on the specified files as if they were just normal files. Once done, quit this new instance (via the `q` command) to return to the primary instance of **clifm**.
 
 <sup>1</sup> By default, the terminal emulator used is `xterm`, but can easily be customized by just editing the plugin script (`virtualize.sh`).
 
@@ -546,7 +546,7 @@ alias vtd='cd $CLIFM_VIRTUAL_DIR'
 
 ## Wildcards and REGEX
 
-Wildcards and regular expressions are understood by all _CliFM_ internal commands, though they are mostly useful for searching and selecting files.
+Wildcards and regular expressions are understood by all **clifm** internal commands, though they are mostly useful for searching and selecting files.
 
 You can certainly do something like this:
 
@@ -582,17 +582,17 @@ For more information consult the [search](https://github.com/leo-arch/clifm/wiki
 
 ## Multiple instances
 
-Sometimes it is useful to have several open windows each running a terminal, and, in our case, _CliFM_. Indeed, you can browse files in one instance of the program, pick or select a few files, and then operate on these files using a second (or third) instance, for example, to copy or move selected files into a new directory, or whatever you like. Using multiple terminal windows is not the only way though: you can also use some terminal multiplexer like Tmux, GNU Screen or [dvtm](https://github.com/martanne/dvtm).
+Sometimes it is useful to have several open windows each running a terminal, and, in our case, **clifm**. Indeed, you can browse files in one instance of the program, pick or select a few files, and then operate on these files using a second (or third) instance, for example, to copy or move selected files into a new directory, or whatever you like. Using multiple terminal windows is not the only way though: you can also use some terminal multiplexer like Tmux, GNU Screen or [dvtm](https://github.com/martanne/dvtm).
 
 **NOTE**: An alternative to this procedure would be via the use of [workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces).
 
-**NOTE 2**: Bear in mind that the directory history list is saved at program exit, and this means that the last closed instance of _CliFM_ will override the list produced by the previous ones.
+**NOTE 2**: Bear in mind that the directory history list is saved at program exit, and this means that the last closed instance of **clifm** will override the list produced by the previous ones.
 
 ---
 
 ## CD on quit
 
-This shell function allows your shell to cd into the last directory visited by _CliFM_ to keep directories in sync. The general procedure is quite simple: run _CliFM_ and, after exit, read the .last file and cd into the path specified there.
+This shell function allows your shell to cd into the last directory visited by **clifm** to keep directories in sync. The general procedure is quite simple: run **clifm** and, after exit, read the .last file and cd into the path specified there.
 
 1) Customize the below function (you can find it in `/usr/share/clifm/functions/cd_on_quit.sh`) as you need:
 
@@ -617,19 +617,19 @@ source /usr/share/clifm/functions/cd_on_quit.sh
 or just copy the function to your shell configuration file (e.g., `.bashrc`, `.zshrc`, etc).
 
 3) Restart your shell (for changes to take effect)
-4) Run _CliFM_ using the name of the function below instead of the usual `clifm`:
+4) Run **clifm** using the name of the function below instead of the usual `clifm`:
 
 ```sh
 c [OPTIONS] [PATH]
 ```
 
-Once you quit _CliFM_, your shell will change to the last visited directory.
+Once you quit **clifm**, your shell will change to the last visited directory.
 
 ---
 
 ## File picker
 
-This file picker function allows you to use _CliFM_ as a file selector or picker for another shell command.
+This file picker function allows you to use **clifm** as a file selector or picker for another shell command.
 
 1) Customize the below function (you can find it in `/usr/share/clifm/functions/file_picker.sh`) as you need:
 
@@ -676,14 +676,14 @@ p
 
 (yes, just `p`)
 
-_CliFM_ will be executed: select the files you need and quit via the `q` command \
+**Clifm** will be executed: select the files you need and quit via the `q` command \
 You will be asked for a command to execute over selected files, for example: `ls -l`
 
 ---
 
 ## Files lister (ls-mode)
 
-_CliFM_ can be used as a simple (**ls**(1)-like) files lister via the `--list-and-quit` command line option. For example:
+**Clifm** can be used as a simple (**ls**(1)-like) files lister via the `--list-and-quit` command line option. For example:
 
 ```bash
 # Emulate ls(1)
@@ -711,7 +711,7 @@ ls -L /bin
 
 ## Subshell notification
 
-Since _CliFM_ can spawn a subshell from within itself (via the `;` or `:` command), it is useful to add a prompt notice to let the user know that this shell has been spawned from _CliFM_.
+Since **clifm** can spawn a subshell from within itself (via the `;` or `:` command), it is useful to add a prompt notice to let the user know that this shell has been spawned from **clifm**.
 
 To achieve this source this file, `/usr/share/clifm/functions/subshell_notice.sh` from your shell configuration file (say `~/.bashrc`, `~/.zshrc`, etc) and then restart your shell:
 
@@ -738,13 +738,13 @@ abc3
 ...
 ```
 
-It is clear that renaming the files one by one with the shell `mv` command is not a great solution. This is where a bulk rename function comes in handy. To invoke this function in _CliFM_ use the `br` command followed by the names of those files to be renamed. Wildcards and regular expressions are allowed. For example:
+It is clear that renaming the files one by one with the shell `mv` command is not a great solution. This is where a bulk rename function comes in handy. To invoke this function in **clifm** use the `br` command followed by the names of those files to be renamed. Wildcards and regular expressions are allowed. For example:
 
 ```
 br abc*
 ```
 
-Each file name to be renamed will copied into a text file and opened via the default associated application. Here you can modify each file name as you please. Once the file is saved and the editor is closed, _CliFM_ will ask you for confirmation: if you accept, all files will be renamed at once.
+Each file name to be renamed will copied into a text file and opened via the default associated application. Here you can modify each file name as you please. Once the file is saved and the editor is closed, **clifm** will ask you for confirmation: if you accept, all files will be renamed at once.
 
 **Note**: It is also possible to remove files in bulk using the same method outlined above via the [`rr` command](https://github.com/leo-arch/clifm/wiki/Introduction#rr-dir-editor). Note that both things, bulk remove/rename, can be achieved at once using the [**vidir**(1)](https://linux.die.net/man/1/vidir) shell command. If **vidir**(1) is preferred over `br` and `rr`, you can make use of an [alias](https://github.com/leo-arch/clifm/wiki/Customization#aliases):
 
@@ -756,7 +756,7 @@ br="vidir"
 
 ## Archives
 
-By invoking some external tools, _CliFM_ provides archiving and compression support. This is the list of dependencies:
+By invoking some external tools, **clifm** provides archiving and compression support. This is the list of dependencies:
 
 | Dependencies | Functions |
 | --- | --- |
@@ -824,7 +824,7 @@ There are three steps involved in this procedure (1 and 2 need to be done only o
 
 **a**. Install `openssh`; it provides `scp`, used by this plugin to remotely copy files.
 
-**b**. In _CliFM_, run `cr --edit`<sup>1</sup> to set up the details of our remote location (the Android device). It should be something like this:
+**b**. In **clifm**, run `cr --edit`<sup>1</sup> to set up the details of our remote location (the Android device). It should be something like this:
 
 ```ini
 [Android phone]
@@ -850,9 +850,9 @@ Run `cr FILE/DIR`, where `FILE/DIR` is the regular file or directory you want to
 
 ## `cp`/`mv` With a Progress Bar
 
-By default, [`c` and `m` commands](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) invoke **cp**(1) and **mv**(1) commands. However, none of them includes a progress bar: just wait patiently until they finish their work. There are nonetheless a few alternative implementations able to do precisely this: inform the user about the command progress. _CliFM_ offers built-in support for three of these implementations, namely, [advcpmv](https://github.com/jarun/advcpmv), [wcp](https://github.com/wheybags/wcp), and **rsync**(1).
+By default, [`c` and `m` commands](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) invoke **cp**(1) and **mv**(1) commands. However, none of them includes a progress bar: just wait patiently until they finish their work. There are nonetheless a few alternative implementations able to do precisely this: inform the user about the command progress. **clifm** offers built-in support for three of these implementations, namely, [advcpmv](https://github.com/jarun/advcpmv), [wcp](https://github.com/wheybags/wcp), and **rsync**(1).
 
-Via CliFM's configuration file you can choose which implementation to invoke when using the `c` and `m` commands:
+Via **clifm**'s configuration file you can choose which implementation to invoke when using the `c` and `m` commands:
 
 * `cpCmd`: Available options are: 0 = regular `cp`, 1 = `advcp`, 2 = `wcp`. Parameters passed to `advcp` are `-giRp SOURCE DEST`. `wcp` takes no option, so that we can only pass `SOURCE DEST`. Parameters passed to `rsync` are `-avP`.
 
