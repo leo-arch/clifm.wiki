@@ -182,15 +182,15 @@ Summary
 ```
 
 ---
-As you can see, _CliFM_ performs quite well in each of the testing fields, positioning itself among the two or three most performant terminal file managers for Unix systems.
+As you can see, _**clifm** performs quite well in each of the testing fields, positioning itself among the two or three most performant terminal file managers for Unix systems.
 
-However, **even if it would have resulted last, the worst in each field of comparison, it would still beat all the remaining applications hands down in one single, but crucial respect: _CliFM_ is the only true, 100% Command Line Interface File Manager**.
+However, **even if it would have resulted last, the worst in each field of comparison, it would still beat all the remaining applications hands down in one single, but crucial respect: **clifm** is the only true, 100% Command Line Interface File Manager**.
 
 # 2) Optimization
 
 ## Getting some extra performance
 
-As you can see, CliFM is by itself quite fast by default. But if speed is still an issue, it is possible to get some extra performance:
+As you can see, **clifm** is by itself quite fast by default. But if speed is still an issue, it is possible to get some extra performance:
 
 **1. Disable the files counter**, used to print the amount of files contained by listed directories. Disabling this option produces a nice performance boost._<sup>1</sup>_
 
