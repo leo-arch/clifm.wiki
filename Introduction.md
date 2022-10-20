@@ -1628,7 +1628,7 @@ Show **clifm** version details.
 
 #### **view**
 
-Preview files in the current directory in full screen (**fzf**(1) is required).
+Preview files in the current directory in full screen. **fzf**(1) is required. <kbd>Alt--</kbd> is also available.
 
 Since version 1.8.1, this command allows files selection. Mark files with <kbd>TAB</kbd> and then press <kbd>Enter</kbd> or <kbd>Right</kbd> to confirm: marked files will be automatically sent to the Selection box.
 
