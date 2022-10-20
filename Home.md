@@ -2,7 +2,7 @@
 
 <p align="center"><img src="https://i.postimg.cc/2SL9NLX2/cow.png"></p>
 
-#### For a very quick introduction to _clifm_, take a look at these [basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples).
+#### For a very quick introduction to **clifm**, take a look at these [basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples).
 
 ---
 
@@ -19,7 +19,7 @@
 ## :clipboard: Table of contents
 
 - [Basics](https://github.com/leo-arch/clifm/wiki/Introduction)
-  - [What is _clifm_?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm)
+  - [What is **clifm**?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm)
   - [Is it for me?](https://github.com/leo-arch/clifm/wiki/Introduction#should-i-try-clifm)
   - [Main design and goals](https://github.com/leo-arch/clifm/wiki/Introduction#main-design-and-goals)
   - [Installation](https://github.com/leo-arch/clifm/wiki/Introduction#installation)
@@ -101,4 +101,4 @@
   - [Hacking](https://github.com/leo-arch/clifm/blob/master/src/README.md#3-clifms-general-code-structure)
   - [Compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#5-compilation)
   - [Improve this wiki](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages#editing-wiki-pages)
-  - [Translate _clifm_]()
+  - [Translate **clifm**]()
