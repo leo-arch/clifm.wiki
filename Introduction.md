@@ -511,6 +511,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `ow` | | _ELN/FILE [APPLICATION]_ | Open _FILE_ with selected application | `ow 5` | [Here](#ow-elnfilename-application)
 | `p`, `pr` | `prop` | _FILE..._ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-pr-prop-elnfile--n) |
 | | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
+| `pc` | | _FILE..._ | Interactively edit file permissions | `pc file.txt` | [Here](#pc-file) | 
 | `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-prof-profile-ls-list-set-add-del-profile) |
 | `pg` | `pager` | _[on, off, status]_ | Toggle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager, on/off | `pg on` | [Here](#pg-pager-on-off-status) |
 | | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin-filedir) |
@@ -615,6 +616,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [ow](#ow-elnfilename-application)
 * [p, pr, prop](#p-pr-prop-elnfile--n)
 * [path, cwd](#path-cwd)
+* [pc](#pc-file)
 * [pf, prof, profile](#pf-prof-profile-ls-list-set-add-del-profile) 
 * [pg, pager](#pg-pager-on-off-status)
 * [pin](#pin-filedir)
@@ -1424,6 +1426,16 @@ Print file properties for _ELN/FILE_. The output of this function is much like t
 #### **path, cwd**
 
 Print the current working directory.
+
+---
+
+#### **pc** _FILE ..._
+
+Interactively edit file permissions of files passed as arguments.
+
+A new prompt is displayed using the permissions string of the file to be edited as placeholder. If editing multiple files with different sets of permissions, a generic permissions string (`rw-r--r--`) is used instead.
+
+Both symbolic and numeric notation for permissions is allowed.
 
 ---
 
