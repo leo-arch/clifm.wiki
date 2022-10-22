@@ -1431,7 +1431,7 @@ Print the current working directory.
 
 #### **pc** _ELN/FILE ..._
 
-Interactively edit file permissions of files passed as arguments.
+Interactively edit file permissions of files passed as arguments (only [traditional Unix permissions](https://en.wikipedia.org/wiki/File-system_permissions#Traditional_Unix_permissions) are supported).
 
 A new prompt is displayed using the permissions string of the file to be edited as placeholder. If editing multiple files with different sets of permissions, a generic permissions string (`rw-r--r--`) is used instead.
 
