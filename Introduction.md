@@ -1437,7 +1437,7 @@ A new prompt is displayed using the permissions string of the file to be edited 
 
 Bear in mind that, if editing multiple files at once, say `pc sel` or `pc *.c`, the new permissions set will be applied to all of them.
 
-Both symbolic and numeric notation for the new permissions set is allowed.
+Both symbolic and numeric notation for the new permissions set are allowed.
 
 If you just need to toggle the executable permission bit on a file, you can use the [`te` command](#te-files).
 
