@@ -1417,7 +1417,7 @@ This command supports TAB completion: just type `"ow filename "`, then press TAB
 
 ---
 
-#### **p, pr, prop** _ELN/FILE ... n_
+#### **p, pr, prop** _ELN/FILE ..._
 
 Print file properties for _ELN/FILE_. The output of this function is much like the combined output of `ls -l` and `stat` shell commands. By default, directories size is not shown. Use `pp` instead of just `p` to print directories size as well (it could take longer depending on the directory's content).
 
@@ -1429,7 +1429,7 @@ Print the current working directory.
 
 ---
 
-#### **pc** _FILE ..._
+#### **pc** _ELN/FILE ..._
 
 Interactively edit file permissions of files passed as arguments.
 
