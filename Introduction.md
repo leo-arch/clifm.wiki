@@ -1439,6 +1439,8 @@ Bear in mind that, if editing multiple files at once, say `pc sel` or `pc *.c`, 
 
 Both symbolic and numeric notation for the new permissions set are allowed.
 
+Recursivelly setting file permissions is not allowed. Use **chmod**(1) with the `-R` flag instead.
+
 If you just need to toggle the executable permission bit on a file, you can use the [`te` command](#te-files).
 
 ---
