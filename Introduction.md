@@ -1435,7 +1435,7 @@ Interactively edit file permissions of files passed as arguments.
 
 A new prompt is displayed using the permissions string of the file to be edited as placeholder. If editing multiple files with different sets of permissions, a generic permissions string (`rw-r--r--`) is used instead.
 
-Both symbolic and numeric notation for permissions is allowed.
+Both symbolic and numeric notation for the new permissions set is allowed.
 
 ---
 
