@@ -1435,7 +1435,11 @@ Interactively edit file permissions of files passed as arguments.
 
 A new prompt is displayed using the permissions string of the file to be edited as placeholder. If editing multiple files with different sets of permissions, a generic permissions string (`rw-r--r--`) is used instead.
 
+Bear in mind that, if editing multiple files, the new permissions set will be applied to all of them.
+
 Both symbolic and numeric notation for the new permissions set is allowed.
+
+If you just need to toggle the executable permission bit on a file, you can use the [`te` command](#te-files).
 
 ---
 
