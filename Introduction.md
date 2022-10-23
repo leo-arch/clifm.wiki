@@ -1433,7 +1433,7 @@ Print the current working directory.
 
 Interactively edit file permissions of files passed as arguments (only [traditional Unix permissions](https://en.wikipedia.org/wiki/File-system_permissions#Traditional_Unix_permissions) are supported).
 
-A new prompt is displayed using the actual permissions (in symbolic notation) of the file(s) to be edited as template. If editing multiple files _with different sets of permissions_, a generic permissions string (`rw-r--r--`) is used instead.
+A new prompt is displayed using the actual permissions (in symbolic notation) of the file(s) to be edited as template. If editing multiple files _with different sets of permissions_, only shared permission bits are set in the permissions template.
 
 Bear in mind that, if editing multiple files at once, say `pc sel` or `pc *.c`, the new permissions set will be applied to all of them.
 
