@@ -202,7 +202,7 @@ Though it may be used as a standalone and general purpose file previewer (simila
 
 #### b. Configuration file
 
-Previewing applications (based on either MIME type or file name) are defined in a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`) using the same syntax used by [`Lira` (the built-in resource opener)](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener). By default, <kbd>F7</kbd> opens the configuration file with the default associated application. Otherwise, just edit `preview.clifm` manually, as usual.
+Previewing applications (based on either MIME type or file name) are defined in a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`) using the same syntax used by [`Lira` (the built-in resource opener)](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener). Run `view edit` (<kbd>F7</kbd> is also available) to edit the configuration file.
 
 If running as a standalone files previewer (i.e., outside _clifm_), you can set an alternative configuration file via the `--shotgun-file` command line option. Example:
 
