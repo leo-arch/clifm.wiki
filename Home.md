@@ -6,7 +6,7 @@
 
 ---
 
-<p align="right"><br><i>A project that kind of bridges the gap between terminal file manager and pure cli commands.</i></p><p align="right"><a href="https://www.youtube.com/watch?v=CJmcisw9F90">Brodie Robertson</a></p>
+<p align="right"><br><i>A project that kind of bridges the gap between terminal file managers and pure cli commands.</i></p><p align="right"><a href="https://www.youtube.com/watch?v=CJmcisw9F90">Brodie Robertson</a></p>
 <p align="right"><br><i>[…] I think I had been looking for something like this for a long time, and had never put it in words. I used [other file-managers] occasionally, but frequently just found myself doing most of my file administration from the CLI. I think this hits a nice sort of sweet spot right between the two. It feels less like a separate program and more like just putting your shell into "file-management mode".</i></p>
 <p align="right"><a href="https://www.reddit.com/r/commandline/comments/nnj5vl/clifm_11_is_here_with_new_features_and_a_decent/gzwfm25/?context=3">Tuerda</a></p>
 <!---
