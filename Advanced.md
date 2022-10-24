@@ -8,7 +8,7 @@
 * [File previews](#files-preview)
 * [Git integration](#git-integration)
 * [Icons](#icons-smirk)
-* [Files filters](#files-filters)
+* [File filters](#files-filters)
 * [Virtual directories](#virtual-directories)
 * [Wildcards and REGEX](#wildcards-and-regex)
 * [Multiple instances](#multiple-instances)
@@ -401,7 +401,7 @@ URxvt*font: xft:NAME:size=12
 
 ## Files filters
 
-**Clifm** offers three kinds of files filters:
+**Clifm** offers three kinds of file filters:
 
 ### 1. Dot filter
 Used to permanently exclude/include hidden files from the files list. There are a few ways of setting the hidden files filter:
@@ -418,7 +418,7 @@ c. Via keyboard shortcuts:
 
 Use <kbd>Alt-i</kbd> or <kbd>Alt-.</kbd> to toggle hidden files on/off.
 
-### 2. Files filter via regular expressions
+### 2. Filter files via regular expressions
 Used to filter files according to a given regular expression. Use the exclamation mark (`!`) at the beginning of a pattern to exclude files matching the pattern. Otherwise, only those files matching the pattern will be listed. For example: `^D` will list only files starting with `D`, while `!^D`, on the contrary, will list only those files NOT starting with `D`.
 
 There are three ways of filtering files. Supposing you want to exclude files ending with `.ext`, the three possible procedures would be:
@@ -443,7 +443,7 @@ ft !.*\.ext$
 
 **NOTE**: Only the second procedure provides a permanent files filter.
 
-### 3. The Quick search function
+### 3. The quick search function
 Use the quick search function (supporting both regular expressions, wildcards, and invert matching) to temporarily filter the current list of files. See the [search section](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) for more information.
 
 **NOTE**: There is a fourth files filter that searches for files not by names, but by content. The [rgfind.sh](https://github.com/leo-arch/clifm/blob/master/plugins/rgfind.sh) plugin, bound by default to the `//` action, uses [ripgrep](https://github.com/BurntSushi/ripgrep) and [fzf](https://github.com/junegunn/fzf) to interactively search for files by inspecting their content. For example, to get the list of C files in the current directory calling **strncmp**(3):
@@ -451,6 +451,53 @@ Use the quick search function (supporting both regular expressions, wildcards, a
 ```
 // strncmp
 ```
+
+#### Quickly filtering files with the TAB key
+
+When working with large lists of files, it is often useful to be able to quickly filter files, either by file name or by file type.
+
+1. To filter files by **file name**, just use the appropriate glob expression and then hit <kbd>TAB</kbd>:<sup>1</sup>
+
+```sh
+p *.PDF<TAB>
+```
+
+or as a quick search:
+
+```sh
+/*.PDF<TAB>
+```
+
+2. Filter files by **file type** using the `=` keyword followed by a file type character and then hit <kbd>TAB</kbd>.<sup>1</sup> For example:
+
+```sh
+=d<TAB>
+```
+
+to get a list of all directories in the current directory (specially useful when dealing with a long list of files)
+
+<sup>1</sup> _Multi-selection is available if using the [FZF TAB completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_.
+
+This is the complete list of available file type characters:
+
+| Char | Description |
+| --- | --- |
+| `b` | Block devices |
+| `c` | Character devices |
+| `C` | Files with capabilities |
+| `d` | Directories |
+| `f` | Regular files |
+| `g` | SGID files |
+| `h` | Multi-hardlink files (directories excluded) |
+| `l` | Simbolic links |
+| `o` | Other-writable files |
+| `p` | FIFO/pipes |
+| `s` | Sockets |
+| `t` | File with the sticky bit set |
+| `u` | SUID files |
+| `x` | Executable files |
+
+**Note**: Type `=` and immediately hit <kbd>TAB</kbd> to get the list of available file type characters.
 
 ---
 
