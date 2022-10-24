@@ -357,7 +357,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-P` | `--profile=PROFILE` | Use (or create) _PROFILE_ as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) |
 | `-r` | `--no-refresh-on-emtpy-line` | Do not refresh the current list of files when pressing <kbd>Enter</kbd> on an empty line |
 | `-s` | `--splash` | Enable the default splash screen. A custom splash screen can be set using the [profile file](https://github.com/leo-arch/clifm/wiki/Specifics#profile-file). |
-| `-S` | `--stealth-mode` | [Leave no trace on the host system](https://github.com/leo-arch/clifm/wiki/Advanced/_edit#stealth-mode). Nothing is read from any file nor any file is created: all settings are set to the default value. However, most settings can be controlled via command line options |
+| `-S` | `--stealth-mode` | [Leave no trace on the host system](https://github.com/leo-arch/clifm/wiki/Advanced/_edit#stealth-mode). Nothing is read from any file nor any file is created: all settings are set to default values. However, most settings can be controlled via command line options and environment variables |
 | `-t` | `--disk-usage-analyzer` | Run in [disk usage analyzer mode](https://github.com/leo-arch/clifm/wiki/Specifics#disk-usage-analyzer) |
 | `-u` | `--no-unicode` | Disable Unicode |
 | `-U` | `--unicode` | Enable Unicode to correctly list file names containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
@@ -365,7 +365,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-w` | `--workspace=NUM` | Start in [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) _NUM_ |
 | `-W` | `--no-toggle-workspaces` | Workspace keybindings (by default <kbd>Alt-[1-4]</kbd>) do not toggle current and previous workspaces |
 | `-x` | `--no-ext-cmds` | Disallow the use of external, shell commands |
-| `-y` | `--light-mode` | Enable the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) |
+| `-y` | `--light-mode` | Run in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) to get some extra speed |
 | `-z` | `--sort=METHOD` | Sort files by _[METHOD](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)_. Example: `--sort=inode` |
 | | `--apparent-size` | Use apparent sizes instead of actual device usage to calculate file sizes |
 | | `--bell=STYLE` | Set the terminal bell style, where STYLE is one of: `0` = none, `1` = audible, `2` = visual (requires readline >= 8.1), `3` = flash. Defaults to `2`, and, if not possible, `0` |
@@ -373,7 +373,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--case-sens-path-comp` | Do not ignore case when [completing file names](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) |
 | | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be accessed later by a [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) |
 | | `--color-scheme=NAME` | Use [color scheme](https://github.com/leo-arch/clifm/wiki/Customization#colors) NAME |
-| | `--cwd-in-title` | Print the current directory in terminal window title |
+| | `--cwd-in-title` | Print the current directory in the terminal window title |
 | | `--disk-usage` | Show disk usage (free/total) for the filesystem the current directory belongs to |
 | | `--enable-logs` | Enable program logs. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log-clear-on-off-status) for more information |
 | | `--expand-bookmarks` | Expand [bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) names into the corresponding bookmark paths. TAB completion and auto-suggestions for bookmark names are also available |
@@ -383,14 +383,14 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--fzytab` | Use fzy for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | |
 | | `--full-dir-size` | If running in long view mode, print the size of directories _and their contents_ |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
-| | `--icons-use-file-color` | Icons color follow the corresponding file color |
+| | `--icons-use-file-color` | Icons color follow the corresponding file color (only if compiled with icons-in-terminal or nerd-fonts support) |
 | | `--list-and-quit` | List files and quit. Example: `clifm --list-and-quit /media` |
 | | `--max-dirhist` | Maximum number of visited directories to remember |
 | | `--max-files=NUM` | List only up to _NUM_ files |
 | | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if `\z` is used in the prompt) |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media) |
 | | `--no-dir-jumper` | Disable the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function |
-| | `--no-cd-auto` | By default, **clifm** changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
+| | `--no-cd-auto` | By default, **clifm** changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or file name (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
 | | `--no-classify` | Do not append file type indicators<sup>1</sup> |
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
 | | `--no-color` | Disable colors<sup>1</sup> |
@@ -412,7 +412,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-welcome-message` | Disable the welcome message |
 | | `--only-dirs` | List only directories and symbolic links to directories |
 | | `--open=FILE` | Run as a standalone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open FILE and exit, where FILE could be a regular file or a directory, using either standard notation (`/dir/file`) or the URI file scheme (`file:///dir/file`), or a URL (`www.domain` or `https://domain`) |
-| | `--opener=APPLICATION` | Resource opener to use instead of [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), clifm's built-in opener |
+| | `--opener=APPLICATION` | Resource opener to use instead of [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), **clifm**'s built-in opener |
 | | `--preview=FILE` | Run as a standalone file previewer: display a preview of FILE (via [shotgun](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun)) and exit. It can be used with `--shotgun-file` to set a custom configuration file for shotgun |
 | | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any positive value |
 | | `--rl-vi-mode` | Set readline to `vi` editing mode (defaults to `emacs` editing mode) |
@@ -426,7 +426,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
 | | `--stdtab` | Use the standard mode (readline) for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
-| | `--virtual-dir=PATH` | Use `PATH` as clifm's [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) |
+| | `--virtual-dir=PATH` | Use `PATH` as **clifm**'s [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) |
 | | `--virtual-dir-full-paths` | Print file names in [virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) as full paths instead of just base names |
 | | `--vt100` | Run in [VT100 mode](https://github.com/leo-arch/clifm/wiki/Extra#clifm-running-on-a-dec-vt100-terminal-1978) |
 
