@@ -474,9 +474,17 @@ or as a quick search:
 =d<TAB>
 ```
 
-to get a list of all directories in the current directory (specially useful when dealing with a long list of files)
+to get a list of all directories in the current directory.<sup>2</sup>
+
+or, if you need rather the list of executables files:
+
+```sh
+=x<TAB>
+```
 
 <sup>1</sup> _Multi-selection is available if using the [FZF TAB completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_.
+
+<sup>2</sup> <kbd>Alt-,</kbd> can also be used to toggle `list-directories-only` on/off.
 
 This is the complete list of available file type characters:
 
@@ -489,7 +497,7 @@ This is the complete list of available file type characters:
 | `f` | Regular files |
 | `g` | SGID files |
 | `h` | Multi-hardlink files (directories excluded) |
-| `l` | Simbolic links |
+| `l` | Symbolic links |
 | `o` | Other-writable files |
 | `p` | FIFO/pipes |
 | `s` | Sockets |
