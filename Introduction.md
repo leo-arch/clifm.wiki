@@ -1064,46 +1064,7 @@ to exclude backup or temporary files.
 
 The filter will be lost at program exit. To permanently set a files filter use the `Filter` option (in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)). You can also use the `CLIFM_FILTER` environment variable (see below), though the value of this variable will be lost at system shutdown or reboot.
 
-#### Filter files with the TAB key
-
-Besides excluding files from the current list of files, you can also list files according to a given file name or attribute/type using wildcards and the file types filter respectivelly.
-
-To filter files by file name, just use the appropriate glob expression and then hit <kbd>TAB</kbd> (only for second word or more, that is, always preceded by a command):<sup>1</sup>
-
-```sh
-p *.PDF<TAB>
-```
-
-Use the `=` keyword followed by a file type filter char and then hit <kbd>TAB</kbd>.<sup>1</sup> For example:
-
-```sh
-=d<TAB>
-```
-
-to get a list of all directories in the current directory (specially useful when you have a long list of files)
-
-<sup>1</sup> _Multi-selection is available if using the [FZF TAB completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_.
-
-This is the complete list of available file types chars:
-
-| Char | Description |
-| --- | --- |
-| `b` | Block devices |
-| `c` | Character devices |
-| `C` | Files with capabilities |
-| `d` | Directories |
-| `f` | Regular files |
-| `g` | SGID files |
-| `h` | Multi-hardlink files (directories excluded) |
-| `l` | Simbolic links |
-| `o` | Other-writable files |
-| `p` | FIFO/pipes |
-| `s` | Sockets |
-| `t` | File with the sticky bit set |
-| `u` | SUID files |
-| `x` | Executable files |
-
-**Note**: Type `=` and immediately hit <kbd>TAB</kbd> to get a list of available file types chars.
+For further information consult the [file filters section](https://github.com/leo-arch/clifm/wiki/Advanced#quickly-filtering-files-with-the-tab-key).
 
 ---
 
