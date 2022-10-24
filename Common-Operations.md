@@ -666,8 +666,13 @@ Two important tips before starting:
 | `j xproj` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | The `j` command allows you to fuzzy jump into already visited directories. In this example, jump to `~/media/data/docs/work/mike/xproject`, provided this directory has been already visited (that is, it is in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)). For more accuracy you can try `j mike xproj`. TAB completion and suggestions are available for this command to make the search easier. For example, `j xproj<TAB>` will list all directories in the jump database matching the given query, in this case, `xproj` |
 | `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | [Back](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln) / [Forth](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth-h-hist-clear-eln) | Go back in the directory history list (the previously visited directory). **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go forth in the directory history list |
 | `ws2` / <kbd>Alt-2</kbd> | [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) | Switch to the second workspace. To go back to the first workspace, just enter `ws1` or press <kbd>Alt-1</kbd> |
+| `mp` | | Change to a mountpoint |
+| `bd <TAB>` | | Change to a parent directory |
+| `pin dir` | | Pin the directory named `dir` |
+| `,` | | Change to the pinned directory |
 | `/*.png<TAB>` | [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) | Quickly list all PDF files in the current directory |
 | `=x<TAB>` | [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) | Quickly list all executable files in the current directory |
+| `view` / <kbd>Alt+-</kbd> | [File previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) | Preview files in the current directory (depends on `fzf`). File previews are also available for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion-with-file-previews) |
 
 ### File operations
 | Command | Full description | Brief description |
@@ -709,7 +714,6 @@ Two important tips before starting:
 | `hf on` / <kbd>Alt-.</kbd> | | Show hidden files. Press <kbd>Alt-.</kbd> to hide files again |
 | `st size rev` | [Sort files](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) | Sort the current list of files by size in reverse order. You can use <kbd>Alt-z</kbd> and <kbd>Alt-x</kbd> to quickly switch sorting methods | 
 | `actions` | [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) | List available actions/plugins |
-| `view` / <kbd>Alt+-</kbd> | [File previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) | Preview files in the current directory (depends on `fzf`). File previews are also available for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion-with-file-previews) |
 | `icons on` | [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) | Enable icons<sup>3</sup> |
 | `q` | [Quit](https://github.com/leo-arch/clifm/wiki/Introduction#q-quit-exit-q) | I'm tired, quit |
 
