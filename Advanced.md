@@ -435,7 +435,7 @@ b. Via the **Filter** option in the configuration file (do not quote the express
 Filter=!.*\.ext$
 ```
 
-c. Via the `ft` command (do not quote the expression):
+c. Via the [`ft` command](https://github.com/leo-arch/clifm/wiki/Introduction#ft-filter-unset-regex) (do not quote the expression):
 
 ```sh
 ft !.*\.ext$
