@@ -444,7 +444,7 @@ ft !.*\.ext$
 **NOTE**: Only the second procedure provides a permanent files filter.
 
 ### 3. The Quick search function
-Use the quick search function (supporting both regular expressions, wildcards, and invert matching) to temporarily filter the current list of files. See the [Search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) section for more information.
+Use the quick search function (supporting both regular expressions, wildcards, and invert matching) to temporarily filter the current list of files. See the [search section](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) for more information.
 
 **NOTE**: There is a fourth files filter that searches for files not by names, but by content. The [rgfind.sh](https://github.com/leo-arch/clifm/blob/master/plugins/rgfind.sh) plugin, bound by default to the `//` action, uses [ripgrep](https://github.com/BurntSushi/ripgrep) and [fzf](https://github.com/junegunn/fzf) to interactively search for files by inspecting their content. For example, to get the list of C files in the current directory calling **strncmp**(3):
 
