@@ -126,7 +126,7 @@ The following installation methods are available:
 **Note**: Only available since version `1.7`.
 --->
 
-**1**. Binary packages for some of the major Linux distributions are also available via the [OpenSUSE Build System](https://software.opensuse.org//download.html?project=home%3Aarchcrack&package=clifm). 
+**1**. Binary packages for some of the major Linux distributions are available via the [OpenSUSE Build System](https://software.opensuse.org//download.html?project=home%3Aarchcrack&package=clifm). 
 
 This is the list of supported distributions:
 
@@ -175,7 +175,7 @@ Install the following dependencies using the package manager provided by your OS
 
 #### :small_blue_diamond: a. Arch Linux
 
-You'll find the corresponding packages on the AUR: the [stable](https://aur.archlinux.org/packages/clifm) and the [development](https://aur.archlinux.org/packages/clifm-git) version. 
+You'll find the corresponding packages in the AUR: the [stable](https://aur.archlinux.org/packages/clifm) and the [development](https://aur.archlinux.org/packages/clifm-git) version. 
 
 Of course, you can also build and install the package using the [PKGBUILD file](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=clifm):
 
@@ -191,7 +191,7 @@ makepkg -si
 
 First, make sure [dependencies](#1-satisfy-dependencies) are met.
 
-Now clone the repository, cd to `clifm` directory, and run **make**(1):
+Now clone the repository, cd to the `clifm` directory, and run **make**(1):
 
 ```sh
 git clone https://github.com/leo-arch/clifm.git
@@ -301,10 +301,10 @@ The following commands/keybindings are also available:
 | Command / Keybinding | Action |
 | --- | --- |
 | `?` / `help` | Print some basic usage examples |
-| `help TOPIC` | Get help for a given topic. Type `help` and then hit <kbd>TAB</kbd> to get a list of available help topics |
+| `help TOPIC` | Get help for a given topic. Type `help <TAB>` to get a list of available help topics |
 | CMD `-h` / `--help` | Access the help section for the command `CMD` |
 | <kbd>F1</kbd> | Access the manpage (the full description/help is here) |
-| <kbd>F2</kbd> | Jump to the **COMMANDS** section of the manpage |
+| <kbd>F2</kbd> | Jump to the **COMMANDS** section in the manpage |
 | <kbd>F3</kbd> | Jump to the **KEYBOARD SHORTCUTS** section |
 
 A convenient way of getting full information about **clifm** commands is via the `ih` action, bound by default to the interactive help plugin ([ihelp.sh](https://github.com/leo-arch/clifm/blob/master/plugins/ihelp.sh)).
@@ -327,11 +327,7 @@ Though this is the default interface, it could be heavily customized. Consult th
 
 ### Positional parameters
 
-If the first non-option parameter is a directory, **clifm** will start in this directory. Otherwise, if not a directory, it will open the file via the default associated application and exit (working thus as a stand-alone resource opener).
-
-For example, by running `clifm /etc/hosts`, the _hosts_ file will be opened and **clifm** will immediately exit.
-
-On the other side, the command `clifm /etc` instructs **clifm** to start in the directory `/etc`.
+If the first non-option parameter is a directory, **clifm** will start in this directory. For example, the command `clifm /etc` instructs **clifm** to start in the directory `/etc`.
 
 If not specified, the first workspace will be used. To start in a different workspace, use the `-w` option. For instance: `clifm -w4 /etc`.
 
