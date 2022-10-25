@@ -454,7 +454,7 @@ Use the quick search function (supporting both regular expressions, wildcards, a
 
 #### Quickly filtering files with the TAB key
 
-When working with large lists of files, it is often useful to be able to quickly filter files, either by file name or by file type.
+When working with large lists of files, it is often useful to be able to quickly filter files, either by file name, MIME type, or file type.
 
 1. To filter files by **file name**, just use the appropriate glob expression and then hit <kbd>TAB</kbd>:<sup>1</sup>
 
@@ -468,7 +468,15 @@ or as a quick search:
 /*.PDF<TAB>
 ```
 
-2. Filter files by **file type** using the `=` keyword followed by a file type character and then hit <kbd>TAB</kbd>.<sup>1</sup> For example:
+2. Filter files by **MIME type** using the `@` keyword followed by a query string and then press <kbd>TAB</kbd>. For example:
+
+```sh
+@image<TAB>
+```
+
+will print all files in the current directory whose MIME type contains the given query, in this case, `image`.
+
+3. Filter files by **file type** using the `=` keyword followed by a file type character and then hit <kbd>TAB</kbd>.<sup>1</sup> For example:
 
 ```sh
 =d<TAB>
