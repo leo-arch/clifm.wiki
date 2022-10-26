@@ -456,7 +456,7 @@ Use the quick search function (supporting both regular expressions, wildcards, a
 
 When working with large lists of files, it is often useful to be able to quickly filter files, either by file name, MIME type, or file type.
 
-1. To filter files by **file name**, just use the appropriate glob expression and then hit <kbd>TAB</kbd>:<sup>1</sup>
+**1.** To filter files by **file name**, just use the appropriate glob expression and then hit <kbd>TAB</kbd>:<sup>1</sup>
 
 ```sh
 p *.PDF<TAB>
@@ -468,15 +468,22 @@ or as a quick search:
 /*.PDF<TAB>
 ```
 
-2. Filter files by **MIME type** using the `@` keyword followed by a query string and then <kbd>TAB</kbd>. For example:
+**2.** Filter files by **MIME type** using the `@` keyword. For example:
+
+```sh
+@<TAB>
+```
+to list all MIME types found in the current directory.
+
+You can also use a query string (which could be any of the MIME types found before or a custom string). For instance:
 
 ```sh
 @image<TAB>
 ```
 
-will print all files in the current directory whose MIME type contains the given query, in this case, `image`.
+will print all files in the current directory whose MIME type includes the given query string, in this case, `image`.
 
-3. Filter files by **file type** using the `=` keyword followed by a file type character and then <kbd>TAB</kbd>.<sup>1</sup> For example:
+**3.** Filter files by **file type** using the `=` keyword followed by a file type character.<sup>1</sup> For example:
 
 ```sh
 =d<TAB>
@@ -484,15 +491,11 @@ will print all files in the current directory whose MIME type contains the given
 
 to get a list of all directories in the current directory.<sup>2</sup>
 
-or, if you need rather the list of executables files:
+or, if you need rather the list of executable files:
 
 ```sh
 =x<TAB>
 ```
-
-<sup>1</sup> _Multi-selection is available if using the [FZF TAB completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_.
-
-<sup>2</sup> <kbd>Alt-,</kbd> can also be used to toggle `list-directories-only` on/off.
 
 This is the complete list of available file type characters:
 
@@ -514,6 +517,9 @@ This is the complete list of available file type characters:
 | `x` | Executable files |
 
 **Note**: Type `=` and immediately hit <kbd>TAB</kbd> to get the list of available file type characters.
+
+<sup>1</sup> _Multi-selection is available if using the [FZF TAB completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_. \
+<sup>2</sup> <kbd>Alt-,</kbd> can also be used to toggle `list-directories-only` on/off.
 
 ---
 
