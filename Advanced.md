@@ -426,8 +426,16 @@ There are three ways of filtering files. Supposing you want to exclude files end
 a. Via the **CLIFM_FILTER** environment variable:
 
 ```sh
-export CLIFM_FILTER="!.*\.ext$"
+export CLIFM_FILTER='!.*\.ext$'
 ```
+
+or
+
+```sh
+CLIFM_FILTER='!.*\.ext$' clifm
+```
+
+**NOTE**: If using double quotes, escape the exclamation mark to prevent the shell from expanding the expression: `CLIFM_FILTER="\!.*\.ext$"`
 
 b. Via the **Filter** option in the configuration file (do not quote the expression):
 
