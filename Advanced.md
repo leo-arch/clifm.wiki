@@ -468,7 +468,7 @@ or as a quick search:
 /*.PDF<TAB>
 ```
 
-2. Filter files by **MIME type** using the `@` keyword followed by a query string and then press <kbd>TAB</kbd>. For example:
+2. Filter files by **MIME type** using the `@` keyword followed by a query string and then <kbd>TAB</kbd>. For example:
 
 ```sh
 @image<TAB>
@@ -476,7 +476,7 @@ or as a quick search:
 
 will print all files in the current directory whose MIME type contains the given query, in this case, `image`.
 
-3. Filter files by **file type** using the `=` keyword followed by a file type character and then hit <kbd>TAB</kbd>.<sup>1</sup> For example:
+3. Filter files by **file type** using the `=` keyword followed by a file type character and then <kbd>TAB</kbd>.<sup>1</sup> For example:
 
 ```sh
 =d<TAB>
