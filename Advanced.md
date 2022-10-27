@@ -405,19 +405,11 @@ URxvt*font: xft:NAME:size=12
 
 ### 1. Dot filter
 
-Used to permanently exclude/include hidden files from the files list. There are a few ways of setting the hidden files filter:
-
-a. Via command line parameters:
+Used to permanently exclude/include hidden files from the files list.
 
 Use `-A`, `--show-hidden` to enable hidden files, and `-a`, `--no-hidden` to disable them.
 
-b. Via commands:
-
-Use `hf on` or `hf off` to enable or disable hidden files respectively.
-
-c. Via keyboard shortcuts:
-
-Use <kbd>Alt-i</kbd> or <kbd>Alt-.</kbd> to toggle hidden files on/off.
+Use `hf on` or `hf off` to enable or disable hidden files respectively. <kbd>Alt-.</kbd> also toggles hidden files on/off.
 
 ### 2. Directories filter
 
@@ -427,7 +419,7 @@ Use the <kbd>Alt-,</kbd> keybinding to toggle `list-directories-only` on/off. Th
 
 Used to filter files by name (via a regular expression) or by file type (via a file type character). Use the exclamation mark (`!`) at the beginning of a query to invert the meaning of the query.
 
-There are three ways of filtering files. Supposing you want to exclude files ending with `.ext`, the three possible procedures would be:
+Supposing you want to exclude files ending with `.ext`, the three possible procedures would be:
 
 a. Via the **CLIFM_FILTER** environment variable:
 
@@ -465,7 +457,12 @@ or, to exclude socket files:
 ft !=s
 ```
 
-For more examples consult the [`ft` command](). \
+Once you are done, just unset the filter:
+
+```sh
+ft unset
+```
+
 See below for the list of available file type characters.
 
 ### 4. The quick search function
