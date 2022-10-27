@@ -486,7 +486,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `fc` | `filescounter` | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt-g</kbd> | [Here](#fc-filescounter-on-off-status) |
 | `ff` |  `dirs-first` | _[on, off, status]_ | Toggle list directories first on/off | `ff on` - <kbd>Alt-g</kbd> | [Here](#ff-dirs-first-on-off-status) |
 | `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman | `fs` | [Here](#fs) |
-| `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter-unset-regex) |
+| `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter-unset-regexfile-type-char) |
 | `fz` | | _[on, off]_ | Toggle full directory size on/off (only for long view mode) | `fz on` | [Here](#fz-on-off) |
 | `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hf off` - <kbd>Alt-.</kbd> | [Here](#hf-hidden-on-off-status) |
 | | `history` | _[edit] [clear] [-n] [on, off, status]_ | List, edit or clear the commands history list | `history -10` (list last 10 entries) | [Here](#history-edit-clear--n-on-off-status) |
@@ -591,7 +591,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [fc, filescounter](#fc-filescounter-on-off-status)
 * [ff, dirs-first](#ff-dirs-first-on-off-status)
 * [fs](#fs)
-* [ft, filter](#ft-filter-unset-regex)
+* [ft, filter](#ft-filter-unset-regexfile-type-char)
 * [fz](#fz-on-off)
 * [hf, hidden](#hf-hidden-on-off-status)
 * [history](#history-edit-clear--n-on-off-status)
