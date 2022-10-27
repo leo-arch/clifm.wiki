@@ -1397,13 +1397,31 @@ Print the current working directory.
 
 #### **pc** _ELN/FILE ..._
 
-Interactively edit file permissions of files passed as arguments (only [traditional Unix permissions](https://en.wikipedia.org/wiki/File-system_permissions#Traditional_Unix_permissions) are supported).
+Standing for `permissions changer`, `pc` allows you to interactively edit file permissions of files passed as arguments (only [traditional Unix permissions](https://en.wikipedia.org/wiki/File-system_permissions#Traditional_Unix_permissions) are supported).
 
 A new prompt is displayed using the actual permissions (in symbolic notation) of the file(s) to be edited as template. If editing multiple files _with different sets of permissions_, only shared permission bits are set in the permissions template.
 
-Bear in mind that, if editing multiple files at once, say `pc sel` or `pc *.c`, the new permissions set will be applied to all of them.
+Bear in mind that, if editing multiple files at once, say `pc sel` or `pc *.c`, the new permission set will be applied to all of them.
 
-Both symbolic and numeric notation for the new permissions set are allowed.
+Both symbolic and octal notation for the new permission set are allowed. Example:
+
+```sh
+pc 12
+Edit file permissions ('Ctrl-d' to quit)
+> rw-------
+```
+
+In this example, as seen in the permissions template, the file whose ELN is 12 has read/write permissions for the file owner, while none for group and others. To change these permissions we just edit the template. For instance, if we want to make the file executable by the owner of the file and the group:
+
+```sh
+> rwx--x---
+``` 
+
+or, using octal notation:
+
+```sh
+> 710
+```
 
 Recursivelly setting file permissions is not supported. Use **chmod**(1) with the `-R` flag instead.
 
