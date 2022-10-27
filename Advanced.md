@@ -401,9 +401,10 @@ URxvt*font: xft:NAME:size=12
 
 ## Files filters
 
-**Clifm** offers three kinds of file filters:
+**Clifm** provides multiple ways to filter files in the current directory.
 
 ### 1. Dot filter
+
 Used to permanently exclude/include hidden files from the files list. There are a few ways of setting the hidden files filter:
 
 a. Via command line parameters:
@@ -418,8 +419,13 @@ c. Via keyboard shortcuts:
 
 Use <kbd>Alt-i</kbd> or <kbd>Alt-.</kbd> to toggle hidden files on/off.
 
-### 2. Filter files via regular expressions
-Used to filter files according to a given regular expression. Use the exclamation mark (`!`) at the beginning of a pattern to exclude files matching the pattern. Otherwise, only those files matching the pattern will be listed. For example: `^D` will list only files starting with `D`, while `!^D`, on the contrary, will list only those files NOT starting with `D`.
+### 2. Directories filter
+
+Use the <kbd>Alt-,</kbd> keybinding to toggle `list-directories-only` on/off. The `--only-dirs` command line flag can be used as well. 
+
+### 3. Files filter (either by name or file type)
+
+Used to filter files by name (via a regular expression) or by file type (via a file type character). Use the exclamation mark (`!`) at the beginning of a query to invert the meaning of the query.
 
 There are three ways of filtering files. Supposing you want to exclude files ending with `.ext`, the three possible procedures would be:
 
@@ -427,17 +433,13 @@ a. Via the **CLIFM_FILTER** environment variable:
 
 ```sh
 export CLIFM_FILTER='!.*\.ext$'
-```
-
-or
-
-```sh
+# or
 CLIFM_FILTER='!.*\.ext$' clifm
 ```
 
-**NOTE**: If using double quotes, escape the exclamation mark to prevent the shell from expanding the expression: `CLIFM_FILTER="\!.*\.ext$"`
+**Note**: If using double quotes, escape the exclamation mark to prevent the shell from expanding the expression: `CLIFM_FILTER="\!.*\.ext$"`
 
-b. Via the **Filter** option in the configuration file (do not quote the expression):
+b. Via the **Filter** option in the configuration file:
 
 ```sh
 Filter=!.*\.ext$
@@ -449,12 +451,28 @@ c. Via the [`ft` command](https://github.com/leo-arch/clifm/wiki/Introduction#ft
 ft !.*\.ext$
 ```
 
-**NOTE**: Only the second procedure provides a permanent files filter.
+**Note**: Only the second procedure provides a permanent files filter.
 
-### 3. The quick search function
+To filter by file type, instead of file name, use the `=` keyword. For example, to list only symbolic links in the current directory
+
+```sh
+ft =l
+```
+
+or, to exclude socket files:
+
+```sh
+ft !=s
+```
+
+For more examples consult the [`ft` command](). \
+See below for the list of available file type characters.
+
+### 4. The quick search function
+
 Use the quick search function (supporting both regular expressions, wildcards, and invert matching) to temporarily filter the current list of files. See the [search section](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) for more information.
 
-**NOTE**: There is a fourth files filter that searches for files not by names, but by content. The [rgfind.sh](https://github.com/leo-arch/clifm/blob/master/plugins/rgfind.sh) plugin, bound by default to the `//` action, uses [ripgrep](https://github.com/BurntSushi/ripgrep) and [fzf](https://github.com/junegunn/fzf) to interactively search for files by inspecting their content. For example, to get the list of C files in the current directory calling **strncmp**(3):
+**Note**: There is a fourth files filter that searches for files not by names, but by content. The [rgfind.sh](https://github.com/leo-arch/clifm/blob/master/plugins/rgfind.sh) plugin, bound by default to the `//` action, uses [ripgrep](https://github.com/BurntSushi/ripgrep) and [fzf](https://github.com/junegunn/fzf) to interactively search for files by inspecting their content. For example, to get the list of C files in the current directory calling **strncmp**(3):
 
 ```
 // strncmp
@@ -499,35 +517,38 @@ will print all files in the current directory whose MIME type includes the given
 
 to get a list of all directories in the current directory.<sup>2</sup>
 
-or, if you need rather the list of executable files:
+Or, if you need rather the list of executable files:
 
 ```sh
 =x<TAB>
 ```
 
-This is the complete list of available file type characters:
+<sup>1</sup> _Multi-selection is available if using the [FZF TAB completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_. \
+<sup>2</sup> <kbd>Alt-,</kbd> can also be used to toggle `list-directories-only` on/off.
+
+Available file type characters:
 
 | Char | Description |
 | --- | --- |
 | `b` | Block devices |
 | `c` | Character devices |
-| `C` | Files with capabilities |
+| `C` | Files with capabilities<sup>1</sup> <sup>2</sup> |
 | `d` | Directories |
 | `f` | Regular files |
-| `g` | SGID files |
+| `g` | SGID files<sup>2</sup> |
 | `h` | Multi-hardlink files (directories excluded) |
 | `l` | Symbolic links |
-| `o` | Other-writable files |
+| `o` | Other-writable files<sup>2</sup> |
 | `p` | FIFO/pipes |
 | `s` | Sockets |
-| `t` | File with the sticky bit set |
-| `u` | SUID files |
-| `x` | Executable files |
+| `t` | File with the sticky bit set<sup>2</sup> |
+| `u` | SUID files<sup>2</sup> |
+| `x` | Executable files<sup>2</sup> |
+
+<sup>1</sup> Only for TAB completion \
+<sup>2</sup> Not available in light mode
 
 **Note**: Type `=` and immediately hit <kbd>TAB</kbd> to get the list of available file type characters.
-
-<sup>1</sup> _Multi-selection is available if using the [FZF TAB completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_. \
-<sup>2</sup> <kbd>Alt-,</kbd> can also be used to toggle `list-directories-only` on/off.
 
 ---
 
