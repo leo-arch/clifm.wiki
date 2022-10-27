@@ -486,7 +486,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `fc` | `filescounter` | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt-g</kbd> | [Here](#fc-filescounter-on-off-status) |
 | `ff` |  `dirs-first` | _[on, off, status]_ | Toggle list directories first on/off | `ff on` - <kbd>Alt-g</kbd> | [Here](#ff-dirs-first-on-off-status) |
 | `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman | `fs` | [Here](#fs) |
-| `ft` | `filter` | _[unset] [REGEX]_ | Unset or set files filter to _REGEX_ | `ft .*\.` (list only hidden files) or `ft !.*\.` (list only NON hidden files) | [Here](#ft-filter-unset-regex) |
+| `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter-unset-regex) |
 | `fz` | | _[on, off]_ | Toggle full directory size on/off (only for long view mode) | `fz on` | [Here](#fz-on-off) |
 | `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hf off` - <kbd>Alt-.</kbd> | [Here](#hf-hidden-on-off-status) |
 | | `history` | _[edit] [clear] [-n] [on, off, status]_ | List, edit or clear the commands history list | `history -10` (list last 10 entries) | [Here](#history-edit-clear--n-on-off-status) |
@@ -1048,23 +1048,32 @@ Print an extract from 'What is Free Software?', written by Richard Stallman.
 
 ---
 
-#### **ft, filter** _[unset] [REGEX]_
+#### **ft, filter** _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_
 
-With no argument, print the current filter. To remove the current filter use the `unset` option. To set a new filter enter `ft REGEX`, for example: 
+Filter the current list of files either by file name (using a regular expression) or file type (via specific file type characters).
 
-```sh
-ft !^\.
-```
-to prevent hidden files from being listed, or
+With no argument, print the current filter. To remove the current filter use the `unset` option. To set a new filter enter `ft` followed by a query. For example:
 
-```sh
-ft .*~$
-```
-to exclude backup or temporary files.
+| Command | Description |
+| --- | --- |
+| `ft !^\.` | Exclude hidden files |
+| `ft !.*~$` | Exclude backup files (ending with a tilde) |
+| `ft .*\.pdf$` | List only .pdf files |
+| `ft ^D.*` | List only files starting with `D` |
 
-The filter will be lost at program exit. To permanently set a files filter use the `Filter` option (in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)). You can also use the `CLIFM_FILTER` environment variable (see below), though the value of this variable will be lost at system shutdown or reboot.
+To filter by file type instead of file name use the `=` keyword followed by a file type character. Examples:
 
-For further information consult the [file filters section](https://github.com/leo-arch/clifm/wiki/Advanced#quickly-filtering-files-with-the-tab-key).
+| Command | Description |
+| --- | --- |
+| `ft !=d` | Exclude directories |
+| `ft =l` | List only symlinks |
+| `ft !=s` | Exclude socket files |
+
+The complete list of file type characters can be found in the [file filters section](https://github.com/leo-arch/clifm/wiki/Advanced#quickly-filtering-files-with-the-tab-key). 
+
+The filter will be lost at program exit. To permanently set a files filter use the `Filter` option (in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)). You can also use the `CLIFM_FILTER` environment variable (see below).
+
+For more information about filtering files consult the [file filters section](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters).
 
 ---
 
