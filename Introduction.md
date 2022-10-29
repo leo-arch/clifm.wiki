@@ -1444,6 +1444,8 @@ Toggle `Mas`, the built-in pager, on/off. Useful to list directories with hundre
 
 Once in the pager, press <kbd>Down</kbd>, <kbd>Space</kbd> or <kbd>Enter</kbd> to move downwards one line, or <kbd>PageDown</kbd> to move downwards an entire page. To go upwards, use the shortcuts provided by your terminal emulator, for example, <kbd>Alt-PageUp</kbd> or <kbd>Alt-Up</kbd>. Press <kbd>c</kbd>, <kbd>p</kbd>, or <kbd>q</kbd> keys to stop the pager, and <kbd>h</kbd> or <kbd>?</kbd> for help.
 
+The pager can also be automatically enabled depending on the amount of files in the current directory. See the `AutoPager` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
+
 **Note**: An alternative pager is also available via the [pager.sh](https://github.com/leo-arch/clifm/blob/master/plugins/pager.sh) plugin, bound by default to the `gg` action. Just enter `gg`.
 
 ---
