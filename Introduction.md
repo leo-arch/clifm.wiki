@@ -342,8 +342,8 @@ If not specified, the first workspace will be used. To start in a different work
 | `-E` | `--eln-use-workspace-color` | ELN's use the current workspace color |
 | `-f` | `--no-dirs-first` | Do not list directories first |
 | `-F` | `--dirs-first` | List directories first (default) |
-| `-g` | `--pager` | Enable [Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status), the files list pager |
-| `-G` | `--no-pager` | Disable the [pager](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status) (default) |
+| `-g` | `--pager` | Enable [Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status-num), the files list pager |
+| `-G` | `--no-pager` | Disable the [pager](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status-num) (default) |
 | `-h` | `--help` | Print a help summary and exit. For the complete help consult the manpage |
 | `-i` | `--no-case-sensitive` | No case-sensitive files listing (default) |
 | `-I` | `--case-sensitive` | Case-sensitive files listing |
@@ -510,7 +510,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
 | `pc` | | _FILE..._ | Interactively edit file permissions | `pc file.txt` | [Here](#pc-elnfile-) | 
 | `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-prof-profile-ls-list-set-add-del-profile) |
-| `pg` | `pager` | _[on, off, status]_ | Toggle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager, on/off | `pg on` | [Here](#pg-pager-on-off-status) |
+| `pg` | `pager` | _[on, off, status, NUM]_ | Handle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager | `pg on` | [Here](#pg-pager-on-off-status-num) |
 | | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin-filedir) |
 | | `prompt` | _[NAME, list, edit, reload]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt-name-list-edit-reload) |
 | `q`, `Q`, | `quit`, `exit` | | Gracefully quit **clifm**. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
@@ -615,7 +615,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [path, cwd](#path-cwd)
 * [pc](#pc-elnfile-)
 * [pf, prof, profile](#pf-prof-profile-ls-list-set-add-del-profile) 
-* [pg, pager](#pg-pager-on-off-status)
+* [pg, pager](#pg-pager-on-off-status-num)
 * [pin](#pin-filedir)
 * [prompt](#prompt-name-list-edit-reload)
 * [q, quit, exit, Q](#q-quit-exit-q)
@@ -1438,13 +1438,13 @@ Bear in mind that, when switching profiles, command line arguments will be ignor
 
 ---
 
-#### **pg, pager** _[on, off, status]_
+#### **pg, pager** _[on, off, status, NUM]_
 
-Toggle `Mas`, the built-in pager, on/off. Useful to list directories with hundreds or thousands of files, the pager will start working, if set to on, whenever the screen is not enough to list all files.
+Toggle `Mas`, the built-in pager, on/off. Useful to list directories with hundreds or thousands of files, the pager will start working, if set to `on`, whenever one screen page is not enough to list all files.
+
+Set it to any positive integer greater than 1 to run the pager only when the amount of files in the current directory is greater than or equal to this value, say 1000. 1 amounts to `on` and 0 to `off`.
 
 Once in the pager, press <kbd>Down</kbd>, <kbd>Space</kbd> or <kbd>Enter</kbd> to move downwards one line, or <kbd>PageDown</kbd> to move downwards an entire page. To go upwards, use the shortcuts provided by your terminal emulator, for example, <kbd>Alt-PageUp</kbd> or <kbd>Alt-Up</kbd>. Press <kbd>c</kbd>, <kbd>p</kbd>, or <kbd>q</kbd> keys to stop the pager, and <kbd>h</kbd> or <kbd>?</kbd> for help.
-
-The pager can also be automatically enabled depending on the amount of files in the current directory. See the `AutoPager` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
 
 **Note**: An alternative pager is also available via the [pager.sh](https://github.com/leo-arch/clifm/blob/master/plugins/pager.sh) plugin, bound by default to the `gg` action. Just enter `gg`.
 
