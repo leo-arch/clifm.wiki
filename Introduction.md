@@ -384,6 +384,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--full-dir-size` | If running in long view mode, print the size of directories _and their contents_ |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
 | | `--icons-use-file-color` | Icons color follow the corresponding file color (only if compiled with icons-in-terminal or nerd-fonts support) |
+| | `--int-vars` | Enable the use of internal variables |
 | | `--list-and-quit` | List files and quit. Example: `clifm --list-and-quit /media` |
 | | `--max-dirhist` | Maximum number of visited directories to remember |
 | | `--max-files=NUM` | List only up to _NUM_ files |
