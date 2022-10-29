@@ -117,6 +117,7 @@ The following is the list of options provided by the configuration file:
 | `Autocd` | _true_ | If set to _true_, a command name that is the name of a directory is executed as if it were the argument to the [`cd` command](https://github.com/leo-arch/clifm/wiki/Introduction#cd-elndir): `DIR` works just like `cd DIR` |
 | `AutoLs` | _true_ | Should files be listed automatically when changing the current directory? |
 | `AutoOpen` | _true_ | If set to _true_, a command name that is the name of a file is executed as if it were the argument to the [`open` command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application): `FILE` works just like `open FILE` |
+| `AutoPager` | _unset_ | If set to any positive value, automatically run the pager whenever the amount of files in the current directory is greater than or equal to this value. Set to `0` to always run the pager or to `-1` (or no value at all) to disable this feature |
 | `AutoSuggestions` | _false_ | If set to _true_, enable the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions). See also the `SuggestFiletypeColor` and `SuggestionStrategy` options |
 | `ExpandBookmarks` | _false_ | If set to _true_, expand bookmark names into the corresponding bookmark path: if the bookmark is `name=/path`, `name` will be interpreted as `/path`. TAB completion is also available for bookmark names |
 | `CaseSensitiveList` | _false_ | Enable case sensitive listing for files in the current directory |
