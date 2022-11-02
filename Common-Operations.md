@@ -546,7 +546,7 @@ Exception made of the first field, which is always displayed, the remaining four
 For example, to display all of these fields (symbolic permissions, modification time, and size in bytes):
 
 ```sh
-PropFields="dpimS"
+PropFields="fdpimS"
 ```
 
 or, if you prefer to list only file permissions (numeric) and file size (human readable):
