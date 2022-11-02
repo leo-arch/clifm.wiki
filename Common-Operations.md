@@ -525,31 +525,31 @@ Search patterns (stored in the general history file) can be accessed via the TAB
 
 By default, **clifm** only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
 
-Six fields are displayed by default (in this order) for each listed file:
+Five fields are displayed by default (in this order) for each listed file:
 1. File name
-2. Files counter
-3. File permissions
-4. User/group IDs (numeric values)
-5. Time stamp ([ISO 8601 date format](https://www.iso.org/iso-8601-date-and-time-format.html) plus time: `YYYY-MM-DD HH:MM`)
-6. File size
+2. File permissions
+3. User/group IDs (numeric values)
+4. Time stamp ([ISO 8601 date format](https://www.iso.org/iso-8601-date-and-time-format.html) plus time: `YYYY-MM-DD HH:MM:SS`)
+5. File size
 
-Exception made of the first field, which is always displayed, and the second field, which depends on the value of the [files-counter option](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status), the remaining four fields could be toggled on/off using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of four or less characters specifying which fields are to be displayed. These characters are:
+Exception made of the first field, which is always displayed, the remaining four fields (plus the optional files counter field) can be toggled on/off using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of five or less characters specifying which fields are to be displayed. These characters are:
 
 | Character | Description |
 | --- | --- |
+| `f` | Files counter (for directories) |
 | `d` | File inode number |
 | `p`\|`n` | File permissions: either symbolic (`p`) or numeric/octal (`n`) notation |
 | `i` | User/group IDs (numeric) |
-| `a`\|`m`\|`c` | Time stamp: either last (a)ccess, (m)odification, or status (c)hange time |
-| `s` | File size<sup>1</sup> |
+| `a`\|`m`\|`c` | Time stamp: either last (`a`)ccess, (`m`)odification, or status (`c`)hange time |
+| `s`\|`S` | File size (either in human readable form (`s`) or in bytes (`S`))<sup>1</sup> |
 
-For example, to display all of these fields (symbolic permissions and modification time):
+For example, to display all of these fields (symbolic permissions, modification time, and size in bytes):
 
 ```sh
-PropFields="dpims"
+PropFields="dpimS"
 ```
 
-or, if you prefer to list only file permissions (numeric) and file size:
+or, if you prefer to list only file permissions (numeric) and file size (human readable):
 
 ```sh
 PropFields="ns"
