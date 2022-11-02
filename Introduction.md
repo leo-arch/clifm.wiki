@@ -529,7 +529,8 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all-files) |
 | `uc` | `unicode` | _[on, off, status]_ | Toggle Unicode on/off | `uc off` | [Here](#uc-unicode-on-off-status) |
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
-| `v`, `vv` | `paste` | _sel [DESTINY]_ | Copy or paste (selected) files into _DESTINY_ (current directory if _DESTINY_ is omitted) | `v sel` - <kbd>Ctrl-Atl-v</kbd> | [Here](#v-vv-paste-sel-destiny) |
+| `v`, | `paste` | _sel [DIR]_ | Copy or paste (selected) files into _DIR_ (current directory if _DIR_ is omitted) | `v sel` - <kbd>Ctrl-Atl-v</kbd> | [Here](#v-paste-sel-destiny) |
+| `vv` | | _FILE... DIR_ | Copy _FILE(s)_ into _DIR_ and bulk rename them at once | `vv sel mydir` | [Here](#vv-files-dir) |
 | `ver` | `version` | | Show **clifm** version details | `ver` | [Here](#ver-version) |
 | | `view` | _[edit [APP]]_ | Preview files in the current directory in full screen | `view` | [Here](#view-edit-app) |
 | `ws` | | _[NUM/NAME, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt-n</kbd>, where `n` is the workspace number | [Here](#ws-numname---) |
@@ -634,7 +635,8 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [u, undel, untrash](#u-undel-untrash--a-all-files)
 * [uc, unicode](#uc-unicode-on-off-status)
 * [unpin](#unpin)
-* [v, vv, paste](#v-vv-paste-sel-destiny)
+* [v, paste](#v-paste-sel-destiny)
+* [vv](#vv-files-dir)
 * [ver](#ver-version)
 * [view](#view-edit-app)
 * [ws](ws-numname---)
@@ -938,7 +940,7 @@ To use these commands without any of these arguments, or with any other argument
 **Clifm** supports `advcp`, `wcp`, and `rsync` to copy files (they include a progress bar). To use them instead of `cp` set the corresponding option (`cpCmd`) in the configuration file. If `advcp` is selected, the command used is `advcp -giRp` (or `advcp -gRp` for non-interactive mode). If `rsync` is selected instead, the command used is `rsync -avP`. `wcp` takes no argument.\
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi` (`advmv -g` for non-interactive mode).
 
-<sup>1</sup> See also the [paste command](https://github.com/leo-arch/clifm/wiki/Introduction#v-vv-paste-sel-destiny). \
+<sup>1</sup> See also the [paste command](https://github.com/leo-arch/clifm/wiki/Introduction#v-paste-sel-destiny). \
 <sup>2</sup> If the `TrashAsRm` option is set to `true` in the configuration file (or the `--trash-as-rm` option was specified in the command line), `r` amounts to `t` to prevent accidental deletions. See the [trash command](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash-elnfile--n-ls-list-clear-del-rm).
 
 ---
@@ -1601,26 +1603,24 @@ This command takes no argument. It just frees the current pin and, if it exists,
 
 ---
 
-#### **v, vv, paste** _sel [DESTINY]_
+#### **v, paste** _sel [DIR]_
 
-The `paste sel` or `v sel` command copies the currently selected files, if any, into the current working directory.
+The `paste sel` or `v sel` command copies the currently selected files, if any, into the directory specified by _DIR_ (current directory if _DIR_ is omitted). The copy command (`c`) could be used in the same way: `c sel` indeed copies selected files into the current directory.
 
-To copy these files into another directory, tell `paste` where to copy these files. Ex:
+---
+
+#### **vv** _FILE_... _DIR_
+
+Copy _FILE(s)_ into _DIR_ and bulk rename then at once. Examples:
+
+Copy all selected files into `mydir` and rename them:
 
 ```sh
-paste sel /path/to/directory
+vv sel mydir
 ```
-
-The copy command (`c`) could be used in the same way:
-
+Copy all PDF files into `mydir` and rename them:
 ```sh
-c sel
-```
-indeed copies selected files into the current directory.
-
-Use the `vv` command instead of just `v` to copy selected files into a directory and rename them at once:
-```sh
-vv sel DIR
+vv *.pdf mydir
 ```
 
 ---
