@@ -530,7 +530,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `uc` | `unicode` | _[on, off, status]_ | Toggle Unicode on/off | `uc off` | [Here](#uc-unicode-on-off-status) |
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
 | `v`, | `paste` | _sel [DIR]_ | Copy or paste (selected) files into _DIR_ (current directory if _DIR_ is omitted) | `v sel` - <kbd>Ctrl-Atl-v</kbd> | [Here](#v-paste-sel-destiny) |
-| `vv` | | _FILE... DIR_ | Copy _FILE(s)_ into _DIR_ and bulk rename them at once | `vv sel mydir` | [Here](#vv-files-dir) |
+| `vv` | | _FILE... DIR_ | Copy _FILE(s)_ into _DIR_ and bulk rename them at once | `vv sel mydir` | [Here](#vv-file-dir) |
 | `ver` | `version` | | Show **clifm** version details | `ver` | [Here](#ver-version) |
 | | `view` | _[edit [APP]]_ | Preview files in the current directory in full screen | `view` | [Here](#view-edit-app) |
 | `ws` | | _[NUM/NAME, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt-n</kbd>, where `n` is the workspace number | [Here](#ws-numname---) |
@@ -636,7 +636,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [uc, unicode](#uc-unicode-on-off-status)
 * [unpin](#unpin)
 * [v, paste](#v-paste-sel-destiny)
-* [vv](#vv-files-dir)
+* [vv](#vv-file-dir)
 * [ver](#ver-version)
 * [view](#view-edit-app)
 * [ws](ws-numname---)
