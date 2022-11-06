@@ -915,7 +915,7 @@ autocmd / lv=1,fc=0,cs=solarized,st=5
 
 The first example is the recommended configuration for directories containing remote file systems.
 
-As seen in the fifth example, plugins could be used here as well: in this case, we want to run `fzfnav` (to make use of the files preview capability) whenever we enter into the `Downloads` directory, usually containing videos, music, and images.
+As seen in the fourth example, plugins could be used here as well: in this case, we want to run `fzfnav` (to make use of the files preview capability) whenever we enter into the `Downloads` directory, usually containing videos, music, and images.
 
 **NOTE**: If you decide to use a plugin, bear in mind that it won't be able to communicate with **clifm**, because `autocommands` always executes commands as external applications using the system shell.
 
