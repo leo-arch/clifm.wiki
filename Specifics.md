@@ -869,6 +869,8 @@ autocmd PATTERN cmd,cmd,cmd
 
 To recursivelly match a directory and all subirectories, use the double asterisk. For example: `/media/remotes/**` 
 
+`PATTERN` is also able to match workspaces using the ampersand character (`@`) followed by the `ws` keyword and then the workspace number. For example, to match the third workspace: `@ws3`. 
+
 `PATTERN` is followed by a comma separated list of commands:
 
 * `!CMD`: The exclamation mark allows you to run shell commands, custom binaries or scripts 
@@ -876,11 +878,11 @@ To recursivelly match a directory and all subirectories, use the double asterisk
 
 | Code | Description | Example |
 | --- | --- | -- |
-| `cs` | Color scheme | `cs=amber-256` |
+| `cs` | Color scheme | `cs=nord` |
 | `fc` | Files counter | `fc=0` |
 | `hf` | Hidden files | `hf=0` |
 | `lm` | Light mode | `lm=1` |
-| `lv` | Long/detail view | `lm=0` |
+| `lv` | Long/detail view | `lv=1` |
 | `mf` | Max files | `mf=100` |
 | `mn` | Max file name length | `mn=20` |
 | `od` | Only directories | `od=1` |
@@ -903,7 +905,10 @@ autocmd /usr/bin mf=100,pg=1
 #4. Lots of media files (with large file names). Trim file names to 20 chars max and run the files previewer
 autocmd ~/Downloads mn=20,!~/.config/clifm/plugins/fzfnav.sh
 
-#5. Mmm, just because I can. Be creative!
+#5. I want the second workspace, no matter what the current directory is, to list files in long/detail mode:
+autocmd @ws2 lv=1
+
+#6. Mmm, just because I can. Be creative!
 autocmd /home/user hf=0,cs=amber-256,lv=1
 autocmd / lv=1,fc=0,cs=solarized,st=5
 ```
