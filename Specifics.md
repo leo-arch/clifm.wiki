@@ -927,7 +927,7 @@ As seen in the fourth example, plugins could be used here as well: in this case,
 
 **NOTE**: If you decide to use a plugin, bear in mind that it won't be able to communicate with **clifm**, because `autocommands` always executes commands as external applications using the system shell.
 
-Bear in mind that _autocmd_ directives are evaluated from top to bottom, so that only the first matching target will be executed. This can be used to exclude some target from a subsequent directive. For instace, if you want all subdirectories in `~/Downloads`, except `mydir`, to be listed in light mode, write the following directives:          
+Bear in mind that _autocmd_ directives are evaluated from top to bottom, so that only the first matching target will be executed. This can be used to exclude some target from a subsequent directive. For instance, if you want all subdirectories in `~/Downloads`, except `mydir`, to be listed in light mode, write the following directives:          
 
 ```sh
 autocmd ~/Downloads/mydir/** lm=0
