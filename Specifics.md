@@ -875,6 +875,7 @@ autocmd TARGET cmd,cmd,cmd
 | `~/Downloads/*` | Match all subdirectories in `~/Downloads` (_excluding_ the `Downloads` directory itself) |
 | `/~/Downloads/**` | Match all subdirectories in `~/Downloads` (_including_ the `Downloads` directory itself) |
 | `~/Downloads/*.d` | Match all subdirectories in `~/Downloads` ending with `.d` (_excluding_ the `Downloads` directory itself) |
+| `!~/Downloads` | Match everything _except_ the `~/Downloads` directory |
 
 2. `TARGET` is also able to match workspaces using the ampersand character (`@`) followed by the `ws` keyword and then the workspace number. For example, to match the third workspace: `@ws3`, and to match the first workspace: `@ws1`. 
 
@@ -925,6 +926,15 @@ The first example is the recommended configuration for directories containing re
 As seen in the fourth example, plugins could be used here as well: in this case, we want to run `fzfnav` (to make use of the files preview capability) whenever we enter into the `Downloads` directory, usually containing videos, music, and images.
 
 **NOTE**: If you decide to use a plugin, bear in mind that it won't be able to communicate with **clifm**, because `autocommands` always executes commands as external applications using the system shell.
+
+Bear in mind that _autocmd_ directives are evaluated from top to bottom, so that only the first matching target will be executed. This can be used to exclude some target from a subsequent directive. For instace, if you want all subdirectories in `~/Downloads`, except `mydir`, to be listed in light mode, write the following directives:          
+
+```sh
+autocmd ~/Downloads/mydir/** lm=0
+autocmd ~/Downloads/** lm=1                                                                                                                  
+```
+
+Since the first directive is evaluated before the second one, this latter will apply to everything under `Downloads` (including this directory itself), exception made of `mydir` (and subdirectories).
 
 #### Autocommand files: `.cfm.in` and `.cfm.out`
 
