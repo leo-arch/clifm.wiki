@@ -857,21 +857,28 @@ For more information about actions and plugins, see the [plugins](https://github
 
 Heavily inspired by [vifm](https://vifm.info/vimdoc.shtml), the `autocommands` function allows the user a fine-grained control over **clifm** settings.
 
-This function was mostly devised as a way to improve performance for remote file systems (usually slower than local ones) by allowing you to turn off some features (like the files counter) that might greatly affect performance under some circumstances (like remote connections). However, this function is not restricted to this use: use it for whatever purpose you find useful, for example, to display a kind welcome message for your documents directory, or some friendly reminder like "Do not touch!".
+This function was mostly devised as a way to improve performance for remote file systems (usually slower than local ones) by allowing you to turn off some features (like the files counter) that might greatly affect performance under some circumstances (like remote connections). However, the autocommands function is not restricted to this specific use case: use it for whatever purpose you find useful, for example, to display a kind welcome message for your documents directory, or some friendly reminder like "Do not touch!".
 
- Add a line preceded by the `autocmd` keyword to the config file. The general syntax is:
+Add a line preceded by the `autocmd` keyword to the config file. The general syntax is:
 
 ```sh
-autocmd PATTERN cmd,cmd,cmd
+autocmd TARGET cmd,cmd,cmd
 ```
 
-`PATTERN` is a glob expression to match directory names. If no glob metacharacter is provided, the string will be compared as is to the current working directory. To invert the meaning of a pattern, prepend an exclamation mark: `!PATTERN`
+`TARGET` specifies the object to which subsequent commands will apply. It can match either directory names (paths) or workspaces. 
 
-To recursivelly match a directory and all subirectories, use the double asterisk. For example: `/media/remotes/**` 
+1. To match directory names use a glob pattern. If no glob metacharacter is provided, the string will be compared as is to the current working directory. To invert the meaning of a pattern, prepend an exclamation mark. To match all directories under a specific directory (including this directory itself) use the double asterisk (`**`). A few examples:
 
-`PATTERN` is also able to match workspaces using the ampersand character (`@`) followed by the `ws` keyword and then the workspace number. For example, to match the third workspace: `@ws3`. 
+| Target | Description |
+| --- | --- |
+| `~/Downloads` | Match exactly the `Downloads` directory (and only this directory) in your home |
+| `~/Downloads/*` | Match all subdirectories in `~/Downloads` (_excluding_ the `Downloads` directory itself) |
+| `/~/Downloads/**` | Match all subdirectories in `~/Downloads` (_including_ the `Downloads` directory itself) |
+| `~/Downloads/*.d` | Match all subdirectories in `~/Downloads` ending with `.d` (_excluding_ the `Downloads` directory itself) |
 
-`PATTERN` is followed by a comma separated list of commands:
+2. `TARGET` is also able to match workspaces using the ampersand character (`@`) followed by the `ws` keyword and then the workspace number. For example, to match the third workspace: `@ws3`, and to match the first workspace: `@ws1`. 
+
+`TARGET` is followed by a comma separated list of commands:
 
 * `!CMD`: The exclamation mark allows you to run shell commands, custom binaries or scripts 
 * The following codes are used to control **clifm**'s files list:
@@ -909,7 +916,7 @@ autocmd ~/Downloads mn=20,!~/.config/clifm/plugins/fzfnav.sh
 autocmd @ws2 lv=1
 
 #6. Mmm, just because I can. Be creative!
-autocmd /home/user hf=0,cs=amber-256,lv=1
+autocmd /home/user hf=0,cs=gruvbox,lv=1
 autocmd / lv=1,fc=0,cs=solarized,st=5
 ```
 
