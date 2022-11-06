@@ -871,9 +871,9 @@ autocmd TARGET cmd,cmd,cmd
 
 | Target | Description |
 | --- | --- |
-| `~/Downloads` | Match exactly the `Downloads` directory (and only this directory) in your home |
+| `~/Downloads` | Match exactly the `Downloads` directory (and only this directory) in your home directory |
 | `~/Downloads/*` | Match all subdirectories in `~/Downloads` (_excluding_ the `Downloads` directory itself) |
-| `/~/Downloads/**` | Match all subdirectories in `~/Downloads` (_including_ the `Downloads` directory itself) |
+| `/~/Downloads/**` | _Recusively_ match all subdirectories in `~/Downloads` (_including_ the `Downloads` directory itself) |
 | `~/Downloads/*.d` | Match all subdirectories in `~/Downloads` ending with `.d` (_excluding_ the `Downloads` directory itself) |
 | `!~/Downloads` | Match everything _except_ the `~/Downloads` directory |
 
