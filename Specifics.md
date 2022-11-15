@@ -992,9 +992,46 @@ clifm -w4 /etc
 
 By default, the prompt displays the current workspace number (or name, if defined) enclosed in square brackets, as shown in [interface description image](https://github.com/leo-arch/clifm/wiki/Introduction#interface).
 
-Each workspace path is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/.last`, so that workspaces paths are persistent across **clifm** runs.
+### Workspace settings
 
-When switching to a new, empty workspace, the current working directory is used as the new workspace path.
+#### 1. Autocommands
+
+Using the `@wsN` notation, where `N` is a workspace number [1-8], you can handle workspace settings in a persistent way. For example, to have the second workspace listing files always in long view, add this line to the `autocommands` section in the configuration file:
+
+```sh
+autocmd @ws2 lv=1
+```
+
+See the [autocommands section](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) for more information.
+
+#### 2. Private workspace settings
+
+Except when some autocommand is defined (see above), all settings, as defined in the configuration file, are by default applied to all workspaces. In the same way, changing settings in a workspace (either via the command line or keyboard shortcuts) affects _all_ workspaces. In other words, settings are by default global.
+
+However, you can use private settings for workspaces using the `PrivateWorkspaceSettings` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). If set to `true`, settings changed in the current workspace are kept private to that workspace and made persistent (for the current session only), even when switching workspaces. This is the list of currently supported options (mostly those controlling the list of files):
+
+| Option | Command/keybinding |
+| --- | --- |
+| `Color scheme` | `cs` |
+| `Dirs first` | `Alt-g` |
+| `Files counter` | `fc` |
+| `Filter` | `ft` |
+| `Hidden files` | `Alt-.` |
+| `Long view` | `Alt-l` |
+| `Light mode` | `Alt-y` |
+| `Max files` | `mf` |
+| `Only dirs` | `Alt-,` |
+| `Pager` | `pg` |
+| `Sort` | `st`, `Alt-z / Alt-x` |
+| `Toggle max name length` | `Ctrl-Alt-l` |
+
+Bear in mind:
+1. Workspace options set via autocommands (see point 1 in this section) override any of the above options.
+2. These settings are local and will not be kept across **clifm** runs. At startup, all workspaces are initialized using the values set in the configuration file, which are global. 
+
+The only truly persistent setting for workspaces (leaving autocommands aside) is the current path. Each workspace's path is stored in `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/.last`, so that workspaces paths are persistent even across **clifm** runs.
+
+Note that, when switching to a new, empty workspace, the current working directory is used as the new workspace path.
 
 ---
 
