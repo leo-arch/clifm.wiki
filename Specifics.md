@@ -982,9 +982,9 @@ Via the `WorkspaceNames` option in the configuration file you can name your work
 ws NAME
 ``` 
 
-TAB completion is available for workspaces. Just type `ws` and the hit <kbd>TAB</kbd> to get the list of available workspaces (by name, if defined, of by number).
+TAB completion is available for workspaces. Just type `ws <TAB>` to get the list of available workspaces (by name, if defined, of by number).
 
-You can also select your starting workspace via command line parameters using the `-w`, `--workspace` option. This option could be used in combination with positional parameters to set the starting path as well. So, to start in `/etc` in the workspace 4, run **clifm** as follows:
+You can also select your starting workspace via command line parameters using the `-w`, `--workspace` option. This option can be used in combination with positional parameters to set the starting path as well. So, to start in `/etc` in the fourth workspace, run **clifm** as follows:
 
 ```sh
 clifm -w4 /etc
