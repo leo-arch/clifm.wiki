@@ -665,10 +665,12 @@ Two important tips before starting:
 | `5` | [Change directory](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Change to the directory whose **ELN**<sup>1</sup> is `5`. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `5` is the directory you want: `5<TAB>` |
 | `j <TAB>` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | List all visited directories |
 | `j xproj` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | The `j` command allows you to fuzzy jump into already visited directories. In this example, jump to `~/media/data/docs/work/mike/xproject`, provided this directory has been already visited (that is, it is in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)). For more accuracy you can try `j mike xproj`. TAB completion and suggestions are available for this command to make the search easier. For example, `j xproj<TAB>` will list all directories in the jump database matching the given query, in this case, `xproj` |
+| `..` / <kbd>Shift-Up</kbd> / <kbd>Alt-u</kbd> | | Change to the parent directory |
+| `...` | [Fastback function](https://github.com/leo-arch/clifm/wiki/Introduction#fastback-function) | Each subsequent dot after the first two dots will be understood as an extra `/..`. In this case, we change to the parent directory of the current parent directory. TAB completion and suggestions are available |
+| `bd <TAB>` | [Backdir function](https://github.com/leo-arch/clifm/wiki/Introduction#bd-name) | Quickly change to any parent directory |
 | `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | [Back](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln) / [Forth](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth-h-hist-clear-eln) | Go back in the directory history list (the previously visited directory). **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go forth in the directory history list |
 | `ws2` / <kbd>Alt-2</kbd> | [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) | Switch to the second workspace. To go back to the first workspace, just enter `ws1` or press <kbd>Alt-1</kbd> |
 | `mp` | | Change to a mountpoint |
-| `bd <TAB>` | | Change to a parent directory |
 | `pin dir` | | Pin the directory named `dir` |
 | `,` | | Change to the pinned directory |
 | `/*.png<TAB>` | [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) | Quickly list all PDF files in the current directory |
