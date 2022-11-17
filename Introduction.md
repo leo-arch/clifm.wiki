@@ -98,7 +98,7 @@ Who is **clifm** aimed to then?
 
 ### Goals
 
-* [Keep it short and simple](https://en.wikipedia.org/wiki/KISS_principle); do whatever needs to be done in the easiest and shortest way. Overcomplexity is not allowed. **Clifm** wants **simplicity**.
+* [Keep it short and simple](https://en.wikipedia.org/wiki/KISS_principle); do whatever needs to be done in the easiest and shortest way. Overcomplexity is not allowed. **Clifm** wants **simplicity**. As a matter of fact, you can start using **clifm** without the need to learn anything new: the usual shell commands will just work. As you use it, however, you will quickly learn what else it has to offer.
 
 * **Speed and performance**: We aimed most of our programming abilities at ensuring the best possible [performance](https://github.com/leo-arch/clifm/wiki/Performance). We wanted a really fast and lightweight file manager. Speed and performance is perhaps the main consequence of simplicity.
 
@@ -137,7 +137,7 @@ Fedora \
 OpenSUSE \
 Ubuntu
 
-**2**. For Archlinux users, the last released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)), is available in the AUR. Binary packages can be found in the following unofficial repositories: [chaotic-aur](https://github.com/chaotic-aur), [andontie-aur](https://aur.andontie.net/), [TheRepoClub](https://arch.therepo.club), and [userrepository](https://blog.userrepository.eu/about/).
+**2**. For Archlinux users, the latest released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)), is available in the AUR. Binary packages can be found in the following unofficial repositories: [chaotic-aur](https://github.com/chaotic-aur), [andontie-aur](https://aur.andontie.net/), [TheRepoClub](https://arch.therepo.club), and [userrepository](https://blog.userrepository.eu/about/).
 
 **3**. **Clifm** can also be found in [several package repositories](https://repology.org/project/clifm/versions).
 
