@@ -74,7 +74,7 @@
 [Files picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker) \
 [Files lister (ls-mode)](https://github.com/leo-arch/clifm/wiki/Advanced#files-lister-ls-mode) \
 [Subshell notification](https://github.com/leo-arch/clifm/wiki/Advanced#subshell-notification) \
-[Bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-rename) \
+[Bulk operations](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-operations) \
 [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
 
 ---
