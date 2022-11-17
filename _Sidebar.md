@@ -59,23 +59,23 @@
 ---
 ## Advanced tricks
 [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
-[Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)  \
 [File previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) \
-[Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) \
-[Customization](https://github.com/leo-arch/clifm/wiki/Customization) \
+[Bulk operations](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-operations) \
+[Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
+[File filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) \
 [Virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) \
 [cp/mv progress bar](https://github.com/leo-arch/clifm/wiki/Advanced#cpmv-with-a-progress-bar) \
 [Send files to Android device](https://github.com/leo-arch/clifm/wiki/Advanced#send-files-to-android-device) \
 [Git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration) \
 [Wildcards and REGEX](https://github.com/leo-arch/clifm/wiki/Advanced#wildcards-and-regex) \
 [Multiple instances](https://github.com/leo-arch/clifm/wiki/Advanced#multiple-instances) \
-[File filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) \
+[Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) \
+[Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)  \
+[Customization](https://github.com/leo-arch/clifm/wiki/Customization) \
 [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) \
 [Files picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker) \
 [Files lister (ls-mode)](https://github.com/leo-arch/clifm/wiki/Advanced#files-lister-ls-mode) \
 [Subshell notification](https://github.com/leo-arch/clifm/wiki/Advanced#subshell-notification) \
-[Bulk operations](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-operations) \
-[Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
 
 ---
 [Performance](https://github.com/leo-arch/clifm/wiki/Performance) \
