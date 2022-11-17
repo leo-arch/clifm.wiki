@@ -553,6 +553,8 @@ In case of ELN-filename conflict the backslash can be used to prevent ELN expans
 #### Fastback function
 **Clifm** implements a fastback function, that is to say, the conversion of `... n` or `cmd ... n` into `../.. n` or `cmd ../.. n`. In other words, subsequent dots after `..` will be converted each into `/..`. For example, if you are in your home directory and type `...` or `cd ...`, and since `...` amounts to `../..`, you will be taken to the root directory. TAB completion and suggestions are available for this function.
 
+<p align="left"><img src="https://i.postimg.cc/1RNqXZwf/fastback.png"></p>
+
 #### Commands history
 
 Just like most shells out there, **clifm** keeps a record, not only of [visited directories](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln), but also of entered commands. Use the <kbd>Up</kbd> and <kbd>Down</kbd> keys to move backwards and forwards through this list. However, not everything is recorded: there is no need to fullfil this list with useless commands. This is the list of excluded entries:
