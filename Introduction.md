@@ -1674,13 +1674,13 @@ This function is only available for graphical environments.
 
 | Keyboard shortcut | Action | Name <sup>1</sup> |
 | --- | --- | --- |
-| <kbd>Ctrl-a</kbd> | Move the cursor to the beginning of the line | |
-| <kbd>Ctrl-e</kbd> | Move the cursor to the end of the line | |
+| <kbd>Ctrl-a</kbd>, <kbd>Home</kbd> | Move the cursor to the beginning of the line | |
+| <kbd>Ctrl-e</kbd>, <kbd>End</kbd> | Move the cursor to the end of the line | |
 | <kbd>Ctrl-k</kbd> | Delete line starting form current cursor position | |
 | <kbd>Alt-c</kbd> | Delete the entire line | `clear-line` |
 | <kbd>Alt-q</kbd> | Delete the last word<sup>2</sup> | |
-| <kbd>Up</kbd> | Move to the previous entry in the commands history | |
-| <kbd>Down</kbd> | Move to the next entry in the commands history | |
+| <kbd>Up</kbd>, <kbd>Ctrl-p</kbd> | Move to the previous entry in the commands history | |
+| <kbd>Down</kbd>, <kbd>Ctrl-n</kbd> | Move to the next entry in the commands history | |
 | <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> | Accept the entire suggestion | |
 | <kbd>Alt-Right</kbd>, <kbd>Alt-f</kbd> | Accept the first suggested word only | |
 | <kbd>Alt-n</kbd> | Create new file or directory | `create-file` |
