@@ -1676,6 +1676,8 @@ This function is only available for graphical environments.
 | --- | --- | --- |
 | <kbd>Ctrl-a</kbd>, <kbd>Home</kbd> | Move the cursor to the beginning of the line | |
 | <kbd>Ctrl-e</kbd>, <kbd>End</kbd> | Move the cursor to the end of the line | |
+| <kbd>Ctrl-f</kbd> | Move the cursor one character right, or accept the given suggestion if available | |
+| <kbd>Ctrl-b</kbd> | Move the cursor one character left | |
 | <kbd>Ctrl-k</kbd> | Delete line starting form current cursor position | |
 | <kbd>Alt-c</kbd> | Delete the entire line | `clear-line` |
 | <kbd>Alt-q</kbd> | Delete the last word<sup>2</sup> | |
