@@ -2,7 +2,7 @@
 
 <p align="center"><img src="https://i.postimg.cc/2SL9NLX2/cow.png"></p>
 
-#### For a very quick introduction to **clifm**, take a look at these [basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples).
+#### For a very quick introduction to _clifm_, take a look at these [basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples).
 
 ---
 
