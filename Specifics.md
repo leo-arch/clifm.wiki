@@ -177,6 +177,7 @@ The following is the list of options provided by the configuration file:
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions |
 | `Unicode` | _true_ | Whether to be Unicode aware or not. If using a 100% ASCII setup (e.g. English), you can turn this off |
 | `WelcomeMessage` | _true_ | Print a welcome message at program startup |
+| `WelcomeMessageStr` | _unset_ | Set a custom welcome message, for example, some inspirational phrase like "Do not forget to feed the dogs!" |
 | `WorkspaceNames` | _unset_ | A comma separated list of workspace names in the form `NUM=NAME`. Example: `"1=Main,2=Extra,3=GIT"`. If unset, workspaces are unnamed |
 
 **<sup>1</sup>** List of file type indicators:
