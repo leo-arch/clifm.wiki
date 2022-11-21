@@ -785,11 +785,19 @@ _<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration
 
 **NOTE**: Bear in mind that [the warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) depends on the suggestions system, so that it won't be available if this system is disabled.
 
-#### Known issues
+#### Troubleshooting
+
+#### Some suggestions are not visible
+
+Try modifying the color for the corresponding suggestion type. It might be the case that your terminal is not able to print some specific color or attribute. See tyhe [Suggestions color](#suggestions-color) section above.
+
+#### Some suggestions are never displayed
+
+This might be due to the suggestions strategy order. For example, if an alias name is found in the commands history, its definition will simply not be suggested, because by default history entries are checked before alias names. See the [Suggestions check order](#suggestion-checks-order) above.
 
 **Note**: The following fixes apply to versions 1.7 and below. For later versions the suggestions system should work out of the box.
 
-#### 1. FreeBSD
+##### a. FreeBSD
 
 Suggestions won't work on the default FreeBSD console (`vt`, _aka_ `Newcons`), since it does not support `ECMA-48` status report commands, necessary to get the current cursor position to print suggestions. As a workaround, you can switch to the `sc` console (_aka_ `syscons`), which does support `ECMA-48` commands. Edit `/boot/loader.conf` and set `kern.vty` to `sc`:
 
@@ -809,7 +817,7 @@ However, there are two drawbacks with this workaround:
 1) X won't work
 2) <kbd>Alt</kbd> keybindings won't work either. To fix this issue consult the [Keybindings issues section](https://github.com/leo-arch/clifm/wiki/Introduction/#keybindings-issues).
 
-#### 2. NetBSD
+##### b. NetBSD
 
 For the time being, suggestions won't work for the default NetBSD console (`wsvt25`).
 
