@@ -61,7 +61,7 @@
 [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
 [File previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) \
 [Bulk operations](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-operations) \
-[Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
+[Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives) \
 [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) \
 [Virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) \
 [cp/mv progress bar](https://github.com/leo-arch/clifm/wiki/Advanced#cpmv-with-a-progress-bar) \
