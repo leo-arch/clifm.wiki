@@ -506,6 +506,12 @@ You can also use a query string (which could be any of the MIME types found befo
 
 will print all files in the current directory whose MIME type includes the given query string, in this case, `image`.
 
+To directly operate on all files matching the given query, just use the `@QUERY` construct. For example, to get file properties for all image files:
+
+```sh
+p @image
+```
+
 **3.** Filter files by **file type** using the `=` keyword followed by a file type character.<sup>1</sup> For example:
 
 ```sh
@@ -518,6 +524,12 @@ Or, if you need rather the list of executable files:
 
 ```sh
 =x<TAB>
+```
+
+To directly operate on all files of a given file type, just use the `=FILE-TYPE-CHAR` construct. For example, to get file properties for all executable files and symlinks in the current directory:
+
+```sh
+p =x =l
 ```
 
 <sup>1</sup> _Multi-selection is available if using the [FZF TAB completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_. \
