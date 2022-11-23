@@ -559,6 +559,57 @@ Available file type characters:
 
 **Note**: Type `=` and immediately hit <kbd>TAB</kbd> to get the list of available file type characters.
 
+#### Grouping files (via automatic expansion)
+
+Using the above mentioned features, **clifm** allows you to easily group and operate on groups of files. For example:
+
+```sh
+vt :b @image =l =x *.txt t:work sel
+```
+opens a [virtual directory](#virtual-directories) (via the `vt` plugin) automatically expanding the above expressions as follows:
+
+| Expression | Description |
+| --- | --- |
+| `:b` | All you bookmarks |
+| `@image` | All image files (filtered by MIME type) in the CWD<sup>1</sup> |
+| `=x` | All executable files (CWD) |
+| `=l` | All symbolic links (CWD) |
+| `*.txt` | All .txt files (CWD) |
+| `t:work` | All files tagged as `work` |
+| `sel` | All selected files |
+
+<sup>1</sup> Technically, all files whose MIME type contains the string `image` 
+
+If you need rather to operate only on _some_ files of a given group, just hit <kbd>TAB</kbd> immediately after the corresponding expression:
+
+```sh
+p sel<TAB>
+```
+
+To list and choose from selected files.
+
+Or
+
+```sh
+p =d<TAB>
+```
+
+To list and choose from all directories in the current directory.
+
+Or
+
+```sh
+p *.pdf<TAB>
+```
+
+To list and choose from all PDF files in the current directory.
+
+Note that these automatic expansions can be used as well with any shell command, say **ls**(1):
+
+```sh
+ls =x @pdf
+```
+
 ---
 
 ## Virtual directories
