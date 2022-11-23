@@ -475,7 +475,7 @@ Use the quick search function (supporting both regular expressions, wildcards, a
 // strncmp
 ```
 
-#### Quickly filtering files with the TAB key
+### 5. Filter expressions
 
 When working with large lists of files, it is often useful to be able to quickly filter files, either by file name, MIME type, or file type.
 
@@ -512,13 +512,20 @@ To directly operate on all files matching the given query, just use the `@QUERY`
 p @image
 ```
 
-**3.** Filter files by **file type** using the `=` keyword followed by a file type character.<sup>1</sup> For example:
+**3.** Filter files by **file type** using the `=` keyword
+
+```sh
+=<TAB>
+```
+This lists all file types available in the current directory.
+
+Use a file type character<sup>1</sup> to get the list of files matching that specific file type. For example:
 
 ```sh
 =d<TAB>
 ```
 
-to get a list of all directories in the current directory.<sup>2</sup>
+to get the list of all _directories_ in the current directory.<sup>2</sup>
 
 Or, if you need rather the list of executable files:
 
@@ -526,11 +533,13 @@ Or, if you need rather the list of executable files:
 =x<TAB>
 ```
 
-To directly operate on all files of a given file type, just use the `=FILE-TYPE-CHAR` construct. For example, to get file properties for all executable files and symlinks in the current directory:
+To directly operate on _all_ files of a given file type, just use the `=FILE-TYPE-CHAR` construct. For example, to get file properties for all executable files and symlinks in the current directory:
 
 ```sh
 p =x =l
 ```
+
+The `=x` and `=l` expressions will be automatically expanded to executable files and symlinks respectively after pressing <kbd>Enter</kbd>. 
 
 <sup>1</sup> _Multi-selection is available if using the [FZF TAB completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_. \
 <sup>2</sup> <kbd>Alt-,</kbd> can also be used to toggle `list-directories-only` on/off.
@@ -556,8 +565,6 @@ Available file type characters:
 
 <sup>1</sup> Only for TAB completion \
 <sup>2</sup> Not available in light mode
-
-**Note**: Type `=` and immediately hit <kbd>TAB</kbd> to get the list of available file type characters.
 
 #### Grouping files (via automatic expansion)
 
