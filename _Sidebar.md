@@ -75,7 +75,7 @@
 [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) \
 [Files picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker) \
 [Files lister (ls-mode)](https://github.com/leo-arch/clifm/wiki/Advanced#files-lister-ls-mode) \
-[Subshell notification](https://github.com/leo-arch/clifm/wiki/Advanced#subshell-notification) \
+[Subshell notification](https://github.com/leo-arch/clifm/wiki/Advanced#subshell-notification)
 
 ---
 [Performance](https://github.com/leo-arch/clifm/wiki/Performance) \
