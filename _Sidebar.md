@@ -44,7 +44,7 @@
 [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \
 [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) \
 [File names cleaner](https://github.com/leo-arch/clifm/wiki/Introduction#bb-bleach-elnfile--n) \
-[Backdir](https://github.com/leo-arch/clifm/wiki/Introduction#bd-name) \
+[Backdir and fastback](https://github.com/leo-arch/clifm/wiki/Introduction#bd-name) \
 [Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) \
 [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
 [Light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) \
