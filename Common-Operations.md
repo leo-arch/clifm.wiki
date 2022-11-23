@@ -631,12 +631,18 @@ A handy use for the bookmarks function, provided the `expand-bookmarks` option i
 
 ### Operating on specific bookmarks
 
-Via the `b:` construct (mostly useful if using [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)) you can operate on one or more specific bookmark paths as you normally do on any other file. For examples, issue
+Via the `b:` construct (mostly useful if using [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)) you can operate on one or more specific bookmark paths as you normally do on any other file. For example, issue
 
 ```sh
 p b:<TAB>
 ```
-to print the file properties of selected bookmarks (multi-selection is available)
+to print the file properties of selected bookmarks (multi-selection is available). Or, if you prefer to operate on all bookmarks at once:
+
+```sh
+p b:
+```
+
+**NOTE**: `:b` also works.
 
 If fuzzy matching is enabled (via the `--fuzzy-match` command line switch), you can get a list of bookmarks filtered by the corresponding query string:
 
