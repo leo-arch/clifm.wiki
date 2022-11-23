@@ -53,7 +53,7 @@
   - [Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands)
   - [File tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files)
   - [_Bleach_, the file names cleaner](https://github.com/leo-arch/clifm/wiki/Introduction#bb-bleach-elnfile--n)
-  - [Backdir](https://github.com/leo-arch/clifm/wiki/Introduction#bd-name)
+  - [Backdir and fastback](https://github.com/leo-arch/clifm/wiki/Introduction#bd-name)
   - [Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name)
   - [Light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode)
   - [Stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode)
