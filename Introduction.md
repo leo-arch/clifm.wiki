@@ -878,6 +878,8 @@ Note that **there is no need to type the entire directory name**; if the query i
 
 **The query string could match any part of a directory name**: `bd er`, for instance, will take you to `/home/user`, since it is an unambiguous query.
 
+Take a look also at the [fastback function](https://github.com/leo-arch/clifm/wiki/Introduction#fastback-function).
+
 ---
 
 #### **bl** _ELN/FILE ... n_
