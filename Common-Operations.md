@@ -587,7 +587,7 @@ pp5
 
 <p align="center"><img src="https://i.postimg.cc/D0WpfWwv/bookmark.gif" /></p>
 
-`bm` (short for `bookmarks`) is the command used to administer user bookmarks. The general syntax for this command is this:
+`bm` (short for `bookmarks`) is the command used to manage user bookmarks. The general syntax for this command is this:
 
 ```sh
 bm, bookmarks [a, add PATH] [d, del] [edit] [SHORTCUT, NAME]
@@ -631,12 +631,21 @@ A handy use for the bookmarks function, provided the `expand-bookmarks` option i
 
 ### Operating on specific bookmarks
 
-Via the `b:` construct (mostly useful if using [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)) you can operate on one or more specific bookmark paths as you normally do on any other file. For example, issue
+Via the `b:` construct (mostly useful if using [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)) you can operate on one or more specific bookmark paths as you normally do on any other file. For example, you can use it as a quick way of changing to a bookmark:
+
+```sh
+b:<TAB>
+```
+to quickly access your bookmarks, select one, and then change to it by simply pressing <kbd>Enter</kbd>.
+
+Or
 
 ```sh
 p b:<TAB>
 ```
-to print the file properties of selected bookmarks (multi-selection is available). Or, if you prefer to operate on all bookmarks at once:
+to print the file properties of selected bookmarks (multi-selection is available).
+
+Or, if you prefer to operate on all bookmarks at once:
 
 ```sh
 p b:
