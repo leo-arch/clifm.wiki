@@ -280,7 +280,7 @@ to print the properties of all selected files
 
 #### 2.1 Operating on _specific_ selected files
 
-If using the FZF mode for TAB completion, you can operate only on _some_ selected files as follows: 
+If using the TAB completion in FZF mode, you can operate only on _some_ selected files as follows: 
 
 ```sh
 CMD sel<TAB>
@@ -631,7 +631,7 @@ A handy use for the bookmarks function, provided the `expand-bookmarks` option i
 
 ### Operating on specific bookmarks
 
-Via the `b:` construct (mostly useful if using [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)) you can operate on one or more specific bookmark paths as you normally do on any other file. For example, you can use it as a quick way of changing to a bookmark:
+Via the `b:` construct (mostly useful if using [TAB completion in FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)) you can operate on one or more specific bookmark paths as you normally do on any other file. For example, you can use it as a quick way of changing to a bookmark:
 
 ```sh
 b:<TAB>
