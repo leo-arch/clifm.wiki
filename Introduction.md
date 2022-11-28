@@ -383,6 +383,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--fzftab` | Use fzf for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) (default if `fzf` binary is found). | |
 | | `--fzytab` | Use fzy for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | |
 | | `--full-dir-size` | If running in long view mode, print the size of directories _and their contents_ |
+| | `--fuzzy-matching` | Enable fuzzy matching for filename/path completions and suggestions |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
 | | `--icons-use-file-color` | Icons color follow the corresponding file color (only if compiled with icons-in-terminal or nerd-fonts support) |
 | | `--int-vars` | Enable the use of internal variables |
@@ -403,7 +404,6 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-file-ext` | Do not check files extension when listing files |
 | | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
 | | `--no-follow-symlink` | Do not follow symlinks when listing files |
-| | `--no-fuzzy-matching` | Disable fuzzy matching for filename/path completions and suggestions |
 | | `--no-highlight` | Disable [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) |
 | | `--no-history` | Do not write commands into the history file |
 | | `--no-open-auto` | Same as `no-cd-auto`, but for regular files |
