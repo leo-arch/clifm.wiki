@@ -729,9 +729,9 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 | --- | --- | --- |
 | 1 | **Clifm** commands and parameters (including the `sel` keyword)<sup>3</sup> | First word for commands and second or more for parameters |
 | 2 | Entries in the commands history list (already used commands) | First word |
-| 3 | File names in the current working directory | Always<sup>1</sup> |
+| 3 | File names in the current working directory | Always<sup>1</sup> <sup>4</sup> |
 | 4 | Directories in the jump database (already visited directories) | Always<sup>1</sup> |
-| 5 | Path completion | Always<sup>1</sup> |
+| 5 | Path completion | Always<sup>1</sup> <sup>4</sup> |
 | 6 | Program names in `PATH`<sup>3</sup> | First word |
 | 7 | Shell builtins<sup>2</sup>  <sup>3</sup> | First word |
 | 8 | Aliases names | Always |
@@ -744,7 +744,9 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 
 <sup>3</sup> Command names are checked in the following order: **clifm** internal commands, command names in `PATH`, shell builtins.
 
-Bear in mind that suggestions for ELN's, aliases and bookmarks names, and the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
+<sup>4</sup> Fuzzy suggestions are supported. For example, `dwn > Downloads`. Enable this feature via the `--fuzzy-matching` command line switch or setting `FuzzyMatching` to `true` in the configuration file. 
+
+Bear in mind that suggestions for ELN's, aliases, bookmarks names, the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je), just as file names and paths (if fuzzy-suggestions are enabled) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
 
 <p align="center"><img src="https://i.postimg.cc/nVYG7YNy/suggestion-bm3.png"></p>
 
