@@ -505,7 +505,7 @@ b. Tell `Lira` to open all files, no matter the MIME type or file name, via the 
 
 #### Using _clifm_ as a standalone resource opener
 
-Thought **clifm** is a file manager, it can be used as a simple resource opener via the `--open` command line option. For example:
+Even though **clifm** is a file manager, it can be used as a standalone resource opener as well via the `--open` command line option. For example:
 
 ```sh
 clifm --open /path/to/my_file.jpg
