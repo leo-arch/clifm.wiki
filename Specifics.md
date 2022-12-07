@@ -135,6 +135,7 @@ The following is the list of options provided by the configuration file:
 | `Filter` | _unset_ | Use a regular expression to [filter file names](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files |
 | `FullDirSize` | _false_ | When running in long view mode, print the size of directories and their contents |
 | `FuzzyMatching` | _true_ | Enable fuzzy matching for filename/path completions and suggestions |
+| `FuzzyAlgorithm` | _2_ | Either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware) |
 | `FzfPreview` | _false_ | Enable file previews for TAB completion ([fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun). Set to `hidden` to start with preview hidden. Toggle it via <kbd>Alt-p</kbd> |
 | `Icons` | _false_ | Enable/disable icons |
 | `LightMode` | _false_ | Enable the light mode to get some extra performance. See the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section for details |
