@@ -384,6 +384,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--fzytab` | Use fzy for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | |
 | | `--full-dir-size` | If running in long view mode, print the size of directories _and their contents_ |
 | | `--fuzzy-matching` | Enable fuzzy matching for filename/path completions and suggestions |
+| | `--fuzzy-algo` | Fuzzy matching algorithm: either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Defaults to `2` |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
 | | `--icons-use-file-color` | Icons color follow the corresponding file color (only if compiled with icons-in-terminal or nerd-fonts support) |
 | | `--int-vars` | Enable the use of internal variables |
