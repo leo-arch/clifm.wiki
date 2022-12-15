@@ -404,7 +404,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-file-cap` | Do not check for files capabilities when listing files |
 | | `--no-file-ext` | Do not check files extension when listing files |
 | | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
-| | `--no-follow-symlink` | Do not follow symlinks when listing files |
+| | `--no-follow-symlinks` | Do not follow symlinks when listing files |
 | | `--no-highlight` | Disable [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) |
 | | `--no-history` | Do not write commands into the history file |
 | | `--no-open-auto` | Same as `no-cd-auto`, but for regular files |
