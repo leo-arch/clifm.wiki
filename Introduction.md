@@ -423,6 +423,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--secure-cmds` | Filter commands sent to the OS to minimize the danger of command injection when running in untrusted environments. Consult the [secure commands section](https://github.com/leo-arch/clifm/wiki/Specifics#b-secure-commands)
 | | `--secure-env` | Run **clifm** in a secure environment (regular mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
 | | `--secure-env-full` | Run **clifm** in a secure environment (full mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
+| | `--sel-file=FILE` | Set FILE as custom [selections file](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) (since version 1.9.1) |
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
 | | `--shotgun-file=FILE` | Set FILE as [shotgun's](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) configuration file. Only effective if used with `--preview` |
 | | `--si` | Calculate sizes in powers of 1000 instead of 1024, as defined by the International System of Units (SI) | 
