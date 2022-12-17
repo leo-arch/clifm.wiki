@@ -170,6 +170,7 @@ The following is the list of options provided by the configuration file:
 | `SplashScreen` | _false_ | Print **clifm**'s logo screen at startup |
 | `StartingPath` | Current working directory | Specify **clifm**'s starting path. This option is overridden by `RestoreLastPath` |
 | `Suggestions` | _true_ | Enable [auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
+| `SuggestCmdDesc` | _true_ | Suggest a brief description for internal commands (since version 1.9.2) |
 | `SuggestFiletypeColor` | _false_ | It set to true, suggest file names using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SuggestionStrategy` | _ehfjbac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SyntaxHighlighting` | _true_ | Enable/disable [syntax highlighting](#syntax-highlighting) | 
@@ -748,7 +749,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 
 <sup>4</sup> Fuzzy suggestions are supported. For example, `dwn > Downloads`. Enable this feature via the `--fuzzy-matching` command line switch or setting `FuzzyMatching` to `true` in the configuration file. There are two fuzzy matching algorithms available: `1` (faster, but not Unicode aware), and `2` (slower, Unicode aware). You can set this option via the `--fuzzy-algo` command line switch or the `FuzzyAlgorithm` option in the configuration file. It defaults to `2`.
 
-<sup>5</sup> You can disable this feature via the `SuggestCmdDesc` option in the configuration file.
+<sup>5</sup> You can disable this feature via the `SuggestCmdDesc` option in the configuration file (since version 1.9.2).
 
 Bear in mind that suggestions for ELN's, aliases, bookmarks names, the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je), just as file names and paths (if fuzzy-suggestions are enabled) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
 
