@@ -738,6 +738,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 | 8 | Aliases names | Always |
 | 9 | Bookmarks names | Always |
 | 10 | ELN's | Always |
+| 11 | Brief description for internal commands | First word<sup>5</sup> |
 
 <sup>1</sup> Only provided `autocd` (for directories) and/or `auto-open` functions are enabled (default). Otherwise, the checks are made only for the second or more words.
 
@@ -746,6 +747,8 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 <sup>3</sup> Command names are checked in the following order: **clifm** internal commands, command names in `PATH`, shell builtins.
 
 <sup>4</sup> Fuzzy suggestions are supported. For example, `dwn > Downloads`. Enable this feature via the `--fuzzy-matching` command line switch or setting `FuzzyMatching` to `true` in the configuration file. There are two fuzzy matching algorithms available: `1` (faster, but not Unicode aware), and `2` (slower, Unicode aware). You can set this option via the `--fuzzy-algo` command line switch or the `FuzzyAlgorithm` option in the configuration file. It defaults to `2`.
+
+<sup>5</sup> You can disable this feature via the `SuggestCmdDesc` option in the configuration file.
 
 Bear in mind that suggestions for ELN's, aliases, bookmarks names, the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je), just as file names and paths (if fuzzy-suggestions are enabled) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
 
