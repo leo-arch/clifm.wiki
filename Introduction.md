@@ -301,6 +301,7 @@ The following commands/keybindings are also available:
 | Command / Keybinding | Action |
 | --- | --- |
 | `?` / `help` | Print some basic usage examples |
+| `cmd<TAB>` | Get the list of available commands together with a brief description (since version 1.9.2) |
 | `help TOPIC` | Get help for a given topic. Type `help <TAB>` to get a list of available help topics |
 | CMD `-h` / `--help` | Access the help section for the command `CMD` |
 | <kbd>F1</kbd> | Access the manpage (the full description/help is here) |
