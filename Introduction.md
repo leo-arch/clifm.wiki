@@ -266,6 +266,8 @@ make -f misc/haiku/Makefile uninstall
 sudo port install clifm
 ```
 
+To build and install from git see https://github.com/leo-arch/clifm/issues/183#issuecomment-1364012608.
+
 ---
 
 ### Custom installation directory
