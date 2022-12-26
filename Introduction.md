@@ -511,11 +511,12 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories | `n file` or `n dir/` - <kbd>Alt-n</kbd> | [Here](#n-new-file-dir-n) |
 | | `net` | _[NAME] [edit] [m, mount NAME] [u, unmount NAME]_ | Manage remote file systems | `net mount smb_work` | [Here](#net-name-edit-m-mount-name-u-unmount-name) |
 | `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ | `o5` | [Here](#o-open-elnfile-application) |
+| `oc` | | _FILE..._ | Interactively change files ownership | `oc file.txt` | [Here](#oc-elnfile-) |
 | | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) | `opener xdg-open` | [Here](#opener-default-application) |
 | `ow` | | _ELN/FILE [APPLICATION]_ | Open _FILE_ with selected application | `ow 5` | [Here](#ow-elnfilename-application)
 | `p`, `pr` | `prop` | _FILE..._ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-pr-prop-elnfile--n) |
 | | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
-| `pc` | | _FILE..._ | Interactively edit file permissions | `pc file.txt` | [Here](#pc-elnfile-) | 
+| `pc` | | _FILE..._ | Interactively change files permissions | `pc file.txt` | [Here](#pc-elnfile-) |
 | `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-prof-profile-ls-list-set-add-del-profile) |
 | `pg` | `pager` | _[on, off, status, NUM]_ | Handle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager | `pg on` | [Here](#pg-pager-on-off-status-num) |
 | | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin-filedir) |
@@ -619,6 +620,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [n, new](#n-new-file-dir-n)
 * [net](#net-name-edit-m-mount-name-u-unmount-name)
 * [o, open](#o-open-elnfile-application)
+* [oc](#oc-elnfile-)
 * [opener](#opener-default-application)
 * [ow](#ow-elnfilename-application)
 * [p, pr, prop](#p-pr-prop-elnfile--n)
@@ -1383,6 +1385,34 @@ If the file to be opened is an archive/compressed file, the archive function (se
 
 ---
 
+#### **oc** _ELN/FILE ..._
+
+Standing for `ownership changer`, `oc` allows you to interactively edit ownership of files passed as arguments.
+
+A new prompt is displayed using the actual ownership of the file(s) to be edited as template. If editing multiple files _with different ownership_, only common ownership (both user and primary group) is set in the ownership template. Example:
+
+```sh
+oc 12
+Edit file ownership (Ctrl-d to quit)
+> root:root
+```
+
+Once in the prompt, supported values are: `user`, `user:group`, and `:group` (ID numbers are supported as well).
+
+Examples:
+
+| Command | Description |
+| --- | --- |
+| `root` or `0` | Change user to `root` |
+| `:video` or `:981` | Change primary group to `video` |
+| `peter:audio` or `1000:986` or `peter:986` or `1000:audio` | Change user to `peter` and primary group to `audio` |
+
+Recursion is not supported. Use **chown**(1) with the `-R` flag instead.
+
+Use the [`pc` command](#pc-elnfile-) to edit files permissions.
+
+---
+
 #### **opener** _[default] [APPLICATION]_
 
 With no argument, prints the currently used resource opener (by default, `Lira`, clifm's built-in opener). Otherwise, set _APPLICATION_ as opener or, if `default` is passed instead, use `Lira`.
@@ -1421,7 +1451,7 @@ Both symbolic and octal notation for the new permission set are allowed. Example
 
 ```sh
 pc 12
-Edit file permissions ('Ctrl-d' to quit)
+Edit file permissions (Ctrl-d to quit)
 > rw-------
 ```
 
@@ -1437,9 +1467,11 @@ or, using octal notation:
 > 710
 ```
 
-Recursivelly setting file permissions is not supported. Use **chmod**(1) with the `-R` flag instead.
+Recursion is not supported. Use **chmod**(1) with the `-R` flag instead.
 
 If you just need to toggle the executable permission bit on a file, you can use the [`te` command](#te-files).
+
+Use the [`oc` command](#oc-elnfile-) to edit files ownership.
 
 ---
 
