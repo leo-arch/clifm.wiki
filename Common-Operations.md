@@ -135,7 +135,8 @@ The URI file scheme for local file systems is also supported. For example, `file
 | Restore (undelete) trashed files | `u` |  <kbd>Ctrl-Alt-u</kbd> |
 | Empty the trash can | `t clear` | |
 | Remove `FILE` from trash | `t del` | |
-| Edit file permissions of `FILE`(s) | `pc FILE...` |
+| Interactively change permissions of `FILE`(s) | `pc FILE...` |
+| Interactively change ownership of `FILE`(s) | `oc FILE...` |
 | Duplicate `FILE`(s) | `d FILE(s)` | |
 | Archive/compress `FILE`(s) | `ac FILE...` | |
 | Dearchive/decompress `FILE` | `ad FILE` | |
