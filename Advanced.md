@@ -593,7 +593,7 @@ If you need rather to operate only on _some_ files of a given group, just hit <k
 p sel<TAB>
 ```
 
-To list and choose from selected files.
+to list and choose from selected files.
 
 Or
 
@@ -601,7 +601,7 @@ Or
 p =d<TAB>
 ```
 
-To list and choose from all directories in the current directory.
+to list and choose from all directories in the current directory.
 
 Or
 
@@ -609,7 +609,7 @@ Or
 p *.pdf<TAB>
 ```
 
-To list and choose from all PDF files in the current directory.
+to list and choose from all PDF files in the current directory.
 
 Note that these automatic expansions can be used as well with any shell command, say **ls**(1):
 
