@@ -76,7 +76,7 @@ Reasons to avoid **clifm**:
 
 * I don't like new stuff: old, venerable programs are enough for me
 
-* **Clifm** is a horrible name (and nobody wants a horrible name)
+* **Clifm** is a horrible name (and nobody wants to use a program with a horrible name)
 
 Who is **clifm** aimed to then?
 
