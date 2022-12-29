@@ -461,10 +461,11 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 
 **NOTE 2**: Arguments enclosed in square brackets (`[]`) are optional.
 
-**NOTE 3**: When running commands via `sudo` (or `doas`) no **clifm** (internal) command will work, for the simple reason that `sudo` (or `doas`) doesn't know anything about these commands: they only know about commands in `PATH`. However, you can always run **clifm** as root (e.g. `sudo clifm`) or run a new instance of the program via the [X command](https://github.com/leo-arch/clifm/wiki/Introduction/#x-x-dir) (note the uppercase).
+**NOTE 3**: When running commands via `sudo` (or `doas`) no **clifm** (internal) command will work, for the simple reason that `sudo` (or `doas`) doesn't know anything about these commands: they only know about commands in `PATH`. However, you can always run **clifm** as root (e.g. `sudo clifm`) or run a new instance of the program via the [`X` command](https://github.com/leo-arch/clifm/wiki/Introduction/#x-x-dir) (note the uppercase).
 
 | Short format | Long format | Options | Short description | Example | Full description |
 | --- | --- | --- | --- | --- | --- |
+| `...` | | | This is the fastback function, which allows you to quickly change to any parent directory | `... > ~/Dowloads` | [Here](#fastback) |
 | | | _FILE/DIR_ | Open _FILE_ or change to _DIR_. Auto-open (`ao`) and autocd (`acd`) must be set to on (default) | `/media` or `12` (provided `12` is a valid ELN) | [Here](#filedir) |
 | `/` | | _PATTERN [-filetype] [-x] [DIR]_ | Search for files | `/*.png` | [Here](#pattern--filetype--x-dir) |
 | `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell | `;chmod 644 45` (change permissions of the file whose ELN is 45) | [Here](#cmd-cmd) |
@@ -557,11 +558,6 @@ In case of ELN-filename conflict the backslash can be used to prevent ELN expans
 #### Fused parameters
 **Clifm** supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion and auto-suggestions for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a **clifm** command, escape the file name to prevent the split; for example: `s \o12`.
 
-#### Fastback function
-**Clifm** implements a fastback function, that is to say, the conversion of `... n` or `cmd ... n` into `../.. n` or `cmd ../.. n`. In other words, subsequent dots after `..` will be converted each into `/..`. For example, if you are in your home directory and type `...` or `cd ...`, and since `...` amounts to `../..`, you will be taken to the root directory. TAB completion and suggestions are available for this function.
-
-<p align="left"><img src="https://i.postimg.cc/1RNqXZwf/fastback.png"></p>
-
 #### Commands history
 
 Just like most shells out there, **clifm** keeps a record, not only of [visited directories](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln), but also of entered commands. Use the <kbd>Up</kbd> and <kbd>Down</kbd> keys to move backwards and forwards through this list. However, not everything is recorded: there is no need to fullfil this list with useless commands. This is the list of excluded entries:
@@ -575,6 +571,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 ---
 ## List of commands
 
+* [...](#fastback)
 * [FILE/DIR](#filedir)
 * [/PATTERN](#pattern--filetype--x-dir)
 * [;CMD](#cmd-cmd)
@@ -654,6 +651,12 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [x, X](#x-x-dir)
 
 ---
+
+#### Fastback
+
+**Clifm** implements a fastback function, that is to say, the conversion of `... n` or `cmd ... n` into `../.. n` or `cmd ../.. n`. In other words, subsequent dots after `..` will be converted each into `/..`. For example, if you are in your home directory and type `...` or `cd ...`, and since `...` amounts to `../..`, you will be taken to the root directory. TAB completion and suggestions are available for this function.
+
+<p align="left"><img src="https://i.postimg.cc/1RNqXZwf/fastback.png"></p>
 
 #### _FILE/DIR_
 
