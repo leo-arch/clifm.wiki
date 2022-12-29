@@ -658,6 +658,8 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 
 <p align="left"><img src="https://i.postimg.cc/1RNqXZwf/fastback.png"></p>
 
+A similar function is provided by the [backdir command](#bd-name).
+
 #### _FILE/DIR_
 
 If the **autocd** and **auto-open** functions are enabled, which is the default, open _FILE_ or change directory to _DIR_. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. See the [open](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application) and [cd](https://github.com/leo-arch/clifm/wiki/Introduction#cd-elndir) commands respectively. If the file is not a directory, it will be opened with the default associated application (see the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import)). To open the file with a different application, use the [`ow` command](#ow-elnfilename-application) or append the desired application to the end of the input string. Ex: `file app`. Of course, `app file` also works.
