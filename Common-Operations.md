@@ -109,7 +109,7 @@ By default, and unlike the **ls**(1) shell command, **clifm** lists files automa
 
 <sup>1</sup> In the last years there have been some projects aimed to implement an `autols` function on regular shells. See [auto-ls.fish](https://github.com/mattmc3/auto-ls.fish), [autols](https://github.com/ayosec/autols), and [auto-ls](https://github.com/desyncr/auto-ls). \
 <sup>2</sup> Only provided that `/some/deep/directory` has been already visited and is in the jump database. See the [jump section](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) for more information. \
-<sup>3</sup> Fastback function: Each dot (`.`) after the first two dots means one more directory to go up. Thus, to go up four directories at once enter 5 dots: `.....` \
+<sup>3</sup> Fastback function: Each dot (`.`) after the first two dots means one more directory to go up. Thus, to go up four directories at once enter 5 dots: `.....` (the corresponding target will be suggested) \
 <sup>4</sup> Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks  section](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks). \
 <sup>5</sup> A directory must be already pinned. See the [pin command](https://github.com/leo-arch/clifm/wiki/Introduction#pin-filedir).
 
