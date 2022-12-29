@@ -658,7 +658,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 
 <p align="left"><img src="https://i.postimg.cc/1RNqXZwf/fastback.png"></p>
 
-A similar function is provided by the [backdir command](#bd-name).
+A similar function is provided by the [backdir function](#bd-name).
 
 #### _FILE/DIR_
 
