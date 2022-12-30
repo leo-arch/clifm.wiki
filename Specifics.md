@@ -82,7 +82,7 @@ Up to version 1.6, most config files (exception made of `clifmrc`, the main conf
 
 Those already using previous versions of **clifm** will be asked, after installing and running the latest version for the first time, whether they want to automatically rename their configuration files using the new file extension. Files will only be renamed, so that nothing will be lost and the transition should be as smooth as possible.
 
-**Note**: In case some keyboard bindings do not work, just restart**clifm**.
+**Note**: In case some keyboard bindings do not work, just restart **clifm**.
 
 #### Manual transition
 
