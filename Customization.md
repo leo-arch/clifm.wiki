@@ -110,10 +110,11 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `sb` | Shell builtins |
 | `sc` | Aliases and shell command names |
 | `sd` | Internal commands description |
-| `sf` | ELN's plus bookmark, file, tag, and directory names |
+| `sf` | ELN, bookmark, tag, and file names |
 | `sh` | Commands history entries |
 | `sp` | Suggestions pointer (ex: `12 > filename`, where `>` is the suggestion pointer) |
 | `sx` | **Clifm**'s internal commands and parameters |
+| `sz` | File names (fuzzy) |
 
 **File properties**
 | Code | Description |
