@@ -446,6 +446,8 @@ If not specified, the first workspace will be used. To start in a different work
 | `@` | Symbolic link |
 | `*` | Executable file |
 | `=` | Socket |
+| `+` | Block device |
+| `-` | Character device |
 | `\|` | FIFO/pipe |
 | `?` | Unknown |
 
