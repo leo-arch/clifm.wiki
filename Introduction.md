@@ -444,6 +444,7 @@ If not specified, the first workspace will be used. To start in a different work
 | --- | --- |
 | `/` | Directory |
 | `@` | Symbolic link |
+| `!` | Broken symbolic link |
 | `*` | Executable file |
 | `=` | Socket |
 | `+` | Block device |
