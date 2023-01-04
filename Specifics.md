@@ -30,14 +30,16 @@ The following variables are read (if set) at initialization time:
 
 | Variable name | Description |
 | --- | --- |
-| `CLIFM_FILE_COLORS` | A colon separated list of file type color codes in the same form specified in the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) |
-| `CLIFM_EXT_COLORS` | Same as above, but for file extensions |
-| `CLIFM_IFACE_COLORS` | Same as above, but for different elements of [**clifm**'s interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) |
+| `CLIFM_FILE_COLORS` | A colon separated list of file type color codes<sup>1</sup> |
+| `CLIFM_EXT_COLORS` | Same as above, but for file extensions<sup>1</sup> |
+| `CLIFM_IFACE_COLORS` | Same as above, but for different elements of [**clifm**'s interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface)<sup>1</sup> |
 | `NO_COLOR` / `CLIFM_NO_COLOR` | Instruct **clifm** to run colorless |
 | `CLIFM_FORCE_COLOR` | Force **clifm** to use colors (even if the terminal informs that it does not support colors) |
 | `CLIFM_FILTER` | Define a [files filter](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters). If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
 | `CLIFM_SUDO_CMD` | Define the authentication program to use (mostly used to mount an archive or by the `prepend-sudo` function, by default bound to <kbd>Alt-v</kbd>). If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD) |
 | `FZF_DEFAULT_OPTS` | Options to be passed to FZF (if used for TAB completion) |
+
+<sup>1</sup> Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
 Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Advanced#stealth-mode), **clifm** sets the following environment variables:
 
