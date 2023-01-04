@@ -246,6 +246,23 @@ InterfaceColors="el=MY_SPECIAL_COLOR:"
 
 <sup>1</sup> This only applies to `FiletypeColors`, `InterfaceColors`, `ExtColors`, and `DirIconColor`. `Prompt` and `WarningPromptStr` lines use full ANSI escape sequences instead.
 
+
+### Environment
+
+You can also set colors using the following environment variables:
+
+| Name | Description |
+| --- | --- |
+| `CLIFM_FILE_COLORS` | File type colors |
+| `CLIFM_IFACE_COLORS` | Interface colors |
+| `CLIFM_EXT_COLORS` | File extension colors |
+
+For example, to temporarily set directories color to white run **clifm** as follows:
+
+```sh
+CLIFM_FILE_COLORS="di=01;37:ed=02;37:nd=04;37" CLIFM_IFACE_COLORS="fc=02;37" clifm
+```
+
 ### Terminal color capabilities
 
 To test your terminal color capabilities use the [colors script](https://github.com/leo-arch/clifm/blob/master/plugins/colors.sh) (in the plugins directory). You can also run [msgcat(1)](https://www.man7.org/linux/man-pages/man1/msgcat.1.html) as follows:
