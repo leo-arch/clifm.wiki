@@ -48,7 +48,7 @@
 [Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) \
 [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
 [Light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) \
-[Stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode) \
+[Stealth mode (incognito)](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode) \
 [Disk usage analyzer mode](https://github.com/leo-arch/clifm/wiki/Specifics#disk-usage-analyzer) \
 [Desktop notifications](https://github.com/leo-arch/clifm/wiki/Specifics#desktop-notifications) \
 [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment) \
