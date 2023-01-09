@@ -605,7 +605,7 @@ For example, the following line, as stored in the bookmarks file (`$XDG_CONFIG_H
 [m]mnt:/media/mount
 ```
 
-Both shortcuts and names can be used to access your bookmarks. See below.
+Both shortcuts and names can be used to access your bookmarks. See below. \
 **Note**: Bear in mind that `a`, `d`, `q`, `e`, `add`, `del`, `quit`, and `edit` are reserved bookmark keywords and cannot be used as bookmark names or shortcuts.
 
 Bookmarks can be managed either from the command line of from the bookmarks screen.
@@ -615,7 +615,7 @@ Bookmarks can be managed either from the command line of from the bookmarks scre
 The general syntax for the bookmarks command is as follows:
 
 ```sh
-bm, bookmarks [a, add FILE [NAME] [SHORTCUT]] [d, del [NAME]] [edit [APP]]
+bm, bookmarks [a, add FILE NAME [SHORTCUT]] [d, del [NAME]] [edit [APP]]
 ```
 
 You can list, access, create, delete, and edit bookmarks from the command line as follows:
@@ -623,8 +623,8 @@ You can list, access, create, delete, and edit bookmarks from the command line a
 | Command | Description |
 | --- | --- |
 | `bm <TAB>` | List available bookmarks (only _names_ are listed, not shortcuts) |
-| `bm add /media/mount mnt` | Bookmark the directory `/media/mount` as `mnt` |
-| `bm mnt` | Change/open the bookmark named `mnt`<sup>1</sup> |
+| `bm add /media/mount mnt` | Bookmark the directory `/media/mount` as `mnt`<sup>1</sup> |
+| `bm mnt` | Change to/open the bookmark named `mnt` |
 | `bm del mnt` | Delete the bookmark named `mnt`<sup>2</sup> |
 | `bm edit` | Edit the bookmarks file |
 
