@@ -606,6 +606,7 @@ For example, the following line, as stored in the bookmarks file (`$XDG_CONFIG_H
 ```
 
 Both shortcuts and names can be used to access your bookmarks. See below.
+**Note**: Bear in mind that `a`, `d`, `q`, `e`, `add`, `del`, `quit`, and `edit` are reserved bookmark keywords and cannot be used as bookmark names or shortcuts.
 
 Bookmarks can be managed either from the command line of from the bookmarks screen.
 
