@@ -481,7 +481,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `bb` | `bleach` | _ELN/FILE..._ | Rename file names using only safe characters | `bb Downloads/*` | [Here](#bb-bleach-elnfile--n) |
 | `bd` | | _NAME_ | Change to parent directory matching _NAME_ | `bd git` | [Here](#bd-name) |
 | `bl` | | _ELN/FILE..._ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl-elnfile--n) |
-| `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_ | Manage bookmarks | `bm mybookmark` - <kbd>Alt-b</kbd> | [Here](#bm-bookmarks-a-add-path-d-del-edit-shortcut-name) |
+| `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_ | Manage bookmarks | `bm mybookmark` - <kbd>Alt-b</kbd> | [Here](#bm-bookmarks) |
 | `br` | `bulk` | _ELN/FILE ... n_ | Bulk rename files | `br sel` | [Here](#br-bulk-elnfile--n) |
 |  `c`, `l`, `m`, `md`, `r` | | | Copy, create a symlink, move/rename files, create a directory, and delete files respectively | `m 34 2` (move the file whose ELN is `34` to the directory whose ELN is `2`) | [Here](#c-l-e-edit-m-md-r) |
 | | `colors` | | Print the list of currently used color codes | `colors` | [Here](#colors) |
@@ -586,7 +586,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [b, back](#b-back-h-hist-clear-eln)
 * [bb, bleach](#bb-bleach-elnfile--n)
 * [bd](#bd-name)
-* [bm, bookmarks](#bm-bookmarks-a-add-path-d-del-edit-shortcut-name)
+* [bm, bookmarks](#bm-bookmarks)
 * [br, bulk](#br-bulk-elnfile--n)
 * [c, l, m, md, r](#c-l-e-edit-m-md-r)
 * [colors](#colors)
@@ -904,23 +904,9 @@ Create symbolic links (in the current directory) for each specified file. The us
 
 ---
 
-#### **bm, bookmarks** _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_
+#### **bm, bookmarks**
 
-With no argument, open the bookmarks menu. Here you can cd into the desired bookmark by entering either its ELN, its shortcut or its name. In this screen you can also add, remove or edit your bookmarks by simply typing 'e' to edit the bookmarks file, which is simply a list of lines with this format:
-
-```sh
-[shortcut]name:path
-```
-Example:
-```sh
-[d]documents:/home/user/documents
-```
-
-If you want to add or remove a bookmark directly from the command line, use the `a` and `d` arguments respectively. Example: `bm a /media/misc` or `bm d`. You can also open a bookmark by typing `bm SHORTCUT` or `bm NAME` (in which latter case TAB completion and auto-suggestions are available).
-
-A handy use for the bookmarks function, provided the expand-bookmarks option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion (and auto-suggestions).
-
-To operate on specific bookmarks (just as if they were any other file) use the [`b:` construct](https://github.com/leo-arch/clifm/wiki/Common-Operations#operating-on-specific-bookmarks).
+Please refer to the [bookmarks section](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks)
 
 ---
 
