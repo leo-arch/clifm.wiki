@@ -592,14 +592,14 @@ pp5
 `bm` (short for `bookmarks`) is the command used to manage user bookmarks. The general syntax for this command is this:
 
 ```sh
-bm, bookmarks [a, add PATH] [d, del] [edit] [SHORTCUT, NAME]
+bm, bookmarks [a, add FILE [NAME] [SHORTCUT]] [d, del [NAME]] [edit [APP]]
 ```
 
-With no argument, `bm` opens the bookmarks menu (<kbd>Alt-b</kbd> is also available). Here you can cd into the desired bookmark by entering either its ELN, its shortcut or its name.
+With no argument, `bm` opens the bookmarks menu (<kbd>Alt-b</kbd> is also available). Here you can cd into the desired bookmark by entering either its ELN, shortcut, or name.
 
 If we consider the first line of this image, `1` is the ELN, `h` the shortcut, and `home` the name of this bookmark.
 
-In this screen you can also add, remove or edit your bookmarks by simply typing 'e' to edit the bookmarks file (<kbd>F11</kbd> is available as well), which is simply a list of lines with this format:
+In this screen you can also add, remove or edit your bookmarks by simply entering `e` to edit the bookmarks file (<kbd>F11</kbd> is available as well), which is simply a list of lines with this format:
 
 ```sh
 [shortcut]name:path
@@ -613,19 +613,15 @@ For example:
 
 To delete a bookmark, just remove the corresponding line from the bookmarks file (`$XDG_CONFIG_HOME/clifm/profiles/NAME/bookmarks.clifm`).
 
-If you want to add or remove a bookmark directly from the command line, use the `a` and `d` arguments respectively. Example:
+Bookmarks can also be created and deleted directly from the command line via the `add` and `del` arguments respectively (the `a` and `d` shortcuts are also available). A few examples:
 
-```sh
-bm a /media/misc
-```
+| Command | Description |
+| --- | --- |
+| `bm add /media/mount mnt` | Bookmark the directory `/media/mount` as `mnt`:
+| `bm del mnt` | Delete the bookmark named `mnt`<sup>1</sup> |
+| `bm mnt` | Change/open the bookmark named `mnt` |
 
-or
-
-```sh
-bm d
-```
-
-You can also open a bookmark by typing `bm SHORTCUT` or `bm NAME` (in which latter case TAB completion and auto-suggestions are available).
+<sup>1</sup> Enter `bm del <TAB>` to get the list of available bookmarks.
 
 A handy use for the bookmarks function, provided the `expand-bookmarks` option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion and the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions).
 
