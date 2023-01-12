@@ -521,7 +521,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `p`, `pr` | `prop` | _FILE..._ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-pr-prop-elnfile--n) |
 | | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
 | `pc` | | _FILE..._ | Interactively change files permissions | `pc file.txt` | [Here](#pc-elnfile-) |
-| `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-prof-profile-ls-list-set-add-del-profile) |
+| `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-prof-profile-ls-list-set-add-del-profile-rename-profile-new_name) |
 | `pg` | `pager` | _[on, off, status, NUM]_ | Handle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager | `pg on` | [Here](#pg-pager-on-off-status-num) |
 | | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin-filedir) |
 | | `prompt` | _[NAME, list, edit, reload]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt-name-list-edit-reload) |
@@ -626,7 +626,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [p, pr, prop](#p-pr-prop-elnfile--n)
 * [path, cwd](#path-cwd)
 * [pc](#pc-elnfile-)
-* [pf, prof, profile](#pf-prof-profile-ls-list-set-add-del-profile) 
+* [pf, prof, profile](#pf-prof-profile-ls-list-set-add-del-profile-rename-profile-new_name) 
 * [pg, pager](#pg-pager-on-off-status-num)
 * [pin](#pin-filedir)
 * [prompt](#prompt-name-list-edit-reload)
@@ -1469,9 +1469,9 @@ Use the [`oc` command](#oc-elnfile-) to edit files ownership.
 
 ---
 
-#### **pf, prof, profile** _[ls, list] [set, add, del PROFILE]_
+#### **pf, prof, profile** _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_
 
-With no arguments, prints the name of the currently used profile. Use the `ls` or `list` option to list available profiles. To switch, add or delete a profile, use the `set`, `add`, and `del` options respectively followed by the corresponding profile name.
+With no arguments, prints the name of the currently used profile. Use the `ls` or `list` option to list available profiles. To switch, add, delete or rename a profile, use the `set`, `add`, `del`, and `rename` options respectively.
 
 Bear in mind that, when switching profiles, command line arguments will be ignored.
 
