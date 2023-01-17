@@ -21,13 +21,13 @@
 | --- | --- |
 ![CLI](https://i.postimg.cc/mgWChcgd/cli.png) | ![TUI](https://i.postimg.cc/fLy01m8b/tui.png) |
 
-**Clifm** is, as its very name suggests, a **C**ommand **L**ine **I**nterface **F**ile **M**anager for the Unix terminal.<sup>1</sup>
+**Clifm**, as its very name suggests, is a **C**ommand **L**ine **I**nterface **F**ile **M**anager for the Unix terminal.<sup>1</sup>
 
 Though there is no general agreement regarding the distinction between CLI and TUI interfaces,<sup>2</sup> we can stick to the following brief explanation in order to understand what **clifm** is.
 
 The difference between these two kinds of interfaces relies basically on the way the user interacts with the program, and ultimately, with the resources the program is able to handle (in our case, the files system): 
 
-* A [TUI program](https://en.wikipedia.org/wiki/Text-based_user_interface) (_aka_ text-menu driven or curses-based interface) provides the user a quasi-graphical interface. By means of this interface the user interacts with the program mainly via text menus (controlled usually via the arrow keys and the mouse) and keyboard shortcuts. [Midnight Commander](https://midnight-commander.org/) is perhaps the most iconic TUI program, and not only among terminal file managers.
+* A [TUI program](https://en.wikipedia.org/wiki/Text-based_user_interface) (_aka_ text-menu driven or curses-based interface) provides the user a semi-graphical interface (as described by the [Debian Wiki](https://wiki.debian.org/UserInterface?highlight=%28CategoryCommandLineInterface%29)). By means of this interface the user interacts with the program mainly via text menus (controlled usually via the arrow keys and the mouse) and keyboard shortcuts. [Midnight Commander](https://midnight-commander.org/), a Unix clone of the archetypal [Norton Commander](https://en.wikipedia.org/wiki/Norton_Commander), is one of the most iconic TUI programs.
 
 * [CLI programs](https://en.wikipedia.org/wiki/Command-line_interface) use a command interpreter (or shell) to receive commands entered by the user and then execute the corresponding actions: the user-program interaction is made entirely via text. In other words, a CLI program is a [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop). The basic structure is always the same: **R**ead (user input via a command line), **E**valuate/Execute the command, **P**rint the results, **L**oop (start all over again).<sup>3</sup> Your everyday shell (say Bash, ZSH or Fish) is such a REPL or command line program.
 
