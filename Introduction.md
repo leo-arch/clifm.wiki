@@ -380,7 +380,6 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--data-dir=DIR` | Load data files, such as plugins, color schemes, and default configuration files, from `DIR`. Usually, this directory is `/usr/local/share` or `/usr/share` |
 | | `--disk-usage` | Show disk usage (free/total) for the filesystem the current directory belongs to |
 | | `--enable-logs` | Enable program logs. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log-clear-on-off-status) for more information |
-| | `--expand-bookmarks` | Expand [bookmark](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) names into the corresponding bookmark paths. TAB completion and auto-suggestions for bookmark names are also available |
 | | `--fzfpreview` | Enable file preview for TAB completion (fzf mode only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun). Implies `--fzftab`. |
 | | `--fzfpreview-hidden` | Same as `--fzfpreview`, but the preview window starts hidden. Toggle it via <kbd>Alt-p</kbd>. |
 | | `--fzftab` | Use fzf for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) (default if `fzf` binary is found). | |
