@@ -677,7 +677,7 @@ Change to the bookmark named `mybm`:
 b:mybm
 ```
 
-Or, to print the file properties of all selected bookmarks (multi-selection is allowed):
+Print the file properties of multiple bookmarks (multi-selection is allowed):
 
 ```sh
 p b:<TAB>
@@ -691,7 +691,7 @@ s b:bm1 b:bm2 b:bm3
 
 to select those bookmarks named `bm1`, `bm2`, and `bm3`.
 
-Or, if you prefer to operate on all bookmarks at once:
+Or, if you prefer to operate on _all bookmarks at once_:
 
 ```sh
 p b:
