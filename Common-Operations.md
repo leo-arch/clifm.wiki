@@ -289,7 +289,7 @@ If using the TAB completion in FZF mode, you can operate only on _some_ selected
 CMD sel<TAB>
 ```
 
-**Note**: since version 1.9.9 the `s:` construct can be used as well. Unlike `sel`, however, this new construct can be used as first word (i.e. it does not need to follow a command). For example, to list all selected files just type `s:<TAB>`. 
+**Note**: since version 1.9.9 the `s:` construct can be used as well. Unlike `sel`, however, this new construct can be used as first word (i.e. it does not need to be preceded by a command). For example, to list all selected files just type `s:<TAB>`. 
 
 The list of selected files will be displayed. Choose one or more of them (use <kbd>TAB</kbd> to mark entries) to operate only on those specific files. For example, to print the file properties of some specific selected files: `p sel<TAB>`, select the files you want via <kbd>TAB</kbd>, press <kbd>Enter</kbd> or <kbd>Right</kbd> (marked files will be inserted into the command line), and the press <kbd>Enter</kbd> to run the command, as usual.
 
