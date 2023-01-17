@@ -35,7 +35,7 @@ Now, whenever we think of terminal file managers, we just do not think of a comm
 
 Briefly put, **clifm** feels less like a program running on top of the shell and more like this very shell put into file management mode: it is indeed a **full-featured CLI file manager for the terminal**.
 
-But, why do we want a command line file manager? Kernighan and Pike stated once: "The power of a system comes more from the relationships among programs than from the programs themselves."<sup>4</sup> In other words, **the power of Unix comes not from the TUI, even less from the GUI, but from the shell, from the command line**. Therefore, a file manager entirely based on the command line is no doubt an advantageous way of managing files in a Unix environment.
+But, why do we want a command line file manager? Kernighan and Pike stated once: "The power of a system comes more from the relationships among programs than from the programs themselves."<sup>5</sup> In other words, **the power of Unix comes not from the TUI, even less from the GUI, but from the shell, from the command line**. Therefore, a file manager entirely based on the command line is no doubt an advantageous way of managing files in a Unix environment.
 
 This is our motto indeed: **Stick to the CLI!**
 
@@ -50,7 +50,7 @@ This is our motto indeed: **Stick to the CLI!**
 
 <sup>4</sup> Some TUI file managers allow the user to invoke a built-in shell (or CLI) to run shell commands. However, precisely because it needs to be invoked first, the command line is here normally hidden. This is why a CLI workflow do not play well with TUI applications: the command line, if present at all, is there only indirectly, as a secondary feature. With **clifm**, by contrast, the command line is always already there. In [this link](https://github.com/leo-arch/clifm/wiki/Resources#nix-terminal-file-managers) you will find a list of sites reviewing some of the most popular file managers for the Unix terminal.
 
-<sup>4</sup> _The Unix Programming Environment_, Prentice-Hall, 1984, p. viii. Cf. pp. 71, 100, and 170 as well. You can also take a look at [this excellent article](http://etutorials.org/linux+systems/red+hat/chapter+13.+advanced+shell+usage+and+shell+scripts/13.1+the+power+of+the+unix+shell/).
+<sup>5</sup> _The Unix Programming Environment_, Prentice-Hall, 1984, p. viii. Cf. pp. 71, 100, and 170 as well. You can also take a look at [this excellent article](http://etutorials.org/linux+systems/red+hat/chapter+13.+advanced+shell+usage+and+shell+scripts/13.1+the+power+of+the+unix+shell/). About the advantages of the CLI see also [this Debian wiki article](https://wiki.debian.org/CommandLine?highlight=%28CategoryCommandLineInterface%29).
 
 ---
 
