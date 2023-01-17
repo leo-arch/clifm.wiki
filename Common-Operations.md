@@ -671,6 +671,8 @@ List available bookmarks:
 b:<TAB>
 ```
 
+**Note**: Prior to version 1.9.9, `b:<TAB>` lists bookmark paths instead of bookmark names.
+
 Change to the bookmark named `mybm`:
 
 ```sh
