@@ -684,17 +684,22 @@ If any of the above steps (in this order) is true, we have a match.
 
 ### The _sel_ keyword
 
-**Clifm** will automatically expand the `sel` keyword: `sel` indeed amounts to `file1 file2 file3 ...`. In this way, you can use the `sel` keyword with any command.
+**Clifm** will automatically expand the `sel` keyword: `sel` indeed amounts to `file1 file2 file3 ...`.
 
-TAB completion is available for this keyword. Just type `sel` and, without appending a space char, press <kbd>TAB</kbd>: selected files will be listed. Choose one to operate on one specific selected file. If you want to operate rather on _all_ selected files, just use the `sel` keyword, without TAB completing it.
+**Note**: Since version 1.9.9, `s:` can be used in place of `sel`, to be in line with `t:` (for [tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files)) and `b:` (for [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks)). This avoids the conflict between [`sel` as command](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) and `sel` as keyword.
 
-If you want to set the executable bit on several files, for instance, simply select the files you want and then run this command: `chmod +x sel`. Or, if you want to copy or move several files into some directory: `c sel 12`, or `m sel 12` (provided the ELN 12 corresponds to a directory), respectively.
+#### Usage examples
 
-If the destiny directory is omitted, selected files are copied into the current working directory, that is to say, `m sel` amounts to `m sel .`. 
+| Command | Description |
+| --- | --- |
+| `sel<TAB>` / `s:<TAB>` / `sb` | List currently selected files<sup>1</sup> |
+| `p sel` | List file properties of _all_ selected files |
+| `c sel` | Copy selected files into the current directory<sup>2</sup> |
+| `chmod +x sel` | Set the executable bit on all selected files |
 
-To trash or remove selected files, simply run `t sel` or `r sel` respectively.
+<sup>1</sup> `s:` works exactly as `sel`, except that it does not need to be preceded by a command. `sb` will open the deselection screen.
 
-The same goes for wildcards and braces: `chmod +x *`, for example, will set the executable bit on all files (excluding hidden files) in the current working directory, while `chmod +x file{1,2,3}` will do it for `file1`, `file2`, and `file3` respectively.
+<sup>2</sup> If the destiny directory is omitted, selected files are copied/moved into the current working directory, that is to say, `c sel` amounts to `c sel .`. The same goes for the `m` command. If you want to copy or move several files into some specific directory just specify the desired directory: `c sel 12` or `m sel 12` (provided the ELN 12 corresponds to a directory).
 
 ---
 
