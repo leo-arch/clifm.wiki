@@ -663,32 +663,38 @@ To delete a bookmark, just remove the corresponding line from the bookmarks file
 
 ### Operating on specific bookmarks
 
-Via the `b:` construct (mostly useful if using [TAB completion in FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)) you can operate on one or more specific bookmark paths as you normally do on any other file. For example, you can use it as a quick way of changing to a bookmark:
+Via the `b:` construct you can operate on one or more specific bookmarks as you normally do on any other file.
+
+List available bookmarks:
 
 ```sh
 b:<TAB>
 ```
-to quickly access your bookmarks, select one, and then change to it by simply pressing <kbd>Enter</kbd>.
 
-Or
+Change to the bookmark named `mybm`:
+
+```sh
+b:mybm
+```
+
+Or, to print the file properties of all selected bookmarks (multi-selection is allowed):
 
 ```sh
 p b:<TAB>
 ```
-to print the file properties of selected bookmarks (multi-selection is available).
+
+**Note**: The `b:` construct can be used multiple times in the same command. For example:
+
+```sh
+s b:bm1 b:bm2 b:bm3
+```
+
+to select those bookmarks named `bm1`, `bm2`, and `bm3`.
 
 Or, if you prefer to operate on all bookmarks at once:
 
 ```sh
 p b:
-```
-
-**NOTE**: `:b` also works.
-
-If fuzzy matching is enabled (via the `--fuzzy-match` command line switch), you can get a list of bookmarks filtered by the corresponding query string:
-
-```sh
-s b:work<TAB>
 ```
 
 ---
