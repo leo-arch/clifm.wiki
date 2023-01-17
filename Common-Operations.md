@@ -314,7 +314,7 @@ There are several ways of deselecting files, all of them involving the `ds` comm
 
 **a**. Just enter `ds`: you'll be prompted to select files to be deselected. To deselect all selected files at once, enter `ds *` or press <kbd>Alt-d</kbd>.
 
-**b**. Type `ds`, and then press <kbd>TAB</kbd>: if using FZF for TAB completion, you'll see the list of currently selected files. Mark (using the <kbd>TAB</kbd> key) those files to be deselected and then press <kbd>Enter</kbd>.
+**b**. Type `ds <TAB>`: if running in FZF mode, you'll see the list of currently selected files. Mark (using the <kbd>TAB</kbd> key) those files to be deselected and then press <kbd>Enter</kbd>.
 
 **c**. Via the `fzfdesel` plugin, bound by default to the `**` action. To invoke this plugin, just enter `**`. Here you can fuzzy search/filter  selected files and easily mark those you want for deselection. You can mark individual files, all of them, just as invert the current selection. Once done, just press <kbd>Enter</kbd>.
 
