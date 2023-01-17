@@ -411,6 +411,12 @@ tu :work file1 image.png dir2
 
 Tag expressions, that is, the `t:TAG` construct, are used to operate on tagged files via any command, be it internal or external. A few examples: 
 
+List available tags (multi-selection is allowed - FZF mode only):
+
+```
+t:<TAB>
+```
+
 Print the file properties of all files tagged as `docs`:
 ```
 p t:docs
@@ -718,7 +724,7 @@ Two important tips before starting:
 | --- | --- | --- |
 | `/etc` | [Change directory](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Change the current directory to `/etc`. The `cd` command could be used as well: `cd /etc` |
 | `5` | [Change directory](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Change to the directory whose **ELN**<sup>1</sup> is `5`. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `5` is the directory you want: `5<TAB>` |
-| `bm net` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Change to the bookmark named `net`. You can also press <kbd>Alt-b</kbd> to open the bookmarks screen and select your bookmark from here. `bm <TAB>` can also be used to list available bookmarks |
+| `bm net` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Change to the bookmark named `net` (the same can be achieved via `b:net`). You can also press <kbd>Alt-b</kbd> to open the bookmarks screen and select your bookmark from here. `bm <TAB>` / `b:<TAB>` can also be used to list available bookmarks |
 | `j <TAB>` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | List all visited directories |
 | `j xproj` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | The `j` command allows you to fuzzy jump into already visited directories. In this example, jump to `~/media/data/docs/work/mike/xproject`, provided this directory has been already visited (that is, it is in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)). For more accuracy you can try `j mike xproj`. TAB completion and suggestions are available for this command to make the search easier. For example, `j xproj<TAB>` will list all directories in the jump database matching the given query, in this case, `xproj` |
 | `..` / <kbd>Shift-Up</kbd> / <kbd>Alt-u</kbd> | | Change to the parent directory |
@@ -751,7 +757,7 @@ Two important tips before starting:
 | `s 1-4 8 19-26` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select multiple files in the current directory by ELN. `s <TAB>` is also allowed |
 | `sb` / <kbd>Alt-s</kbd> | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | List currently selected files |
 | `ds` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Deselect a few files. Use `ds *` or <kbd>Alt-d</kbd> to deselect all files at once |
-| `c sel` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Copy selected files into the current directory |
+| `c sel` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Copy selected files into the current directory (since version 1.9.9 `s:` works exactly as `sel`: `c s:`)|
 | `ta *.pdf :mypdfs` | [Tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) | Tag all PDF files in the current directory as `mypdfs` |
 | `p t:mypdfs` | [Tagging files](https://github.com/leo-arch/clifm/wiki/Specifics#file-tags) | Print the file properties of all files tagged as `mypdfs` |
 | `c 34 file_copy` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Create a copy (named `file_copy`) of the file whose ELN is `34`. You can also use the [`d` command](https://github.com/leo-arch/clifm/wiki/Introduction#d-dup-source-dest) to duplicate a file |
