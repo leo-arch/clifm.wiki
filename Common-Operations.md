@@ -673,7 +673,7 @@ Via the `b:` construct you can operate on one or more specific bookmarks as you 
 
 List available bookmarks:
 
-```sh
+```
 b:<TAB>
 ```
 
@@ -681,9 +681,11 @@ b:<TAB>
 
 Change to the bookmark named `mybm`:
 
-```sh
+```
 b:mybm
 ```
+
+**Note**: If unsure about where a bookmark points to, use <kbd>TAB</kbd> as follows: `b:NAME<TAB>`, in this case, `b:mybm<TAB>`.
 
 Print the file properties of multiple bookmarks (multi-selection is allowed):
 
