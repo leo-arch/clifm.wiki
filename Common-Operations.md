@@ -524,10 +524,6 @@ Otherwise, the search starts in `DIR`.
 
 <sup>1</sup> **Clifm** provides three search strategies: glob-only, regex-only, and glob-regex (default). Set the desired search strategy via the `SearchStrategy` option in the configuration file.
 
-### Search history
-
-Search patterns (stored in the general history file) can be accessed via the TAB key. Just type `/` an then press <kbd>TAB</kbd> to get the list of already used search patterns.
-
 ---
 
 ## File details
