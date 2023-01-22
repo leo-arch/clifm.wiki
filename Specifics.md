@@ -555,7 +555,7 @@ TAB completion is available for the following commands/cases:
 | Environment variables | Example: `$t` ➔ <kbd>TAB</kbd> ➔ `$TERM` | :x: | :x: |
 | Users home directory | Example: `~r` ➔ <kbd>TAB</kbd> ➔ `~root/` | :x: | :x: |
 | Paths | | :heavy_check_mark: <sup>1</sup> <sup>2</sup> | :heavy_check_mark: |
-| Search patterns history | Example: `/` ➔ <kbd>TAB</kbd> | :x: | :x: |
+| Search patterns history | Example: `/*` ➔ <kbd>TAB</kbd> | :x: | :x: |
 | Search patterns (quick search) | Example: `/*.pdf` ➔ <kbd>TAB</kbd> | :heavy_check_mark: | :heavy_check_mark: |
 | Wildcards | Example: `s *.[ch]` ➔ <kbd>TAB</kbd> ➔ All files ending with `.c` and `.h` will be listed. Only glob expressions in the _last path component_ will be expanded | :heavy_check_mark: | :heavy_check_mark: |
 | File types | Example: `=x` ➔ <kbd>TAB</kbd> ➔ List all executable files in the current directory. See the [files filter](https://github.com/leo-arch/clifm/wiki/Introduction/#filter-files-with-the-tab-key) section for more information | :heavy_check_mark: | :heavy_check_mark: |
