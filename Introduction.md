@@ -500,7 +500,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter-unset-regexfile-type-char) |
 | `fz` | | _[on, off]_ | Toggle full directory size on/off (only for long view mode) | `fz on` | [Here](#fz-on-off) |
 | `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hf off` - <kbd>Alt-.</kbd> | [Here](#hf-hidden-on-off-status) |
-| | `history` | _[edit] [clear] [-n] [on, off, status]_ | List, edit or clear the commands history list | `history -10` (list last 10 entries) | [Here](#history-edit-clear--n-on-off-status) |
+| | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history-edit-clear--n-on-off-status-show-time) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons-on-off) |
 | `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-str--jo-num-je) |
 | `kb` | `keybinds` | _[edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-app-reset-readline) |
@@ -605,7 +605,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [ft, filter](#ft-filter-unset-regexfile-type-char)
 * [fz](#fz-on-off)
 * [hf, hidden](#hf-hidden-on-off-status)
-* [history](#history-edit-clear--n-on-off-status)
+* [history](#history-edit-clear--n-on-off-status-show-time)
 * [icons](#icons-on-off)
 * [j, jump](#j-jc-jl-jp-str--jo-num-je)
 * [kb, keybinds](#kb-keybinds-edit-app-reset-readline)
@@ -1098,20 +1098,21 @@ Toggle hidden files on/off.
 
 ---
 
-#### **history** _[edit] [clear] [-n] [on, off, status]_
+#### **history** _[edit] [clear] [-n] [on, off, status, show-time]_
 
 With no arguments, it shows the history list. If `clear` is passed as argument, it will delete all entries in the history file. Use `edit` to open the history file and modify it if needed. `-n` tells the history command to list only the last 'n' commands in the history list. Finally, you can temporarilly disable history (until you turn it on again) via `history off`.
+
+To add timestamps, use the `show-time` subcommand. For example: `history show-time`, or `history show-time -10` to list only the last ten entries.
 
 You can use the exclamation mark (<kbd>!</kbd>) to perform some history commands:
 
 | Command | Description |
 | --- | --- |
+| `!<TAB>` | List history entries |
 | `!!` | Execute the last command |
 | `!n` | Execute the command number 'n' in the history list |
-| `!-n` | Execute the last-n command in the history list |
-| `![STRING]` | Execute command starting with STRING. |
-
-TAB completion is available: just type `!` and then press <kbd>TAB</kbd> to see the complete list of history commands, or `!str` and then <kbd>TAB</kbd> to see the list of entries matching `STR`. 
+| `!-n` | Execute the `last - n` command in the history list |
+| `!STRING` | Execute the command starting with `STRING`. TAB completion is available: `!STRING<TAB>` |
 
 ---
 
