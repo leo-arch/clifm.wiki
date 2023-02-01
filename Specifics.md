@@ -790,10 +790,12 @@ The color of the suggested string could be customized in the [color schemes file
 | --- | --- | --- |
 | `sb` | Shell builtins (_7 above_) | `02;33` (dimmed yellow) |
 | `sc` | Aliases and commands suggestions (program names in `PATH`) (_6 above_) | `02;31` (dimmed red) |
+| `sd` | Internal commands description | `02;37` (dimmed gray) |
 | `sf` | Bookmarks, file and directory names suggestions (_3-5, and 8-9 above_) | `02;04;36` (dimmed underlined cyan)_<sup>1</sup>_ |
 | `sh` | Command history suggestions (_2 above_) | `02;35` (dimmed magenta) |
 | `sp` | Suggestions pointer: Greater-than sign (`>`) used when suggesting ELN's, bookmarks and aliases names | `02;31` (dimmed red) |
 | `sx` | Suggestions for **clifm** internal commands and parameters (_1 above_) | `02;32` (dimmed green) |
+| `sz` | File names (fuzzy) (_3-5 above_) | `02;04;35` (dimmed underlined magenta) |
 
 _<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest file names using the corresponding file type color instead of the generic one defined by the `sf` code. This applies to checks 3-5 and 8-9 above.
 
