@@ -330,9 +330,11 @@ Automatic maintenance is done on the database as follows:
 
 **a)** If `PurgeJumpDB` is set to `true` (see the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)), each entry in the database is checked at startup to remove non-existent directories. This option is set to `false` by default to avoid removing paths pointing to unmounted file systems (like removable devices and remote locations) which you still might want to keep for later access. Non-existing directories, however, will be automatically removed anyway due to their low rank value (see point `b` below).
 
-**b)** Once the sum total of ranks reaches `MaxJumpTotalRank` (by default `100000`), each individual rank is divided by a dynamic factor so that the total rank becomes less than or equal to `MaxJumpTotalRank`. If some directory rank falls in the process below `MinJumpRank` (by default `10`), the directory is removed from the database. 
+**b)** Once the sum total of ranks reaches `MaxJumpTotalRank` (by default `100000`), each individual rank is divided by a dynamic factor so that the total rank becomes less than or equal to `MaxJumpTotalRank`.
 
-Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). The higher the value of `MaxJumpTotalRank`, the more time directories will be kept in the database. By contrast, the higher the value of `MinJumpRank`, the quicker directories will be removed from the database.
+Whenever a directory rank falls below `MinJumpRank` (by default `10`), it is removed from the database. 
+
+Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). The higher the value of `MaxJumpTotalRank`, the more time directories will be kept in the database. By contrast, the higher the value of `MinJumpRank`, the quicker directories will be removed from the database. If `MinJumpRank` is set to `-1`, directories will never be removed.
 
 **Note**: Directories visited in the last 24 hours, just as bookmarked/pinned directories, and current directories in one or more workspaces, will not be removed from the database, no matter what their rank is. This is why the total rank could be higher than `MaxJumpTotalRank` and nonetheless no entry in the database gets deleted.
 
