@@ -332,9 +332,9 @@ Automatic maintenance is done on the database as follows:
 
 **b)** Once the sum total of ranks reaches `MaxJumpTotalRank` (by default `100000`), each individual rank is divided by a dynamic factor so that the total rank becomes less than or equal to `MaxJumpTotalRank`.
 
-Whenever a directory rank falls below `MinJumpRank` (by default `10`), it is removed from the database. 
+Whenever a directory rank falls below `MinJumpRank` (by default `10`), it is forgotten (removed from the database). If set to `-1`, however, directories will never be forgotten.
 
-Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). The higher the value of `MaxJumpTotalRank`, the more time directories will be kept in the database. By contrast, the higher the value of `MinJumpRank`, the quicker directories will be removed from the database. If `MinJumpRank` is set to `-1`, directories will never be removed.
+Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). The higher the value of `MaxJumpTotalRank`, the more time directories will be kept in the database. By contrast, the higher the value of `MinJumpRank`, the quicker directories will be removed from the database.
 
 **Note**: Directories visited in the last 24 hours, just as bookmarked/pinned directories, and current directories in one or more workspaces, will not be removed from the database, no matter what their rank is. This is why the total rank could be higher than `MaxJumpTotalRank` and nonetheless no entry in the database gets deleted.
 
