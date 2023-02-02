@@ -1138,14 +1138,16 @@ Toggle icons on/off
 
 #### **j, jc, jl, jp** _[STR ...]_, **jo** _[NUM]_, **je**
 
-`j` is the fastest way of using `Kangaroo`, a directory jumper function to quickly navigate through the jump database (_i.e._ a database of visited directories). 
+`j` is the fastest way of using `Kangaroo`, a directory jumper function to quickly navigate through the jump database (_i.e._ a database of visited directories).
+
+**Note**: For a more detailed description of `Kangaroo`'s internal workings see the [Kangaroo frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) section.
 
 Basic usage of the `j` command:
 
 | Command | Example | Description |
 | --- | --- | --- |
 | `j` | `j` | List the entries in the jump database, printing the order number of the corresponding entry, the number of visits, the days since the first visit, the hours since the last visit, the rank value, and the directory name itself. An asterisk next to the rank value means that the corresponding directory is bookmarked, the current working directory in some workspace, or pinned |
-| `j STR` | `j d` | Search for _STR_ in the database and cd into the best ranked matching entry. `j d` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. For a more detailed description of the matching algorithm see the [Kangaroo frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) section. Bear in mind that if _STR_ is an actual directory, `Kangaroo` will just cd into it without performing any query |
+| `j STR` | `j d` | Search for _STR_ in the database and cd into the best ranked matching entry. `j d` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. Bear in mind that if _STR_ is an actual directory, `Kangaroo` will just cd into it without performing any query |
 | `j STR STR` | `j et mo` | Multiple query strings could be passed to the function. For instance, `j et mo` will first check for `et` in the jump database and then will further filter the search using the second parameter: `mo`. It will most probably take you (again, provided the directory has been already visited and is the best ranked match) to `/etc/modprobe.d` directory |
 | `j STR/` | `j src/` | Search for an entry in the database whose _last_ path segment contains `STR`. Let's suppose we have two entries matching `src` in the database: `/media/src/images` and `/home/user/Downloads/clifm/src`. If the first entry is better ranked than the second, `j src` will match this first entry. However, if what you really want is the second entry, appending a slash to the query string instructs `Kangaroo` to only match entries having `src` in the _last_ path segment, here `/home/user/Downloads/clifm/src` |
 | `j STR\` | `j src\`<sup>1</sup> | Search for an entry in the database whose _first_ path segment contains `STR` | 
