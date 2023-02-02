@@ -290,7 +290,7 @@ The [directory jumper database](https://github.com/leo-arch/clifm/wiki/Specifics
 
 ### The database
 
-`Kangaroo`, the directory jumper (invoked via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)), is designed to learn the navigation habits of the user. The information is stored in a [database](#kangaroos-database) used to get the best match for a given string provided by the user. In this sense, `Kangaroo` is like a quick, smart, and evolved cd function.
+`Kangaroo`, the directory jumper (invoked via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)), is designed to learn the navigation habits of the user. The information is stored in a database (`~/.config/clifm/profiles/PROFILE/jump.clifm`) used to get the best match for a given string provided by the user. In this sense, `Kangaroo` is like a quick, smart, and evolved cd function.
 
 The information stored in the database, always per directory, is:
 
@@ -299,7 +299,7 @@ The information stored in the database, always per directory, is:
 **c)** `Date of the last visit` \
 **d)** `The full path to each visited directory`
 
-With this information it is possible to construct a ranking of directories to offer the user the most accurate matches for each query string. The matching algorithm takes into account mainly two factors: frequency and recency (which is why this kind of algorithm is often called a `frecency` algorithm).
+With this information it is possible to build a ranking of directories to offer the user the most accurate matches for each query string. The matching algorithm takes into account mainly two factors: frequency and recency - which is why this kind of algorithm is often called a `frecency` algorithm (see the note 2 below).
 
 After getting an initial list of matches based on the query string(s) entered by the user, the frecency algorithm is applied on each entry in the list. The algorithm is quite simple: `(visits * 100) / days-since-first-visit`. As a result, we get the average of visits per day since the day of the first visit (what we call the directory rank).
 
