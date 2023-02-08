@@ -303,7 +303,7 @@ With this information it is possible to build a ranking of directories to offer 
 
 After getting an initial list of matches based on the query string(s) entered by the user, the frecency algorithm is applied on each entry in the list. The algorithm is quite simple: `(visits * VISIT-CREDIT) / days-since-first-visit`. As a result, we get the average of visits per day since the day of the first visit (what we call the directory rank).
 
-**Note**: VISIT-CREDIT is hardcoded to 300.
+**Note**: VISIT-CREDIT is hardcoded to 200.
 
 ### Credits
 
