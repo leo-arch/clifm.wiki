@@ -301,7 +301,9 @@ The information stored in the database, always per directory, is:
 
 With this information it is possible to build a ranking of directories to offer the user the most accurate matches for each query string. The matching algorithm takes into account mainly two factors: frequency and recency - which is why this kind of algorithm is often called a `frecency` algorithm (see the note 2 below).
 
-After getting an initial list of matches based on the query string(s) entered by the user, the frecency algorithm is applied on each entry in the list. The algorithm is quite simple: `(visits * 100) / days-since-first-visit`. As a result, we get the average of visits per day since the day of the first visit (what we call the directory rank).
+After getting an initial list of matches based on the query string(s) entered by the user, the frecency algorithm is applied on each entry in the list. The algorithm is quite simple: `(visits * VISIT-CREDIT) / days-since-first-visit`. As a result, we get the average of visits per day since the day of the first visit (what we call the directory rank).
+
+**Note**: VISIT-CREDIT is hardcoded to 300.
 
 ### Credits
 
@@ -316,7 +318,7 @@ Extra credits or penalties are assigned based on the directories last access tim
 | Within last week | `rank / 2` |
 | More than a week |  `rank / 4` |
 
-If the last query string matches the basename of a directory, the entry for this directory gets 300 extra credits. This is done simply because we normally use directory basenames as query strings: they are easier to remember.
+If the last query string matches the basename of a directory, the entry for this directory gets 300 extra credits. This is done simply because users normally use directory basenames as query strings: they are easier to remember.
 
 In the same way, pinned directories get 1000 extra credits, bookmarked directories 500 credits, and directories currently in a workspace 300 credits.
 
@@ -336,7 +338,7 @@ Whenever a directory rank falls below `MinJumpRank` (by default `10`), it is for
 
 Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). The higher the value of `MaxJumpTotalRank`, the more time directories will be kept in the database. By contrast, the higher the value of `MinJumpRank`, the quicker directories will be removed from the database.
 
-**Note**: Directories visited in the last 24 hours, just as bookmarked/pinned directories, and current directories in one or more workspaces, will not be removed from the database, no matter what their rank is. This is why the total rank could be higher than `MaxJumpTotalRank` and nonetheless no entry in the database gets deleted.
+**Note**: Directories visited in the last 24 hours, just as bookmarked/pinned directories, and current directories in one or more workspaces, will not be removed from the database, no matter what their rank is. This is why the total rank could be higher than `MaxJumpTotalRank` and nonetheless no entry in the database gets deleted. If you want a directory to be indefinetely kept in the database, just bookmark it.
 
 **Note 2**: The idea of `frecency` was, as far as I know, first devised and designed by Mozilla. See https://wiki.mozilla.org/User:Mconnor/Past/PlacesFrecency. However, it is also implemented, though using different algorithms, by different projects like [autojump](https://github.com/wting/autojump), [z.lua](https://github.com/skywind3000/z.lua), [zoxide](https://github.com/ajeetdsouza/zoxide), and [fasd](https://github.com/clvv/fasd). Recently, since version 0.1.5, [lsx](https://github.com/souvikinator/lsx) has also implemented a frecency algorithm. 
 
