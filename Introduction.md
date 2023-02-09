@@ -503,7 +503,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hf off` - <kbd>Alt-.</kbd> | [Here](#hf-hidden-on-off-status) |
 | | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history-edit-clear--n-on-off-status-show-time) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons-on-off) |
-| `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-str--jo-num-je) |
+| `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j---purge-num---edit-jc-jl-jp-str--jo-num-je) |
 | `kb` | `keybinds` | _[edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-app-reset-readline) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm-on-off) |
 | | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | `log` | [Here](#log-clear-on-off-status) |
@@ -609,7 +609,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [hf, hidden](#hf-hidden-on-off-status)
 * [history](#history-edit-clear--n-on-off-status-show-time)
 * [icons](#icons-on-off)
-* [j, jump](#j-jc-jl-jp-str--jo-num-je)
+* [j, jump](#j---purge-num---edit-jc-jl-jp-str--jo-num-je)
 * [kb, keybinds](#kb-keybinds-edit-app-reset-readline)
 * [lm](#lm-on-off)
 * [log](#log-clear-on-off-status)
@@ -1136,7 +1136,7 @@ Toggle icons on/off
 
 ---
 
-#### **j, jc, jl, jp** _[STR ...]_, **jo** _[NUM]_, **je**
+#### **j _[--purge [NUM]]_ _[--edit]_, jc, jl, jp** _[STR ...]_, **jo** _[NUM]_, **je**
 
 `j` is the fastest way of using `Kangaroo`, a directory jumper function to quickly navigate through the jump database (_i.e._ a database of visited directories).
 
@@ -1187,7 +1187,9 @@ Finally, `jl` just prints the matches for the given query string(s), but without
 | `jo 13` | cd into the path corresponding to the order number 13. TAB completion is available to expand order numbers into the corresponding paths |
 | `jl foo` | print all entries in the database matching the word "foo" |
 
-To reset or modify the jump database as you wish, simply open the jump file using the `je` command, edit whatever needs to be edited, save changes, and close the editor.
+To shrink the database use the `--purge` option. Without parameters, non-existent (un-stat'able directories) are removed from the database. If a numeric parameter is passed, instead, all entries ranked below this number will be removed. For example, to remove all entries ranked below 100: `j --purge 100`.
+
+`je` and `j --edit` can be used to manually edit the database file. This is useful, for example, to remove a specific directory from the database: just remove the corresponding line, save, and quit the editor.
 
 **NOTE**: An alternative way of navigating the jump database is using the [jumper plugin](https://github.com/leo-arch/clifm/blob/master/plugins/jumper.sh) (located in the plugins directory and bound by default to the `++` action name), which uses `FZF` to enable fuzzy searches. Just enter `++` to perform a fuzzy search over the jump database.
 
