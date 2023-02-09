@@ -290,7 +290,7 @@ The [directory jumper database](https://github.com/leo-arch/clifm/wiki/Specifics
 
 ### The database
 
-`Kangaroo`, the directory jumper (invoked via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)), is designed to learn the navigation habits of the user. The information is stored in a database (`~/.config/clifm/profiles/PROFILE/jump.clifm`) used to get the best match for a given string provided by the user. In this sense, `Kangaroo` is like a quick, smart, and evolved cd function.
+`Kangaroo`, the directory jumper (invoked via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j---purge-num---edit-jc-jl-jp-str--jo-num-je)), is designed to learn the navigation habits of the user. The information is stored in a database (`~/.config/clifm/profiles/PROFILE/jump.clifm`) used to get the best match for a given string provided by the user. In this sense, `Kangaroo` is like a quick, smart, and evolved cd function.
 
 The information stored in the database, always per directory, is:
 
