@@ -609,7 +609,7 @@ To use `fzf` global settings (defined in **FZF_DEFAULT_OPTS**), just set `FzfTab
 
 #### TAB completion with file previews?
 
-Yes, if running in fzf mode file previews are available. Enable this feature via the `--fzfpreview` command line switch or setting  the`FzfPreview` option in the main configuration file to `true`. See the [shotgun section](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) for more information.
+Yes, if running in fzf mode file previews are available by default (disable this feature via the `--no-fzfpreview` command line switch or setting  the`FzfPreview` option in the main configuration file to `false`. See the [shotgun section](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) for more information.
 
 Image previews are also available via the [`clifmimg` plugin](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug).
 
