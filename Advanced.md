@@ -196,9 +196,7 @@ Executed via the `--preview` command line switch, `shotgun` performs file previe
 clifm --preview myfile.txt
 ```
 
-Though it may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by **clifm**'s TAB completion running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions).
-
-Set the `FzfPreview` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `true` (or run with `--fzfpreview`) to enable this feature: every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as described above), generating a preview of the corresponding file using the application defined in the configuration file (see below).
+Though it may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by **clifm**'s TAB completion running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions): every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as described above), generating a preview of the corresponding file using the application defined in the configuration file (see below). Set the `FzfPreview` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `false` (or run with `--no-fzfpreview`) to disable this feature.
 
 `Shotgun` is also used by the [`view` command](https://github.com/leo-arch/clifm/wiki/Introduction#view) to preview files in the current directory in full screen.
 
