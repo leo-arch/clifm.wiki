@@ -544,7 +544,7 @@ clifm https://some_domain
 
 ![fzftabcomp](https://i.postimg.cc/hv9yQkT6/fzf-tabcomp.png)
 
-By default, _clifm_ uses the `fzf` mode if the `fzf` binary is found in **PATH**.<sup>1</sup> Otherwise, if neither `--fzytab` nor `--smenutab` are set, the standard mode (readline's built-in) is used. To force the use of the standard completion mode, run _clifm_ with `--stdtab` or set `TabCompletionMode` to `standard` in the configuration file. Likewise, you can force the use of the fzf mode, even if `TabCompletionMode` is set to a different value, using the `--fzftab` command line switch.
+By default, _clifm_ uses the `fzf` mode if the `fzf` binary is found in **PATH**.<sup>1</sup> Otherwise, if neither `--fzytab` nor `--smenutab` are set, the standard mode (readline's built-in) is used. To force the use of the standard completion mode, run **clifm** with `--stdtab` or set `TabCompletionMode` to `standard` in the configuration file. Likewise, you can force the use of the fzf mode, even if `TabCompletionMode` is set to a different value, using the `--fzftab` command line switch.
 
 <sup>1</sup> You can get `fzf` from the [git repository](https://github.com/junegunn/fzf) or install it via your distribution's package manager.
 
