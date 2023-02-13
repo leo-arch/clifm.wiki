@@ -487,11 +487,11 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `cd` | | _[ELN/DIR]_ | Change directory to _ELN/DIR_ | `cd 2` or `cd mydir` | [Here](#cd-elndir) |
 | `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns-on-off) |
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
+| | `config` | _[reset] [APPLICATION]_ | Open/edit the main configuration file | `config` - <kbd>F10</kbd> | [Here](#config-reset-application) |
 | `cs` | `colorschemes` | _[edit [APP]] [NAME]_ | List, set or edit color schemes | `cs green-256` (change color scheme to `green-256`) | [Here](#cs-colorschemes-edit-app-name) |
 | `d` | `dup` | _FILE..._ | Duplicate files | `d file1 file2` | [Here](#d-dup-files) |
 | `dh` | | _[STRING] [PATH] [!ELN]_ | Access the directory history list | `dh <TAB>` | [Here](#dh-string-path-eln) |
 | `ds` | `desel` | _[*, a, all] [FILE ...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt-d</kbd> | [Here](#ds-desel--a-all-file-) |
-| | `edit` | _[reset] [APPLICATION]_ | Edit or generate a new configuration file | `edit` - <kbd>F10</kbd> | [Here](#edit-reset-application) |
 | `exp` | | _[FILE...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl-Alt-e</kbd> | [Here](#exp-export-file-) |
 | `ext` | | _[on, off, status]_ | Toggle external commands on/off | `ext off` | [Here](#ext-on-off-status) |
 | `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | `f` - <kbd>Shift-Right</kbd> or <kbd>Alt-k</kbd> | [Here](#f-forth-h-hist-clear-eln) |
@@ -593,11 +593,11 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [cd](#cd-elndir)
 * [cl, columns](#cl-columns-on-off)
 * [cmd, commands](#cmd-commands)
+* [config](#config-reset-application)
 * [cs, colorschemes](#cs-colorschemes-edit-app-name)
 * [d, dup](#d-dup-files)
 * [dh](#dh-string-path-eln)
 * [ds, desel](#ds-desel--a-all-file-)
-* [edit](#edit-reset-application)
 * [exp](#exp-export-file-)
 * [ext](#ext-on-off-status)
 * [f, forth](#f-forth-h-hist-clear-eln)
@@ -989,6 +989,17 @@ Show this list of commands. A more convenient way of getting information about *
 
 ---
 
+#### **config** _[reset] [APPLICATION]_
+
+Open/edit the main [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) (<kbd>F10</kbd> key is also available). If an application is specified, it will be used to open the configuration file.
+
+Use the `reset` option to generate a fresh configuration file and create a backup copy of the old one (named `clifmrc.YYYYMMDD@HH:MM:SS`).
+
+`edit` can be used as well instead of `config`.
+
+---
+
+
 #### **cs, colorschemes** _[edit [APP]] [NAME]_
 
 With no arguments, list available color schemes. Use the `edit` option to open/edit the configuration file of the current color scheme (open the file with `APP` if specified, or with the default associated application otherwise). If `NAME` is specified, just switch to the color scheme _NAME_. TAB completion is available for this function.
@@ -1026,12 +1037,6 @@ Use `*`, `a` or `all` to the function to deselect all selected files at once. Ex
 You can also pass the file name(s) (or ELN's) to be deselected as a parameter. For example: `ds myfile 24`.
 
 TAB completion is available for this command.
-
----
-
-#### **edit** _[reset] [APPLICATION]_
-
-Edit the main [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) (<kbd>F10</kbd> key is also available). If an application is specified, it will be used to open the configuration file. Use the 'reset' option to generate a fresh configuration file and create a backup copy of the old one (named `clifmrc.YYYYMMDD@HH:MM:SS`).
 
 ---
 
