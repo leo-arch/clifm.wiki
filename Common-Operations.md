@@ -739,7 +739,7 @@ A few important tips before starting:
 | <kbd>Alt-l</kbd> | [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) | Toggle detail/long view mode on/off |
 | <kbd>Enter</kbd> / `rf` / `.` | | Reprint the list of files in the current directory |
 | <kbd>Alt-TAB</kbd> | [Usage analyzer](https://github.com/leo-arch/clifm/wiki/Specifics#disk-usage-analyzer) | Toggle the disk usage analyzer mode |
-| `edit` / <kbd>F10</kbd> | [Configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#files) | View and/or edit the main configuration file |
+| `config` / <kbd>F10</kbd> | [Configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#files) | View and/or edit the main configuration file |
 | `pf set test` | [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) | Change to the profile named `test`. If the profile does not exist, it will be created |
 | `hf on` / <kbd>Alt-.</kbd> | | Show hidden files. Press <kbd>Alt-.</kbd> to hide files again |
 | `st size rev` | [Sort files](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) | Sort the current list of files by size in reverse order. You can use <kbd>Alt-z</kbd> and <kbd>Alt-x</kbd> to quickly switch the sorting order | 
