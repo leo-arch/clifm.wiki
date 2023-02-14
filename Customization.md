@@ -300,7 +300,15 @@ When running colorless this way, no ANSI escape code is used (exception made of 
 
 ### 1. Setting your prompt
 
-The prompt (both regular and warning ones) is taken from the `Prompt` line in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm). This line could be set to either a prompt name or a prompt code.
+The prompt (both regular and warning ones) is taken from the `Prompt` line in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm). This line could be set to either a prompt name or a [prompt code](#2-the-prompt-code). Example:
+
+```sh
+# By name
+prompt=clifm
+
+# By code
+prompt="\e[0;31m> \e[0m"
+```
 
 Prompt names are defined in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm) and can be listed via the `prompt list` (or just `prompt <TAB>`) command. \
 To test a given prompt just run `prompt PROMPT_NAME`.
@@ -450,7 +458,7 @@ A few examples:
 | `Green beret` | ![green-beret](https://i.postimg.cc/MKf3hrTh/green-beret.png) |
 | `Cold winter` | ![cold-winter](https://i.postimg.cc/SRJ1QgGY/cold-winter.png) |
 
-The code for each of these prompts can be found in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm). To try them out you can use the [prompt command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload).
+The code for each of these prompts can be found in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm). To try them out you can use the [prompt command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-app-reload), for example, `prompt Stain`.
 
 **Note**: Some of these prompts require a patched [Nerdfont](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk).
 
