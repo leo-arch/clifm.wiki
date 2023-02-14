@@ -1,8 +1,21 @@
 # Table of contents
+* [General considerations](#general-considerations)
 * [Icons](#icons)
 * [Keybindings](#keybindings)
 * [Image previews](#image-previews)
 * [FZF](#fzf)
+
+---
+
+## General considerations
+
+If you ever run into issues, it is recommended to run in [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode) (`clifm -S`), so that **clifm** runs with default values skipping all configuration files. If the issue is gone, you most likely have a configuration problem. In this case (once running again in normal mode), you can run `config dump` to list settings and their current values, highlighting those differing from default values.  
+
+Instead of running in stealth mode, you can also run under a new [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) (for example, `clifm -P testing`), regenerating thus all configuration files.
+
+As a last resource, you can also generate a fresh config file via the `config reset` command (a backup of the old config file is created, in case you want to revert changes).
+
+If the issue persists, you can always [open a new issue](https://github.com/leo-arch/clifm/issues).
 
 ---
 
