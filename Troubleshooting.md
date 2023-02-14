@@ -9,7 +9,7 @@
 
 ## General considerations
 
-Issue might steam from different sources: either a configuration conflict, your environment, or, finally, **clifm** itself.
+Issues may steam from different sources: a configuration conflict, your environment, or, finally, **clifm** itself.
 
 **1. Configuration**
 
