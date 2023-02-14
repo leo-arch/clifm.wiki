@@ -487,7 +487,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `cd` | | _[ELN/DIR]_ | Change directory to _ELN/DIR_ | `cd 2` or `cd mydir` | [Here](#cd-elndir) |
 | `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns-on-off) |
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
-| | `config` | _[reset] [APPLICATION]_ | Open/edit the main configuration file | `config` - <kbd>F10</kbd> | [Here](#config-reset-application) |
+| | `config` | _[reset] [APPLICATION]_ | Open/edit the main configuration file | `config` - <kbd>F10</kbd> | [Here](#config-reset-dump-application) |
 | `cs` | `colorschemes` | _[edit [APP]] [NAME]_ | List, set or edit color schemes | `cs green-256` (change color scheme to `green-256`) | [Here](#cs-colorschemes-edit-app-name) |
 | `d` | `dup` | _FILE..._ | Duplicate files | `d file1 file2` | [Here](#d-dup-files) |
 | `dh` | | _[STRING] [PATH] [!ELN]_ | Access the directory history list | `dh <TAB>` | [Here](#dh-string-path-eln) |
@@ -593,7 +593,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [cd](#cd-elndir)
 * [cl, columns](#cl-columns-on-off)
 * [cmd, commands](#cmd-commands)
-* [config](#config-reset-application)
+* [config](#config-reset-dump-application)
 * [cs, colorschemes](#cs-colorschemes-edit-app-name)
 * [d, dup](#d-dup-files)
 * [dh](#dh-string-path-eln)
@@ -989,13 +989,15 @@ Show this list of commands. A more convenient way of getting information about *
 
 ---
 
-#### **config** _[reset] [APPLICATION]_
+#### **config** _[reset] [dump] [APPLICATION]_
 
 Open/edit the main [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) (<kbd>F10</kbd> key is also available). If an application is specified, it will be used to open the configuration file.
 
-Use the `reset` option to generate a fresh configuration file and create a backup copy of the old one (named `clifmrc.YYYYMMDD@HH:MM:SS`).
+Use the `reset` subcommand to generate a fresh configuration file and create a backup copy of the old one (named `clifmrc.YYYYMMDD@HH:MM:SS`).
 
-`edit` can be used as well instead of `config`.
+The `dump` subcommand prints all setttings (as defined in the main configuration file) with their current values. If a current value differs from the default value, the entry is highlighted and the default value is displayed in brackets.
+
+`edit` (though deprecated) can be used as well instead of `config`.
 
 ---
 
