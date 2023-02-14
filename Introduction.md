@@ -524,7 +524,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-prof-profile-ls-list-set-add-del-profile-rename-profile-new_name) |
 | `pg` | `pager` | _[on, off, status, NUM]_ | Handle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager | `pg on` | [Here](#pg-pager-on-off-status-num) |
 | | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin-filedir) |
-| | `prompt` | _[NAME, list, edit, reload]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt-name-list-edit-reload) |
+| | `prompt` | _[NAME, list, edit, reload]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt-name-list-edit-app-reload) |
 | `q`, `Q`, | `quit`, `exit` | | Gracefully quit **clifm**. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
 | `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` | `rf` - <kbd>Ctrl-r</kbd> | [Here](#rf-refresh) |
 | `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file | `rl` | [Here](#rl-reload) |
@@ -630,7 +630,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [pf, prof, profile](#pf-prof-profile-ls-list-set-add-del-profile-rename-profile-new_name) 
 * [pg, pager](#pg-pager-on-off-status-num)
 * [pin](#pin-filedir)
-* [prompt](#prompt-name-list-edit-reload)
+* [prompt](#prompt-name-list-edit-app-reload)
 * [q, quit, exit, Q](#q-quit-exit-q)
 * [rf](#rf-refresh)
 * [rl](#rl-reload)
