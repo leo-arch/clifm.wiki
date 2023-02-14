@@ -110,7 +110,7 @@ m FILE.cfm FILE.clifm
 
 The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/local/share/clifm`), and if not found, it will be created anew with default values. In this file you can permanently set up **clifm** options, define [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases), [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands), and [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands).
 
-Access the configuration file via the [`config` command](https://github.com/leo-arch/clifm/wiki/Introduction#config-reset-application) or just pressing <kbd>F10</kbd>.
+Access the configuration file via the [`config` command](https://github.com/leo-arch/clifm/wiki/Introduction#config-reset-dump-application) or just pressing <kbd>F10</kbd>.
 
 The following is the list of options provided by the configuration file:
 
