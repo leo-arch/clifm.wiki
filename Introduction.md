@@ -503,7 +503,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hf off` - <kbd>Alt-.</kbd> | [Here](#hf-hidden-on-off-status) |
 | | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history-edit-clear--n-on-off-status-show-time) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons-on-off) |
-| `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j---purge-num---edit-jc-jl-jp-str--jo-num-je) |
+| `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j---purge-num---edit-app-jc-jl-jp-str--jo-num-je) |
 | `kb` | `keybinds` | _[edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-app-reset-readline) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm-on-off) |
 | | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | `log` | [Here](#log-clear-on-off-status) |
@@ -609,7 +609,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [hf, hidden](#hf-hidden-on-off-status)
 * [history](#history-edit-clear--n-on-off-status-show-time)
 * [icons](#icons-on-off)
-* [j, jump](#j---purge-num---edit-jc-jl-jp-str--jo-num-je)
+* [j, jump](#j---purge-num---edit-app-jc-jl-jp-str--jo-num-je)
 * [kb, keybinds](#kb-keybinds-edit-app-reset-readline)
 * [lm](#lm-on-off)
 * [log](#log-clear-on-off-status)
@@ -1141,7 +1141,7 @@ Toggle icons on/off
 
 ---
 
-#### **j _[--purge [NUM]]_ _[--edit]_, jc, jl, jp** _[STR ...]_, **jo** _[NUM]_, **je**
+#### **j _[--purge [NUM]]_ _[--edit [APP]]_, jc, jl, jp** _[STR ...]_, **jo** _[NUM]_, **je**
 
 `j` is the fastest way of using `Kangaroo`, a directory jumper function to quickly navigate through the jump database (_i.e._ a database of visited directories).
 
