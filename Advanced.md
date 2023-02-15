@@ -40,7 +40,7 @@ Plugins are linked to action names via a simple [configuration file](https://git
 | [batch_copy.sh](https://github.com/leo-arch/clifm/tree/master/plugins/batch_copy.sh) | `bcp` | Copy multiple files and/or directories into multiple files and/or directories at once |
 | [batch_create.sh](https://github.com/leo-arch/clifm/tree/master/plugins/batch_create.sh) | `bn` | Create multiple files and/or directories at once |
 | [bm_import.sh](https://github.com/leo-arch/clifm/tree/master/plugins/bm_import.sh) | `bmi` | Import bookmarks from either Ranger or Midnight Commander |
-| [clip.sh](https://github.com/leo-arch/clifm/tree/master/plugins/clip.sh) | `clip` | Send/get files from the primary clipboard | xclip |
+| [clip.sh](https://github.com/leo-arch/clifm/tree/master/plugins/clip.sh) | `clip` | Send/get files from the primary clipboard | xclip or xsel (X: Linux - BSD), wl-copy/wl-paste (Wayland: Linux - BSD), clipboard (Haiku), clip (Cygwin), pbcopy/pbget (MacOS), termux-clipboard-set/termux-clipboard-get (Termux), [clipboard](https://github.com/Slackadays/Clipboard) (cross-platform) |
 | [colors.sh](https://github.com/leo-arch/clifm/tree/master/plugins/colors.sh) | | Check your terminal color capabilities | |
 | [cprm.sh](https://github.com/leo-arch/clifm/tree/master/plugins/cprm.sh)<sup>1</sup> | `cr` | Copy a file or directory to a remote location | [fzf](https://github.com/junegunn/fzf), and one of these: **scp**(1), [ffsend](https://github.com/timvisee/ffsend), or [croc](https://github.com/schollz/croc) |
 | [disk_analyzer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/disk_analyzer.sh) | `da` | Navigate the file system with FZF and print (sub)directories size via `du(1)` | du, [fzf](https://github.com/junegunn/fzf) |
