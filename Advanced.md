@@ -50,7 +50,6 @@ Plugins are linked to action names via a simple [configuration file](https://git
 | [git_status.sh](https://github.com/leo-arch/clifm/tree/master/plugins/git_status.sh) | | Print current git repository status | git |
 | [fzcd.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzcd.sh) | `_` | Fuzzy directory changer | [fzf](https://github.com/junegunn/fzf) |
 | [fzfdesel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfdesel.sh) | `**` | Deselect selected files | [fzf](https://github.com/junegunn/fzf) |
-| [fzfdirhist.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfdirhist.sh) | `h` | Fuzzy directory history navigation | [fzf](https://github.com/junegunn/fzf) |
 | [fzfhist.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfhist.sh) | `h` | Fuzzy command history navigation | [fzf](https://github.com/junegunn/fzf) |
 | [fzfnav.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfnav.sh) | `-` | Navigate the filesystem (with files preview capability) | [fzf](https://github.com/junegunn/fzf). For the list of dependencies of the files preview function see the [files preview section](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) |
 | [fzfsel.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fzfsel.sh) | `*` | Fuzzy select files (includes flat or branch view) | [fzf](https://github.com/junegunn/fzf), find |
@@ -69,7 +68,7 @@ Plugins are linked to action names via a simple [configuration file](https://git
 | [update.sh](https://github.com/leo-arch/clifm/tree/master/plugins/update.sh) | `update` | Check for **clifm** updates | |
 | [vid_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/vid_viewer.sh) | `vid` | View video thumbnails | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
 | [virtualize.sh](https://github.com/leo-arch/clifm/tree/master/plugins/virtualize.sh) | `vt` | Create a virtual directory for a set of files | | 
-| [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | Set image as wallpaper | feh, xloadimage or hsetroot |
+| [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | Set image as wallpaper | feh, xloadimage, hsetroot, or nitrogen (for X), [swww](https://github.com/Horus645/swww) or swaybg (Wayland) |
 
 To run a plugin, say `pager.sh`, you only need to enter its corresponding action name, in this case, `gg`. To list available plugins and associated action names just run the [`actions` command](https://github.com/leo-arch/clifm/wiki/Introduction#actions-edit-app).
 
