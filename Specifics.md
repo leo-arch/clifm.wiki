@@ -121,7 +121,6 @@ The following is the list of options provided by the configuration file:
 | `AutoLs` | _true_ | Should files be listed automatically when changing the current directory? |
 | `AutoOpen` | _true_ | If set to _true_, a command name that is the name of a file is executed as if it were the argument to the [`open` command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application): `FILE` works just like `open FILE` |
 | `AutoSuggestions` | _false_ | If set to _true_, enable the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions). See also the `SuggestFiletypeColor` and `SuggestionStrategy` options |
-| `ExpandBookmarks` | _false_ | If set to _true_, expand bookmark names into the corresponding bookmark path: if the bookmark is `name=/path`, `name` will be interpreted as `/path`. TAB completion is also available for bookmark names |
 | `CaseSensitiveList` | _false_ | Enable case sensitive listing for files in the current directory |
 | `CaseSensitiveDirJump` | _false_ | Enable case sensitive lookup for the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function (via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)) |
 | `CaseSensitivePathComp` | _false_ | Enable case sensitive completion for file names |
@@ -749,9 +748,8 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 | 6 | Program names in `PATH`<sup>3</sup> | First word |
 | 7 | Shell builtins<sup>2</sup>  <sup>3</sup> | First word |
 | 8 | Aliases names | Always |
-| 9 | Bookmarks names | Always |
-| 10 | ELN's | Always |
-| 11 | Brief description for internal commands | First word<sup>5</sup> |
+| 9 | ELN's | Always |
+| 10 | Brief description for internal commands | First word<sup>5</sup> |
 
 <sup>1</sup> Only provided `autocd` (for directories) and/or `auto-open` functions are enabled (default). Otherwise, the checks are made only for the second or more words.
 
