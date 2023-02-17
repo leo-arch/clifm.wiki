@@ -748,6 +748,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 | 6 | Program names in `PATH`<sup>3</sup> | First word |
 | 7 | Shell builtins<sup>2</sup>  <sup>3</sup> | First word |
 | 8 | Aliases names | Always |
+| 9 | Bookmark names | Always |
 | 9 | ELN's | Always |
 | 10 | Brief description for internal commands | First word<sup>5</sup> |
 
@@ -761,7 +762,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 
 <sup>5</sup> You can disable this feature via the `SuggestCmdDesc` option in the configuration file (since version 1.9.2).
 
-Bear in mind that suggestions for ELN's, aliases, bookmarks names, the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je), just as file names and paths (if fuzzy-suggestions are enabled) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
+Bear in mind that suggestions for ELN's, aliases, bookmark names, the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je), just as file names and paths (if fuzzy-suggestions are enabled) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
 
 <p align="center"><img src="https://i.postimg.cc/nVYG7YNy/suggestion-bm3.png"></p>
 
@@ -774,7 +775,7 @@ The order of these checks could be customized via the `SuggestionStrategy` optio
 | Letter | Check |
 | --- | --- |
 | `a` | Aliases names |
-| `b` | Bookmarks names |
+| `b` | Bookmark names |
 | `c` | Path completion |
 | `e` | ELN's |
 | `f` | Files in the current directory |
