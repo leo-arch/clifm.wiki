@@ -119,7 +119,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 **File properties**
 | Code | Description |
 | --- | --- |
-| `dd` | Last modification time |
+| `dd` | Last access/change/modification time |
 | `dg` | File ID (UID, GID) whenever the current user owns the file or is in the file's group |
 | `dn` | Dash (unset property) |
 | `do` | Octal value for file properties |
