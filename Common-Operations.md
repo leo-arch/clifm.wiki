@@ -534,6 +534,41 @@ The default value is `"fpims"`.
 
 <sup>1</sup> The file's size is affected by the `--si`, `--apparent-size`, and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz-on-off) can also be used to toggle full-dir-size on/off on the fly.
 
+### Color gradients
+
+A gradient of colors is used to represent both file sizes and timestamps.
+
+1. Timestamps
+
+Timestamps are colored (from brighter to darker color) based on age:
+
+| 256 colors |
+| --- |
+| 1 hour or less (bright white) |
+| 1 day or less |
+| 1 week or less |
+| 1 month or less |
+| Older (dark gray) |
+
+| 8 colors |
+| --- |
+| 1 hour or less (bright cyan) |
+| 1 day or less |
+| Older (dimmed cyan) |
+
+**Note**: Gradient colors are used provided the `dd` color code is _unset_, which is the default since version 1.10.8 (see the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors)). Otherwise, the specified color is used. Example:
+
+| Value | Description |
+| --- | --- |
+| `dd=` | Gradient colors are used |
+| `dd=34` | _All_ dates are printed in blue | 
+
+2. File sizes
+
+Just as timestamps, file sizes are colored using a gradient of colors from smaller (green) to larger (red).
+
+**Note**: Gradient colors are used provided the `dz` color code is _unset_, which is the default since version 1.10.8 (see the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors)). Otherwise, the specified color is used.
+
 ### More details?
 
 To get more detailed information about one or more files properties, use the `p` command (short for `prop`). For example:
