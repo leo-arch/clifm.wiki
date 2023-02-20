@@ -119,16 +119,18 @@ The following codes are used for different elements of [**clifm**'s interface](h
 **File properties**
 | Code | Description |
 | --- | --- |
-| `dd` | Last access/change/modification time |
+| `dd` | Last access/change/modification time<sup>1</sup> |
 | `dg` | File ID (UID, GID) whenever the current user owns the file or is in the file's group |
 | `dn` | Dash (unset property) |
-| `do` | Octal value for file properties |
+| `do` | Octal value for file permissions |
 | `dp` | SUID, SGID, sticky bit |
 | `dr` | Read permission bit |
 | `dw` | Write permission bit |
 | `dxd` | Executable permission bit (directories) |
 | `dxr` | Executable permission bit (regular files) |
-| `dz` | Directories size |
+| `dz` | File size<sup>1</sup> |
+
+<sup>1</sup> If unset, gradient colors will be used based on either file size or timestamp (default since version 1.10.8).
 
 **Prompt elements**
 | Code | Description |
