@@ -565,7 +565,7 @@ Timestamps are colored (from brighter to darker color) based on age:
 
 2. File sizes
 
-Just as timestamps, file sizes are colored using a gradient of colors from smaller (green) to larger (red).
+Just as timestamps, file sizes are colored using a gradient of colors from smaller (green) to larger (red), going through yellow (and orange, if 256 colors are supported).
 
 **Note**: Gradient colors are used provided the `dz` color code is _unset_, which is the default since version 1.10.8 (see the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors)). Otherwise, the specified color is used.
 
