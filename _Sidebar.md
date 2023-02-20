@@ -27,7 +27,7 @@
 [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) \
 [Trash](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) \
 [Archives](https://github.com/leo-arch/clifm/wiki/Advanced#archives) \
-[File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) \
+[File details/Long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) \
 [Basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples)
 
 ---
