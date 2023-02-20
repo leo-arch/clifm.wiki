@@ -569,6 +569,12 @@ Just as timestamps, file sizes are colored using shades of colors: from smaller 
 
 **Note**: Gradient colors are used provided the `dz` color code is _unset_, which is the default since version 1.10.8 (see the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information). Otherwise, the specified color is used.
 
+This feature is available since version 1.10.8. If upgrading from a previous version, you need to update you default color scheme file:
+
+1. Compile/install the latest version.
+2. Delete you default color scheme file (`~/.config/clifm/colors/default.clifm`).
+3. Restart **clifm**. A new, updated color scheme file will be created automatically.
+
 ### More details?
 
 To get more detailed information about one or more files properties, use the `p` command (short for `prop`). For example:
