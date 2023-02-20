@@ -489,6 +489,8 @@ Type `/*<TAB>` to list previously used search patterns.
 
 ### Long/detail view mode
 
+<p align="center"><img src="https://i.postimg.cc/CxKHM39g/clifm-long-view.png"></p>
+
 By default, **clifm** only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
 
 Five fields are displayed by default (in this order) for each listed file:
