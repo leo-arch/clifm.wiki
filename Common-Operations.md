@@ -498,8 +498,10 @@ Five fields are displayed by default (in this order) for each listed file:
 2. Files counter (for directories)
 3. File permissions
 4. User/group IDs (numeric values)
-5. Time stamp ([ISO 8601 date format](https://www.iso.org/iso-8601-date-and-time-format.html) plus time: `YYYY-MM-DD HH:MM:SS`)
+5. Time stamp<sup>1</sup>
 6. File size
+
+<sup>1</sup> Time format can be customized via the `TimeStyle` option in the configuration file. See the [Time style](#time-styles) section below.
 
 Exception made of the first field, which is always displayed, the remaining five fields can be toggled on/off using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of at most six characters specifying which fields are to be displayed. These characters are:
 
@@ -533,6 +535,23 @@ PropFields="-"
 The default value is `"fpims"`.
 
 <sup>1</sup> The file's size is affected by the `--si`, `--apparent-size`, and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz-on-off) can also be used to toggle full-dir-size on/off on the fly.
+
+### Time styles
+
+Via the `TimeStyle` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) it is possible to set a custom time format for dates when running long view. Valid format specifiers are those provided by **strftime**(3). A few examples:
+
+| Format | Description
+| --- | --- |
+| `%Y-%m-%d` | ISO |
+| `%Y-%m-%d %H:%M` | Long ISO |
+| `%Y-%m-%d %H:%M:%S %z` | Full ISO |
+
+By default, dates are printed as follows:
+
+| Format | Description
+| --- | --- |
+| `%b %e %H:%M` | Less than 6 moths: abbreviated month name, day of the month (decimal number), plus hours and minutes |
+| `%b %e  %Y` | Older: abbreviated month name, day of the month (decimal number), and year (four digits) |
 
 ### Color gradients
 
