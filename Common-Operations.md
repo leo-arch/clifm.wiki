@@ -538,7 +538,7 @@ The default value is `"fpims"`.
 
 ### Time styles
 
-Via the `TimeStyle` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) it is possible to set a custom time format for dates when running long view. Valid format specifiers are those provided by **strftime**(3). A few examples:
+Via the `TimeStyle` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) it is possible to set a custom time format for timestamps when running in long view. Valid format specifiers are those provided by **strftime**(3). A few examples:
 
 | Format | Description
 | --- | --- |
@@ -546,7 +546,7 @@ Via the `TimeStyle` option in the [configuration file](https://github.com/leo-ar
 | `%Y-%m-%d %H:%M` | Long ISO |
 | `%Y-%m-%d %H:%M:%S %z` | Full ISO |
 
-By default, dates are printed as follows:
+By default, timestamps are printed as follows:
 
 | Format | Description
 | --- | --- |
