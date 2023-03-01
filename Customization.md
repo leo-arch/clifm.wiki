@@ -30,13 +30,13 @@ Each color scheme file includes:
 | `DividingLine` | The line dividing the current list of files and the prompt | [Here](#the-dividing-line) |
 | `FzfTabOptions` | Options to be passed to `fzf` when using the [fzf mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion), including colors | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
 
-The color scheme (or just theme) can be set either via the command line (`--color-scheme=NAME`), via the `ColorScheme` option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or using the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-app-name), for instance,
+The color scheme (or just theme) can be set either via the command line (`--color-scheme=NAME`), via the `ColorScheme` option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or using the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-app-n-name-name), for instance,
 
 ```
 cs mytheme
 ```
 
-Enter `cs` to get a list of available color schemes.
+Enter `cs` (or `cs <TAB>`) to get a list of available color schemes.
 
 To edit the current color scheme enter
 
@@ -47,6 +47,8 @@ cs edit
 By default, **clifm** ships several themes, though more can be found in our [colors repository](https://github.com/leo-arch/clifm-colors).
 
 **Note**: The [default theme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm) includes documentation on how to read/build custom themes.
+
+If 256 colors support is detected for the current terminal, and not set in any other way (the `ColorScheme` option in the configuration file or the `--color-scheme` command line switch), **clifm** will attempt to load the 256 colors version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm)).
 
 ---
 
