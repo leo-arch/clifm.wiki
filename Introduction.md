@@ -488,7 +488,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns-on-off) |
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
 | | `config` | _[reset] [APPLICATION]_ | Open/edit the main configuration file | `config` - <kbd>F10</kbd> | [Here](#config-reset-dump-application) |
-| `cs` | `colorschemes` | _[edit [APP]] [NAME]_ | List, set or edit color schemes | `cs green-256` (change color scheme to `green-256`) | [Here](#cs-colorschemes-edit-app-name) |
+| `cs` | `colorschemes` | _[edit [APP]] [n, name] [NAME]_ | List, set or edit color schemes | `cs default-256` (change color scheme to `default-256`) | [Here](#cs-colorschemes-edit-app-n-name-name) |
 | `d` | `dup` | _FILE..._ | Duplicate files | `d file1 file2` | [Here](#d-dup-files) |
 | `dh` | | _[STRING] [PATH] [!ELN]_ | Access the directory history list | `dh <TAB>` | [Here](#dh-string-path-eln) |
 | `ds` | `desel` | _[*, a, all] [FILE ...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt-d</kbd> | [Here](#ds-desel--a-all-file-) |
@@ -594,7 +594,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [cl, columns](#cl-columns-on-off)
 * [cmd, commands](#cmd-commands)
 * [config](#config-reset-dump-application)
-* [cs, colorschemes](#cs-colorschemes-edit-app-name)
+* [cs, colorschemes](#cs-colorschemes-edit-app-n-name-name)
 * [d, dup](#d-dup-files)
 * [dh](#dh-string-path-eln)
 * [ds, desel](#ds-desel--a-all-file-)
@@ -1002,9 +1002,15 @@ The `dump` subcommand prints all setttings (as defined in the main configuration
 ---
 
 
-#### **cs, colorschemes** _[edit [APP]] [NAME]_
+#### **cs, colorschemes** _[edit [APP]] [n, name] [NAME]_
 
-With no arguments, list available color schemes. Use the `edit` option to open/edit the configuration file of the current color scheme (open the file with `APP` if specified, or with the default associated application otherwise). If `NAME` is specified, just switch to the color scheme _NAME_. TAB completion is available for this function.
+With no arguments, list available color schemes.
+
+To print the current color scheme name use the `name` subcommand: `cs name` (or `cs n`).
+
+Use the `edit` subcommand to open/edit the configuration file of the current color scheme (open the file with `APP` if specified, or with the default associated application otherwise).
+
+If `NAME` is specified (`cs NAME`), just switch to the color scheme named _NAME_. TAB completion is available for this function: `cs <TAB>`.
 
 ---
 
