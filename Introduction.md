@@ -400,7 +400,6 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
 | | `--no-color` | Disable colors<sup>1</sup> |
 | | `--no-columns` | Disable columned files listing |
-| | `--no-control-d-exit` | Do not allow exit on EOF (<kbd>Control-d</kbd>) |
 | | `--no-eln` | Do not print [ELN's](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) |
 | | `--no-file-cap` | Do not check for files capabilities when listing files |
 | | `--no-file-ext` | Do not check files extension when listing files |
