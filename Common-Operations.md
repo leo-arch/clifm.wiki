@@ -513,7 +513,7 @@ Exception made of the first field, which is always displayed, the remaining five
 | `i` | User/group IDs (numeric) |
 | `a`\|`m`\|`c` | Time stamp: either last (`a`)ccess, (`m`)odification, or status (`c`)hange time |
 | `s`\|`S` | File size (either in human readable form (`s`) or in bytes (`S`))<sup>1</sup> |
-| `x` | Extended attributes (marked as `@`)
+| `x` | Extended attributes (marked as `@`)<sup>2</sup> |
 
 For example, to display all of these fields (symbolic permissions, modification time, and size in bytes):
 
@@ -536,6 +536,8 @@ PropFields="-"
 The default value is `"fpims"`.
 
 <sup>1</sup> The file's size is affected by the `--si`, `--apparent-size`, and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz-on-off) can also be used to toggle full-dir-size on/off on the fly.
+
+<sup>2</sup> To list extended attributes and their values use the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-pr-prop-elnfile--n): `p FILE`. This feature is available on Linux only.
 
 ### Time styles
 
