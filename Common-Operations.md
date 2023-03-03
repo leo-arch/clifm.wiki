@@ -493,10 +493,10 @@ Type `/*<TAB>` to list previously used search patterns.
 
 By default, **clifm** only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
 
-Five fields are displayed by default (in this order) for each listed file:
+Six fields are displayed by default (in this order) for each listed file:
 1. File name
 2. Files counter (for directories)
-3. File permissions
+3. File permissions (symbolic notation)
 4. User/group IDs (numeric values)
 5. Time stamp<sup>1</sup>
 6. File size
@@ -513,11 +513,12 @@ Exception made of the first field, which is always displayed, the remaining five
 | `i` | User/group IDs (numeric) |
 | `a`\|`m`\|`c` | Time stamp: either last (`a`)ccess, (`m`)odification, or status (`c`)hange time |
 | `s`\|`S` | File size (either in human readable form (`s`) or in bytes (`S`))<sup>1</sup> |
+| `x` | Extended attributes (marked as `@`)
 
 For example, to display all of these fields (symbolic permissions, modification time, and size in bytes):
 
 ```sh
-PropFields="fdpimS"
+PropFields="fdpimSx"
 ```
 
 or, if you prefer to list only file permissions (numeric) and file size (human readable):
