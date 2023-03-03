@@ -545,6 +545,7 @@ Via the `TimeStyle` option in the [configuration file](https://github.com/leo-ar
 | `%Y-%m-%d` | ISO |
 | `%Y-%m-%d %H:%M` | Long ISO |
 | `%Y-%m-%d %H:%M:%S %z` | Full ISO |
+| `%F %T` | Legacy style (old versions) |
 
 By default, timestamps are printed as follows:
 
@@ -552,6 +553,12 @@ By default, timestamps are printed as follows:
 | --- | --- |
 | `%b %e %H:%M` | Less than 6 moths: abbreviated month name, day of the month (decimal number), plus hours and minutes |
 | `%b %e  %Y` | Older: abbreviated month name, day of the month (decimal number), and year (four digits) |
+
+If you prefer rather _relative_ timestamps:
+
+```
+TimeStyle=relative
+```
 
 ### Color gradients
 
