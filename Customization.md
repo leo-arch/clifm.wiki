@@ -61,7 +61,7 @@ By default, **clifm** ships several themes, though more can be found in our [col
 
 ### Color support
 
-If 256 colors support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file or the `--color-scheme` command line switch), **clifm** will attempt to load the 256 colors version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm)). Otherwise, it falls back to the 8 colors version.
+If 256 colors support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file or the `--color-scheme` command line switch), **clifm** will attempt to load the 256 colors version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm). Otherwise, it falls back to the [8 colors version](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm).
 
 ### Color detection
 
@@ -71,7 +71,7 @@ Color is always disabled in any of these cases:
 2. If running with `--no-color`
 3. The terminfo database reports no color support for **TERM** (for example, `xterms`).<sup>1</sup>
 
-The amount of supported colors is taken from **TERM** (via the terminfo database). If **COLORTERM** is set to either `24bit` or `truecolor` then **clifm** assumes that true color is supported.
+The amount of supported colors is taken from **TERM** (via the terminfo database). If **COLORTERM** is set to either `24bit` or `truecolor` then **clifm** assumes that true color (and thereby 256 colors) is supported.
 
 <sup>1</sup> If your terminal does support colors, no matter what terminfo says, you can force the use of colors setting **CLIFM_FORCE_COLOR** to any value. Note that if terminfo does not report color support, and you nonetheless set **CLIFM_FORCE_COLOR**, **clifm** will run in 8 colors mode for maximum compatibility.
 
