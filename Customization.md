@@ -18,17 +18,21 @@
 
 All customization settings (theming) are made from a single configuration file (the color scheme file). They are installed by default in `XDG_DATA_DIRS/clifm/colors` (usually `/usr/local/share/clifm/colors` or `/usr/share/clifm/colors`), though color scheme files found in `XDG_CONFIG_HOME/clifm/colors` (usually `HOME/.config/clifm/colors`) take precedence. This latter could be used to store custom color schemes.
 
-Each color scheme file includes:
+Each color scheme file may include any (or all) of the following options:
 
 | Option | Description | Full description |
 | --- | --- | --- |
 | `FiletypeColors` | Colors for different file types, such as directory, regular files, and so on | [Here](#colors) |
 | `InterfaceColors` | Colors for **clifm**'s interface, such as ELN's, file properties bits, suggestions, syntax highlighting, etc. | [Here](#colors) |
 | `ExtColors` | Colors for files based on file name's extension | [Here](#colors) |
+| `DateShades` | A comma separated list of colors to colorize timestamps<sup>1</sup> |
+| `SizeShades` | A comma separated list of colors to colorize file sizes<sup>1</sup> |
 | `DirIconColor` | Color for directories icon (when [icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) are enabled) | [Here](#colors) | 
 | `Prompt` | **Clifm**'s prompt | [Here](#the-prompt) |
 | `DividingLine` | The line dividing the current list of files and the prompt | [Here](#the-dividing-line) |
 | `FzfTabOptions` | Options to be passed to `fzf` when using the [fzf mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion), including colors | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
+
+<sup>1</sup> More information on how to set up these fields in the default color scheme file. 
 
 The color scheme (or just theme) can be set either via the command line (`--color-scheme=NAME`), via the `ColorScheme` option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or using the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-app-n-name-name), for instance,
 
@@ -48,14 +52,30 @@ By default, **clifm** ships several themes, though more can be found in our [col
 
 **Note**: The [default theme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm) includes documentation on how to read/build custom themes.
 
-If 256 colors support is detected for the current terminal, and not set in any other way (the `ColorScheme` option in the configuration file or the `--color-scheme` command line switch), **clifm** will attempt to load the 256 colors version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm)).
-
 ---
 
 ## Colors
 <p align="center"><img src="https://i.postimg.cc/cJFVstNj/colors.png"></p>
 <h4 align="center">Default colors used by CliFM</h4>
 <br />
+
+### Color support
+
+If 256 colors support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file or the `--color-scheme` command line switch), **clifm** will attempt to load the 256 colors version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm)). Otherwise, it falls back to the 8 colors version.
+
+### Color detection
+
+Color is always disabled in any of these cases:
+
+1. Either **NO_COLOR** or **CLIFM_NO_COLOR** is set (to any value)
+2. If running with `--no-color`
+3. The terminfo database reports no color support for **TERM** (for example, `xterms`).<sup>1</sup>
+
+The amount of supported colors is taken from **TERM** (via the terminfo database). If **COLORTERM** is set to either `24bit` or `truecolor` then **clifm** assumes that true color is supported.
+
+<sup>1</sup> If your terminal does support colors, no matter what terminfo says, you can force the use of colors setting **CLIFM_FORCE_COLOR** to any value. Note that if terminfo does not report color support, and you nonetheless set **CLIFM_FORCE_COLOR**, **clifm** will run in 8 colors mode for maximum compatibility.
+
+### Setting colors
 
 Colors and interface elements are specified in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm) and can be modified as you wish using the below codes (see the [`colors` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name)).
 
