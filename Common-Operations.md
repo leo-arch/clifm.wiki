@@ -579,7 +579,7 @@ Timestamps are colored (from brighter to darker color) based on age:
 | 1 month or less |
 | Older (dark gray) |
 
-| 8 colors |
+| 16 colors |
 | --- |
 | 1 hour or less (bold cyan) |
 | 1 day or less (regular cyan) |
