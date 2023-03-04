@@ -61,7 +61,7 @@ By default, **clifm** ships several themes, though more can be found in our [col
 
 ### Color support
 
-If 256 colors support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file or the `--color-scheme` command line switch), **clifm** will attempt to load the 256 colors version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm). Otherwise, it falls back to the [8 colors version](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm).
+If 256 colors support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file or the `--color-scheme` command line switch), **clifm** will attempt to load the 256 colors version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm). Otherwise, it falls back to the [16 colors version](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm).
 
 ### Color detection
 
@@ -73,7 +73,7 @@ Color is always disabled in any of these cases:
 
 The amount of supported colors is taken from **TERM** (via the terminfo database). If **COLORTERM** is set to either `24bit` or `truecolor` then **clifm** assumes that true color (and thereby 256 colors) is supported.
 
-<sup>1</sup> If your terminal does support colors, no matter what terminfo says, you can force the use of colors setting **CLIFM_FORCE_COLOR** to any value. Note that if terminfo does not report color support, and you nonetheless set **CLIFM_FORCE_COLOR**, **clifm** will run in 8 colors mode for maximum compatibility.
+<sup>1</sup> If your terminal does support colors, no matter what terminfo says, you can force the use of colors setting **CLIFM_FORCE_COLOR** to any value. Note that if terminfo does not report color support, and you nonetheless set **CLIFM_FORCE_COLOR**, **clifm** will run in 16 colors mode for maximum compatibility.
 
 ### Setting colors
 
@@ -211,7 +211,7 @@ Color codes can be used for file extensions as well (regular files only) using t
 
 ### Supported colors
 
-Though by default **clifm** uses only 8 colors, you can use 256 and true colors as well (both the [RGB](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) and the [HEX](https://en.wikipedia.org/wiki/Web_colors) format are supported). For example:
+Though by default **clifm** uses only 16 colors, you can use 256 and 24-bit colors as well (both the [RGB](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) and the [HEX](https://en.wikipedia.org/wiki/Web_colors) format are supported). For example:
 
 ```sh
 fi=04;38;2;245;76;00;48;2;00;00;255
