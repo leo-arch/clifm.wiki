@@ -258,7 +258,7 @@ di=#4169e1
 
 ### Color variables
 
-Up to 64 custom color variables can be used via the `define` keyword to make it easier to build and read theme files.<sup>1</sup> Example:
+Up to 128 custom color variables can be used via the `define` keyword to make it easier to build and read theme files.<sup>1</sup> Example:
 
 ```
 define RED=00;31
