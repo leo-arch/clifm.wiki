@@ -119,8 +119,6 @@ However, this imposed a challenge on us: how to remain fast and simple and, at t
 
 ## Installation
 
-### From a packaged version
-
 <!---
 **1**. Linux users do not need to compile/install anything: just download the [AppImage file](https://github.com/leo-arch/clifm/releases/download/v1.7/clifm-1.7-x86_64.AppImage) from the [Releases section](https://github.com/leo-arch/clifm/releases), make it executable, and run it, that's all. \
 **Note**: Only available since version `1.7`.
@@ -132,7 +130,7 @@ However, this imposed a challenge on us: how to remain fast and simple and, at t
 
 **2**. Binary packages for some of the major Linux distributions (Archlinux, CentOS, Debian, Fedora, OpenSUSE, and Ubuntu) are available via the [OpenSUSE Build System](https://software.opensuse.org//download.html?project=home%3Aarchcrack&package=clifm). 
 
-### From source
+## Compiling/installing from source
 
 If you prefer to build and install the package yourself (it should take less than a minute), or if you want to try the latest version, or if there is no binary package available for your OS/distribution, follow these steps.
 
