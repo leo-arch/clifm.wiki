@@ -119,29 +119,20 @@ However, this imposed a challenge on us: how to remain fast and simple and, at t
 
 ## Installation
 
-The following installation methods are available:
+### From a packaged version
 
 <!---
 **1**. Linux users do not need to compile/install anything: just download the [AppImage file](https://github.com/leo-arch/clifm/releases/download/v1.7/clifm-1.7-x86_64.AppImage) from the [Releases section](https://github.com/leo-arch/clifm/releases), make it executable, and run it, that's all. \
 **Note**: Only available since version `1.7`.
 --->
 
-**1**. Binary packages for some of the major Linux distributions are available via the [OpenSUSE Build System](https://software.opensuse.org//download.html?project=home%3Aarchcrack&package=clifm). 
+**1**. [Via your package manager](https://repology.org/project/clifm/versions).
 
-This is the list of supported distributions:
+**Note**: For Archlinux users, the latest released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as a binary version ([clifm-bin](https://aur.archlinux.org/packages/clifm-bin)) and the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)), is available in the AUR. Binary packages can also be found in the following unofficial repositories: [chaotic-aur](https://github.com/chaotic-aur), [andontie-aur](https://aur.andontie.net/), [TheRepoClub](https://arch.therepo.club), and [userrepository](https://blog.userrepository.eu/about/).
 
-Archlinux \
-CentOS \
-Debian \
-Fedora \
-OpenSUSE \
-Ubuntu
+**2**. Binary packages for some of the major Linux distributions (Archlinux, CentOS, Debian, Fedora, OpenSUSE, and Ubuntu) are available via the [OpenSUSE Build System](https://software.opensuse.org//download.html?project=home%3Aarchcrack&package=clifm). 
 
-**2**. For Archlinux users, the latest released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as a binary version ([clifm-bin](https://aur.archlinux.org/packages/clifm-bin)) and the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)), is available in the AUR. Binary packages can also be found in the following unofficial repositories: [chaotic-aur](https://github.com/chaotic-aur), [andontie-aur](https://aur.andontie.net/), [TheRepoClub](https://arch.therepo.club), and [userrepository](https://blog.userrepository.eu/about/).
-
-**3**. **Clifm** can also be found in [several package repositories](https://repology.org/project/clifm/versions).
-
-## :gear: Compiling and Installing **clifm**
+### From source
 
 If you prefer to build and install the package yourself (it should take less than a minute), or if you want to try the latest version, or if there is no binary package available for your OS/distribution, follow these steps.
 
@@ -173,6 +164,7 @@ Install the following dependencies using the package manager provided by your OS
 
 ### 2. Compile and install
 
+<!---
 #### :small_blue_diamond: a. Arch Linux
 
 You'll find the corresponding packages in the AUR: the [stable](https://aur.archlinux.org/packages/clifm) and the [development](https://aur.archlinux.org/packages/clifm-git) version. 
@@ -192,6 +184,9 @@ makepkg -si
 First, make sure [dependencies](#1-satisfy-dependencies) are met.
 
 Now clone the repository, cd to the `clifm` directory, and run **make**(1):
+--->
+
+#### :small_blue_diamond: b. Linux/BSD
 
 ```sh
 git clone https://github.com/leo-arch/clifm.git
@@ -259,6 +254,10 @@ make -f misc/haiku/Makefile uninstall
 
 #### :small_blue_diamond: f. MacOS
 
+If you experience any problem with [homebrew](https://formulae.brew.sh/formula/clifm), there are a few altenative methods:
+
+#### MacPorts
+
 1. Install MacPorts from https://www.macports.org/
 2. Install **clifm**:
 
@@ -266,7 +265,9 @@ make -f misc/haiku/Makefile uninstall
 sudo port install clifm
 ```
 
-To build and install from git see https://github.com/leo-arch/clifm/issues/183#issuecomment-1364012608.
+#### From source
+
+See https://github.com/leo-arch/clifm/issues/183#issuecomment-1364012608.
 
 ---
 
