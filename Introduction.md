@@ -128,7 +128,7 @@ However, this imposed a challenge on us: how to remain fast and simple and, at t
 
 **Note**: For Archlinux users, the latest released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as a binary version ([clifm-bin](https://aur.archlinux.org/packages/clifm-bin)) and the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)), is available in the AUR. Binary packages can also be found in the following unofficial repositories: [chaotic-aur](https://github.com/chaotic-aur), [andontie-aur](https://aur.andontie.net/), [TheRepoClub](https://arch.therepo.club), and [userrepository](https://blog.userrepository.eu/about/).
 
-**2**. Binary packages for some of the major Linux distributions (Archlinux, CentOS, Debian, Fedora, OpenSUSE, and Ubuntu) are available via the [OpenSUSE Build System](https://software.opensuse.org//download.html?project=home%3Aarchcrack&package=clifm). 
+**2**. [Binary packages](https://software.opensuse.org//download.html?project=home%3Aarchcrack&package=clifm) for some of the major Linux distributions (Archlinux, CentOS, Debian, Fedora, OpenSUSE, and Ubuntu) are available via the OpenSUSE Build System. 
 
 ## Compiling/installing from source
 
