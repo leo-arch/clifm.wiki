@@ -254,7 +254,7 @@ make -f misc/haiku/Makefile uninstall
 
 If you experience any problem with [homebrew](https://formulae.brew.sh/formula/clifm), there are a few altenative methods:
 
-#### MacPorts
+#### a. MacPorts
 
 1. Install MacPorts from https://www.macports.org/
 2. Install **clifm**:
@@ -263,7 +263,7 @@ If you experience any problem with [homebrew](https://formulae.brew.sh/formula/c
 sudo port install clifm
 ```
 
-#### From source
+#### b. From source
 
 See https://github.com/leo-arch/clifm/issues/183#issuecomment-1364012608.
 
