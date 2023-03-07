@@ -538,7 +538,6 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `te` | | _FILE..._ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
 | | `tips` | |  Print the list of **clifm** tips | `tips` | [Here](#tips) |
 | `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all-files) |
-| `uc` | `unicode` | _[on, off, status]_ | Toggle Unicode on/off | `uc off` | [Here](#uc-unicode-on-off-status) |
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
 | `v`, | `paste` | _sel [DIR]_ | Copy or paste (selected) files into _DIR_ (current directory if _DIR_ is omitted) | `v sel` - <kbd>Ctrl-Atl-v</kbd> | [Here](#v-paste-sel-destiny) |
 | `vv` | | _FILE... DIR_ | Copy _FILE(s)_ into _DIR_ and bulk rename them at once | `vv sel mydir` | [Here](#vv-file-dir) |
@@ -644,7 +643,6 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [te](#te-files)
 * [tips](#tips)
 * [u, undel, untrash](#u-undel-untrash--a-all-files)
-* [uc, unicode](#uc-unicode-on-off-status)
 * [unpin](#unpin)
 * [v, paste](#v-paste-sel-destiny)
 * [vv](#vv-file-dir)
@@ -1657,12 +1655,6 @@ Print the list of **clifm** tips
 #### **u, undel, untrash** _[*, a, all] [FILE(s)]_
 
 If file names are passed as parameters (usually via TAB completion), undelete these files, that is to say, restore them to their original location. Otherwise, this function prints a list of currently trashed files allowing the user to choose one or more of these files to be undeleted. You can also undelete all trashed files at once using the `*`, `a` or `all` parameter, for example: `u *`.
-
----
-
-#### **uc, unicode** _[on, off, status]_
-
-Toggle Unicode on/off.
 
 ---
 
