@@ -362,11 +362,8 @@ If not specified, the first workspace will be used. To start in a different work
 | `-s` | `--splash` | Enable the default splash screen. A custom splash screen can be set using the [profile file](https://github.com/leo-arch/clifm/wiki/Specifics#profile-file). |
 | `-S` | `--stealth-mode` | [Leave no trace on the host system](https://github.com/leo-arch/clifm/wiki/Advanced/_edit#stealth-mode). Nothing is read from any file nor any file is created: all settings are set to default values. However, most settings can be controlled via command line options and environment variables |
 | `-t` | `--disk-usage-analyzer` | Run in [disk usage analyzer mode](https://github.com/leo-arch/clifm/wiki/Specifics#disk-usage-analyzer) |
-| `-u` | `--no-unicode` | Disable Unicode |
-| `-U` | `--unicode` | Enable Unicode to correctly list file names containing accents, tildes, umlauts, non-latin letters, etc. This option is enabled by default |
 | `-v` | `--version` | Show version details and exit |
 | `-w` | `--workspace=NUM` | Start in [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) _NUM_ |
-| `-W` | `--no-toggle-workspaces` | Workspace keybindings (by default <kbd>Alt-[1-4]</kbd>) do not toggle current and previous workspaces |
 | `-x` | `--no-ext-cmds` | Disallow the use of external, shell commands |
 | `-y` | `--light-mode` | Run in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) to get some extra speed |
 | `-z` | `--sort=METHOD` | Sort files by _[METHOD](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)_. Example: `--sort=inode` |
