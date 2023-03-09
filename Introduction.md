@@ -1820,7 +1820,7 @@ echo "XTerm*metaSendsEscape: true" >> ~/.Xresources
 xrdb merge ~/.Xresources
 ```
 
-**b)** _FreeBSD_ (_sc_), _DragonFly_(_cons25_), _NetBSD (wsvt25), and OpenBSD (vt220) kernel consoles_: Key sequences involving <kbd>Alt</kbd> won't work out of the box. Here's how to make it work:
+**b)** _FreeBSD_ (_sc_), _DragonFly_ (_cons25_), _NetBSD (wsvt25), and OpenBSD (vt220) kernel consoles_: Key sequences involving <kbd>Alt</kbd> won't work out of the box. Here's how to make it work:
 
 * On _FreeBSD_ / _DragonFly_:
 You need to create a customized keymap based on your current keymap (here I use `us` as example). First, copy `/usr/share/syscons/keymaps/us.iso.kbd` to `/usr/share/syscons/keymaps/us.clifm.kbd`. Next, edit `us.clifm.kbd` and replace all instances of `lalt` with `meta` (if you want the Right Alt key as well, do the same for `ralt`). Next, remap the `Alt key` to the `Windows key`, whose scancode is, in my case, `105` (to find the scancode for a given key, you can use the `misc/kbdscan` port):
