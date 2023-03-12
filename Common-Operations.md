@@ -585,7 +585,7 @@ Timestamps are colored (from brighter to darker color) based on age:
 | 1 day or less (regular cyan) |
 | Older (dimmed cyan) |
 
-**Note**: Gradient colors are used provided the `dd` color code is _unset_, which is the default since version 1.10.8 (see the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information). Otherwise, the specified color is used. Example:
+**Note**: Gradient colors are used provided the `dd` color code is _unset_, which is the default since version 1.10.8 (see the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#shades) for more information). Otherwise, the specified color is used. Example:
 
 | Value | Description |
 | --- | --- |
@@ -596,7 +596,7 @@ Timestamps are colored (from brighter to darker color) based on age:
 
 Just as timestamps, file sizes are colored using shades of colors: from smaller (green) to larger (red), going through yellow (and orange, if 256 colors are supported by the terminal emulator).
 
-**Note**: Gradient colors are used provided the `dz` color code is _unset_, which is the default since version 1.10.8 (see the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information). Otherwise, the specified color is used.
+**Note**: Gradient colors are used provided the `dz` color code is _unset_, which is the default since version 1.10.8 (see the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#shades) for more information). Otherwise, the specified color is used.
 
 This feature is available since version 1.10.8. If upgrading from a previous version, you need to update you default color scheme file:
 
