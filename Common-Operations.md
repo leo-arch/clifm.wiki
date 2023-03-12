@@ -563,46 +563,15 @@ If you prefer rather _relative_ timestamps:
 TimeStyle=relative
 ```
 
-### Color gradients
+**Note**: Color shades are used by default to print timestamps and file sizes. Consult the [Colors page](https://github.com/leo-arch/clifm/wiki/Customization#shades) for information on how to customize these colors.
 
-Shades of color (gradient) are used to represent both file sizes and timestamps (see the image above).
-
-**1. Timestamps**
-
-Timestamps are colored (from brighter to darker color) based on age:
-
-| 256 colors |
-| --- |
-| 1 hour or less (bright white) |
-| 1 day or less |
-| 1 week or less |
-| 1 month or less |
-| Older (dark gray) |
-
-| 16 colors |
-| --- |
-| 1 hour or less (bold cyan) |
-| 1 day or less (regular cyan) |
-| Older (dimmed cyan) |
-
-**Note**: Gradient colors are used provided the `dd` color code is _unset_, which is the default since version 1.10.8 (see the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#shades) for more information). Otherwise, the specified color is used. Example:
-
-| Value | Description |
-| --- | --- |
-| `dd=` | Gradient colors are used |
-| `dd=34` | _All_ dates are printed in blue | 
-
-**2. File sizes**
-
-Just as timestamps, file sizes are colored using shades of colors: from smaller (green) to larger (red), going through yellow (and orange, if 256 colors are supported by the terminal emulator).
-
-**Note**: Gradient colors are used provided the `dz` color code is _unset_, which is the default since version 1.10.8 (see the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#shades) for more information). Otherwise, the specified color is used.
-
-This feature is available since version 1.10.8. If upgrading from a previous version, you need to update you default color scheme file:
+This feature is available since version 1.11. If upgrading from a previous version, you need to update you default color scheme file as follows:
 
 1. Compile/install the latest version.
 2. Delete you default color scheme file (`~/.config/clifm/colors/default.clifm`).
 3. Restart **clifm**. A new, updated color scheme file will be created automatically.
+
+Or, just unset the color codes `dd` and `dz` (solid colors for timestamps and file sizes respectively) in the `InterfaceColors` section of the color scheme file (`cs edit` or <kbd>F8</f8>), in which case the default color shades will be used.
 
 ### More details?
 
