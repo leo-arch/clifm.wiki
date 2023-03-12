@@ -209,6 +209,48 @@ Color codes can be used for file extensions as well (regular files only) using t
 
 **Note**: Non-accessible (non-readable by the current user), executable (including SUID and SGID) files, and files with capabilities take precedence over file extensions. For example, the file `file.mp3`, if executable, will be printed using the color code associated to executable files (`ex`) even if there is a color code associated to `.mp3` files.
 
+### Shades
+
+By default, color shades are used to print both timestamps and file sizes (in [long view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) and via the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-pr-prop-elnfile--n)).
+
+Shades can be customized via the `DateShades` and `SizeShades` fields in the color scheme file.
+
+In both cases, the syntax used to specify color shades is as follows:
+
+```
+COLOR-TYPE,ERROR,SHADE1,SHADE2,SHADE3,SHADE4,SHADE5
+```
+
+`COLOR-TYPE` is one of: 1 (4-bit: 8 colors), 2 (8-bit: 256 colors), 3 (24-bit: truecolor)
+
+For 4-bit colors (`1`), valid colors are in the range `30-37`
+For 8-bit colors (`2`), valid colors are in the range `0-255`
+For 24-bit colors (`3`), valid colors have this format: `#RRGGBB`
+
+`ERROR` is the color used to print bad values.
+`SHADEn` is the color used for the shade `N`.
+
+An attribute (`0-9`) can be added to any color (either `ERROR` or `SHADE`) using a dash (`-`).
+For example:
+
+| Color-attribute | Description |
+| --- | --- |
+| `34-1` | Bold blue (4-bit colors notation) |
+| `226-2` | Dimmed yellow (8-bit colors notation) |
+| `#ffaff00-4` | Underlined orange (24-bit colors notation) |
+
+**Note**: For `DateShades` to work, the `dd` color code (solid color for dates) needs to be unset (default). In the same way, for `SizeShades` to work, the `dz` color code (solid color for sizes) needs to be unset (default).
+
+Default values are:
+
+```
+DateShades="1,31-2,36-1,36,36-2" (16 colors)
+DateShades="2,196-2,231,253,250,247,244" (256 colors)
+
+SizeShades="1,31-2,32,33,31" (16 colors)
+SizeShades="2,196-2,43,76,227,214,202" (256 colors)
+```
+
 ### Supported colors
 
 Though by default **clifm** uses only 16 colors, you can use 256 and 24-bit colors as well (both the [RGB](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) and the [HEX](https://en.wikipedia.org/wiki/Web_colors) format are supported). For example:
@@ -280,6 +322,8 @@ You can also set colors using the following environment variables:
 | `CLIFM_FILE_COLORS` | File type colors |
 | `CLIFM_IFACE_COLORS` | Interface colors |
 | `CLIFM_EXT_COLORS` | File extension colors |
+| `CLIFM_DATE_SHADES` | Color shades for timestamps |
+| `CLIFM_SIZE_SHADES` | Color shades for file sizes |
 
 For example, to temporarily set directories color to white run **clifm** as follows:
 
