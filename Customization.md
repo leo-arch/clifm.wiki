@@ -221,13 +221,13 @@ In both cases, the syntax used to specify color shades is as follows:
 COLOR-TYPE,ERROR,SHADE1,SHADE2,SHADE3,SHADE4,SHADE5
 ```
 
-`COLOR-TYPE` is one of: 1 (4-bit: 8 colors), 2 (8-bit: 256 colors), 3 (24-bit: truecolor)
+`COLOR-TYPE` is one of: `1` (4-bit: 8 colors), `2` (8-bit: 256 colors), `3` (24-bit: truecolor)
 
-For 4-bit colors (`1`), valid colors are in the range `30-37`
-For 8-bit colors (`2`), valid colors are in the range `0-255`
+For 4-bit colors (`1`), valid colors are in the range `30-37` \
+For 8-bit colors (`2`), valid colors are in the range `0-255`  \
 For 24-bit colors (`3`), valid colors have this format: `#RRGGBB`
 
-`ERROR` is the color used to print bad values.
+`ERROR` is the color used to print bad values. \
 `SHADEn` is the color used for the shade `N`.
 
 An attribute (`0-9`) can be added to any color (either `ERROR` or `SHADE`) using a dash (`-`).
