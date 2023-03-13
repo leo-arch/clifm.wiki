@@ -7,10 +7,10 @@
 **3)** If you are a designer, or if you just enjoy creating designs, you can develop some nice [colorscheme](https://github.com/leo-arch/clifm/wiki/Customization#colors) (mines are just awful), a [cool prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) or some nice presentation video for **clifm**. A few color schemes I made can be found here: https://github.com/leo-arch/clifm-colors
 
 <!---
-**4)**  For the time being, **CliFM** includes only a spanish translation (which is now out dated, by the way). New translations are a nice way to contribute (you can find the .pot file in [here](https://github.com/leo-arch/clifm/tree/master/translations)). We are using [Hosted Weblate](https://hosted.weblate.org/projects/clifm/clifm/) as a translations platform.
+**4)**  For the time being, **Clifm** includes only a spanish translation (which is now out dated, by the way). New translations are a nice way to contribute (you can find the .pot file in [here](https://github.com/leo-arch/clifm/tree/master/translations)). We are using [Hosted Weblate](https://hosted.weblate.org/projects/clifm/clifm/) as a translations platform.
 --->
 
-**4)**  Test it on other operating systems (working fine now on Linux, Termux (Android), FreeBSD, NetBSD, OpenBSD, MacOS, Haiku, and Cygwin) and other architectures (successfully tested on i386, x86_64, and ARM).
+**4)**  Test it on other operating systems (working fine now on Linux, Termux (Android), FreeBSD, NetBSD, OpenBSD, DragonFly, MacOS, Haiku, and Cygwin) and other architectures (successfully tested on i386, x86_64, ARM, and PowerPC).
 
 **5)**  Join our [Gitter discussion room](https://gitter.im/leo-arch/clifm) and let us know your what you think: ideas, observations, comments and questions are always welcome.
 
