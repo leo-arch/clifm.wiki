@@ -56,7 +56,7 @@ This is our motto indeed: **Stick to the CLI!**
 
 ## Supported platforms
 
-**Clifm** runs on Linux, Termux (Android), FreeBSD, NetBSD, OpenBSD, MacOS, Cygwin, and Haiku, on x86 (both 32- and 64-bit) and ARM architectures
+**Clifm** runs on Linux, Termux (Android), FreeBSD, NetBSD, OpenBSD, DragonFly, MacOS, Cygwin, and Haiku, on x86 (both 32- and 64-bit), ARM, and PowerPC architectures
 
 ---
 
