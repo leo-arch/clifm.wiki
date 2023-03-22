@@ -121,7 +121,7 @@ The following is the list of options provided by the configuration file:
 
 | Option | Default value | Description |
 | --- | --- | --- |
-| `ApparentSize` | _false_ | Print files apparent size instead of actual device usage (Linux only) |
+| `ApparentSize` | _true_ | Print file sizes as used bytes (apparent size), instead of used blocks |
 | `Autocd` | _true_ | If set to _true_, a command name that is the name of a directory is executed as if it were the argument to the [`cd` command](https://github.com/leo-arch/clifm/wiki/Introduction#cd-elndir): `DIR` works just like `cd DIR` |
 | `AutoLs` | _true_ | Should files be listed automatically when changing the current directory? |
 | `AutoOpen` | _true_ | If set to _true_, a command name that is the name of a file is executed as if it were the argument to the [`open` command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application): `FILE` works just like `open FILE` |
@@ -1165,7 +1165,7 @@ Leave `inotiofywait` running and then launch **clifm** as usual (in stealth mode
 
 ## Disk usage analyzer
 
-When running in disk usage analyzer mode (`-t, --disk-usage-analyzer` or <kbd>Alt-TAB</kbd> / <kbd>Ctrl-Alt-i</kbd>) **clifm** allows you to navigate the files system having file sizes for each entry in the current directory in view: here you can operate on files as usual, for example, removing unneeded/old large files. It is equivalent to `--long-view --sort=size --full-dir-size --no-dirs-first --apparent-size`.
+When running in disk usage analyzer mode (`-t, --disk-usage-analyzer` or <kbd>Alt-TAB</kbd> / <kbd>Ctrl-Alt-i</kbd>) **clifm** allows you to navigate the files system having file sizes for each entry in the current directory in view: here you can operate on files as usual, for example, removing unneeded/old large files. It is equivalent to `--long-view --sort=size --full-dir-size --no-dirs-first`.
 
 The total size of the current directory, plus the name and size of the largest file, will be printed after the list of files. Sizes are apparent sizes (rather than actual device usage (blocks)) and calculated using powers of 1024. To use powers of 1000 instead use the `--si` switch. It could be a good idea to run with the `--disk-usage` command line switch to keep in sight free/total size of the current files system as well.
 
