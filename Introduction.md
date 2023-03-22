@@ -367,7 +367,6 @@ If not specified, the first workspace will be used. To start in a different work
 | `-x` | `--no-ext-cmds` | Disallow the use of external, shell commands |
 | `-y` | `--light-mode` | Run in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) to get some extra speed |
 | `-z` | `--sort=METHOD` | Sort files by _[METHOD](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)_. Example: `--sort=inode` |
-| | `--apparent-size` | Use apparent sizes instead of actual device usage to calculate file sizes |
 | | `--bell=STYLE` | Set the terminal bell style, where STYLE is one of: `0` = none, `1` = audible, `2` = visual (requires readline >= 8.1), `3` = flash. Defaults to `2`, and, if not possible, `0` |
 | | `--case-sens-dirjump` | Do not ignore case when consulting the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) |
 | | `--case-sens-path-comp` | Do not ignore case when [completing file names](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) |
@@ -391,6 +390,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--max-files=NUM` | List only up to _NUM_ files |
 | | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if `\z` is used in the prompt) |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media) |
+| | `--no-apparent-size` | Print file sizes as _used blocks_ instead of used bytes (apparent size) |
 | | `--no-dir-jumper` | Disable the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function |
 | | `--no-cd-auto` | By default, **clifm** changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or file name (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
 | | `--no-classify` | Do not append file type indicators<sup>1</sup> |
