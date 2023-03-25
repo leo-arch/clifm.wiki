@@ -107,7 +107,7 @@ However, this imposed a challenge on us: how to remain fast and simple and, at t
 
 * **Customization**: Customization is not really a need, or at least, not a program's need. It is however more like a good and friendly gesture towards the user. The ability to make the program fit my needs and preferences, to adapt it to my own system and environment, the ability to play and tinker with the program, is something that, for very good reasons, users really appreciate. The more a program is "mine", the less alien it feels to me. And after all, every piece of (free) software is (or at least should be) aimed at the users.
 
-* **Portability**: Portability is also important to us. We try to keep **clifm** running on as many operating systems/CPU architectures as possible. Currently running flawlessly on [these platforms](https://github.com/leo-arch/clifm#support).
+* **Portability**: Portability is also important to us. We try to keep **clifm** running on as many operating systems/CPU architectures as possible. Currently tested and running flawlessly on [these platforms](https://github.com/leo-arch/clifm#support).
 
 * **Privacy and security**: Zero data collection. By itself, **clifm** will never submit any data over the Internet, simply because it's not connected to the outside world at all. You can even run incognito via the [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode), or just disable commands history by simply entering `history off`. Concerned about security? We too. Take a look at our [security section](https://github.com/leo-arch/clifm/wiki/Specifics#security). 
 
