@@ -501,6 +501,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons-on-off) |
 | `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j---purge-num---edit-app-jc-jl-jp-str--jo-num-je) |
 | `kb` | `keybinds` | _[edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-app-reset-readline) |
+| `ll`, `lv` | | | Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) | `ll` - <kbd>Alt-l</kbd> | [Here](#ll-lv) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm-on-off) |
 | | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | `log` | [Here](#log-clear-on-off-status) |
 | | `media` | | Handle storage devices | `media` | [Here](#media) | 
@@ -606,6 +607,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [icons](#icons-on-off)
 * [j, jump](#j---purge-num---edit-app-jc-jl-jp-str--jo-num-je)
 * [kb, keybinds](#kb-keybinds-edit-app-reset-readline)
+* [ll, lv](#ll-lv)
 * [lm](#lm-on-off)
 * [log](#log-clear-on-off-status)
 * [media](#media)
@@ -1205,6 +1207,12 @@ To shrink the database use the `--purge` option. Without parameters, non-existen
 #### **kb, keybinds** _[edit [APP]] [reset] [readline]_
 
 With no argument, prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise). If you somehow messed up your keybinds, use the `reset` option to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by **clifm**, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
+
+---
+
+#### **ll, lv**
+
+Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) (<kbd>Alt-l</kbd> is also available)
 
 ---
 
