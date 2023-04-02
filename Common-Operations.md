@@ -777,9 +777,9 @@ A few important tips before starting:
 ### Misc
 | Command | Full description | Brief description |
 | --- | --- | --- |
-| <kbd>Alt-l</kbd> | [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) | Toggle detail/long view mode on/off |
-| <kbd>Enter</kbd> / `rf` / `.` | | Reprint the list of files in the current directory |
-| `hf on` / <kbd>Alt-.</kbd> | | Show hidden files. Press <kbd>Alt-.</kbd> to hide files again |
+| `ll` / <kbd>Alt-l</kbd> | [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) | Toggle detail/long view mode on/off |
+| `rf` / `.` / <kbd>Enter</kbd> / <kbd>Ctrl-l</kbd> | | Reprint the current list of files |
+| `hf` / <kbd>Alt-.</kbd> | | Toggle hidden files |
 | `config` / <kbd>F10</kbd> | [Configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#files) | View and/or edit the main configuration file |
 | <kbd>Alt-TAB</kbd> | [Usage analyzer](https://github.com/leo-arch/clifm/wiki/Specifics#disk-usage-analyzer) | Toggle the disk usage analyzer mode |
 | `pf set test` | [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) | Change to the profile named `test`. If the profile does not exist, it will be created |
