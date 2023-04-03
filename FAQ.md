@@ -1,4 +1,4 @@
-# Frequently asked questions
+# Frequently asked questions (work in progress)
 
 ### How do I clear the screen?
 
