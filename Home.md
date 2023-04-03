@@ -93,6 +93,7 @@
 
 - [Performance](https://github.com/leo-arch/clifm/wiki/Performance)
 - [Troubleshooting](https://github.com/leo-arch/clifm/wiki/Troubleshooting)
+- [FAQ](https://github.com/leo-arch/clifm/wiki/FAQ)
 - [Miscellaneous resources](https://github.com/leo-arch/clifm/wiki/Resources)
 
 - Contributing
