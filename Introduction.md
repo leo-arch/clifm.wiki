@@ -154,7 +154,7 @@ Install the following dependencies using the package manager provided by your OS
 | `gettext-runtime`, `readline`, `libmagic` | _OpenBSD_ | Base | |
 | `gettext`, `readline7`, `readline7_devel`, `file_devel` | _Haiku_ | Base | |
 |  `libcap`, `libacl`, `readline`, `file` | _Termux_ | Base | |
-|  `gcc-g++`, `git`, `make`, `file-devel`, `gettext-devel`, `libreadline-devel`, `file-devel` | _Cygwin_ | Compilation/Base | For MSYS instructions see [this issue](https://github.com/leo-arch/clifm/issues/162) |
+|  `gcc-g++`, `git`, `make`, `file-devel`, `gettext-devel`, `libreadline-devel`, `file-devel` | _Cygwin_ | Compilation/Base | For MinGW instructions see [this issue](https://github.com/leo-arch/clifm/issues/162) |
 | `MacPorts`, `gmake`, `gettext`, `readline`, `libmagic` | _MacOS_ | Compilation/Base | |
 | `atool`, `archivemount`, `p7zip`, `cdrtools` / `cdrkit` | | Optional | [Archiving and compression support](https://github.com/leo-arch/clifm/wiki/Advanced#archives) |
 | [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) / [Nerd Fonts](https://www.nerdfonts.com/) | | Optional | [Icons support](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) |
