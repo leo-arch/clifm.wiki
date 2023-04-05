@@ -1,4 +1,4 @@
-# :books: Frequently Asked Questions (work in progress)
+# :books: Frequently Asked Questions
 
 ---
 
