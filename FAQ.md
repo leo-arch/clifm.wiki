@@ -20,6 +20,16 @@ To clear the screen just enter `rf` (`.` will do the trick as well). You can als
 
 ---
 
+### :large_blue_diamond: How do I bookmark a directory?
+
+Use the [`bm` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) as follows: `bm add FILENAME BOOKMARK_NAME`, say `bm add important_dir/ dir`, in which case the directory `important_dir` will be bookmarked as `dir`. Then you can access your bookmark either via `bm dir` or `b:dir`.
+
+Note that you can operate on your bookmarks as if there where any other file. For example, to select the bookmark named `dir` use the [`s` command](https://github.com/leo-arch/clifm/wiki/Introduction#s-sel-elnfile--n-pattern--filetype-path): `s b:dir`.
+
+To list available bookmarks just enter `bm` or type `b:<TAB>` (or `bm <TAB>`).
+
+---
+
 ### :large_blue_diamond: How do I change the color scheme?
 > Contributed by [theRoboxx](https://github.com/theRoboxx)
 
