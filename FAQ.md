@@ -50,7 +50,7 @@ cs mytheme
 ```
 Enter `cs` (or `cs <TAB>`) to get a list of available color schemes.
  
-By default, clifm ships several themes, though more can be found in our [colors repository](https://github.com/leo-arch/clifm-colors).
+By default, **clifm** ships several themes, though more can be found in our [colors repository](https://github.com/leo-arch/clifm-colors).
 
 For more details and custom theming visit the [wiki](https://github.com/leo-arch/clifm/wiki/Customization#theming).
 
@@ -63,6 +63,17 @@ Use the [alias import](https://github.com/leo-arch/clifm/wiki/Customization#3-im
 ```sh
 alias import ~/.bashrc
 ```
+---
+
+### :large_blue_diamond: Is it possible to preview files?
+
+Yes. If running in [fzf-mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) (default if `fzf` is installed):
+
+1. Use the [view command](https://github.com/leo-arch/clifm/wiki/Introduction#view-edit-app): enter `view` or press <kbd>Alt+-</kbd>.
+2. You can also just press <kbd>TAB</kbd> to browse files in the current directory, including previews.
+
+For image previews consult the [image previews](https://github.com/leo-arch/clifm/wiki/Advanced#d-getting-image-previews-with-the-shotgun) section.
+
 ---
 
 :woman_shrugging: The answer you're looking for isn't here? Please [request it to be added to this FAQ page](https://github.com/leo-arch/clifm/issues/207).
