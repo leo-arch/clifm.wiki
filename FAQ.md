@@ -2,6 +2,18 @@
 
 ---
 
+### :large_blue_diamond: What's the meaning of those numbers in the interface?
+
+![interface](https://i.postimg.cc/Y0kjMF3g/interface-description.png)
+
+**ELN**: It stands for `Entry List Number`. Each entry in the files list has its own number, which can be used as a _shortcut to corresponding file_. For example, to print file properties of the file whose ELN is `12` you can enter `p 12` (the actual file name will be suggested next to the ELN; just press <kbd>Right</kbd> to accept the suggestion). In the same way, to change to a directory or to open a file (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)) just enter its ELN.
+
+**Files counter**: The amount of files contained by a given directory
+
+**Workspace indicator**: **Clifm** provides up to 8 workspaces, each with its own independent path. To switch workspaces use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws-numname---). Example: `ws 2` (to switch to the second workspace). <kbd>Alt-[1-4]</kbd> is also available.
+
+---
+
 ### :large_blue_diamond:   How do I clear the screen?
 
 To clear the screen just enter `rf` (`.` will do the trick as well). You can also press <kbd>Enter</kbd> (on an empty line) or <kbd>Ctrl-l</kbd>.
@@ -30,7 +42,6 @@ Use the [alias import](https://github.com/leo-arch/clifm/wiki/Customization#3-im
 ```sh
 alias import ~/.bashrc
 ```
-
 ---
 
 :woman_shrugging: The answer you're looking for isn't here? Please [request it to be added to this FAQ page](https://github.com/leo-arch/clifm/issues/207).
