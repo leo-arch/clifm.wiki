@@ -17,11 +17,11 @@
 
 ### :large_blue_diamond: Why _clifm_?
 
-**Clifm** is not so much about features (though it provides quite a lot of them), but about design, about the way in which you interact with your file system.
+**Clifm** is not so much about features (though it provides [quite a lot of them](https://github.com/leo-arch/clifm#heavy_check_mark-features)), but about design, about the way in which you interact with your file system.
 
 Most terminal file managers out there (if not all) are built/designed using the **TUI** principles, much like `Midnight Commander` or `Ranger`. But **clifm** is built based on the **CLI** principles: do not navigate through a big menu of files, **just type it!**, exactly as you do in your shell, but easier and faster.
 
-**Clifm** is not better, **it's just different!** :wink: 
+**Clifm** does not need to be better, **it's just different!** :wink: 
 
 For more information see our [introductory section](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm).
 
