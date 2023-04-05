@@ -794,7 +794,7 @@ Afterwards, access your top directory by just entering the corresponding alias, 
 
 ### 3. Importing aliases
 
-You can also import aliases from the system using the `import` parameter as follows:
+You can also import aliases from the system using the `import` subcommand as follows:
 
 ```sh
 alias import FILE
