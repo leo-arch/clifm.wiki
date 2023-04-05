@@ -4,6 +4,7 @@
 
 ### Table of contents
 
+- [Why **clifm**?](#why-clifm)
 - [Numbers?](#large_blue_diamond-whats-the-meaning-of-those-numbers-in-the-interface)
 - [Clear the screen](#large_blue_diamond---how-do-i-clear-the-screen)
 - [Bookmarks](#large_blue_diamond-how-do-i-bookmark-a-directory)
@@ -11,6 +12,18 @@
 - [Color schemes](#large_blue_diamond-how-do-i-change-the-color-scheme)
 - [File previews](#large_blue_diamond-is-it-possible-to-preview-files)
 - [Aliases](#large_blue_diamond-how-do-i-import-my-aliases)
+
+---
+
+### :large_blue_diamond: Why _clifm_?
+
+**Clifm** is not so much about features (though it provides quite a lot of them), but about design, about the way in which you interact with your file system.
+
+Most terminal file managers out there (if not all) are built/designed using the **TUI** principles, much like `Midnight Commander` or `Ranger`. But **clifm** is built based on the **CLI** principles: do not navigate through a big menu of files, _just type it!_, exactly as you do in your shell, but better, easier, and faster.
+
+**Clifm** is not better, **it's just different!** :wink: 
+
+For more information see our [introductory section](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm).
 
 ---
 
