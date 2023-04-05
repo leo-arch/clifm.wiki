@@ -352,8 +352,6 @@ Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration 
 
 ## Resource opener
 
-#### NOTE: Since version 1.4, there have been a few modifications to Lira's configuration file [syntax](#syntax).
-
 As **clifm**'s built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as [standalone resource opener](#using-clifm-as-a-standalone-resource-opener)). It does this by automatically parsing a MIME list file (see the [files section](https://github.com/leo-arch/clifm/wiki/Specifics#files)): it looks first for a matching pattern (either a MIME type or a file name), then checks the existence of the command associated with this pattern, and finally executes it.
 
 `Lira` is controlled via the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the MIME list file.
@@ -376,9 +374,8 @@ This file follows a few simple syntax rules:
 
 Each line in the MIME list file consists of:
 
-**a)** `X` or `!X` to specify GUI and non-GUI environments respectively. Omit it if the corresponding command works on both, GUI and non-GUI environements
+**a)** `X` or `!X` to specify GUI and non-GUI environments respectively. Omit it if the corresponding command works on both, GUI and non-GUI environments.
 
-~~**b)** `E`, to instruct `Lira` to match a file extension instead of a MIME type;~~ \
 **b)** `N`, to instruct `Lira` to match a file name instead of a MIME type;
 
 **c)** A left value, containing either a file ~~extension~~ name or a MIME type to be matched. Regular expressions are supported (see the examples below);
@@ -387,7 +384,6 @@ Each line in the MIME list file consists of:
 
 Note that the syntax departs here from the _Freedesktop_ specification in that we do not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
 
-~~[!][X][:E]:REGEX=CMD [ARGS] [%f]; ...~~
 ```sh
 [!][X][:N]:REGEX=CMD [ARGS] [%f] [![E,O]] [&]; ...
 ```
@@ -422,66 +418,27 @@ Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respec
 
 #### STDERR and STDOUT
 
-Sometimes you might want to silence either standard error (STDERR), standard output (STDOUT), or both. Use `!E` and `!O` to silence them respectively. Both could be used together, for example, `!EO`.
+Sometimes you might need to silence either standard error (STDERR), standard output (STDOUT), or both. Use `!E` and `!O` to silence them respectively. Both could be used together: `!EO`.
 
 #### Examples
 
-* Match a file name exactly:
+| Rule | Description |
+| --- | --- |
+| `X:N:some_filename:leafpad;mousepad;kate;gedit` | Match a file name exactly<sup>1</sup> (GUI only)<sup>2</sup> |
+| `X:N:^str.*:leafpad;mousepad;kate;gedit` | Match a file name partially (all file names starting with `str`) |
+| `!X:^audio/mp3$=mpv %f --terminal=no` | Match a single MIME type (non-GUI only) |
+| `N:.*\.txt$:nano;vim;vi;emacs` | Match a single file extension (this rule applies to both GUI and non-GUI environments) |
+| `X:N:.*\.(sh\|c\|py\|pl)$:geany;leafpad;nano` | Match multiple extensions |
+| `X:^audio/.*=mplayer;mplayer2;vlc;gmplayer` | Match multiple MIME types<sup>3</sup> |
+| `X:^video/.*=mpv %f !E` | Open the file in the foreground and silence STDERR |
+| `X:^video/.*=mpv %f !EO &` | Open the file in the background and silence both STDERR and STDOUT |
 
-```sh
-X:N:some_filename:leafpad;mousepad;kate;gedit
-```
+<sup>1</sup> If the file name contains a dot, quote it like this: `some_file\.ext` to prevent the REGEX parser from interpreting it.
 
-**Note**: If the file name contains a dot, quote it like this: `some_file\.ext` to prevent the REGEX parser from interpreting it.
+<sup>2</sup> Note the `N` character: it indicates that this rule is intended to match a file name instead of a MIME type, just as `X` means that this rule is aimed to _graphical_ environments, and `!X` that the rule is aimed to _non-graphical_ environments.
 
-* Match a file name partially (every file name starting with `str`):
-
-```sh
-X:N:^str.*:leafpad;mousepad;kate;gedit
-```
-
-* Match single file extension: \
-~~X:E:^txt$:leafpad;mousepad;kate;gedit~~ \
-~~!X:E:^txt$:nano;vim;vi;emacs~~
-```sh
-X:N:.*\.txt$:leafpad;mousepad;kate;gedit
-!X:N:.*\.txt$:nano;vim;vi;emacs
-```
-
-Note the `N` character: it indicates that this rule is intended to match a file name instead of a MIME type, just as `X` means that this rule is aimed to _graphical_ environments, and `!X` that the rule is aimed to _non-graphical_ environments.
-
-* Match multiple extensions: \
-~~X:E:^(sh|c|py|pl)$:geany;leafpad;nano~~ \
-```sh
-X:N:.*\.(sh|c|py|pl)$:geany;leafpad;nano
-```
-
-* Match single MIME type:
-```sh
-X:^audio/mp3$=mpv %f --terminal=no;ffplay -nodisp -autoexit;mpv;mplayer
-```
-
-* Match multiple MIME types:
-```sh
-X:^audio/.*=mplayer;mplayer2;vlc;gmplayer;smplayer;totem
-```
-
-* In case of MIME types, you can also write the entire expression without relying on any regular expression. For example:
-```sh
-!X:text/plain=$TERM -e $EDITOR %f &;$VISUAL;nano;vi
-```
-
-* Open the file in the foreground and silence STDERR:
-```
-X:^video/.*=mpv %f !E
-```
-
-* Open the file in the background and silence both STDERR and STDOUT:
-```
-X:^video/.*=mpv %f !E !O &
-# or
-X:^video/.*=mpv %f !EO &
-```
+<sup>3</sup> In case of MIME types, you can also write the entire expression without relying on any regular expression. For example: 
+`!X:text/plain=$TERM -e $EDITOR %f &;$VISUAL;nano;vi`
 
 #### Environment variables
 
