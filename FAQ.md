@@ -2,6 +2,18 @@
 
 ---
 
+### Table of contents
+
+- [Numbers?](#large_blue_diamond-whats-the-meaning-of-those-numbers-in-the-interface)
+- [Clear the screen](#large_blue_diamond---how-do-i-clear-the-screen)
+- [Bookmarks](#large_blue_diamond-how-do-i-bookmark-a-directory)
+- [Opening applications](#large_blue_diamond-how-do-i-change-opening-applications)
+- [Color schemes](#large_blue_diamond-how-do-i-change-the-color-scheme)
+- [File previews](#large_blue_diamond-is-it-possible-to-preview-files)
+- [Aliases](#large_blue_diamond-how-do-i-import-my-aliases)
+
+---
+
 ### :large_blue_diamond: What's the meaning of those numbers in the interface?
 
 ![interface](https://i.postimg.cc/Y0kjMF3g/interface-description.png)
