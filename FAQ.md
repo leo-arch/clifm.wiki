@@ -23,4 +23,4 @@ For more details and custom theming visit the [wiki](https://github.com/leo-arch
 
 ---
 
-:woman_shrugging: The answer you're looking for isn't here? Please [request to be added to this FAQ page](https://github.com/leo-arch/clifm/issues/207).
+:woman_shrugging: The answer you're looking for isn't here? Please [request it to be added to this FAQ page](https://github.com/leo-arch/clifm/issues/207).
