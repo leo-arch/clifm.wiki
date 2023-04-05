@@ -2,13 +2,13 @@
 
 ---
 
-### :green_circle: How do I clear the screen?
+### :large_blue_diamond:   How do I clear the screen?
 
 To clear the screen just enter `rf` (`.` will do the trick as well). You can also press <kbd>Enter</kbd> (on an empty line) or <kbd>Ctrl-l</kbd>.
 
 ---
 
-### :green_circle: How do I change the color scheme?
+### :large_blue_diamond: How do I change the color scheme?
 > Contributed by [theRoboxx](https://github.com/theRoboxx)
 
 Either via the command line (`--color-scheme=NAME`), permanent via the **`ColorScheme`** option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or temporary for preview purposes using the [cs command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-app-n-name-name), for instance,
