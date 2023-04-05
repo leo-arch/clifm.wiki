@@ -20,3 +20,7 @@ Enter `cs` (or `cs <TAB>`) to get a list of available color schemes.
 By default, clifm ships several themes, though more can be found in our [colors repository](https://github.com/leo-arch/clifm-colors).
 
 For more details and custom theming visit the [wiki](https://github.com/leo-arch/clifm/wiki/Customization#theming).
+
+---
+
+:woman_shrugging: The answer you're looking for isn't here? Please [request to be added to this FAQ page](https://github.com/leo-arch/clifm/issues/207).
