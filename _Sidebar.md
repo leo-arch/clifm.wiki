@@ -16,7 +16,8 @@
 [Configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) \
 [Command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) \
 [Commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary) \
-[Keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings)
+[Keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) \
+[FAQ](https://github.com/leo-arch/clifm/wiki/FAQ)
 
 ---
 ## Common operations
@@ -79,8 +80,7 @@
 
 ---
 [Performance](https://github.com/leo-arch/clifm/wiki/Performance) \
-[Troubleshooting](https://github.com/leo-arch/clifm/wiki/Troubleshooting) \
-[FAQ](https://github.com/leo-arch/clifm/wiki/FAQ)
+[Troubleshooting](https://github.com/leo-arch/clifm/wiki/Troubleshooting)
 
 ---
 ## Contributing
