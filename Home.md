@@ -38,6 +38,7 @@
     - [Trash](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)
     - [Archives](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
     - [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)
+  - [FAQ](https://github.com/leo-arch/clifm/wiki/FAQ)
 
 - [**Clifm** specifics](https://github.com/leo-arch/clifm/wiki/Specifics)
   - [The prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt)
@@ -93,7 +94,6 @@
 
 - [Performance](https://github.com/leo-arch/clifm/wiki/Performance)
 - [Troubleshooting](https://github.com/leo-arch/clifm/wiki/Troubleshooting)
-- [FAQ](https://github.com/leo-arch/clifm/wiki/FAQ)
 - [Miscellaneous resources](https://github.com/leo-arch/clifm/wiki/Resources)
 
 - Contributing
