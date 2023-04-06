@@ -27,7 +27,7 @@ Most terminal file managers out there (if not all) are built using the **TUI** d
 
 For this reason, **clifm** does not need to be better: **it's just different!** :wink: 
 
-For more information see our [introductory section](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm).
+For more information see the [introductory section](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm) of our Wiki.
 
 ---
 
