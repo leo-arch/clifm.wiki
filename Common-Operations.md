@@ -343,16 +343,16 @@ Every time a new tag is created, a new directory named as the tag itself is crea
 `tag` is the main `Etiqueta` command and is used to handle file tags. Its syntax is as follows:
 
 ```
-tag [del, list, merge, new, rename, untag] [FILE]... [[:]TAG]
+tag [add, del, list, merge, new, rename, untag] [FILE]... [[:]TAG]
 ```
 
-**NOTE**: the `:TAG` notation is used for commands taking both file and tag names, for example, `tag FILES(s) :TAG ...`, to tag files, and `tag untag :TAG file1 file2`, to untag files. Otherwise, `TAG` is used (without the leading colon). For example: `tag new docs`, to create a new tag named `docs`, or `tag remove png`, to delete the tag named `png`.
+**NOTE**: the `:TAG` notation is used for commands taking both file and tag names, for example, `tag add FILES(s) :TAG ...`, to tag files, and `tag untag :TAG file1 file2`, to untag files. Otherwise, `TAG` is used (without the leading colon). For example: `tag new docs`, to create a new tag named `docs`, or `tag del png`, to delete the tag named `png`.
 
 Both short and long formats can be used:
 
 | Short format | Long format | Description |
 | --- | --- | --- |
-| `ta` | `tag FILE... :TAG` | Tag files | 
+| `ta` | `tag add` | Tag files | 
 | `td` | `tag del` | Delete tag(s) |
 | `tl` | `tag list` | List tags or tagged files |
 | `tm` | `tag rename` | Rename (mv) tag |
@@ -367,16 +367,17 @@ Both short and long formats can be used:
 | `tl` | `tag list` | List available tags |
 | `tl work` | `tag list work` | List all files tagged as `work` |
 | `tn dogs cats` | `tag new dogs cats` | Create two empty tags: `dogs` and `cats`  |
-| `ta *.png :images :png` | `tag *.png :images :png` | Tag all PNG files in the current directory as both `images` and `png`<sup>1</sup> |
-| `ta sel :special` | `tag sel :special` | Tag all selected files as `special` |
+| `ta *.png :images :png` | `tag add *.png :images :png` | Tag all PNG files in the current directory as both `images` and `png`<sup>1</sup> <sup>2</sup> |
+| `ta sel :special` | `tag add sel :special` | Tag all selected files as `special` |
 | `tm documents docs` | `tag rename documents docs` | Rename the tag `documents` as `docs` |
-| `ty png images` | `tag merge png images` | Merge the tag `png` into `images`<sup>2</sup> |
+| `ty png images` | `tag merge png images` | Merge the tag `png` into `images`<sup>3</sup> |
 | `td images` | `tag del images` | Remove the tag `images` (untag all files tagged as `images` and remove the tag itself) |
-| `tu :work file1 image.png dir2` | `tag untag :work file1 image.png dir2` | Untag a few files from the `work` tag<sup>3</sup> |
+| `tu :work file1 image.png dir2` | `tag untag :work file1 image.png dir2` | Untag a few files from the `work` tag<sup>4</sup> |
 
 <sup>1</sup> Tags are created if they do not exist. \
-<sup>2</sup> All files tagged as `png` will be now tagged as `images`, and the `png` tag will be removed. \
-<sup>3</sup> TAB completion is available to complete tagged files. If using the FZF mode, multiple files can be selected using <kbd>TAB</kbd>.
+<sup>2</sup> Since `add` is the default action, it can be omitted: `tag *.png :images :png`. \
+<sup>3</sup> All files tagged as `png` will be now tagged as `images`, and the `png` tag will be removed. \
+<sup>4</sup> TAB completion is available to complete tagged files. If using the FZF mode, multiple files can be selected using <kbd>TAB</kbd>.
 
 #### 4. Operating on tagged files
 
