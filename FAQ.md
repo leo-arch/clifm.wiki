@@ -106,12 +106,13 @@ A few basic tag operations:
 
 | Command | Description |
 | --- | --- |
-| `ta *.xlsx :docs` | Tag all spreadsheet files as `docs` (the tag will be created if it doesn't exist) |
+| `tag new test` | Create a new (empty) tag named `test` |
+| `tag *.xlsx :docs` | Tag all spreadsheet files as `docs` (the tag will be created if it doesn't exist) |
 | `t:docs<TAB>` (or `tl docs`) |  List all files tagged as `docs` |
-| `p t:docs` | Operate on all files tagged as `docs` at once |
-| `p t:work<TAB>` | Operate on a few files tagged as `work` |
-| `tu :docs <TAB>` | Selectively untag files tagged as `docs` |
-| `td work` | Delete the tag `work` (i.e. untag all files tagged as `work` and remove the tag itself) |
+| `p t:docs` | Print properties of all files tagged as `docs` |
+| `p t:work<TAB>` | Selectively print properties of files tagged as `work` |
+| `tag untag :docs <TAB>` | Selectively untag files tagged as `docs` |
+| `tag del work` | Delete the tag `work` (i.e. untag all files tagged as `work` and remove the tag itself) |
 
 For more information consult the [tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) section.
 
