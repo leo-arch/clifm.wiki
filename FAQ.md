@@ -108,7 +108,7 @@ A few basic tag operations:
 | --- | --- |
 | `tag new test` | Create a new (empty) tag named `test` |
 | `tag *.xlsx :docs` | Tag all spreadsheet files as `docs` (the tag will be created if it doesn't exist) |
-| `t:docs<TAB>` (or `tl docs`) |  List all files tagged as `docs` |
+| `t:docs<TAB>` (or `tag list docs`) |  List all files tagged as `docs` |
 | `p t:docs` | Print properties of all files tagged as `docs` |
 | `p t:work<TAB>` | Selectively print properties of files tagged as `work` |
 | `tag untag :docs <TAB>` | Selectively untag files tagged as `docs` |
