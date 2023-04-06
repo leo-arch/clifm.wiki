@@ -97,6 +97,25 @@ See the [files selection](https://github.com/leo-arch/clifm/wiki/Common-Operatio
 
 ---
 
+### :large_blue_diamond: What is the difference between selected and tagged files?
+
+Both selected and tagged files are marks set on files. However, and unlike selection, when you tag a file you place it under a specific category (or tag), say, `docs`, `important`, or `work` (you can create as many tags as you like, and you can place as many files as you want under any of these tags).
+
+A few basic tag operations:                                                                                                                        
+
+| Command | Description |
+| --- | --- |
+| `ta *.xlsx :docs` | Tag all spreadsheet files as `docs` (the tag will be created if it doesn't exist) |
+| `t:docs<TAB>` (or `tl docs`) |  List all files tagged as `docs` |
+| `p t:docs` | Operate on all files tagged as `docs` at once |
+| `p t:work<TAB>` | Operate on a few files tagged as `work` |
+| `tu :docs <TAB>` | Selectively untag files tagged as `docs` |
+| `td work` | Delete the tag `work` (i.e. untag all files tagged as `work` and remove the tag itself) |
+
+For more information consult the [tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) section.
+
+---
+
 ### :large_blue_diamond: How do I change opening applications?
 
 Let's say you want to open PDF files with Okular. The procedure is quite straightforward:
