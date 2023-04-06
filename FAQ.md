@@ -9,6 +9,7 @@
 - [Clear the screen](#large_blue_diamond---how-do-i-clear-the-screen)
 - [Bookmarks](#large_blue_diamond-how-do-i-bookmark-a-directory)
 - [Search/filter files](#large_blue_diamond-can-i-filter-files)
+- [Files selection](#large_blue_diamond-how-do-i-select-files)
 - [Opening applications](#large_blue_diamond-how-do-i-change-opening-applications)
 - [Color schemes](#large_blue_diamond-how-do-i-change-the-color-scheme)
 - [File previews](#large_blue_diamond-is-it-possible-to-preview-files)
