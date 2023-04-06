@@ -366,6 +366,7 @@ Both short and long formats can be used:
 | --- | --- | --- |
 | `tl` | `tag list` | List available tags |
 | `tl work` | `tag list work` | List all files tagged as `work` |
+| `tn dogs cats` | `tag new dogs cats` | Create two empty tags: `dogs` and `cats`  |
 | `ta *.png :images :png` | `tag *.png :images :png` | Tag all PNG files in the current directory as both `images` and `png`<sup>1</sup> |
 | `ta sel :special` | `tag sel :special` | Tag all selected files as `special` |
 | `tm documents docs` | `tag rename documents docs` | Rename the tag `documents` as `docs` |
@@ -374,8 +375,8 @@ Both short and long formats can be used:
 | `tu :work file1 image.png dir2` | `tag untag :work file1 image.png dir2` | Untag a few files from the `work` tag<sup>3</sup> |
 
 <sup>1</sup> Tags are created if they do not exist. \
-<sup>2</sup> All files tagged as  `png` will be now tagged as `images`, and the `png` tag will be removed. \
-<sup>3</sup> TAB completion is available to complete tagged files. If using the FZF mode, multi-selection is available via the <kbd>TAB</kbd> key.
+<sup>2</sup> All files tagged as `png` will be now tagged as `images`, and the `png` tag will be removed. \
+<sup>3</sup> TAB completion is available to complete tagged files. If using the FZF mode, multiple files can be selected using <kbd>TAB</kbd>.
 
 #### 4. Operating on tagged files
 
