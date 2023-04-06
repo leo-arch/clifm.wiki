@@ -99,7 +99,7 @@ See the [files selection](https://github.com/leo-arch/clifm/wiki/Common-Operatio
 
 ### :large_blue_diamond: How do I change opening applications?
 
-Let's say you want to open PDF files with Okular. The procedure is quite straitghtforward:
+Let's say you want to open PDF files with Okular. The procedure is quite straightforward:
 
 1. Open the Mimelist file, where opening applications are defined: `mm edit` (or <kbd>F6</kbd>).
 2. Search for the PDF section and place Okular as the first opening application: `X:.*/pdf$:okular;...`
