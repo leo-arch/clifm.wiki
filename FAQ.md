@@ -52,11 +52,29 @@ To clear the screen just enter `rf` (`.` will also do the trick). You can also p
 
 ### :large_blue_diamond: How do I bookmark a directory?
 
-Use the [`bm` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) as follows: `bm add FILENAME BOOKMARK_NAME`, say `bm add important_dir/ dir`, in which case the directory `important_dir` will be bookmarked as `dir`. Then you can access your bookmark either via `bm dir` or `b:dir`.
+Use the [`bm` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) as follows: `bm add FILENAME BOOKMARK_NAME`, say
 
-Note that you can operate on your bookmarks as if there where any other file. For example, to select the bookmark named `dir` use the [`s` command](https://github.com/leo-arch/clifm/wiki/Introduction#s-sel-elnfile--n-pattern--filetype-path): `s b:dir`.
+```sh
+bm add important_dir/ dir
+```
+
+in which case the directory `important_dir` will be bookmarked as `dir`. Then you can access your bookmark either as follows:
+
+```sh
+bm dir
+# or
+b:dir
+```
+
+Note that you can operate on your bookmarks as if there where any other file. For example, to select the bookmark named `dir` use the [`s` command](https://github.com/leo-arch/clifm/wiki/Introduction#s-sel-elnfile--n-pattern--filetype-path):
+
+```
+s b:dir
+```
 
 To list available bookmarks just enter `bm` or type `b:<TAB>` (or `bm <TAB>`).
+
+For more information consult the [bookmarks section](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks). 
 
 ---
 
