@@ -130,6 +130,8 @@ Use the [alias import](https://github.com/leo-arch/clifm/wiki/Customization#3-im
 ```sh
 alias import ~/.bashrc
 ```
+See the [aliases section](https://github.com/leo-arch/clifm/wiki/Customization#aliases) for more details.
+
 ---
 
 ### :large_blue_diamond: Is it possible to preview files?
