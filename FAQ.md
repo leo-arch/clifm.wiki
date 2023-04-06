@@ -125,7 +125,7 @@ A few basic tag operations:
 | Command | Description |
 | --- | --- |
 | `tag new test` | Create a new (empty) tag named `test` |
-| `tag *.xlsx :docs` | Tag all spreadsheet files as `docs` (the tag will be created if it doesn't exist) |
+| `tag add *.xlsx :docs` | Tag all spreadsheet files as `docs` (the tag will be created if it doesn't exist) |
 | `t:docs<TAB>` (or `tag list docs`) |  List all files tagged as `docs` |
 | `p t:docs` | Print properties of all files tagged as `docs` |
 | `p t:work<TAB>` | Selectively print properties of files tagged as `work` |
