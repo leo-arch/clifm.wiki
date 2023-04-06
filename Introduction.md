@@ -533,7 +533,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort-method-rev) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
 | `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear, empty] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-empty-del-files) |
-| | `tag` | _[add, del, list, merge, new, rename, untag] [FILE]... [[:]TAG]_ | Main command of the files tagging system | `tag add file1 file2 :images` | [Here](#tag) |
+| | `tag` | _[add, del, list, merge, new, rename, untag] [FILE]... [[:]TAG]_ | Main command of the files tagging system | `tag add file1 file2 :images` | [Here](#tag-add-del-list-new-merge-rename-untag-file-tag) |
 | `te` | | _FILE..._ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
 | | `tips` | |  Print the list of **clifm** tips | `tips` | [Here](#tips) |
 | `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all-files) |
@@ -639,7 +639,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [st, sort](#st-sort-method-rev)
 * [stats](#stats)
 * [t, tr, trash](#t-tr-trash-elnfile--n-ls-list-clear-empty-del-files)
-* [tag](#tag)
+* [tag](#tag-add-del-list-new-merge-rename-untag-file-tag)
 * [te](#te-files)
 * [tips](#tips)
 * [u, undel, untrash](#u-undel-untrash--a-all-files)
