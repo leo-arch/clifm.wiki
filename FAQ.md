@@ -22,7 +22,7 @@
 
 Most terminal file managers out there (if not all) are built/designed using the **TUI** principles, much like `Midnight Commander` or `Ranger`. But **clifm** is built based on the **CLI** principles: do not navigate through a big menu of files, **just type it!**, exactly as you do in your shell, but easier and faster.
 
-**Clifm** does not need to be better, **it's just different!** :wink: 
+**Clifm** does not need to be better. **It's just different!** :wink: 
 
 For more information see our [introductory section](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm).
 
@@ -70,6 +70,27 @@ Absolutely. You can filter files by **name**, **MIME type**, and **file type**. 
 | `/file*` | Print a list of all file names starting with `file` in the current directory |
 
 For more information consult the [file filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) and the [files search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) sections.
+
+---
+
+### :large_blue_diamond: How do I select files?
+
+Easy. Just use the [`s` command](https://github.com/leo-arch/clifm/wiki/Introduction#s-sel-elnfile--n-pattern--filetype-path). Examples:
+
+| Command | Description |
+| --- | --- |
+| `s *.c` | Select files with `.c` extension |
+| `s 1-12` | Select files whose ELN's are 1 through 12 (the first 12 files) |
+| `s t:pdf` | Select all files tagged as `pdf` |
+| `s *.c 1-12 t:pdf` | All of the above at once |
+
+List selected files as follows: enter `sb` or type `s:<TAB>`.
+
+To deselect files use the [`ds` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel--a-all-file-): `ds *` to deselect all files, or `ds <TAB>` to deselect selectively.
+
+To operate on selected files use the `sel` or `s:` keywords. For example: `p s:` to print file properties of all selected files. Type `s:<TAB>` to operate on selected files selectively.
+
+See the [files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) page for more information.
 
 ---
 
