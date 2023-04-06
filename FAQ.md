@@ -45,7 +45,7 @@ For more information see our [introductory section](https://github.com/leo-arch/
 
 ### :large_blue_diamond: How do I clear the screen?
 
-To clear the screen just enter `rf` (`.` will do the trick as well). You can also press <kbd>Enter</kbd> (on an empty line) or <kbd>Ctrl-l</kbd>.
+To clear the screen just enter `rf` (`.` will also do the trick). You can also press <kbd>Enter</kbd> (on an empty line) or <kbd>Ctrl-l</kbd>.
 
 ---
 
