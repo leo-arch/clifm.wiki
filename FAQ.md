@@ -39,7 +39,7 @@ For more information see our [introductory section](https://github.com/leo-arch/
 
 ---
 
-### :large_blue_diamond:   How do I clear the screen?
+### :large_blue_diamond: How do I clear the screen?
 
 To clear the screen just enter `rf` (`.` will do the trick as well). You can also press <kbd>Enter</kbd> (on an empty line) or <kbd>Ctrl-l</kbd>.
 
@@ -52,6 +52,23 @@ Use the [`bm` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#
 Note that you can operate on your bookmarks as if there where any other file. For example, to select the bookmark named `dir` use the [`s` command](https://github.com/leo-arch/clifm/wiki/Introduction#s-sel-elnfile--n-pattern--filetype-path): `s b:dir`.
 
 To list available bookmarks just enter `bm` or type `b:<TAB>` (or `bm <TAB>`).
+
+---
+
+### :large_blue_diamond: Can I filter files?
+
+Absolutely. You can filter files by **name**, **MIME type**, and **file type**. A few easy examples:
+
+| Command | Description |
+| --- | --- |
+| `=<TAB>` | List all file types in the current directory |
+| `=l<TAB>` | List all symbolic links in the current directory |
+| `@<TAB>` | List all MIME types in the current directory |
+| `@image<TAB>` | List all files whose MIME type matches `image` in the current directory |
+| `*.pdf<TAB>` | List all file names ending with `.pdf` |
+| `/file*` | Print a list of all file names starting with `file` in the current directory |
+
+For more information consult the [file filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) and the [files search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) sections.
 
 ---
 
