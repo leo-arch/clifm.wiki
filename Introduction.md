@@ -510,7 +510,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `mm` | `mime` | _[info ELN/FILENAME] [edit] [import]_ | Handle default applications | `mm info 12`, `mm edit` - <kbd>F6</kbd> | [Here](#mm-mime-info-elnfilename-edit-import) |
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint | `mp` - <kbd>Alt-m</kbd> | [Here](#mp-mountpoints) |
 | `msg` | `messages` | _[clear]_ | List or clear program messages | `msg clear` - <kbd>Alt-t</kbd> | [Here](#msg-messages-clear) |
-| `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories | `n file` or `n dir/` - <kbd>Alt-n</kbd> | [Here](#n-new-file-dir-n) |
+| `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories | `n file` or `n dir/` - <kbd>Alt-n</kbd> | [Here](#n-new-file-dir) |
 | | `net` | _[NAME] [edit] [m, mount NAME] [u, unmount NAME]_ | Manage remote file systems | `net mount smb_work` | [Here](#net-name-edit-m-mount-name-u-unmount-name) |
 | `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ | `o5` | [Here](#o-open-elnfile-application) |
 | `oc` | | _FILE..._ | Interactively change files ownership | `oc file.txt` | [Here](#oc-elnfile-) |
@@ -616,7 +616,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [mm, mime](#mm-mime-info-elnfilename-edit-import)
 * [mp, mountpoints](#mp-mountpoints)
 * [msg, messages](#msg-messages-clear)
-* [n, new](#n-new-file-dir-n)
+* [n, new](#n-new-file-dir)
 * [net](#net-name-edit-m-mount-name-u-unmount-name)
 * [o, open](#o-open-elnfile-application)
 * [oc](#oc-elnfile-)
