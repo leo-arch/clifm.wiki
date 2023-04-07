@@ -47,7 +47,7 @@
   - [TAB completion (includes _fzf_ integration)](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions)
   - [_Gemini_, the auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions)
   - [Syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting)
-  - [_Kangaroo_, the directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)
+  - [_Kangaroo_, the directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j---purge-num---edit-app-jc-jl-jp-str--jo-num-je)
   - [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces)
   - [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles)
   - [Actions (plugins)](https://github.com/leo-arch/clifm/wiki/Specifics#actions)
