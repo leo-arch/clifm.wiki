@@ -7,6 +7,7 @@
 - [Why **clifm**?](#why-clifm)
 - [Numbers?](#large_blue_diamond-whats-the-meaning-of-those-numbers-in-the-interface)
 - [Clear the screen](#large_blue_diamond---how-do-i-clear-the-screen)
+- [Files creation]()
 - [Bookmarks](#large_blue_diamond-how-do-i-bookmark-a-directory)
 - [Search/filter files](#large_blue_diamond-can-i-filter-files)
 - [Files selection](#large_blue_diamond-how-do-i-select-files)
@@ -41,6 +42,22 @@ For more information see the [introductory section](https://github.com/leo-arch/
 **Files counter**: The amount of files contained by a given directory
 
 **Workspace indicator**: **Clifm** provides up to 8 workspaces, each with its own independent path. To switch workspaces use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws-numname---). Example: `ws 2` (to switch to the second workspace). <kbd>Alt-[1-4]</kbd> is also available.
+
+---
+
+### :large_blue_diamond: How do I create files?
+
+Files creation, for both regular files and directories, is performed by the [`n` (or `new`) command](https://github.com/leo-arch/clifm/wiki/Introduction/#n-new-file-dir). A few examples:
+
+| Command | Description |
+| --- | --- |
+| `n file` | Create an empty regular file named `file` |
+| `n dir/` | Create a directory named `dir` <sup>1</sup> |
+| `n file dir/` | Both of the above at once |
+
+<sup>1</sup> If a file name ends with a slash, it is created as a directory, otherwise, as an empty regular file.
+
+Parent directories are created automatically if they don't exist. For instance, the command `n dir/subdir/file` will create the file `file` in the directory `dir/subsdir`, which is created in case it doesn't exist.
 
 ---
 
