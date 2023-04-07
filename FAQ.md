@@ -57,7 +57,7 @@ Files creation, for both regular files and directories, is performed by the [`n`
 
 <sup>1</sup> If a file name ends with a slash, it is created as a directory, otherwise, as an empty regular file.
 
-Parent directories are created automatically if they don't exist. For instance, the command `n dir/subdir/file` will create the file `file` in the directory `dir/subsdir`, which is created in case it doesn't exist.
+Parent directories are created automatically if they don't exist. For instance, if you run the command `n dir/file` on an empty directory, the directory `dir` will be automatically created before the regular file `file`.
 
 ---
 
