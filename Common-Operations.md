@@ -343,7 +343,7 @@ Every time a new tag is created, a new directory named as the tag itself is crea
 `tag` is the main `Etiqueta` command and is used to handle file tags. Its syntax is as follows:
 
 ```
-tag [add, del, list, merge, new, rename, untag] [FILE]... [[:]TAG]
+tag [add, del, list, list-full, merge, new, rename, untag] [FILE]... [[:]TAG]
 ```
 
 **NOTE**: the `:TAG` notation is used for commands taking both file and tag names, for example, `tag add FILES(s) :TAG ...`, to tag files, and `tag untag :TAG file1 file2`, to untag files. Otherwise, `TAG` is used (without the leading colon). For example: `tag new docs`, to create a new tag named `docs`, or `tag del png`, to delete the tag named `png`.
@@ -355,7 +355,7 @@ Both short and long formats can be used:
 | `ta` | `tag add` | Tag files | 
 | `td` | `tag del` | Delete tag(s) |
 | `tl` | `tag list` | List tags or tagged files |
-| `tm` | `tag rename` | Rename (mv) tag |
+| `tm` | `tag rename` | Rename tag |
 | `tn` | `tag new` | Create new tag(s) |
 | `tu` | `tag untag` | Untag file(s) |
 | `ty` | `tag merge` | Merge two tags |
@@ -365,6 +365,7 @@ Both short and long formats can be used:
 | Short format | Long format | Description |
 | --- | --- | --- |
 | `tl` | `tag list` | List available tags |
+| - | `tag list-full` | List available tags and all tagged files |
 | `tl work` | `tag list work` | List all files tagged as `work` |
 | `tn dogs cats` | `tag new dogs cats` | Create two empty tags: `dogs` and `cats`  |
 | `ta *.png :images :png` | `tag add *.png :images :png` | Tag all PNG files in the current directory as both `images` and `png`<sup>1</sup> <sup>2</sup> |
