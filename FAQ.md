@@ -7,7 +7,7 @@
 - [Why **clifm**?](#why-clifm)
 - [Numbers?](#large_blue_diamond-whats-the-meaning-of-those-numbers-in-the-interface)
 - [Clear the screen](#large_blue_diamond---how-do-i-clear-the-screen)
-- [Files creation]()
+- [Files creation](#large_blue_diamond-how-do-i-create-files)
 - [Bookmarks](#large_blue_diamond-how-do-i-bookmark-a-directory)
 - [Search/filter files](#large_blue_diamond-can-i-filter-files)
 - [Files selection](#large_blue_diamond-how-do-i-select-files)
