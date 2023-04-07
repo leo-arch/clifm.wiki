@@ -367,6 +367,7 @@ Both short and long formats can be used:
 | `tl` | `tag list` | List available tags |
 | - | `tag list-full` | List available tags and all tagged files |
 | `tl work` | `tag list work` | List files tagged as `work` |
+| `tl file.txt` | `tag list file.txt` | List tags applied to the file `file.txt` |
 | `tn dogs cats` | `tag new dogs cats` | Create two empty tags: `dogs` and `cats`  |
 | `ta *.png :images :png` | `tag add *.png :images :png` | Tag all PNG files in the current directory as both `images` and `png`<sup>1</sup> <sup>2</sup> |
 | `ta sel :special` | `tag add sel :special` | Tag all selected files as `special` |
