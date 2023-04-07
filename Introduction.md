@@ -1148,7 +1148,7 @@ Toggle icons on/off
 
 #### **j _[--purge [NUM]]_ _[--edit [APP]]_, jc, jl, jp** _[STR ...]_, **jo** _[NUM]_, **je**
 
-`j` is the fastest way of using `Kangaroo`, a directory jumper function to quickly navigate through the jump database (_i.e._ a database of visited directories).
+`j` is the fastest way of using `Kangaroo`, a directory jumper function used to quickly navigate through the jump database (_i.e._ a database of visited directories).
 
 **Note**: For a more detailed description of `Kangaroo`'s internal workings see the [Kangaroo frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) section.
 
@@ -1156,8 +1156,8 @@ Basic usage of the `j` command:
 
 | Command | Example | Description |
 | --- | --- | --- |
-| `j` | `j` | List the entries in the jump database, printing the order number of the corresponding entry, the number of visits, the days since the first visit, the hours since the last visit, the rank value, and the directory name itself. An asterisk next to the rank value means that the corresponding directory is bookmarked, the current working directory in some workspace, or pinned |
-| `j STR` | `j d` | Search for _STR_ in the database and cd into the best ranked matching entry. `j d` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. Bear in mind that if _STR_ is an actual directory, `Kangaroo` will just cd into it without performing any query |
+| `j` | `j` | List the entries in the jump database, printing 1) the order number of the corresponding entry, 2) the number of visits, 3) the days since the first visit, 4) the hours since the last visit, 5) the rank value, and 6) the directory name itself. An asterisk next to the rank value means that the corresponding directory is bookmarked, the current working directory in some workspace, or pinned |
+| `j STR` | `j d` | Search for _STR_ in the database and cd into the best ranked matching entry. `j down` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. Bear in mind that if _STR_ is an actual directory, `Kangaroo` will just cd into it without performing any query |
 | `j STR STR` | `j et mo` | Multiple query strings could be passed to the function. For instance, `j et mo` will first check for `et` in the jump database and then will further filter the search using the second parameter: `mo`. It will most probably take you (again, provided the directory has been already visited and is the best ranked match) to `/etc/modprobe.d` directory |
 | `j STR/` | `j src/` | Search for an entry in the database whose _last_ path segment contains `STR`. Let's suppose we have two entries matching `src` in the database: `/media/src/images` and `/home/user/Downloads/clifm/src`. If the first entry is better ranked than the second, `j src` will match this first entry. However, if what you really want is the second entry, appending a slash to the query string instructs `Kangaroo` to only match entries having `src` in the _last_ path segment, here `/home/user/Downloads/clifm/src` |
 | `j STR\` | `j src\`<sup>1</sup> | Search for an entry in the database whose _first_ path segment contains `STR` | 
@@ -1182,9 +1182,9 @@ Thus,
 
 `je` will open the jump database to be edited if needed.
 
-`jc` will search for files querying only child directories relative to the current working directory.
+`jc` will search for files querying only _child_ directories relative to the current working directory.
 
-'jp' will do the same but for parent directories.
+`jp` will do the same as `jc` but for _parent_ directories.
 
 `jo` allows to specify an order number (the left most value in the jump list) instead of a string or a file name, in which case no matching process is performed.
 
@@ -1192,10 +1192,10 @@ Finally, `jl` just prints the matches for the given query string(s), but without
 
 | Command | Description |
 | --- | --- |
-| `jp foo` | cd to the most visited parent directory containing the string "foo" |
-| `jc bar test` | cd to the most visited child directory containing the strings "bar" and "test" |
-| `jo 13` | cd into the path corresponding to the order number 13. TAB completion is available to expand order numbers into the corresponding paths |
-| `jl foo` | print all entries in the database matching the word "foo" |
+| `jp foo` | Jump to the best ranked _parent_ directory matching `foo` |
+| `jc bar test` | Jump to the best ranked _child_ directory matching both `bar` and `test` |
+| `jo 13` | Jump to the path corresponding to the order number `13`. TAB completion is available to expand order numbers into the corresponding paths |
+| `jl foo` | Print all entries in the database matching the word "foo" |
 
 To shrink the database use the `--purge` option. Without parameters, non-existent (un-stat'able directories) are removed from the database. If a numeric parameter is passed, instead, all entries ranked below this number will be removed. For example, to remove all entries ranked below 100: `j --purge 100`.
 
