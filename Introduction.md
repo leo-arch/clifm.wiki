@@ -1297,7 +1297,7 @@ With no arguments, prints the list of messages in the current session. The `clea
 
 #### **n, new** _[FILE, DIR/]..._
 
-Create new files and/or directories. File names ending with a slash (`/`) will be taken as directory names and created via the shell command `mkdir -p`. Otherwise, they will be created using the `touch` shell command. Example:
+Create new files and/or directories. File names ending with a slash (`/`) will be taken as directory names and created via `mkdir -p` (i.e. parent directories are created automatically if they do not exist). Otherwise, they will be created as empty regular files using `touch(1)`. Example:
 
 ```sh
 n myfile mydir/
