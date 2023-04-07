@@ -1307,7 +1307,7 @@ n myfile mydir/
 
 Parent directories are created automatically if they do not exist. For instance, if you run `n dir/file` on an empty directory, the directory `dir` will be created before creating the regular file `file`. 
 
-If no file name is specified, the user will be prompted to enter one.
+If no file name is specified (same a <kbd>Alt-n</kbd>), the user will be prompted to enter one.
 
 ---
 
