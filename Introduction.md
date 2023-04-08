@@ -497,7 +497,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman | `fs` | [Here](#fs) |
 | `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter-unset-regexfile-type-char) |
 | `fz` | | _[on, off]_ | Toggle full directory size on/off (only for long view mode) | `fz on` | [Here](#fz-on-off) |
-| `hf` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hf off` - <kbd>Alt-.</kbd> | [Here](#hf-hidden-on-off-status) |
+| `hf, hh` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hh` - <kbd>Alt-.</kbd> | [Here](#hf-hh-hidden-on-off-status) |
 | | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history-edit-clear--n-on-off-status-show-time) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons-on-off) |
 | `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j---purge-num---edit-app-jc-jl-jp-str--jo-num-je) |
@@ -603,7 +603,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [fs](#fs)
 * [ft, filter](#ft-filter-unset-regexfile-type-char)
 * [fz](#fz-on-off)
-* [hf, hidden](#hf-hidden-on-off-status)
+* [hf, hidden](#hf-hh-hidden-on-off-status)
 * [history](#history-edit-clear--n-on-off-status-show-time)
 * [icons](#icons-on-off)
 * [j, jump](#j---purge-num---edit-app-jc-jl-jp-str--jo-num-je)
@@ -1116,7 +1116,7 @@ Toggle full directory size on/off (long view mode only)
 
 ---
 
-#### **hf, hidden** _[on, off, status]_
+#### **hf, hh, hidden** _[on, off, status]_
 
 Toggle hidden files on/off.
 
