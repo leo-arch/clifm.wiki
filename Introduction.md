@@ -603,7 +603,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [fs](#fs)
 * [ft, filter](#ft-filter-unset-regexfile-type-char)
 * [fz](#fz-on-off)
-* [hf, hidden](#hf-hh-hidden-on-off-status)
+* [hf, hh, hidden](#hf-hh-hidden-on-off-status)
 * [history](#history-edit-clear--n-on-off-status-show-time)
 * [icons](#icons-on-off)
 * [j, jump](#j---purge-num---edit-app-jc-jl-jp-str--jo-num-je)
