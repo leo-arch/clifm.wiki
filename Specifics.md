@@ -51,7 +51,7 @@ Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Adv
 | `CLIFM` | This variable is set to the path to the configuration directory. By inspecting this variable other programs can find out if they were spawned by **clifm**. It can also be used to quickly jump into the configuration directory: `cd $CLIFM` or just `$CLIFM` |
 | `CLIFM_PROFILE` | This variable is set to the current profile of **clifm** (if using two or more instances of **clifm** under different profiles, the last one will be used). Specially useful to develop **clifm** [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) on a per profile basis |
 | `CLIFM_SELFILE` | The path to the current selection file |
-| `CLIFM_PID` | This variable is set to **clifm**'s current PID |
+| `CLIFM_PID` | This variable is set to **clifm**'s process ID (current instance) |
 | `CLIFM_VERSION` | Version number of **clifm**'s running instance |
 | `CLIFM_COLORLESS` | Set to `1` if running colorless (either via the **NO_COLOR** or **CLIFM_NO_COLOR** environment variables, or the `--no-color` command line option) |
 | `CLIFM_PLUGINS_HELPER` | Location of the `plugins-helper` file |
