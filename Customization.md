@@ -95,8 +95,7 @@ Colors are defined using the same format used by [**dircolors**(1)](https://www.
 | `fi` | Regular file |
 | `ln` | Symlink |
 | `mh` | Multi-link file |
-| `nd` | Directory with no read permission |
-| `ne` | Empty directory with no read permission |
+| `nd` | Directory with no read/exec permission |
 | `nf` | File with no access permission |
 | `no` | Unknown file type |
 | `or` | Orphaned or broken symbolic link |
