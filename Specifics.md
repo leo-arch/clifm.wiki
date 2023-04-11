@@ -57,6 +57,7 @@ Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Adv
 | `CLIFM_PLUGINS_HELPER` | Location of the `plugins-helper` file |
 | `CLIFM_BUS` | This variable contains the path to a pipe by means of which plugins can talk to **clifm**. See the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information. |
 | `CLIFM_VIRTUAL_DIR` | This variable is set to the path to the currently used virtual directory only if (and while) the [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) function is executed |
+| `CLIFM_LINE` | When [running a plugin via a keybinding](https://github.com/leo-arch/clifm/wiki/Advanced#b-keybindings-for-plugins), this variable holds the content of the current line buffer. For a usage example see the [xclip.sh plugin](https://github.com/leo-arch/clifm/blob/master/plugins/xclip.sh) |
 
 If `Notifications` is set to `false` for the current prompt (see the [prompt page](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) for more information), the following environment variables are set to the corresponding value, allowing the prompt string itself to handle this information:
 
