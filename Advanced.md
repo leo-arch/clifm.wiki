@@ -69,7 +69,7 @@ Plugins are linked to action names via a simple [configuration file](https://git
 | [vid_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/vid_viewer.sh) | `vid` | View video thumbnails | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
 | [virtualize.sh](https://github.com/leo-arch/clifm/tree/master/plugins/virtualize.sh) | `vt` | Create a virtual directory for a set of files | [More information](https://github.com/leo-arch/clifm/wiki/Advanced#2-the-virtualization-plugin) | 
 | [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | Set image as wallpaper | feh, xloadimage, hsetroot, or nitrogen (for X), [swww](https://github.com/Horus645/swww) or swaybg (Wayland) |
-| [xclip.sh](https://github.com/leo-arch/clifm/blob/master/plugins/xclip.sh) | | Copy the current line buffer to the clipboard via custom keybinding. See the plugin file itself for usage instructions. | xclip |
+| [xclip.sh](https://github.com/leo-arch/clifm/blob/master/plugins/xclip.sh) | | Copy the current line buffer to the clipboard via custom keybinding. See the plugin file itself for usage instructions. | [clipboard](https://github.com/Slackadays/Clipboard), wl-copy, xclip, xsel, pbcopy, termux-clipboard-set, clipboard, or clip |
 
 To run a plugin, say `pager.sh`, you only need to enter its corresponding action name, in this case, `gg`. To list available plugins and associated action names just run the [`actions` command](https://github.com/leo-arch/clifm/wiki/Introduction#actions-edit-app).
 
