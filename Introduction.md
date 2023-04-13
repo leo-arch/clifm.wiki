@@ -1749,6 +1749,7 @@ This function is only available for graphical environments.
 | <kbd>Ctrl-k</kbd> | Delete line starting form current cursor position | |
 | <kbd>Alt-c</kbd> | Delete the entire line | `clear-line` |
 | <kbd>Alt-q</kbd> | Delete the last word<sup>2</sup> | |
+| <kbd>Ctrl-y</kbd> | Copy the line buffer to the clipboard<sup>2</sup> | |
 | <kbd>Up</kbd>, <kbd>Ctrl-p</kbd> | Move to the previous entry in the commands history | |
 | <kbd>Down</kbd>, <kbd>Ctrl-n</kbd> | Move to the next entry in the commands history | |
 | <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> | Accept the entire suggestion | |
