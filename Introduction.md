@@ -1081,7 +1081,7 @@ TAB completion is available for this command.
 
 ---
 
-#### **exp, export**
+#### **exp**
 
 Parameters: _[FILE ...]_
 
