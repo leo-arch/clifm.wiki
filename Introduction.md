@@ -511,7 +511,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint | `mp` - <kbd>Alt-m</kbd> | [Here](#mp-mountpoints) |
 | `msg` | `messages` | _[clear]_ | List or clear program messages | `msg clear` - <kbd>Alt-t</kbd> | [Here](#msg-messages-clear) |
 | `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories | `n file` or `n dir/` - <kbd>Alt-n</kbd> | [Here](#n-new-file-dir) |
-| | `net` | _[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]_ | Manage remote file systems | `net mount smb_work` | [Here](#net-name-list-edit-m-mount-name-u-unmount-name) |
+| | `net` | _[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]_ | Manage remote file systems | `net mount smb_work` | [Here](#net-name-list-edit-app-m-mount-name-u-unmount-name) |
 | `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ | `o5` | [Here](#o-open-elnfile-application) |
 | `oc` | | _FILE..._ | Interactively change files ownership | `oc file.txt` | [Here](#oc-elnfile-) |
 | | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) | `opener xdg-open` | [Here](#opener-default-application) |
@@ -617,7 +617,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [mp, mountpoints](#mp-mountpoints)
 * [msg, messages](#msg-messages-clear)
 * [n, new](#n-new-file-dir)
-* [net](#net-name-list-edit-m-mount-name-u-unmount-name)
+* [net](#net-name-list-edit-app-m-mount-name-u-unmount-name)
 * [o, open](#o-open-elnfile-application)
 * [oc](#oc-elnfile-)
 * [opener](#opener-default-application)
@@ -1311,7 +1311,7 @@ If no file name is specified (same a <kbd>Alt-n</kbd>), the user will be prompte
 
 ---
 
-#### **net** _[NAME] [list] [edit] [m, mount NAME] [u, unmount NAME]_
+#### **net** _[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]_
 
 **1. The configuration file**
 
