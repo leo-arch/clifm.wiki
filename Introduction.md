@@ -606,7 +606,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [hf, hh, hidden](#hf-hh-hidden)
 * [history](#history)
 * [icons](#icons)
-* [j, jump](#j-jc-jl-jp-jo-je)
+* [j (jump)](#j-jc-jl-jp-jo-je)
 * [kb, keybinds](#kb-keybinds)
 * [ll, lv](#ll-lv)
 * [lm](#lm)
@@ -1209,11 +1209,11 @@ Arguments:
 | Command | Argument |
 | -- | -- |
 | **j** | **[--purge [NUM]] [--edit [APP]] [QUERY ...]** |
-| **jc** | **[QUERY ...]**_ |
+| **jc** | **[QUERY ...]** |
 | **jl** | **[QUERY ...]** |
 | **jp** | **[QUERY ...]** |
 | **jo** | **[NUM]** |
-| **je** | None |
+| **je** | - |
 
 `j` is the fastest way of using `Kangaroo`, a directory jumper function used to quickly navigate through the jump database (_i.e._ a database of visited directories).
 
