@@ -468,81 +468,81 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | | _FILE/DIR_ | Open _FILE_ or change to _DIR_. Auto-open (`ao`) and autocd (`acd`) must be set to on (default) | `/media` or `12` (provided `12` is a valid ELN) | [Here](#filedir) |
 | `/` | | _PATTERN [-filetype] [-x] [DIR]_ | Search for files | `/*.png` | [Here](#pattern--filetype--x-dir) |
 | `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell | `;chmod 644 45` (change permissions of the file whose ELN is 45) | [Here](#cmd-cmd) |
-| `ac`, `ad` | | _ELN/FILE..._ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl-Alt-a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad-elnfile--n) |
-| `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | `acd off` | [Here](#acd-autocd-on-off-status) |
-| | `actions` | _[edit [APP]]_ | List actions or edit the actions file | `actions edit` | [Here](#actions-edit-app) |
-| | `alias` | _[import FILE] [ls,list] [NAME]_ | Print, list, or import aliases from FILE | `alias import ~/.bashrc` | [Here](#alias-import-file-lslist-name) |
-| `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open-on-off-status) |
+| `ac`, `ad` | | _ELN/FILE..._ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl-Alt-a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad) |
+| `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | `acd off` | [Here](#acd-autocd) |
+| | `actions` | _[edit [APP]]_ | List actions or edit the actions file | `actions edit` | [Here](#actions) |
+| | `alias` | _[import FILE] [ls,list] [NAME]_ | Print, list, or import aliases from FILE | `alias import ~/.bashrc` | [Here](#alias) |
+| `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open) |
 | `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back-h-hist-clear-eln) |
-| `bb` | `bleach` | _ELN/FILE..._ | Rename file names using only safe characters | `bb Downloads/*` | [Here](#bb-bleach-elnfile--n) |
-| `bd` | | _NAME_ | Change to parent directory matching _NAME_ | `bd git` | [Here](#bd-name) |
-| `bl` | | _ELN/FILE..._ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl-elnfile--n) |
+| `bb` | `bleach` | _ELN/FILE..._ | Rename file names using only safe characters | `bb Downloads/*` | [Here](#bb-bleach) |
+| `bd` | | _NAME_ | Change to parent directory matching _NAME_ | `bd git` | [Here](#bd) |
+| `bl` | | _ELN/FILE..._ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl) |
 | `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [SHORTCUT, NAME]_ | Manage bookmarks | `bm mybookmark` - <kbd>Alt-b</kbd> | [Here](#bm-bookmarks) |
-| `br` | `bulk` | _ELN/FILE ... n_ | Bulk rename files | `br sel` | [Here](#br-bulk-elnfile--n) |
+| `br` | `bulk` | _ELN/FILE ... n_ | Bulk rename files | `br sel` | [Here](#br-bulk) |
 |  `c`, `l`, `m`, `md`, `r` | | | Copy, create a symlink, move/rename files, create a directory, and delete files respectively | `m 34 2` (move the file whose ELN is `34` to the directory whose ELN is `2`) | [Here](#c-l-e-edit-m-md-r) |
 | | `colors` | | Print the list of currently used color codes | `colors` | [Here](#colors) |
-| `cd` | | _[ELN/DIR]_ | Change directory to _ELN/DIR_ | `cd 2` or `cd mydir` | [Here](#cd-elndir) |
-| `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns-on-off) |
+| `cd` | | _[ELN/DIR]_ | Change directory to _ELN/DIR_ | `cd 2` or `cd mydir` | [Here](#cd) |
+| `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns) |
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
-| | `config` | _[reset] [APPLICATION]_ | Open/edit the main configuration file | `config` - <kbd>F10</kbd> | [Here](#config-reset-dump-application) |
-| `cs` | `colorschemes` | _[edit [APP]] [n, name] [NAME]_ | List, set or edit color schemes | `cs default-256` (change color scheme to `default-256`) | [Here](#cs-colorschemes-edit-app-n-name-name) |
-| `d` | `dup` | _FILE..._ | Duplicate files | `d file1 file2` | [Here](#d-dup-files) |
-| `dh` | | _[STRING] [PATH] [!ELN]_ | Access the directory history list | `dh <TAB>` | [Here](#dh-string-path-eln) |
-| `ds` | `desel` | _[*, a, all] [FILE ...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt-d</kbd> | [Here](#ds-desel--a-all-file-) |
-| `exp` | | _[FILE...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl-Alt-e</kbd> | [Here](#exp-export-file-) |
-| `ext` | | _[on, off, status]_ | Toggle external commands on/off | `ext off` | [Here](#ext-on-off-status) |
-| `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | `f` - <kbd>Shift-Right</kbd> or <kbd>Alt-k</kbd> | [Here](#f-forth-h-hist-clear-eln) |
-| `fc` | | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt-g</kbd> | [Here](#fc-on-off-status) |
-| `ff` |  `dirs-first` | _[on, off, status]_ | Toggle list directories first on/off | `ff on` - <kbd>Alt-g</kbd> | [Here](#ff-dirs-first-on-off-status) |
+| | `config` | _[reset] [APPLICATION]_ | Open/edit the main configuration file | `config` - <kbd>F10</kbd> | [Here](#config) |
+| `cs` | `colorschemes` | _[edit [APP]] [n, name] [NAME]_ | List, set or edit color schemes | `cs default-256` (change color scheme to `default-256`) | [Here](#cs-colorschemes) |
+| `d` | `dup` | _FILE..._ | Duplicate files | `d file1 file2` | [Here](#d-dup) |
+| `dh` | | _[STRING] [PATH] [!ELN]_ | Access the directory history list | `dh <TAB>` | [Here](#dh) |
+| `ds` | `desel` | _[*, a, all] [FILE ...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt-d</kbd> | [Here](#ds-desel) |
+| `exp` | | _[FILE...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl-Alt-e</kbd> | [Here](#exp) |
+| `ext` | | _[on, off, status]_ | Toggle external commands on/off | `ext off` | [Here](#ext) |
+| `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | `f` - <kbd>Shift-Right</kbd> or <kbd>Alt-k</kbd> | [Here](#f-forth) |
+| `fc` | | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt-g</kbd> | [Here](#fc) |
+| `ff` |  `dirs-first` | _[on, off, status]_ | Toggle list directories first on/off | `ff on` - <kbd>Alt-g</kbd> | [Here](#ff-dirs-first) |
 | `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman | `fs` | [Here](#fs) |
-| `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter-unset-regexfile-type-char) |
-| `fz` | | _[on, off]_ | Toggle full directory size on/off (only for long view mode) | `fz on` | [Here](#fz-on-off) |
-| `hf, hh` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hh` - <kbd>Alt-.</kbd> | [Here](#hf-hh-hidden-on-off-status) |
-| | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history-edit-clear--n-on-off-status-show-time) |
-| | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons-on-off) |
-| `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j---purge-num---edit-app-jc-jl-jp-str--jo-num-je) |
-| `kb` | `keybinds` | _[list] [edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-list-edit-app-reset-readline) |
+| `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter) |
+| `fz` | | _[on, off]_ | Toggle full directory size on/off (only for long view mode) | `fz on` | [Here](#fz) |
+| `hf, hh` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hh` - <kbd>Alt-.</kbd> | [Here](#hf-hh-hidden) |
+| | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history) |
+| | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons) |
+| `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-jo-je) |
+| `kb` | `keybinds` | _[list] [edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds) |
 | `ll`, `lv` | | | Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) | `ll` - <kbd>Alt-l</kbd> | [Here](#ll-lv) |
-| `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm-on-off) |
-| | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | `log` | [Here](#log-clear-on-off-status) |
+| `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm) |
+| | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | `log` | [Here](#log) |
 | | `media` | | Handle storage devices | `media` | [Here](#media) | 
-| `mf` | | _[NUM, unset]_ | List only up to _NUM_ files (`unset` removes the limit) | `mf 20` | [Here](#mf-num-unset) |
-| `mm` | `mime` | _[info ELN/FILENAME] [edit] [import]_ | Handle default applications | `mm info 12`, `mm edit` - <kbd>F6</kbd> | [Here](#mm-mime-info-elnfilename-edit-import) |
+| `mf` | | _[NUM, unset]_ | List only up to _NUM_ files (`unset` removes the limit) | `mf 20` | [Here](#mf) |
+| `mm` | `mime` | _[info ELN/FILENAME] [edit] [import]_ | Handle default applications | `mm info 12`, `mm edit` - <kbd>F6</kbd> | [Here](#mm-mime) |
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint | `mp` - <kbd>Alt-m</kbd> | [Here](#mp-mountpoints) |
-| `msg` | `messages` | _[clear]_ | List or clear program messages | `msg clear` - <kbd>Alt-t</kbd> | [Here](#msg-messages-clear) |
-| `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories | `n file` or `n dir/` - <kbd>Alt-n</kbd> | [Here](#n-new-file-dir) |
-| | `net` | _[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]_ | Manage remote file systems | `net mount smb_work` | [Here](#net-name-list-edit-app-m-mount-name-u-unmount-name) |
-| `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ | `o5` | [Here](#o-open-elnfile-application) |
-| `oc` | | _FILE..._ | Interactively change files ownership | `oc file.txt` | [Here](#oc-elnfile-) |
-| | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) | `opener xdg-open` | [Here](#opener-default-application) |
-| `ow` | | _ELN/FILE [APPLICATION]_ | Open _FILE_ with selected application | `ow 5` | [Here](#ow-elnfilename-application)
-| `p`, `pr` | `prop` | _FILE..._ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-pr-prop-elnfile--n) |
+| `msg` | `messages` | _[clear]_ | List or clear program messages | `msg clear` - <kbd>Alt-t</kbd> | [Here](#msg-messages) |
+| `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories | `n file` or `n dir/` - <kbd>Alt-n</kbd> | [Here](#n-new) |
+| | `net` | _[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]_ | Manage remote file systems | `net mount smb_work` | [Here](#net) |
+| `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ | `o5` | [Here](#o-open) |
+| `oc` | | _FILE..._ | Interactively change files ownership | `oc file.txt` | [Here](#oc) |
+| | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) | `opener xdg-open` | [Here](#opener) |
+| `ow` | | _ELN/FILE [APPLICATION]_ | Open _FILE_ with selected application | `ow 5` | [Here](#ow)
+| `p`, `pr` | `prop` | _FILE..._ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-pr-prop) |
 | | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
-| `pc` | | _FILE..._ | Interactively change files permissions | `pc file.txt` | [Here](#pc-elnfile-) |
-| `pf` | `profile` | _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-profile-ls-list-set-add-del-profile-rename-profile-new_name) |
-| `pg` | `pager` | _[on, off, status, NUM]_ | Handle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager | `pg on` | [Here](#pg-pager-on-off-status-num) |
-| | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin-filedir) |
-| | `prompt` | _[set NAME, list, edit, reload, unset]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt-set-name-list-edit-app-reload-unset) |
+| `pc` | | _FILE..._ | Interactively change files permissions | `pc file.txt` | [Here](#pc) |
+| `pf` | `profile` | _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-profile) |
+| `pg` | `pager` | _[on, off, status, NUM]_ | Handle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager | `pg on` | [Here](#pg-pager) |
+| | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin) |
+| | `prompt` | _[set NAME, list, edit, reload, unset]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt) |
 | `q`, `Q`, | `quit`, `exit` | | Gracefully quit **clifm**. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
 | `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` | `rf` - <kbd>Ctrl-r</kbd> | [Here](#rf-refresh) |
 | `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file | `rl` | [Here](#rl-reload) |
-| `rr` | | _[DIR] [EDITOR]_ | Bulk remove files via a text editor | `rr mydir vi` | [Here](#rr-dir-editor) | 
-| `s` | `sel` | _ELN/FILE... [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel-elnfile--n-pattern--filetype-path) |
+| `rr` | | _[DIR] [EDITOR]_ | Bulk remove files via a text editor | `rr mydir vi` | [Here](#rr) | 
+| `s` | `sel` | _ELN/FILE... [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel) |
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt-s</kbd> | [Here](#sb-selbox) |
 | | `splash` | | Show the splash screen | `splash` | [Here](#splash) |
-| `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort-method-rev) |
+| `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
-| `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear, empty] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-tr-trash-elnfile--n-ls-list-clear-empty-del-files) |
-| | `tag` | _[add, del, list, list-full, merge, new, rename, untag] [FILE]... [[:]TAG]_ | Main command of the files tagging system | `tag add file1 file2 :images` | [Here](#tag-add-del-list-list-full-new-merge-rename-untag-file-tag) |
-| `te` | | _FILE..._ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te-files) |
+| `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear, empty] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-tr-trash) |
+| | `tag` | _[add, del, list, list-full, merge, new, rename, untag] [FILE]... [[:]TAG]_ | Main command of the files tagging system | `tag add file1 file2 :images` | [Here](#tag) |
+| `te` | | _FILE..._ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te) |
 | | `tips` | |  Print the list of **clifm** tips | `tips` | [Here](#tips) |
-| `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash--a-all-files) |
+| `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash) |
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
-| `v`, | `paste` | _sel [DIR]_ | Copy or paste (selected) files into _DIR_ (current directory if _DIR_ is omitted) | `v sel` - <kbd>Ctrl-Atl-v</kbd> | [Here](#v-paste-sel-destiny) |
-| `vv` | | _FILE... DIR_ | Copy _FILE(s)_ into _DIR_ and bulk rename them at once | `vv sel mydir` | [Here](#vv-file-dir) |
+| `v`, | `paste` | _sel [DIR]_ | Copy or paste (selected) files into _DIR_ (current directory if _DIR_ is omitted) | `v sel` - <kbd>Ctrl-Atl-v</kbd> | [Here](#v-paste) |
+| `vv` | | _FILE... DIR_ | Copy _FILE(s)_ into _DIR_ and bulk rename them at once | `vv sel mydir` | [Here](#vv) |
 | `ver` | `version` | | Show **clifm** version details | `ver` | [Here](#ver-version) |
-| | `view` | _[edit [APP]]_ | Preview files in the current directory in full screen | `view` | [Here](#view-edit-app) |
-| `ws` | | _[NUM/NAME, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt-n</kbd>, where `n` is the workspace number | [Here](#ws-numname---) |
+| | `view` | _[edit [APP]]_ | Preview files in the current directory in full screen | `view` | [Here](#view) |
+| `ws` | | _[NUM/NAME, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt-n</kbd>, where `n` is the workspace number | [Here](#ws) |
 | `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of **clifm** (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl-x</kbd> | [Here](#x-x-dir) |
 
 ## Commands: Detailed description
@@ -575,80 +575,80 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [FILE/DIR](#filedir)
 * [/PATTERN](#pattern--filetype--x-dir)
 * [;CMD](#cmd-cmd)
-* [ac, ad](#ac-ad-elnfile--n)
-* [acd, autocd](#acd-autocd-on-off-status)
-* [actions](#actions-edit-app)
-* [alias](#alias-import-file-lslist-name)
-* [ao auto-open](#ao-auto-open-on-off-status)
-* [b, back](#b-back-h-hist-clear-eln)
-* [bb, bleach](#bb-bleach-elnfile--n)
+* [ac, ad](#ac-ad)
+* [acd, autocd](#acd-autocd)
+* [actions](#actions)
+* [alias](#alias)
+* [ao auto-open](#ao-auto-open)
+* [b, back](#b-back)
+* [bb, bleach](#bb-bleach)
 * [bd](#bd-name)
 * [bm, bookmarks](#bm-bookmarks)
-* [br, bulk](#br-bulk-elnfile--n)
+* [br, bulk](#br-bulk)
 * [c, l, m, md, r](#c-l-e-edit-m-md-r)
 * [colors](#colors)
-* [cd](#cd-elndir)
-* [cl, columns](#cl-columns-on-off)
+* [cd](#cd)
+* [cl, columns](#cl-columns)
 * [cmd, commands](#cmd-commands)
-* [config](#config-reset-dump-application)
-* [cs, colorschemes](#cs-colorschemes-edit-app-n-name-name)
-* [d, dup](#d-dup-files)
-* [dh](#dh-string-path-eln)
-* [ds, desel](#ds-desel--a-all-file-)
-* [exp](#exp-export-file-)
-* [ext](#ext-on-off-status)
-* [f, forth](#f-forth-h-hist-clear-eln)
-* [fc](#fc-on-off-status)
-* [ff, dirs-first](#ff-dirs-first-on-off-status)
+* [config](#config)
+* [cs, colorschemes](#cs-colorschemes)
+* [d, dup](#d-dup)
+* [dh](#dh)
+* [ds, desel](#ds-desel)
+* [exp](#exp)
+* [ext](#ext)
+* [f, forth](#f-forth)
+* [fc](#fc)
+* [ff, dirs-first](#ff-dirs-first)
 * [fs](#fs)
-* [ft, filter](#ft-filter-unset-regexfile-type-char)
-* [fz](#fz-on-off)
-* [hf, hh, hidden](#hf-hh-hidden-on-off-status)
-* [history](#history-edit-clear--n-on-off-status-show-time)
-* [icons](#icons-on-off)
-* [j, jump](#j---purge-num---edit-app-jc-jl-jp-str--jo-num-je)
-* [kb, keybinds](#kb-keybinds-list-edit-app-reset-readline)
+* [ft, filter](#ft-filter)
+* [fz](#fz)
+* [hf, hh, hidden](#hf-hh-hidden)
+* [history](#history)
+* [icons](#icons)
+* [j, jump](#j-jc-jl-jp-jo-je)
+* [kb, keybinds](#kb-keybinds)
 * [ll, lv](#ll-lv)
-* [lm](#lm-on-off)
-* [log](#log-clear-on-off-status)
+* [lm](#lm)
+* [log](#log)
 * [media](#media)
-* [mf](#mf-num-unset)
-* [mm, mime](#mm-mime-info-elnfilename-edit-import)
+* [mf](#mf)
+* [mm, mime](#mm-mime)
 * [mp, mountpoints](#mp-mountpoints)
-* [msg, messages](#msg-messages-clear)
-* [n, new](#n-new-file-dir)
-* [net](#net-name-list-edit-app-m-mount-name-u-unmount-name)
-* [o, open](#o-open-elnfile-application)
-* [oc](#oc-elnfile-)
-* [opener](#opener-default-application)
-* [ow](#ow-elnfilename-application)
-* [p, pr, prop](#p-pr-prop-elnfile--n)
+* [msg, messages](#msg-messages)
+* [n, new](#n-new)
+* [net](#net)
+* [o, open](#o-open)
+* [oc](#oc)
+* [opener](#opener)
+* [ow](#ow)
+* [p, pr, prop](#p-pr-prop)
 * [path, cwd](#path-cwd)
-* [pc](#pc-elnfile-)
-* [pf, profile](#pf-profile-ls-list-set-add-del-profile-rename-profile-new_name) 
-* [pg, pager](#pg-pager-on-off-status-num)
-* [pin](#pin-filedir)
-* [prompt](#prompt-set-name-list-edit-app-reload-unset)
+* [pc](#pc)
+* [pf, profile](#pf-profile) 
+* [pg, pager](#pg-pager)
+* [pin](#pin)
+* [prompt](#prompt)
 * [q, quit, exit, Q](#q-quit-exit-q)
 * [rf](#rf-refresh)
 * [rl](#rl-reload)
-* [rr](#rr-dir-editor)
-* [s, sel](#s-sel-elnfile--n-pattern--filetype-path)
+* [rr](#rr)
+* [s, sel](#s-sel)
 * [sb, selbox](#sb-selbox)
 * [splash](#splash)
-* [st, sort](#st-sort-method-rev)
+* [st, sort](#st)
 * [stats](#stats)
-* [t, tr, trash](#t-tr-trash-elnfile--n-ls-list-clear-empty-del-files)
-* [tag](#tag-add-del-list-list-full-new-merge-rename-untag-file-tag)
-* [te](#te-files)
+* [t, tr, trash](#t-tr-trash)
+* [tag](#tag)
+* [te](#te)
 * [tips](#tips)
-* [u, undel, untrash](#u-undel-untrash--a-all-files)
+* [u, undel, untrash](#u-undel-untrash)
 * [unpin](#unpin)
-* [v, paste](#v-paste-sel-destiny)
-* [vv](#vv-file-dir)
+* [v, paste](#v-paste)
+* [vv](#vv)
 * [ver](#ver-version)
-* [view](#view-edit-app)
-* [ws](ws-numname---)
+* [view](#view)
+* [ws](#ws)
 * [x, X](#x-x-dir)
 
 ---
@@ -667,7 +667,9 @@ If the **autocd** and **auto-open** functions are enabled, which is the default,
 
 ---
 
-#### /_PATTERN [-filetype] [-x] [DIR]_
+#### /_PATTERN_
+
+Parameters: _[-filetype] [-x] [DIR]_
 
 This is the **quick search** function. Just type `/` followed by a search pattern and **clifm** will list all matches in the current working directory (or in _DIR_, if specified).
 
@@ -729,7 +731,9 @@ If no _CMD_, but just `;` or `:`, run the default shell (see below the `shell` c
 
 ---
 
-#### **ac, ad** _ELN/FILE ... n_
+#### **ac, ad**
+
+Parameters: _ELN/FILE ... n_
 
 Archive/compress and dearchive/decompress one or multiple files and/or directories. The archiver function brings two modes: `ac`, to generate archives or compressed files, and `ad`, to decompress or dearchive files, either just listing, extracting, recompressing, or mounting their content. In this latter case, the mountpoint used automatically is `$HOME/.config/clifm/PROFILE/mounts/ARCHIVE_NAME`.
 
@@ -739,13 +743,17 @@ The archive mount function for non ISO files depends on `archivemount`, while th
 
 ---
 
-#### **acd, autocd** _[on, off, status]_
+#### **acd, autocd**
+
+Parameters: _[on, off, status]_
 
 Toggle the autocd function on/off. If set to on, `DIR` amounts to `cd DIR`.
 
 ---
 
-#### **actions** _[edit [APP]]_
+#### **actions**
+
+Parameters: _[edit [APP]]_
 
 With no argument, lists available custom actions (_aka_ plugins). Use the 'edit' option to add, remove or modify custom actions (using `APP` is specified or the default associated application otherwise). The aim of this function is to allow the user to easily add custom commands and functions to **clifm**. In other words, the actions function is a plugins capability.
 
@@ -767,7 +775,9 @@ The [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) provided 
 
 ---
 
-#### **alias** _[import FILE] [ls,list] [NAME]_
+#### **alias**
+
+Parameters: _[import FILE] [ls,list] [NAME]_
 
 Consult the [aliases section](https://github.com/leo-arch/clifm/wiki/Customization#aliases).
 
@@ -797,13 +807,17 @@ alias c1='file3'
 
 ---
 
-#### **ao, auto-open** _[on, off, status]_
+#### **ao, auto-open**
+
+Parameters: _[on, off, status]_
 
 Toggle the auto-open function on/off. If set to on, `FILE` amounts to `open FILE`.
 
 ---
 
-#### **b, back** _[h, hist] [clear] [!ELN]_
+#### **b, back**
+
+Parameters: _[h, hist] [clear] [!ELN]_
 
 Unlike `cd ..`, which sends you to the parent directory of the current directory, the `back` command (with no argument) sends you back to the previously visited directory.
 
@@ -830,7 +844,9 @@ The best way of navigating the directory history list, however, is via the [dire
 
 ---
 
-#### **bb, bleach** _ELN/FILE ... n_
+#### **bb, bleach**
+
+Parameters: _ELN/FILE ... n_
 
 _Bleach_ is a built-in file names cleaner (based on [detox](https://github.com/dharple/detox)), whose main aim is to rename file names using only safe characters.
 
@@ -876,7 +892,9 @@ bb Downloads/*
 
 ---
 
-#### **bd** _[NAME]_
+#### **bd**
+
+Parameters: _[NAME]_
 
 `bd` is the **backdir** function: it takes you back to the parent directory matching _NAME_.
 
@@ -896,7 +914,9 @@ Take a look also at the [fastback function](https://github.com/leo-arch/clifm/wi
 
 ---
 
-#### **bl** _ELN/FILE ... n_
+#### **bl**
+
+Parameters: _ELN/FILE ... n_
 
 Create symbolic links (in the current directory) for each specified file. The user will be asked to enter a specific suffix for the symlinks. If none is specified, the basename of the corresponding file is used.
 
@@ -908,7 +928,9 @@ Please refer to the [bookmarks section](https://github.com/leo-arch/clifm/wiki/C
 
 ---
 
-#### **br, bulk** _ELN/FILE ... n_
+#### **br, bulk**
+
+Parameters: _ELN/FILE ... n_
 
 Rename at once all files passed as arguments to the function. It accepts single and multiple file names, wildcards, ELN ranges, and the `sel`  keyword. For example:
 
@@ -956,7 +978,9 @@ Print the list of currently used color codes.
 
 ---
 
-#### **cd** _[ELN/DIR]_
+#### **cd**
+
+Parameters: _[ELN/DIR]_
 
 Change the current working directory to _ELN/DIR_.
 
@@ -974,7 +998,9 @@ Automatic files listing can be disabled either setting `AutoLs` to `false` in th
 
 ---
 
-#### **cl, columns** _[on, off]_
+#### **cl, columns**
+
+Parameters: _[on, off]_
 
 Toggle columns on/off.
 
@@ -986,7 +1012,9 @@ Show this list of commands. A more convenient way of getting information about *
 
 ---
 
-#### **config** _[reset] [dump] [APPLICATION]_
+#### **config**
+
+Parameters: _[reset] [dump] [APPLICATION]_
 
 Open/edit the main [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) (<kbd>F10</kbd> key is also available). If an application is specified, it will be used to open the configuration file.
 
@@ -999,7 +1027,9 @@ The `dump` subcommand prints all setttings (as defined in the main configuration
 ---
 
 
-#### **cs, colorschemes** _[edit [APP]] [n, name] [NAME]_
+#### **cs, colorschemes**
+
+Parameters: _[edit [APP]] [n, name] [NAME]_
 
 With no arguments, list available color schemes.
 
@@ -1011,7 +1041,9 @@ If `NAME` is specified (`cs NAME`), just switch to the color scheme named _NAME_
 
 ---
 
-#### d, dup _FILE(s)_
+#### d, dup
+
+Parameters: _FILE(s)_
 
 Duplicate the file _FILE_, where _FILE_ could be either a directory or a regular file. The user will be asked for a destiny directory. The duplicated file names are generated by appending `.copy` to the basename of each source file. For example: `d /my/file` will copy `/my/file` into the directory selected by the user as `file.copy`. If `file.copy` already exists, an extra suffix will be added as follows: `file.copy-N`, where _N_ is a positive integer (starting at 1).
 
@@ -1019,7 +1051,9 @@ If **rsync**(1) is found, it will be used as follows: `rsync -aczvAXHS --progres
 
 ---
 
-#### **dh** _[STRING] [PATH] [!ELN]_
+#### **dh**
+
+Parameters: _[STRING] [PATH] [!ELN]_
 
 With no parameters, it prints the directory history list.<sup>1</sup> To filter this list just pass a string: only entries matching this string will be displayed. In both cases, TAB completion is available. For example: `dh down<TAB>` will list only those entries matching "down" (fuzzily, if `fuzzy-matching` is enabled).
 
@@ -1031,7 +1065,9 @@ Finally, if an absolute path is passed as first parameter, `dh` works just as th
 
 ---
 
-#### **ds, desel** _[*, a, all] [FILE ...]_
+#### **ds, desel**
+
+Parameters: _[*, a, all] [FILE ...]_
 
 Deselect one or more selected files.
 
@@ -1045,31 +1081,41 @@ TAB completion is available for this command.
 
 ---
 
-#### **exp, export** _[FILE ...]_
+#### **exp, export**
+
+Parameters: _[FILE ...]_
 
 With no argument, export the list of files in the current working directory to a temporary file. Otherwise, export only those specified as further arguments: they could be directories, file names, ELN's or some search expression like "*.c".
 
 ---
 
-#### **ext** _[on, off, status]_
+#### **ext**
+
+Parameters: _[on, off, status]_
 
 Toggle external commands on/off.
 
 ---
 
-#### **f, forth** _[h, hist] [clear] [!ELN]_
+#### **f, forth**
+
+Parameters: _[h, hist] [clear] [!ELN]_
 
 The `forth` command works just like the [back function](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln), but it goes forward in the history record. Of course, you can use `f hist`, `f h`, `fh`, and `f !ELN`.
 
 ---
 
-#### **fc** _[on, off, status]_
+#### **fc**
+
+Parameters: _[on, off, status]_
 
 By default, **clifm** prints the amount of files contained by listed directories next to directory names. However, since this is an expensive feature, It might be desirable, for example, when listing files in a remote machine, to disable this feature. Use the `off` option to disable it. To permanently disable it, use the `FilesCounter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file).
 
 ---
 
-#### **ff, dirs-first** _[on, off, status]_
+#### **ff, dirs-first**
+
+Parameters: _[on, off, status]_
 
 Toggle list directories first on/off.
 
@@ -1081,7 +1127,9 @@ Print an extract from 'What is Free Software?', written by Richard Stallman.
 
 ---
 
-#### **ft, filter** _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_
+#### **ft, filter**
+
+Parameters: _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_
 
 Filter the current list of files either by file name (using a regular expression) or file type (via specific file type characters).
 
@@ -1110,19 +1158,25 @@ For more information about filtering files consult the [file filters section](ht
 
 ---
 
-#### **fz** _[on, off]_
+#### **fz**
+
+Parameters: _[on, off]_
 
 Toggle full directory size on/off (long view mode only)
 
 ---
 
-#### **hf, hh, hidden** _[on, off, status]_
+#### **hf, hh, hidden**
+
+Parameters: _[on, off, status]_
 
 Toggle hidden files on/off.
 
 ---
 
-#### **history** _[edit] [clear] [-n] [on, off, status, show-time]_
+#### **history**
+
+Parameters: _[edit] [clear] [-n] [on, off, status, show-time]_
 
 With no arguments, it shows the history list. If `clear` is passed as argument, it will delete all entries in the history file. Use `edit` to open the history file and modify it if needed. `-n` tells the history command to list only the last 'n' commands in the history list. Finally, you can temporarilly disable history (until you turn it on again) via `history off`.
 
@@ -1140,13 +1194,23 @@ You can use the exclamation mark (<kbd>!</kbd>) to perform some history commands
 
 ---
 
-#### **icons** _[on, off]_
+#### **icons**
+
+Parameters: _[on, off]_
 
 Toggle icons on/off
 
 ---
 
-#### **j _[--purge [NUM]]_ _[--edit [APP]]_, jc, jl, jp** _[STR ...]_, **jo** _[NUM]_, **je**
+#### **j, jc, jl, jp, jo, je
+
+Parameters:
+**j**: _[--purge [NUM]]_ _[--edit [APP]] [QUERY ...]_,
+**jc**: _[QUERY ...]_
+**jl: _[QUERY ...]_
+**jp**: _[QUERY ...]_
+**jo**: _[NUM]_
+**je**: None
 
 `j` is the fastest way of using `Kangaroo`, a directory jumper function used to quickly navigate through the jump database (_i.e._ a database of visited directories).
 
@@ -1205,7 +1269,9 @@ To shrink the database use the `--purge` option. Without parameters, non-existen
 
 ---
 
-#### **kb, keybinds** _[list] [edit [APP]] [reset] [readline]_
+#### **kb, keybinds**
+
+Parameters: _[list] [edit [APP]] [reset] [readline]_
 
 With no argument (of if the argument is `list`), prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise). If you somehow messed up your keybinds, use the `reset` option to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by **clifm**, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
 
@@ -1217,13 +1283,17 @@ Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Ope
 
 ---
 
-#### **lm** _[on, off]_
+#### **lm**
+
+Parameters: _[on, off]_
 
 Toggle the light mode on/off. This option, aimed to make files listing faster than the default mode, is especially useful for really old hardware or when working on remote machines. For more details see the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) section.
 
 ---
 
-#### **log** _[clear] [on, off, status]_
+#### **log**
+
+Parameters: _[clear] [on, off, status]_
 
 With no arguments, it just prints available logs. If `clear` is passed as argument, all the logs will be deleted. `on`, `off`, and `status` enable, disable, and check the status of the log function for the current session respectivelly.
 
@@ -1265,7 +1335,9 @@ To get information about a device, enter and `i` followed by the ELN of the desi
 
 ---
 
-#### **mf** _[NUM, unset]_
+#### **mf**
+
+Parameters: _[NUM, unset]_
 
 List only up to _NUM_ files (valid range: >= 0). Use `unset` to remove the files limit (default). An indicator (listed_files/total_files) will be printed below the list of files whenever some file is excluded from the current list (e.g. 20/310). Note however that though some files are excluded, all of them are loaded anyway, so that you can still perform any valid operation on them. For example, even if only 10 files are listed, you can still search for ALL symbolic links in the corresponding directory using the appropriate command: `/* -l`.
 
@@ -1273,7 +1345,9 @@ If no argument is provided, `mf` just prints the current value.
 
 ---
 
-#### **mm, mime** _[info ELN/FILENAME] [edit] [import]_
+#### **mm, mime**
+
+Parameters: _[info ELN/FILENAME] [edit] [import]_
 
 This is `Lira`, clifm's resource opener. The `info` option prints the MIME information about _ELN/FILENAME_: its MIME type and, if any, the application associated to this file name or its MIME type.
 
@@ -1289,13 +1363,17 @@ List available mountpoints and change the current working directory to the selec
 
 ---
 
-#### **msg, messages** _[clear]_
+#### **msg, messages**
+
+Parameters: _[clear]_
 
 With no arguments, prints the list of messages in the current session. The `clear` option tells **clifm** to empty the messages list.
 
 ---
 
-#### **n, new** _[FILE, DIR/]..._
+#### **n, new**
+
+Parameters: _[FILE, DIR/]..._
 
 Create new files and/or directories.
 
@@ -1311,7 +1389,9 @@ If no file name is specified (same a <kbd>Alt-n</kbd>), the user will be prompte
 
 ---
 
-#### **net** _[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]_
+#### **net**
+
+Parameters: _[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]_
 
 **1. The configuration file**
 
@@ -1405,7 +1485,9 @@ If the device data is unknown, as it often happens when it comes to removable de
 
 ---
 
-#### **o, open** _ELN/FILE [APPLICATION]_
+#### **o, open**
+
+Parameters: _ELN/FILE [APPLICATION]_
 
 Open _FILE_, which can be either a directory, in which case it works just like the cd command, a regular file, or a symbolic link to either of the two. For example: `o 12` (or just `o12`), `o filename`, `o /path/to/filename`.
 
@@ -1417,7 +1499,9 @@ If the file to be opened is an archive/compressed file, the archive function (se
 
 ---
 
-#### **oc** _ELN/FILE ..._
+#### **oc**
+
+Parameters: _ELN/FILE ..._
 
 Standing for `ownership changer`, `oc` allows you to interactively edit ownership of files passed as arguments.
 
@@ -1445,13 +1529,17 @@ Use the [`pc` command](#pc-elnfile-) to edit files permissions.
 
 ---
 
-#### **opener** _[default] [APPLICATION]_
+#### **opener**
+
+Parameters: _[default] [APPLICATION]_
 
 With no argument, prints the currently used resource opener (by default, `Lira`, clifm's built-in opener). Otherwise, set _APPLICATION_ as opener or, if `default` is passed instead, use `Lira`.
 
 ---
 
-#### **ow** _ELN/FILENAME [APPLICATION]_
+#### **ow**
+
+Parameters: _ELN/FILENAME [APPLICATION]_
 
 If no application is specified, print a list of available applications associated to _ELN/FILENAME_ (either via its MIME type or its file extension), allowing the user to choose one of these applications, and then open the file with the selected application. In simple words, this is what in most GUI file managers is called `Open with...`. Available applications are taken from the [MIME list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm), and only actually installed applications are listed.
 
@@ -1459,7 +1547,9 @@ This command supports TAB completion: just type `"ow filename "`, then press TAB
 
 ---
 
-#### **p, pr, prop** _ELN/FILE ..._
+#### **p, pr, prop**
+
+Parameters: _ELN/FILE ..._
 
 Print file properties for _ELN/FILE_. The output of this function is much like the combined output of `ls -l` and `stat` shell commands. By default, directories size is not shown. Use `pp` instead of just `p` to print directories size as well (it could take longer depending on the directory's content).
 
@@ -1471,7 +1561,9 @@ Print the current working directory.
 
 ---
 
-#### **pc** _ELN/FILE ..._
+#### **pc**
+
+Parameters: _ELN/FILE ..._
 
 Standing for `permissions changer`, `pc` allows you to interactively edit file permissions of files passed as arguments (only [traditional Unix permissions](https://en.wikipedia.org/wiki/File-system_permissions#Traditional_Unix_permissions) are supported).
 
@@ -1507,7 +1599,9 @@ Use the [`oc` command](#oc-elnfile-) to edit files ownership.
 
 ---
 
-#### **pf, profile** _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_
+#### **pf, profile**
+
+Parameters: _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_
 
 With no arguments, prints the name of the currently used profile. Use the `ls` or `list` option to list available profiles. To switch, add, delete or rename a profile, use the `set`, `add`, `del`, and `rename` options respectively.
 
@@ -1515,7 +1609,9 @@ Bear in mind that, when switching profiles, command line arguments will be ignor
 
 ---
 
-#### **pg, pager** _[on, off, status, NUM]_
+#### **pg, pager**
+
+Parameters: _[on, off, status, NUM]_
 
 Toggle `Mas`, the built-in pager, on/off. Useful to list directories with hundreds or thousands of files, the pager will start working, if set to `on`, whenever one screen page is not enough to list all files.
 
@@ -1527,7 +1623,9 @@ Once in the pager, press <kbd>Down</kbd>, <kbd>Space</kbd> or <kbd>Enter</kbd> t
 
 ---
 
-#### **pin** _[FILE/DIR]_
+#### **pin**
+
+Parameters: _[FILE/DIR]_
 
 Pin a file or a directory to be accessed later via the comma (`,`) keyword. For example, run `pin mydir` and then access `mydir` as follows: `cd ,` where the comma is automatically expanded to the pinned file, in this case `mydir`. The comma keyword could be used with any command, either internal or external, e.g, `ls ,`.
 
@@ -1539,7 +1637,9 @@ At program exit, the pinned file is written to a file in the configuration direc
 
 ---
 
-#### **prompt** _[set NAME, list, edit [APP], reload, unset]_
+#### **prompt**
+
+Parameters: _[set NAME, list, edit [APP], reload, unset]_
 
 The `prompt` command is an easy means of temporarily changing the current prompt. Enter `prompt` or `prompt list` to list available prompts (taken from the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm): `$HOME/.config/clifm/prompts.clifm`).
 
@@ -1571,7 +1671,9 @@ Reload all settings, except those passed as command line arguments, from the [co
 
 ---
 
-#### *rr* _[DIR] [EDITOR]_
+#### *rr*
+
+Parameters: _[DIR] [EDITOR]_
 
 Remove files and/or directories in bulk using a text editor.
 
@@ -1583,7 +1685,9 @@ An alternative way of removing files in bulk is via the selection function: [sel
 
 ---
 
-#### **s, sel** _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_
+#### **s, sel**
+
+Parameters: _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_
 
 Consult the [selecting files](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) section.
 
@@ -1601,7 +1705,9 @@ Show the splash screen.
 
 ---
 
-#### **st, sort** _[METHOD] [rev]_
+#### **st, sort**
+
+Parameters: _[METHOD] [rev]_
 
 With no argument, print the current sorting order. Else, set sorting order to _METHOD_, where _METHOD_ could be: 
 
@@ -1634,7 +1740,9 @@ Print statistics (such as amount of directories, executable files, SUID, SGID, o
 
 ---
 
-#### **t, tr, trash** _[ELN/FILE ... n] [ls, list] [clear, empty] [del [FILE(s)]]_
+#### **t, tr, trash**
+
+Parameters: _[ELN/FILE ... n] [ls, list] [clear, empty] [del [FILE(s)]]_
 
 With no argument (or by passing the `ls` option), it prints a list of currently trashed files. The `clear` or `empty` option removes all files from the trash can, while the `del` option lists trashed files allowing you to remove one or more of them (TAB completion is avaiable for the `del` parameters to list currently trashed files). To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/#u-undel-untrash--a-all-files).
 
@@ -1644,13 +1752,17 @@ For a more detailed explanation see the [Trashing files](https://github.com/leo-
 
 ---
 
-#### **tag** _[add, del, list, list-full, new, merge, rename, untag] [FILE]... [[:]TAG]_
+#### **tag**
+
+Parameters: _[add, del, list, list-full, new, merge, rename, untag] [FILE]... [[:]TAG]_
 
 `tag` is the main `Etiqueta` command, **clifm**'s built-in files tagging system. For a complete desciption of this command see the [Tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) section.
 
 ---
 
-#### **te** _FILE(s)_
+#### **te**
+
+Parameters: _FILE..._
 
 Toggle executable bit (on user, group, and others) on _FILE(s)_. It is equivalent to the -x and +x options for the shell **chmod**(1) command.
 
@@ -1662,7 +1774,9 @@ Print the list of **clifm** tips
 
 ---
 
-#### **u, undel, untrash** _[*, a, all] [FILE(s)]_
+#### **u, undel, untrash**
+
+Parameters: _[*, a, all] [FILE(s)]_
 
 If file names are passed as parameters (usually via TAB completion), undelete these files, that is to say, restore them to their original location. Otherwise, this function prints a list of currently trashed files allowing the user to choose one or more of these files to be undeleted. You can also undelete all trashed files at once using the `*`, `a` or `all` parameter, for example: `u *`.
 
@@ -1674,13 +1788,17 @@ This command takes no argument. It just frees the current pin and, if it exists,
 
 ---
 
-#### **v, paste** _sel [DIR]_
+#### **v, paste**
+
+Parameters: _sel [DIR]_
 
 The `paste sel` or `v sel` command copies the currently selected files, if any, into the directory specified by _DIR_ (current directory if _DIR_ is omitted). The copy command (`c`) could be used in the same way: `c sel` indeed copies selected files into the current directory.
 
 ---
 
-#### **vv** _FILE_... _DIR_
+#### **vv**
+
+Parameters: _FILE_... _DIR_
 
 Copy _FILE(s)_ into _DIR_ and bulk rename then at once. Examples:
 
@@ -1702,7 +1820,9 @@ Show **clifm** version details.
 
 ---
 
-#### **view** _[edit [APP]]_
+#### **view**
+
+Parameters: _[edit [APP]]_
 
 Preview files in the current directory in full screen. **fzf**(1) is required. <kbd>Alt--</kbd> is also available.
 
@@ -1716,7 +1836,9 @@ For more information see the [shotgun section](https://github.com/leo-arch/clifm
 
 ---
 
-#### **ws** _[NUM/NAME, +, -]_
+#### **ws**
+
+Parameters: _[NUM/NAME, +, -]_
 
 **Clifm** offers up to eight workspaces, each with its own independent path.
 
