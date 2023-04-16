@@ -492,7 +492,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `exp` | | _[FILE...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl-Alt-e</kbd> | [Here](#exp-export-file-) |
 | `ext` | | _[on, off, status]_ | Toggle external commands on/off | `ext off` | [Here](#ext-on-off-status) |
 | `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | `f` - <kbd>Shift-Right</kbd> or <kbd>Alt-k</kbd> | [Here](#f-forth-h-hist-clear-eln) |
-| `fc` | `filescounter` | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt-g</kbd> | [Here](#fc-filescounter-on-off-status) |
+| `fc` | | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt-g</kbd> | [Here](#fc-on-off-status) |
 | `ff` |  `dirs-first` | _[on, off, status]_ | Toggle list directories first on/off | `ff on` - <kbd>Alt-g</kbd> | [Here](#ff-dirs-first-on-off-status) |
 | `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman | `fs` | [Here](#fs) |
 | `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter-unset-regexfile-type-char) |
@@ -501,7 +501,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history-edit-clear--n-on-off-status-show-time) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons-on-off) |
 | `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j---purge-num---edit-app-jc-jl-jp-str--jo-num-je) |
-| `kb` | `keybinds` | _[edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-edit-app-reset-readline) |
+| `kb` | `keybinds` | _[list] [edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds-list-edit-app-reset-readline) |
 | `ll`, `lv` | | | Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) | `ll` - <kbd>Alt-l</kbd> | [Here](#ll-lv) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm-on-off) |
 | | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | `log` | [Here](#log-clear-on-off-status) |
@@ -519,10 +519,10 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `p`, `pr` | `prop` | _FILE..._ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-pr-prop-elnfile--n) |
 | | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
 | `pc` | | _FILE..._ | Interactively change files permissions | `pc file.txt` | [Here](#pc-elnfile-) |
-| `pf` | `prof`, `profile` | _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-prof-profile-ls-list-set-add-del-profile-rename-profile-new_name) |
+| `pf` | `profile` | _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-profile-ls-list-set-add-del-profile-rename-profile-new_name) |
 | `pg` | `pager` | _[on, off, status, NUM]_ | Handle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager | `pg on` | [Here](#pg-pager-on-off-status-num) |
 | | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin-filedir) |
-| | `prompt` | _[NAME, list, edit, reload]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt-name-list-edit-app-reload) |
+| | `prompt` | _[set NAME, list, edit, reload, unset]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt-set-name-list-edit-app-reload-unset) |
 | `q`, `Q`, | `quit`, `exit` | | Gracefully quit **clifm**. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
 | `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` | `rf` - <kbd>Ctrl-r</kbd> | [Here](#rf-refresh) |
 | `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file | `rl` | [Here](#rl-reload) |
@@ -598,7 +598,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [exp](#exp-export-file-)
 * [ext](#ext-on-off-status)
 * [f, forth](#f-forth-h-hist-clear-eln)
-* [fc, filescounter](#fc-filescounter-on-off-status)
+* [fc](#fc-on-off-status)
 * [ff, dirs-first](#ff-dirs-first-on-off-status)
 * [fs](#fs)
 * [ft, filter](#ft-filter-unset-regexfile-type-char)
@@ -607,7 +607,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [history](#history-edit-clear--n-on-off-status-show-time)
 * [icons](#icons-on-off)
 * [j, jump](#j---purge-num---edit-app-jc-jl-jp-str--jo-num-je)
-* [kb, keybinds](#kb-keybinds-edit-app-reset-readline)
+* [kb, keybinds](#kb-keybinds-list-edit-app-reset-readline)
 * [ll, lv](#ll-lv)
 * [lm](#lm-on-off)
 * [log](#log-clear-on-off-status)
@@ -625,10 +625,10 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [p, pr, prop](#p-pr-prop-elnfile--n)
 * [path, cwd](#path-cwd)
 * [pc](#pc-elnfile-)
-* [pf, prof, profile](#pf-prof-profile-ls-list-set-add-del-profile-rename-profile-new_name) 
+* [pf, profile](#pf-profile-ls-list-set-add-del-profile-rename-profile-new_name) 
 * [pg, pager](#pg-pager-on-off-status-num)
 * [pin](#pin-filedir)
-* [prompt](#prompt-name-list-edit-app-reload)
+* [prompt](#prompt-set-name-list-edit-app-reload-unset)
 * [q, quit, exit, Q](#q-quit-exit-q)
 * [rf](#rf-refresh)
 * [rl](#rl-reload)
@@ -1063,7 +1063,7 @@ The `forth` command works just like the [back function](https://github.com/leo-a
 
 ---
 
-#### **fc, filescounter** _[on, off, status]_
+#### **fc** _[on, off, status]_
 
 By default, **clifm** prints the amount of files contained by listed directories next to directory names. However, since this is an expensive feature, It might be desirable, for example, when listing files in a remote machine, to disable this feature. Use the `off` option to disable it. To permanently disable it, use the `FilesCounter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file).
 
@@ -1205,9 +1205,9 @@ To shrink the database use the `--purge` option. Without parameters, non-existen
 
 ---
 
-#### **kb, keybinds** _[edit [APP]] [reset] [readline]_
+#### **kb, keybinds** _[list] [edit [APP]] [reset] [readline]_
 
-With no argument, prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise). If you somehow messed up your keybinds, use the `reset` option to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by **clifm**, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
+With no argument (of if the argument is `list`), prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise). If you somehow messed up your keybinds, use the `reset` option to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by **clifm**, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
 
 ---
 
@@ -1507,7 +1507,7 @@ Use the [`oc` command](#oc-elnfile-) to edit files ownership.
 
 ---
 
-#### **pf, prof, profile** _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_
+#### **pf, profile** _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_
 
 With no arguments, prints the name of the currently used profile. Use the `ls` or `list` option to list available profiles. To switch, add, delete or rename a profile, use the `set`, `add`, `del`, and `rename` options respectively.
 
@@ -1539,11 +1539,11 @@ At program exit, the pinned file is written to a file in the configuration direc
 
 ---
 
-#### **prompt** _[NAME, list, edit [APP], reload]_
+#### **prompt** _[set NAME, list, edit [APP], reload, unset]_
 
 The `prompt` command is an easy means of temporarily changing the current prompt. Enter `prompt` or `prompt list` to list available prompts (taken from the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm): `$HOME/.config/clifm/prompts.clifm`).
 
-To try a new prompt just issue this command: `prompt cool_prompt`. The current prompt will be changed to `cool_prompt`.
+To try a new prompt just issue this command: `prompt set cool_prompt`. The current prompt will be changed to `cool_prompt`. Note that, since `set` is the default action, it can be omitted: `prompt cool_prompt`.
 
 Use the `edit` parameter to edit prompts to your liking (opening the file with `APP` if specified, or with the default associated application otherwise). The current prompt will be automatically updated to reflect the changes.
 
