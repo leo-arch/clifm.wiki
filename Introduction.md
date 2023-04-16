@@ -543,7 +543,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `ver` | `version` | | Show **clifm** version details | `ver` | [Here](#ver-version) |
 | | `view` | _[edit [APP]]_ | Preview files in the current directory in full screen | `view` | [Here](#view) |
 | `ws` | | _[NUM/NAME, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt-n</kbd>, where `n` is the workspace number | [Here](#ws) |
-| `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of **clifm** (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl-x</kbd> | [Here](#x-x-dir) |
+| `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of **clifm** (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl-x</kbd> | [Here](#x-x) |
 
 ## Commands: Detailed description
 
@@ -649,7 +649,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [ver](#ver-version)
 * [view](#view)
 * [ws](#ws)
-* [x, X](#x-x-dir)
+* [x, X](#x-x)
 
 ---
 
@@ -1274,7 +1274,7 @@ To shrink the database use the `--purge` option. Without parameters, non-existen
 
 #### **kb, keybinds**
 
-Parameters: _[list] [edit [APP]] [reset] [readline]_
+Arguments: _[list] [edit [APP]] [reset] [readline]_
 
 With no argument (of if the argument is `list`), prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise). If you somehow messed up your keybinds, use the `reset` option to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by **clifm**, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
 
@@ -1288,7 +1288,7 @@ Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Ope
 
 #### **lm**
 
-Parameters: _[on, off]_
+Arguments: _[on, off]_
 
 Toggle the light mode on/off. This option, aimed to make files listing faster than the default mode, is especially useful for really old hardware or when working on remote machines. For more details see the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) section.
 
@@ -1296,7 +1296,7 @@ Toggle the light mode on/off. This option, aimed to make files listing faster th
 
 #### **log**
 
-Parameters: _[clear] [on, off, status]_
+Arguments: _[clear] [on, off, status]_
 
 With no arguments, it just prints available logs. If `clear` is passed as argument, all the logs will be deleted. `on`, `off`, and `status` enable, disable, and check the status of the log function for the current session respectivelly.
 
@@ -1340,7 +1340,7 @@ To get information about a device, enter and `i` followed by the ELN of the desi
 
 #### **mf**
 
-Parameters: _[NUM, unset]_
+Arguments: _[NUM, unset]_
 
 List only up to _NUM_ files (valid range: >= 0). Use `unset` to remove the files limit (default). An indicator (listed_files/total_files) will be printed below the list of files whenever some file is excluded from the current list (e.g. 20/310). Note however that though some files are excluded, all of them are loaded anyway, so that you can still perform any valid operation on them. For example, even if only 10 files are listed, you can still search for ALL symbolic links in the corresponding directory using the appropriate command: `/* -l`.
 
@@ -1350,7 +1350,7 @@ If no argument is provided, `mf` just prints the current value.
 
 #### **mm, mime**
 
-Parameters: _[info ELN/FILENAME] [edit] [import]_
+Arguments: _[info ELN/FILENAME] [edit] [import]_
 
 This is `Lira`, clifm's resource opener. The `info` option prints the MIME information about _ELN/FILENAME_: its MIME type and, if any, the application associated to this file name or its MIME type.
 
@@ -1368,7 +1368,7 @@ List available mountpoints and change the current working directory to the selec
 
 #### **msg, messages**
 
-Parameters: _[clear]_
+Arguments: _[clear]_
 
 With no arguments, prints the list of messages in the current session. The `clear` option tells **clifm** to empty the messages list.
 
@@ -1376,7 +1376,7 @@ With no arguments, prints the list of messages in the current session. The `clea
 
 #### **n, new**
 
-Parameters: _[FILE, DIR/]..._
+Arguments: _[FILE, DIR/]..._
 
 Create new files and/or directories.
 
@@ -1394,7 +1394,7 @@ If no file name is specified (same a <kbd>Alt-n</kbd>), the user will be prompte
 
 #### **net**
 
-Parameters: _[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]_
+Arguments: _[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]_
 
 **1. The configuration file**
 
@@ -1490,7 +1490,7 @@ If the device data is unknown, as it often happens when it comes to removable de
 
 #### **o, open**
 
-Parameters: _ELN/FILE [APPLICATION]_
+Arguments: _ELN/FILE [APPLICATION]_
 
 Open _FILE_, which can be either a directory, in which case it works just like the cd command, a regular file, or a symbolic link to either of the two. For example: `o 12` (or just `o12`), `o filename`, `o /path/to/filename`.
 
@@ -1504,7 +1504,7 @@ If the file to be opened is an archive/compressed file, the archive function (se
 
 #### **oc**
 
-Parameters: _ELN/FILE ..._
+Arguments: _ELN/FILE ..._
 
 Standing for `ownership changer`, `oc` allows you to interactively edit ownership of files passed as arguments.
 
@@ -1534,7 +1534,7 @@ Use the [`pc` command](#pc-elnfile-) to edit files permissions.
 
 #### **opener**
 
-Parameters: _[default] [APPLICATION]_
+Arguments: _[default] [APPLICATION]_
 
 With no argument, prints the currently used resource opener (by default, `Lira`, clifm's built-in opener). Otherwise, set _APPLICATION_ as opener or, if `default` is passed instead, use `Lira`.
 
@@ -1542,7 +1542,7 @@ With no argument, prints the currently used resource opener (by default, `Lira`,
 
 #### **ow**
 
-Parameters: _ELN/FILENAME [APPLICATION]_
+Arguments: _ELN/FILENAME [APPLICATION]_
 
 If no application is specified, print a list of available applications associated to _ELN/FILENAME_ (either via its MIME type or its file extension), allowing the user to choose one of these applications, and then open the file with the selected application. In simple words, this is what in most GUI file managers is called `Open with...`. Available applications are taken from the [MIME list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm), and only actually installed applications are listed.
 
@@ -1552,7 +1552,7 @@ This command supports TAB completion: just type `"ow filename "`, then press TAB
 
 #### **p, pr, prop**
 
-Parameters: _ELN/FILE ..._
+Arguments: _ELN/FILE ..._
 
 Print file properties for _ELN/FILE_. The output of this function is much like the combined output of `ls -l` and `stat` shell commands. By default, directories size is not shown. Use `pp` instead of just `p` to print directories size as well (it could take longer depending on the directory's content).
 
@@ -1566,7 +1566,7 @@ Print the current working directory.
 
 #### **pc**
 
-Parameters: _ELN/FILE ..._
+Arguments: _ELN/FILE ..._
 
 Standing for `permissions changer`, `pc` allows you to interactively edit file permissions of files passed as arguments (only [traditional Unix permissions](https://en.wikipedia.org/wiki/File-system_permissions#Traditional_Unix_permissions) are supported).
 
@@ -1604,7 +1604,7 @@ Use the [`oc` command](#oc-elnfile-) to edit files ownership.
 
 #### **pf, profile**
 
-Parameters: _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_
+Arguments: _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_
 
 With no arguments, prints the name of the currently used profile. Use the `ls` or `list` option to list available profiles. To switch, add, delete or rename a profile, use the `set`, `add`, `del`, and `rename` options respectively.
 
@@ -1614,7 +1614,7 @@ Bear in mind that, when switching profiles, command line arguments will be ignor
 
 #### **pg, pager**
 
-Parameters: _[on, off, status, NUM]_
+Arguments: _[on, off, status, NUM]_
 
 Toggle `Mas`, the built-in pager, on/off. Useful to list directories with hundreds or thousands of files, the pager will start working, if set to `on`, whenever one screen page is not enough to list all files.
 
@@ -1628,7 +1628,7 @@ Once in the pager, press <kbd>Down</kbd>, <kbd>Space</kbd> or <kbd>Enter</kbd> t
 
 #### **pin**
 
-Parameters: _[FILE/DIR]_
+Arguments: _[FILE/DIR]_
 
 Pin a file or a directory to be accessed later via the comma (`,`) keyword. For example, run `pin mydir` and then access `mydir` as follows: `cd ,` where the comma is automatically expanded to the pinned file, in this case `mydir`. The comma keyword could be used with any command, either internal or external, e.g, `ls ,`.
 
@@ -1642,7 +1642,7 @@ At program exit, the pinned file is written to a file in the configuration direc
 
 #### **prompt**
 
-Parameters: _[set NAME, list, edit [APP], reload, unset]_
+Arguments: _[set NAME, list, edit [APP], reload, unset]_
 
 The `prompt` command is an easy means of temporarily changing the current prompt. Enter `prompt` or `prompt list` to list available prompts (taken from the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm): `$HOME/.config/clifm/prompts.clifm`).
 
@@ -1676,7 +1676,7 @@ Reload all settings, except those passed as command line arguments, from the [co
 
 #### *rr*
 
-Parameters: _[DIR] [EDITOR]_
+Arguments: _[DIR] [EDITOR]_
 
 Remove files and/or directories in bulk using a text editor.
 
@@ -1690,7 +1690,7 @@ An alternative way of removing files in bulk is via the selection function: [sel
 
 #### **s, sel**
 
-Parameters: _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_
+Arguments: _ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]_
 
 Consult the [selecting files](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) section.
 
@@ -1710,7 +1710,7 @@ Show the splash screen.
 
 #### **st, sort**
 
-Parameters: _[METHOD] [rev]_
+Arguments: _[METHOD] [rev]_
 
 With no argument, print the current sorting order. Else, set sorting order to _METHOD_, where _METHOD_ could be: 
 
@@ -1745,7 +1745,7 @@ Print statistics (such as amount of directories, executable files, SUID, SGID, o
 
 #### **t, tr, trash**
 
-Parameters: _[ELN/FILE ... n] [ls, list] [clear, empty] [del [FILE(s)]]_
+Arguments: _[ELN/FILE ... n] [ls, list] [clear, empty] [del [FILE(s)]]_
 
 With no argument (or by passing the `ls` option), it prints a list of currently trashed files. The `clear` or `empty` option removes all files from the trash can, while the `del` option lists trashed files allowing you to remove one or more of them (TAB completion is avaiable for the `del` parameters to list currently trashed files). To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/#u-undel-untrash--a-all-files).
 
@@ -1757,7 +1757,7 @@ For a more detailed explanation see the [Trashing files](https://github.com/leo-
 
 #### **tag**
 
-Parameters: _[add, del, list, list-full, new, merge, rename, untag] [FILE]... [[:]TAG]_
+Arguments: _[add, del, list, list-full, new, merge, rename, untag] [FILE]... [[:]TAG]_
 
 `tag` is the main `Etiqueta` command, **clifm**'s built-in files tagging system. For a complete desciption of this command see the [Tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) section.
 
@@ -1765,7 +1765,7 @@ Parameters: _[add, del, list, list-full, new, merge, rename, untag] [FILE]... [[
 
 #### **te**
 
-Parameters: _FILE..._
+Arguments: _FILE..._
 
 Toggle executable bit (on user, group, and others) on _FILE(s)_. It is equivalent to the -x and +x options for the shell **chmod**(1) command.
 
@@ -1779,7 +1779,7 @@ Print the list of **clifm** tips
 
 #### **u, undel, untrash**
 
-Parameters: _[*, a, all] [FILE(s)]_
+Arguments: _[*, a, all] [FILE(s)]_
 
 If file names are passed as parameters (usually via TAB completion), undelete these files, that is to say, restore them to their original location. Otherwise, this function prints a list of currently trashed files allowing the user to choose one or more of these files to be undeleted. You can also undelete all trashed files at once using the `*`, `a` or `all` parameter, for example: `u *`.
 
@@ -1793,7 +1793,7 @@ This command takes no argument. It just frees the current pin and, if it exists,
 
 #### **v, paste**
 
-Parameters: _sel [DIR]_
+Arguments: _sel [DIR]_
 
 The `paste sel` or `v sel` command copies the currently selected files, if any, into the directory specified by _DIR_ (current directory if _DIR_ is omitted). The copy command (`c`) could be used in the same way: `c sel` indeed copies selected files into the current directory.
 
@@ -1801,7 +1801,7 @@ The `paste sel` or `v sel` command copies the currently selected files, if any, 
 
 #### **vv**
 
-Parameters: _FILE_... _DIR_
+Arguments: _FILE_... _DIR_
 
 Copy _FILE(s)_ into _DIR_ and bulk rename then at once. Examples:
 
@@ -1825,7 +1825,7 @@ Show **clifm** version details.
 
 #### **view**
 
-Parameters: _[edit [APP]]_
+Arguments: _[edit [APP]]_
 
 Preview files in the current directory in full screen. **fzf**(1) is required. <kbd>Alt--</kbd> is also available.
 
@@ -1841,7 +1841,7 @@ For more information see the [shotgun section](https://github.com/leo-arch/clifm
 
 #### **ws**
 
-Parameters: _[NUM/NAME, +, -]_
+Arguments: _[NUM/NAME, +, -]_
 
 **Clifm** offers up to eight workspaces, each with its own independent path.
 
@@ -1853,7 +1853,9 @@ Though workspaces are unnamed by default, you can name your workspaces wathever 
 
 ---
 
-#### **x, X** _[DIR]_
+#### **x, X**
+
+Arguments: _[DIR]_
 
 Open _DIR_, or the current working directory if _DIR_ is not specified, in a new instance of **clifm**, as root if `X` (uppercase), as unprivileged user if `x` (lowercase). `TerminalCmd` (see the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) will be used to launch the new instance. If it is not set, `xterm` will be used as fallback terminal emulator.
 
