@@ -1213,7 +1213,7 @@ Arguments:
 | **jl** | `[QUERY ...]` |
 | **jp** | `[QUERY ...]` |
 | **jo** | `[NUM]` |
-| **je** | - |
+| **je** | `[APP]` (short for `j --edit`) |
 
 `j` is the fastest way of using `Kangaroo`, a directory jumper function used to quickly navigate through the jump database (_i.e._ a database of visited directories).
 
