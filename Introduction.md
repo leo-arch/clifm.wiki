@@ -500,7 +500,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `hf, hh` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hh` - <kbd>Alt-.</kbd> | [Here](#hf-hh-hidden) |
 | | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons) |
-| `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Jump function | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-jo-je) |
+| `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Directory jumper | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-jo-je) |
 | `kb` | `keybinds` | _[list] [edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds) |
 | `ll`, `lv` | | | Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) | `ll` - <kbd>Alt-l</kbd> | [Here](#ll-lv) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm) |
