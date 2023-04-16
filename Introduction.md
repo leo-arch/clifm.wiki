@@ -669,7 +669,7 @@ If the **autocd** and **auto-open** functions are enabled, which is the default,
 
 #### /_PATTERN_
 
-Parameters: _[-filetype] [-x] [DIR]_
+Arguments: _[-filetype] [-x] [DIR]_
 
 This is the **quick search** function. Just type `/` followed by a search pattern and **clifm** will list all matches in the current working directory (or in _DIR_, if specified).
 
@@ -733,7 +733,7 @@ If no _CMD_, but just `;` or `:`, run the default shell (see below the `shell` c
 
 #### **ac, ad**
 
-Parameters: _ELN/FILE ... n_
+Arguments: _ELN/FILE ... n_
 
 Archive/compress and dearchive/decompress one or multiple files and/or directories. The archiver function brings two modes: `ac`, to generate archives or compressed files, and `ad`, to decompress or dearchive files, either just listing, extracting, recompressing, or mounting their content. In this latter case, the mountpoint used automatically is `$HOME/.config/clifm/PROFILE/mounts/ARCHIVE_NAME`.
 
@@ -745,7 +745,7 @@ The archive mount function for non ISO files depends on `archivemount`, while th
 
 #### **acd, autocd**
 
-Parameters: _[on, off, status]_
+Arguments: _[on, off, status]_
 
 Toggle the autocd function on/off. If set to on, `DIR` amounts to `cd DIR`.
 
@@ -753,7 +753,7 @@ Toggle the autocd function on/off. If set to on, `DIR` amounts to `cd DIR`.
 
 #### **actions**
 
-Parameters: _[edit [APP]]_
+Arguments: _[edit [APP]]_
 
 With no argument, lists available custom actions (_aka_ plugins). Use the 'edit' option to add, remove or modify custom actions (using `APP` is specified or the default associated application otherwise). The aim of this function is to allow the user to easily add custom commands and functions to **clifm**. In other words, the actions function is a plugins capability.
 
@@ -777,7 +777,7 @@ The [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) provided 
 
 #### **alias**
 
-Parameters: _[import FILE] [ls,list] [NAME]_
+Arguments: _[import FILE] [ls,list] [NAME]_
 
 Consult the [aliases section](https://github.com/leo-arch/clifm/wiki/Customization#aliases).
 
@@ -809,7 +809,7 @@ alias c1='file3'
 
 #### **ao, auto-open**
 
-Parameters: _[on, off, status]_
+Arguments: _[on, off, status]_
 
 Toggle the auto-open function on/off. If set to on, `FILE` amounts to `open FILE`.
 
@@ -817,7 +817,7 @@ Toggle the auto-open function on/off. If set to on, `FILE` amounts to `open FILE
 
 #### **b, back**
 
-Parameters: _[h, hist] [clear] [!ELN]_
+Arguments: _[h, hist] [clear] [!ELN]_
 
 Unlike `cd ..`, which sends you to the parent directory of the current directory, the `back` command (with no argument) sends you back to the previously visited directory.
 
@@ -846,7 +846,7 @@ The best way of navigating the directory history list, however, is via the [dire
 
 #### **bb, bleach**
 
-Parameters: _ELN/FILE ... n_
+Arguments: _ELN/FILE ... n_
 
 _Bleach_ is a built-in file names cleaner (based on [detox](https://github.com/dharple/detox)), whose main aim is to rename file names using only safe characters.
 
@@ -894,7 +894,7 @@ bb Downloads/*
 
 #### **bd**
 
-Parameters: _[NAME]_
+Arguments: _[NAME]_
 
 `bd` is the **backdir** function: it takes you back to the parent directory matching _NAME_.
 
@@ -916,7 +916,7 @@ Take a look also at the [fastback function](https://github.com/leo-arch/clifm/wi
 
 #### **bl**
 
-Parameters: _ELN/FILE ... n_
+Arguments: _ELN/FILE ... n_
 
 Create symbolic links (in the current directory) for each specified file. The user will be asked to enter a specific suffix for the symlinks. If none is specified, the basename of the corresponding file is used.
 
@@ -930,7 +930,7 @@ Please refer to the [bookmarks section](https://github.com/leo-arch/clifm/wiki/C
 
 #### **br, bulk**
 
-Parameters: _ELN/FILE ... n_
+Arguments: _ELN/FILE ... n_
 
 Rename at once all files passed as arguments to the function. It accepts single and multiple file names, wildcards, ELN ranges, and the `sel`  keyword. For example:
 
@@ -980,7 +980,7 @@ Print the list of currently used color codes.
 
 #### **cd**
 
-Parameters: _[ELN/DIR]_
+Arguments: _[ELN/DIR]_
 
 Change the current working directory to _ELN/DIR_.
 
@@ -1000,7 +1000,7 @@ Automatic files listing can be disabled either setting `AutoLs` to `false` in th
 
 #### **cl, columns**
 
-Parameters: _[on, off]_
+Arguments: _[on, off]_
 
 Toggle columns on/off.
 
@@ -1014,7 +1014,7 @@ Show this list of commands. A more convenient way of getting information about *
 
 #### **config**
 
-Parameters: _[reset] [dump] [APPLICATION]_
+Arguments: _[reset] [dump] [APPLICATION]_
 
 Open/edit the main [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) (<kbd>F10</kbd> key is also available). If an application is specified, it will be used to open the configuration file.
 
@@ -1029,7 +1029,7 @@ The `dump` subcommand prints all setttings (as defined in the main configuration
 
 #### **cs, colorschemes**
 
-Parameters: _[edit [APP]] [n, name] [NAME]_
+Arguments: _[edit [APP]] [n, name] [NAME]_
 
 With no arguments, list available color schemes.
 
@@ -1043,7 +1043,7 @@ If `NAME` is specified (`cs NAME`), just switch to the color scheme named _NAME_
 
 #### **d, dup**
 
-Parameters: _FILE(s)_
+Arguments: _FILE(s)_
 
 Duplicate the file _FILE_, where _FILE_ could be either a directory or a regular file. The user will be asked for a destiny directory. The duplicated file names are generated by appending `.copy` to the basename of each source file. For example: `d /my/file` will copy `/my/file` into the directory selected by the user as `file.copy`. If `file.copy` already exists, an extra suffix will be added as follows: `file.copy-N`, where _N_ is a positive integer (starting at 1).
 
@@ -1053,7 +1053,7 @@ If **rsync**(1) is found, it will be used as follows: `rsync -aczvAXHS --progres
 
 #### **dh**
 
-Parameters: _[STRING] [PATH] [!ELN]_
+Arguments: _[STRING] [PATH] [!ELN]_
 
 With no parameters, it prints the directory history list.<sup>1</sup> To filter this list just pass a string: only entries matching this string will be displayed. In both cases, TAB completion is available. For example: `dh down<TAB>` will list only those entries matching "down" (fuzzily, if `fuzzy-matching` is enabled).
 
@@ -1067,7 +1067,7 @@ Finally, if an absolute path is passed as first parameter, `dh` works just as th
 
 #### **ds, desel**
 
-Parameters: _[*, a, all] [FILE ...]_
+Arguments: _[*, a, all] [FILE ...]_
 
 Deselect one or more selected files.
 
@@ -1083,7 +1083,7 @@ TAB completion is available for this command.
 
 #### **exp**
 
-Parameters: _[FILE ...]_
+Arguments: _[FILE ...]_
 
 With no argument, export the list of files in the current working directory to a temporary file. Otherwise, export only those specified as further arguments: they could be directories, file names, ELN's or some search expression like "*.c".
 
@@ -1091,7 +1091,7 @@ With no argument, export the list of files in the current working directory to a
 
 #### **ext**
 
-Parameters: _[on, off, status]_
+Arguments: _[on, off, status]_
 
 Toggle external commands on/off.
 
@@ -1099,7 +1099,7 @@ Toggle external commands on/off.
 
 #### **f, forth**
 
-Parameters: _[h, hist] [clear] [!ELN]_
+Arguments: _[h, hist] [clear] [!ELN]_
 
 The `forth` command works just like the [back function](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln), but it goes forward in the history record. Of course, you can use `f hist`, `f h`, `fh`, and `f !ELN`.
 
@@ -1107,7 +1107,7 @@ The `forth` command works just like the [back function](https://github.com/leo-a
 
 #### **fc**
 
-Parameters: _[on, off, status]_
+Arguments: _[on, off, status]_
 
 By default, **clifm** prints the amount of files contained by listed directories next to directory names. However, since this is an expensive feature, It might be desirable, for example, when listing files in a remote machine, to disable this feature. Use the `off` option to disable it. To permanently disable it, use the `FilesCounter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file).
 
@@ -1115,7 +1115,7 @@ By default, **clifm** prints the amount of files contained by listed directories
 
 #### **ff, dirs-first**
 
-Parameters: _[on, off, status]_
+Arguments: _[on, off, status]_
 
 Toggle list directories first on/off.
 
@@ -1129,7 +1129,7 @@ Print an extract from 'What is Free Software?', written by Richard Stallman.
 
 #### **ft, filter**
 
-Parameters: _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_
+Arguments: _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_
 
 Filter the current list of files either by file name (using a regular expression) or file type (via specific file type characters).
 
@@ -1160,7 +1160,7 @@ For more information about filtering files consult the [file filters section](ht
 
 #### **fz**
 
-Parameters: _[on, off]_
+Arguments: _[on, off]_
 
 Toggle full directory size on/off (long view mode only)
 
@@ -1168,7 +1168,7 @@ Toggle full directory size on/off (long view mode only)
 
 #### **hf, hh, hidden**
 
-Parameters: _[on, off, status]_
+Arguments: _[on, off, status]_
 
 Toggle hidden files on/off.
 
@@ -1176,7 +1176,7 @@ Toggle hidden files on/off.
 
 #### **history**
 
-Parameters: _[edit] [clear] [-n] [on, off, status, show-time]_
+Arguments: _[edit] [clear] [-n] [on, off, status, show-time]_
 
 With no arguments, it shows the history list. If `clear` is passed as argument, it will delete all entries in the history file. Use `edit` to open the history file and modify it if needed. `-n` tells the history command to list only the last 'n' commands in the history list. Finally, you can temporarilly disable history (until you turn it on again) via `history off`.
 
@@ -1196,7 +1196,7 @@ You can use the exclamation mark (<kbd>!</kbd>) to perform some history commands
 
 #### **icons**
 
-Parameters: _[on, off]_
+Arguments: _[on, off]_
 
 Toggle icons on/off
 
@@ -1204,13 +1204,16 @@ Toggle icons on/off
 
 #### **j, jc, jl, jp, jo, je**
 
-Parameters:
-**j**: _[--purge [NUM]]_ _[--edit [APP]] [QUERY ...]_ \
-**jc**: _[QUERY ...]_ \
-**jl: _[QUERY ...]_ \
-**jp**: _[QUERY ...]_ \
-**jo**: _[NUM]_ \
-**je**: None
+Arguments:
+
+| Command | Argument |
+| -- | -- |
+| **j** | _[--purge [NUM]]_ _[--edit [APP]] [QUERY ...]_ |
+| **jc** | _[QUERY ...]_ |
+| **jl** | _[QUERY ...]_ |
+| **jp** | _[QUERY ...]_ |
+| **jo** | _[NUM]_ |
+| **je** | None |
 
 `j` is the fastest way of using `Kangaroo`, a directory jumper function used to quickly navigate through the jump database (_i.e._ a database of visited directories).
 
