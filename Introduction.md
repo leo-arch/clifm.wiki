@@ -1208,10 +1208,10 @@ Arguments:
 
 | Command | Argument |
 | -- | -- |
-| **j** | `[--purge [NUM]] [--edit [APP]] [QUERY ...]` |
-| **jc** | `[QUERY ...]` |
-| **jl** | `[QUERY ...]` |
-| **jp** | `[QUERY ...]` |
+| **j** | `[--purge [NUM]] [--edit [APP]] [QUERY]...` |
+| **jc** | `[QUERY]...` |
+| **jl** | `[QUERY]...` |
+| **jp** | `[QUERY]...` |
 | **jo** | `[NUM]` |
 | **je** | `[APP]` (short for `j --edit`) |
 
