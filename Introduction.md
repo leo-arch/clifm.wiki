@@ -511,7 +511,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint | `mp` - <kbd>Alt-m</kbd> | [Here](#mp-mountpoints) |
 | `msg` | `messages` | _[clear]_ | List or clear program messages | `msg clear` - <kbd>Alt-t</kbd> | [Here](#msg-messages-clear) |
 | `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories | `n file` or `n dir/` - <kbd>Alt-n</kbd> | [Here](#n-new-file-dir) |
-| | `net` | _[NAME] [edit] [m, mount NAME] [u, unmount NAME]_ | Manage remote file systems | `net mount smb_work` | [Here](#net-name-edit-m-mount-name-u-unmount-name) |
+| | `net` | _[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]_ | Manage remote file systems | `net mount smb_work` | [Here](#net-name-list-edit-m-mount-name-u-unmount-name) |
 | `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ | `o5` | [Here](#o-open-elnfile-application) |
 | `oc` | | _FILE..._ | Interactively change files ownership | `oc file.txt` | [Here](#oc-elnfile-) |
 | | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) | `opener xdg-open` | [Here](#opener-default-application) |
@@ -617,7 +617,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [mp, mountpoints](#mp-mountpoints)
 * [msg, messages](#msg-messages-clear)
 * [n, new](#n-new-file-dir)
-* [net](#net-name-edit-m-mount-name-u-unmount-name)
+* [net](#net-name-list-edit-m-mount-name-u-unmount-name)
 * [o, open](#o-open-elnfile-application)
 * [oc](#oc-elnfile-)
 * [opener](#opener-default-application)
@@ -1311,7 +1311,7 @@ If no file name is specified (same a <kbd>Alt-n</kbd>), the user will be prompte
 
 ---
 
-#### **net** _[NAME] [edit] [m, mount NAME] [u, unmount NAME]_
+#### **net** _[NAME] [list] [edit] [m, mount NAME] [u, unmount NAME]_
 
 **1. The configuration file**
 
@@ -1396,9 +1396,9 @@ If the device data is unknown, as it often happens when it comes to removable de
 
 | Option | Example | Description |
 | --- | --- | --- |
-| | `net` | Without arguments, `net` lists the configuration for each remote available in the configuration file | 
+| | `net` (or `net list`) | List the configuration for each remote available in the configuration file | 
 | `edit` | `net edit` | Edit the remotes configuration file. If no further argument is specified, the file will be opened with the current resource opener. However, you can pass an application as second parameter to open the configuration file. Example `net edit nano` |
-| `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` using the mount command and the mounpoint specified in the confifuration file, and automatically cd into the corresponding mountpoint. `m, mount` could be omitted, so that `net smb_work` amounts to `net m smb_work`. TAB completion is available for this function |
+| `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` using the mount command and the mounpoint specified in the confifuration file, and automatically cd into the corresponding mountpoint. Since `mount` is the default action, it can be omitted: `net smb_work` |
 | `u, unmount NAME` | `net u smb_work` | Unmount the remote named `smb_work` using the unmount command specified in the configuration file. TAB completion is available for this function too |
 
 **NOTE**: If you only need to copy some files to a remote location (including mobile phones) without the need to mount the resource, you can make use of the [cprm.sh](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) plugin, bound by default to the `cr` action. Just set up your remotes (`cr edit`) and then simply send the file you want (`cr FILE`). That's all.
