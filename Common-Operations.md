@@ -169,7 +169,7 @@ The URI file scheme for local file systems is also supported. For example, `file
 ## Trashing files
 **Clifm** implements a built-in and [FreeDesktop compliant](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html) trash system.
 
-Only two commands are involved: [t (standing for `trash`)](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash) and [u (standing for `undelete` or `untrash`)](https://github.com/leo-arch/clifm/wiki/Introduction#u-undel-untrash).
+Only two commands are involved: [t (standing for `trash`)](https://github.com/leo-arch/clifm/wiki/Introduction#t-trash) and [u (standing for `undelete` or `untrash`)](https://github.com/leo-arch/clifm/wiki/Introduction#u-undel-untrash).
 
 | Action | Command |
 | --- | --- |
@@ -541,7 +541,7 @@ The default value is `"fpims"`.
 
 <sup>1</sup> The file's size is affected by the `--si`, `--no-apparent-size` (used blocks instead of used bytes), and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz) can also be used to toggle full-dir-size on/off on the fly.
 
-<sup>2</sup> To list extended attributes and their values use the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-pr-prop): `p FILE`. This feature is available on Linux only.
+<sup>2</sup> To list extended attributes and their values use the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop): `p FILE`. This feature is available on Linux only.
 
 ### Time styles
 
@@ -772,7 +772,7 @@ A few important tips before starting:
 | `t del` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Select trashed files and remove them permanently. You can also use <kbd>TAB</kbd> (`t del <TAB>`) to get the complete list of trashed files, select a few, and then remove all of them from the trash can |
 | `t empty` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Empty the trash can |
 | `u` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Undelete trashed files (restore them to their original location). Hit <kbd>TAB</kbd> to get the list of trashed files: `u <TAB>` |
-| `p4` | [File properties](https://github.com/leo-arch/clifm/wiki/Introduction#p-pr-prop) | Print the properties of the file whose ELN is `4`. To include directories full size as well, use the `pp` command: `pp4` |
+| `p4` | [File properties](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) | Print the properties of the file whose ELN is `4`. To include directories full size as well, use the `pp` command: `pp4` |
 | `oc file.txt` | [File ownership](https://github.com/leo-arch/clifm/wiki/Introduction#oc) | Interactively change ownership of `file.txt` |
 | `pc file.txt` | [File permissions](https://github.com/leo-arch/clifm/wiki/Introduction#pc) | Interactively change permissions of `file.txt`. To just change the executable bit of a file, you can use the [`te` command](https://github.com/leo-arch/clifm/wiki/Introduction#te): `te4`. |
 

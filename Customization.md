@@ -211,7 +211,7 @@ Color codes can be used for file extensions as well (regular files only) using t
 
 ### Shades
 
-By default, color shades are used to print both timestamps and file sizes (in [long view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) and via the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-pr-prop)).
+By default, color shades are used to print both timestamps and file sizes (in [long view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) and via the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop)).
 
 Shades can be customized via the `DateShades` and `SizeShades` fields in the color scheme file.
 

@@ -471,7 +471,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `ac`, `ad` | | _ELN/FILE..._ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl-Alt-a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad) |
 | `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | `acd off` | [Here](#acd-autocd) |
 | | `actions` | _[edit [APP]]_ | List actions or edit the actions file | `actions edit` | [Here](#actions) |
-| | `alias` | _[import FILE] [ls,list] [NAME]_ | Print, list, or import aliases from FILE | `alias import ~/.bashrc` | [Here](#alias) |
+| | `alias` | _[import FILE] [list] [NAME]_ | Print, list, or import aliases from FILE | `alias import ~/.bashrc` | [Here](#alias) |
 | `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open) |
 | `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back) |
 | `bb` | `bleach` | _ELN/FILE..._ | Rename file names using only safe characters | `bb Downloads/*` | [Here](#bb-bleach) |
@@ -516,10 +516,10 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `oc` | | _FILE..._ | Interactively change files ownership | `oc file.txt` | [Here](#oc) |
 | | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) | `opener xdg-open` | [Here](#opener) |
 | `ow` | | _ELN/FILE [APPLICATION]_ | Open _FILE_ with selected application | `ow 5` | [Here](#ow)
-| `p`, `pr` | `prop` | _FILE..._ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-pr-prop) |
+| `p` | `prop` | _FILE..._ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-prop) |
 | | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
 | `pc` | | _FILE..._ | Interactively change files permissions | `pc file.txt` | [Here](#pc) |
-| `pf` | `profile` | _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-profile) |
+| `pf` | `profile` | _[list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-profile) |
 | `pg` | `pager` | _[on, off, status, NUM]_ | Handle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager)_, the built-in pager | `pg on` | [Here](#pg-pager) |
 | | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin) |
 | | `prompt` | _[set NAME, list, edit, reload, unset]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt) |
@@ -532,7 +532,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `splash` | | Show the splash screen | `splash` | [Here](#splash) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
-| `t`, `tr` | `trash` | _[ELN/FILE ... n] [ls, list] [clear, empty] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-tr-trash) |
+| `t` | `trash` | _[ELN/FILE ... n] [list] [clear, empty] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-trash) |
 | | `tag` | _[add, del, list, list-full, merge, new, rename, untag] [FILE]... [[:]TAG]_ | Main command of the files tagging system | `tag add file1 file2 :images` | [Here](#tag) |
 | `te` | | _FILE..._ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te) |
 | | `tips` | |  Print the list of **clifm** tips | `tips` | [Here](#tips) |
@@ -622,7 +622,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [oc](#oc)
 * [opener](#opener)
 * [ow](#ow)
-* [p, pr, prop](#p-pr-prop)
+* [p, prop](#p-prop)
 * [path, cwd](#path-cwd)
 * [pc](#pc)
 * [pf, profile](#pf-profile) 
@@ -638,7 +638,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [splash](#splash)
 * [st, sort](#st)
 * [stats](#stats)
-* [t, tr, trash](#t-tr-trash)
+* [t, trash](#t-trash)
 * [tag](#tag)
 * [te](#te)
 * [tips](#tips)
@@ -777,12 +777,12 @@ The [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) provided 
 
 #### **alias**
 
-Arguments: **[import FILE] [ls,list] [NAME]**
+Arguments: **[import FILE] [list] [NAME]**
 
 Consult the [aliases section](https://github.com/leo-arch/clifm/wiki/Customization#aliases).
 
 <!---
-With no argument (or with `ls,list`), it prints the list of available aliases, if any. To get information about a specific alias, just type `alias` followed by the corresponding alias name. To write a new alias simply enter `edit` (or press <kbd>F10</kbd>) to open the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
+With no argument (or with `list`), it prints the list of available aliases, if any. To get information about a specific alias, just type `alias` followed by the corresponding alias name. To write a new alias simply enter `edit` (or press <kbd>F10</kbd>) to open the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
 
 To import aliases from a file, provided it contains aliases in the specified form, use the `import` option. Aliases conflicting with some of the internal commands won't be imported.
 
@@ -968,7 +968,7 @@ To use these commands without any of these arguments, or with any other argument
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi` (`advmv -g` for non-interactive mode).
 
 <sup>1</sup> See also the [paste command](https://github.com/leo-arch/clifm/wiki/Introduction#v-paste). \
-<sup>2</sup> If the `TrashAsRm` option is set to `true` in the configuration file (or the `--trash-as-rm` option was specified in the command line), `r` amounts to `t` to prevent accidental deletions. See the [trash command](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash).
+<sup>2</sup> If the `TrashAsRm` option is set to `true` in the configuration file (or the `--trash-as-rm` option was specified in the command line), `r` amounts to `t` to prevent accidental deletions. See the [trash command](https://github.com/leo-arch/clifm/wiki/Introduction#t-trash).
 
 ---
 
@@ -1550,7 +1550,7 @@ This command supports TAB completion: just type `"ow filename "`, then press TAB
 
 ---
 
-#### **p, pr, prop**
+#### **p, prop**
 
 Arguments: **ELN/FILE ...**
 
@@ -1604,9 +1604,9 @@ Use the [`oc` command](#oc-elnfile-) to edit files ownership.
 
 #### **pf, profile**
 
-Arguments: **[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]**
+Arguments: **[list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]**
 
-With no arguments, prints the name of the currently used profile. Use the `ls` or `list` option to list available profiles. To switch, add, delete or rename a profile, use the `set`, `add`, `del`, and `rename` options respectively.
+With no arguments, prints the name of the currently used profile. Use the `list` option to list available profiles. To switch, add, delete or rename a profile, use the `set`, `add`, `del`, and `rename` options respectively.
 
 Bear in mind that, when switching profiles, command line arguments will be ignored.
 
@@ -1743,11 +1743,11 @@ Print statistics (such as amount of directories, executable files, SUID, SGID, o
 
 ---
 
-#### **t, tr, trash**
+#### **t, trash**
 
-Arguments: **[ELN/FILE ... n] [ls, list] [clear, empty] [del [FILE ...]]**
+Arguments: **[ELN/FILE ... n] [list] [clear, empty] [del [FILE ...]]**
 
-With no argument (or by passing the `ls` option), it prints a list of currently trashed files. The `clear` or `empty` option removes all files from the trash can, while the `del` option lists trashed files allowing you to remove one or more of them (TAB completion is avaiable for the `del` parameters to list currently trashed files). To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/#u-undel-untrash--a-all-files).
+With no argument (or by passing the `list` option), it prints a list of currently trashed files. The `clear` or `empty` option removes all files from the trash can, while the `del` option lists trashed files allowing you to remove one or more of them (TAB completion is avaiable for the `del` parameters to list currently trashed files). To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/#u-undel-untrash--a-all-files).
 
 The trash directory is `$XDG_DATA_HOME/Trash`, usually `~/.local/share/Trash`. Since this trash system follows the Freedesktop specification, it is able to handle files trashed by different Trash implementations.
 
