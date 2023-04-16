@@ -1041,7 +1041,7 @@ If `NAME` is specified (`cs NAME`), just switch to the color scheme named _NAME_
 
 ---
 
-#### d, dup
+#### **d, dup**
 
 Parameters: _FILE(s)_
 
@@ -1202,14 +1202,14 @@ Toggle icons on/off
 
 ---
 
-#### **j, jc, jl, jp, jo, je
+#### **j, jc, jl, jp, jo, je**
 
 Parameters:
-**j**: _[--purge [NUM]]_ _[--edit [APP]] [QUERY ...]_,
-**jc**: _[QUERY ...]_
-**jl: _[QUERY ...]_
-**jp**: _[QUERY ...]_
-**jo**: _[NUM]_
+**j**: _[--purge [NUM]]_ _[--edit [APP]] [QUERY ...]_ \
+**jc**: _[QUERY ...]_ \
+**jl: _[QUERY ...]_ \
+**jp**: _[QUERY ...]_ \
+**jo**: _[NUM]_ \
 **je**: None
 
 `j` is the fastest way of using `Kangaroo`, a directory jumper function used to quickly navigate through the jump database (_i.e._ a database of visited directories).
