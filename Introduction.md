@@ -473,7 +473,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `actions` | _[edit [APP]]_ | List actions or edit the actions file | `actions edit` | [Here](#actions) |
 | | `alias` | _[import FILE] [ls,list] [NAME]_ | Print, list, or import aliases from FILE | `alias import ~/.bashrc` | [Here](#alias) |
 | `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open) |
-| `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back-h-hist-clear-eln) |
+| `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back) |
 | `bb` | `bleach` | _ELN/FILE..._ | Rename file names using only safe characters | `bb Downloads/*` | [Here](#bb-bleach) |
 | `bd` | | _NAME_ | Change to parent directory matching _NAME_ | `bd git` | [Here](#bd) |
 | `bl` | | _ELN/FILE..._ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl) |
