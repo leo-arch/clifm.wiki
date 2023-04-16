@@ -71,7 +71,7 @@ Plugins are linked to action names via a simple [configuration file](https://git
 | [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | Set image as wallpaper | feh, xloadimage, hsetroot, or nitrogen (for X), [swww](https://github.com/Horus645/swww) or swaybg (Wayland) |
 | [xclip.sh](https://github.com/leo-arch/clifm/blob/master/plugins/xclip.sh) | | Copy the current line buffer to the clipboard via custom keybinding. See the plugin file itself for usage instructions. | [clipboard](https://github.com/Slackadays/Clipboard), wl-copy, xclip, xsel, pbcopy, termux-clipboard-set, clipboard, or clip |
 
-To run a plugin, say `pager.sh`, you only need to enter its corresponding action name, in this case, `gg`. To list available plugins and associated action names just run the [`actions` command](https://github.com/leo-arch/clifm/wiki/Introduction#actions-edit-app).
+To run a plugin, say `pager.sh`, you only need to enter its corresponding action name, in this case, `gg`. To list available plugins and associated action names just run the [`actions` command](https://github.com/leo-arch/clifm/wiki/Introduction#actions).
 
 **NOTE**: All plugins provide a `-h,--help` parameter for a brief usage description.
 
@@ -198,7 +198,7 @@ clifm --preview myfile.txt
 
 Though it may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by **clifm**'s TAB completion running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions): every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as described above), generating a preview of the corresponding file using the application defined in the configuration file (see below). Set the `FzfPreview` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `false` (or run with `--no-fzfpreview`) to disable this feature.
 
-`Shotgun` is also used by the [`view` command](https://github.com/leo-arch/clifm/wiki/Introduction#view-edit-app) to preview files in the current directory in full screen.
+`Shotgun` is also used by the [`view` command](https://github.com/leo-arch/clifm/wiki/Introduction#view) to preview files in the current directory in full screen.
 
 #### b. Configuration file
 
@@ -437,7 +437,7 @@ b. Via the **Filter** option in the configuration file:
 Filter=!.*\.ext$
 ```
 
-c. Via the [`ft` command](https://github.com/leo-arch/clifm/wiki/Introduction#ft-filter-unset-regexfile-type-char) (do not quote the expression):
+c. Via the [`ft` command](https://github.com/leo-arch/clifm/wiki/Introduction#ft-filter) (do not quote the expression):
 
 ```sh
 ft !.*\.ext$
@@ -905,7 +905,7 @@ abc3
 ...
 ```
 
-It is clear that renaming the files one by one with the shell `mv` command is not a great solution. This is where a bulk rename function comes in handy. To invoke this function in **clifm** use the [`br` command](https://github.com/leo-arch/clifm/wiki/Introduction#br-bulk-elnfile--n) followed by the names of those files to be renamed. Wildcards and regular expressions are allowed. For example:
+It is clear that renaming the files one by one with the shell `mv` command is not a great solution. This is where a bulk rename function comes in handy. To invoke this function in **clifm** use the [`br` command](https://github.com/leo-arch/clifm/wiki/Introduction#br-bulk) followed by the names of those files to be renamed. Wildcards and regular expressions are allowed. For example:
 
 ```
 br abc*
@@ -915,7 +915,7 @@ Each file name to be renamed will copied into a text file and opened via the def
 
 ### 2. Remove files in bulk
 
-See the [`rr` command](https://github.com/leo-arch/clifm/wiki/Introduction#rr-dir-editor)
+See the [`rr` command](https://github.com/leo-arch/clifm/wiki/Introduction#rr)
 
 **Note**: Note that both things, bulk remove/rename, can be achieved at once using the [**vidir**(1)](https://linux.die.net/man/1/vidir) shell command. If **vidir**(1) is preferred over `br` and `rr`, you can make use of an [alias](https://github.com/leo-arch/clifm/wiki/Customization#aliases):
 
@@ -929,7 +929,7 @@ See the [`bn` plugin](https://github.com/leo-arch/clifm/wiki/Advanced#plugins).
 
 ### 4. Create symbolic links in bulk
 
-See the [bl command](https://github.com/leo-arch/clifm/wiki/Introduction#bl-elnfile--n).
+See the [bl command](https://github.com/leo-arch/clifm/wiki/Introduction#bl).
 
 ---
 
@@ -1023,7 +1023,7 @@ Target="android@192.168.0.165:/storage/emulated/0/Download"
 
 Run `cr FILE/DIR`, where `FILE/DIR` is the regular file or directory you want to copy.<sup>1</sup> You'll be asked for the remote location by name (using FZF). Finally, you'll be asked for the SSH server password and the file will be copied into `Target` (as specified in step 2).
 
-<sup>1</sup> To copy multiple files at once you can either archive them (see the [ac command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad-elnfile--n)) and then use this archive as `FILE`, or copy them into an empty directory and then pass this directory as `DIR`.
+<sup>1</sup> To copy multiple files at once you can either archive them (see the [ac command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad)) and then use this archive as `FILE`, or copy them into an empty directory and then pass this directory as `DIR`.
 
 ---
 

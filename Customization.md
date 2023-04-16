@@ -34,7 +34,7 @@ Each color scheme file may include any (or all) of the following options:
 
 <sup>1</sup> More information on how to set up these fields in the default color scheme file. 
 
-The color scheme (or just theme) can be set either via the command line (`--color-scheme=NAME`), via the `ColorScheme` option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or using the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-app-n-name-name), for instance,
+The color scheme (or just theme) can be set either via the command line (`--color-scheme=NAME`), via the `ColorScheme` option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or using the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes), for instance,
 
 ```
 cs mytheme
@@ -78,7 +78,7 @@ The amount of supported colors is taken from **TERM** (via the terminfo database
 
 ### Setting colors
 
-Colors and interface elements are specified in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm) and can be modified as you wish using the below codes (see the [`colors` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name)).
+Colors and interface elements are specified in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm) and can be modified as you wish using the below codes (see the [`colors` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes)).
 
 Colors are defined using the same format used by [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `filetype=color`. This is the list of file type codes:
 
@@ -211,7 +211,7 @@ Color codes can be used for file extensions as well (regular files only) using t
 
 ### Shades
 
-By default, color shades are used to print both timestamps and file sizes (in [long view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) and via the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-pr-prop-elnfile--n)).
+By default, color shades are used to print both timestamps and file sizes (in [long view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) and via the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-pr-prop)).
 
 Shades can be customized via the `DateShades` and `SizeShades` fields in the color scheme file.
 
@@ -358,7 +358,7 @@ Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/local/share
 
 To run colorless use the `--no-color` command line option or set either `CLIFM_NO_COLOR` or `NO_COLOR` environment variables to any value. For more information about the no-color initiative see https://no-color.org/
 
-For a full no-color experience recall to edit your prompt removing all color codes. **Clifm** includes a colorless prompt in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm) (see the [`prompt` command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload)).
+For a full no-color experience recall to edit your prompt removing all color codes. **Clifm** includes a colorless prompt in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm) (see the [`prompt` command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt)).
 
 When running colorless this way, no ANSI escape code is used (exception made of suggestions, which are dimmed by default). For a customizable colorless theme, i.e., to use other non-color attributes like bold, italic, and so on, you can tinker with the [`nocolor` theme](https://github.com/leo-arch/clifm/blob/master/misc/colors/nocolor.clifm).
 
@@ -526,7 +526,7 @@ A few examples:
 | `Green beret` | ![green-beret](https://i.postimg.cc/MKf3hrTh/green-beret.png) |
 | `Cold winter` | ![cold-winter](https://i.postimg.cc/SRJ1QgGY/cold-winter.png) |
 
-The code for each of these prompts can be found in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm). To try them out you can use the [prompt command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-app-reload), for example, `prompt Stain`.
+The code for each of these prompts can be found in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm). To try them out you can use the [prompt command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt), for example, `prompt Stain`.
 
 **Note**: Some of these prompts require a patched [Nerdfont](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk).
 

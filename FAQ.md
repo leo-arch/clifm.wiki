@@ -41,13 +41,13 @@ For more information see the [introductory section](https://github.com/leo-arch/
 
 **Files counter**: The amount of files contained by a given directory
 
-**Workspace indicator**: **Clifm** provides up to 8 workspaces, each with its own independent path. To switch workspaces use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws-numname---). Example: `ws 2` (to switch to the second workspace). <kbd>Alt-[1-4]</kbd> is also available.
+**Workspace indicator**: **Clifm** provides up to 8 workspaces, each with its own independent path. To switch workspaces use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws). Example: `ws 2` (to switch to the second workspace). <kbd>Alt-[1-4]</kbd> is also available.
 
 ---
 
 ### :large_blue_diamond: How do I create files?
 
-Files creation, for both regular files and directories, is performed by the [`n` (or `new`) command](https://github.com/leo-arch/clifm/wiki/Introduction/#n-new-file-dir). A few examples:
+Files creation, for both regular files and directories, is performed by the [`n` (or `new`) command](https://github.com/leo-arch/clifm/wiki/Introduction/#n-new). A few examples:
 
 | Command | Description |
 | --- | --- |
@@ -83,7 +83,7 @@ bm dir
 b:dir
 ```
 
-Note that you can operate on your bookmarks as if there where any other file. For example, to select the bookmark named `dir` use the [`s` command](https://github.com/leo-arch/clifm/wiki/Introduction#s-sel-elnfile--n-pattern--filetype-path):
+Note that you can operate on your bookmarks as if there where any other file. For example, to select the bookmark named `dir` use the [`s` command](https://github.com/leo-arch/clifm/wiki/Introduction#s-sel):
 
 ```
 s b:dir
@@ -114,7 +114,7 @@ For more information consult the [file filters](https://github.com/leo-arch/clif
 
 ### :large_blue_diamond: How do I select files?
 
-Easy. Just use the [`s` command](https://github.com/leo-arch/clifm/wiki/Introduction#s-sel-elnfile--n-pattern--filetype-path). Examples:
+Easy. Just use the [`s` command](https://github.com/leo-arch/clifm/wiki/Introduction#s-sel). Examples:
 
 | Command | Description |
 | --- | --- |
@@ -125,7 +125,7 @@ Easy. Just use the [`s` command](https://github.com/leo-arch/clifm/wiki/Introduc
 
 List selected files as follows: enter `sb` or type `s:<TAB>`.
 
-To deselect files use the [`ds` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel--a-all-file-): `ds *` to deselect all files, or `ds <TAB>` to deselect selectively.
+To deselect files use the [`ds` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel): `ds *` to deselect all files, or `ds <TAB>` to deselect selectively.
 
 To operate on selected files use the `sel` or `s:` keywords. For example: `p s:` to print file properties of all selected files. Type `s:<TAB>` to operate on selected files selectively.
 
@@ -167,7 +167,7 @@ For more information see the [resource opener](https://github.com/leo-arch/clifm
 ### :large_blue_diamond: How do I change the color scheme?
 > Contributed by [theRoboxx](https://github.com/theRoboxx)
 
-Either via the command line (`--color-scheme=NAME`), permanent via the **`ColorScheme`** option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or temporary for preview purposes using the [cs command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-app-n-name-name), for instance,
+Either via the command line (`--color-scheme=NAME`), permanent via the **`ColorScheme`** option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), or temporary for preview purposes using the [cs command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes), for instance,
 ```
 cs mytheme
 ```
@@ -194,7 +194,7 @@ See the [aliases section](https://github.com/leo-arch/clifm/wiki/Customization#a
 
 Yes. If running in [fzf-mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) (default if `fzf` is installed):
 
-1. Use the [view command](https://github.com/leo-arch/clifm/wiki/Introduction#view-edit-app): enter `view` or press <kbd>Alt+-</kbd>.
+1. Use the [view command](https://github.com/leo-arch/clifm/wiki/Introduction#view): enter `view` or press <kbd>Alt+-</kbd>.
 2. You can also just press <kbd>TAB</kbd> to browse files in the current directory, including previews.
 
 For image previews consult the [image previews](https://github.com/leo-arch/clifm/wiki/Advanced#d-getting-image-previews-with-the-shotgun) section.

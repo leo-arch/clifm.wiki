@@ -116,19 +116,19 @@ m FILE.cfm FILE.clifm
 
 The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/local/share/clifm`), and if not found, it will be created anew with default values. In this file you can permanently set up **clifm** options, define [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases), [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands), and [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands).
 
-Access the configuration file via the [`config` command](https://github.com/leo-arch/clifm/wiki/Introduction#config-reset-dump-application) or just pressing <kbd>F10</kbd>.
+Access the configuration file via the [`config` command](https://github.com/leo-arch/clifm/wiki/Introduction#config) or just pressing <kbd>F10</kbd>.
 
 The following is the list of options provided by the configuration file:
 
 | Option | Default value | Description |
 | --- | --- | --- |
 | `ApparentSize` | _true_ | Print file sizes as used bytes (apparent size), instead of used blocks |
-| `Autocd` | _true_ | If set to _true_, a command name that is the name of a directory is executed as if it were the argument to the [`cd` command](https://github.com/leo-arch/clifm/wiki/Introduction#cd-elndir): `DIR` works just like `cd DIR` |
+| `Autocd` | _true_ | If set to _true_, a command name that is the name of a directory is executed as if it were the argument to the [`cd` command](https://github.com/leo-arch/clifm/wiki/Introduction#cd): `DIR` works just like `cd DIR` |
 | `AutoLs` | _true_ | Should files be listed automatically when changing the current directory? |
-| `AutoOpen` | _true_ | If set to _true_, a command name that is the name of a file is executed as if it were the argument to the [`open` command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application): `FILE` works just like `open FILE` |
+| `AutoOpen` | _true_ | If set to _true_, a command name that is the name of a file is executed as if it were the argument to the [`open` command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open): `FILE` works just like `open FILE` |
 | `AutoSuggestions` | _false_ | If set to _true_, enable the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions). See also the `SuggestFiletypeColor` and `SuggestionStrategy` options |
 | `CaseSensitiveList` | _false_ | Enable case sensitive listing for files in the current directory |
-| `CaseSensitiveDirJump` | _false_ | Enable case sensitive lookup for the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function (via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je)) |
+| `CaseSensitiveDirJump` | _false_ | Enable case sensitive lookup for the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function (via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je)) |
 | `CaseSensitivePathComp` | _false_ | Enable case sensitive completion for file names |
 | `CaseSensitiveSearch` | _false_ | Enable case sensitive searching (via the [quick search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) function) |
 | `CdOnQuit` | _false_ | Write the last visited directory to `$XDG_CONFIG_HOME/clifm/.last` to be later accessed by the corresponding [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) at program exit |
@@ -140,7 +140,7 @@ The following is the list of options provided by the configuration file:
 | `DirhistMap` | _false_ | If set to _true_, print a map of the current position in the directory history list, showing previous, current, and next entries |
 | `DiskUsage` | _false_ | Print the disk usage of the file system the current directory belongs to |
 | `ExternalCommands` | _true_ | Should **clifm** be allowed to run external, shell commands? |
-| `FilesCounter` | _true_ | The amount of files contained by a directory is informed next to the directory name (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). However, this feature might slow things down when, for example, listing files on a remote server. The files counter can be disabled here, via the `--no-files-counter` option, or using the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status) while in the program itself. The `Classify` option must be set to `true`. |
+| `FilesCounter` | _true_ | The amount of files contained by a directory is informed next to the directory name (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). However, this feature might slow things down when, for example, listing files on a remote server. The files counter can be disabled here, via the `--no-files-counter` option, or using the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc) while in the program itself. The `Classify` option must be set to `true`. |
 | `Filter` | _unset_ | Use a regular expression to [filter file names](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files |
 | `FullDirSize` | _false_ | When running in long view mode, print the size of directories and their contents |
 | `FuzzyMatching` | _true_ | Enable fuzzy matching for filename/path completions and suggestions |
@@ -151,8 +151,8 @@ The following is the list of options provided by the configuration file:
 | `ListDirsFirst` | _true_ | Whether to list directories first or not |
 | `ListingMode` | _0_ | How should files be listed. This option accepts two values: `0` (vertically - `ls(1)`-like), and `1` (horizontally) |
 | `LongViewMode` | _false_ | List files properties next to file names instead of just file names |
-| `Logs` | _false_ | Record errors and warnings generated by **clifm**. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log-clear-on-off-status) for more information |
-| `LogCmds` | _false_ | Keep a record of both external commands and internal commands able to modify the files system (e.g. `r`, `c`, `m`, and so on). The `Logs` option must be set to _true_. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log-clear-on-off-status) for more information |
+| `Logs` | _false_ | Record errors and warnings generated by **clifm**. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log) for more information |
+| `LogCmds` | _false_ | Keep a record of both external commands and internal commands able to modify the files system (e.g. `r`, `c`, `m`, and so on). The `Logs` option must be set to _true_. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log) for more information |
 | `MaxFilenameLen` | _unset_ | Maximum file name length for listed files. File names larger than `MaxFilenameLen` will be trimmed at `MaxFilenameLen` using a tilde. If unset, no file name is trimmed |
 | `MaxDirhist` | _100_ | Maximum amount of visited directories to remember |
 | `MaxHistory` | _1000_ | Maximum amount of commands to remember |
@@ -171,11 +171,11 @@ The following is the list of options provided by the configuration file:
 | `RestoreLastPath` | _false_ | If set to _true_, start **clifm** in the last visited directory (and in the last used workspace). This option is overriden by `StartingPath` |
 | `RlEditMode` | _1_ | Set readline editing mode: `0` for `vi` and `1` for `emacs` |
 | `rmForce` | _false_ | If set to _true_, the `r` command will never prompt before removals: **rm**(1) is invoked with the `-f` flag. |
-| `SearchStrategy` | _2_ | **Clifm** provides three search strategies: `0` = glob-only, `1` = regex-only, and `2` = glob-regex. This applies to the [quick search function](https://github.com/leo-arch/clifm/wiki/Introduction#pattern--filetype--x-dir). |
+| `SearchStrategy` | _2_ | **Clifm** provides three search strategies: `0` = glob-only, `1` = regex-only, and `2` = glob-regex. This applies to the [quick search function](https://github.com/leo-arch/clifm/wiki/Introduction#pattern). |
 | `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
 | `ShowHiddenFiles` | _false_ | Whether to show or not dot-files (file names starting with a dot) |
-| `Sort` | _1_ | Choose [sorting method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev). Only numbers are allowed |
-| `SortReverse` | _false_ | By default, **clifm** sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)) | 
+| `Sort` | _1_ | Choose [sorting method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort). Only numbers are allowed |
+| `SortReverse` | _false_ | By default, **clifm** sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort)) | 
 | `SplashScreen` | _false_ | Print **clifm**'s logo screen at startup |
 | `StartingPath` | Current working directory | Specify **clifm**'s starting path. This option overrides `RestoreLastPath` |
 | `Suggestions` | _true_ | Enable [auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
@@ -184,7 +184,7 @@ The following is the list of options provided by the configuration file:
 | `SuggestionStrategy` | _ehfj-ac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page |
 | `SyntaxHighlighting` | _true_ | Enable/disable [syntax highlighting](#syntax-highlighting) | 
 | `TabCompletionMode` | _unset_ | The method used to display possible completions. Available options: `standard` and `fzf`. If unset, defaults to `fzf`, and, if the `fzf` binary is not found in **PATH**, it falls back to `standard`. Consult the [TAB completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
-| `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new **clifm** instance (with the [`x` command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x-dir)), this option specifies the command to be used to launch a terminal emulator to run **clifm** on it |
+| `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new **clifm** instance (with the [`x` command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x)), this option specifies the command to be used to launch a terminal emulator to run **clifm** on it |
 | `Tips` | _true_ | Print a usage tip at startup |
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions |
 | `TrimNames` | _true_ | Trim file names longer than `MaxFilenameLen` |
@@ -283,7 +283,7 @@ The bookmarks file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/bookmarks.clifm`.
 
 #### HISTORY FILE
 
-The history file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/history.clifm`.  A list of commands entered by the user and used by the [history](https://github.com/leo-arch/clifm/wiki/Introduction#history-clear--n) function.
+The history file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/history.clifm`.  A list of commands entered by the user and used by the [history](https://github.com/leo-arch/clifm/wiki/Introduction#history) function.
 
 #### LOGS FILE
 
@@ -369,7 +369,7 @@ Bear in mind that these commands will be executed directly without shell interve
 X:^text/.*:~/scripts/my_cool_script.sh
 ```
 
-**NOTE**: In case of directories (whose MIME type is `inode/directory`), the entry will be used _only_ for the [open-with command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application).
+**NOTE**: In case of directories (whose MIME type is `inode/directory`), the entry will be used _only_ for the [open-with command](https://github.com/leo-arch/clifm/wiki/Introduction#ow).
 
 This file follows a few simple syntax rules:
 
@@ -417,7 +417,7 @@ TERM -e APP %f &
 
 Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respectively). The `-e` option might vary depending on the terminal emulator used.
 
-**NOTE**: In case of archives, the built-in [`ad` command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad-elnfile--n) could be used as opening application.
+**NOTE**: In case of archives, the built-in [`ad` command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad) could be used as opening application.
 
 #### STDERR and STDOUT
 
@@ -532,20 +532,20 @@ TAB completion is available for the following commands/cases:
 | ELN's | Example: `s 12` ➔ <kbd>TAB</kbd> ➔ `s filename` (or, if 12 refers to a directory, `s dir/`). See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | :x: | :x: |
 | ELN ranges | See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | :heavy_check_mark: <sup>1</sup> | :heavy_check_mark: |
 | `sel` keyword | See [the sel keyword](#the-sel-keyword) | :heavy_check_mark: <sup>1</sup> | :heavy_check_mark: |
-| Deselection | Via the [`ds, desel` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel--a-all-file-) (only for second word or more) | :heavy_check_mark: <sup>1</sup> | :heavy_check_mark: |
+| Deselection | Via the [`ds, desel` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel) (only for second word or more) | :heavy_check_mark: <sup>1</sup> | :heavy_check_mark: |
 | Bookmark paths | Via the [`b:NAME` construct](https://github.com/leo-arch/clifm/wiki/Common-Operations#operating-on-specific-bookmarks) | :heavy_check_mark: | :heavy_check_mark: |
-| Bookmark names | Via the [`bm` command and the `b:` construct](https://github.com/leo-arch/clifm/wiki/Introduction#bm-bookmarks-a-add-path-d-del-edit-shortcut-name). To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function | :x: | :x: |
-| Workspaces | Via the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws-numname---) | :x: | :x: |
+| Bookmark names | Via the [`bm` command and the `b:` construct](https://github.com/leo-arch/clifm/wiki/Introduction#bm-bookmarks). To make use of the bookmarks completion, make sure to specify some name for your bookmarks, since these names are used by the completion function | :x: | :x: |
+| Workspaces | Via the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws) | :x: | :x: |
 | File tags | Via the [`tag` command and the `t:` construct](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) | :heavy_check_mark: <sup>1</sup> (only for the `t:TAG` construct and for tagged files when using the untag `tu` command) | :heavy_check_mark: (only for `t:TAG`) |
-| Color schemes | Via the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes-edit-name) | :x: | :x: |
-| Profiles | Via the [`pf` command](https://github.com/leo-arch/clifm/wiki/Introduction#pf-prof-profile-ls-list-set-add-del-profile) | :x: | :x: |
-| Prompts | Via the [`prompt` command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt-name-list-edit-reload) | :x: | :x: |
-| Sort method | Via the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev) | :x: | :x: |
-| Open-with | Via the [`ow` command](https://github.com/leo-arch/clifm/wiki/Introduction#ow-elnfilename-application) | :x: | :x: |
-| Directory history | Via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je) | :x: | :x: |
-| Commands history | Via the [`!` command](https://github.com/leo-arch/clifm/wiki/Introduction#history-edit-clear--n) | :x: | :x: |
-| Aliases | Via the [`alias` command](https://github.com/leo-arch/clifm/wiki/Introduction#alias-import-file-lslist-name) | :x: | :x: | 
-| Network resources | Via the [`net` command](https://github.com/leo-arch/clifm/wiki/Introduction#net-name-edit-m-mount-name-u-unmount-name) | :x: | :x: |
+| Color schemes | Via the [`cs` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes) | :x: | :x: |
+| Profiles | Via the [`pf` command](https://github.com/leo-arch/clifm/wiki/Introduction#pf-profile) | :x: | :x: |
+| Prompts | Via the [`prompt` command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt) | :x: | :x: |
+| Sort method | Via the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort) | :x: | :x: |
+| Open-with | Via the [`ow` command](https://github.com/leo-arch/clifm/wiki/Introduction#ow) | :x: | :x: |
+| Directory history | Via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je) | :x: | :x: |
+| Commands history | Via the [`!` command](https://github.com/leo-arch/clifm/wiki/Introduction#history) | :x: | :x: |
+| Aliases | Via the [`alias` command](https://github.com/leo-arch/clifm/wiki/Introduction#alias) | :x: | :x: | 
+| Network resources | Via the [`net` command](https://github.com/leo-arch/clifm/wiki/Introduction#net) | :x: | :x: |
 | Remove from trash | Via the [`trash del` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | :heavy_check_mark: <sup>1</sup> | :x: |
 | Undelete trashed file | Via the [`undel` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | :heavy_check_mark: <sup>1</sup> | :x: |
 
@@ -727,7 +727,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 
 <sup>5</sup> You can disable this feature via the `SuggestCmdDesc` option in the configuration file (since version 1.9.2).
 
-Bear in mind that suggestions for ELN's, aliases, bookmark names, the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je), just as file names and paths (if fuzzy-suggestions are enabled) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
+Bear in mind that suggestions for ELN's, aliases, bookmark names, the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je), just as file names and paths (if fuzzy-suggestions are enabled) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
 
 <p align="center"><img src="https://i.postimg.cc/nVYG7YNy/suggestion-bm3.png"></p>
 
@@ -962,7 +962,7 @@ Note: The above image shows **clifm** running in the first workspace (`[1]`)
 
 **Clifm** supports up to eight workspaces (also known as `tabs`). Each workspace has its own persistent path (or current directory), though everything else, like profile, settings, and selected files, is shared among workspaces. Workspaces allows the user to easily switch between the most used directories: do one thing in a workspace and then switch to a second or third one to continue working.
 
-To switch between workspaces you can use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws-numname---) or press <kbd>Alt-[1-4]</kbd>. For example, to switch to workspace 3:
+To switch between workspaces you can use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws) or press <kbd>Alt-[1-4]</kbd>. For example, to switch to workspace 3:
 
 ```sh
 ws3
@@ -1073,7 +1073,7 @@ pf del my_profile
 
 In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**<sup>1</sup> was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, **clifm** in light mode list files **40% faster**.<sup>2</sup>
 
-<sup>1</sup> Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file, the [`lm` command](https://github.com/leo-arch/clifm/wiki/Introduction#lm-on-off) or pressing <kbd>Alt-y</kbd>.
+<sup>1</sup> Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file, the [`lm` command](https://github.com/leo-arch/clifm/wiki/Introduction#lm) or pressing <kbd>Alt-y</kbd>.
 
 <sup>2</sup> For more performance information consult the [statistics section](https://github.com/leo-arch/clifm/wiki/Performance).
 
@@ -1155,7 +1155,7 @@ Notifications are sent using the following command:
 
 **Disclaimer**: A working notification system is required for this feature to work. See https://wiki.archlinux.org/title/Desktop_notifications
 
-**Tip**: You can always check notifications using the [`msg` command](https://github.com/leo-arch/clifm/wiki/Introduction#msg-messages-clear).
+**Tip**: You can always check notifications using the [`msg` command](https://github.com/leo-arch/clifm/wiki/Introduction#msg-messages).
 
 ---
 

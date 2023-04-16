@@ -345,8 +345,8 @@ If not specified, the first workspace will be used. To start in a different work
 | `-E` | `--eln-use-workspace-color` | ELN's use the current workspace color |
 | `-f` | `--no-dirs-first` | Do not list directories first |
 | `-F` | `--dirs-first` | List directories first (default) |
-| `-g` | `--pager` | Enable [Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status-num), the files list pager |
-| `-G` | `--no-pager` | Disable the [pager](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status-num) (default) |
+| `-g` | `--pager` | Enable [Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager), the files list pager |
+| `-G` | `--no-pager` | Disable the [pager](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager) (default) |
 | `-h` | `--help` | Print a help summary and exit. For the complete help consult the manpage |
 | `-i` | `--no-case-sensitive` | No case-sensitive files listing (default) |
 | `-I` | `--case-sensitive` | Case-sensitive files listing |
@@ -366,7 +366,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-w` | `--workspace=NUM` | Start in [workspace](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) _NUM_ |
 | `-x` | `--no-ext-cmds` | Disallow the use of external, shell commands |
 | `-y` | `--light-mode` | Run in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) to get some extra speed |
-| `-z` | `--sort=METHOD` | Sort files by _[METHOD](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort-method-rev)_. Example: `--sort=inode` |
+| `-z` | `--sort=METHOD` | Sort files by _[METHOD](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort)_. Example: `--sort=inode` |
 | | `--bell=STYLE` | Set the terminal bell style, where STYLE is one of: `0` = none, `1` = audible, `2` = visual (requires readline >= 8.1), `3` = flash. Defaults to `2`, and, if not possible, `0` |
 | | `--case-sens-dirjump` | Do not ignore case when consulting the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) |
 | | `--case-sens-path-comp` | Do not ignore case when [completing file names](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) |
@@ -375,7 +375,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--cwd-in-title` | Print the current directory in the terminal window title |
 | | `--data-dir=DIR` | Load data files, such as plugins, color schemes, and default configuration files, from `DIR`. Usually, this directory is `/usr/local/share` or `/usr/share` |
 | | `--disk-usage` | Show disk usage (free/total) for the filesystem the current directory belongs to |
-| | `--enable-logs` | Enable program logs. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log-clear-on-off-status) for more information |
+| | `--enable-logs` | Enable program logs. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log) for more information |
 | | `--fzfpreview-hidden` | Enable [file previews for TAB completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) with the preview window hidden (toggle it via <kbd>Alt-p</kbd>) |
 | | `--fzftab` | Use fzf for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) (default if `fzf` binary is found). | |
 | | `--fzytab` | Use fzy for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | |
@@ -520,7 +520,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
 | `pc` | | _FILE..._ | Interactively change files permissions | `pc file.txt` | [Here](#pc) |
 | `pf` | `profile` | _[ls, list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-profile) |
-| `pg` | `pager` | _[on, off, status, NUM]_ | Handle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager-on-off-status)_, the built-in pager | `pg on` | [Here](#pg-pager) |
+| `pg` | `pager` | _[on, off, status, NUM]_ | Handle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager)_, the built-in pager | `pg on` | [Here](#pg-pager) |
 | | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin) |
 | | `prompt` | _[set NAME, list, edit, reload, unset]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt) |
 | `q`, `Q`, | `quit`, `exit` | | Gracefully quit **clifm**. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
@@ -560,7 +560,7 @@ In case of ELN-filename conflict the backslash can be used to prevent ELN expans
 
 #### Commands history
 
-Just like most shells out there, **clifm** keeps a record, not only of [visited directories](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln), but also of entered commands. Use the <kbd>Up</kbd> and <kbd>Down</kbd> keys to move backwards and forwards through this list. However, not everything is recorded: there is no need to fullfil this list with useless commands. This is the list of excluded entries:
+Just like most shells out there, **clifm** keeps a record, not only of [visited directories](https://github.com/leo-arch/clifm/wiki/Introduction#b-back), but also of entered commands. Use the <kbd>Up</kbd> and <kbd>Down</kbd> keys to move backwards and forwards through this list. However, not everything is recorded: there is no need to fullfil this list with useless commands. This is the list of excluded entries:
 
 1) Commands starting with space: usefull when you want to explictly avoid recording your command
 2) A few fixed commands: `rf`, `history`, and `.`
@@ -663,7 +663,7 @@ A similar function is provided by the [backdir function](#bd-name).
 
 #### _FILE/DIR_
 
-If the **autocd** and **auto-open** functions are enabled, which is the default, open _FILE_ or change directory to _DIR_. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. See the [open](https://github.com/leo-arch/clifm/wiki/Introduction#o-open-elnfile-application) and [cd](https://github.com/leo-arch/clifm/wiki/Introduction#cd-elndir) commands respectively. If the file is not a directory, it will be opened with the default associated application (see the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import)). To open the file with a different application, use the [`ow` command](#ow-elnfilename-application) or append the desired application to the end of the input string. Ex: `file app`. Of course, `app file` also works.
+If the **autocd** and **auto-open** functions are enabled, which is the default, open _FILE_ or change directory to _DIR_. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. See the [open](https://github.com/leo-arch/clifm/wiki/Introduction#o-open) and [cd](https://github.com/leo-arch/clifm/wiki/Introduction#cd) commands respectively. If the file is not a directory, it will be opened with the default associated application (see the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime)). To open the file with a different application, use the [`ow` command](#ow-elnfilename-application) or append the desired application to the end of the input string. Ex: `file app`. Of course, `app file` also works.
 
 ---
 
@@ -838,9 +838,9 @@ Finally, you can also clear this history list by typing `b clear`.
 
 Automatic maintainance is performed on this list: invalid directories are skipped and removed.
 
-If you want to go forth, instead of backwards, in the directory history list, just use the [forth command](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth-h-hist-clear-eln).
+If you want to go forth, instead of backwards, in the directory history list, just use the [forth command](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth).
 
-The best way of navigating the directory history list, however, is via the [directory jumper function](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) using the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-str--jo-num-je). Take a look at the [`dh` command](#dh-path-eln) as well.
+The best way of navigating the directory history list, however, is via the [directory jumper function](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) using the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je). Take a look at the [`dh` command](#dh-path-eln) as well.
 
 ---
 
@@ -938,7 +938,7 @@ Rename at once all files passed as arguments to the function. It accepts single 
 br myfile 4-10 sel
 ```
 
-Each file name will be copied into a temporary file, which will be opened with the default text editor (via the [mime function](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import)), letting the user modify it. Once the file has been modified and saved, the modifications are printed on the screen and the user is asked whether to proceed with the actual bulk renaming or not.
+Each file name will be copied into a temporary file, which will be opened with the default text editor (via the [mime function](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime)), letting the user modify it. Once the file has been modified and saved, the modifications are printed on the screen and the user is asked whether to proceed with the actual bulk renaming or not.
 
 This built-in bulk rename function won't deal with deletions, replacements, file name conflicts and the like. For a smarter alternative use **qmv**(1).
 
@@ -967,8 +967,8 @@ To use these commands without any of these arguments, or with any other argument
 **Clifm** supports `advcp`, `wcp`, and `rsync` to copy files (they include a progress bar). To use them instead of `cp` set the corresponding option (`cpCmd`) in the configuration file. If `advcp` is selected, the command used is `advcp -giRp` (or `advcp -gRp` for non-interactive mode). If `rsync` is selected instead, the command used is `rsync -avP`. `wcp` takes no argument.\
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi` (`advmv -g` for non-interactive mode).
 
-<sup>1</sup> See also the [paste command](https://github.com/leo-arch/clifm/wiki/Introduction#v-paste-sel-destiny). \
-<sup>2</sup> If the `TrashAsRm` option is set to `true` in the configuration file (or the `--trash-as-rm` option was specified in the command line), `r` amounts to `t` to prevent accidental deletions. See the [trash command](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash-elnfile--n-ls-list-clear-del-rm).
+<sup>1</sup> See also the [paste command](https://github.com/leo-arch/clifm/wiki/Introduction#v-paste). \
+<sup>2</sup> If the `TrashAsRm` option is set to `true` in the configuration file (or the `--trash-as-rm` option was specified in the command line), `r` amounts to `t` to prevent accidental deletions. See the [trash command](https://github.com/leo-arch/clifm/wiki/Introduction#t-tr-trash).
 
 ---
 
@@ -1101,7 +1101,7 @@ Toggle external commands on/off.
 
 Arguments: **[h, hist] [clear] [!ELN]**
 
-The `forth` command works just like the [back function](https://github.com/leo-arch/clifm/wiki/Introduction#b-back-h-hist-clear-eln), but it goes forward in the history record. Of course, you can use `f hist`, `f h`, `fh`, and `f !ELN`.
+The `forth` command works just like the [back function](https://github.com/leo-arch/clifm/wiki/Introduction#b-back), but it goes forward in the history record. Of course, you can use `f hist`, `f h`, `fh`, and `f !ELN`.
 
 ---
 
@@ -1494,11 +1494,11 @@ Arguments: **ELN/FILE [APPLICATION]**
 
 Open _FILE_, which can be either a directory, in which case it works just like the cd command, a regular file, or a symbolic link to either of the two. For example: `o 12` (or just `o12`), `o filename`, `o /path/to/filename`.
 
-By default, the open function will open files with the default application associated to them via `Lira`, the built-in resource opener (see the [mime command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime-info-elnfilename-edit-import)). However, if you want to open a file with a different application, use the [ow command](#ow-elnfilename-application) or just add the application name as second parameter, e.g. `o 12 leafpad`.
+By default, the open function will open files with the default application associated to them via `Lira`, the built-in resource opener (see the [mime command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime)). However, if you want to open a file with a different application, use the [ow command](#ow-elnfilename-application) or just add the application name as second parameter, e.g. `o 12 leafpad`.
 
 If you want to run the program in the background, simply add the ampersand character, as usual: `o 12 &`, `o 12&`, `o12&`, or (if auto-open es enabled) just `12&`.
 
-If the file to be opened is an archive/compressed file, the archive function (see the [ad command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad-elnfile--n)) will be executed instead.
+If the file to be opened is an archive/compressed file, the archive function (see the [ad command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad)) will be executed instead.
 
 ---
 
@@ -1787,7 +1787,7 @@ If file names are passed as parameters (usually via TAB completion), undelete th
 
 #### **unpin**
 
-This command takes no argument. It just frees the current pin and, if it exists, deletes the `.pin` file generated by the [pin command](https://github.com/leo-arch/clifm/wiki/Introduction#pin-filedir).
+This command takes no argument. It just frees the current pin and, if it exists, deletes the `.pin` file generated by the [pin command](https://github.com/leo-arch/clifm/wiki/Introduction#pin).
 
 ---
 

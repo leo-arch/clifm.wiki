@@ -202,7 +202,7 @@ clifm --no-colors --no-columns --no-classify --no-files-counter --no-unicode --n
 
 **3. Run in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode)**
 
-**4. Limit listed files**. Because listing lots of files could be expensive and time consuming, you can also try to limit the amount of files printed for each visited directory (see the [`mf` command](https://github.com/leo-arch/clifm/wiki/Introduction#mf-num)).
+**4. Limit listed files**. Because listing lots of files could be expensive and time consuming, you can also try to limit the amount of files printed for each visited directory (see the [`mf` command](https://github.com/leo-arch/clifm/wiki/Introduction#mf)).
 
 **5. Run in [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode)**
 
@@ -216,7 +216,7 @@ clang ... -D_TOURBIN_QSORT -D_NO_GETTEXT -D_NO_ICONS ...
 
 For more information consult the [compiling features in/out](https://github.com/leo-arch/clifm/blob/master/src/README.md#compiling-features-inout) section.
 
-<sup>1</sup> Disable the files counter either via the `--no-files-counter` command line option, the `FilesCounter` option in the configuration file or the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc-filescounter-on-off-status).
+<sup>1</sup> Disable the files counter either via the `--no-files-counter` command line option, the `FilesCounter` option in the configuration file or the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc).
 
 ## _CliFM_ and terminal emulators
 
