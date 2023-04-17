@@ -378,8 +378,8 @@ prompt=clifm
 prompt="\e[0;31m> \e[0m"
 ```
 
-Prompt names are defined in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm) and can be listed via the `prompt list` (or just `prompt <TAB>`) command. \
-To test a given prompt just run `prompt PROMPT_NAME`.
+Prompt names are defined in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm) and can be listed via the `prompt list` (or `prompt list <TAB>`) command. \
+To test a given prompt just run `prompt set PROMPT_NAME`.
 
 These prompts can be edited and tweaked to your liking using the `prompt edit` command.
 
