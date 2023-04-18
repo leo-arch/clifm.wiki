@@ -174,12 +174,12 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `dl` | Dividing line<sup>2</sup> |
 | `el` | ELN's<sup>3</sup> |
 | `fc` | Files counter |
-| `lc` | Symbolic link indicator (only for `ColorLinksAsTarget`)<sub>4</sub> |
+| `lc` | Symbolic link indicator (only for `ColorLinksAsTarget`)<sup>4</sup> |
 | `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list, and others) |
 | `ts` | Matching prefix for TAB completed possible entries
 | `tt` | Tilde character (`~`) for trimmed file names |
 | `wc` | Welcome message |
-| `wsN` | Color for workspace N (1-8)<sub>4</sub> |
+| `wsN` | Color for workspace N (1-8) |
 | `xs` | Exit code: success |
 | `xf` | Exit code: failure |
 
@@ -189,7 +189,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 
 <sup>3</sup> If running **clifm** with the `--eln-use-workspace-color` command line switch, the color of the current workspace will be used instead of this color.
 
-<sub>4</sub> See the configuration file for details about this option.
+<sup>4</sup> See the configuration file for details about this option.
 
 ### Color specification
 
