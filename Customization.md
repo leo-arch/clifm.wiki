@@ -174,19 +174,22 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `dl` | Dividing line<sup>2</sup> |
 | `el` | ELN's<sup>3</sup> |
 | `fc` | Files counter |
-| `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list<sup>2</sup>) |
+| `lc` | Symbolic link indicator (only for `ColorLinksAsTarget`)<sub>4</sub> |
+| `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list, and others) |
 | `ts` | Matching prefix for TAB completed possible entries
 | `tt` | Tilde character (`~`) for trimmed file names |
 | `wc` | Welcome message |
-| `wsN` | Color for workspace N (1-8) |
+| `wsN` | Color for workspace N (1-8)<sub>4</sub> |
 | `xs` | Exit code: success |
 | `xf` | Exit code: failure |
 
 <sup>1</sup> The default color is used when no specific color needs to be used, that is, as the base color of the interface. For example, after printing a file name, the color will be set back to `df`. As a rule of thumb and for consistency reasons, this color should be set to the foreground color of the console/terminal emulator, that is to say, `00`, which is the default.
 
-<sup>2</sup> If unset, the color of the current workspace will be used.
+<sup>2</sup> If unset, the color of the current workspace will be used instead.
 
-<sup>3</sup> If running **clifm** with the `-E, --eln-use-workspace-color` command line switch, the color of the current workspace will be used instead of this color.
+<sup>3</sup> If running **clifm** with the `--eln-use-workspace-color` command line switch, the color of the current workspace will be used instead of this color.
+
+<sub>4</sub> See the configuration file for details about this option.
 
 ### Color specification
 
