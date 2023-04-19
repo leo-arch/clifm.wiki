@@ -1280,5 +1280,3 @@ The same thing applies when you close the window of the application running in t
 If creating new windows (usually by pressing <kbd>MOD-Enter</kbd>), the procedure is the same: go back to **clifm**'s window and press <kbd>Enter</kbd> to update the screen.
 
 Briefly put, **when running applications in the foreground everything should be automatic. If running in the background, by contrast, just press <kbd>Enter</kbd>**.
-
-The `refresh-on-resize` feature can be disabled via the `--no-refresh-on-resize` command line switch.
