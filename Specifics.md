@@ -285,9 +285,13 @@ The bookmarks file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/bookmarks.clifm`.
 
 The history file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/history.clifm`.  A list of commands entered by the user and used by the [history](https://github.com/leo-arch/clifm/wiki/Introduction#history) function.
 
-#### LOGS FILE
+#### COMMAND LOGS FILE
 
-The logs file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/log.clifm`. For more information see the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction/#log-clear-on-off-status).
+The command logs file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/cmdlogs.clifm`. Command logs keep track of commands entered  in the command line. These logs have this form: `[date] current_working_directory:command`. For more information about logs see the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction/#log).
+
+#### MESSAGE LOGS FILE
+
+The message logs file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/msglogs.clifm`. Message logs are a record of errors and warnings and have the following form: `[date] message`. For more information about logs see the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction/#log).
 
 #### KANGAROO'S DATABASE
 
