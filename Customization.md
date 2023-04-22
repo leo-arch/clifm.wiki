@@ -234,6 +234,34 @@ Only `di`, `ed`, and `el` are defined. Undefined codes will be set to the defaul
 
 For 256 colors, Xterm-like color names can be used as well. In the case of 24-bit colors, (both the [RGB](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) and the [HEX](https://en.wikipedia.org/wiki/Web_colors) format are supported).
 
+#### Hex color codes
+
+Six digits hexadecimal color codes are also supported using this format: `#RRGGBB[-[1-9]]`, where 1-9 is a display attribute (only one attribute is allowed):
+
+| Number | Name |
+| --- | --- |
+| `1` | Bold or increased intensity |
+| `2` | Faint, decreased intensity or dim |
+| `3` | Italic (Not widely supported) |
+| `4` | Underline |
+| `5` | Slow blink |
+| `6` | Rapid blink |
+| `7` | Reverse video or invert |
+| `8` | Conceal or hide (Not widely supported) |
+| `9` | Crossed-out, or strike |
+
+For example, to get underlined red ELN's:
+
+```
+el=#ff0000-1
+```
+
+or, if you prefer directories to be printed in Royal Blue:
+
+```
+di=#4169e1
+```
+
 #### Xterm-like color names (256 colors)
 
 A name is assigned to each color in the [256 colors palette](https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit). The list of color names (as found in **vifm**(1)) is a as follows:
@@ -503,33 +531,7 @@ For example:
 
 to print executable files as `LightGoldenrod3`, namely, color `179` (`#d7af5f`).
 
-#### Hex color codes
-
-Six digits hexadecimal color codes are also supported using this format: `#RRGGBB[-[1-9]]`, where 1-9 is a display attribute (only one attribute is allowed):
-
-| Number | Name |
-| --- | --- |
-| `1` | Bold or increased intensity |
-| `2` | Faint, decreased intensity or dim |
-| `3` | Italic (Not widely supported) |
-| `4` | Underline |
-| `5` | Slow blink |
-| `6` | Rapid blink |
-| `7` | Reverse video or invert |
-| `8` | Conceal or hide (Not widely supported) |
-| `9` | Crossed-out, or strike |
-
-For example, to get underlined red ELN's:
-
-```
-el=#ff0000-1
-```
-
-or, if you prefer directories to be printed in Royal Blue:
-
-```
-di=#4169e1
-```
+Just as with hex colors, a single attribute can be appended to color names. For example, `LightGoldenrod3-1` to get the bold version of this color.
 
 ### Shades
 
