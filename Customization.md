@@ -80,8 +80,11 @@ The amount of supported colors is taken from **TERM** (via the terminfo database
 
 Colors and interface elements are specified in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm) and can be modified as you wish using the below codes (see the [`colors` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes)).
 
-Colors are defined using the same format used by [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `filetype=color`. This is the list of file type codes:
+Colors are defined using the same format used by [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `name=value`, where `name` refers to an interface element and `value` to the color to be used by this element.
 
+The following codes are used for different elements of [**clifm**'s interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface):
+
+**File types**
 | Code | Reference |
 | --- | --- |
 | `bd` | Block device |
@@ -109,8 +112,6 @@ Colors are defined using the same format used by [**dircolors**(1)](https://www.
 | `uf` | Inaccessible files (**fstatat**(3) error) |
 
 **NOTE**: [LSCOLORS Generator](https://geoff.greer.fm/lscolors/) provides a nice and graphical way of constructing a LS_COLORS line.
-
-The following codes are used for different elements of [**clifm**'s interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface):
 
 **Syntax highlighting**
 | Code | Description |
@@ -193,7 +194,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 
 ### Color specification
 
-Color codes are just traditional [ANSI color codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#color-codes) less the escape character and the final `m`. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file:
+Color codes are basically traditional [ANSI color codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#color-codes) less the escape character and the final `m`. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file:
 ```sh
 di=01;34
 ```
@@ -211,6 +212,324 @@ Color codes can be used for file extensions as well (regular files only) using t
 ```
 
 **Note**: Non-accessible (non-readable by the current user), executable (including SUID and SGID) files, and files with capabilities take precedence over file extensions. For example, the file `file.mp3`, if executable, will be printed using the color code associated to executable files (`ex`) even if there is a color code associated to `.mp3` files.
+
+### Supported colors
+
+8-16, 256, and 24-bit colors are supported. For example:
+
+```sh
+fi=04;38;2;245;76;00;48;2;00;00;255
+```
+
+will print regular files underlined and using a bold orange foreground color on a blue background.
+
+**NOTE**: Bear in mind that a color scheme (or theme) does not need to specify colors for each code, but only for those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directories color to, say, red, and ELN's to bold magenta, you can create a color scheme file (named for example `red.clifm`) under the `colors` directory with the following content:
+
+```
+FiletypeColors="di=01;31;ed=02;31"
+InterfaceColors="el=01;35"
+```
+
+Only `di`, `ed`, and `el` are defined. Undefined codes will be set to the default values. The same goes for the prompt (both regular and warning prompt), and FZF options.
+
+For 256 colors, Xterm-like color names can be used as well. In the case of 24-bit colors, (both the [RGB](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) and the [HEX](https://en.wikipedia.org/wiki/Web_colors) format are supported).
+
+#### Xterm-like color names (256 colors)
+
+A name is assigned to each color in the [256 colors palette](https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit). The list of color names is a as follows:
+
+| Color | Name |
+| --- | --- |
+| 0 | Black |
+| 1 | Red |
+| 2 | Green |
+| 3 | Yellow |
+| 4 | Blue |
+| 5 | Magenta |
+| 6 | Cyan |
+| 7 | White |
+| 8 | LightBlack |
+| 9 | LightRed |
+| 10 | LightGreen |
+| 11 | LightYellow |
+| 12 | LightBlue |
+| 13 | LightMagenta |
+| 14 | LightCyan |
+| 15 | LightWhite |
+| 16 | Grey0 |
+| 17 | NavyBlue |
+| 18 | DarkBlue |
+| 19 | Blue3 |
+| 20 | Blue3_2 |
+| 21 | Blue1 |
+| 22 | DarkGreen |
+| 23 | DeepSkyBlue4 |
+| 24 | DeepSkyBlue4_2 |
+| 25 | DeepSkyBlue4_3 |
+| 26 | DodgerBlue3 |
+| 27 | DodgerBlue2 |
+| 28 | Green4 |
+| 29 | SpringGreen4 |
+| 30 | Turquoise4 |
+| 31 | DeepSkyBlue3 |
+| 32 | DeepSkyBlue3_2 |
+| 33 | DodgerBlue1 |
+| 34 | Green3 |
+| 35 | SpringGreen3 |
+| 36 | DarkCyan |
+| 37 | LightSeaGreen |
+| 38 | DeepSkyBlue2 |
+| 39 | DeepSkyBlue1 |
+| 40 | Green3_2 |
+| 41 | SpringGreen3_2 |
+| 42 | SpringGreen2 |
+| 43 | Cyan3 |
+| 44 | DarkTurquoise |
+| 45 | Turquoise2 |
+| 46 | Green1 |
+| 47 | SpringGreen2_2 |
+| 48 | SpringGreen1 |
+| 49 | MediumSpringGreen |
+| 50 | Cyan2 |
+| 51 | Cyan1 |
+| 52 | DarkRed |
+| 53 | DeepPink4 |
+| 54 | Purple4 |
+| 55 | Purple4_2 |
+| 56 | Purple3 |
+| 57 | BlueViolet |
+| 58 | Orange4 |
+| 59 | Grey37 |
+| 60 | MediumPurple4 |
+| 61 | SlateBlue3 |
+| 62 | SlateBlue3_2 |
+| 63 | RoyalBlue1 |
+| 64 | Chartreuse4 |
+| 65 | DarkSeaGreen4 |
+| 66 | PaleTurquoise4 |
+| 67 | SteelBlue |
+| 68 | SteelBlue3 |
+| 69 | CornflowerBlue |
+| 70 | Chartreuse3 |
+| 71 | DarkSeaGreen4_2 |
+| 72 | CadetBlue |
+| 73 | CadetBlue_2 |
+| 74 | SkyBlue3 |
+| 75 | SteelBlue1 |
+| 76 | Chartreuse3_2 |
+| 77 | PaleGreen3 |
+| 78 | SeaGreen3 |
+| 79 | Aquamarine3 |
+| 80 | MediumTurquoise |
+| 81 | SteelBlue1_2 |
+| 82 | Chartreuse2 |
+| 83 | SeaGreen2 |
+| 84 | SeaGreen1 |
+| 85 | SeaGreen1_2 |
+| 86 | Aquamarine1 |
+| 87 | DarkSlateGray2 |
+| 88 | DarkRed_2 |
+| 89 | DeepPink4_2 |
+| 90 | DarkMagenta |
+| 91 | DarkMagenta_2 |
+| 92 | DarkViolet |
+| 93 | Purple |
+| 94 | Orange4_2 |
+| 95 | LightPink4 |
+| 96 | Plum4 |
+| 97 | MediumPurple3 |
+| 98 | MediumPurple3_2 |
+| 99 | SlateBlue1 |
+| 100 | Yellow4 |
+| 101 | Wheat4 |
+| 102 | Grey53 |
+| 103 | LightSlateGrey |
+| 104 | MediumPurple |
+| 105 | LightSlateBlue |
+| 106 | Yellow4_2 |
+| 107 | DarkOliveGreen3 |
+| 108 | DarkSeaGreen |
+| 109 | LightSkyBlue3 |
+| 110 | LightSkyBlue3_2 |
+| 111 | SkyBlue2 |
+| 112 | Chartreuse2_2 |
+| 113 | DarkOliveGreen3_2 |
+| 114 | PaleGreen3_2 |
+| 115 | DarkSeaGreen3 |
+| 116 | DarkSlateGray3 |
+| 117 | SkyBlue1 |
+| 118 | Chartreuse1 |
+| 119 | LightGreen_2 |
+| 120 | LightGreen_3 |
+| 121 | PaleGreen1 |
+| 122 | Aquamarine1_2 |
+| 123 | DarkSlateGray1 |
+| 124 | Red3 |
+| 125 | DeepPink4_3 |
+| 126 | MediumVioletRed |
+| 127 | Magenta3 |
+| 128 | DarkViolet_2 |
+| 129 | Purple_2 |
+| 130 | DarkOrange3 |
+| 131 | IndianRed |
+| 132 | HotPink3 |
+| 133 | MediumOrchid3 |
+| 134 | MediumOrchid |
+| 135 | MediumPurple2 |
+| 136 | DarkGoldenrod |
+| 137 | LightSalmon3 |
+| 138 | RosyBrown |
+| 139 | Grey63 |
+| 140 | MediumPurple2_2 |
+| 141 | MediumPurple1 |
+| 142 | Gold3 |
+| 143 | DarkKhaki |
+| 144 | NavajoWhite3 |
+| 145 | Grey69 |
+| 146 | LightSteelBlue3 |
+| 147 | LightSteelBlue |
+| 148 | Yellow3 |
+| 149 | DarkOliveGreen3_3 |
+| 150 | DarkSeaGreen3_2 |
+| 151 | DarkSeaGreen2 |
+| 152 | LightCyan3 |
+| 153 | LightSkyBlue1 |
+| 154 | GreenYellow |
+| 155 | DarkOliveGreen2 |
+| 156 | PaleGreen1_2 |
+| 157 | DarkSeaGreen2_2 |
+| 158 | DarkSeaGreen1 |
+| 159 | PaleTurquoise1 |
+| 160 | Red3_2 |
+| 161 | DeepPink3 |
+| 162 | DeepPink3_2 |
+| 163 | Magenta3_2 |
+| 164 | Magenta3_3 |
+| 165 | Magenta2 |
+| 166 | DarkOrange3_2 |
+| 167 | IndianRed_2 |
+| 168 | HotPink3_2 |
+| 169 | HotPink2 |
+| 170 | Orchid |
+| 171 | MediumOrchid1 |
+| 172 | Orange3 |
+| 173 | LightSalmon3_2 |
+| 174 | LightPink3 |
+| 175 | Pink3 |
+| 176 | Plum3 |
+| 177 | Violet |
+| 178 | Gold3_2 |
+| 179 | LightGoldenrod3 |
+| 180 | Tan |
+| 181 | MistyRose3 |
+| 182 | Thistle3 |
+| 183 | Plum2 |
+| 184 | Yellow3_2 |
+| 185 | Khaki3 |
+| 186 | LightGoldenrod2 |
+| 187 | LightYellow3 |
+| 188 | Grey84 |
+| 189 | LightSteelBlue1 |
+| 190 | Yellow2 |
+| 191 | DarkOliveGreen1 |
+| 192 | DarkOliveGreen1_2 |
+| 193 | DarkSeaGreen1_2 |
+| 194 | Honeydew2 |
+| 195 | LightCyan1 |
+| 196 | Red1 |
+| 197 | DeepPink2 |
+| 198 | DeepPink1 |
+| 199 | DeepPink1_2 |
+| 200 | Magenta2_2 |
+| 201 | Magenta1 |
+| 202 | OrangeRed1 |
+| 203 | IndianRed1 |
+| 204 | IndianRed1_2 |
+| 205 | HotPink |
+| 206 | HotPink_2 |
+| 207 | MediumOrchid1_2 |
+| 208 | DarkOrange |
+| 209 | Salmon1 |
+| 210 | LightCoral |
+| 211 | PaleVioletRed1 |
+| 212 | Orchid2 |
+| 213 | Orchid1 |
+| 214 | Orange1 |
+| 215 | SandyBrown |
+| 216 | LightSalmon1 |
+| 217 | LightPink1 |
+| 218 | Pink1 |
+| 219 | Plum1 |
+| 220 | Gold1 |
+| 221 | LightGoldenrod2_2 |
+| 222 | LightGoldenrod2_3 |
+| 223 | NavajoWhite1 |
+| 224 | MistyRose1 |
+| 225 | Thistle1 |
+| 226 | Yellow1 |
+| 227 | LightGoldenrod1 |
+| 228 | Khaki1 |
+| 229 | Wheat1 |
+| 230 | Cornsilk1 |
+| 231 | Grey100 |
+| 232 | Grey3 |
+| 233 | Grey7 |
+| 234 | Grey11 |
+| 235 | Grey15 |
+| 236 | Grey19 |
+| 237 | Grey23 |
+| 238 | Grey27 |
+| 239 | Grey30 |
+| 240 | Grey35 |
+| 241 | Grey39 |
+| 242 | Grey42 |
+| 243 | Grey46 |
+| 244 | Grey50 |
+| 245 | Grey54 |
+| 246 | Grey58 |
+| 247 | Grey62 |
+| 248 | Grey66 |
+| 249 | Grey70 |
+| 250 | Grey74 |
+| 251 | Grey78 |
+| 252 | Grey82 |
+| 253 | Grey85 |
+| 254 | Grey89 |
+| 255 | Grey93 |
+
+For example:
+
+ex=LightGoldenrod3
+
+to print executable files as `LightGoldenrod3`, namely, color `179` (`#d7af5f`).
+
+#### Hex color codes
+
+Six digits hexadecimal color codes are also supported using this format: `#RRGGBB[-[1-9]]`, where 1-9 is a display attribute (only one attribute is allowed):
+
+| Number | Name |
+| --- | --- |
+| `1` | Bold or increased intensity |
+| `2` | Faint, decreased intensity or dim |
+| `3` | Italic (Not widely supported) |
+| `4` | Underline |
+| `5` | Slow blink |
+| `6` | Rapid blink |
+| `7` | Reverse video or invert |
+| `8` | Conceal or hide (Not widely supported) |
+| `9` | Crossed-out, or strike |
+
+For example, to get underlined red ELN's:
+
+```
+el=#ff0000-1
+```
+
+or, if you prefer directories to be printed in Royal Blue:
+
+```
+di=#4169e1
+```
 
 ### Shades
 
@@ -254,53 +573,6 @@ SizeShades="1,31-2,32,33,31" (16 colors)
 SizeShades="2,196-2,43,76,227,214,202" (256 colors)
 ```
 
-### Supported colors
-
-Though by default **clifm** uses only 16 colors, you can use 256 and 24-bit colors as well (both the [RGB](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) and the [HEX](https://en.wikipedia.org/wiki/Web_colors) format are supported). For example:
-
-```sh
-fi=04;38;2;245;76;00;48;2;00;00;255
-```
-
-will print regular files underlined and using a bold orange foreground color on a blue background.
-
-**NOTE**: Bear in mind that a color scheme (or theme) does not need to specify colors for each code, but only for those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directories color to, say, red, and ELN's to bold magenta, you can create a color scheme file (named for example `red.clifm`) under the `colors` directory with the following content:
-
-```
-FiletypeColors="di=01;31;ed=02;31"
-InterfaceColors="el=01;35"
-```
-
-Only `di`, `ed`, and `el` are defined. Undefined codes will be set to the default values. The same goes for the prompt (both regular and warning prompt), and FZF options.
-
-#### Hex color codes
-
-Six digits hexadecimal color codes are also supported using this format: `#RRGGBB[-[1-9]]`, where 1-9 is a display attribute (only one attribute is allowed):
-
-| Number | Name |
-| --- | --- |
-| `1` | Bold or increased intensity |
-| `2` | Faint, decreased intensity or dim |
-| `3` | Italic (Not widely supported) |
-| `4` | Underline |
-| `5` | Slow blink |
-| `6` | Rapid blink |
-| `7` | Reverse video or invert |
-| `8` | Conceal or hide (Not widely supported) |
-| `9` | Crossed-out, or strike |
-
-For example, to get underlined red ELN's:
-
-```
-el=#ff0000-1
-```
-
-or, if you prefer directories to be printed in Royal Blue:
-
-```
-di=#4169e1
-```
-
 ### Color variables
 
 Up to 128 custom color variables can be used via the `define` keyword to make it easier to build and read theme files.<sup>1</sup> Example:
@@ -311,6 +583,13 @@ define MY_SPECIAL_COLOR=04;38;2;255;255;0;48;2;0;14;191
 
 FiletpeColors="di=RED:"
 InterfaceColors="el=MY_SPECIAL_COLOR:"
+```
+
+[Color names](#xterm-like-color-names-256-colors) (256 colors) can be used as well. For example:
+
+```
+define RED=MediumVioletRed
+define MY_SPECIAL_COLOR=DarkTurquoise
 ```
 
 <sup>1</sup> This only applies to `FiletypeColors`, `InterfaceColors`, `ExtColors`, and `DirIconColor`. `Prompt` and `WarningPromptStr` lines use full ANSI escape sequences instead.
