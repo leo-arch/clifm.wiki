@@ -499,7 +499,7 @@ A name is assigned to each color in the [256 colors palette](https://en.wikipedi
 
 For example:
 
-ex=LightGoldenrod3
+`ex=LightGoldenrod3`
 
 to print executable files as `LightGoldenrod3`, namely, color `179` (`#d7af5f`).
 
