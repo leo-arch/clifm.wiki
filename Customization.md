@@ -236,7 +236,7 @@ For 256 colors, Xterm-like color names can be used as well. In the case of 24-bi
 
 #### Xterm-like color names (256 colors)
 
-A name is assigned to each color in the [256 colors palette](https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit). The list of color names is a as follows:
+A name is assigned to each color in the [256 colors palette](https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit). The list of color names (as found in **vifm**(1)) is a as follows:
 
 | Color | Name |
 | --- | --- |
