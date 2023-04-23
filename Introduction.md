@@ -375,7 +375,6 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--cwd-in-title` | Print the current directory in the terminal window title |
 | | `--data-dir=DIR` | Load data files, such as plugins, color schemes, and default configuration files, from `DIR`. Usually, this directory is `/usr/local/share` or `/usr/share` |
 | | `--disk-usage` | Show disk usage (free/total) for the filesystem the current directory belongs to |
-| | `--enable-logs` | Enable program logs. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log) for more information |
 | | `--full-dir-size` | If running in long view mode, print the size of directories _and their contents_ |
 | | `--fuzzy-matching` | Enable fuzzy matching for filename/path completions and suggestions |
 | | `--fuzzy-algo` | Fuzzy matching algorithm: either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Defaults to `2` |
