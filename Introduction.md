@@ -376,12 +376,12 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--data-dir=DIR` | Load data files, such as plugins, color schemes, and default configuration files, from `DIR`. Usually, this directory is `/usr/local/share` or `/usr/share` |
 | | `--disk-usage` | Show disk usage (free/total) for the filesystem the current directory belongs to |
 | | `--enable-logs` | Enable program logs. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log) for more information |
-| | `--fzfpreview-hidden` | Enable [file previews for TAB completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) with the preview window hidden (toggle it via <kbd>Alt-p</kbd>) |
-| | `--fzftab` | Use fzf for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) (default if `fzf` binary is found). | |
-| | `--fzytab` | Use fzy for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | |
 | | `--full-dir-size` | If running in long view mode, print the size of directories _and their contents_ |
 | | `--fuzzy-matching` | Enable fuzzy matching for filename/path completions and suggestions |
 | | `--fuzzy-algo` | Fuzzy matching algorithm: either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Defaults to `2` |
+| | `--fzfpreview-hidden` | Enable [file previews for TAB completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) with the preview window hidden (toggle it via <kbd>Alt-p</kbd>) |
+| | `--fzftab` | Use fzf for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) (default if `fzf` binary is found). | |
+| | `--fzytab` | Use fzy for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
 | | `--icons-use-file-color` | Icons color follow the corresponding file color (only if compiled with icons-in-terminal or nerd-fonts support) |
 | | `--int-vars` | Enable the use of internal variables |
@@ -406,10 +406,10 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-highlight` | Disable [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) |
 | | `--no-history` | Do not write commands into the history file |
 | | `--no-open-auto` | Same as `no-cd-auto`, but for regular files |
+| | `--no-refresh-on-resize` | Do not attempt to [refresh the files list upon window's resize](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-on-tiling-window-managers-and-terminal-multiplexers) |
 | | `--no-suggestions` | Disable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | | `--no-tips` | Disable startup tips |
 | | `--no-trim-names` | Do not trim file names longer than `MaxFilenameLen` (see the configuration file) |
-| | `--no-refresh-on-resize` | Do not attempt to [refresh the files list upon window's resize](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-on-tiling-window-managers-and-terminal-multiplexers) |
 | | `--no-restore-last-path` | By default, **clifm** saves the last visited directory to be restored in the next session. Use this option to disable this feature |
 | | `--no-warning-prompt` | Disable the [warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) (used to highlight invalid command names) |
 | | `--no-welcome-message` | Disable the welcome message |
