@@ -783,7 +783,7 @@ Arguments: **[import FILE] [list] [NAME]**
 Consult the [aliases section](https://github.com/leo-arch/clifm/wiki/Customization#aliases).
 
 <!---
-With no argument (or with `list`), it prints the list of available aliases, if any. To get information about a specific alias, just type `alias` followed by the corresponding alias name. To write a new alias simply enter `edit` (or press <kbd>F10</kbd>) to open the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
+With no argument (or with `list`), it prints the list of available aliases, if any. To get information about an specific alias, just type `alias` followed by the corresponding alias name. To write a new alias simply enter `edit` (or press <kbd>F10</kbd>) to open the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
 
 To import aliases from a file, provided it contains aliases in the specified form, use the `import` option. Aliases conflicting with some of the internal commands won't be imported.
 
@@ -919,7 +919,7 @@ Take a look also at the [fastback function](https://github.com/leo-arch/clifm/wi
 
 Arguments: **ELN/FILE ... n**
 
-Create symbolic links (in the current directory) for each specified file. The user will be asked to enter a specific suffix for the symlinks. If none is specified, the basename of the corresponding file is used.
+Create symbolic links (in the current directory) for each specified file. The user will be asked to enter an specific suffix for the symlinks. If none is specified, the basename of the corresponding file is used.
 
 ---
 
@@ -1058,7 +1058,7 @@ Arguments: **[QUERY] [PATH] [!ELN]**
 
 With no parameters, it prints the directory history list.<sup>1</sup> To filter this list just pass a query string: only entries matching this string will be displayed. In both cases, TAB completion is available. For example: `dh down<TAB>` will list only those entries matching "down" (fuzzily, if `fuzzy-matching` is enabled).
 
-To access a specific entry, you can pass the entry number preceded by an exclamation mark. For example, if you want the entry number 12, just enter `dh !12` to change to the corresponding directory.
+To access an specific entry, you can pass the entry number preceded by an exclamation mark. For example, if you want the entry number 12, just enter `dh !12` to change to the corresponding directory.
 
 Finally, if an absolute path is passed as first parameter, `dh` works just as the `cd` command.
 
@@ -1267,7 +1267,7 @@ Finally, `jl` just prints the matches for the given query string(s), but without
 
 To shrink the database use the `--purge` option. Without parameters, non-existent (un-stat'able directories) are removed from the database. If a numeric parameter is passed, instead, all entries ranked below this number will be removed. For example, to remove all entries ranked below 100: `j --purge 100`.
 
-`je` and `j --edit` can be used to manually edit the database file. This is useful, for example, to remove a specific directory from the database: just remove the corresponding line, save, and quit the editor.
+`je` and `j --edit` can be used to manually edit the database file. This is useful, for example, to remove an specific directory from the database: just remove the corresponding line, save, and quit the editor.
 
 **NOTE**: An alternative way of navigating the jump database is using the [jumper plugin](https://github.com/leo-arch/clifm/blob/master/plugins/jumper.sh) (located in the plugins directory and bound by default to the `++` action name), which uses `FZF` to enable fuzzy searches. Just enter `++` to perform a fuzzy search over the jump database.
 
@@ -1836,7 +1836,7 @@ Arguments: **[edit [APP]]**
 
 Preview files in the current directory in full screen. **fzf**(1) is required. <kbd>Alt--</kbd> is also available.
 
-To edit the previewer configuration file, just enter `view edit`, or `view edit vi` to open it with a specific application, in this case **vi**(1).
+To edit the previewer configuration file, just enter `view edit`, or `view edit vi` to open it with an specific application, in this case **vi**(1).
 
 Since version 1.8.1, this command allows files selection. Mark files with <kbd>TAB</kbd> and then press <kbd>Enter</kbd> or <kbd>Right</kbd> to confirm: marked files will be automatically sent to the Selection box.
 

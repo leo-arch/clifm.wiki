@@ -301,7 +301,7 @@ The [fzfsel plugin](https://github.com/leo-arch/clifm/blob/master/plugins/fzfsel
 
 The user will be prompted to mark some selected files (you need to install `FZF` first), which then will be passed as parameters to the corresponding command, in this case `ls -l`.
 
-If you need to specify a specific position for marked selected files in your command, use the `%f` placeholder as follows:
+If you need to specify an specific position for marked selected files in your command, use the `%f` placeholder as follows:
 
 ```sh
 * cp %f /misc/docs
