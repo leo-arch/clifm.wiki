@@ -505,7 +505,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `kb` | `keybinds` | _[list] [edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds) |
 | `ll`, `lv` | | | Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) | `ll` - <kbd>Alt-l</kbd> | [Here](#ll-lv) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm) |
-| | `log` | _[clear] [on, off, status]_ | Enable, disable, list or clear command logs | `log` | [Here](#log) |
+| | `log` | _[cmd, msg [list, on, off, status, clear]]_ | Enable, disable, clear, list or check status of program logs | `log` | [Here](#log) |
 | | `media` | | Handle storage devices | `media` | [Here](#media) | 
 | `mf` | | _[NUM, unset]_ | List only up to _NUM_ files (`unset` removes the limit) | `mf 20` | [Here](#mf) |
 | `mm` | `mime` | _[info ELN/FILENAME] [edit] [import]_ | Handle default applications | `mm info 12`, `mm edit` - <kbd>F6</kbd> | [Here](#mm-mime) |
@@ -1297,13 +1297,11 @@ Toggle the light mode on/off. This option, aimed to make files listing faster th
 
 #### **log**
 
-Arguments: **[cmd, msg [on, off, status]] [clear]**
+Arguments: **[cmd, msg [list, on, off, status, clear]]**
 
-With no arguments, it just prints available logs.
+Manage the program logs, either message or command logs.
 
-If `clear` is passed as argument, all the logs will be deleted. `on`, `off`, and `status` enable, disable, and check the status of the log function for the current session respectivelly.
-
-Use `on`, `off`, and `status` to enable, disable, and query the current status of the log function, either for commands or for messages. For example: `log cmd on`, to enable command logs, or `log msg status` to query the status of the message logs.
+Use `on`, `off`, and `clear` and `status` to enable, disable, clear logs, and query the current status of the log function, either for commands or for messages. For example: `log cmd on`, to enable command logs, or `log msg status` to query the status of the message logs.
 
 If logs are enabled, they are written into the [logs file](https://github.com/leo-arch/clifm/wiki/Specifics#logs-file) (usually `~/.config/clifm/profiles/PROFILE/log.clifm`). This file contains two kinds of logs: messages, and commands.
 
