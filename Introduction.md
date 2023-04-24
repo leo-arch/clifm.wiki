@@ -508,7 +508,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `log` | _[cmd, msg [list, on, off, status, clear]]_ | Enable, disable, clear, list or check status of program logs | `log` | [Here](#log) |
 | | `media` | | Handle storage devices | `media` | [Here](#media) | 
 | `mf` | | _[NUM, unset]_ | List only up to _NUM_ files (`unset` removes the limit) | `mf 20` | [Here](#mf) |
-| `mm` | `mime` | _[info ELN/FILENAME] [edit] [import]_ | Handle default applications | `mm info 12`, `mm edit` - <kbd>F6</kbd> | [Here](#mm-mime) |
+| `mm` | `mime` | _[open FILE] [info FILE] [edit] [import]_ | Manage default opening applications | `mm info 12`, `mm edit` - <kbd>F6</kbd> | [Here](#mm-mime) |
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint | `mp` - <kbd>Alt-m</kbd> | [Here](#mp-mountpoints) |
 | `msg` | `messages` | _[clear]_ | List or clear program messages | `msg clear` - <kbd>Alt-t</kbd> | [Here](#msg-messages) |
 | `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories | `n file` or `n dir/` - <kbd>Alt-n</kbd> | [Here](#n-new) |
@@ -1353,13 +1353,17 @@ If no argument is provided, `mf` just prints the current value.
 
 #### **mm, mime**
 
-Arguments: **[info ELN/FILENAME] [edit] [import]**
+Arguments: **[open FILE] [info FILE] [edit [APP]] [import]**
 
-This is `Lira`, **clifm**'s resource opener. The `info` option prints MIME information about _ELN/FILENAME_: its MIME type and, if any, the application associated to this file name or its MIME type.
+This is `Lira`, **clifm**'s built-in resource opener.
 
-The `edit` option allows you to edit and customize the MIME list file. So, if a file has no default associated application, first get its MIME info (running `mm info FILE`), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section for information about the mimelist file syntax.
+Use the `open` subcommand to open FILE with the default associated application. Note that, since `open` is the default action, it can be omitted: `mm FILE`. This command is the same as `open FILE` (or `o FILE` in its abbreviated form), or just `FILE` (if `auto-open` is enabled).
 
-Finally, via the `import` option **clifm** will attempt to import MIME associations from the system (checking those paths specified by the [Freedesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)). If at least one association is successfully imported, it will be stored as `mimelist.clifm.XXXXXX`, where `XXXXXX` is a random six characters alphanumerical string. Afterwards, you can add these new associations to your mimelist file using the `mm edit` command.
+The `info` subcommand prints MIME information about _ELN/FILENAME_: its MIME type and, if any, the application associated to this file name or its MIME type.
+
+The `edit` subcommand allows you to edit and customize the MIME list file. For example, if a file has no default associated application, first get its MIME info (running `mm info FILE`), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section for information about the mimelist file syntax.
+
+Finally, via the `import` subcommand **clifm** will attempt to import MIME associations from the system (checking those paths specified by the [Freedesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)). If at least one association is successfully imported, it will be stored as `mimelist.clifm.XXXXXX`, where `XXXXXX` is a random six characters alphanumerical string. Afterwards, you can add these new associations to your mimelist file using the `mm edit` command.
 
 ---
 
