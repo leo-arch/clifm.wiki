@@ -1355,11 +1355,11 @@ If no argument is provided, `mf` just prints the current value.
 
 Arguments: **[info ELN/FILENAME] [edit] [import]**
 
-This is `Lira`, clifm's resource opener. The `info` option prints the MIME information about _ELN/FILENAME_: its MIME type and, if any, the application associated to this file name or its MIME type.
+This is `Lira`, **clifm**'s resource opener. The `info` option prints MIME information about _ELN/FILENAME_: its MIME type and, if any, the application associated to this file name or its MIME type.
 
 The `edit` option allows you to edit and customize the MIME list file. So, if a file has no default associated application, first get its MIME info (running `mm info FILE`), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section for information about the mimelist file syntax.
 
-Finally, via the `import` option **clifm** will try to import MIME associations from the system (checking those paths specified by the [Freedesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)). If at least one association is successfully imported, it will be stored as `mimelist.clifm.XXXXXX`, where `XXXXXX` is a random six characters alphanumerical string. Afterwards, you can add these new associations to your mimelist file using the `mm edit` command.
+Finally, via the `import` option **clifm** will attempt to import MIME associations from the system (checking those paths specified by the [Freedesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)). If at least one association is successfully imported, it will be stored as `mimelist.clifm.XXXXXX`, where `XXXXXX` is a random six characters alphanumerical string. Afterwards, you can add these new associations to your mimelist file using the `mm edit` command.
 
 ---
 
