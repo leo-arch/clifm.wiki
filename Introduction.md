@@ -471,7 +471,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell | `;chmod 644 45` (change permissions of the file whose ELN is 45) | [Here](#cmd-cmd) |
 | `ac`, `ad` | | _ELN/FILE..._ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl-Alt-a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad) |
 | `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | `acd off` | [Here](#acd-autocd) |
-| | `actions` | _[edit [APP]]_ | List actions or edit the actions file | `actions edit` | [Here](#actions) |
+| | `actions` | _[list] [edit [APP]]_ | List actions or edit the actions file | `actions edit` | [Here](#actions) |
 | | `alias` | _[import FILE] [list] [NAME]_ | Print, list, or import aliases from FILE | `alias import ~/.bashrc` | [Here](#alias) |
 | `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open) |
 | `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back) |
@@ -752,9 +752,13 @@ Toggle the autocd function on/off. If set to on, `DIR` amounts to `cd DIR`.
 
 #### **actions**
 
-Arguments: **[edit [APP]]**
+Arguments: **[list] [edit [APP]]**
 
-With no argument, lists available custom actions (_aka_ plugins). Use the 'edit' option to add, remove or modify custom actions (using `APP` is specified or the default associated application otherwise). The aim of this function is to allow the user to easily add custom commands and functions to **clifm**. In other words, the actions function is a plugins capability.
+To list available action actions (_aka_ plugins), use the `list` subcommand. Note that, since `list` is the default action, it can be omitted.
+
+Use the `edit` subcommand to add, remove or modify custom actions (using `APP` is specified or the default associated application otherwise).
+
+The aim of this function is to allow the user to easily add custom commands and functions to **clifm**. In other words, the actions function is a plugins capability.
 
 The general procedure is quite simple:
 
