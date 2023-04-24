@@ -728,7 +728,7 @@ To perform a recursive search use the `-x` parameter, and, optionally, a search 
 
 #### **;**_[CMD]_, **:**_[CMD]_
 
-If no _CMD_, but just `;` or `:`, run the default shell (see below the `shell` command) in the current working directory. If _CMD_ is specified, skip all **clifm** expansions and run the input string (_CMD_) as is via the default system shell. For example, `;ls 2` will not expand `2` to the filename whose ELN is `2`, but will pass the entire string to the system shell, say Bash as follows: `sh -c 'ls 2'`.
+If no _CMD_, but just `;` or `:`, run the default shell in the current working directory. If _CMD_ is specified, skip all **clifm** expansions and run the input string (_CMD_) as is via the default system shell. For example, `;ls 2` will not expand `2` to the filename whose ELN is `2`, but will pass the entire string to the system shell, say Bash, as follows: `sh -c 'ls 2'`.
 
 ---
 
@@ -1547,9 +1547,9 @@ With no argument, prints the currently used resource opener (by default, `Lira`,
 
 Arguments: **ELN/FILENAME [APP]**
 
-If no application is specified, print a list of available applications associated to _ELN/FILENAME_ (either via its MIME type or its file extension), allowing the user to choose one of these applications, and then open the file with the selected application. In simple words, this is what in most GUI file managers is called `Open with...`. Available applications are taken from the [MIME list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm), and only actually installed applications are listed.
+If no application is specified, print a list of available applications associated to _ELN/FILENAME_ (either via its MIME type or file name), allowing the user to choose one of these applications, and then open the file with the selected application. In simple words, this is what in most GUI file managers is called `Open with...`. Available applications are taken from the [MIME list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm), and only actually installed applications are listed.
 
-This command supports TAB completion: just type `"ow filename "`, then press TAB, and those applications able to open _FILENAME_ will be listed.
+This command supports TAB completion: just type `ow filename <TAB>` and those applications able to open _FILENAME_ will be listed.
 
 ---
 
