@@ -1357,9 +1357,9 @@ Arguments: **[open FILE] [info FILE] [edit [APP]] [import]**
 
 This is `Lira`, **clifm**'s built-in resource opener.
 
-Use the `open` subcommand to open FILE with the default associated application. Note that, since `open` is the default action, it can be omitted: `mm FILE`. This command is the same as `open FILE` (or `o FILE` in its abbreviated form), or just `FILE` (if `auto-open` is enabled).
+Use the `open` subcommand to open _FILE_ with the default associated application. Note that, since `open` is the default action, it can be omitted: `mm FILE`. This command is the same as `open FILE` (or `o FILE` in its abbreviated form), or just `FILE` (if `auto-open` is enabled).
 
-The `info` subcommand prints MIME information about _ELN/FILENAME_: its MIME type and, if any, the application associated to this file name or its MIME type.
+The `info` subcommand prints MIME information about _FILE_: its MIME type and, if any, the application associated to this file name or its MIME type.
 
 The `edit` subcommand allows you to edit and customize the MIME list file. For example, if a file has no default associated application, first get its MIME info (running `mm info FILE`), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section for information about the mimelist file syntax.
 
