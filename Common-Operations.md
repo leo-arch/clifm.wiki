@@ -539,7 +539,7 @@ PropFields="-"
 
 The default value is `"fpims"`.
 
-<sup>1</sup> The file's size is affected by the `--si`, `--no-apparent-size` (used blocks instead of used bytes), and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz) can also be used to toggle full-dir-size on/off on the fly.
+<sup>1</sup> The file's size is affected by the `--si`, `--no-apparent-size` (used blocks instead of used bytes), and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz) can also be used to toggle full-dir-size on/off on the fly. <Note that, if full-dir-size is enabled, an exclamation mark (`!`) before sizes means that an error ocurred while reading a subdirectory (for example, due to insufficient permissions), so sizes may not be accurate.
 
 <sup>2</sup> To list extended attributes and their values use the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop): `p FILE`. This feature is available on Linux only.
 
@@ -592,6 +592,8 @@ In the case of directories, you can use the `pp` command to include the total di
 ```sh
 pp5
 ```
+
+**Note**: An exclamation mark (`!`) before sizes means that an error ocurred while reading a subdirectory (for example, due to insufficient permissions), so sizes may not be accurate.
 
 ---
 
