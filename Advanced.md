@@ -355,7 +355,7 @@ make
 * Change your terminal emulator's font to the patched Nerdfont. Some GUI menu should do the trick. If no GUI is available, you need to rely on the `.Xresources` file.
 * Clone this repository and recompile **clifm** passing the `-D_NERD` option directly to the compiler (say `gcc` or `clang`),<sup>1</sup> or run `make` as follows:
 
-```
+```sh
 export CPPFLAGS="$CPPFLAGS -D_NERD"
 make
 ```
