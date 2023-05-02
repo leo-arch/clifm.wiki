@@ -339,14 +339,27 @@ Though **clifm** natively supports the use of icons, it is not enabled by defaul
 
 1.b) **icons-in-terminal**: 
 * Install [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) following the [official instructions](https://github.com/sebastiencs/icons-in-terminal#installation)
-* Recompile **clifm** passing `-D_ICONS_IN_TERMINAL` to the compiler. Consult the [compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) page for more information.
+* Recompile **clifm** passing `-D_ICONS_IN_TERMINAL` directly to the compiler (say `gcc` or `clang`),<sup>1</sup> or run `make` as follows:
+
+```sh
+export CPPFLAGS="$CPPFLAGS -D_ICONS_IN_TERMINAL"
+make
+```
+
+<sup>1</sup> Consult the [compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) page for more information.
 
 1.c) **Nerdfonts**:
 
 * [Download some patched Nerdfont](https://www.nerdfonts.com/)
 * Install it, normally copying the font file to `~/.fonts`, and then running `fc-cache -f ~/.fonts`. Restart your terminal emulator.
 * Change your terminal emulator's font to the patched Nerdfont. Some GUI menu should do the trick. If no GUI is available, you need to rely on the `.Xresources` file.
-* Clone this repository and recompile **clifm** passing the `-D_NERD` option to the compiler.
+* Clone this repository and recompile **clifm** passing the `-D_NERD` option directly to the compiler (say `gcc` or `clang`),<sup>1</sup> or run `make` as follows:
+
+```
+export CPPFLAGS="$CPPFLAGS -D_NERD"
+make
+```
+<sup>1</sup> Consult the [compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) page for more information.
 
 **2)** Once the icons are set, using any of the methods described above, run **clifm** with the `--icons` command line option, or, once in the program itself, just enter `icons on`. \
 That's it.
