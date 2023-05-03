@@ -867,7 +867,7 @@ autocmd TARGET cmd,cmd,cmd
 
 `TARGET` specifies the object to which subsequent commands will apply. It can match either directory names (paths) or workspaces. 
 
-1. To match directory names use a glob pattern. If no glob metacharacter is provided, the string will be compared as is to the current working directory. To invert the meaning of a pattern, prepend an exclamation mark. To match all directories under an specific directory (including this directory itself) use the double asterisk (`**`). A few examples:
+1. To match directory names use a glob pattern. If no glob metacharacter is provided, the string will be compared as is to the current working directory. To invert the meaning of a pattern, prepend an exclamation mark. To match all directories under a specific directory (including this directory itself) use the double asterisk (`**`). A few examples:
 
 | Target | Description |
 | --- | --- |

@@ -301,7 +301,7 @@ The [fzfsel plugin](https://github.com/leo-arch/clifm/blob/master/plugins/fzfsel
 
 The user will be prompted to mark some selected files (you need to install `FZF` first), which then will be passed as parameters to the corresponding command, in this case `ls -l`.
 
-If you need to specify an specific position for marked selected files in your command, use the `%f` placeholder as follows:
+If you need to specify a specific position for marked selected files in your command, use the `%f` placeholder as follows:
 
 ```sh
 * cp %f /misc/docs
@@ -332,7 +332,7 @@ ds='**'
 
 #### 1. How _Etiqueta_ works?
 
-File tags are created via symbolic links using an specific directory under the user's profile: `${XDG_CONFIG_DIR:-/home/USER/.config}/clifm/profiles/USER/tags`.
+File tags are created via symbolic links using a specific directory under the user's profile: `${XDG_CONFIG_DIR:-/home/USER/.config}/clifm/profiles/USER/tags`.
 
 Every time a new tag is created, a new directory named as the tag itself is created in the `tags` directory. Tagged files are just symbolic links (named as the full path to the target file and replacing slashes by colons) to the actual files created in the appropriate directory. For example, if you tag `~/myfile.txt` as `work`, a symbolic link to `~/myfile.txt`, named `home:USER:myfile.txt` will be created in `tags/work`.
 

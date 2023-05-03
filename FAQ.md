@@ -135,9 +135,9 @@ See the [files selection](https://github.com/leo-arch/clifm/wiki/Common-Operatio
 
 ### :large_blue_diamond: What is the difference between selected and tagged files?
 
-Both selected and tagged files are marks set on files. However, and unlike selection, when you tag a file you place it under an specific category (or tag), say, `docs`, `important`, or `work` (you can create as many tags as you like, and you can place as many files as you want under any of these tags).
+Both selected and tagged files are marks set on files. However, and unlike selection, when you tag a file you place it under a specific category (or tag), say, `docs`, `important`, or `work` (you can create as many tags as you like, and you can place as many files as you want under any of these tags).
 
-A few basic tag operations:                                                                                                                        
+A few basic tag operations:
 
 | Command | Description |
 | --- | --- |
