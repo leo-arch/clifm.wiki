@@ -109,7 +109,7 @@ However, this imposed a challenge on us: how to remain fast and simple and, at t
 
 * **Portability**: Portability is also important to us. We try to keep **clifm** running on as many operating systems/CPU architectures as possible. Currently tested and running flawlessly on [these platforms](https://github.com/leo-arch/clifm#support).
 
-* **Privacy and security**: Zero data collection. By itself, **clifm** will never submit any data over the Internet, simply because it's not connected to the outside world at all. You can even run incognito via the [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode), or just disable commands history by simply entering `history off`. Concerned about security? We too. Take a look at our [security section](https://github.com/leo-arch/clifm/wiki/Specifics#security). 
+* **Privacy and security**: Zero data collection. By itself, **clifm** will never submit any data over the Internet, simply because it's not connected to the outside world at all. You can even run incognito via the [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode), or just disable commands history by entering `history off`. Concerned about security? We too. Take a look at our [security section](https://github.com/leo-arch/clifm/wiki/Specifics#security). 
 
 * **Code quality**: Though perfect, bug-free code is nearly impossible, we do try to do our best in this field. Consult our [code quality standards](https://github.com/leo-arch/clifm/tree/master/src#2-code-quality) for more details.
 
@@ -193,7 +193,7 @@ cd clifm
 sudo make install
 ```
 
-To uninstall the package just run
+To uninstall the package run
 
 ```sh
 sudo make uninstall
@@ -210,7 +210,7 @@ cd clifm
 make -f misc/termux/Makefile install
 ```
 
-To uninstall the package just run
+To uninstall the package run
 
 ```sh
 make -f misc/termux/Makefile uninstall
@@ -228,7 +228,7 @@ cd clifm
 make -f misc/cygwin/Makefile install
 ```
 
-To uninstall the package just run
+To uninstall the package run
 
 ```sh
 make -f misc/cygwin/Makefile uninstall
@@ -245,7 +245,7 @@ cd clifm
 make -f misc/haiku/Makefile install
 ```
 
-To uninstall the package just run
+To uninstall the package run
 
 ```sh
 make -f misc/haiku/Makefile uninstall
@@ -312,7 +312,7 @@ The following commands/keybindings are also available:
 
 A convenient way of getting full information about **clifm** commands is via the `ih` action, bound by default to the interactive help plugin ([ihelp.sh](https://github.com/leo-arch/clifm/blob/master/plugins/ihelp.sh)).
 
-Just type `ih` to run the plugin (it depends on [FZF](https://github.com/junegunn/fzf)) and select the command you want to obtain information about.
+Type `ih` to run the plugin (it depends on [FZF](https://github.com/junegunn/fzf)) and select the command you want to obtain information about.
 
 ---
 
@@ -393,7 +393,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media) |
 | | `--no-apparent-size` | Print file sizes as _used blocks_ instead of used bytes (apparent size) |
 | | `--no-bold` | Disable bold colors (applies to all color schemes) |
-| | `--no-cd-auto` | By default, **clifm** changes to directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or file name (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
+| | `--no-cd-auto` | By default, **clifm** changes directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or file name (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
 | | `--no-classify` | Do not append file type indicators<sup>1</sup> |
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
 | | `--no-color` | Disable colors<sup>1</sup> |
@@ -670,7 +670,7 @@ If the **autocd** and **auto-open** functions are enabled, which is the default,
 
 Arguments: **[-filetype] [-x] [DIR]**
 
-This is the **quick search** function. Just type `/` followed by a search pattern and **clifm** will list all matches in the current working directory (or in _DIR_, if specified).
+This is the **quick search** function. Type `/` followed by a search pattern and **clifm** will list all matches in the current working directory (or in _DIR_, if specified).
 
 Three search strategies are available: `glob-only`, `regex-only`, and `glob-regex` (default). The first evaluates search patterns only as glob expressions (e.g. `/*.pdf`), the second only as regular expressions (e.g. `/.*\.pdf$`), and the third first as glob and, if no matches are found, as regular expressions. This behavior can be customized in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), via the `SearchStrategy` option.
 
@@ -760,7 +760,7 @@ Use the `edit` subcommand to add, remove or modify custom actions (using `APP` i
 
 The aim of this function is to allow the user to easily add custom commands and functions to **clifm**. In other words, the actions function is a plugins capability.
 
-The general procedure is quite simple:
+The general procedure is as follows:
 
 **a)** Bind a custom action name to an executable file written in any language you want, be it a shell or a Python script, a C program or whatever you like (using the `actions.clifm` file located in the configuration directory). For example: 
 
@@ -785,11 +785,11 @@ Arguments: **[import FILE] [list] [NAME]**
 Consult the [aliases section](https://github.com/leo-arch/clifm/wiki/Customization#aliases).
 
 <!---
-With no argument (or with `list`), it prints the list of available aliases, if any. To get information about an specific alias, just type `alias` followed by the corresponding alias name. To write a new alias simply enter `edit` (or press <kbd>F10</kbd>) to open the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
+With no argument (or with `list`), it prints the list of available aliases, if any. To get information about an specific alias, type `alias` followed by the corresponding alias name. To write a new alias enter `config` (or press <kbd>F10</kbd>) to open the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
 
 To import aliases from a file, provided it contains aliases in the specified form, use the `import` option. Aliases conflicting with some of the internal commands won't be imported.
 
-However, a neat usage for the alias function is not so much to bind short keys to commands, but to files and directories visited regularly. In this way, it is possible to bind as many files or directories, no matter how deep they are in the filesystem, to very short strings, even single characters. For example, `alias w='/some/file/deep/in/the/filesystem'`. Now, no matter where we are, we can just enter `w`, provided **autocd** and/or **auto-open** function are enabled, to access the file or directory we want. Theoretically at least, this procedure could be repeated until the system memory is exhausted.
+However, a neat usage for the alias function is not so much to bind short keys to commands, but to files and directories visited regularly. In this way, it is possible to bind as many files or directories, no matter how deep they are in the filesystem, to very short strings, even single characters. For example, `alias w='/some/file/deep/in/the/filesystem'`. Now, no matter where we are, we can enter `w`, provided **autocd** and/or **auto-open** function are enabled, to access the file or directory we want. Theoretically at least, this procedure could be repeated until the system memory is exhausted.
 
 To create multiple aliases for files at once, this is the recommended procedure:
 
@@ -803,7 +803,7 @@ alias b1='file2'
 alias c1='file3'
 ```
 
-**NOTE**: Make sure alias names do not conflict with other commands, either internal or external. To bypass the conflicts check, performed automatically by the `alias import` command, you can just edit the aliases file manually.
+**NOTE**: Make sure alias names do not conflict with other commands, either internal or external. To bypass the conflicts check, performed automatically by the `alias import` command, you can edit the aliases file manually.
 
 4) Finally, import this file with the alias function: `alias import tmp_file`. Now, you can access any of these files by entering just a few characters: a1, b1, and c1.
 -->
@@ -824,7 +824,7 @@ Arguments: **[h, hist] [clear] [!ELN]**
 
 Unlike `cd ..`, which sends you to the parent directory of the current directory, the `back` command (with no argument) sends you back to the previously visited directory.
 
-**Clifm** keeps a record of all visited directories. You can see this list by typing `b hist`, or `b h`, and you can access any element in this list by simply passing the corresponding ELN in this list (preceded by an exclamation mark) to the back command. Example:
+**Clifm** keeps a record of all visited directories. You can see this list by typing `b hist`, or `b h`, and you can access any element in this list by passing the corresponding ELN in this list (preceded by an exclamation mark) to the back command. Example:
 
 ```sh
 :) > ~ $ bh
@@ -841,7 +841,7 @@ Finally, you can also clear this history list by typing `b clear`.
 
 Automatic maintainance is performed on this list: invalid directories are skipped and removed.
 
-If you want to go forth, instead of backwards, in the directory history list, just use the [forth command](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth).
+If you want to go forth, instead of backwards, in the directory history list, use the [forth command](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth).
 
 The best way of navigating the directory history list, however, is via the [directory jumper function](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) using the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je). Take a look at the [`dh` command](#dh-path-eln) as well.
 
@@ -855,7 +855,7 @@ _Bleach_ is a built-in file names cleaner (based on [detox](https://github.com/d
 
 _Bleach_ cleans file names up either by removing unsafe (extended-ASCII/Unicode) characters without an ASCII alternative/similar character, or by translating these unsafe characters into an alternative ASCII character based on familiarity/similarity.<sup>1</sup>
 
-These following simple rules are used to compose clean/safe file names:
+These following rules are used to compose clean/safe file names:
 
 * NUL (`\0`) and slash (`/`) characters are completely disallowed
 * Only characters from the [Portable Filename Characters Set](https://dwheeler.com/essays/fixing-unix-linux-filenames.html#standards) (a-zA-Z0-9._-) are allowed
@@ -965,7 +965,7 @@ By default, the `c`, `m`, and `r` commands execute **cp**(1), **mv**(1), and **r
 
 **b)** _Permanently_. Use the `cpCmd`, `mvCmd`, and `rmForce` options in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to permanently set any of these commands to non-interactive mode.
 
-To use these commands without any of these arguments, or with any other argument you need, just use the corresponding shell command. For instance, enter `cp -arf sel` instead of `c sel`. Of course, you can also write some [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) to use your preferred shell commands, for example, `c='cp -avp'`.
+To use these commands without any of these arguments, or with any other argument you need, use the corresponding shell command. For instance, enter `cp -arf sel` instead of `c sel`. Of course, you can also write some [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) to use your preferred shell commands, for example, `c='cp -avp'`.
 
 **Clifm** supports `advcp`, `wcp`, and `rsync` to copy files (they include a progress bar). To use them instead of `cp` set the corresponding option (`cpCmd`) in the configuration file. If `advcp` is selected, the command used is `advcp -giRp` (or `advcp -gRp` for non-interactive mode). If `rsync` is selected instead, the command used is `rsync -avP`. `wcp` takes no argument.\
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi` (`advmv -g` for non-interactive mode).
@@ -1018,7 +1018,7 @@ Show this list of commands. A more convenient way of getting information about *
 
 Arguments: **[edit [APP]] [dump] [reset]**
 
-Use the `edit` subcommand to open/edit the main [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) (<kbd>F10</kbd> key is also available). If an application is specified (for example `config edit vi`), it will be used to open the file (otherwise, the default associated program is used). Note that, since `edit` is the default action, it can be omitted: run just `config` to open the configuration file, or `config vi` to open it using `vi`.
+Use the `edit` subcommand to open/edit the main [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) (<kbd>F10</kbd> key is also available). If an application is specified (for example `config edit vi`), it will be used to open the file (otherwise, the default associated program is used). Note that, since `edit` is the default action, it can be omitted: run `config` to open the configuration file, or `config vi` to open it using `vi`.
 
 Use the `reset` subcommand to generate a fresh configuration file and create a backup copy of the old one (named `clifmrc.YYYYMMDD@HH:MM:SS`).
 
@@ -1057,9 +1057,9 @@ If **rsync**(1) is found, it will be used as follows: `rsync -aczvAXHS --progres
 
 Arguments: **[QUERY] [PATH] [!ELN]**
 
-With no parameters, it prints the directory history list.<sup>1</sup> To filter this list just pass a query string: only entries matching this string will be displayed. In both cases, TAB completion is available. For example: `dh down<TAB>` will list only those entries matching "down" (fuzzily, if `fuzzy-matching` is enabled).
+With no parameters, it prints the directory history list.<sup>1</sup> To filter this list pass a query string: only entries matching this string will be displayed. In both cases, TAB completion is available. For example: `dh down<TAB>` will list only those entries matching "down" (fuzzily, if `fuzzy-matching` is enabled).
 
-To access an specific entry, you can pass the entry number preceded by an exclamation mark. For example, if you want the entry number 12, just enter `dh !12` to change to the corresponding directory.
+To access an specific entry, you can pass the entry number preceded by an exclamation mark. For example, if you want the entry number 12, enter `dh !12` to change to the corresponding directory.
 
 Finally, if an absolute path is passed as first parameter, `dh` works just as the `cd` command.
 
@@ -1233,7 +1233,7 @@ Basic usage of the `j` command:
 
 <sup>1</sup> Both the slash and te backslash could be used together in one command. For example, `j a\ b/` tells `Kangaroo` to search for an entry whose first path segment contains `a` and whose last segment contains `b`.
 
-**NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, **clifm** will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion. Otherwise, it will be ignored. You can also use TAB completion to print the list of matches for the current query string. For example: `j - c`<kbd>TAB</kbd> to list all entries in the directory history list containing a dash (`-`) and a `c`.
+**NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, **clifm** will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion. Otherwise, it will be ignored. You can also use TAB completion to print the list of matches for the current query string. For example: `j - c`<kbd>TAB</kbd> to list all entries in the directory history list containing a dash (`-`) and a `c`.
 
 <p align="center"><img src="https://i.postimg.cc/T293np07/jcmd-suggestion.png"></p>
 
@@ -1257,7 +1257,7 @@ Thus,
 
 `jo` allows to specify an order number (the left most value in the jump list) instead of a string or a file name, in which case no matching process is performed.
 
-Finally, `jl` just prints the matches for the given query string(s), but without changing the current directory. Examples:
+Finally, `jl` prints the matches for the given query string(s), but without changing the current directory. Examples:
 
 | Command | Description |
 | --- | --- |
@@ -1268,9 +1268,9 @@ Finally, `jl` just prints the matches for the given query string(s), but without
 
 To shrink the database use the `--purge` option. Without parameters, non-existent (un-stat'able directories) are removed from the database. If a numeric parameter is passed, instead, all entries ranked below this number will be removed. For example, to remove all entries ranked below 100: `j --purge 100`.
 
-`je` and `j --edit` can be used to manually edit the database file. This is useful, for example, to remove an specific directory from the database: just remove the corresponding line, save, and quit the editor.
+`je` and `j --edit` can be used to manually edit the database file. This is useful, for example, to remove an specific directory from the database: remove the corresponding line, save, and quit the editor.
 
-**NOTE**: An alternative way of navigating the jump database is using the [jumper plugin](https://github.com/leo-arch/clifm/blob/master/plugins/jumper.sh) (located in the plugins directory and bound by default to the `++` action name), which uses `FZF` to enable fuzzy searches. Just enter `++` to perform a fuzzy search over the jump database.
+**NOTE**: An alternative way of navigating the jump database is using the [jumper plugin](https://github.com/leo-arch/clifm/blob/master/plugins/jumper.sh) (located in the plugins directory and bound by default to the `++` action name), which uses `FZF` to enable fuzzy searches. Enter `++` to perform a fuzzy search over the jump database.
 
 ---
 
@@ -1406,7 +1406,7 @@ Arguments: **[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]**
 
 **1. The configuration file**
 
-The `net` command manages connections to remote file systems via a simple samba-like configuration file (`$HOME/.config/clifm/profiles/PROFILE/nets.clifm`). Here you can specify multiple remotes and options for each of these remotes.<sup>1</sup> The syntax of this file is as follows:
+The `net` command manages connections to remote file systems via a samba-like configuration file (`$HOME/.config/clifm/profiles/PROFILE/nets.clifm`). Here you can specify multiple remotes and options for each of these remotes.<sup>1</sup> The syntax of this file is as follows:
 
 | Option | Values | Example | Description |
 | --- | --- | --- | --- |
@@ -1492,7 +1492,7 @@ If the device data is unknown, as it often happens when it comes to removable de
 | `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` using the mount command and the mounpoint specified in the confifuration file, and automatically cd into the corresponding mountpoint. Since `mount` is the default action, it can be omitted: `net smb_work` |
 | `u, unmount NAME` | `net u smb_work` | Unmount the remote named `smb_work` using the unmount command specified in the configuration file. TAB completion is available for this function too |
 
-**NOTE**: If you only need to copy some files to a remote location (including mobile phones) without the need to mount the resource, you can make use of the [cprm.sh](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) plugin, bound by default to the `cr` action. Just set up your remotes (`cr edit`) and then simply send the file you want (`cr FILE`). That's all.
+**NOTE**: If you only need to copy some files to a remote location (including mobile phones) without the need to mount the resource, you can make use of the [cprm.sh](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) plugin, bound by default to the `cr` action. Set up your remotes (`cr --edit`) and then send the file you want (`cr FILE`). That's all.
 
 ---
 
@@ -1502,9 +1502,9 @@ Arguments: **ELN/FILE [APPLICATION]**
 
 Open _FILE_, which can be either a directory, in which case it works just like the cd command, a regular file, or a symbolic link to either of the two. For example: `o 12` (or just `o12`), `o filename`, `o /path/to/filename`.
 
-By default, the open function will open files with the default application associated to them via `Lira`, the built-in resource opener (see the [mime command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime)). However, if you want to open a file with a different application, use the [ow command](#ow-elnfilename-application) or just add the application name as second parameter, e.g. `o 12 leafpad`.
+By default, the open function will open files with the default application associated to them via `Lira`, the built-in resource opener (see the [mime command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime)). However, if you want to open a file with a different application, use the [ow command](#ow-elnfilename-application), or add the application name as second parameter, e.g. `o 12 leafpad`.
 
-If you want to run the program in the background, simply add the ampersand character, as usual: `o 12 &`, `o 12&`, `o12&`, or (if auto-open es enabled) just `12&`.
+If you want to run the program in the background, add the ampersand character, as usual: `o 12 &`, `o 12&`, `o12&`, or (if auto-open es enabled) just `12&`.
 
 If the file to be opened is an archive/compressed file, the archive function (see the [ad command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad)) will be executed instead.
 
@@ -1554,7 +1554,7 @@ Arguments: **ELN/FILENAME [APP]**
 
 If no application is specified, print a list of available applications associated to _ELN/FILENAME_ (either via its MIME type or file name), allowing the user to choose one of these applications, and then open the file with the selected application. In simple words, this is what in most GUI file managers is called `Open with...`. Available applications are taken from the [MIME list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm), and only actually installed applications are listed.
 
-This command supports TAB completion: just type `ow filename <TAB>` and those applications able to open _FILENAME_ will be listed.
+This command supports TAB completion: type `ow filename <TAB>` and those applications able to open _FILENAME_ will be listed.
 
 ---
 
@@ -1590,7 +1590,7 @@ Edit file permissions (Ctrl-d to quit)
 > rw-------
 ```
 
-In this example, as seen in the permissions template, the file whose ELN is 12 has read/write permissions for the file owner, while none for group and others. To change these permissions we just edit the template. For instance, if we want to make the file executable by the owner of the file and the group:
+In this example, as seen in the permissions template, the file whose ELN is 12 has read/write permissions for the file owner, while none for group and others. To change these permissions edit the template. For instance, if we want to make the file executable by the owner of the file and the group:
 
 ```sh
 > rwx--x---
@@ -1630,7 +1630,7 @@ Set it to any positive integer greater than 1 to run the pager only when the amo
 
 Once in the pager, press <kbd>Down</kbd>, <kbd>Space</kbd> or <kbd>Enter</kbd> to move downwards one line, or <kbd>PageDown</kbd> to move downwards an entire page. To go upwards, use the shortcuts provided by your terminal emulator, for example, <kbd>Alt-PageUp</kbd> or <kbd>Alt-Up</kbd>. Press <kbd>c</kbd>, <kbd>p</kbd>, or <kbd>q</kbd> keys to stop the pager, and <kbd>h</kbd> or <kbd>?</kbd> for help.
 
-**Note**: An alternative pager is also available via the [pager.sh](https://github.com/leo-arch/clifm/blob/master/plugins/pager.sh) plugin, bound by default to the `gg` action. Just enter `gg`.
+**Note**: An alternative pager is also available via the [pager.sh](https://github.com/leo-arch/clifm/blob/master/plugins/pager.sh) plugin, bound by default to the `gg` action. To run it, enter `gg`.
 
 ---
 
@@ -1654,11 +1654,11 @@ Arguments: **[set NAME, list, edit [APP], reload, unset]**
 
 The `prompt` command is an easy means of temporarily changing the current prompt. Enter `prompt` or `prompt list` to list available prompts (taken from the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm): `$HOME/.config/clifm/prompts.clifm`).
 
-To try a new prompt just issue this command: `prompt set cool_prompt`. The current prompt will be changed to `cool_prompt`. Note that, since `set` is the default action, it can be omitted: `prompt cool_prompt`.
+To try a new prompt issue this command: `prompt set cool_prompt`. The current prompt will be changed to `cool_prompt`. Note that, since `set` is the default action, it can be omitted: `prompt cool_prompt`.
 
 Use the `edit` parameter to edit prompts to your liking (opening the file with `APP` if specified, or with the default associated application otherwise). The current prompt will be automatically updated to reflect the changes.
 
-You can permanently set your cool prompt in the color schemes file (via the `cs edit` command): just set the `Prompt` line to whatever you like, either a prompt code or a prompt name (as defined in the prompts file). For example, `Prompt="\x1b[0m\$ > "` or `Prompt="cool_prompt"`.
+You can permanently set your cool prompt in the color schemes file (via the `cs edit` command): set the `Prompt` line to whatever you like, either a prompt code or a prompt name (as defined in the prompts file). For example, `Prompt="\x1b[0m\$ > "` or `Prompt="cool_prompt"`.
 
 Consult the [prompt section](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) for more information.
 
@@ -1692,7 +1692,7 @@ Remove files and/or directories in bulk using a text editor.
 
 Once in the editor, remove the lines corresponding to the files you want to delete, save changes and close the editor. Removed file names will be listed and the user asked for confirmation to actually remove these files. 
 
-An alternative way of removing files in bulk is via the selection function: [select a few files here and there](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection), and then just enter `r sel`.
+An alternative way of removing files in bulk is via the selection function: [select a few files here and there](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection), and then enter `r sel`.
 
 ---
 
@@ -1829,7 +1829,7 @@ Arguments: **[edit [APP]]**
 
 Preview files in the current directory in full screen. **fzf**(1) is required. <kbd>Alt--</kbd> is also available.
 
-To edit the previewer configuration file, just enter `view edit`, or `view edit vi` to open it with an specific application, in this case **vi**(1).
+To edit the previewer configuration file, enter `view edit`, or `view edit vi` to open it with an specific application, in this case **vi**(1).
 
 Since version 1.8.1, this command allows files selection. Mark files with <kbd>TAB</kbd> and then press <kbd>Enter</kbd> or <kbd>Right</kbd> to confirm: marked files will be automatically sent to the Selection box.
 
@@ -1948,9 +1948,9 @@ Some of the above keybindings might not work on your console/terminal emulator, 
 
 #### 1) Default keybindings will just not work:
 
-* _Haiku terminal_: Most of these keybindings won't work on the Haiku terminal, since <kbd>Alt</kbd> plays here the role <kbd>Ctrl</kbd> usually plays in most other systems (see the [Haiku documentation](https://www.haiku-os.org/docs/userguide/en/keyboard-shortcuts.html)). To fix this just [set your custom keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings).
+* _Haiku terminal_: Most of these keybindings won't work on the Haiku terminal, since <kbd>Alt</kbd> plays here the role <kbd>Ctrl</kbd> usually plays in most other systems (see the [Haiku documentation](https://www.haiku-os.org/docs/userguide/en/keyboard-shortcuts.html)). To fix this [set your custom keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings).
 
-* _Kernel built-in console_: Key sequences involving <kbd>Shift</kbd> (<kbd>Shift-Up</kbd>, <kbd>Shift-Left</kbd>, and <kbd>Shift-Right</kbd> in our case) will just not work. You can either bind the corresponding functions to another keybinding or just use the alternative key sequences instead: <kbd>Alt-u</kbd>, <kbd>Alt-j</kbd>, and <kbd>Alt-k</kbd> respectively
+* _Kernel built-in console_: Key sequences involving <kbd>Shift</kbd> (<kbd>Shift-Up</kbd>, <kbd>Shift-Left</kbd>, and <kbd>Shift-Right</kbd> in our case) will just not work. You can either bind the corresponding functions to another keybinding or use the alternative key sequences instead: <kbd>Alt-u</kbd>, <kbd>Alt-j</kbd>, and <kbd>Alt-k</kbd> respectively
 
 #### 2) Keybindings are not bound/recognized by the console/terminal emulator:
 
@@ -1977,7 +1977,7 @@ keymap="us.clifm.kbd"
 ```
 **Note**: For more information about this issue, consult [this article](https://www.emacswiki.org/emacs/MetaKeyProblems) from the `EmacsWiki` \
 **Note 2**: **Clifm** provides a copy of [us.clifm.kbd](https://github.com/leo-arch/clifm/blob/master/misc/freebsd/us.clifm.kbd). For other keymaps, you need to manually create the keymap file as described here. \
-**Note 3**: If you prefer not to go through all this hassle, you can just use <kbd>Esc</kbd> instead of <kbd>Alt</kbd>, for example, <kbd>Esc-.</kbd> instead of <kbd>Alt-.</kbd> to toggle hidden files on-off.
+**Note 3**: If you prefer not to go through all this hassle, you can use <kbd>Esc</kbd> instead of <kbd>Alt</kbd>, for example, <kbd>Esc-.</kbd> instead of <kbd>Alt-.</kbd> to toggle hidden files on-off.
 
 * On _OpenBSD_:
 1) Copy `/etc/examples/wsconsctl.conf` to `/etc` (if it does not already exist)

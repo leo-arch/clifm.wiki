@@ -76,7 +76,7 @@ If the **auto-suggestions** system is enabled, `Documents` will be automatically
 
 where the underscore represents the current cursor position.
 
-To accept the given suggestion, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd>: the text typed so far will be automatically replaced by the corresponding suggestion.
+To accept the given suggestion, press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd>: the text typed so far will be automatically replaced by the corresponding suggestion.
 
 For more information about the suggestions system, consult the [suggestions page](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions).
 
@@ -110,7 +110,7 @@ By default, and unlike the **ls**(1) shell command, **clifm** lists files automa
 <sup>1</sup> In the last years there have been some projects aimed to implement an `autols` function on regular shells. See [auto-ls.fish](https://github.com/mattmc3/auto-ls.fish), [autols](https://github.com/ayosec/autols), and [auto-ls](https://github.com/desyncr/auto-ls). \
 <sup>2</sup> Only provided that `/some/deep/directory` has been already visited and is in the jump database. See the [jump section](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) for more information. \
 <sup>3</sup> [Fastback function](https://github.com/leo-arch/clifm/wiki/Introduction#fastback): Each dot (`.`) after the first two dots means one more directory to go up. Thus, to go up four directories at once enter 5 dots: `.....` (the corresponding target will be suggested) \
-<sup>4</sup> Once in the bookmark screen, just enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks  section](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks). \
+<sup>4</sup> Once in the bookmark screen, enter the ELN corresponding to the desired file/directory or its shortcut. See the [bookmarks  section](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks). \
 <sup>5</sup> A directory must be already pinned. See the [pin command](https://github.com/leo-arch/clifm/wiki/Introduction#pin).
 
 ---
@@ -234,7 +234,7 @@ or using wildcards:
 s *.conf -r :/etc
 ```
 
-Just as in the case of the search function, inverse matching is supported for patterns, either wildcards or regular expressions. To invert or reverse the meaning and action of a pattern, just prepend an exclamation mark (`!`). E.g., to select all non-hidden regular files in the `Documents` directory, issue this command:
+Just as in the case of the search function, inverse matching is supported for patterns, either wildcards or regular expressions. To invert or reverse the meaning and action of a pattern, prepend an exclamation mark (`!`). E.g., to select all non-hidden regular files in the `Documents` directory, issue this command:
 
 ```sh
 s !^\. -r :Documents
@@ -289,7 +289,7 @@ If using the TAB completion in FZF mode, you can operate only on _some_ selected
 CMD sel<TAB>
 ```
 
-**Note**: since version 1.9.9 the `s:` construct can be used as well. Unlike `sel`, however, this new construct can be used as first word (i.e. it does not need to be preceded by a command). For example, to list all selected files just type `s:<TAB>`. 
+**Note**: since version 1.9.9 the `s:` construct can be used as well. Unlike `sel`, however, this new construct can be used as first word (i.e. it does not need to be preceded by a command). For example, to list all selected files type `s:<TAB>`. 
 
 The list of selected files will be displayed. Choose one or more of them (use <kbd>TAB</kbd> to mark entries) to operate only on those specific files. For example, to print the file properties of some specific selected files: `p sel<TAB>`, select the files you want via <kbd>TAB</kbd>, press <kbd>Enter</kbd> or <kbd>Right</kbd> (marked files will be inserted into the command line), and the press <kbd>Enter</kbd> to run the command, as usual.
 
@@ -312,13 +312,13 @@ Marked selected files will be inserted in the place of `%f`. If `%f` is not spec
 #### 2.2 Deselecting files
 There are several ways of deselecting files, all of them involving the `ds` command:
 
-**a**. Just enter `ds`: you'll be prompted to select files to be deselected. To deselect all selected files at once, enter `ds *` or press <kbd>Alt-d</kbd>.
+**a**. Enter `ds`: you'll be prompted to select files to be deselected. To deselect all selected files at once, enter `ds *` or press <kbd>Alt-d</kbd>.
 
 **b**. Type `ds <TAB>`: if running in FZF mode, you'll see the list of currently selected files. Mark (using the <kbd>TAB</kbd> key) those files to be deselected and then press <kbd>Enter</kbd>.
 
-**c**. Via the `fzfdesel` plugin, bound by default to the `**` action. To invoke this plugin, just enter `**`. Here you can fuzzy search/filter  selected files and easily mark those you want for deselection. You can mark individual files, all of them, just as invert the current selection. Once done, just press <kbd>Enter</kbd>.
+**c**. Via the `fzfdesel` plugin, bound by default to the `**` action. To invoke this plugin, enter `**`. Here you can fuzzy search/filter  selected files and easily mark those you want for deselection. You can mark individual files, all of them, just as invert the current selection. Once done, press <kbd>Enter</kbd>.
 
-**NOTE**: Given the flexibility of `fzfdesel`, you might want to replace the `ds` command by this plugin. To do so, just edit the configuration file (<kbd>F10</kbd> or `edit`) and create the corresponding alias:
+**NOTE**: Given the flexibility of `fzfdesel`, you might want to replace the `ds` command by this plugin. To do so, edit the configuration file (<kbd>F10</kbd> or `edit`) and create the corresponding alias:
 
 ```sh
 ds='**'
@@ -403,7 +403,7 @@ Let's suppose you have a tag named `work` which contains ten tagged files, but y
 ```sh
 p t:work<TAB>
 ```     
-The list of files tagged as `work` will be displayed via FZF. Now just mark the two files you need using <kbd>TAB</kbd>, press <kbd>Enter</kbd> or <kbd>Right</kbd>, and the full path to both files will be inserted into the command line. So, `p t:work` will be replaced by `p /path/to/work1.odt /path/to/work2.odt`.
+The list of files tagged as `work` will be displayed via FZF. Now mark the two files you need using <kbd>TAB</kbd>, press <kbd>Enter</kbd> or <kbd>Right</kbd>, and the full path to both files will be inserted into the command line. So, `p t:work` will be replaced by `p /path/to/work1.odt /path/to/work2.odt`.
 
 ---
 
@@ -417,7 +417,7 @@ Files searching is performed in **clifm** using the slash character (`/`). The g
 /PATTERN [-filetype] [-x] [DIR]
 ```
 
-Just type `/` followed by a glob or regular (or extended regular) expression, and **clifm** will list all matches in the current working directory. For example, both
+Type `/` followed by a glob or regular (or extended regular) expression, and **clifm** will list all matches in the current working directory. For example, both
 
 ```sh
 /*.pdf
@@ -649,7 +649,7 @@ You can list, access, create, delete, and edit bookmarks from the command line a
 
 With no argument, `bm` opens the bookmarks screen (<kbd>Alt-b</kbd> is also available). Here you can cd into the desired bookmark by entering either its ELN, shortcut, or name.
 
-In this screen you can also add, remove or edit your bookmarks by simply entering `e` to edit the bookmarks file (<kbd>F11</kbd> is available as well), which is simply a list of lines with this format:
+In this screen you can also add, remove or edit your bookmarks by entering `e` to edit the bookmarks file (<kbd>F11</kbd> is available as well), which is simply a list of lines with this format:
 
 ```sh
 [shortcut]name:path
@@ -663,7 +663,7 @@ For example:
 
 Edit here your bookmarks to your liking (either shortcut, name, or path can be edited).
 
-To delete a bookmark, just remove the corresponding line from the bookmarks file.
+To delete a bookmark, remove the corresponding line from the bookmarks file.
 
 **Note**: A handy use for the bookmarks function, provided the `expand-bookmarks` option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion and the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions).
 
@@ -715,7 +715,7 @@ p b:
 
 If looking for information about some specific command, take a look at the [complete list of commands](https://github.com/leo-arch/clifm/wiki/Introduction#list-of-commands). \
 Help for all internal commands is available via the `-h` or `--help` options. \
-You can also make use of help topics: just type `help <TAB>` to get the list of available topics.
+You can also make use of help topics: type `help <TAB>` to get the list of available topics.
 
 A few important tips before starting:
 
@@ -723,7 +723,7 @@ A few important tips before starting:
 
 **2)** Always try <kbd>TAB</kbd>: [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) is available for many things.
 
-**3)** Pay attention to **clifm**'s `suggestions`: whenever a possible completion/expansion is available, `Gemini`, the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), will print it next to the current cursor position: if that is what you want, just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion: the text typed so far will be automatically replaced by the given suggestion. Otherwise, the suggestion will be ignored. You can disable suggestions via the `--no-suggestions` command line option or setting `Suggestions` to `false`in the configuration file. 
+**3)** Pay attention to **clifm**'s `suggestions`: whenever a possible completion/expansion is available, `Gemini`, the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), will print it next to the current cursor position: if that is what you want, press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion: the text typed so far will be automatically replaced by the given suggestion. Otherwise, the suggestion will be ignored. You can disable suggestions via the `--no-suggestions` command line option or setting `Suggestions` to `false`in the configuration file. 
 
 ### Navigation
 | Command | Full description | Brief description |
@@ -737,7 +737,7 @@ A few important tips before starting:
 | `...` | [Fastback function](https://github.com/leo-arch/clifm/wiki/Introduction#fastback-function) | Each subsequent dot after the first two dots will be understood as an extra `/..`. In this case, we change to the parent directory of the current parent directory. TAB completion and suggestions are available |
 | `bd <TAB>` | [Backdir function](https://github.com/leo-arch/clifm/wiki/Introduction#bd) | Quickly change to any parent directory |
 | `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | [Back](https://github.com/leo-arch/clifm/wiki/Introduction#b-back) / [Forth](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth) | Go back in the directory history list (the previously visited directory). **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go forth in the directory history list |
-| `ws2` / <kbd>Alt-2</kbd> | [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) | Switch to the second workspace. To go back to the first workspace, just enter `ws1` or press <kbd>Alt-1</kbd> |
+| `ws2` / <kbd>Alt-2</kbd> | [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) | Switch to the second workspace. To go back to the first workspace, enter `ws1` or press <kbd>Alt-1</kbd> |
 | `mp` | | Change to a mountpoint |
 | `pin dir` | | Pin the directory named `dir` |
 | `,` | | Change to the pinned directory |
@@ -762,13 +762,13 @@ A few important tips before starting:
 | `s 1-4 8 19-26` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select multiple files in the current directory by ELN. `s <TAB>` is also allowed |
 | `sb` / <kbd>Alt-s</kbd> | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | List currently selected files |
 | `ds` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Deselect a few files. Use `ds *` or <kbd>Alt-d</kbd> to deselect all files at once |
-| `bm` / <kbd>Alt-b</kbd> | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Open the bookmarks screen. Here you can select the desired bookmark by just entering the corresponding ELN, shortcut, or name.<sup>1</sup> You can also specify the desired bookmark in the command line as follows: `bm NAME`, where `NAME` is a bookmark name (TAB completion is available: `bm <TAB>`) |
+| `bm` / <kbd>Alt-b</kbd> | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Open the bookmarks screen. Here you can select the desired bookmark by entering the corresponding ELN, shortcut, or name.<sup>1</sup> You can also specify the desired bookmark in the command line as follows: `bm NAME`, where `NAME` is a bookmark name (TAB completion is available: `bm <TAB>`) |
 | `bm add mydir/ md` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Bookmark the directory named `mydir/` as `md`. Regular files can also be bookmarked. To delete a bookmark run `bm del NAME` or `bm del <TAB>` to select the bookmark name to be deleted<sup>1</sup> |
 | `ta *.pdf :mypdfs` | [Tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) | Tag all PDF files in the current directory as `mypdfs` |
 | `p t:mypdfs` | [Tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) | Print the file properties of all files tagged as `mypdfs` |
 | `c sel` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Copy selected files into the current directory (since version 1.9.9 `s:` works exactly as `sel`: `c s:`)|
 | `c 34 file_copy` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Create a copy (named `file_copy`) of the file whose ELN is `34`. You can also use the [`d` command](https://github.com/leo-arch/clifm/wiki/Introduction#d-dup) to duplicate a file |
-| `m 45 3` | [Move/rename files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Move the file whose ELN is `45` to the directory whose ELN is `3`. To rename the file just issue `m 45`: a secondary prompt will be displayed to edit the file name inline. `m 45 NEW_NAME` is also allowed |
+| `m 45 3` | [Move/rename files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Move the file whose ELN is `45` to the directory whose ELN is `3`. To rename the file issue `m 45`: a secondary prompt will be displayed to edit the file name inline. `m 45 NEW_NAME` is also allowed |
 | `r sel mydir 27` | [Remove files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Remove all selected files, plus the directory named `mydir` and the file whose ELN is `27`. To remove files in bulk via a text editor use the [`rr` command](https://github.com/leo-arch/clifm/wiki/Introduction#rr). |
 | `t 12-18` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Send the files whose ELN's are `12` through `18` to the trash can |
 | `t del` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Select trashed files and remove them permanently. You can also use <kbd>TAB</kbd> (`t del <TAB>`) to get the complete list of trashed files, select a few, and then remove all of them from the trash can |

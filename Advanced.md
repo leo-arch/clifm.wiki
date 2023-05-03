@@ -27,11 +27,11 @@
 
 ### A. Description
 
-Plugins are just shell scripts or programs (written in any language) able to add, extend or improve **clifm** functionalities. Plugins are found in `DATADIR/clifm/plugins` (usually `/usr/local/share/clifm/plugins` or `/usr/share/clifm/plugins`).
+Plugins are shell scripts or programs (written in any language) able to add, extend or improve **clifm** functionalities. Plugins are found in `DATADIR/clifm/plugins` (usually `/usr/local/share/clifm/plugins` or `/usr/share/clifm/plugins`).
 
 You can copy these plugins to the local plugins directory (`$XDG_CONFIG_HOME/clifm/plugins`) and modify them to fit your needs. The local plugins directory takes precedence over the system-wide one. Of course, you can also write new plugins, in which case you can [create a pull request](https://docs.github.com/en/github/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request) to share your cool creations. See below the [writing plugins](#c-writing-plugins) section.
 
-Plugins are linked to action names via a simple [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/actions.clifm): you only need to enter the action name to execute the plugin (see the table below).
+Plugins are linked to action names via a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/actions.clifm): you only need to enter the action name to execute the plugin (see the table below).
 
 **NOTE**: When running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode), since no configuration file is read, plugins are disabled.
 
@@ -71,7 +71,7 @@ Plugins are linked to action names via a simple [configuration file](https://git
 | [wallpapper_setter.sh](https://github.com/leo-arch/clifm/tree/master/plugins/wallpaper_setter.sh) | `wall` | Set image as wallpaper | feh, xloadimage, hsetroot, or nitrogen (for X), [swww](https://github.com/Horus645/swww) or swaybg (Wayland) |
 | [xclip.sh](https://github.com/leo-arch/clifm/blob/master/plugins/xclip.sh) | | Copy the current line buffer to the clipboard via custom keybinding. See the plugin file itself for usage instructions. | [clipboard](https://github.com/Slackadays/Clipboard), wl-copy, xclip, xsel, pbcopy, termux-clipboard-set, clipboard, or clip |
 
-To run a plugin, say `pager.sh`, you only need to enter its corresponding action name, in this case, `gg`. To list available plugins and associated action names just run the [`actions` command](https://github.com/leo-arch/clifm/wiki/Introduction#actions).
+To run a plugin, say `pager.sh`, you only need to enter its corresponding action name, in this case, `gg`. To list available plugins and associated action names run the [`actions` command](https://github.com/leo-arch/clifm/wiki/Introduction#actions).
 
 **NOTE**: All plugins provide a `-h,--help` parameter for a brief usage description.
 
@@ -162,7 +162,7 @@ instructs **clifm** to select all files in the current directory ending with ".p
 
 The pipe (`CLIFM_BUS`) is deleted immediately after the execution of its content and recreated before running any other plugin.
 
-Plugins can also talk to **clifm** by just editing or modifying **clifm** files. For example, to select some files, just add those files to `CLIFM_SELFILE` (or delete this file to deselect all files):
+Plugins can also talk to **clifm** by editing or modifying **clifm** files. For example, to select some files, append those files to `CLIFM_SELFILE` (or delete this file to deselect all files):
 
 ```sh
 printf "%s" "$files" > "$CLIFM_SELFILE"
@@ -259,7 +259,7 @@ A [configuration file](https://github.com/leo-arch/clifm/blob/master/plugins/BFG
 | `USE_PISTOL` | `0` | Set to `1` to use pistol |
 | `PREVIEW_IMAGES` | `0` | Set to `1` to enable image previews |
 | `PLAY_MUSIC` | `0` | Set to `1` to automatically play sound files |
-| `ANIMATE_GIFS` | `0` | Set to `1` to animate GIF's instead of just displaying a static image |
+| `ANIMATE_GIFS` | `0` | Set to `1` to animate GIF's instead of displaying an static image |
 | `FALLBACK_INFO` | `1` | `BFG` will try to print file information if no previewing application is found. Set to `0` to disable this behavior |
 
 The `BFG` configuration file also allows you to specify applications to preview different kinds of files. It is highly recommended to set these values to prevent `BFG` from scanning the system looking for available applications. Setting these values will thus speed up the previewing process. Of course, you can also edit both `fzfnav` and `BFG` scripts to your liking, for example, adding custom previewing applications. If you decide to do this, bear in mind the logical structure of the previewing process:
@@ -303,7 +303,7 @@ Cached images are stored using `MD5` hashes instead of the original file names t
 
 ### Replacing BFG
 
-However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pistol` instead of `BFG` definitions for files previews. To use `scope`,just edit the `BFG.sh` script and set **USE_SCOPE** to 1 and **SCOPE_FILE** to the correct path to the scope.sh file (normally `$HOME/.config/ranger/scope.sh`). To use `pistol` instead, set **USE_PISTOL** to 1.
+However, `fzfnav` supports the use of both Ranger's `scope.sh` script and `pistol` instead of `BFG` definitions for files previews. To use `scope`, edit the `BFG.sh` script and set **USE_SCOPE** to 1 and **SCOPE_FILE** to the correct path to the scope.sh file (normally `$HOME/.config/ranger/scope.sh`). To use `pistol` instead, set **USE_PISTOL** to 1.
 
 Of course, you can always replace the `BFG` by the [shotgun](#shotgun).
 
@@ -311,7 +311,7 @@ Of course, you can always replace the `BFG` by the [shotgun](#shotgun).
 
 ## Git integration
 
-The `git_status.sh` plugin is not intended to be used as a normal plugin, that is, executed via an action name, but rather to be executed as a [prompt command](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Just call the script as a prompt command as follows:
+The `git_status.sh` plugin is not intended to be used as a normal plugin, that is, executed via an action name, but rather to be executed as a [prompt command](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Call the script as a prompt command as follows:
 
 ```bash
 promptcmd /usr/share/clifm/plugins/git_status.sh
@@ -334,7 +334,7 @@ Though **clifm** natively supports the use of icons, it is not enabled by defaul
 **1)** Get your icons set
 
 1.a) **emoji-icons**:
-* If using some major desktop environment you are more likely ready to go, since desktop environments usually provide emoji fonts by default. If not, just install the appropriate package: `noto-fonts-emoji` for Arch-based distributions, `fonts-noto-color-emoji` for Debian-based distros, and `google-noto-emoji-fonts`for those based on RedHat.
+* If using some major desktop environment you are more likely ready to go, since desktop environments usually provide emoji fonts by default. If not, install the appropriate package: `noto-fonts-emoji` for Arch-based distributions, `fonts-noto-color-emoji` for Debian-based distros, and `google-noto-emoji-fonts`for those based on RedHat.
 * By default, **clifm** is compiled with support for `emoji-icons`, so that no further action is required: it should work out of the box. 
 
 1.b) **icons-in-terminal**: 
@@ -361,14 +361,14 @@ make
 ```
 <sup>1</sup> Consult the [compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) page for more information.
 
-**2)** Once the icons are set, using any of the methods described above, run **clifm** with the `--icons` command line option, or, once in the program itself, just enter `icons on`. \
+**2)** Once the icons are set, using any of the methods described above, run **clifm** with the `--icons` command line option, or, once in the program itself, enter `icons on`. \
 That's it.
 
 ### Customizing icons
 
 For the time being there is no option to customize icons. However, if you feel adventurous, you can edit the source code and [recompile the program](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation). Icons are defined in the [icons.h](https://github.com/leo-arch/clifm/blob/master/src/icons.h) header file in the form of constants taken from [icons-in-terminal.h](https://github.com/leo-arch/clifm/blob/master/src/icons-in-terminal.h) (provided by the [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) project), [icons-nerdfont.h](https://github.com/leo-arch/clifm/blob/master/src/icons-nerdfont.h), and [icons-emoji.h](https://github.com/leo-arch/clifm/blob/master/src/icons-emoji.h).
 
-Changing icons is as simple as replacing the appropriate value for each icon you want to change (codepoints for `nerdonts` and `icons-in-terminal`, for example, `\u1234`, or the actual emoji if using rather `emoji-icons`). For example, the `icons.h` file specifies that (when using `icons-in-terminal` icons) the icon for files ending with `.pdf` is `ICON_PDF`, whose value is set to `FA_FILE_PDF_O`, defined as `\ue27a` in `icons-in-terminal.h`. So, to change the icon for file names ending with `.pdf` you only need to edit the value of `ICON_PDF` in `icons.h`. You can choose one of the following procedures:
+Changing icons is done by replacing the appropriate value for each icon you want to change (codepoints for `nerdonts` and `icons-in-terminal`, for example, `\u1234`, or the actual emoji if using rather `emoji-icons`). For example, the `icons.h` file specifies that (when using `icons-in-terminal` icons) the icon for files ending with `.pdf` is `ICON_PDF`, whose value is set to `FA_FILE_PDF_O`, defined as `\ue27a` in `icons-in-terminal.h`. So, to change the icon for file names ending with `.pdf` you only need to edit the value of `ICON_PDF` in `icons.h`. You can choose one of the following procedures:
 
 1) change the value of `ICON_PDF` to the Unicode code point you want, say `\u1234`:
 ```c
@@ -470,7 +470,7 @@ or, to exclude socket files:
 ft !=s
 ```
 
-Once you are done, just unset the filter:
+Once you are done, unset the filter:
 
 ```sh
 ft unset
@@ -492,7 +492,7 @@ Use the quick search function (supporting both regular expressions, wildcards, a
 
 When working with large lists of files, it is often useful to be able to quickly filter files, either by file name, MIME type, or file type.
 
-**1.** To filter files by **file name**, just use the appropriate glob expression and then hit <kbd>TAB</kbd>:<sup>1</sup>
+**1.** To filter files by **file name**, use the appropriate glob expression and then hit <kbd>TAB</kbd>:<sup>1</sup>
 
 ```sh
 p *.PDF<TAB>
@@ -519,7 +519,7 @@ You can also use a query string (which could be any of the MIME types found befo
 
 will print all files in the current directory whose MIME type includes the given query string, in this case, `image`.
 
-To directly operate on all files matching the given query, just use the `@QUERY` construct. For example, to get file properties for all image files:
+To directly operate on all files matching the given query, use the `@QUERY` construct. For example, to get file properties for all image files:
 
 ```sh
 p @image
@@ -546,7 +546,7 @@ Or, if you need rather the list of executable files:
 =x<TAB>
 ```
 
-To directly operate on _all_ files of a given file type, just use the `=FILE-TYPE-CHAR` construct. For example, to get file properties for all executable files and symlinks in the current directory:
+To directly operate on _all_ files of a given file type, use the `=FILE-TYPE-CHAR` construct. For example, to get file properties for all executable files and symlinks in the current directory:
 
 ```sh
 p =x =l
@@ -600,7 +600,7 @@ opens a [virtual directory](#virtual-directories) (via the `vt` plugin) automati
 
 <sup>1</sup> Technically, all files whose MIME type contains the string `image` 
 
-If you need rather to operate only on _some_ files of a given group, just hit <kbd>TAB</kbd> immediately after the corresponding expression:
+If you need rather to operate only on _some_ files of a given group, hit <kbd>TAB</kbd> immediately after the corresponding expression:
 
 ```sh
 p sel<TAB>
@@ -704,7 +704,7 @@ vt file1 file2 file3
 
 Once executed, the `vt` plugin will launch a new instance of **clifm** (on a new terminal emulator window)<sup>1</sup> where you can operate on the specified files as if they were just normal files. Once done, quit this new instance (via the `q` command) to return to the primary instance of **clifm**.
 
-<sup>1</sup> By default, the terminal emulator used is `xterm`, but can easily be customized by just editing the plugin script (`virtualize.sh`).
+<sup>1</sup> By default, the terminal emulator used is `xterm`, but can easily be customized by editing the plugin script (`virtualize.sh`).
 
 If navigating the file system, you can quickly go back to the virtual directory using the `-d` option:
 
@@ -747,7 +747,7 @@ or (using now a regular expression)
 ```sh
 /.*png$
 ```
-to list all files in the current directory ending with `.png`. Another simple example:
+to list all files in the current directory ending with `.png`. Another example:
 
 ```sh
 s .*\.[ch]
@@ -770,7 +770,7 @@ A better, because native, alternative to this procedure is the use of **clifm**'
 
 ## CD on quit
 
-This shell function allows your shell to cd into the last directory visited by **clifm** to keep directories in sync. The general procedure is quite simple: run **clifm** and, after exit, read the .last file and cd into the path specified there.
+This shell function allows your shell to cd into the last directory visited by **clifm** to keep directories in sync. The general procedure is as follows: run **clifm** and, after exit, read the `.last` file and cd into the path specified there.
 
 1) Customize the below function (you can find it in `/usr/share/clifm/functions/cd_on_quit.sh`) as you need:
 
@@ -792,7 +792,7 @@ c() {
 source /usr/share/clifm/functions/cd_on_quit.sh
 ```
 
-or just copy the function to your shell configuration file (e.g., `.bashrc`, `.zshrc`, etc).
+or copy the function to your shell configuration file (e.g., `.bashrc`, `.zshrc`, etc).
 
 3) Restart your shell (for changes to take effect)
 4) Run **clifm** using the name of the function below instead of the usual `clifm`:
@@ -843,7 +843,7 @@ p() {
 source /usr/share/clifm/functions/file_picker.sh
 ```
 
-or just copy the function to your shell configuration file (e.g., `.bashrc`, `.zshrc`, etc).
+or copy the function to your shell configuration file (e.g., `.bashrc`, `.zshrc`, etc).
 
 3) Restart your shell for changes to take effect.
 4) Run the `p` function:
@@ -868,7 +868,7 @@ You will be asked for a command to execute over selected files, for example: `ls
 clifm --list-and-quit --no-clear-screen --no-eln --no-classify --no-files-counter --show-hidden /bin
 ```
 
-To simplify this long command, just write an alias in the corresponding shell configuration file (say `~/.bashrc`):
+To simplify this long command, write an alias in the corresponding shell configuration file (say `~/.bashrc`):
 
 ```bash
 alias ls='clifm --list-and-quit --no-clear-screen --no-eln --no-classify --no-files-counter --show-hidden'
@@ -897,7 +897,7 @@ To achieve this source this file, `/usr/share/clifm/functions/subshell_notice.sh
 source /usr/share/clifm/functions/subshell_notice.sh
 ```
 
-Of course, you can just copy the following line to your shell configuration file (after the `PS1` assignment line):
+Of course, you can also copy the following line to your shell configuration file (after the `PS1` assignment line):
 
 ```sh
 [ -n "$CLIFM" ] && PS1="$PS1"'(clifm) '
@@ -964,7 +964,7 @@ The commands used to manage archives are `ac` and `ad`, the former for compressi
 
 ### 1. Archiving
 
-Archiving files, via the `ac` command, is quite straightforward and involves only two steps:
+Archiving files, via the `ac` command, involves only two steps:
 
 1) Select files to be archived. This can be done either via the [selection function](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) (`s`) or directly telling `ac` what files are to be archived:
 
@@ -998,7 +998,7 @@ The user will be presented with the following menu:
 [e]xtract [E]xtract-to-dir [l]ist [m]ount [r]epack [q]uit
 ```
 
-Just select the desired operation. That's it.
+Now select the desired operation. That's it.
 
 ---
 
@@ -1050,7 +1050,7 @@ Via **clifm**'s configuration file you can choose which implementation to invoke
 
 * `mvCmd`: Only two options are available: 0 = regular `mv`, and 1 = `advmv`. Parameters passed to `advmv` are `-gi SOURCE DEST`.
 
-**NOTE**: If you prefer a different implementation, or just a different command/parameters to copy or move files, just can make use of [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases). For example, if you want to use `rsync` instead of `cp` to copy big files, set an alias like this:
+**NOTE**: If you prefer a different implementation, or just a different command/parameters to copy or move files, you can make use of [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases). For example, if you want to use `rsync` instead of `cp` to copy big files, set an alias like this:
 
 ```bash
 alias bcp='rsync -avP'

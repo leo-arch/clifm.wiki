@@ -89,7 +89,7 @@ Up to version 1.6, most config files (exception made of `clifmrc`, the main conf
 
 Those already using previous versions of **clifm** will be asked, after installing and running the latest version for the first time, whether they want to automatically rename their configuration files using the new file extension. Files will only be renamed, so that nothing will be lost and the transition should be as smooth as possible.
 
-**Note**: In case some keyboard bindings do not work, just restart **clifm**.
+**Note**: In case some keyboard bindings do not work, restart **clifm**.
 
 #### Manual transition
 
@@ -116,7 +116,7 @@ m FILE.cfm FILE.clifm
 
 The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/local/share/clifm`), and if not found, it will be created anew with default values. In this file you can permanently set up **clifm** options, define [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases), [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands), and [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands).
 
-Access the configuration file via the [`config` command](https://github.com/leo-arch/clifm/wiki/Introduction#config) or just pressing <kbd>F10</kbd>.
+Access the configuration file via the [`config` command](https://github.com/leo-arch/clifm/wiki/Introduction#config) or pressing <kbd>F10</kbd>.
 
 The following is the list of options provided by the configuration file:
 
@@ -279,7 +279,7 @@ The [preview file](https://github.com/leo-arch/clifm/blob/master/misc/preview.cl
 
 #### BOOKMARKS FILE
 
-The bookmarks file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/bookmarks.clifm`. Just the list of the user's bookmarks used by the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) function.
+The bookmarks file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/bookmarks.clifm`. It is a list of user's bookmarks used by the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) function.
 
 #### HISTORY FILE
 
@@ -322,7 +322,7 @@ After getting an initial list of matches based on the query string(s) entered by
 
 There are however some further steps in the ranking process: **Bonus points**.
 
-Extra credits or penalties are assigned based on the directories last access time according to the following simple algorithms:
+Extra credits or penalties are assigned based on the directories last access time according to the following algorithms:
 
 | Lapse | Algorithm |
 | --- | --- |
@@ -351,7 +351,7 @@ Whenever a directory rank falls below `MinJumpRank` (by default `10`), it is for
 
 Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). The higher the value of `MaxJumpTotalRank`, the more time directories will be kept in the database. By contrast, the higher the value of `MinJumpRank`, the quicker directories will be removed from the database.
 
-**Note**: Directories visited in the last 24 hours, just as bookmarked/pinned directories, and current directories in one or more workspaces, will not be removed from the database, no matter what their rank is. This is why the total rank could be higher than `MaxJumpTotalRank` and nonetheless no entry in the database gets deleted. If you want a directory to be indefinetely kept in the database, just bookmark it.
+**Note**: Directories visited in the last 24 hours, just as bookmarked/pinned directories, and current directories in one or more workspaces, will not be removed from the database, no matter what their rank is. This is why the total rank could be higher than `MaxJumpTotalRank` and nonetheless no entry in the database gets deleted. If you want a directory to be indefinetely kept in the database, bookmark it.
 
 **Note 2**: The idea of `frecency` was, as far as I know, first devised and designed by Mozilla. See https://wiki.mozilla.org/User:Mconnor/Past/PlacesFrecency. However, it is also implemented, though using different algorithms, by different projects like [autojump](https://github.com/wting/autojump), [z.lua](https://github.com/skywind3000/z.lua), [zoxide](https://github.com/ajeetdsouza/zoxide), and [fasd](https://github.com/clvv/fasd). Recently, since version 0.1.5, [lsx](https://github.com/souvikinator/lsx) has also implemented a frecency algorithm. 
 
@@ -569,7 +569,7 @@ If using  the `fzf` mode, the completions interface could be customized using th
 
 If set neither in `FzfTabOptions` nor in **FZF_DEFAULT_OPTS** (in this order), the height of the FZF window is set to the default value: 40% of the current terminal amount of lines/rows.
 
-To use `fzf` global settings (defined in **FZF_DEFAULT_OPTS**), just set `FzfTabOptions` to `none`.
+To use `fzf` global settings (defined in **FZF_DEFAULT_OPTS**), set `FzfTabOptions` to `none`.
 
 **NOTE**: For compatibility reasons, _CLiFM_ uses by default a simple 16 colors theme. For some nicer, more modern color schemes visit https://github.com/junegunn/fzf/wiki/Color-schemes.
 
@@ -613,7 +613,7 @@ For more information about this fzy fork consult the **fzy**(1).
 
 #### A different alternative: _smenu_
 
-[smenu](https://github.com/p-gen/smenu) can also be used to display TAB completion matches. Just run **clifm** with the `--smenutab` switch, or set `TabCompletionMode` to `smenu` in the configuration file.
+[smenu](https://github.com/p-gen/smenu) can also be used to display TAB completion matches. Run **clifm** with the `--smenutab` switch, or set `TabCompletionMode` to `smenu` in the configuration file.
 
 `smenu` is executed using the following parameters:
 ```sh
@@ -673,7 +673,7 @@ If any of the above steps (in this order) is true, we have a match.
 
 <sup>1</sup> `s:` works exactly as `sel`, except that it does not need to be preceded by a command. `sb` will open the deselection screen.
 
-<sup>2</sup> If the destiny directory is omitted, selected files are copied/moved into the current working directory, that is to say, `c sel` amounts to `c sel .`. The same goes for the `m` command. If you want to copy or move several files into some specific directory just specify the desired directory: `c sel 12` or `m sel 12` (provided the ELN 12 corresponds to a directory).
+<sup>2</sup> If the destiny directory is omitted, selected files are copied/moved into the current working directory, that is to say, `c sel` amounts to `c sel .`. The same goes for the `m` command. If you want to copy or move several files into some specific directory, specify the desired directory: `c sel 12` or `m sel 12` (provided the ELN 12 corresponds to a directory).
 
 ---
 
@@ -685,7 +685,7 @@ For example: `diff 1 118` will only expand `1`, but not `118`, if there is no EL
 
 In the same way, the range `1-118` will only be expanded provided there are 118 or more entries listed on the screen.
 
-If this feature somehow conflicts with the command you want to run, say, `chmod 644 ...`, because the current amount of files is equal or larger than 644 (in which case **clifm** will expand that number), then you can simply run the command as external: `;chmod 644...`
+If this feature somehow conflicts with the command you want to run, say, `chmod 644 ...`, because the current amount of files is equal or larger than 644 (in which case **clifm** will attempt to expand that number), then you can run the command as external: `;chmod 644...`
 
 Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELN's `2`, and `23` to `31`, into the current working directory.
 
@@ -701,7 +701,7 @@ To make it easier to identify which files are contained in a range, TAB completi
 
 The white text before the cursor is what is actually typed so far, while the text after the cursor (here printed in a dimmed magenta color), is the suggested text.
 
-To accept the entire suggestion just press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> (otherwise, keep typing and the suggestion will be ignored). The whole line will turn white (or whatever is the color you use for the text typed in the command line) and the cursor will be moved to the end of the line. Then you can press <kbd>Enter</kbd> as usual to execute the suggested command.
+To accept the entire suggestion press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> (otherwise, keep typing and the suggestion will be ignored). The whole line will turn white (or whatever is the color you use for the text typed in the command line) and the cursor will be moved to the end of the line. Then you can press <kbd>Enter</kbd> as usual to execute the suggested command.
 
 To accept the _first suggested word only_, press <kbd>Alt-Right</kbd> or <kbd>Alt-f</kbd>.
 
@@ -837,7 +837,7 @@ Highlighting colors could be customized editing the corresponding color code in 
 ... hq=01;32 ...
 ```
 
-To edit the color scheme file just press <kbd>F8</kbd> or enter `cs edit`.
+To edit the color scheme file press <kbd>F8</kbd> or enter `cs edit`.
 
 To disable syntax highlighting you can either set `SyntaxHighlighting` to `false` in the configuration file (<kbd>F10</kbd>), or run **clifm** with the `--no-highlight` command line option. 
 
@@ -845,9 +845,9 @@ To disable syntax highlighting you can either set `SyntaxHighlighting` to `false
 
 ## Actions
 
-`Actions` are just names given to specific plugins, so that we only need to run this "name" just as if it were any other command. So, supposing the action `ab` is linked to the plugin `ab.sh`, you only need to enter `ab` in order to execute `ab.sh`.
+`Actions` are names given to specific plugins, so that we only need to run this "name" just as if it were any other command. So, supposing the action `ab` is linked to the plugin `ab.sh`, you only need to enter `ab` in order to execute `ab.sh`.
 
-To list currently available plugins and associated action names, just enter `actions`.
+To list currently available plugins and associated action names, enter `actions`.
 
 For more information about actions and plugins, see the [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) section.
 
@@ -944,7 +944,7 @@ The content of these files is a _single_ instruction, either a shell command or,
 
 If a directory contains a file named `.cfm.in`, **clifm** will execute (via the system shell) its content when **entering** this directory (before listing files). If the file is named rather `.cfm.out`, its content will be executed immediately after **leaving** this directory (and before listing the new directory's content).
 
-For example, if you want a simple notification whenever you enter or leave your home directory, just create both `.cfm.in` and `.cfm.out` in the home directory with the following content:
+For example, if you want a simple notification whenever you enter or leave your home directory, create both `.cfm.in` and `.cfm.out` in the home directory with the following content:
 
 For `.cfm.in`:
 ```sh
@@ -982,7 +982,7 @@ Via the `WorkspaceNames` option in the configuration file you can name your work
 ws NAME
 ``` 
 
-TAB completion is available for workspaces. Just type `ws <TAB>` to get the list of available workspaces (by name, if defined, of by number).
+TAB completion is available for workspaces. Type `ws <TAB>` to get the list of available workspaces (by name, if defined, of by number).
 
 You can also select your starting workspace via command line parameters using the `-w`, `--workspace` option. This option can be used in combination with positional parameters to set the starting path as well. So, to start in `/etc` in the fourth workspace, run **clifm** as follows:
 
@@ -1123,7 +1123,7 @@ Leave `inotiofywait` running and then launch **clifm** as usual (in stealth mode
 
 <sup>1</sup> You can also use `fswatch`.
 
-**NOTE**: If you only need to temporarily disable history, because you will enter some sentive information in the command line, you can prevent your commands from being written into the history file by just disabling history. Just enter `history off`, that's all. Once you're done, reenable history: `history on`. Also, commands entered with a leading space will not be recorded at all. To disable history for the whole session use the `--no-history` switch.
+**NOTE**: If you only need to temporarily disable history, because you will enter some sentive information in the command line, you can prevent your commands from being written into the history file by disabling history. Enter `history off`, that's all. Once you're done, reenable history: `history on`. Also, commands entered with a leading space will not be recorded at all. To disable history for the whole session use the `--no-history` command line switch.
 
 ---
 
@@ -1258,7 +1258,7 @@ Now, why don't we provide a built-in mechanism to securely delete files?
 
 **3)** Even if we decide to implement such mechanism, we could only wrap some external command (like `shred`): writing a secure deletion algorithm from scratch is simply a bad idea: not only it is hard to implement, but there are good, perfectly valid alternatives out there. Wrapping a command is mostly aimed to simplify the command's operation under some specific circunstance or environment by taking some sane, default decisions (regarding option parameters, for example). But when it comes to sensible operations like securely deleting files, such decisions should not be made in advance.
 
-**4)** If, despite all the above, you really want to securely delete some files, you still can use the command line as usual from within **clifm** itself: just issue the command you want, that's all. Take a look at [shred(1)](https://linux.die.net/man/1/shred), [wipe(1)](https://linux.die.net/man/1/wipe), and the `secure-delete` suite.
+**4)** If, despite all the above, you really want to securely delete some files, you still can use the command line as usual from within **clifm** itself: issue the command you want, that's all. Take a look at [shred(1)](https://linux.die.net/man/1/shred), [wipe(1)](https://linux.die.net/man/1/wipe), and the `secure-delete` suite.
 
 <sup>1</sup> https://www.howtogeek.com/425232/how-to-securely-delete-files-on-linux/ \
 <sup>2</sup> Consult the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#secure-deletion) for more information
@@ -1277,10 +1277,10 @@ The opening application is executed as usual. **clifm**'s screen remains untouch
 
 #### b. Background applications:
 
-Just like in the case above, the opening application is executed in a new window and **clifm**'s screen remains untouched. Normally, the focus will be on the new window. Change the focus to **clifm**'s window and just press <kbd>Enter</kbd> to update the screen.
+Just like in the case above, the opening application is executed in a new window and **clifm**'s screen remains untouched. Normally, the focus will be on the new window. Change the focus to **clifm**'s window and press <kbd>Enter</kbd> to update the screen.
 
 The same thing applies when you close the window of the application running in the background: the window manager will automatically switch the focus to **clifm**'s window, and you only need to press <kbd>Enter</kbd> to udate the screen contents.
 
 If creating new windows (usually by pressing <kbd>MOD-Enter</kbd>), the procedure is the same: go back to **clifm**'s window and press <kbd>Enter</kbd> to update the screen.
 
-Briefly put, **when running applications in the foreground everything should be automatic. If running in the background, by contrast, just press <kbd>Enter</kbd>**.
+Briefly put, **when running applications in the foreground everything should be automatic. If running in the background, by contrast, press <kbd>Enter</kbd>**.

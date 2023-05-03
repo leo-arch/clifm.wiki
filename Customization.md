@@ -663,7 +663,7 @@ prompt="\e[0;31m> \e[0m"
 ```
 
 Prompt names are defined in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm) and can be listed via the `prompt list` (or `prompt list <TAB>`) command. \
-To test a given prompt just run `prompt set PROMPT_NAME`.
+To test a given prompt, run `prompt set PROMPT_NAME`.
 
 These prompts can be edited and tweaked to your liking using the `prompt edit` command.
 
@@ -866,7 +866,7 @@ The wrong command name check is omitted if the input string:
 * Is an assignment (ex: `foo=var`)
 * It is escaped (ex: `\string`)
 
-The warning prompt could be customized by means of the same rules used by [the regular prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt). To use a custom warning prompt just modify the `WarningPrompt` line in the prompts file.<sup>1</sup> It defaults to `\[\e[00;02;31m\](!) > `: the last line of the regular prompt will become "`(!) > `", printed in a dimmed red color, including the input string.
+The warning prompt could be customized by means of the same rules used by [the regular prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt). To use a custom warning prompt modify the `WarningPrompt` line in the prompts file.<sup>1</sup> It defaults to `\[\e[00;02;31m\](!) > `: the last line of the regular prompt will become "`(!) > `", printed in a dimmed red color, including the input string.
 
 To change the color of the input text while in the warning prompt use the `wp` color code (which defaults to dimmed red, just as the warning prompt itself). Consult the [colors section](#colors).
 
@@ -884,7 +884,7 @@ This is the line dividing the current list of files and the prompt (see the [int
 
 If only one character is specified (by default, "-"), it will be repeatedly printed to fulfill the current line up to the edge of the screen or terminal window.
 
-If you don't want to cover the whole line, just specify three or more characters, in which case only these characters (and no more) will be used as dividing line. For example: "------->", or "💀💀💀💀".
+If you don't want to cover the whole line, specify three or more characters, in which case only these characters (and no more) will be used as dividing line. For example: "------->", or "💀💀💀💀".
 
 To use an empty line, set `DividingLine` to `"0"` (as a character, not as a number).
 
@@ -903,7 +903,7 @@ Refer to the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specif
 
 ### Unicode
 
-By default, no Unicode characters are used to build the _clifm_ interface. However, this is not a technical limitation, but a design decision (mainly for portability reasons). Indeed, you can easily get a more sleek and modern interface by just tweaking a few values. For example:
+By default, no Unicode characters are used to build the _clifm_ interface. However, this is not a technical limitation, but a design decision (mainly for portability reasons). Indeed, you can easily get a more sleek and modern interface by tweaking a few values. For example:
 
 ![unicode_look](https://i.postimg.cc/vH9qnGJY/unicode.png)
 
@@ -966,7 +966,7 @@ Refer to the following sections for more information about each of these options
 
 ## Keybindings
 
-**Clifm** ships [these keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) by default. However, they can be freely modified using the `kb edit` command (or pressing <kbd>F9</kbd>) or just editing the keybindings file to your liking. See the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section.
+**Clifm** ships [these keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) by default. However, they can be freely modified using the `kb edit` command (or pressing <kbd>F9</kbd>) or editing the keybindings file to your liking. See the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section.
 
 Since **clifm** does not depend on the curses library, keybindings are set up via [ANSI escape codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797), for example, `\[17~` for <kbd>F6</kbd> key. The two main difficulties with ANSI escape codes are: 1) They are not intuitive at all, and 2) They vary depending on the terminal emulator used. This is why we provide a plugin (`kbgen`) to more easily configure your keybindings.
 
@@ -978,7 +978,7 @@ gcc -o kbgen kbgen.c -lcurses
 
 **Note**: Depending on your system, you might need to compile against the curses library using `lncurses` instead of `lcurses`.
 
-Now, just run the plugin entering `./kbgen`. Use either octal, hexadecimal codes or symbols. Example: For <kbd>F12</kbd> `kbgen` will print the following lines:
+Now, run the plugin entering `./kbgen`. Use either octal, hexadecimal codes or symbols. Example: For <kbd>F12</kbd> `kbgen` will print the following lines:
 
 ```
 Hex  | Oct  | Symbol
@@ -1032,12 +1032,12 @@ Aliases are another way of customization, though this time we are customizing, n
 
 ### 1. Listing aliases
 
-To list available aliases just run `alias`. \
+To list available aliases run `alias`. \
 To get information about some specific alias enter `alias MY_ALIAS_NAME`.
 
 ### 2. Adding new aliases
 
-To create a new alias, just add it to the configuration file as follows:
+To create a new alias, add it to the configuration file as follows:
 
 1) Open the configuration file, either by entering `edit` or pressing <kbd>F10</kbd>.
 
@@ -1073,7 +1073,7 @@ A nice and neat way of using aliases is aliasing those directories or files you 
 alias a='/my/very/important/directory'
 ```
 
-Afterwards, access your top directory by just entering the corresponding alias, in this case, `a`
+Afterwards, access your top directory by entering the corresponding alias, in this case, `a`
 
 ### 3. Importing aliases
 

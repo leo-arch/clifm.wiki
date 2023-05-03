@@ -37,7 +37,7 @@ For more information see the [introductory section](https://github.com/leo-arch/
 
 ![interface](https://i.postimg.cc/Y0kjMF3g/interface-description.png)
 
-**ELN**: It stands for `Entry List Number`. Each entry in the files list has its own number, which can be used as a _shortcut to corresponding file_. For example, to print file properties of the file whose ELN is `12` you can enter `p 12` (the actual file name will be suggested next to the ELN; just press <kbd>Right</kbd> to accept the suggestion). In the same way, to change to a directory or to open a file (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)) just enter its ELN.
+**ELN**: It stands for `Entry List Number`. Each entry in the files list has its own number, which can be used as a _shortcut to corresponding file_. For example, to print file properties of the file whose ELN is `12` you can enter `p 12` (the actual file name will be suggested next to the ELN; press <kbd>Right</kbd> to accept the suggestion). In the same way, to change to a directory or to open a file (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)) enter its ELN.
 
 **Files counter**: The amount of files contained by a given directory
 
@@ -63,7 +63,7 @@ Parent directories are created automatically if they don't exist. For instance, 
 
 ### :large_blue_diamond: How do I clear the screen?
 
-To clear the screen just enter `rf` (`.` will also do the trick). You can also press <kbd>Enter</kbd> (on an empty line) or <kbd>Ctrl-l</kbd>.
+To clear the screen enter `rf` (`.` will also do the trick). You can also press <kbd>Enter</kbd> (on an empty line) or <kbd>Ctrl-l</kbd>.
 
 ---
 
@@ -89,7 +89,7 @@ Note that you can operate on your bookmarks as if there where any other file. Fo
 s b:dir
 ```
 
-To list available bookmarks just enter `bm` or type `b:<TAB>` (or `bm <TAB>`).
+To list available bookmarks enter `bm` or type `b:<TAB>` (or `bm <TAB>`).
 
 For more information consult the [bookmarks section](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks). 
 
@@ -195,7 +195,7 @@ See the [aliases section](https://github.com/leo-arch/clifm/wiki/Customization#a
 Yes. If running in [fzf-mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) (default if `fzf` is installed):
 
 1. Use the [view command](https://github.com/leo-arch/clifm/wiki/Introduction#view): enter `view` or press <kbd>Alt+-</kbd>.
-2. You can also just press <kbd>TAB</kbd> to browse files in the current directory, including previews.
+2. You can also press <kbd>TAB</kbd> to browse files in the current directory, including previews.
 
 For image previews consult the [image previews](https://github.com/leo-arch/clifm/wiki/Advanced#d-getting-image-previews-with-the-shotgun) section.
 

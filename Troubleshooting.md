@@ -13,7 +13,7 @@ Issues may steam from different sources: a configuration conflict, your environm
 
 **1. Configuration**
 
-If you ever run into issues, it is recommended to run in [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode) (`clifm -S`), so that **clifm** runs with default values skipping all configuration files. If the issue is gone, you most likely have a configuration problem. In this case (once running again in normal mode), you can run `config dump` to list settings and their current values, highlighting those differing from default values.  
+If you ever run into issues, it is recommended to run in [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode) (`clifm -S`), so that **clifm** runs with default values skipping all configuration files. If the issue is gone, you most likely have a configuration problem. In this case (once running again in normal mode), you can run `config dump` to list settings and their current values, highlighting those differing from default values.
 
 Instead of running in stealth mode, you can also run under a new [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) (for example, `clifm -P testing`), regenerating thus all configuration files.
 
