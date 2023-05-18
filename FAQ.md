@@ -16,6 +16,7 @@
 - [Color schemes](#large_blue_diamond-how-do-i-change-the-color-scheme)
 - [File previews](#large_blue_diamond-is-it-possible-to-preview-files)
 - [Aliases](#large_blue_diamond-how-do-i-import-my-aliases)
+- [The shell](#large_blue_diamond-how-do-i-run-with-a-different-shell)
 
 ---
 
@@ -198,6 +199,18 @@ Yes. If running in [fzf-mode](https://github.com/leo-arch/clifm/wiki/Specifics#t
 2. You can also press <kbd>TAB</kbd> to browse files in the current directory, including previews.
 
 For image previews consult the [image previews](https://github.com/leo-arch/clifm/wiki/Advanced#d-getting-image-previews-with-the-shotgun) section.
+
+---
+
+### :large_blue_diamond: How do I run with a different shell?
+
+External commands are executed using an actual shell, say `/bin/bash`. By default, **clifm** will check the **SHELL** environment variable, and, if not set, the `passwd` database, looking for the default shell of the current user. However, you can force **clifm** to use whatever shell you like using the **CLIFM_SHELL** environment variable. For example:
+
+```sh
+CLIFM_SHELL="/bin/zsh" clifm
+```
+
+**Note**: Bear in mind that only shells defined in `/etc/shells` are allowed.
 
 ---
 
