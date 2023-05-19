@@ -102,4 +102,3 @@
   - [Hacking](https://github.com/leo-arch/clifm/blob/master/src/README.md#3-clifms-general-code-structure)
   - [Compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#5-compilation)
   - [Improve this wiki](https://docs.github.com/en/communities/documenting-your-project-with-wikis/adding-or-editing-wiki-pages#editing-wiki-pages)
-  - [Translate **clifm**]()
