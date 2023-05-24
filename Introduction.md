@@ -1564,6 +1564,8 @@ Arguments: **ELN/FILE ...**
 
 Print file properties for _ELN/FILE_. The output of this function is much like the combined output of `ls -l` and `stat` shell commands. By default, directories size is not shown. Use `pp` instead of just `p` to print directories size as well (it could take longer depending on the directory's content).
 
+Note that, in case of symbolic links to directories, this command prints information about the link _target_ if FILE ends with a slash. Otherwise, information about the link _itself_ is provided.
+
 ---
 
 #### **path, cwd**
