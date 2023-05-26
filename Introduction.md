@@ -623,7 +623,6 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [opener](#opener)
 * [ow](#ow)
 * [p, prop](#p-prop)
-* [path, cwd](#path-cwd)
 * [pc](#pc)
 * [pf, profile](#pf-profile) 
 * [pg, pager](#pg-pager)
@@ -1398,6 +1397,21 @@ Parent directories are created automatically if they do not exist. For instance,
 
 If no file name is specified (same a <kbd>Alt-n</kbd>), the user will be prompted to enter one.
 
+#### Safe file names
+
+File name validation is performed over new names before creation. In case of an unsafe name, the user is warned and asked for confirmation.
+
+A file name (namely, any component of a path) is considered unsafe if:
+
+1. Starts with a dash (`-`): command option flags collision
+2. Is a reserved keyword/expression (internal): fastback (`...`), ELN/range (`12`, `1-45`), and MIME/file type expansion (`@query`, `=x`)
+5. Is a reserved system/shell keyword (`~`, `.`, `..`)
+6. Contains embedded control characters (`0x00-0x1f` in the ASCII table)
+7. Contains embedded shell meta-characters (`*?:[]\"<>|(){}&'!\;$`)
+8. It is too long (larger than **NAME_MAX**, usually 255 bytes)
+
+For more information about safe file names consult https://dwheeler.com/essays/fixing-unix-linux-filenames.html.
+
 ---
 
 #### **net**
@@ -1565,12 +1579,6 @@ Arguments: **ELN/FILE ...**
 Print file properties for _ELN/FILE_. The output of this function is much like the combined output of `ls -l` and `stat` shell commands. By default, directories size is not shown. Use `pp` instead of just `p` to print directories size as well (it could take longer depending on the directory's content).
 
 Note that, in case of symbolic links to directories, this command prints information about the link _target_ if FILE ends with a slash. Otherwise, information about the link _itself_ is provided.
-
----
-
-#### **path, cwd**
-
-Print the current working directory.
 
 ---
 
