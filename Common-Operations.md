@@ -593,7 +593,9 @@ In the case of directories, you can use the `pp` command to include the total di
 pp5
 ```
 
-**Note**: An exclamation mark (`!`) before sizes means that an error ocurred while reading a subdirectory (for example, due to insufficient permissions), so sizes may not be accurate.
+Note that, unlike `p`, `pp` always follows symlinks.
+
+**Note**: An exclamation mark (`!`) before sizes means that an error occurred while reading a subdirectory (for example, due to insufficient permissions), so sizes may not be accurate.
 
 ---
 
