@@ -545,6 +545,8 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `ws` | | _[NUM/NAME, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt-n</kbd>, where `n` is the workspace number | [Here](#ws) |
 | `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of **clifm** (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl-x</kbd> | [Here](#x-x) |
 
+**NOTE**: Some shell builtin commands have been implemented to make them work in **clifm**: `pwd`, `export`, `unset`, and `umask`. For more information use the `--help` option with any of these commands.
+
 ## Commands: Detailed description
 
 ### Preliminary notes:
