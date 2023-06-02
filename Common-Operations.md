@@ -605,22 +605,21 @@ Note that, unlike `p`, `pp` always follows symlinks.
 
 `bm` (short for `bookmarks`) is the command used to manage user bookmarks.
 
-A bookmark consists of three elements:
+A bookmark consists of two elements:
 
 | Element | Description | Status |
 | --- | --- | --- |
 | Path | The bookmarked file (both directories and regular files can be bookmarked) | Required |
 | Name | The bookmark name | Required |
-| Shortcut | Either a secondary name or a shortcut for the actual name | Optional |
 
-For example, the following line, as stored in the bookmarks file (`$XDG_CONFIG_HOME/clifm/profiles/NAME/bookmarks.clifm`), defines a bookmark pointing to `/media/mount`, named `mnt`, and whose shortcut is `m`:
+For example, the following line, as stored in the bookmarks file (`$XDG_CONFIG_HOME/clifm/profiles/NAME/bookmarks.clifm`), defines a bookmark pointing to `/media/mount`  named `mnt`:
 
 ```
-[m]mnt:/media/mount
+mnt:/media/mount
 ```
 
-Both shortcuts and names can be used to access your bookmarks. See below. \
-**Note**: Bear in mind that `a`, `d`, `q`, `e`, `add`, `del`, `quit`, and `edit` are reserved bookmark keywords and cannot be used as bookmark names or shortcuts.
+Bookmark names can be used to access your bookmarks. See below. \
+**Note**: Bear in mind that `a`, `d`, `e`, `add`, `del`, and `edit` are reserved bookmark keywords and cannot be used as bookmark names.
 
 Bookmarks can be managed either from the command line of from the bookmarks screen.
 
@@ -629,7 +628,7 @@ Bookmarks can be managed either from the command line of from the bookmarks scre
 The general syntax for the bookmarks command is as follows:
 
 ```sh
-bm, bookmarks [a, add FILE NAME [SHORTCUT]] [d, del [NAME]] [edit [APP]]
+bm, bookmarks [a, add FILE NAME] [d, del [NAME]] [edit [APP]]
 ```
 
 You can list, access, create, delete, and edit bookmarks from the command line as follows:
@@ -637,13 +636,12 @@ You can list, access, create, delete, and edit bookmarks from the command line a
 | Command | Description |
 | --- | --- |
 | `bm <TAB>` | List available bookmarks (only _names_ are listed, not shortcuts) |
-| `bm add /media/mount mnt` | Bookmark the directory `/media/mount` as `mnt`<sup>1</sup> |
+| `bm add /media/mount mnt` | Bookmark the directory `/media/mount` as `mnt` |
 | `bm mnt` | Change to/open the bookmark named `mnt` |
-| `bm del mnt` | Delete the bookmark named `mnt`<sup>2</sup> |
+| `bm del mnt` | Delete the bookmark named `mnt`<sup>1</sup> |
 | `bm edit` | Edit the bookmarks file |
 
-<sup>1</sup> You can also specify a shortcut passing its name as third parameter. For example: `bm add /media/mount mnt m` \
-<sup>2</sup> Enter `bm del <TAB>` to get the list of available bookmark names.
+<sup>1</sup> Enter `bm del <TAB>` to get the list of available bookmark names.
 
 **Note**: `a`, `d`, and `e` can be used as shortcuts for the `add`, `del`, and `edit` arguments respectively.
 
@@ -654,20 +652,20 @@ With no argument, `bm` opens the bookmarks screen (<kbd>Alt-b</kbd> is also avai
 In this screen you can also add, remove or edit your bookmarks by entering `e` to edit the bookmarks file (<kbd>F11</kbd> is available as well), which is simply a list of lines with this format:
 
 ```sh
-[shortcut]name:path
+name:path
 ```
 
 For example:
 
 ```sh
-[d]documents:/home/user/documents
+docs:/home/user/documents
 ```
 
-Edit here your bookmarks to your liking (either shortcut, name, or path can be edited).
+Edit here your bookmarks to your liking (either name or path can be edited).
 
 To delete a bookmark, remove the corresponding line from the bookmarks file.
 
-**Note**: A handy use for the bookmarks function, provided the `expand-bookmarks` option is enabled, is to create bookmarks using short names, which will be later easily accessible via TAB completion and the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions).
+**Note**: A handy use for the bookmarks function is to create bookmarks using short names, which will be later easily accessible via TAB completion and the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions).
 
 **NOTE**: If you are a Ranger or a Midnight Commander user, you can import bookmarks using the [bm_import.sh](https://github.com/leo-arch/clifm/blob/master/plugins/bm_import.sh) plugin, bound by default to the `bmi` action. Just run `bmi BOOKMARKS_FILE` (usually `~/.local/share/ranger/bookmarks` for Ranger and `~/.config/mc/hotlist` for Midnight Commander).
 
@@ -680,8 +678,6 @@ List available bookmarks:
 ```
 b:<TAB>
 ```
-
-**Note**: Prior to version 1.9.9, `b:<TAB>` lists bookmark paths instead of bookmark names. Since 1.9.9, `:b` (as an alias for `b:`) was removed.
 
 Change to the bookmark named `mybm`:
 
