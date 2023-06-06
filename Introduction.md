@@ -158,7 +158,7 @@ Install the following dependencies using the package manager provided by your OS
 | `MacPorts`, `gmake`, `gettext`, `readline`, `libmagic` | _MacOS_ | Compilation/Base | |
 | `atool`, `archivemount`, `p7zip`, `cdrtools` / `cdrkit` | | Optional | [Archiving and compression support](https://github.com/leo-arch/clifm/wiki/Advanced#archives) |
 | [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) / [Nerd Fonts](https://www.nerdfonts.com/) | | Optional | [Icons support](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) |
-| [fzf](https://github.com/junegunn/fzf) / [smenu](https://github.com/p-gen/smenu) / [fzy](https://github.com/leo-arch/fzy) | | Optional | [Alternative modes for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). FZF is used by several [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) |
+| [fzf](https://github.com/junegunn/fzf) / [smenu](https://github.com/p-gen/smenu) / [fnf](https://github.com/leo-arch/fnf) | | Optional | [Alternative modes for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). FZF is used by several [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) |
 | `udevil` / `udisks2` | | Optional (Linux only) | Mount/unmount local file systems without password (via the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media)) |
 
 ### 2. Compile and install
@@ -233,7 +233,7 @@ To uninstall the package run
 ```sh
 make -f misc/cygwin/Makefile uninstall
 ```
-**Note**: The `fzf` package provided by Cygwin is quite outdated. If you cannot install the latest version, try one of the [alternative TAB completion modes](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion): `standard`, `smenu`, or `fzy`.
+**Note**: The `fzf` package provided by Cygwin is quite outdated. If you cannot install the latest version, try one of the [alternative TAB completion modes](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion): `standard`, `smenu`, or `fnf`.
 
 
 #### :small_blue_diamond: e. Haiku
@@ -382,7 +382,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--fuzzy-matching` | Enable fuzzy matching for filename/path completions and suggestions |
 | | `--fzfpreview-hidden` | Enable [file previews for TAB completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) with the preview window hidden (toggle it via <kbd>Alt-p</kbd>) |
 | | `--fzftab` | Use fzf for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) (default if `fzf` binary is found). | |
-| | `--fzytab` | Use fzy for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | |
+| | `--fnftab` | Use fnf for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
 | | `--icons-use-file-color` | Icons color follow the corresponding file color (only if compiled with icons-in-terminal or nerd-fonts support) |
 | | `--int-vars` | Enable the use of internal variables |

@@ -506,7 +506,7 @@ clifm https://some_domain
 
 ### TAB completion
 
-**Clifm** provides two main TAB completion modes: `standard` and `fzf` (though `fzy` and `smenu` are also supported. See below)
+**Clifm** provides two main TAB completion modes: `standard` and `fzf` (though `fnf` and `smenu` are also supported. See below)
 
 **Standard mode**
 
@@ -516,7 +516,7 @@ clifm https://some_domain
 
 ![fzftabcomp](https://i.postimg.cc/hv9yQkT6/fzf-tabcomp.png)
 
-By default, _clifm_ uses the `fzf` mode if the `fzf` binary is found in **PATH**.<sup>1</sup> Otherwise, if neither `--fzytab` nor `--smenutab` are set, the standard mode (readline's built-in) is used. To force the use of the standard completion mode, run **clifm** with `--stdtab` or set `TabCompletionMode` to `standard` in the configuration file. Likewise, you can force the use of the fzf mode, even if `TabCompletionMode` is set to a different value, using the `--fzftab` command line switch.
+By default, _clifm_ uses the `fzf` mode if the `fzf` binary is found in **PATH**.<sup>1</sup> Otherwise, if neither `--fnftab` nor `--smenutab` are set, the standard mode (readline's built-in) is used. To force the use of the standard completion mode, run **clifm** with `--stdtab` or set `TabCompletionMode` to `standard` in the configuration file. Likewise, you can force the use of the fzf mode, even if `TabCompletionMode` is set to a different value, using the `--fzftab` command line switch.
 
 <sup>1</sup> You can get `fzf` from the [git repository](https://github.com/junegunn/fzf) or install it via your distribution's package manager.
 
@@ -524,7 +524,7 @@ By default, _clifm_ uses the `fzf` mode if the `fzf` binary is found in **PATH**
 
 TAB completion is available for the following commands/cases:
 
-| | Observation | Multi-selection (fzf/fzy mode) | File previews (fzf mode)<sup>3</sup> |
+| | Observation | Multi-selection (fzf/fnf mode) | File previews (fzf mode)<sup>3</sup> |
 | --- | --- | --- | --- |
 | Command names | Both internal commands (**clifm** specific) and program names in `PATH` | :x: | :x: |
 | Command parameters | Both internal and command names in `PATH`. Nested parameters, just as parameters not starting with a dash, are not supported | :x: | :x: |
@@ -593,25 +593,25 @@ Image previews are also available via the [`clifmimg` plugin](https://github.com
 
 * Image previews are misplaced: Consult the [image previews section](https://github.com/leo-arch/clifm/blob/master/misc/tools/imgprev/README.md#troubleshooting).
 
-#### No FZF? Try with FZY
+#### No FZF? Try with FNF
 
-If FZF is not available for any reason, or if you just want to try a different fuzzy finder, **clifm** provides support for [a forked version of fzy](https://github.com/leo-arch/fzy) (forked, hacked, and maintained by **clifm** devs themselves). The procedure is quite straightforward:
+If _fzf_ is not available for any reason, or if you just want to try a different fuzzy finder, **clifm** provides support for [_fnf_](https://github.com/leo-arch/fnf), a fork of _fzy_ (forked, hacked, and maintained by **clifm** devs themselves). The procedure is quite straightforward:
 
-1. [Install fzy](https://github.com/leo-arch/fzy#installation)
+1. [Install fnf](https://github.com/leo-arch/fnf#installation)
 
-2. Tell **clifm** to run with fzy
+2. Tell **clifm** to run with fnf
 ```sh
-clifm --fzytab
+clifm --fnftab
 ```
 
-or set `TabCompletionMode` in the configuration file to `fzy`.
+or set `TabCompletionMode` in the configuration file to `fnf`.
 
-**Clifm** runs _fzy_ with the following options:
+**Clifm** runs _fnf_ with the following options:
 ```sh
 --read-null --pad=NUM --query="STR" --reverse --tab-accepts --right-accepts --left-aborts --lines=NUM
 ```
 
-For more information about this fzy fork consult the **fzy**(1).
+For more information consult **fnf**(1).
 
 #### A different alternative: _smenu_
 
