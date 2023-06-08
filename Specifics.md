@@ -919,8 +919,8 @@ autocmd ~/Downloads mn=20,!~/.config/clifm/plugins/fzfnav.sh
 autocmd @ws2 lv=1
 
 #6. Mmm, just because I can. Be creative!
-autocmd /home/user hf=0,cs=gruvbox,lv=1
-autocmd / lv=1,fc=0,cs=solarized,st=5
+autocmd /home/user hf=0,lv=1,cs=gruvbox
+autocmd / lv=1,fc=0,st=5,cs=solarized
 ```
 
 The first example is the recommended configuration for directories containing remote file systems.
