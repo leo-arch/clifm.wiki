@@ -1237,35 +1237,35 @@ Basic usage of the `j` command:
 
 <p align="center"><img src="https://i.postimg.cc/T293np07/jcmd-suggestion.png"></p>
 
-`j` accepts five modifiers:
+`j` accepts four modifiers:
 
 | Modifier | Description |
 | --- | --- |
 | `e` | Edit |
 | `p` | Parent |
 | `c` | Child |
-| `o` | Order |
 | `l` | List | 
 
 Thus,
 
 `je` will open the jump database to be edited if needed.
 
-`jc` will search for files querying only _child_ directories relative to the current working directory.
-
 `jp` will do the same as `jc` but for _parent_ directories.
+
+`jc` will search for files querying only _child_ directories relative to the current working directory.
 
 Finally, `jl` prints the matches for the given query string(s), but without changing the current directory. Examples:
 
 | Command | Description |
 | --- | --- |
+| `je` (same as `j --edit`) | Open the jump database to be edited<sup>1</sup> |
 | `jp foo` | Jump to the best ranked _parent_ directory matching `foo` |
 | `jc bar test` | Jump to the best ranked _child_ directory matching both `bar` and `test` |
 | `jl foo` | Print all entries in the database matching the word "foo" |
 
 To shrink the database use the `--purge` option. Without parameters, non-existent (un-stat'able directories) are removed from the database. If a numeric parameter is passed, instead, all entries ranked below this number will be removed. For example, to remove all entries ranked below 100: `j --purge 100`.
 
-`je` and `j --edit` can be used to manually edit the database file. This is useful, for example, to remove a specific directory from the database: remove the corresponding line, save, and quit the editor.
+<sup>1</sup> `je` and `j --edit` can be used to manually edit the database file. This is useful, for example, to remove a specific directory from the database: remove the corresponding line, save, and quit the editor.
 
 **NOTE**: An alternative way of navigating the jump database is using the [jumper plugin](https://github.com/leo-arch/clifm/blob/master/plugins/jumper.sh) (located in the plugins directory and bound by default to the `++` action name), which uses `FZF` to enable fuzzy searches. Enter `++` to perform a fuzzy search over the jump database.
 
