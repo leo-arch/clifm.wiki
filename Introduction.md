@@ -501,7 +501,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `hf, hh` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hh` - <kbd>Alt-.</kbd> | [Here](#hf-hh-hidden) |
 | | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons) |
-| `j`, `jc`, `jl`, `jp`, `jo`, `je` | | | Directory jumper | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-jo-je) |
+| `j`, `jc`, `jl`, `jp`, `je` | | | Directory jumper | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-je) |
 | `kb` | `keybinds` | _[list] [edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds) |
 | `ll`, `lv` | | | Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) | `ll` - <kbd>Alt-l</kbd> | [Here](#ll-lv) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm) |
@@ -608,7 +608,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [hf, hh, hidden](#hf-hh-hidden)
 * [history](#history)
 * [icons](#icons)
-* [j (jump)](#j-jc-jl-jp-jo-je)
+* [j (jump)](#j-jc-jl-jp-je)
 * [kb, keybinds](#kb-keybinds)
 * [ll, lv](#ll-lv)
 * [lm](#lm)
@@ -844,7 +844,7 @@ Automatic maintainance is performed on this list: invalid directories are skippe
 
 If you want to go forth, instead of backwards, in the directory history list, use the [forth command](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth).
 
-The best way of navigating the directory history list, however, is via the [directory jumper function](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) using the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je). Take a look at the [`dh` command](#dh-path-eln) as well.
+The best way of navigating the directory history list, however, is via the [directory jumper function](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) using the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-je). Take a look at the [`dh` command](#dh-path-eln) as well.
 
 ---
 
@@ -1064,7 +1064,7 @@ To access a specific entry, you can pass the entry number preceded by an exclama
 
 Finally, if an absolute path is passed as first parameter, `dh` works just as the `cd` command.
 
-<sup>1</sup> Take a look at the [`j` command](#j-jc-jl-jp-str--jo-num-je) as well. Both commands deal with the list of visited directories, but in slightly different ways: while `dh` deals with the list of the last `MaxDirhist` entries (as defined in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), and including duplicates), the `j` command deals with the _ranked_ list of visited directories.
+<sup>1</sup> Take a look at the [`j` command](#j-jc-jl-jp-je) as well. Both commands deal with the list of visited directories, but in slightly different ways: while `dh` deals with the list of the last `MaxDirhist` entries (as defined in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), and including duplicates), the `j` command deals with the _ranked_ list of visited directories.
 
 ---
 
@@ -1205,7 +1205,7 @@ Toggle icons on/off
 
 ---
 
-#### **j, jc, jl, jp, jo, je**
+#### **j, jc, jl, jp, je**
 
 Arguments:
 
@@ -1215,7 +1215,6 @@ Arguments:
 | **jc** | `[QUERY]...` |
 | **jl** | `[QUERY]...` |
 | **jp** | `[QUERY]...` |
-| **jo** | `[NUM]` |
 | **je** | `[APP]` (short for `j --edit`) |
 
 `j` is the fastest way of using `Kangaroo`, a directory jumper function used to quickly navigate through the jump database (_i.e._ a database of visited directories).
@@ -1256,15 +1255,12 @@ Thus,
 
 `jp` will do the same as `jc` but for _parent_ directories.
 
-`jo` allows to specify an order number (the left most value in the jump list) instead of a string or a file name, in which case no matching process is performed.
-
 Finally, `jl` prints the matches for the given query string(s), but without changing the current directory. Examples:
 
 | Command | Description |
 | --- | --- |
 | `jp foo` | Jump to the best ranked _parent_ directory matching `foo` |
 | `jc bar test` | Jump to the best ranked _child_ directory matching both `bar` and `test` |
-| `jo 13` | Jump to the path corresponding to the order number `13`. TAB completion is available to expand order numbers into the corresponding paths |
 | `jl foo` | Print all entries in the database matching the word "foo" |
 
 To shrink the database use the `--purge` option. Without parameters, non-existent (un-stat'able directories) are removed from the database. If a numeric parameter is passed, instead, all entries ranked below this number will be removed. For example, to remove all entries ranked below 100: `j --purge 100`.
