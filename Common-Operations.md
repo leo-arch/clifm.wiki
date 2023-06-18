@@ -455,10 +455,10 @@ The result of the search could be further filtered by specifying a filter type:
 | Filter | Meaning |
 | --- | --- |
 | `-d` | directory |
-| `-r` | regular file |
+| `-f` | regular file |
 | `-l` | symlink |
 | `-s` | socket |
-| `-f` | FIFO/pipe |
+| `-p` | FIFO/pipe |
 | `-b` | block device |
 | `-c` | character device |
 
