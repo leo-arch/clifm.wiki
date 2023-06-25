@@ -1227,18 +1227,9 @@ Every time a command is thus _automatically_ executed via the system shell (i.e.
 
 Commands containing _at least one_ unsafe character will be rejected. Of course, we cannot (and should not) prevent what looks like legitimate, benign commands from being executed. But we can stop commands that, in an untrusted environment, look suspicious. This is specially the case of stream redirection (`>`), pipes (`|`), sequential (`;`) and conditional execution (`&&`, `||`), command substitution (`$(cmd)`), and environment variables (`$VAR`).
 
-**c)** Unless already running in a secure environment (via the `--secure-env` or `--secure-env-full` options), a [sanitized environment](#a-secure-environment) will be created for the command to be executed via the system shell (restoring immediately afterwards the original environment). The values for this secure environment are:
+**c)** A [sanitized environment](#a-secure-environment) is set.
 
-| Variable | Value |
-| --- | --- |
-| `PATH` | Taken from `_PATH_STDPATH` (or `_CS_PATH` if the former isn't defined) |
-| `IFS` | `" \t\n"` |
-| `USER`, `HOME`, `SHELL` | Retrieved from the password database via [getpwuid(3)](https://linux.die.net/man/3/getpwuid) |
-| `LOGNAME` | Same as `USER` |
-| `DISPLAY`, `TZ`, `LANG`, `TERM` | Imported from the environment and sanitized |
-| `LC_ALL` | Same as `LANG` |
-
-To enable this mode use the `--secure-cmds` command line switch.
+To enable this mode use the `--secure-cmds` command line switch. `--secure-env` is implied; to run on a fully sanitized environment, run as follows: `--secure-cmds --secure-env-full`.
 
 Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources#secure-commands) for more information.
 
