@@ -101,6 +101,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `nd` | Directory with no read/exec permission |
 | `nf` | File with no access permission |
 | `no` | Unknown file type |
+| `oo` | Doors (Solaris) |
 | `or` | Orphaned or broken symbolic link |
 | `ow` | Other writable directory |
 | `pi` | FIFO/pipe |
