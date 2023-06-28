@@ -565,6 +565,7 @@ Available file type characters:
 | `c` | Character devices |
 | `C` | Files with capabilities<sup>1</sup> <sup>2</sup> |
 | `d` | Directories |
+| `D` | Doors (Solaris only) |
 | `f` | Regular files |
 | `g` | SGID files<sup>2</sup> |
 | `h` | Multi-hardlink files (directories excluded) |
