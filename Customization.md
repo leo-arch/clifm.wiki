@@ -729,6 +729,7 @@ The following files statistics escape sequences are available as well:
 | `\G` | Amount of **SGID** files in the current directory |
 | `\F` | Amount of **FIFO/pipe** files in the current directory |
 | `\K` | Amount of **socket** files in the current directory |
+| `\>` | Amount of **door** files in the current directory (Solaris only) |
 | `\B` | Amount of **block device** files in the current directory |
 | `\C` | Amount of **character device** files in the current directory |
 | `\x` | Amount of files with **capabilities** in the current directory |
