@@ -4,6 +4,7 @@
 * [Keybindings](#keybindings)
 * [Image previews](#image-previews)
 * [FZF](#fzf)
+* [Warning prompt](#warning-prompt-solaris)
 
 ---
 
@@ -50,3 +51,14 @@ Issues are normally caused by some missing dependency. Consult the [image previe
 ## FZF
 
 Consult the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specifics#troubleshooting-fzf).
+
+---
+
+## Warning prompt (Solaris)
+
+Out of the box, the warning prompt is broken in Solaris. As a workaround, remove the color codes from the `WarningPrompt` field, either in your prompts file (via `prompt edit`) or in the color scheme file (via `cs edit`) as follows:
+
+```sh
+#WarningPrompt="\[\e[00;02;31m\](!) > "
+WarningPrompt="(!) > "
+```
