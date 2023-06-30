@@ -212,7 +212,7 @@ sudo gmake INSTALL=/usr/gnu/bin/install PREFIX=/usr MANDIR=/usr/share/man instal
 To uninstall the package run
 
 ```sh
-sudo make PREFIX=/usr MANDIR=/usr/share/man uninstall
+sudo gmake PREFIX=/usr MANDIR=/usr/share/man uninstall
 ```
 
 #### :small_blue_diamond: c. Termux
