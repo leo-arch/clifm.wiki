@@ -4,7 +4,7 @@
 * [Keybindings](#keybindings)
 * [Image previews](#image-previews)
 * [FZF](#fzf)
-* [Warning prompt](#warning-prompt-solaris)
+* [Warning prompt](#warning-prompt)
 
 ---
 
@@ -54,11 +54,33 @@ Consult the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specifi
 
 ---
 
-## Warning prompt (Solaris)
+## Warning prompt
 
-Out of the box, the warning prompt is broken in Solaris (running with Readline 6.3, which is probably the source of the problem, rather than Solaris itself). As a workaround, remove the color codes from the `WarningPrompt` field, either in your prompts file (via `prompt edit`) or in the color scheme file (via `cs edit`) as follows:
+If using a Readline version prior to 7.0 you might experience some glitches in the warning prompt.<sup>1</sup> As of now, there are two possible workarounds:
+
+1. Remove the color codes from the `WarningPrompt` field, either in your prompts file (via `prompt edit`) or in the color scheme file (via `cs edit`) as follows:
 
 ```sh
 #WarningPrompt="\[\e[00;02;31m\](!) > "
 WarningPrompt="(!) > "
 ```
+
+2. Install a newer version of the library (7.0 or newer is recommended).
+
+For example, Solaris 10 ships readline-4.2, and Openindiana Hipster 2023.05 ships readline-6.3. To install readline-7.0 on any of these platforms follows these instructions:
+
+a. Install the library:
+```sh
+pkgadd -d http://get.opencsw.org/now
+/opt/csw/bin/pkgutil -U
+/opt/csw/bin/pkgutil -y -i libreadline7
+/usr/sbin/pkgchk -L CSWlibreadline7 # list files
+```
+
+b. Link the `.so` file to the corresponding libraries directory:
+`ln -s /opt/csw/lib/amd64/libreadline.so.7 /usr/lib/64/libreadline.so.7`
+
+c. Compile against this library:
+`gcc -o clifm *.c /usr/lib/64/libreadline.so.7 -ltermcap -lmagic ...`
+
+<sup>1</sup> These glitches, related to the `rl_redisplay` function, has been solved upstream in 7.0 (2016). See https://lwn.net/Articles/700983/
