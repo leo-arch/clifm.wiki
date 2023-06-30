@@ -56,7 +56,7 @@ Consult the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specifi
 
 ## Warning prompt (Solaris)
 
-Out of the box, the warning prompt is broken in Solaris. As a workaround, remove the color codes from the `WarningPrompt` field, either in your prompts file (via `prompt edit`) or in the color scheme file (via `cs edit`) as follows:
+Out of the box, the warning prompt is broken in Solaris (running with Readline 6.3, which is probably the source of the problem, rather than Solaris itself). As a workaround, remove the color codes from the `WarningPrompt` field, either in your prompts file (via `prompt edit`) or in the color scheme file (via `cs edit`) as follows:
 
 ```sh
 #WarningPrompt="\[\e[00;02;31m\](!) > "
