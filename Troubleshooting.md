@@ -83,4 +83,4 @@ b. Link the `.so` file to the corresponding libraries directory:
 c. Compile against this library:
 `gcc -o clifm *.c /usr/lib/64/libreadline.so.7 -ltermcap -lmagic ...`
 
-<sup>1</sup> These glitches, related to the `rl_redisplay` function, has been solved upstream in 7.0. See https://lwn.net/Articles/700983/
+<sup>1</sup> These glitches, caused by the `rl_redisplay` function, has been solved upstream in 7.0. See https://lwn.net/Articles/700983/
