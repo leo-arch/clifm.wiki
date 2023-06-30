@@ -56,7 +56,7 @@ Consult the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specifi
 
 ## Warning prompt
 
-If using a Readline version prior to 7.0 (released almost 9 years ago) you might experience some glitches in the warning prompt.<sup>1</sup> As of now, there are two possible workarounds:
+If using a Readline version prior to 7.0<sup>1</sup> you might experience some glitches in the warning prompt.<sup>2</sup> As of now, there are two possible workarounds:
 
 1. Remove the color codes from the `WarningPrompt` field, either in your prompts file (via `prompt edit`) or in the color scheme file (via `cs edit`) as follows:
 
@@ -83,4 +83,5 @@ b. Link the `.so` file to the corresponding libraries directory:
 c. Compile against this library:
 `gcc -o clifm *.c /usr/lib/64/libreadline.so.7 -ltermcap -lmagic ...`
 
-<sup>1</sup> These glitches, caused by the `rl_redisplay` function, has been solved upstream in 7.0. See https://lwn.net/Articles/700983/
+<sup>1</sup> As of 2023, version 7.0 was released almost 9 years ago. \
+<sup>2</sup> These glitches, caused by the `rl_redisplay` function, has been solved upstream in 7.0. See https://lwn.net/Articles/700983/
