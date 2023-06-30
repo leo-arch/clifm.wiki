@@ -207,7 +207,7 @@ sudo make uninstall
 ```sh
 git clone https://github.com/leo-arch/clifm.git
 cd clifm
-sudo make INSTALL=/usr/gnu/bin/install PREFIX=/usr MANDIR=/usr/share/man install
+sudo gmake INSTALL=/usr/gnu/bin/install PREFIX=/usr MANDIR=/usr/share/man install
 ```
 To uninstall the package run
 
