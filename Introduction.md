@@ -186,7 +186,7 @@ First, make sure [dependencies](#1-satisfy-dependencies) are met.
 Now clone the repository, cd to the `clifm` directory, and run **make**(1):
 --->
 
-#### :small_blue_diamond: b. Linux/BSD
+#### :small_blue_diamond: a. Linux/BSD
 
 ```sh
 git clone https://github.com/leo-arch/clifm.git
@@ -201,6 +201,19 @@ sudo make uninstall
 ```
 
 **NOTE**: If running on OpenBSD, you probably need to replace `sudo` by `doas`.
+
+#### :small_blue_diamond: b. Solaris/Illumos
+
+```sh
+git clone https://github.com/leo-arch/clifm.git
+cd clifm
+sudo make INSTALL=/usr/gnu/bin/install PREFIX=/usr MANDIR=/usr/share/man install
+```
+To uninstall the package run
+
+```sh
+sudo make PREFIX=/usr MANDIR=/usr/share/man uninstall
+```
 
 #### :small_blue_diamond: c. Termux
 
