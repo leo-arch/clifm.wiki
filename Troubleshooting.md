@@ -65,7 +65,9 @@ If using a Readline version prior to 7.0<sup>1</sup> you might experience some g
 WarningPrompt="(!) > "
 ```
 
-2. Install a newer version of the library (7.0 or newer is recommended).
+2. Disable the warning prompt by setting `EnableWarningPrompt` to `false` (or running with `--no-warning-prompt`). 
+
+3. Install a newer version of the library (7.0 or newer is recommended).
 
 For example, Solaris 10 ships readline-4.2, and Openindiana Hipster 2023.05 ships readline-6.3. To install readline-7.0 on any of these platforms follows these instructions:
 
