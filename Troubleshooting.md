@@ -65,7 +65,7 @@ If using a Readline version prior to 7.0<sup>1</sup> you might experience some g
 WarningPrompt="(!) > "
 ```
 
-2. Disable the warning prompt by setting `EnableWarningPrompt` to `false` (or running with `--no-warning-prompt`). See this [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/solaris/prompts.clifm) specifically designed for this purpose.
+2. Disable the warning prompt by setting `EnableWarningPrompt` to `false` (or running with `--no-warning-prompt`). See [this prompts file](https://github.com/leo-arch/clifm/blob/master/misc/solaris/prompts.clifm) specifically designed for this purpose.
 
 3. Install a newer version of the library (7.0 or newer is recommended).
 
