@@ -207,12 +207,12 @@ sudo make uninstall
 ```sh
 git clone https://github.com/leo-arch/clifm.git
 cd clifm
-sudo gmake INSTALL=/usr/gnu/bin/install PREFIX=/usr MANDIR=/usr/share/man install
+sudo gmake -f misc/solaris/Makefile install
 ```
 To uninstall the package run
 
 ```sh
-sudo gmake PREFIX=/usr MANDIR=/usr/share/man uninstall
+sudo gmake -f misc/solaris/Makefile uninstall
 ```
 
 #### :small_blue_diamond: c. Termux
