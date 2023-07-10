@@ -482,7 +482,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `...` | | | This is the fastback function, which allows you to quickly change to any parent directory | `... > ~/Dowloads` | [Here](#fastback) |
 | | | _FILE/DIR_ | Open _FILE_ or change to _DIR_. Auto-open (`ao`) and autocd (`acd`) must be set to on (default) | `/media` or `12` (provided `12` is a valid ELN) | [Here](#filedir) |
 | `/` | | _PATTERN [-filetype] [-x] [DIR]_ | Search for files | `/*.png` | [Here](#pattern) |
-| `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell | `;chmod 644 45` (change permissions of the file whose ELN is 45) | [Here](#cmd-cmd) |
+| `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell | `;chmod 644 file` | [Here](#cmd-cmd) |
 | `ac`, `ad` | | _ELN/FILE..._ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl-Alt-a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad) |
 | `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | `acd off` | [Here](#acd-autocd) |
 | | `actions` | _[list] [edit [APP]]_ | List actions or edit the actions file | `actions edit` | [Here](#actions) |
