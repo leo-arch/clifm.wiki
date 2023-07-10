@@ -517,6 +517,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons) |
 | `j`, `jc`, `jl`, `jp`, `je` | | | Directory jumper | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-je) |
 | `kb` | `keybinds` | _[list] [edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds) |
+| `l`, `le` | | | Create/edit symbolic links | [Here](#l-le) |
 | `ll`, `lv` | | | Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) | `ll` - <kbd>Alt-l</kbd> | [Here](#ll-lv) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm) |
 | | `log` | _[cmd, msg [list, on, off, status, clear]]_ | Enable, disable, clear, list or check status of program logs | `log` | [Here](#log) |
@@ -601,7 +602,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [bd](#bd-name)
 * [bm, bookmarks](#bm-bookmarks)
 * [br, bulk](#br-bulk)
-* [c, l, m, md, r](#c-l-e-edit-m-md-r)
+* [c, m, md, r](#c-m-md-r)
 * [colors](#colors)
 * [cd](#cd)
 * [cl, columns](#cl-columns)
@@ -624,6 +625,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [icons](#icons)
 * [j (jump)](#j-jc-jl-jp-je)
 * [kb, keybinds](#kb-keybinds)
+* [l, le](#l-le)
 * [ll, lv](#ll-lv)
 * [lm](#lm)
 * [log](#log)
@@ -962,17 +964,16 @@ This built-in bulk rename function won't deal with deletions, replacements, file
 
 ---
 
-#### **c, l** _[e, edit]_, **m, md, r**
+#### **c, m, md, r**
 
-`c`, `l`, `m`, `md`, and `r` commands are wrappers for **cp**(1), **ln**(1), **mv**(1), **mkdir**(1), and **rm**(1) shell commands respectively. The exact shell commands run by each of these internal commands are the following:
+`c`, `m`, `md`, and `r` commands are wrappers for **cp**(1), **mv**(1), **mkdir**(1), and **rm**(1) shell commands respectively. The exact shell commands run by each of these internal commands are the following:
 
 | Internal command | Shell command | Observations |
 | --- | --- | --- |
 | `c` | `cp -iRp` | When using the `sel` keyword and no destiny is provided, `c` will copy selected files into the current directory. |
 | `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files into the current directory (i.e. `m sel` amounts to `m sel .`). Otherwise, whenever `sel` is not used, but just a source file name (and no destiny is provided), the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package), providing an interactive renaming function: it prompts the user to enter a new name using the source file name as base, so that it does not need to be typed twice. For this alternative prompt, only TAB completion for file names is available. |
-| `r` | `rm -I` (for files) and `rm -dIr` (for directories)<sup>2</sup> | Whenever the `-I` switch is not available (NetBSD, OpenBSD, and MacOS), we use `-f` for files and `-drf` for directories instead. Note that, if compiled with **_BE_POSIX** (see the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#5-compilation)), the `-d` switch is not available, in which case `-drf` becomes just `-rf`. |
+| `r` | `rm -I` (for files) and `rm -dIr` (for directories)<sup>2</sup> | Whenever the `-I` switch is not available, we use `-f` for files and `-drf` for directories instead. Note that, if compiled with **_BE_POSIX** (see the [compilation page](https://github.com/leo-arch/clifm/blob/master/src/README.md#5-compilation)), the `-d` switch is not available, in which case `-drf` becomes just `-rf`. |
 | `md` | `mkdir -p` | |
-| `l` | `ln -sn` | If compiled with **_BE_POSIX**, the `-n` switch is not available, so that `ln -s` is used instead. This command allows the use of the `e, edit` option to modify the destination of a symbolic link. For example: `l e 12` or `le 12`, to relink the symbolic link corresponding to the ELN 12. |
 
 By default, the `c`, `m`, and `r` commands execute **cp**(1), **mv**(1), and **rm**(1) respectively in interactive mode (using the `-i`/`-I` switch) to prompt the user before operations. Since this might sometimes be intrusive, it is possible to turn interactivity off in two different ways:
 
@@ -1290,6 +1291,25 @@ To shrink the database use the `--purge` option. Without parameters, non-existen
 Arguments: **[list] [edit [APP]] [reset] [readline]**
 
 With no argument (of if the argument is `list`), prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise). If you somehow messed up your keybinds, use the `reset` option to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by **clifm**, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
+
+---
+
+#### **l, le**
+
+Create (`l`) and edit (`le`) symbolic links. Examples:
+
+```sh
+l file.zst link
+```
+
+This command creates a symbolic link to `file.zst` named `link`. If the link name is omitted (here `link`), the symbolic link is created as `target_basename.link` (in this example, `file.zst.link`) in the current directory.
+
+To edit a symbolic link target use the `le` command as follows:
+
+```sh
+le mylink
+```
+The user is prompted to enter a new link target using the current target as template.
 
 ---
 
