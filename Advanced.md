@@ -1043,7 +1043,7 @@ Run `cr FILE/DIR`, where `FILE/DIR` is the regular file or directory you want to
 
 ## `cp`/`mv` With a Progress Bar
 
-By default, [`c` and `m` commands](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) invoke **cp**(1) and **mv**(1) commands. However, none of them includes a progress bar: just wait patiently until they finish their work. There are nonetheless a few alternative implementations able to do precisely this: inform the user about the command progress. **clifm** offers built-in support for three of these implementations, namely, [advcpmv](https://github.com/jarun/advcpmv), [wcp](https://github.com/wheybags/wcp), and **rsync**(1).
+By default, [`c` and `m` commands](https://github.com/leo-arch/clifm/wiki/Introduction#c-m-md-r) invoke **cp**(1) and **mv**(1) commands. However, none of them includes a progress bar: just wait patiently until they finish their work. There are nonetheless a few alternative implementations able to do precisely this: inform the user about the command progress. **clifm** offers built-in support for three of these implementations, namely, [advcpmv](https://github.com/jarun/advcpmv), [wcp](https://github.com/wheybags/wcp), and **rsync**(1).
 
 Via **clifm**'s configuration file you can choose which implementation to invoke when using the `c` and `m` commands:
 
