@@ -494,7 +494,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `bl` | | _ELN/FILE..._ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl) |
 | `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [NAME]_ | Manage bookmarks | `bm mybookmark` - <kbd>Alt-b</kbd> | [Here](#bm-bookmarks) |
 | `br` | `bulk` | _ELN/FILE ... n_ | Bulk rename files | `br sel` | [Here](#br-bulk) |
-|  `c`, `l`, `m`, `md`, `r` | | | Copy, create a symlink, move/rename files, create a directory, and delete files respectively | `m 34 2` (move the file whose ELN is `34` to the directory whose ELN is `2`) | [Here](#c-l-e-edit-m-md-r) |
+|  `c`, `m`, `md`, `r` | | | Copy, move/rename files, create a directory, and delete files respectively | `m 34 2` (move the file whose ELN is `34` to the directory whose ELN is `2`) | [Here](#c-m-md-r) |
 | | `colors` | | Print the list of currently used color codes | `colors` | [Here](#colors) |
 | `cd` | | _[ELN/DIR]_ | Change directory to _ELN/DIR_ | `cd 2` or `cd mydir` | [Here](#cd) |
 | `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns) |
