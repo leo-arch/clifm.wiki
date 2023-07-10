@@ -517,7 +517,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons) |
 | `j`, `jc`, `jl`, `jp`, `je` | | | Directory jumper | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-je) |
 | `kb` | `keybinds` | _[list] [edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds) |
-| `l`, `le` | | | Create/edit symbolic links | [Here](#l-le) |
+| `l`, `le` | | | Create/edit symbolic links | `l target_file link_name`  | [Here](#l-le) |
 | `ll`, `lv` | | | Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) | `ll` - <kbd>Alt-l</kbd> | [Here](#ll-lv) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm) |
 | | `log` | _[cmd, msg [list, on, off, status, clear]]_ | Enable, disable, clear, list or check status of program logs | `log` | [Here](#log) |
