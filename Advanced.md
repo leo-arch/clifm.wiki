@@ -781,8 +781,6 @@ c() {
 	dir="$(grep "^\*" "${XDG_CONFIG_HOME:=${HOME}/.config}/clifm/.last" 2>/dev/null | cut -d':' -f2)";
 	if [ -d "$dir" ]; then
 		cd -- "$dir" || return 1
-	else
-		printf "No directory specified\n" >&2
 	fi
 }
 ```
@@ -802,7 +800,13 @@ or copy the function to your shell configuration file (e.g., `.bashrc`, `.zshrc`
 c [OPTIONS] [PATH]
 ```
 
-Once you quit **clifm**, your shell will change to the last visited directory.
+Once you quit **clifm** via the `Q` command (note the uppercase), your shell will change to the last visited directory.
+
+**Note**: If you prefer to cd-on-quit with the usual `q` command (besides `Q`), [create an alias](https://github.com/leo-arch/clifm/wiki/Customization#aliases):
+
+```
+alias q='Q'
+```
 
 ---
 
