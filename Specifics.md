@@ -1208,6 +1208,8 @@ The following variables are set in an environment agnostic way (that is, securel
 
 Be aware that enabling `secure-environment` (specially in full mode) might break some functions and/or programs, depending on the system configuration.
 
+Note that when running on any of these modes, **core dumps are disabled**. If you still need them, you can compile using the **ALLOW_COREDUMPS** flag (since `1.13.1`). See the [compilation page](https://github.com/leo-arch/clifm/tree/master/src#compiling-features-inout) for more information.
+
 Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources#sanitized-environment) for more information.
 
 ---
