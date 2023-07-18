@@ -1197,14 +1197,16 @@ The `secure-environment` function forces **clifm** to run on such a sanitized en
 
 There are two secure-environment modes, the regular, and the full one. To enable the regular mode, run **clifm** with the `--secure-env` command line option. Otherwise, enable the full mode using `--secure-env-full`.
 
-**a)** `Regular`: in this mode, the inherited environment is cleared, though a few variables are preserved to keep **clifm** running as stable as possible. These preserved variables are: **TERM**, **DISPLAY**, **LANG**, **TZ**, and, if FZF TAB completion mode is enabled, **FZF_DEFAULT_OPTS**. As a plus, [core dumps are disabled](https://www.oreilly.com/library/view/secure-programming-cookbook/0596003943/ch01s09.html),<sup>1</sup> the umask value is set to `0077`, and the files creation mode (if using the [`new` command](https://github.com/leo-arch/clifm/wiki/Introduction#n-new)) is forced to `0600` for files and `0700` for directories.
-
-<sup>1</sup> If you still need core dumps, you can compile using the **ALLOW_COREDUMPS** flag (since `1.13.1`). See the [compilation page](https://github.com/leo-arch/clifm/tree/master/src#compiling-features-inout) for more information.
+**a)** `Regular`: in this mode, the inherited environment is cleared, though a few variables are preserved to keep **clifm** running as stable as possible. These preserved variables are: **TERM**, **DISPLAY**, **LANG**, **TZ**, and, if FZF TAB completion mode is enabled, **FZF_DEFAULT_OPTS**.
 
 The following variables are set in an environment agnostic way (that is, securely):
 * **HOME**, **SHELL**, and **USER** are retrieved using **getpwuid(3)**
 * **PATH** is set consulting **_PATH_STDPATH** (or **_CS_PATH** if the former is not available)
 * **IFS** is set to a sane, hard-coded value: " \n\t"
+
+As a plus, core dumps are disabled,<sup>1</sup> the umask value is set to `0077` at startup, and the files creation mode (if using the [`new` command](https://github.com/leo-arch/clifm/wiki/Introduction#n-new)) is forced to `0600` for files and `0700` for directories.
+
+<sup>1</sup> If you still need core dumps, you can compile using the **ALLOW_COREDUMPS** flag (since `1.13.1`). See the [compilation page](https://github.com/leo-arch/clifm/tree/master/src#compiling-features-inout) for more information.
 
 **b)** `Full`: this mode is just like the regular mode, except that _nothing is imported from the environment at all_ and only **PATH** and **IFS** are set (as described above). Everything else remains unset, and it's the user's responsibility to set environment variables (via the `export` function) as needed. In this case, you might want to set, at least, **TERM**, **LANG**, and **TZ**, and, if running in a graphical environment, **DISPLAY**.
 
