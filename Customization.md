@@ -707,10 +707,12 @@ A prompt code, both for the regular and the warning ones, is build following alm
 | `\T` | The time, in 12-hour HH:MM:SS format |
 | `\@` | The time, in 12-hour am/pm format |
 | `\A` | The time, in 24-hour HH:MM format |
-| `\w` | The full current working directory, with $HOME abbreviated with a tilde |
+| `\w` | The full current working directory, with **HOME** abbreviated with a tilde |
 | `\W` | The basename of $PWD, with $HOME abbreviated with a tilde |
 | `\p` | A mix of the two above, it abbreviates the current working directory only if longer than `PathMax` (a value defined in the configuration file). |
 | `\z` | Exit code of the last executed command (colored according to `xs` (success) and `xf` (failure) codes in the `InterfaceColors` section in the color scheme file) |
+| `\i` | The value of **CLIFMLVL** (number of nested instances of **clifm**) |
+| `\I` | Same as `\i`, but formatted as `(n)`, with `n` printed in bold (nothing is printed if **CLIFMLVL** is 1) |
 | `\$` | `#`, if the effective user ID is 0 (root), and `$` otherwise |
 | `\nnn` | The character whose ASCII code is the octal value `nnn` |
 | `\\` | A literal backslash |
