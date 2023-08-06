@@ -38,6 +38,7 @@ The following variables are read (if set) at initialization time:
 | `NO_COLOR` / `CLIFM_NO_COLOR` / `CLICOLOR` | Instruct **clifm** to run colorless. `CLICOLOR` must be set to `0` |
 | `CLIFM_FORCE_COLOR` | Force **clifm** to use colors (even if the terminal informs that it does not support colors) |
 | `COLORTERM` | If set to `truecolor` or `24bit` **clifm** will attempt to run in 256 color mode (using the `default-256` color scheme), provided the `ColorScheme` option in the main config file is unset |
+| `CLIFM_HISTFILE` | Path to a custom commands history file |
 | `CLIFM_FILTER` | Define a [files filter](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters). If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
 | `CLIFM_SUDO_CMD` | Name of the authentication program to use (used to mount an archive, by the `prepend-sudo` function (bound by default to <kbd>Alt-v</kbd>) or to launch a new instance as root (`X` command). If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD). Example: `CLIFM_SUDO_CMD=doas clifm` |
 | `CLIFM_SHELL` | An absolute path to the shell used by **clifm** to run external commands. Only shells defined in `/etc/shells` are allowed. |
