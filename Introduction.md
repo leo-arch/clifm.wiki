@@ -348,7 +348,7 @@ If the first non-option parameter is a directory, **clifm** will start in this d
 
 If not specified, the first workspace will be used. To start in a different workspace, use the `-w` option. For instance: `clifm -w4 /etc`.
 
-**Note**: The below list applies to the regular version. If compiled with **POSIX_STRICT**, run `clifm -h` to get the list of command line switches.
+**Note**: If compiled in POSIX mode, the below list of options does not apply. In this case, run `clifm -h` to get the actual list of command line options. (To make sure run `clifm -v`: if compiled in POSIX mode the version number is followed by "-POSIX").
 
 | Short | Long | Description |
 | --- | --- | --- |
