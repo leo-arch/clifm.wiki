@@ -204,9 +204,9 @@ The syntax of the `s` command is this:
 s, sel ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]
 ```
 
-If not in light mode,<sup>1</sup> once a file is selected, and if the file is in the current working directory, the corresponding file name will be marked with an asterisk (colored according to the value of `li` in the color scheme file (by default bold green)), at the left of the file name (and at the right of its ELN).
+If not in light mode,<sup>1</sup> once a file is selected, and if the file is in the current working directory, the corresponding file name will be marked with an asterisk (colored according to the value of `li` in the color scheme file - by default bold green), at the left of the file name (and at the right of its ELN).
 
-<sup>1</sup> _Selected files are tracked via device and inode numbers, obtained via a call to **stat**(3). But since in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) all calls to this function are avoided for performance reasons, tracking selected files is not possible_.
+<sup>1</sup> _Selected files are tracked via device and inode numbers, obtained via a call to **stat**(2). But since in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) all calls to this function are avoided for performance reasons, tracking selected files is not possible_.
 
 The `s` command allows you to send one or multiple elements (either files or directories) to the `Selection Box`. `sel` accepts individual elements, range of elements, say 1-6, file names and paths, just as wildcards (globbing) and regular expressions. Example:
 
