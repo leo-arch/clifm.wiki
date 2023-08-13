@@ -785,16 +785,14 @@ c() {
 }
 ```
 
-2) Source the file:
+2) Add this line to your shell configuration file (e.g., `.bashrc`, `.zshrc`, etc):
 
 ```sh
 source /usr/share/clifm/functions/cd_on_quit.sh
 ```
 
-or copy the function to your shell configuration file (e.g., `.bashrc`, `.zshrc`, etc).
-
-3) Restart your shell (for changes to take effect)
-4) Run **clifm** using the name of the function below instead of the usual `clifm`:
+3) Restart your shell for changes to take effect.
+4) Run **clifm** using the name of the function above instead of the usual `clifm`:
 
 ```sh
 c [OPTIONS] [PATH]
