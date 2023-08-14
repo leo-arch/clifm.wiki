@@ -461,6 +461,8 @@ The result of the search could be further filtered by specifying a filter type:
 | `-p` | FIFO/pipe |
 | `-b` | block device |
 | `-c` | character device |
+| `-D` | door (Solaris) |
+| `-P` | port (Solaris) |
 
 For example:
 
