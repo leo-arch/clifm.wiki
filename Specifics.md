@@ -145,6 +145,7 @@ The following is the list of options provided by the configuration file:
 | `ColorLinksAsTarget` | _false_ | Symbolic links are colored according to the target file. An indicator charater (by default `@`) is placed at the beginning of the name to mark it as a symbolic link |
 | `ColorScheme` | _default_ | [Color schemes](https://github.com/leo-arch/clifm/wiki/Customization#colors) are stored in the colors directory. By default, the `default` color scheme is used. Visit https://github.com/leo-arch/clifm-colors to get some more |
 | `cpCmd` | _0_ | Set the default copy command. Available options are: `0` = `cp -iRp`, `1` = `cp -Rp`, `2` = `advcp -giRp`, `3` = `advcp -gRp`, `4` = `wcp`, and `5` = `rsync -avP`. Options 2-5 include a progress bar for the copy command. |
+| `Dirhistignore` | _unset_ | A regular expression to exclude directories from the directory history list (including the jump database). For example, use `^/home/user/Downloads.*\|^/media.*` to exclude the `~/Downloads` and `/media` directories (including all subdirectories). |
 | `DirhistMap` | _false_ | If set to _true_, print a map of the current position in the directory history list, showing previous, current, and next entries |
 | `DiskUsage` | _false_ | Print the disk usage of the file system the current directory belongs to |
 | `ExternalCommands` | _true_ | Should **clifm** be allowed to run external, shell commands? |
@@ -154,6 +155,7 @@ The following is the list of options provided by the configuration file:
 | `FuzzyMatching` | _true_ | Enable fuzzy matching for filename/path completions and suggestions |
 | `FuzzyAlgorithm` | _2_ | Either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware) |
 | `FzfPreview` | _true_ | Enable file previews for TAB completion ([fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun). Set to `hidden` to start with the preview window hidden (toggle it via <kbd>Alt-p</kbd>) |
+| `Histignore` | _^[q,Q]$\|^quit$\|^exit$\|^ .*\|^#.*\|^[0-9]+$\|^\\.+$_ | A regular expression to exclude command lines from the commands history list. The default value excludes: 1. exit commands (`q`, `Q`, `exit`, `quit`), 2. commands starting with a space character, 3. commented lines, 4. single numbers (ELN's), and 5. commands consisting only of dots (`.`, `..`, and backdir expressions (three or more consecutive dots). |
 | `Icons` | _false_ | Enable/disable icons |
 | `LightMode` | _false_ | Enable the light mode to get some extra performance. See the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section for details |
 | `ListDirsFirst` | _true_ | Whether to list directories first or not |
