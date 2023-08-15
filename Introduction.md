@@ -1252,6 +1252,8 @@ Basic usage of the `j` command:
 
 **NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, **clifm** will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion. Otherwise, it will be ignored. You can also use TAB completion to print the list of matches for the current query string. For example: `j - c`<kbd>TAB</kbd> to list all entries in the directory history list containing a dash (`-`) and a `c`.
 
+**NOTE 2**: To prevent directories from being added to the database, use the [DirhistIgnore](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) option in the main configuration file.
+
 <p align="center"><img src="https://i.postimg.cc/T293np07/jcmd-suggestion.png"></p>
 
 `j` accepts four modifiers:
