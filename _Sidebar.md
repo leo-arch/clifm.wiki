@@ -40,7 +40,7 @@
 [Syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) \
 [File tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) \
 [Actions (plugins)](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
-[Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je) \
+[Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-je) \
 [Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) \
 [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \
 [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) \
