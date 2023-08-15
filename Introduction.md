@@ -858,9 +858,9 @@ Unlike `cd ..`, which sends you to the parent directory of the current directory
 
 Finally, you can also clear this history list by typing `b clear`.
 
-Automatic maintainance is performed on this list: invalid directories are skipped and removed.
+If you want to go forth, instead of backwards, in the directory history list, use the [forth command](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth): in short, enter `f` or press <kbd>Shift-Right</kbd> (or <kbd>Alt-k</kbd>).
 
-If you want to go forth, instead of backwards, in the directory history list, use the [forth command](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth).
+To prevent directories from being added to the directory history list, use the [DirhistIgnore](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) option in the main configuration file.
 
 The best way of navigating the directory history list, however, is via the [directory jumper function](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) using the [j command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-je). Take a look at the [`dh` command](#dh-path-eln) as well.
 
