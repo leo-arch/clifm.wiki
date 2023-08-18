@@ -54,8 +54,8 @@ Data retrieved via: `du`
 | /usr/bin/lf | 3864 |
 | /usr/bin/vifm | 1560 |
 | /usr/bin/mc | 1260 |
-| **/usr/bin/clifm** | **1044**<sup>2</sup> |
-| /usr/bin/pilot | 736K |
+| **/usr/bin/clifm** | **1044**<sup>1</sup> |
+| /usr/bin/pilot | 736 |
 | /usr/bin/clex | 420 |
 | /usr/bin/show | 136 |
 | /usr/bin/nnn | 120 |
