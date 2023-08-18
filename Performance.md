@@ -20,7 +20,7 @@ All the following tests were executed on exactly the same system (Xterm, Openbox
 
 Data retrieved via `htop`
 
-| Application | Resident (4079 files) | Resident (100000 files) |
+| Application | Resident (4,079 files) | Resident (100,000 files) |
 | --- | --- | --- |
 | ranger | 44692 | 537M |
 | rnr | 20696 | fails |
