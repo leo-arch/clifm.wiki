@@ -35,8 +35,7 @@ Data retrieved via `htop`
 | fff | 6580 | 79M |
 | joshuto | 6492 | 38M |
 | df-show | 6476 | 78M |
-| **clifm** | **6304** | **45M** |
-| **clifm (stealth)** | **5724** | **45M** |
+| **clifm** | **6304** | **25M** |
 | nnn | 3564 | 10M |
 | cfiles | 3076 | 98M |
 | pilot | 3308 | 11M |
