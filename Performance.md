@@ -61,7 +61,7 @@ Data retrieved via: `du`
 | /usr/bin/nnn | 120 |
 | /usr/bin/cfiles | 44 |
 
-<sup>1</sup> If compressed via `upx(1)` we get a much smaller binary size: 164k.
+<sup>1</sup> If compressed via `upx(1)` we get a much smaller binary size: 404k.
 
 ### b.2) Package size
 
