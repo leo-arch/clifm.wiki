@@ -42,24 +42,24 @@ Data retrieved via `htop`
 
 ## b) Disk usage
 
-Data retrieved via: `du -h`
+Data retrieved via: `du`
 
 ### b.1) Binary size
 
-| Binary | Size |
+| Binary | Size (in kB) |
 | --- | --- |
-| /usr/bin/broot | 6.5M |
-| /usr/bin/joshuto | 4.7M |
-| /usr/bin/lf | 4.3M |
-| /usr/bin/xplr | 3.2M |
-| /usr/bin/mc | 1.3M |
-| /usr/bin/vifm | 1.1M |
+| /usr/bin/broot | 10316 |
+| /usr/bin/xplr | 5044 |
+| /usr/bin/joshuto | 4420 |
+| /usr/bin/lf | 3864 |
+| /usr/bin/vifm | 1560 |
+| /usr/bin/mc | 1260 |
+| **/usr/bin/clifm** | **1044**<sup>2</sup> |
 | /usr/bin/pilot | 736K |
-| **/usr/bin/clifm** | **616K**<sup>2</sup> |
-| /usr/bin/clex | 416K |
-| /usr/bin/show | 120K |
-| /usr/bin/nnn | 116K |
-| /usr/bin/cfiles | 44K |
+| /usr/bin/clex | 420 |
+| /usr/bin/show | 136 |
+| /usr/bin/nnn | 120 |
+| /usr/bin/cfiles | 44 |
 
 <sup>1</sup> If compressed via `upx(1)` we get a much smaller binary size: 164k.
 
