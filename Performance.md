@@ -42,19 +42,19 @@ Data retrieved via: `du`
 
 ### b.1) Binary size
 
-| Binary | Size (kB) |
+| Binary | Size |
 | --- | --- |
-| /usr/bin/broot | 10316 |
-| /usr/bin/xplr | 5044 |
-| /usr/bin/joshuto | 4420 |
-| /usr/bin/lf | 3864 |
-| /usr/bin/vifm | 1560 |
-| /usr/bin/mc | 1260 |
-| **/usr/bin/clifm** | **1044**<sup>1</sup> |
-| /usr/bin/pilot | 736 |
-| /usr/bin/clex | 420 |
-| /usr/bin/nnn | 120 |
-| /usr/bin/cfiles | 44 |
+| /usr/bin/broot | 10316k |
+| /usr/bin/xplr | 5044k |
+| /usr/bin/joshuto | 4420k |
+| /usr/bin/lf | 3864k |
+| /usr/bin/vifm | 1560k |
+| /usr/bin/mc | 1260k |
+| **/usr/bin/clifm** | **1044k**<sup>1</sup> |
+| /usr/bin/pilot | 736k |
+| /usr/bin/clex | 420k |
+| /usr/bin/nnn | 120k |
+| /usr/bin/cfiles | 44k |
 
 <sup>1</sup> If compressed via `upx(1)` we get a much smaller binary size: 404k.
 
