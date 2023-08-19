@@ -20,25 +20,20 @@ All the following tests were executed on exactly the same system (Xterm, Openbox
 
 Data retrieved via `htop`
 
-| Application | Resident (4,079 files - kB) | Resident (100,000 files) |
+| Application | Resident (3,549 files) | Resident (100,000 files) |
 | --- | --- | --- |
-| ranger | 44692 | 542M |
-| rnr | 20696 | fails |
-| rtfm | 19740 | 127M |
-| xplr | 13512 | 149M |
-| lf | 11564 | 103M |
-| mc | 11324 | 35M |
-| broot | 11308 | fails |
-| vifm | 7660 | 101M |
-| clex | 7396 | 78M |
-| fm.awk | 6840 | 27M |
-| fff | 6580 | 79M |
-| joshuto | 6492 | 38M |
-| df-show | 6476 | 78M |
-| **clifm** | **6304** | **24M** |
-| nnn | 3564 | 10M |
-| cfiles | 3076 | 98M |
-| pilot | 3308 | 11M |
+| ranger | 43384k | 542M |
+| lf | 22608k | 103M |
+| xplr | 13484k | 149M |
+| mc | 12204k | 35M |
+| broot | 11960k | fails |
+| vifm | 9816k | 101M |
+| clex | 7368k | 78M |
+| joshuto | 7512k | 38M |
+| fff | 6366k | 79M |
+| **clifm** | **6252k** | **24M** |
+| nnn | 4040k | 10M |
+| cfiles | 3796k | 98M |
 
 ## b) Disk usage
 
@@ -86,32 +81,27 @@ Data retrieved via `pacman -Qi`
 
 ## c) Performance
 
-### c.1) SysCalls (listing 4079 files)
+### c.1) SysCalls (listing 3,549 files)
 
 Data retrieved using `strace -c`
 
 | Application | Syscalls |
 | --- | --- |
-| df-show | 173352 |
-| cfiles | 131247 |
-| joshuto | 109059 |
-| lsd | 72677 |
-| xplr | 29805 |
-| exa |  17604 |
-| ranger | 15942 |
-| **clifm** | **15841** |
-| clex | 13717 |
-| fff | 13485 |
-| rtfm | 12349 |
-| broot | 11698 |
-| mc | 7759 |
-| pilot | 6508 |
-| fm.awk | 5559 |
-| rnr | 4941 |
-| nnn | 4304 |
-| ls | 4156 |
-| **clifm (light)** | **4116** |
-| lf | 237 |
+| cfiles | 113079 |
+| joshuto | 90592 |
+| lsd | 65607 |
+| xplr | 30955 |
+| **clifm** | **17646** |
+| mc | 16207 |
+| fff | 11895 |
+| ranger | 10461 |
+| clex | 10404 |
+| exa | 5645 |
+| broot | 5088 |
+| nnn | 3786 |
+| **clifm (light)** | **1508** |
+| ls | 964 |
+| lf | 322 |
 
 ### c.2) Listing time: CliFM vs ls (listing 100000 files)
 
