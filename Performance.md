@@ -53,7 +53,6 @@ Data retrieved via: `du`
 | **/usr/bin/clifm** | **1044**<sup>1</sup> |
 | /usr/bin/pilot | 736 |
 | /usr/bin/clex | 420 |
-| /usr/bin/show | 136 |
 | /usr/bin/nnn | 120 |
 | /usr/bin/cfiles | 44 |
 
