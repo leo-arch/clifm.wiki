@@ -23,18 +23,18 @@ Data retrieved via `htop`
 | Application | Resident (3,549 files) | Resident (100,000 files) |
 | --- | --- | --- |
 | ranger | 43384k | 542M |
-| rnr | 71828k | _fails_ |
+| rnr | 71828k | --fails-- |
 | lf | 22608k | 103M |
 | xplr | 13484k | 149M |
 | mc | 12204k | 35M |
-| broot | 11960k | _fails_ |
+| broot | 11960k | --fails-- |
 | vifm | 9816k | 101M |
 | clex | 7368k | 78M |
 | joshuto | 7512k | 38M |
 | fff | 6366k | 79M |
 | **clifm** | **6252k** | **24M** |
 | nnn | 4040k | 10M |
-| cfiles | 3796k | _fails_ |
+| cfiles | 3796k | --fails-- |
 
 ## b) Disk usage
 
