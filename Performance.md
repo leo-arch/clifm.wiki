@@ -23,6 +23,7 @@ Data retrieved via `htop`
 | Application | Resident (3,549 files) | Resident (100,000 files) |
 | --- | --- | --- |
 | ranger | 43384k | 542M |
+| rnr | 71828k | _fails_ |
 | lf | 22608k | 103M |
 | xplr | 13484k | 149M |
 | mc | 12204k | 35M |
@@ -64,19 +65,18 @@ Data retrieved via `pacman -Qi`
 
 | Package | Installed size | 
 | --- | --- |
+| broot | 10.71 MiB |
 | mc | 7.03 MiB |
-| broot | 6.41 MiB |
 | joshuto | 4.68MiB |
 | lf | 4.30 MiB |
-| xplr | 3.34MiB |
-| vifm | 2.15 MiB |
-| ranger | 1.86 MiB |
-| **clifm** | **1335 KiB** |
-| clex | 435.13 KiB |
-| rnr | 418.37 KiB |
-| nnn | 326.52 KiB |
-| df-show | 224.33 KiB |
-| cfiles | 54.43 KiB |
+| xplr | 5.21MiB |
+| vifm | 2.84 MiB |
+| ranger | 2.64 MiB |
+| **clifm** | **1.30 MiB** |
+| clex | 439.20 KiB |
+| rnr | 633.29 KiB |
+| nnn | 346.41 KiB |
+| cfiles | 45.43 KiB |
 | fff | 45.39 KiB |
 
 ## c) Performance
@@ -93,6 +93,7 @@ Data retrieved using `strace -c`
 | xplr | 30955 |
 | **clifm** | **17646** |
 | mc | 16207 |
+| rnr | 15782 |
 | fff | 11895 |
 | ranger | 10461 |
 | clex | 10404 |
