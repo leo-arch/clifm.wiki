@@ -20,12 +20,12 @@ All the following tests were executed on exactly the same system (Xterm, Openbox
 
 Data retrieved via `htop`
 
-| Application | Resident (4,079 files) | Resident (100,000 files) |
+| Application | Resident (4,079 files - kB) | Resident (100,000 files) |
 | --- | --- | --- |
-| ranger | 44692 | 537M |
+| ranger | 44692 | 542M |
 | rnr | 20696 | fails |
 | rtfm | 19740 | 127M |
-| xplr | 13512 | 153M |
+| xplr | 13512 | 149M |
 | lf | 11564 | 103M |
 | mc | 11324 | 35M |
 | broot | 11308 | fails |
@@ -35,7 +35,7 @@ Data retrieved via `htop`
 | fff | 6580 | 79M |
 | joshuto | 6492 | 38M |
 | df-show | 6476 | 78M |
-| **clifm** | **6304** | **25M** |
+| **clifm** | **6304** | **24M** |
 | nnn | 3564 | 10M |
 | cfiles | 3076 | 98M |
 | pilot | 3308 | 11M |
@@ -46,7 +46,7 @@ Data retrieved via: `du`
 
 ### b.1) Binary size
 
-| Binary | Size (in kB) |
+| Binary | Size (kB) |
 | --- | --- |
 | /usr/bin/broot | 10316 |
 | /usr/bin/xplr | 5044 |
@@ -76,7 +76,7 @@ Data retrieved via `pacman -Qi`
 | xplr | 3.34MiB |
 | vifm | 2.15 MiB |
 | ranger | 1.86 MiB |
-| **clifm** | **725.62 KiB** |
+| **clifm** | **1335 KiB** |
 | clex | 435.13 KiB |
 | rnr | 418.37 KiB |
 | nnn | 326.52 KiB |
