@@ -26,14 +26,14 @@ Data retrieved via `htop`
 | lf | 22608k | 103M |
 | xplr | 13484k | 149M |
 | mc | 12204k | 35M |
-| broot | 11960k | fails |
+| broot | 11960k | _fails_ |
 | vifm | 9816k | 101M |
 | clex | 7368k | 78M |
 | joshuto | 7512k | 38M |
 | fff | 6366k | 79M |
 | **clifm** | **6252k** | **24M** |
 | nnn | 4040k | 10M |
-| cfiles | 3796k | 98M |
+| cfiles | 3796k | _fails_ |
 
 ## b) Disk usage
 
