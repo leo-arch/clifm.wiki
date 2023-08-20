@@ -144,9 +144,7 @@ sys 0.92
 
 ---
 
-As you can see, **clifm** performs quite well in each of the testing fields, positioning itself among the two or three most performant terminal file managers for Unix systems.
-
-However, **even if it would have resulted last, the worst in each field of comparison, it would still beat all the remaining applications hands down in one single, but crucial respect: **clifm** is the only true, 100% Command Line Interface File Manager**.
+As you can see, **clifm** performs quite well on each of the testing fields, positioning itself overall among the two or three most performant terminal file managers for Unix systems.
 
 # 2) Optimization
 
