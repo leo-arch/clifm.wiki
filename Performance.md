@@ -14,7 +14,7 @@
 
 # 1) Statistics
 
-All the following tests were executed on exactly the same system (Xterm, Openbox, Arch Linux, Intel 2 cores 2400 Mhz, 4Gb, SSD).
+All the following tests were executed on exactly the same system using **clifm** 1.14.
 
 ## a) Memory usage
 
