@@ -103,75 +103,48 @@ Data retrieved using `strace -c`
 | ls | 964 |
 | lf | 322 |
 
-### c.2) Listing time: CliFM vs ls (listing 100000 files)
+### c.2) Listing time: **clifm** vs **ls**(1) (listing 100,000 files)
 
-These tests have been made using three different benchmarking applications.
+Note that the **clifm** commands below attempt to replicate the corresponding `ls` output, focusing only on listing speed (which is why we disable some **clifm**-specific features: config files (-S), external commands (-x), ELN's (-e), file capabilities and extension checks (--no-file-cap, --no-file-ext), and names trimming (--no-trim-names)).
 
-Note: We have benchmarked two modern ls replacements as well (lsd and exa), and both resulted to be 20 or more times(!) slower than ls and CliFM. 
+#### a) time(1) (using the `-p` option)
 
-#### a) **time** (Bash built-in)
+1. Normal mode
 
-| Application | Time (normal mode) | Time (detail mode) |
-| --- | --- | --- |
-| **clifm** | **real  0m1.244s** | **real  0m2.657s** |
-| ls | real  0m0.785s | -- fails-- |
-| **clifm (light)** | **real 0m0.648s** | **real  0m2.311s** |
+`clifm -Sxe --list-and-quit --no-file-cap --no-file-ext --no-trim-names`:
 
-#### b) **time(1)**
-
-**`/usr/bin/clifm --list-and-quit --no-eln --no-files-counter --no-dirs-first --no-classify --no-colors`:**
-```sh
-0.33user 0.55system 0:01.13elapsed 78%CPU (0avgtext+0avgdata 42576maxresident)k
-0inputs+16outputs (0major+16782minor)pagefaults 0swaps
 ```
-
-**`/usr/bin/ls -A`:**
-```sh
-0.32user 0.14system 0:00.71elapsed 66%CPU (0avgtext+0avgdata 25900maxresident)k
-0inputs+0outputs (0major+6055minor)pagefaults 0swaps
+real 0.94
+user 0.26
+sys 0.31
 ```
+`ls --color=always`:
 
-**`/usr/bin/clifm --list-and-quit --no-eln --no-files-counter --no-dirs-first --no-classify --no-colors --light-mode`:**
-```sh
-0.18user 0.18system 0:00.63elapsed 59%CPU (0avgtext+0avgdata 44496maxresident)k
-0inputs+16outputs (0major+17263minor)pagefaults 0swaps
 ```
-
-#### c) **[hyperfine](https://github.com/sharkdp/hyperfine)**
-
-**c.1) ls vs CliFM (normal mode)**:
-```sh
-Benchmark #1: /bin/ls -A ~/Documents/test/test2/testdir/
-  Time (mean ± σ):     285.6 ms ±   4.3 ms    [User: 223.7 ms, System: 60.5 ms]
-  Range (min … max):   281.7 ms … 297.1 ms    10 runs
- 
-Benchmark #2: ./clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-dirs-first ~/Documents/test/test2/testdir/
-  Time (mean ± σ):     753.8 ms ±  10.4 ms    [User: 287.0 ms, System: 464.8 ms]
-  Range (min … max):   740.0 ms … 771.0 ms    10 runs
- 
-Summary
-  '/bin/ls -A ~/Documents/test/test2/testdir/' ran
-    2.64 ± 0.05 times faster than './clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-dirs-first ~/Documents/test/test2/testdir/'
+real 0.93
+user 0.36
+sys 0.34
 ```
+2. Detail mode
 
-**c.2) ls vs CliFM (light mode)**:
-```sh
-hyperfine '/bin/ls -A ~/Documents/test/test2/testdir/' './clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-dirs-first --light-mode ~/Documents/test/test2/testdir/'
-Benchmark #1: /bin/ls -A ~/Documents/test/test2/testdir/
-  Time (mean ± σ):     285.1 ms ±   3.4 ms    [User: 222.4 ms, System: 62.0 ms]
-  Range (min … max):   282.1 ms … 292.1 ms    10 runs
- 
-Benchmark #2: ./clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-dirs-first --light-mode ~/Documents/test/test2/testdir/
-  Time (mean ± σ):     244.9 ms ±   0.5 ms    [User: 169.0 ms, System: 75.1 ms]
-  Range (min … max):   244.0 ms … 245.9 ms    12 runs
- 
-Summary
-  './clifm --list-and-quit --no-eln --no-files-counter --no-classify --no-colors --no-dirs-first --light-mode ~/Documents/test/test2/testdir/' ran
-    1.16 ± 0.01 times faster than '/bin/ls -A ~/Documents/test/test2/testdir/'
+`clifm -LSxe --list-and-quit --no-file-cap --no-file-ext --no-trim-names --no-color`:
+
+```
+real 2.14
+user 0.76
+sys 0.93
+```
+`ls -l`:
+
+```
+real 2.04
+user 0.57
+sys 0.92
 ```
 
 ---
-As you can see, _**clifm** performs quite well in each of the testing fields, positioning itself among the two or three most performant terminal file managers for Unix systems.
+
+As you can see, **clifm** performs quite well in each of the testing fields, positioning itself among the two or three most performant terminal file managers for Unix systems.
 
 However, **even if it would have resulted last, the worst in each field of comparison, it would still beat all the remaining applications hands down in one single, but crucial respect: **clifm** is the only true, 100% Command Line Interface File Manager**.
 
