@@ -125,21 +125,21 @@ real 0.93
 user 0.36
 sys 0.34
 ```
-2. Detail mode
+2. Long/detail mode
 
 `clifm -LSxe --list-and-quit --no-file-cap --no-file-ext --no-trim-names --no-color`:
 
 ```
-real 2.14
-user 0.76
-sys 0.93
+real 1.98
+user 0.73
+sys 0.75
 ```
 `ls -l`:
 
 ```
-real 2.04
-user 0.57
-sys 0.92
+real 2.02
+user 0.67
+sys 0.83
 ```
 
 ---
