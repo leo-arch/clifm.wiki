@@ -63,7 +63,6 @@ Plugins are linked to action names via a [configuration file](https://github.com
 | [music_player.sh](https://github.com/leo-arch/clifm/tree/master/plugins/music_player.sh) | `music` | Reproduce music playlists | mplayer |
 | [pager.sh](https://github.com/leo-arch/clifm/blob/master/plugins/pager.sh) | `gg` | Pipe the current list of files through a pager (**PAGER** or `less`) | less, column |
 | [pdf_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/pdf_viewer.sh) | `ptot` | View PDF files as text | [pdftotext](https://github.com/jalan/pdftotext) |
-| [recur_rm.sh](https://github.com/leo-arch/clifm/tree/master/plugins/recur_rm.sh) | `rrm` | Recursively remove files using FZF | find, [fzf](https://github.com/junegunn/fzf) |
 | [rgfind.sh](https://github.com/leo-arch/clifm/tree/master/plugins/rgfind.sh) | `//` | Recursively search files by content | [fzf](https://github.com/junegunn/fzf) and [ripgrep](https://github.com/BurntSushi/ripgrep) |
 | [update.sh](https://github.com/leo-arch/clifm/tree/master/plugins/update.sh) | `update` | Check for **clifm** updates | |
 | [vid_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/vid_viewer.sh) | `vid` | View video thumbnails | [ffmpegthumbnailer](https://github.com/dirkvdb/ffmpegthumbnailer) |
