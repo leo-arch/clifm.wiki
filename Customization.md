@@ -110,7 +110,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `sg` | SGID file |
 | `st` | Sticky and not other writable directory |
 | `tw` | Sticky and other writable directory |
-| `uf` | Inaccessible files (**fstatat**(3) error) |
+| `uf` | Inaccessible files (**stat**(2) error) |
 
 **NOTE**: [LSCOLORS Generator](https://geoff.greer.fm/lscolors/) provides a nice and graphical way of constructing a LS_COLORS line.
 
