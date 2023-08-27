@@ -15,6 +15,7 @@
 * [CD on quit](#cd-on-quit)
 * [File picker](#file-picker)
 * [Files lister (ls-mode)](#files-lister-ls-mode)
+* [stat(1) replacement](#stat1-replacement)
 * [Subshell notification](#subshell-notification)
 * [Bulk operations](#bulk-operations)
 * [Archives](#archives)
