@@ -889,6 +889,41 @@ ls -L /bin
 
 ---
 
+## stat(1) replacement
+
+Via the `--stat` and `--stat-full` command line switches, **clifm** works like the old **stat**(1) command: print information about the specified file and exit. Example:
+
+```sh
+clifm --stat ~/Downloads
+```
+
+or, if you prefer the full stat mode (symlinks are always dereferenced and directories size is computed recursively):
+
+```sh
+clifm --stat-full ~/Downloads
+```
+
+Note: While `--stat` runs internally the [`p` command](), `--stat-full` runs rather the [`pp` command]().
+
+You might want to create a shell alias for these commands. For instance
+
+```sh
+alias p="clifm --stat"
+alias pp="clifm --stat-full"
+```
+
+Afterwards you can use any of these aliases instead of `stat`:
+
+```sh
+p ~/Downloads
+```
+or
+```sh
+pp ~/Downloads
+```
+
+---
+
 ## Subshell notification
 
 Since **clifm** can spawn a subshell from within itself (via the `;` or `:` command), it is useful to add a prompt notice to let the user know that this shell has been spawned from **clifm**.
