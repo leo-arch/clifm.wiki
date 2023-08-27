@@ -76,6 +76,7 @@
 [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) \
 [Files picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker) \
 [Files lister (ls-mode)](https://github.com/leo-arch/clifm/wiki/Advanced#files-lister-ls-mode) \
+[stat(1) replacement](https://github.com/leo-arch/clifm/wiki/Advanced/#stat1-replacement) \
 [Subshell notification](https://github.com/leo-arch/clifm/wiki/Advanced#subshell-notification)
 
 ---
