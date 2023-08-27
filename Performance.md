@@ -90,7 +90,7 @@ Data retrieved using `strace -c`
 | joshuto | 90592 |
 | lsd | 65607 |
 | xplr | 30955 |
-| **clifm** | **17646** |
+| **clifm** | **17646**<sup>1</sup> |
 | mc | 16207 |
 | rnr | 15782 |
 | fff | 11895 |
@@ -103,13 +103,15 @@ Data retrieved using `strace -c`
 | ls | 964 |
 | lf | 322 |
 
+<sup>1</sup> On Linux, **clifm** checks for files capabilities using [**cap_get_file**(3)](https://www.man7.org/linux/man-pages/man3/cap_get_file.3.html), which performs 2 system calls per file: **capget**(2) and **getxattr**(2), considerably increasing thus the amount of system calls. In case you don't need to know about capabilities, run with `--no-file-cap` (in which case the amount of system calls drops to 10400).
+
 ### c.2) Listing time: **clifm** vs **ls**(1) (listing 100,000 files)
 
 Note that the **clifm** commands below attempt to replicate the corresponding `ls` output, focusing only on listing speed (which is why we disable some **clifm**-specific features: config files (`-S`), external commands (`-x`), ELN's (`-e`), file capabilities and extension checks (`--no-file-cap`, `--no-file-ext`), and names trimming (`--no-trim-names`)).
 
-#### a) time(1) (using the `-p` option)
+These tests have been performed using **time**(1) with the `-p` option.
 
-1. Normal mode
+#### a. Normal mode
 
 `clifm -Sxe --list-and-quit --no-file-cap --no-file-ext --no-trim-names`:
 
@@ -125,7 +127,7 @@ real 0.93
 user 0.36
 sys 0.34
 ```
-2. Long/detail mode
+#### b. Long/detail mode
 
 `clifm -LSxe --list-and-quit --no-file-cap --no-file-ext --no-trim-names --no-color`:
 
