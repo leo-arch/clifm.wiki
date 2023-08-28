@@ -86,20 +86,20 @@ Data retrieved using `strace -c`
 
 | Application | Syscalls |
 | --- | --- |
-| cfiles | 113079 |
-| joshuto | 90592 |
-| lsd | 65607 |
-| xplr | 30955 |
-| **clifm** | **17219**<sup>1</sup> |
-| mc | 16207 |
-| rnr | 15782 |
-| fff | 11895 |
-| ranger | 10461 |
-| clex | 10404 |
-| exa | 5645 |
-| broot | 5088 |
-| nnn | 3786 |
-| **clifm (light)** | **1508** |
+| cfiles | 113,079 |
+| joshuto | 90,592 |
+| lsd | 65,607 |
+| xplr | 30,955 |
+| **clifm** | **17,219**<sup>1</sup> |
+| mc | 16,207 |
+| rnr | 15,782 |
+| fff | 11,895 |
+| ranger | 10,461 |
+| clex | 10,404 |
+| exa | 5,645 |
+| broot | 5,088 |
+| nnn | 3,786 |
+| **clifm (light)** | **1,508** |
 | ls | 964 |
 | lf | 322 |
 
