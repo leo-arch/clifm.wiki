@@ -90,7 +90,7 @@ Data retrieved using `strace -c`
 | joshuto | 90592 |
 | lsd | 65607 |
 | xplr | 30955 |
-| **clifm** | **17646**<sup>1</sup> |
+| **clifm** | **17219**<sup>1</sup> |
 | mc | 16207 |
 | rnr | 15782 |
 | fff | 11895 |
@@ -103,7 +103,7 @@ Data retrieved using `strace -c`
 | ls | 964 |
 | lf | 322 |
 
-<sup>1</sup> On Linux, **clifm** checks for files capabilities using [**cap_get_file**(3)](https://www.man7.org/linux/man-pages/man3/cap_get_file.3.html), which performs 2 system calls per file: **capget**(2) and **getxattr**(2), considerably increasing thus the amount of system calls. In case you don't need to know about capabilities, run with `--no-file-cap` (in which case the amount of system calls drops to 10400).
+<sup>1</sup> On Linux, **clifm** checks for files capabilities using [**cap_get_file**(3)](https://www.man7.org/linux/man-pages/man3/cap_get_file.3.html), which performs 2 system calls per file: **capget**(2) and **getxattr**(2), considerably increasing thus the amount of system calls. In case you don't need to know about capabilities, run with `--no-file-cap` (in which case the amount of system calls drops to 10180).
 
 ### c.2) Listing time: **clifm** vs **ls**(1) (listing 100,000 files)
 
