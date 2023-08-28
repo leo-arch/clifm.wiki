@@ -182,7 +182,7 @@ For more information consult the [compiling features in/out](https://github.com/
 
 ## Clifm and terminal emulators
 
-Despite the above, however, it is important to bear in mind that listing speed does not only depend on the program's code and enabled features, but also on the terminal emulator used.<sup>1</sup> Old, basic terminal emulators like `Xterm`, `Aterm`, and the `kernel built-in console` are really slow compared to more modern ones like `Urxvt`, `Lxterminal`, `ST`, and `Terminator`, to name just a few.<sup>2</sup>
+Despite the above, however, it is important to bear in mind that listing speed does not only depend on the program's code and enabled features, but also on the terminal's rendering speed.<sup>1</sup> Old, basic terminal emulators like `Xterm`, `Aterm`, and the `kernel built-in console` are quite slow compared to more modern ones like `Urxvt`, `Lxterminal`, `ST`, or `Alacritty`, to name just a few.<sup>2</sup>
 
 <sup>1</sup> On this topic, see [this excellent article](https://anarc.at/blog/2018-05-04-terminal-emulators-2/) written by Anarcat. See also https://stackoverflow.com/questions/3857052/why-is-printing-to-stdout-so-slow-can-it-be-sped-up.
 
