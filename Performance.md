@@ -91,11 +91,11 @@ Data retrieved using `strace -c`
 | lsd | 65,607 |
 | xplr | 30,955 |
 | **clifm** | **17,195**<sup>1</sup> |
-| mc | 16,207 |
 | rnr | 15,782 |
 | fff | 11,895 |
 | ranger | 10,461 |
-| clex | 10,404 |
+| mc | 9,194 |
+| clex | 8,403 |
 | exa | 5,645 |
 | broot | 5,088 |
 | nnn | 3,786 |
@@ -103,7 +103,7 @@ Data retrieved using `strace -c`
 | ls | 964 |
 | lf | 322 |
 
-<sup>1</sup> On Linux, **clifm** checks for files capabilities using [**cap_get_file**(3)](https://www.man7.org/linux/man-pages/man3/cap_get_file.3.html), which performs 2 system calls per file: **capget**(2) and **getxattr**(2), considerably increasing thus the amount of system calls. In case you don't need to know about capabilities, run with `--no-file-cap` (in which case the amount of system calls drops to 10,169).
+<sup>1</sup> On Linux, **clifm** checks for files capabilities using [**cap_get_file**(3)](https://www.man7.org/linux/man-pages/man3/cap_get_file.3.html), which performs 2 system calls per file: **capget**(2) and **getxattr**(2), considerably increasing thus the amount of system calls. In case you don't need to know about capabilities, run with `--no-file-cap` (in which case the amount of system calls drops to 10,169). Also, **clifm** loads executable binaries in PATH for the completion system, which needs more than 3,000 system calls (depending on the amount of binaries found). If we skip this step (via the `-x` flag) we get a grand total of 6911 system calls. 
 
 ### c.2) Listing time: **clifm** vs **ls**(1) (listing 100,000 files)
 
