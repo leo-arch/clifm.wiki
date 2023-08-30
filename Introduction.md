@@ -1930,7 +1930,7 @@ This function is only available for graphical environments.
 | <kbd>Ctrl-k</kbd> | Delete line starting form current cursor position | |
 | <kbd>Alt-c</kbd>, <kbd>Ctrl-u</kbd> | Delete the entire line | `clear-line` |
 | <kbd>Alt-q</kbd> | Delete the last word<sup>2</sup> | |
-| <kbd>Ctrl-y</kbd> | Copy the line buffer to the clipboard<sup>2</sup> | |
+| <kbd>Ctrl-y</kbd> | Copy the line buffer to the clipboard<sup>3</sup> | |
 | <kbd>Up</kbd>, <kbd>Ctrl-p</kbd> | Move to the previous entry in the commands history | |
 | <kbd>Down</kbd>, <kbd>Ctrl-n</kbd> | Move to the next entry in the commands history | |
 | <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> | Accept the entire suggestion | |
@@ -1994,7 +1994,8 @@ This function is only available for graphical environments.
 | <kbd>F12</kbd> | Quit | `quit` |
 
 <sup>1</sup> This column refers to the name of the function in the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.clifm). These names are used for [keybindings customization](https://github.com/leo-arch/clifm/wiki/Customization#keybindings). An empty value means that the keybinding for this particular function is not customizable \
-<sup>2</sup> Besides space, the following characters are taken as word delimiters: `/.-_=,:;@+*&$#<>%~|({[]})¿?¡!`
+<sup>2</sup> Besides space, the following characters are taken as word delimiters: `/.-_=,:;@+*&$#<>%~|({[]})¿?¡!` \
+<sup>3</sup> Bound to the [xclip.sh](https://github.com/leo-arch/clifm/blob/master/plugins/xclip.sh) plugin.
 
 ### Keybindings issues
 
