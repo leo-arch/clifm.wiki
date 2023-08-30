@@ -85,5 +85,5 @@ b. Link the `.so` file to the corresponding libraries directory:
 c. Compile against this library:
 `gcc -o clifm *.c /usr/lib/64/libreadline.so.7 -ltermcap -lmagic -lnvpair ...`
 
-<sup>1</sup> As of 2023, version 7.0 was released almost 9 years ago. \
+<sup>1</sup> As of 2023, version 7.0 was released almost 7 years ago. \
 <sup>2</sup> These glitches, caused by the `rl_redisplay` function, have been solved upstream in 7.0. See https://lwn.net/Articles/700983/
