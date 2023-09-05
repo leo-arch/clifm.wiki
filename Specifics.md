@@ -1248,9 +1248,11 @@ Commands containing _at least one_ unsafe character will be rejected. Of course,
 
 **c)** A [sanitized environment](#a-secure-environment) is set.
 
-To enable this mode use the `--secure-cmds` command line switch. `--secure-env` is implied; to run on a fully sanitized environment, run as follows: `--secure-cmds --secure-env-full`.
+To enable the secure-commands mode use the `--secure-cmds` command line switch. Note that secure-environment is implied: running `clifm --secure-cmds` is equivalent to `clifm --secure-cmds --secure-env`. To run on a **fully** sanitized environment, run as follows: `--secure-cmds --secure-env-full`.
 
 Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources#secure-commands) for more information.
+
+**Note**: If security is a concern, you might want to take a look at the [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode) as well.
 
 ---
 
