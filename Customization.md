@@ -127,6 +127,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `hr` | Redirection operator: `>` |
 | `hs` | Commands separator: `\| & ;` |
 | `hv` | Variables (environment and internal): `$FOO` |
+| `hw` | Backslash (_aka_ whack): `\` |
 
 **Auto-suggestions**
 | Code | Description |
