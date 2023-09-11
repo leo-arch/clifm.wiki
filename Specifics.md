@@ -180,6 +180,7 @@ The following is the list of options provided by the configuration file:
 | `PTimeStyle` | `%Y-%m-%d %H:%M:%S.%N %z` | Same as `TimeStyle` (see below), but for the [`p`/`pp` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop). Note that relative times are not supported. Nano-second precision is available via the `%N` modifier. |
 | `PurgeJumpDB` | _false_ | If set to _true_, remove non-existent directories from the jump database at startup. Note that this will remove paths pointing to unmounted file systems (like removable devices or remote locations) which you still might want to keep for later access. Non-existent directories, however, will be eventually removed anyway due to their low rank value (see the [frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm)) |
 | `QuotingStyle` | _backslash_ | How to quote expanded ELN's (regular files only). Available options: `backslash`, `single`, and `double` (quotes). |
+| `Readonly` | _false_ | Run in read-only mode: _internal_ commands able to modify the file system are disabled |
 | `RestoreLastPath` | _false_ | If set to _true_, start **clifm** in the last visited directory (and in the last used workspace). This option is overriden by `StartingPath` |
 | `RlEditMode` | _1_ | Set readline editing mode: `0` for `vi` and `1` for `emacs` |
 | `rmForce` | _false_ | If set to _true_, the `r` command will never prompt before removals: **rm**(1) is invoked with the `-f` flag. |
