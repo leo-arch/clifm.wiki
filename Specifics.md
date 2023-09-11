@@ -1112,13 +1112,13 @@ Since we cannot rely on the information provided by **fstatat(3)**:
 
 ## Read-only mode
 
-Sometimes you may just want to browse the file system without actually modifying anything in it. See for example [this feature request](https://github.com/vifm/vifm/issues/768). **Clifm**'s `read-only` mode allows you to do exactly that: internal commands able to modify the file system are disabled.<sup>1</sup> Note, however, that only _internal_ commands are affected: the user can still issue any other shell command (or plugin) and it will work as usual.
+Sometimes you may just want to browse the file system without actually modifying anything in it. See for example [this feature request](https://github.com/vifm/vifm/issues/768). **Clifm**'s `read-only` mode allows you to do exactly that: commands able to modify the file system (provided they were invoked directly and excplicitly) are disabled.<sup>1</sup> Note, however, that this mode provides only a weak and basic protection: aliased commands, plugins, scripts, etc. can still be executed as usual, no matter what commands they run.
 
 When running in this mode, the prompt will let you know by printing `RO` at the left of the prompt. The color used to print this indicator can be customized via the `ro` color code in the color scheme file.<sup>2</sup>
 
 To enable the read-only mode run **clifm** with `--readonly` or set the `Readonly` option to `true` in the config file.
 
-<sup>1</sup> List of affected commands: `ac`, `ad`, `bb`, `bl`/`bleach`, `br`/`bulk`, `c`, `dup`, `l`, `le`, `m`, `md`, `n`/`new`, `oc`, `paste`, `pc`, `r`, `rr`, `t`/`trash`, `tag`, `te`, `u`/`undel`/`untrash`, and `vv`.
+<sup>1</sup> List of disabled commands: `ac`, `ad`, `bb`, `bl`/`bleach`, `br`/`bulk`, `c`, `dup`, `l`, `le`, `m`, `md`, `n`/`new`, `oc`, `paste`, `pc`, `r`, `rr`, `t`/`trash`, `tag`, `te`, `u`/`undel`/`untrash`, and `vv`, plus the shell commands `cp`, `rm`, `mv`, `ln`, `mkdir`, `rmdir`, `link`, and `unlink`.
 
 <sup>2</sup> Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
