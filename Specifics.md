@@ -1114,7 +1114,7 @@ Since we cannot rely on the information provided by **fstatat(3)**:
 
 Sometimes you may just want to browse the file system without actually modifying anything in it. See for example [this feature request](https://github.com/vifm/vifm/issues/768). **Clifm**'s `read-only` mode allows you to do exactly that: internal commands able to modify the file system are disabled.<sup>1</sup> Note, however, that only _internal_ commands are affected: the user can still issue any other shell command (or plugin) and it will work as usual.
 
-When running in this mode, the prompt will let ou know by printing `RO` at the left of the prompt. The color used to print this indicator can be customized via the `ro` color code in the color scheme file.<sup>1</sup> Consult the colors section for more information.
+When running in this mode, the prompt will let you know by printing `RO` at the left of the prompt. The color used to print this indicator can be customized via the `ro` color code in the color scheme file.<sup>2</sup>
 
 To enable the read-only mode run **clifm** with `--readonly` or set the `Readonly` option to `true` in the config file.
 
