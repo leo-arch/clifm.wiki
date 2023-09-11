@@ -49,6 +49,7 @@
 [Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net) \
 [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
 [Light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) \
+[Read-only mode](https://github.com/leo-arch/clifm/wiki/Specifics#read-only-mode) \
 [Stealth mode (incognito)](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode) \
 [Disk usage analyzer mode](https://github.com/leo-arch/clifm/wiki/Specifics#disk-usage-analyzer) \
 [Desktop notifications](https://github.com/leo-arch/clifm/wiki/Specifics#desktop-notifications) \
