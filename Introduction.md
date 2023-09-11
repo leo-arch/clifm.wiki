@@ -435,6 +435,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--opener=APPLICATION` | Resource opener to use instead of [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), **clifm**'s built-in opener |
 | | `--preview=FILE` | Run as a standalone file previewer: display a preview of FILE (via [shotgun](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun)) and exit. It can be used with `--shotgun-file` to set a custom configuration file for shotgun |
 | | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any positive value |
+| | `--readonly` | Run in read-only mode: internal commands able to modify the file system are disabled |
 | | `--rl-vi-mode` | Set readline to `vi` editing mode (defaults to `emacs` editing mode) |
 | | `--secure-cmds` | Filter commands sent to the OS to minimize the danger of command injection when running in untrusted environments. Consult the [secure commands section](https://github.com/leo-arch/clifm/wiki/Specifics#b-secure-commands)
 | | `--secure-env` | Run **clifm** in a secure environment (regular mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
