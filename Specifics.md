@@ -1118,7 +1118,8 @@ When running in this mode, the prompt will let you know by printing `RO` at the 
 
 To enable the read-only mode run **clifm** with `--readonly` or set the `Readonly` option to `true` in the config file.
 
-<sup>1</sup> List of affected commands: `ac`, `ad`, `bb`, `bl`/`bleach`, `br`/`bulk`, `c`, `dup`, `l`, `le`, `m`, `md`, `n`/`new`, `oc`, `paste`, `pc`, `r`, `rr`, `t`/`trash`, `tag`, `te`, `u`/`undel`/`untrash`, and `vv`. \
+<sup>1</sup> List of affected commands: `ac`, `ad`, `bb`, `bl`/`bleach`, `br`/`bulk`, `c`, `dup`, `l`, `le`, `m`, `md`, `n`/`new`, `oc`, `paste`, `pc`, `r`, `rr`, `t`/`trash`, `tag`, `te`, `u`/`undel`/`untrash`, and `vv`.
+
 <sup>2</sup> Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
 ---
