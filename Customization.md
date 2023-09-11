@@ -163,6 +163,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `em` | Error message indicator |
 | `nm` | Notice message indicator |
 | `wm` | Warning message indicator |
+| `ro` | Read-only mode indicator |
 | `si` | Stealth mode indicator |
 | `li` | Selected files indicator |
 | `ti` | Trash indicator |
