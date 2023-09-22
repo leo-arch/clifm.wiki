@@ -556,6 +556,42 @@ For 24-bit colors (`3`), valid colors have this format: `#RRGGBB`
 `ERROR` is the color used to print bad values. \
 `SHADEn` is the color used for the shade `N`.
 
+The meaning of each **date shade** is:
+
+For 256 colors (or truecolor)
+| Code | Meaning | 
+| --- | --- |
+| SHADE1 | <= hour |
+| SHADE2 | <= day |
+| SHADE3 | <= weak |
+| SHADE4 | <= month|
+| SHADE5 | > month |
+
+For 8 colors:
+| Code | Meaning | 
+| --- | --- |
+| SHADE1 | <= hour |
+| SHADE2 | <= day |
+| SHADE3 | > day |
+
+The meaning of each **size shade** is:
+
+For 256 colors (or truecolor):
+| Code | Meaning | 
+| --- | --- |
+| SHADE1 | byte |
+| SHADE2 | Kb |
+| SHADE3 | Mb |
+| SHADE4 | Gb |
+| SHADE5 | Bigger |
+
+For 8 colors:
+| Code | Meaning | 
+| --- | --- |
+| SHADE1 | byte/Kb |
+| SHADE2 | Mb |
+| SHADE3 | Bigger |
+
 An attribute (`0-9`) can be added to any color (either `ERROR` or `SHADE`) using a dash (`-`).
 For example:
 
