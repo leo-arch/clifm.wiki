@@ -1973,7 +1973,6 @@ This function is only available for graphical environments.
 | <kbd>Ctrl-Alt-d</kbd> | Remove selected files | `remove-sel` |
 | <kbd>Ctrl-Alt-t</kbd> | Trash selected files | `trash-sel` |
 | <kbd>Ctrl-Alt-u</kbd> | Restore trashed files | `untrash-all` |
-| <kbd>Ctrl-Alt-b</kbd> | Bookmark last selected file/directory | `bookmark-sel` |
 | <kbd>Ctrl-Alt-g</kbd> | Open/change-to last selected file/directory | `open-sel` |
 | <kbd>Ctrl-Alt-n</kbd> | Move selected files into the current directory | `move-sel` |
 | <kbd>Ctrl-Alt-v</kbd> | Copy selected files into the current directory | `copy-sel` |
