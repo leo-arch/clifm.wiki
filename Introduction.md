@@ -1963,8 +1963,6 @@ This function is only available for graphical environments.
 | <kbd>Alt-u</kbd>, <kbd>Shift-Up</kbd> | Change to parent directory | `parent-dir` |
 | <kbd>Alt-j</kbd>, <kbd>Shift-Left</kbd> | Change to previous visited directory | `previous-dir` |
 | <kbd>Alt-k</kbd>, <kbd>Shift-Right</kbd> | Change to next visited directory | `next-dir` |
-| <kbd>Ctrl-Alt-j</kbd> | Change to first visited directory | `first-dir` |
-| <kbd>Ctrl-Alt-k</kbd> | Change to last visited directory | `last-dir` |
 | <kbd>Ctrl-Alt-o</kbd> | Switch to previous profile | `previous-profile` |
 | <kbd>Ctrl-Alt-p</kbd> | Switch to next profile | `next-profile` |
 | <kbd>Ctrl-Alt-a</kbd> | Archive selected files | `archive-sel` |
