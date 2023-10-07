@@ -26,6 +26,7 @@ Data retrieved via `htop`
 | rnr | 71828k | --fails-- |
 | lf | 22608k | 103M |
 | xplr | 13484k | 149M |
+| yazi | 14504K | 45M |
 | mc | 12204k | 35M |
 | broot | 11960k | --fails-- |
 | vifm | 9816k | 101M |
@@ -45,6 +46,7 @@ Data retrieved via: `du`
 | Binary | Size |
 | --- | --- |
 | /usr/bin/broot | 10316k |
+| /usr/bin/yazi | 8176K |
 | /usr/bin/xplr | 5044k |
 | /usr/bin/joshuto | 4420k |
 | /usr/bin/lf | 3864k |
@@ -65,6 +67,7 @@ Data retrieved via `pacman -Qi`
 | Package | Installed size | 
 | --- | --- |
 | broot | 10.71 MiB |
+| yazi | 7.99 MiB |
 | mc | 7.03 MiB |
 | joshuto | 4.68MiB |
 | lf | 4.30 MiB |
