@@ -52,7 +52,7 @@ Data retrieved via: `du`
 | /usr/bin/lf | 3864k |
 | /usr/bin/vifm | 1560k |
 | /usr/bin/mc | 1260k |
-| **/usr/bin/clifm** | **1044k**<sup>1</sup> |
+| **/usr/bin/clifm** | **972k**<sup>1</sup> |
 | /usr/bin/pilot | 736k |
 | /usr/bin/clex | 420k |
 | /usr/bin/nnn | 120k |
