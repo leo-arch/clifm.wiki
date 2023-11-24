@@ -160,7 +160,7 @@ The URI file scheme for local file systems is also supported. For example, `file
 
 <sup>1</sup> Files are opened using the application associated to either the file name or the file's MIME type. `Lira`, **clifm**'s built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener).
 
-<sup>2</sup> For more information about these commands consult the corresponding [description page](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r).
+<sup>2</sup> For more information about these commands consult the corresponding [description page](https://github.com/leo-arch/clifm/wiki/Introduction#c-m-md-r).
 
 <sup>2</sup> `cr` is the invocation name (action name) of the [`cprm`](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) [plugin](https://github.com/leo-arch/clifm/wiki/Advanced#plugins). Enter `cr --help` for more information. Remote locations need to be configured first (`cr --edit`).
 
