@@ -1370,7 +1370,7 @@ Enable command logs using the `CmdLogs` option in the configuration file, or the
 
 List available storage devices and mount/unmount the selected one using either [udevil](https://github.com/IgnorantGuru/udevil) or [udisks2](https://github.com/storaged-project/udisks) (at least one of these must be installed. `udevil` will be preferred over `udisks2`). If the device is unmounted, it will be automatically mounted, and if mounted, it will be automatically unmounted.
 
-Though mountpoints are determined by the mounting application itself (`udevil` or `udisks2`), **clifm** will automatically cd into the corresponding mountpoint whenever the mount operation was succesfull.
+Though mountpoints are determined by the mounting application itself (`udevil` or `udisks2`), **clifm** will automatically cd into the corresponding mountpoint whenever the mount operation was successful.
 
 When unmounting, and if the current directory is inside the mountpoint, **clifm** will attempt to cd into the previous visited directory, and, if none, into the home directory, before unmounting the device.
 
