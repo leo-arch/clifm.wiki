@@ -1138,7 +1138,7 @@ where `FILE` can be any file containing aliases defined according to the [POSIX 
 
 **Clifm** allows you to automatically run shell commands in two different ways:
 
-1) Via profile commands (in which case commands will be executed at startup, even before listing files):
+1) Via [profile commands](https://github.com/leo-arch/clifm/wiki/Specifics#profile-file) (in which case commands will be executed at startup, even before listing files):
 
 Open the profile file (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.clifm`) and add there whatever shell command you want, for example:
 
@@ -1148,7 +1148,7 @@ echo "This is a profile command"
 
 2) Via prompt commands (unlike profile commands, they will executed immediately before each new prompt):
 
-Open the main configuration file (`edit` or <kbd>F10</kbd>) and add your command to the preceded by the `promptcmd` keyword. For example:
+Open the main configuration file (`edit` or <kbd>F10</kbd>) and add your command preceded by the `promptcmd` keyword. For example:
 
 ```sh
 promptcmd if [ "$PWD" == "/home/user/Downloads" ]; then printf "Welcome to my Downloads directory"; fi
