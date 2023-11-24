@@ -374,9 +374,9 @@ Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration 
 
 ## Resource opener
 
-As **clifm**'s built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as [standalone resource opener](#using-clifm-as-a-standalone-resource-opener)). It does this by automatically parsing a MIME list file (see the [files section](https://github.com/leo-arch/clifm/wiki/Specifics#files)): it looks first for a matching pattern (either a MIME type or a file name), then checks the existence of the command associated with this pattern, and finally executes it.
+As **clifm**'s built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as [standalone resource opener](#using-clifm-as-a-standalone-resource-opener)). It does this by automatically parsing a [MIME list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm): it looks first for a matching pattern (either a MIME type or a file name), then checks the existence of the command associated with this pattern, and finally executes it.
 
-`Lira` is controlled via the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the MIME list file.
+`Lira` is controlled via the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the [MIME list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm).
 
 When running for the first time, or whenever the MIME list file cannot be found, **clifm** will copy the MIME definitions file from the **DATADIR** system directory (usually `/usr/share/clifm/mimelist.clifm`). 
 
@@ -400,7 +400,7 @@ Each line in the MIME list file consists of:
 
 **b)** `N`, to instruct `Lira` to match a file name instead of a MIME type;
 
-**c)** A left value, containing either a file ~~extension~~ name or a MIME type to be matched. Regular expressions are supported (see the examples below);
+**c)** A left value, containing either a file name or a MIME type to be matched. Regular expressions are supported (see the examples below);
 
 **d)** A right value, a list of semicolon separated commands (and optionally the commands parameters) to be associated to the corresponding left value;
 
