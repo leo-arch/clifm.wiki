@@ -5,6 +5,7 @@
 * [Image previews](#image-previews)
 * [FZF](#fzf)
 * [Warning prompt](#warning-prompt)
+* [Recursive search](#recursive-search-not-working-on-windows)
 
 ---
 
@@ -87,3 +88,9 @@ c. Compile against this library:
 
 <sup>1</sup> As of 2023, version 7.0 was released almost 7 years ago (September, 2016). \
 <sup>2</sup> These glitches, caused by the `rl_redisplay` function, have been solved upstream in 7.0. See https://lwn.net/Articles/700983/
+
+---
+
+## Recursive search not working on Windows
+
+Refer to [this issue](https://github.com/leo-arch/clifm/issues/264).
