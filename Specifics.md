@@ -529,7 +529,7 @@ clifm https://some_domain
 
 ![fzftabcomp](https://i.postimg.cc/hv9yQkT6/fzf-tabcomp.png)
 
-By default, _clifm_ uses the `fzf` mode if the `fzf` binary is found in **PATH**.<sup>1</sup> Otherwise, if neither `--fnftab` nor `--smenutab` are set, the standard mode (readline's built-in) is used. To force the use of the standard completion mode, run **clifm** with `--stdtab` or set `TabCompletionMode` to `standard` in the configuration file. Likewise, you can force the use of the fzf mode, even if `TabCompletionMode` is set to a different value, using the `--fzftab` command line switch.
+By default, **clifm** uses the `fzf` mode if the `fzf` binary is found in **PATH**.<sup>1</sup> Otherwise, if neither `--fnftab` nor `--smenutab` are set, the standard mode (readline's built-in) is used. To force the use of the standard completion mode, run **clifm** with `--stdtab` or set `TabCompletionMode` to `standard` in the configuration file. Likewise, you can force the use of the fzf mode, even if `TabCompletionMode` is set to a different value, using the `--fzftab` command line switch.
 
 <sup>1</sup> You can get `fzf` from the [git repository](https://github.com/junegunn/fzf) or install it via your distribution's package manager.
 
@@ -586,7 +586,7 @@ If set neither in `FzfTabOptions` nor in **FZF_DEFAULT_OPTS** (in this order), t
 
 To use `fzf` global settings (defined in **FZF_DEFAULT_OPTS**), set `FzfTabOptions` to `none`.
 
-**NOTE**: For compatibility reasons, _CLiFM_ uses by default a simple 16 colors theme. For some nicer, more modern color schemes visit https://github.com/junegunn/fzf/wiki/Color-schemes.
+**NOTE**: For compatibility reasons, **clifm** uses by default a simple 16 colors theme. For some nicer, more modern color schemes visit https://github.com/junegunn/fzf/wiki/Color-schemes.
 
 <sup>1</sup> FZF options, just as the prompt and the warning prompt strings, might be defined in the configuration file as well to keep backwards compatibility. However, this will be removed in a future release.
 
@@ -600,7 +600,7 @@ Image previews are also available via the [`clifmimg` plugin](https://github.com
 
 #### Troubleshooting fzf
 
-* With default options, _clifm_ should work without any hassle with _fzf_ version 0.27 (released April 6, 2021). As far as we know, the only option not supported by _fzf_ 0.18 (at least) is the `border-left` argument used in the `--preview-window` option. Removing this argument from `FzfTabOptions` should result in full 0.18 compatibility.
+* With default options, **clifm** should work without any hassle with _fzf_ version 0.27 (released April 6, 2021). As far as we know, the only option not supported by _fzf_ 0.18 (at least) is the `border-left` argument used in the `--preview-window` option. Removing this argument from `FzfTabOptions` should result in full 0.18 compatibility.
 
 * The window borders (mostly the preview window) are drawn with weird characters: you might need to install a proper Unicode font. In case this is not possible, add `--no-unicode` to `FzfTabOptions` to run _fzf_ without Unicode support.
 
