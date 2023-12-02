@@ -6,6 +6,7 @@
 * [FZF](#fzf)
 * [Warning prompt](#warning-prompt)
 * [Recursive search](#recursive-search-not-working-on-windows)
+* [Backslashes](#backslashes-not-working-on-some-terminals)
 
 ---
 
@@ -94,3 +95,9 @@ c. Compile against this library:
 ## Recursive search not working on Windows
 
 Refer to [this issue](https://github.com/leo-arch/clifm/issues/264).
+
+---
+
+## Backslashes not working on some terminals
+
+Some terminals, like `xonsh` and `nushell`, do not recognize backslashes as a escaping mechanism (which is **clifm**'s default). Refer to [this issue](https://github.com/leo-arch/clifm/issues/244) for a workaround.
