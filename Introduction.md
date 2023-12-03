@@ -137,7 +137,7 @@ This is the list of external applications used by **clifm**.
 
 <sup>1</sup> Though optional, `fzf` is highly recommended, as is tightly integrated into **clifm** (including file/image previews).
 
-<sup>2</sup> Applications used here user dependent and thouroughly configurable.
+<sup>2</sup> Applications used here are user dependent and thoroughly configurable.
 
 ---
 
