@@ -5,6 +5,7 @@
 * [Supported platforms](#supported-platforms)
 * [Is it for me?](#is-clifm-for-me)
 * [Main design and goals](#main-design-and-goals)
+* [Dependencies](#runtime-dependencies)
 * [Installation](#installation)
 * [Getting help](#grey_question-getting-help)
 * [Interface](#interface)
@@ -117,6 +118,29 @@ However, this imposed a challenge on us: how to remain fast and simple and, at t
 
 ---
 
+## Runtime Dependencies
+
+This is the list of external applications used by **clifm**.
+
+| Utility | Operation | Install reason |
+| --- | --- | --- |
+| cp, mv, mkdir, rm | [Basic operations](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-operations) | Required |
+| 7z, mount, dd, mkisofs, zstd, atool, archivemount | [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives) | Optional |
+| udevil \| udiskctl | [Media](https://github.com/leo-arch/clifm/wiki/Introduction#media) | Optional |
+| rsync | [Duplicate files](https://github.com/leo-arch/clifm/wiki/Introduction#d-dup) | Optional |
+| du | [Directory size](https://github.com/leo-arch/clifm/wiki/Common-Operations#more-details) | Optional |
+| find | [Recursive search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) | Optional |
+| man | Quick manpage access (<kbd>F1</kbd>-<kbd>F3</kbd>) | Optional |
+| fzf \| fnf \| smenu | [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | Optional<sup>1</sup> |
+| | [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) | Optional<sup>2</sup> |
+| | [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) | Optional<sup>2</sup> |
+
+<sup>1</sup> Though optional, `fzf` is highly recommended, as is tightly integrated into **clifm** (including file/image previews).
+
+<sup>2</sup> Applications used here user dependent and thouroughly configurable.
+
+---
+
 ## Installation
 
 <!---
@@ -134,9 +158,9 @@ However, this imposed a challenge on us: how to remain fast and simple and, at t
 
 If you prefer to build and install the package yourself (it should take less than a minute), or if you want to try the latest version, or if there is no binary package available for your OS/distribution, follow these steps.
 
-### 1. Satisfy dependencies
+### 1. Satisfy build dependencies
 
-Install the following dependencies using the package manager provided by your OS/distribution:
+Install the following build dependencies using the package manager provided by your OS/distribution:
 
 | Package(s) | Operating system | Install reason |  Description |
 | --- | --- | --- | --- |
