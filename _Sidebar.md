@@ -10,6 +10,7 @@
 [What is **clifm**?](https://github.com/leo-arch/clifm/wiki/Introduction#what-is-clifm) \
 [Is it for me?](https://github.com/leo-arch/clifm/wiki/Introduction#is-clifm-for-me) \
 [Main design and goals](https://github.com/leo-arch/clifm/wiki/Introduction#main-design-and-goals) \
+[Dependencies](https://github.com/leo-arch/clifm/wiki/Introduction#runtime-dependencies) \
 [Installation](https://github.com/leo-arch/clifm/wiki/Introduction#installation) \
 [Interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) \
 [Getting help](https://github.com/leo-arch/clifm/wiki/Introduction#grey_question-getting-help) \
