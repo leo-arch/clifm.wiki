@@ -589,7 +589,7 @@ p5 10
 
 to get information about those files whose ELN's are 5 and 10. The output format is based on the output of the [stat(1)](https://www.man7.org/linux/man-pages/man1/stat.1.html) shell command, but, again, it is completely independent from it.
 
-In the case of directories, you can use the `pp` command to include the total directory size as well. Example:
+In the case of directories, you can use the `pp` command to include the total directory size as well (gathered via **du**(1)). Example:
 
 ```sh
 pp5
