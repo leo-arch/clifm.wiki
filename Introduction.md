@@ -118,7 +118,7 @@ However, this imposed a challenge on us: how to remain fast and simple and, at t
 
 ---
 
-## Runtime Dependencies
+## Runtime dependencies
 
 This is the list of external applications used by **clifm**.
 
