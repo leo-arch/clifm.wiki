@@ -125,7 +125,7 @@ This is the list of external applications used by **clifm**.
 | Utility | Operation | Install reason |
 | --- | --- | --- |
 | cp, mv, rm | [Basic operations](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-operations) | Required |
-| advcpmv, wcp, rsync | [Copy, move with progress bar](https://github.com/leo-arch/clifm/wiki/Advanced#cpmv-with-a-progress-bar) | Optional |
+| advcpmv, [wcp](https://github.com/wheybags/wcp), rsync | [Copy, move with progress bar](https://github.com/leo-arch/clifm/wiki/Advanced#cpmv-with-a-progress-bar) | Optional |
 | $CLIFM_SHELL \| $SHELL \| sh | Shell commands | Optional |
 | 7z, mount, dd, mkisofs, zstd, atool, archivemount | [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives) | Optional |
 | vlock (Linux) \| bashlock (macOS) \| lock(1) (BSD) \| peaclock (Haiku) | Lock terminal (<kbd>Alt-o</kbd>) | Optional |
@@ -134,7 +134,7 @@ This is the list of external applications used by **clifm**.
 | du | [Directory size](https://github.com/leo-arch/clifm/wiki/Common-Operations#more-details) | Optional |
 | find | [Recursive search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) | Optional |
 | man | Quick manpage access (<kbd>F1</kbd>-<kbd>F3</kbd>) | Optional |
-| fzf \| fnf \| smenu | [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | Optional<sup>1</sup> |
+| fzf \| [fnf](https://github.com/leo-arch/fnf) \| smenu | [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | Optional<sup>1</sup> |
 | | [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) | Optional<sup>2</sup> |
 | | [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) | Optional<sup>2</sup> |
 
