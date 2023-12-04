@@ -128,6 +128,7 @@ This is the list of external applications used by **clifm**.
 | advcpmv, wcp, rsync | [Copy, move with progress bar](https://github.com/leo-arch/clifm/wiki/Advanced#cpmv-with-a-progress-bar) | Optional |
 | $CLIFM_SHELL \| $SHELL \| sh | Shell commands | Optional |
 | 7z, mount, dd, mkisofs, zstd, atool, archivemount | [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives) | Optional |
+| vlock (Linux) \| bashlock (macOS) \| lock(1) (BSD) \| peaclock (Haiku) | Lock terminal (<kbd>Alt-o</kbd>) | Optional |
 | udevil \| udiskctl | [Media](https://github.com/leo-arch/clifm/wiki/Introduction#media) | Optional |
 | rsync | [Duplicate files](https://github.com/leo-arch/clifm/wiki/Introduction#d-dup) | Optional |
 | du | [Directory size](https://github.com/leo-arch/clifm/wiki/Common-Operations#more-details) | Optional |
