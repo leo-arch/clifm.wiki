@@ -1972,6 +1972,7 @@ This function is only available for graphical environments.
 | <kbd>Ctrl-Alt-i</kbd>, <kbd>Alt-TAB</kbd> | Toggle disk usage analyzer mode on/off | `toggle-disk-usage` |
 | <kbd>Alt-w</kbd> | Toggle full path file names in virtual directories | `toggle-virtualdir-full-paths` |
 | <kbd>Ctrl-l</kbd> | Refresh the screen (reprint files in current directory and update prompt) | `refresh-screen` |
+| <kbd>Alt-o</kbd> | Lock terminal | `lock` |
 | <kbd>Alt-t</kbd> | Clear program messages | `clear-msgs` |
 | <kbd>Alt-m</kbd> | List mountpoints | `mountpoints` |
 | <kbd>Alt-b</kbd> | Launch the Bookmarks Manager | `bookmarks` |
