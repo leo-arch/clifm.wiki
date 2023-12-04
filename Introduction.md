@@ -125,6 +125,7 @@ This is the list of external applications used by **clifm**.
 | Utility | Operation | Install reason |
 | --- | --- | --- |
 | cp, mv, rm | [Basic operations](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-operations) | Required |
+| advcpmv, wcp, rsync | [Copy, move with progress bar](https://github.com/leo-arch/clifm/wiki/Advanced#cpmv-with-a-progress-bar) | Optional |
 | $CLIFM_SHELL \| $SHELL \| sh | Shell commands | Optional |
 | 7z, mount, dd, mkisofs, zstd, atool, archivemount | [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives) | Optional |
 | udevil \| udiskctl | [Media](https://github.com/leo-arch/clifm/wiki/Introduction#media) | Optional |
