@@ -7,6 +7,7 @@
 * [Warning prompt](#warning-prompt)
 * [Recursive search](#recursive-search-not-working-on-windows)
 * [Backslashes](#backslashes-not-working-on-some-terminals)
+* [Color support](#clifm-runs-without-colors)
 
 ---
 
@@ -101,3 +102,15 @@ Refer to [this issue](https://github.com/leo-arch/clifm/issues/264).
 ## Backslashes not working on some terminals
 
 Some terminals, like `xonsh` and `nushell`, do not recognize backslashes as a escaping mechanism (which is **clifm**'s default). Refer to [this issue](https://github.com/leo-arch/clifm/issues/244) for a workaround.
+
+---
+
+## Clifm runs without colors
+
+If **clifm** fails to recognize your terminal, it will run without colors. Try setting **$TERM** to some know value. Example:
+
+```sh
+TERM=xterm-256color clifm
+```
+
+For more information consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors).
