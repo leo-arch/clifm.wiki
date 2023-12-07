@@ -3,6 +3,7 @@
 ## Table of contents
 * [ELN's](#elns)
 * [Navigation](#navigation)
+* [Opening files](#opening-files)
 * [Basic file operations](#file-operations)
 * [Trashing files](#trashing-files)
 * [Selecting files](#selection)
@@ -115,6 +116,34 @@ By default, and unlike the **ls**(1) shell command, **clifm** lists files automa
 
 ---
 
+## Opening files
+
+There are several ways to open files:
+
+1. Automatically, via _Lira_ (**clifm**'s builtin resource opener). Type in the name of the file or its ELN and the file will be automatically opened using the application associated to its file name or file type:
+
+```sh
+myfile # or just 12 (provided 12 is myfile's ELN)
+```
+
+_Lira_ can be customized to use whatever application you prefer to open your files. For more information consult the [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section.
+
+2. As usual, the file name preceded by the application name (plus parameters):
+
+```sh
+nano myfile
+```
+
+Note: `myfile nano` also works.
+
+3. You can also use the [open-with function](https://github.com/leo-arch/clifm/wiki/Introduction#ow) to get a list of possible applications to open your file:
+
+```sh
+ow myfile <TAB>
+```
+
+---
+
 ## File Operations
 
 **NB**: Whenever files and/or directories in the current directory are involved, they can be replaced by the corresponding [ELN](#elns). So, supposing the ELN for `myfile` is `12`, `p myfile` works the same as `p 12` (`p12`, without space, works as well). \
@@ -158,7 +187,7 @@ The URI file scheme for local file systems is also supported. For example, `file
 | Open/change to last selected file | | <kbd>Ctrl-Alt-g</kbd> | |
 | Bookmark last selected file | | <kbd>Ctrl-Alt-b</kbd> |
 
-<sup>1</sup> Files are opened using the application associated to either the file name or the file's MIME type. `Lira`, **clifm**'s built-in resource opener, is responsible for storing file associations and opening files with the appropriated program. For more information about `Lira` see the [Resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener).
+<sup>1</sup> For more information consult the [Opening files](#opening-files) section above.
 
 <sup>2</sup> For more information about these commands consult the corresponding [description page](https://github.com/leo-arch/clifm/wiki/Introduction#c-m-md-r).
 
