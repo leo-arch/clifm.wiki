@@ -672,6 +672,13 @@ When fuzzy matching is enabled the matching process is as follows (where NEEDLE 
 
 If any of the above steps (in this order) is true, we have a match.
 
+Two fuzzy matching algorithms are available:
+
+1. Version 1: Faster, but **not** Unicode aware.
+2. Version 2: Slower, but Unicode aware.
+
+Version 2 is used by default, though only if the query string contains at least one Unicode character. Otherwise, it falls back to version 1. To force the use of version 1, set `FuzzyAlgorithm` to `1` in the config file or run with `--fuzzy-algo=1` in the command line.
+
 ### The _sel_ keyword
 
 **Clifm** will automatically expand the `sel` keyword: `sel` indeed amounts to `file1 file2 file3 ...`.
