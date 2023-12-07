@@ -668,7 +668,7 @@ When fuzzy matching is enabled the matching process is as follows (where NEEDLE 
 
 1. Regular matching: check whether the string HAYSTACK starts with or equals the string NEEDLE. Ex: `doc` matches  "docs"
 2. Check whether the string NEEDLE is contained in the string HAYSTACK (beginning, middle or end). Ex: `doc` matches "mydocs"
-3. Check whether each character in NEEDLE is contained in HAYSTACK (in the same order they appear in NEEDLE). Ex: `doc` matches "nee<u>d</u>le-<u>o</u>n-<u>c</u>up"
+3. Check whether each character in NEEDLE is contained in HAYSTACK (in the same order they appear in NEEDLE). Ex: `doc` matches "nee<u>d</u>le-<u>o</u>n-<u>c</u>up". However, beggining of words is prefered, so that "<u>d</u>ay-<u>o</u>f-<u>c</u>alendar" will be prefered in this case over "needle-on-cup".
 
 If any of the above steps (in this order) is true, we have a match.
 
