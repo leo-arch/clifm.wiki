@@ -23,6 +23,7 @@
 ---
 ## Common operations
 [Navigation](https://github.com/leo-arch/clifm/wiki/Common-Operations#navigation) \
+[Opening files](https://github.com/leo-arch/clifm/wiki/Common-Operations#opening-files) \
 [Basic file operations](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-operations) \
 [Selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) \
 [Search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) \
