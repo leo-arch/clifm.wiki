@@ -1126,11 +1126,9 @@ When running in this mode, the prompt will let you know by printing `RO` at the 
 
 To enable the read-only mode run **clifm** with `--readonly` or set the `Readonly` option to `true` in the config file.
 
-<sup>1</sup> List of disabled commands: `ac`, `ad`, `bb`, `bl`/`bleach`, `br`/`bulk`, `c`, `dup`, `l`, `le`, `m`, `md`, `n`/`new`, `oc`, `paste`, `pc`, `r`, `rr`, `t`/`trash`, `tag`, `te`, `u`/`undel`/`untrash`, and `vv`, plus the shell commands `cp`, `rm`, `mv`, `ln`, `mkdir`, `rmdir`, `link`, and `unlink`.<sup>3</sup>
+<sup>1</sup> List of disabled commands: `ac`, `ad`, `bb`, `bl`/`bleach`, `br`/`bulk`, `c`, `dup`, `l`, `le`, `m`, `md`, `n`/`new`, `oc`, `paste`, `pc`, `r`, `rr`, `t`/`trash`, `tag`, `te`, `u`/`undel`/`untrash`, and `vv`, plus the shell commands `cp`, `rm`, `mv`, `ln`, `mkdir`, `rmdir`, `link`, and `unlink` (in BSD systems, GNU command names are included as well: `gcp`, `grm`, `gmv`, and so on).
 
 <sup>2</sup> Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
-
-<sup>3</sup> In BSD systems, GNU command names are included as well: `gcp`, `grm`, `gmv`, and so on.
 
 ---
 
