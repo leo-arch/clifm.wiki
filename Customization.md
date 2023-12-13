@@ -638,7 +638,7 @@ define MY_SPECIAL_COLOR=DarkTurquoise
 
 ### LS_COLORS support
 
-Besides **clifm**-specific themes, **LS_COLORS** is also supported via the `--lscolors` command line switch (GNU ls only). A few examples:
+Besides **clifm**-specific themes, **LS_COLORS** (since version 1.15.8) is also supported via the `--lscolors` command line switch (GNU ls only). A few examples:
 
 1. Via [vivid](https://github.com/sharkdp/vivid)
 
