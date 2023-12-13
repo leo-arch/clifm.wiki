@@ -63,7 +63,7 @@ By default, **clifm** ships several themes, though more can be found in our [col
 
 If 256 colors support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file or the `--color-scheme` command line switch), **clifm** will attempt to load the 256 colors version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm). Otherwise, it falls back to the [16 colors version](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm).
 
-On the other side, if running with `--lscolors`, **clifm** will attempt to read colors from the **LS_COLORS** environment variable (GNU ls only). Bear in mind that clifm-specific colors (like empty directory or inaccessible file) will be disabled. Note also that colors for specific file names, as defined in **LS_COLORS**, are not supported. Consult [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) for more information.
+**LS_COLORS** is also supported. See the [LS_COLORS support](#ls-colors-support) section for more details.
 
 ### Color detection
 
@@ -636,6 +636,24 @@ define MY_SPECIAL_COLOR=DarkTurquoise
 
 <sup>1</sup> This only applies to `FiletypeColors`, `InterfaceColors`, `ExtColors`, and `DirIconColor`. `Prompt` and `WarningPromptStr` lines use full ANSI escape sequences instead.
 
+### LS_COLORS support
+
+Besides **clifm**-specific themes, **LS_COLORS** is also supported via the `--lscolors` command line switch (GNU ls only). A few examples:
+
+1. Via [vivid](https://github.com/sharkdp/vivid)
+
+```sh
+LS_COLORS=$(vivid generate nord) ./clifm --lscolors
+```
+
+2. Via a custom dircolors file:
+
+```sh
+eval $(dircolors FILE)
+./clifm --lscolors
+```
+
+Bear in mind that clifm-specific colors (like empty directory or inaccessible file) will be disabled. Note also that colors for specific file names, as defined in **LS_COLORS**, are not supported. Consult [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the [GNU guideline](https://www.gnu.org/software/coreutils/manual/html_node/dircolors-invocation.html#dircolors-invocation) for more information.
 
 ### Environment
 
@@ -648,6 +666,7 @@ You can also set colors using the following environment variables:
 | `CLIFM_EXT_COLORS` | File extension colors |
 | `CLIFM_DATE_SHADES` | Color shades for timestamps |
 | `CLIFM_SIZE_SHADES` | Color shades for file sizes |
+| `LS_COLORS` | To be used with `--lscolors` |
 
 For example, to temporarily set directories color to white run **clifm** as follows:
 
