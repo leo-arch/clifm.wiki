@@ -48,7 +48,7 @@ The following variables are read (if set) at initialization time:
 | `TMPDIR` | Path to a directory where temporary files will be created. |
 | `CLIFM_TMPDIR` | Same as `TMPDIR`, but specific to **clifm** (takes precedence over `TMPDIR`). |
 | `FZF_DEFAULT_OPTS` | Options to be passed to FZF (if used for TAB completion). |
-| `LS_COLORS` | If running with `--lscolors`, read colors from this variable |
+| `LS_COLORS` | If running with `--lscolors`, read colors from this variable. |
 
 <sup>1</sup> Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
