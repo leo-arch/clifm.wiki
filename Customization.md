@@ -650,7 +650,7 @@ LS_COLORS=$(vivid generate nord) clifm --lscolors
 
 ```sh
 eval $(dircolors FILE)
-./clifm --lscolors
+clifm --lscolors
 ```
 
 `--lscolors` can be used together with `--color-scheme`: while the former sets file type and file extension colors, the latter takes care of interface colors. For example:
