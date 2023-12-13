@@ -666,7 +666,7 @@ You can also set colors using the following environment variables:
 | `CLIFM_EXT_COLORS` | File extension colors |
 | `CLIFM_DATE_SHADES` | Color shades for timestamps |
 | `CLIFM_SIZE_SHADES` | Color shades for file sizes |
-| `LS_COLORS` | To be used with `--lscolors` |
+| `LS_COLORS` | To be used with `--lscolors` (see [LS_COLORS support](#ls_colors-support)) |
 
 For example, to temporarily set directories color to white run **clifm** as follows:
 
