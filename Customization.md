@@ -646,16 +646,16 @@ Besides **clifm**-specific themes, **LS_COLORS** (since version 1.15.8) is also 
 LS_COLORS=$(vivid generate nord) ./clifm --lscolors
 ```
 
-2. Via a custom dircolors file:
+2. Via a custom dircolors file (for example [Nord](https://github.com/nordtheme/dircolors)):
 
 ```sh
 eval $(dircolors FILE)
 ./clifm --lscolors
 ```
 
-Bear in mind that clifm-specific colors (like empty directory or inaccessible file) will be disabled. Note also that colors for specific file names, as defined in **LS_COLORS**, are not supported. Consult [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the [GNU guideline](https://www.gnu.org/software/coreutils/manual/html_node/dircolors-invocation.html#dircolors-invocation) for more information.
+Bear in mind that clifm-specific colors (like empty directories or inaccessible files) will be disabled. Note also that colors for specific file names, as defined in **LS_COLORS**, are not supported (only file extensions are supported). Consult [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the [GNU guideline](https://www.gnu.org/software/coreutils/manual/html_node/dircolors-invocation.html#dircolors-invocation) for more information.
 
-Note: If your **LS_COLORS** do not work, make sure it is below the 16k (16384 bytes) limits: `echo $LS_COLORS | wc -c`
+Note: If your **LS_COLORS** do not work, make sure it is below the 16k (16384 bytes) limit: `echo $LS_COLORS | wc -c` (**clifm** will automatically discard everything larger than this).
 
 ### Environment
 
