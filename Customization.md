@@ -63,7 +63,7 @@ By default, **clifm** ships several themes, though more can be found in our [col
 
 If 256 colors support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file or the `--color-scheme` command line switch), **clifm** will attempt to load the 256 colors version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm). Otherwise, it falls back to the [16 colors version](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm).
 
-On the other side, if running with `--lscolors`, **clifm** will attempt to read colors from the **LS_COLORS** environment variable (Linux only). Note that clifm-specific colors (like empty directory or inaccessible file) will be disabled. Note also that colors for specific file names, as defined in **LS_COLORS**, are not supported.
+On the other side, if running with `--lscolors`, **clifm** will attempt to read colors from the **LS_COLORS** environment variable (GNU ls only). Bear in mind that clifm-specific colors (like empty directory or inaccessible file) will be disabled. Note also that colors for specific file names, as defined in **LS_COLORS**, are not supported. Consult [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) for more information.
 
 ### Color detection
 
