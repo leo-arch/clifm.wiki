@@ -63,7 +63,7 @@ By default, **clifm** ships several themes, though more can be found in our [col
 
 If 256 colors support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file or the `--color-scheme` command line switch), **clifm** will attempt to load the 256 colors version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm). Otherwise, it falls back to the [16 colors version](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm).
 
-**LS_COLORS** is also supported. See the [LS_COLORS support](#ls-colors-support) section for more details.
+**LS_COLORS** is also supported. See the [LS_COLORS support](#ls_colors-support) section for more details.
 
 ### Color detection
 
