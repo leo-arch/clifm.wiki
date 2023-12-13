@@ -643,7 +643,7 @@ Besides **clifm**-specific themes, **LS_COLORS** (since version 1.15.8) is also 
 1. Via [vivid](https://github.com/sharkdp/vivid)
 
 ```sh
-LS_COLORS=$(vivid generate nord) ./clifm --lscolors
+LS_COLORS=$(vivid generate nord) clifm --lscolors
 ```
 
 2. Via a custom dircolors file (for example [Nord](https://github.com/nordtheme/dircolors)):
