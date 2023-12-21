@@ -1237,11 +1237,12 @@ The following variables are set in an environment agnostic way (that is, securel
 * **PATH** is set consulting **_PATH_STDPATH** (or **_CS_PATH** if the former is not available)
 * **IFS** is set to a sane, hard-coded value: " \n\t" (space, new line, and horizontal TAB)
 
-As a plus (since version `1.13.1`):
+As a plus:
 
 1. Core dumps are disabled.<sup>1</sup>
 2. The umask value is set to `0077` at startup, and the files creation mode (if using the [`new` command](https://github.com/leo-arch/clifm/wiki/Introduction#n-new)) is forced to `0600` for files and `0700` for directories.
 3. Non-standard file descriptors (>2) are closed.
+4. SUID/SGID privileges, if any, are dropped (since 1.15.10).
 
 <sup>1</sup> If you still need core dumps, you can compile using the **ALLOW_COREDUMPS** flag. See the [compilation page](https://github.com/leo-arch/clifm/tree/master/src#compiling-features-inout) for more information.
 
