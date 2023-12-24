@@ -31,6 +31,7 @@
   - [Commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary)
   - [Keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings)
   - [Common operations](https://github.com/leo-arch/clifm/wiki/Common-Operations)
+    - [ELN (entry list number)](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns)
     - [Navigation](https://github.com/leo-arch/clifm/wiki/Common-Operations#navigation)
     - [Opening files](https://github.com/leo-arch/clifm/wiki/Common-Operations#opening-files)
     - [Basic file operations](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-operations)
