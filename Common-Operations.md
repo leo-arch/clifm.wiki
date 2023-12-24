@@ -49,12 +49,15 @@ to compare two files, in this case `Documents` and `Downloads` directories.
 **ELN ranges** are also understood:
 
 ```sh
-s1-5 9-12
+s 1-5 9-12
 ```
 
 ```sh
 file 3-7
 ```
+
+The second field of the range can be omitted (since version 1.15.11), in which case the ELN of the last listed file name is assumed. For example, provided there are 100 listed files, `12-` is equivalent to `12-100`.
+
 
 Since ranges, just as ELN's, could be a bit tricky, TAB completion is available to make sure that this particular range actually includes the desired filenames.
 
