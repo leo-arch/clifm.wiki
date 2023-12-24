@@ -52,7 +52,7 @@ to compare two files, in this case `Documents` and `Downloads` directories.
 s 1-5 9-12
 ```
 
-to select all files from 1 through 5 and from 9 from 12. Or,
+to select all files from 1 through 5 and from 9 through 12. Or,
 
 ```sh
 file 3-7
