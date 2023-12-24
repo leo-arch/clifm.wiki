@@ -52,9 +52,13 @@ to compare two files, in this case `Documents` and `Downloads` directories.
 s 1-5 9-12
 ```
 
+to select all files from 1 through 5 and from 9 from 12. Or,
+
 ```sh
 file 3-7
 ```
+
+to run **file**(1) over files from 3 through 7.
 
 The second field of the range can be omitted (since version 1.15.11), in which case the ELN of the last listed file name is assumed. For example, provided there are 100 listed files, `12-` is equivalent to `12-100`.
 
