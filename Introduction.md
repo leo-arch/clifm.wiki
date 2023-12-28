@@ -992,7 +992,7 @@ Rename at once all files passed as arguments to the function. It accepts single 
 br myfile 4-10 sel
 ```
 
-Each file name will be copied into a temporary file, which will be opened with the default text editor (via the [mime function](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime)), letting the user modify it. Once the file has been modified and saved, the modifications are printed on the screen and the user is asked whether to proceed with the actual bulk renaming or not.
+Each file name will be copied into a temporary file, which will be opened with the default associated application for plain text files (via the [mime function](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime)), letting the user modify it. Once the file has been modified and saved, the modifications are printed on the screen and the user is asked whether to proceed with the actual bulk renaming or not.
 
 This built-in bulk rename function won't deal with deletions, replacements, file name conflicts and the like. For a smarter alternative use **qmv**(1).
 
