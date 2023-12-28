@@ -962,7 +962,7 @@ It is clear that renaming the files one by one with the shell `mv` command is no
 br abc*
 ```
 
-Each file name to be renamed will copied into a text file and opened via the default associated application. Here you can modify each file name as you please. Once the file is saved and the editor is closed, **clifm** will ask you for confirmation: if you accept, all files will be renamed at once.
+Each file name to be renamed will copied into a text file and opened via the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) for text files. Here you can modify each file name as you please. Once the file is saved and the editor is closed, **clifm** will ask for confirmation: if you accept, all files will be renamed at once.
 
 ### 2. Remove files in bulk
 
