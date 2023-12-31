@@ -527,7 +527,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `bd` | | _NAME_ | Change to parent directory matching _NAME_ | `bd git` | [Here](#bd) |
 | `bl` | | _ELN/FILE..._ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl) |
 | `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [NAME]_ | Manage bookmarks | `bm mybookmark` - <kbd>Alt-b</kbd> | [Here](#bm-bookmarks) |
-| `br` | `bulk` | _ELN/FILE ... n_ | Bulk rename files | `br sel` | [Here](#br-bulk) |
+| `br` | `bulk` | _ELN/FILE... [:EDITOR]_ | Bulk rename files | `br sel` | [Here](#br-bulk) |
 |  `c`, `m`, `r`, `md` | | | Copy, move/rename, delete files, and create directories respectively | `m 34 2` (move the file whose ELN is `34` to the directory whose ELN is `2`) | [Here](#c-m-md-r) |
 | | `colors` | | Print the list of currently used color codes | `colors` | [Here](#colors) |
 | `cd` | | _[ELN/DIR]_ | Change directory to _ELN/DIR_ | `cd 2` or `cd mydir` | [Here](#cd) |
@@ -576,7 +576,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `q`, `Q`, | `quit`, `exit` | | Gracefully quit **clifm**. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
 | `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` | `rf` - <kbd>Ctrl-r</kbd> | [Here](#rf-refresh) |
 | `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file | `rl` | [Here](#rl-reload) |
-| `rr` | | _[DIR] [EDITOR]_ | Bulk remove files via a text editor | `rr mydir vi` | [Here](#rr) | 
+| `rr` | | _[DIR] [:EDITOR]_ | Bulk remove files via a text editor | `rr mydir :vi` | [Here](#rr) | 
 | `s` | `sel` | _ELN/FILE... [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel) |
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt-s</kbd> | [Here](#sb-selbox) |
 | | `splash` | | Show the splash screen | `splash` | [Here](#splash) |
@@ -1782,7 +1782,7 @@ Reload all settings, except those passed as command line arguments, from the [co
 
 #### *rr*
 
-Arguments: **[DIR] [EDITOR]**
+Arguments: **[DIR] [:EDITOR]**
 
 Remove files and/or directories in bulk using a text editor.
 
