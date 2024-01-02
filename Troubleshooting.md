@@ -8,7 +8,7 @@
 * [Recursive search](#recursive-search-not-working-on-windows)
 * [Backslashes](#backslashes-not-working-on-some-terminals)
 * [Color support](#clifm-runs-without-colors)
-* [Bulk rename/remove](#bulk-rename-remove-not-working)
+* [Bulk rename/remove](#bulk-renameremove-not-working)
 
 ---
 
