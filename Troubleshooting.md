@@ -8,6 +8,7 @@
 * [Recursive search](#recursive-search-not-working-on-windows)
 * [Backslashes](#backslashes-not-working-on-some-terminals)
 * [Color support](#clifm-runs-without-colors)
+* [Bulk rename/remove](#bulk-rename-remove-not-working)
 
 ---
 
@@ -114,3 +115,15 @@ TERM=xterm-256color clifm
 ```
 
 For more information consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors).
+
+---
+
+## Bulk rename/remove not working
+
+When renaming/removing files in bulk (via the `br` or `rr` commands respectively), **clifm** attempts to open a temporary text file (with the list of files to be renamed/removed) via [Lira, our built-in files opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener). In case no opening application was found, the operation fails. In this case, try specifying the opening application yourself using the `:EDITOR` parameter. For example:
+
+```sh
+br *.pdf :nano
+```
+
+In this way you instruct **clifm** to open the temporary file with `nano`.
