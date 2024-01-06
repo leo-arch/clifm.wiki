@@ -60,7 +60,7 @@ file 3-7
 
 to run **file**(1) over files from 3 through 7.
 
-The second field of the range can be omitted (since version 1.15.11), in which case the ELN of the last listed file name is assumed. For example, provided there are 100 listed files, `12-` is equivalent to `12-100`.
+The second field of the range can be omitted (since version 1.15.11), in which case the ELN of the last listed file name is assumed. For example, provided there are 100 listed files, `s1-` will select all files (this command is equivalent to `s1-100` or `s *`).
 
 
 Since ranges, just as ELN's, could be a bit tricky, TAB completion is available to make sure that this particular range actually includes the desired filenames.
