@@ -31,17 +31,17 @@ The following variables are read (if set) at initialization time:
 
 | Variable name | Description |
 | --- | --- |
-| `CLIFM_FILE_COLORS` | A colon separated list of file type color codes<sup>1</sup> |
-| `CLIFM_EXT_COLORS` | Same as above, but for file extensions<sup>1</sup> |
-| `CLIFM_IFACE_COLORS` | Same as above, but for different elements of [**clifm**'s interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface)<sup>1</sup> |
-| `CLIFM_DATE_SHADES` | A comma separated list of colors used to print timestamps according to the file's age<sup>1</sup> |
-| `CLIFM_SIZE_SHADES` | Same as above, but for file sizes<sup>1</sup> |
-| `NO_COLOR` / `CLIFM_NO_COLOR` / `CLICOLOR` | Instruct **clifm** to run colorless. `CLICOLOR` must be set to `0` |
-| `CLIFM_FORCE_COLOR` | Force **clifm** to use colors (even if the terminal informs that it does not support colors) |
-| `COLORTERM` | If set to `truecolor` or `24bit` **clifm** will attempt to run in 256 color mode (using the `default-256` color scheme), provided the `ColorScheme` option in the main config file is unset |
-| `CLIFM_HISTFILE` | Path to a custom commands history file |
-| `CLIFM_FILTER` | Define a [files filter](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters). If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
-| `CLIFM_SUDO_CMD` | Name of the authentication program to use (used to mount an archive, by the `prepend-sudo` function (bound by default to <kbd>Alt-v</kbd>) or to launch a new instance as root (`X` command). If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD). Example: `CLIFM_SUDO_CMD=doas clifm` |
+| `CLIFM_FILE_COLORS` | A colon separated list of file type color codes.<sup>1</sup> |
+| `CLIFM_EXT_COLORS` | Same as above, but for file extensions.<sup>1</sup> |
+| `CLIFM_IFACE_COLORS` | Same as above, but for different elements of [**clifm**'s interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface).<sup>1</sup> |
+| `CLIFM_DATE_SHADES` | A comma separated list of colors used to print timestamps according to the file's age.<sup>1</sup> |
+| `CLIFM_SIZE_SHADES` | Same as above, but for file sizes.<sup>1</sup> |
+| `NO_COLOR` / `CLIFM_NO_COLOR` / `CLICOLOR` | Instruct **clifm** to run colorless. `CLICOLOR` must be set to `0`. |
+| `CLIFM_FORCE_COLOR` | Force **clifm** to use colors (even if the terminal informs that it does not support colors). |
+| `COLORTERM` | If set to `truecolor` or `24bit` **clifm** will attempt to run in 256 color mode (using the `default-256` color scheme), provided the `ColorScheme` option in the main config file is unset. |
+| `CLIFM_HISTFILE` | Path to a custom commands history file. |
+| `CLIFM_FILTER` | Define a [files filter](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters). If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). |
+| `CLIFM_SUDO_CMD` | Name of the authentication program to use (used to mount an archive, by the `prepend-sudo` function (bound by default to <kbd>Alt-v</kbd>) or to launch a new instance as root (`X` command). If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD). Example: `CLIFM_SUDO_CMD=doas clifm`. |
 | `CLIFM_SHELL` | An absolute path to the shell used by **clifm** to run external commands. Only shells defined in `/etc/shells` are allowed. |
 | `SHELL` | Same as `CLIFM_SHELL`. Note however that `CLIFM_SHELL` takes precedence over `SHELL`. |
 | `TERM` | Terminal type for which output is to be prepared. |
@@ -56,18 +56,18 @@ Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Adv
 
 | Variable name | Description |
 | --- | --- |
-| `CLIFM` | This variable is set to the path to the configuration directory (by default `~/.config/clifm/profiles/default`). By inspecting this variable other programs can find out if they were spawned by **clifm**. It can also be used to quickly jump into the configuration directory: `cd $CLIFM` or just `$CLIFM` |
-| `CLIFM_PROFILE` | This variable is set to the current profile of **clifm** (if using two or more instances of **clifm** under different profiles, the last one will be used). Specially useful to develop **clifm** [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) on a per profile basis |
-| `CLIFM_SELFILE` | The path to the current selection file |
-| `CLIFM_PID` | This variable is set to **clifm**'s process ID (current instance) |
-| `CLIFM_VERSION` | Version number of **clifm**'s running instance |
-| `CLIFM_COLORLESS` | Set to `1` if running colorless (either via the **NO_COLOR** or **CLIFM_NO_COLOR** environment variables, or the `--no-color` command line option) |
-| `CLIFM_PLUGINS_HELPER` | Location of the `plugins-helper` file |
+| `CLIFM` | This variable is set to the path to the configuration directory (by default `~/.config/clifm/profiles/default`). By inspecting this variable other programs can find out if they were spawned by **clifm**. It can also be used to quickly jump into the configuration directory: `cd $CLIFM` or just `$CLIFM`. |
+| `CLIFM_PROFILE` | This variable is set to the current profile of **clifm** (if using two or more instances of **clifm** under different profiles, the last one will be used). Specially useful to develop **clifm** [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) on a per profile basis. |
+| `CLIFM_SELFILE` | The path to the current selections file. |
+| `CLIFM_PID` | This variable is set to **clifm**'s process ID (current instance). |
+| `CLIFM_VERSION` | Version number of **clifm**'s running instance. |
+| `CLIFM_COLORLESS` | Set to `1` if running colorless (either via the **NO_COLOR** or **CLIFM_NO_COLOR** environment variables, or the `--no-color` command line option). |
+| `CLIFM_PLUGINS_HELPER` | Location of the `plugins-helper` file. |
 | `CLIFM_BUS` | This variable (set immediately before running a plugin, and removed immediately afterwards) contains the path to a pipe by means of which plugins can talk to **clifm**. See the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information. |
-| `CLIFM_VIRTUAL_DIR` | This variable is set to the path to the currently used virtual directory only if (and while) the [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) function is executed |
-| `CLIFM_LINE` | When [running a plugin via a keybinding](https://github.com/leo-arch/clifm/wiki/Advanced#b-keybindings-for-plugins), this variable holds the content of the current line buffer. For a usage example see the [xclip.sh plugin](https://github.com/leo-arch/clifm/blob/master/plugins/xclip.sh) |
-| `SHLVL` | Incremented by one each time a new shell is started |
-| `CLIFMLVL` | Same as `SHLVL`, but specific to **clifm** |
+| `CLIFM_VIRTUAL_DIR` | This variable is set to the path to the currently used virtual directory only if (and while) the [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) function is executed. |
+| `CLIFM_LINE` | When [running a plugin via a keybinding](https://github.com/leo-arch/clifm/wiki/Advanced#b-keybindings-for-plugins), this variable holds the content of the current line buffer. For a usage example see the [xclip.sh plugin](https://github.com/leo-arch/clifm/blob/master/plugins/xclip.sh). |
+| `SHLVL` | Incremented by one each time a new shell is started. |
+| `CLIFMLVL` | Same as `SHLVL`, but specific to **clifm**. |
 
 If `Notifications` is set to `false` for the current prompt (see the [prompt page](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) for more information), the following environment variables are set to the corresponding value, allowing the prompt string itself to handle this information:
 
