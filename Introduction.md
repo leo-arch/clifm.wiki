@@ -970,9 +970,23 @@ Take a look also at the [fastback function](https://github.com/leo-arch/clifm/wi
 
 #### **bl**
 
-Arguments: **ELN/FILE ... n**
+Arguments: **FILE...**
 
-Create symbolic links (in the current directory) for each specified file. The user will be asked to enter a specific suffix for the symlinks. If none is specified, the basename of the corresponding file is used.
+Create symbolic links (in the current directory) for each specified file. Examples:
+
+Create symbolic links, in the current directory, for all files starting with `file`
+
+```
+bl file*
+```
+
+Create symbolic links in the directory `dir` for all .png files
+
+```
+s *.png
+cd dir
+bl sel
+```
 
 ---
 
