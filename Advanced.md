@@ -326,8 +326,8 @@ Whereas this plugin provides basic Git integration, it could be easily modified 
 ---
 
 ## Icons :smirk:
-<h4 align="center"><i>CliFM</i> using <i>icons-in-terminal</i></h4>
-<p align="center"><img src="https://i.postimg.cc/PxnFff8Y/icons-rounded.png"></p>
+<h4 align="center">Clifm with <i>icons-in-terminal</i></h4>
+<p align="center"><img src="https://i.postimg.cc/66YnNsKY/clifm-icons.png"></p>
 
 Though **clifm** natively supports the use of icons, it is not enabled by default. However, enabling icons is just a few steps away. Both `icons-in-terminal` and `Nerdfonts`, just as `emoji-icons` (Unicode characters as icons) are supported.
 
