@@ -791,6 +791,8 @@ c() {
 source /usr/share/clifm/functions/cd_on_quit.sh
 ```
 
+Note: If you're using the Fish shell, use `cd_on_quit.fish` instead.
+
 3) Restart your shell for changes to take effect.
 4) Run **clifm** using the name of the function above instead of the usual `clifm`:
 
