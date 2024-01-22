@@ -798,13 +798,7 @@ source /usr/share/clifm/functions/cd_on_quit.sh
 c [OPTIONS] [PATH]
 ```
 
-Once you quit **clifm** via the `Q` command (note the uppercase), your shell will change to the last visited directory.
-
-**Note**: If you prefer to cd-on-quit with the usual `q` command (besides `Q`), [create an alias](https://github.com/leo-arch/clifm/wiki/Customization#aliases):
-
-```
-alias q='Q'
-```
+Once you quit **clifm**, your shell will automatically change to the last visited directory.
 
 ---
 
