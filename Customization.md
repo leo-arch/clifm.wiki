@@ -993,6 +993,8 @@ Prompt="curves"
 
 **Note**: Here we are using TAB completion in [fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) with [file previews](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion-with-file-previews) enabled and [image preview](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug) support.
 
+**Note 2**: To add icons, please consult the [icons section](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk).
+
 ---
 
 ## Files listing
