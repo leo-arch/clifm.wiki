@@ -962,9 +962,11 @@ Since the first directive is evaluated before the second one, this latter will a
 
 #### Autocommand files: `.cfm.in` and `.cfm.out`
 
-Two files are specifically checked by the autocommands function: `.cfm.in` and `.cfm.out`. 
+**Note**: Since version 1.16.11, this feature must be enabled first by setting `ReadAutocmdFiles` to `true` (defaults to false) in the [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
 
-The content of these files is a _single_ instruction, either a shell command or, if you need more elaborated stuff, a script (or custom binary). Note that codes to modify **clifm**'s settings (as described above) are not available here.
+Two files are specifically checked by the autocommands function: `.cfm.in` and `.cfm.out` (they must be non-empty regular files of at most PATH_MAX (usually 4096) bytes, and no NUL byte must be contained in them).
+
+The content of these files is a _single_ instruction, either a shell command or, if you need more elaborated stuff, a script (or a custom binary). Note that codes to modify **clifm**'s settings (as described above) are not available here.
 
 If a directory contains a file named `.cfm.in`, **clifm** will execute (via the system shell) its content when **entering** this directory (before listing files). If the file is named rather `.cfm.out`, its content will be executed immediately after **leaving** this directory (and before listing the new directory's content).
 
