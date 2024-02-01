@@ -975,12 +975,12 @@ For example, if you want a simple notification whenever you enter or leave your 
 
 For `.cfm.in`:
 ```sh
-printf "Entering %s ...\n" "$PWD" && read -n1 && clear
+printf "Entering %s ... " "$PWD" && read -n1 && clear
 ```
 
 For `.cfm.out`:
 ```sh
-printf "Leaving %s ...\n" "$OLDPWD" && read -n1
+printf "Leaving %s ..." "$OLDPWD" && read -n1
 ```
 
 ---
