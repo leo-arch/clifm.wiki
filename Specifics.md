@@ -975,7 +975,7 @@ For example, if you want a simple notification whenever you enter or leave your 
 
 For `.cfm.in`:
 ```sh
-printf "Entering %s ... " "$PWD" && read -n1 && clear
+printf "Entering %s ..." "$PWD" && read -n1 && clear
 ```
 
 For `.cfm.out`:
