@@ -1143,7 +1143,7 @@ To access a specific entry, you can pass the entry number preceded by an exclama
 
 Finally, if an absolute path is passed as first parameter, `dh` works just as the `cd` command.
 
-<sup>1</sup> Take a look at the [`j` command](#j-jc-jl-jp-je) as well. Both commands deal with the list of visited directories, but in slightly different ways: while `dh` deals with the list of the last `MaxDirhist` entries (as defined in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), and including duplicates), the `j` command deals with the _ranked_ list of visited directories.
+<sup>1</sup> Take a look at the [`j` command](#j-jc-jl-jp-je) as well. Both commands deal with the list of visited directories, but in slightly different ways: while `dh` deals with the list of the last `MaxDirhist` entries (as defined in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), and including duplicates), the `j` command deals with the _ranked_ list of visited directories (excluding duplicates).
 
 ---
 
