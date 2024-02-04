@@ -1346,7 +1346,22 @@ Finally, `jl` prints the matches for the given query string(s), but without chan
 
 To shrink the database use the `--purge` option. Without parameters, non-existent (un-stat'able directories) are removed from the database. If a numeric parameter is passed, instead, all entries ranked below this number will be removed. For example, to remove all entries ranked below 100: `j --purge 100`.
 
-<sup>1</sup> `je` and `j --edit` can be used to manually edit the database file. This is useful, for example, to remove a specific directory from the database: remove the corresponding line, save, and quit the editor.
+<sup>1</sup> `je` and `j --edit` can be used to manually edit the database file. This is useful, for example, to remove a specific directory from the database: remove the corresponding line, save, and quit the editor. Bear in mind that, if the directory is in the directory history (see the [`dh` command](https://github.com/leo-arch/clifm/wiki/Introduction#dh)), it won't be removed from the jump database.
+
+#### Excluding and keeping directories
+
+To prevent a directory from being added to the jump database (including the directory history), use the `DirhistIgnore` option in the [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
+
+To mark a directory as permament (indefinitely keep it in the database), follow any of these procedures:
+
+a. Bookmark it.\
+b. (since version `1.17`) Edit the jump database (via either `je` or `j --edit`) and prepend a plus sign (`+`) to the corresponding entry. Example:
+
+```sh
+4690:1660605257:1707070662:/home/user
++1572:1660608801:1707073747:/home/user/git/cool_project
+351:1660608842:1706764372:/home/user/Downloads
+```
 
 **NOTE**: An alternative way of navigating the jump database is using the [jumper plugin](https://github.com/leo-arch/clifm/blob/master/plugins/jumper.sh) (located in the plugins directory and bound by default to the `++` action name), which uses `FZF` to enable fuzzy searches. Enter `++` to perform a fuzzy search over the jump database.
 
