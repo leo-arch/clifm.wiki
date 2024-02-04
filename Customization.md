@@ -7,6 +7,7 @@
   - [Dividing line](#the-dividing-line)
   - [FZF window](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)
   - [A modern look](#unicode)
+* [Custom commands](#custom-commands)
 * [Files listing](#files-listing)
 * [Keybindings](#keybindings)
 * [Aliases](#aliases)
@@ -1091,6 +1092,54 @@ plugin1=myplugin.sh
 **3)** Set a keybinding for `pluginx` using the `kb edit` command. For example: `plugin1:\M-7`, that is to say, `Alt-7`.
 
 In case of issues, consult the [keybindings issues section](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings-issues). 
+
+---
+
+## Custom commands
+
+Before running a command, **clifm** checks first for aliases, then for user defined actions (plugins), then for internal commands, and finally for external commands. This means that you can make use of aliases and plugins to build custom commands, even overriding internal and external commands themselves. Let's, for example, build a custom copy command named `c` (overriding thereby the internal `c` command, also used to copy files).
+
+We need two things:
+
+1. The actual code for our command (namely a shell script).
+2. A way to invoke it.
+
+#### 1. Writing our command
+
+In this example case, we have a simple shell script, but it might be basically whatever you want and written in any language you like.
+
+```sh
+#/bin/sh
+
+printf "Copying %s to %s\n" "$1" "$2"
+cp -- "$1" "$2"
+```
+
+Name this file `copy.sh` (it could be whatever you want though) and place it in the plugins directory, usually `~/.config/clifm/plugins`.
+
+#### 2. Invoking our command
+
+#### 2.a. Via an alias
+
+Open the configuration file and, in the aliases section, add this line:
+
+```
+alias c='~/.config/clifm/plugins/copy.sh'
+```
+
+For more information about aliases consult the [aliases section](#aliases).
+
+### 2.b. Via a plugin
+
+Run `actions edit` to open the [actions file](https://github.com/leo-arch/clifm/blob/master/misc/actions.clifm) and add this line:
+
+```
+c=copy.sh
+```
+
+Note the in this case it is not necessary to specify the path to our `copy.sh` script, since the actions function will automatically look for it in the actions directory.
+
+For more information about plugins, consult the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins).
 
 ---
 
