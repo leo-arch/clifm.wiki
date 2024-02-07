@@ -218,6 +218,12 @@ Color codes can be used for file extensions as well (regular files only) using t
 
 **Note**: Non-accessible (non-readable by the current user), executable (including SUID and SGID) files, and files with capabilities take precedence over file extensions. For example, the file `file.mp3`, if executable, will be printed using the color code associated to executable files (`ex`) even if there is a color code associated to `.mp3` files.
 
+**Note 2**: In case `ExtColors` is not found in the color scheme file, or it is set to the empty string, **clifm** will fallback to the default colors (as defined in `default` and `default-256` color schemes). To completely disable colors for file extensions you need to set at least one value. For example:
+
+```sh
+ExtColors="*.conf=0"
+```
+
 ### Supported colors
 
 8-16, 256, and 24-bit colors are supported. For example:
