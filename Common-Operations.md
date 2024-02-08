@@ -533,7 +533,7 @@ Type `/*<TAB>` to list previously used search patterns.
 
 <p align="center"><img src="https://i.postimg.cc/CxKHM39g/clifm-long-view.png"></p>
 
-By default, **clifm** only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd>. The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
+By default, **clifm** only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd> or use the [`ll` command](https://github.com/leo-arch/clifm/wiki/Introduction#ll-lv). The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
 
 Six fields are displayed by default for each listed file:
 1. File name
@@ -577,7 +577,7 @@ PropFields="-"
 
 The default value is `"xfpims"`.
 
-**NOTE**: Since version `1.17`, the order of these characters (exception made of `x`) defines the order in which fields will be printed on the screen. For example, if you want file sizes first: `sxfpim`, or, for a more ls-like experience: `xfpism`.
+**NOTE**: Since version `1.17`, the order of these characters (exception made of `x`) defines the order in which fields will be printed on the screen. For example, if you want file sizes first: `sxfpim`, or, for a more ls-like style, where sizes are displayed before timestamps: `xfpism`.
 
 <sup>1</sup> The file's size is affected by the `--si`, `--no-apparent-size` (used blocks instead of used bytes), and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz) can also be used to toggle full-dir-size on/off on the fly. <Note that, if full-dir-size is enabled, an exclamation mark (`!`) before sizes means that an error occurred while reading a subdirectory (for example, due to insufficient permissions), so sizes may not be accurate.
 
