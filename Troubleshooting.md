@@ -8,6 +8,7 @@
 * [Recursive search](#recursive-search-not-working-on-windows)
 * [Backslashes](#backslashes-not-working-on-some-terminals)
 * [Color support](#clifm-runs-without-colors)
+* [Colors on Alacritty](#no-dimmed-colors-on-alacritty)
 * [Bulk rename/remove](#bulk-renameremove-not-working)
 
 ---
@@ -115,6 +116,12 @@ TERM=xterm-256color clifm
 ```
 
 For more information consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors).
+
+---
+
+## No dimmed colors on Alacritty
+
+If using a 256-colors or 24-bit color scheme, dimming doesn't work. For example: `2;38;5;140` produces the same color as `0;38;5;140`. Sadly, there's nothing we can do here except preventing you from using dimmed colors, since this is an Alacritty design decision. See https://github.com/alacritty/alacritty/issues/5733.
 
 ---
 
