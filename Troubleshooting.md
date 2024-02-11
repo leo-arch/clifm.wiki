@@ -121,7 +121,7 @@ For more information consult the [colors section](https://github.com/leo-arch/cl
 
 ## No dimmed colors on Alacritty
 
-If using a 256-colors or 24-bit color scheme, dimming doesn't work. For example: `2;38;5;140` produces the same color as `0;38;5;140`. There is, nothing we can do in this regard, since supporting dimming only for the 0-7 color range is an Alacritty design decision. See https://github.com/alacritty/alacritty/issues/5733. The best thing you can do is to replace the dimmed color by an approximate one.
+If using a 256-colors or 24-bit color scheme, dimming doesn't work. For example: `2;38;5;140` produces the same color as `0;38;5;140`. There is nothing we can do in this regard, since supporting dimming only for the 0-7 color range is an Alacritty design decision. See https://github.com/alacritty/alacritty/issues/5733. The best thing you can do is to replace the dimmed color by an approximate one.
 
 ---
 
