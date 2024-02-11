@@ -554,7 +554,7 @@ Exception made of the first field, which is always displayed, the remaining five
 | `p`\|`n` | File permissions: either symbolic (`p`) or numeric/octal (`n`) notation |
 | `i`\|`I` | User/group IDs: either as numbers (`i`) or as names (`I`) |
 | `a`\|`m`\|`c` | Time stamp: either last (`a`)ccess, (`m`)odification, or status (`c`)hange time |
-| `s`\|`S` | File size (either in human readable form (`s`) or in bytes (`S`))<sup>1</sup> |
+| `s`\|`S` | File size: either in human readable form (`s`) or in bytes (`S`)<sup>1</sup> |
 | `x` | Extended attributes/capabilities/ACLs (marked as `@`)<sup>2</sup> |
 
 For example, to display all of these fields (symbolic permissions, numeric IDs, modification time, and size in bytes):
