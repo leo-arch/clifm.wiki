@@ -545,19 +545,19 @@ Six fields are displayed by default for each listed file:
 
 <sup>1</sup> Time format can be customized via the `TimeStyle` option in the configuration file. See the [Time style](#time-styles) section below.
 
-Exception made of the first field, which is always displayed, the remaining five fields can be toggled on/off and sorted anyway you like using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of at most six characters specifying which fields are to be displayed. These characters are:
+Exception made of the first field, which is always displayed, the remaining five fields can be toggled on/off and sorted anyway you like using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of at most six characters specifying which fields are to be displayed (and how). These characters are:
 
 | Character | Description |
 | --- | --- |
 | `f` | Files counter (for directories) |
 | `d` | File inode number |
 | `p`\|`n` | File permissions: either symbolic (`p`) or numeric/octal (`n`) notation |
-| `i` | User/group IDs (numeric) |
+| `i`\|`I` | User/group IDs: either as numbers (`i`) or as names (`I`) |
 | `a`\|`m`\|`c` | Time stamp: either last (`a`)ccess, (`m`)odification, or status (`c`)hange time |
 | `s`\|`S` | File size (either in human readable form (`s`) or in bytes (`S`))<sup>1</sup> |
 | `x` | Extended attributes/capabilities/ACLs (marked as `@`)<sup>2</sup> |
 
-For example, to display all of these fields (symbolic permissions, modification time, and size in bytes):
+For example, to display all of these fields (symbolic permissions, numeric IDs, modification time, and size in bytes):
 
 ```sh
 PropFields="fdpimSx"
@@ -575,7 +575,7 @@ Use a single dash to disable all fields (except for file name):
 PropFields="-"
 ```
 
-The default value is `"xfpims"`.
+The default value is `"xfpims"`. (`"xfpIms"` since version 1.17.2)
 
 **NOTE**: Since version `1.17`, the order of these characters (exception made of `x`) defines the order in which fields will be printed on the screen. For example, if you want file sizes first: `sxfpim`, or, for a more ls-like style, where sizes are displayed before timestamps: `xfpism`.
 
