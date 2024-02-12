@@ -553,7 +553,7 @@ Exception made of the first field, which is always displayed, the remaining five
 | `d` | File inode number |
 | `p`\|`n` | File permissions: either symbolic (`p`) or numeric/octal (`n`) notation |
 | `i`\|`I` | User/group IDs: either as numbers (`i`) or as names (`I`) |
-| `a`\|`m`\|`c` | Time stamp: either last (`a`)ccess, (`m`)odification, or status (`c`)hange time |
+| `a`\|`b`\|`m`\|`c` | Time stamp: last (`a`)ccess, (`b`)irth, (`m`)odification, or status (`c`)hange time |
 | `s`\|`S` | File size: either in human readable form (`s`) or in bytes (`S`)<sup>1</sup> |
 | `x` | Extended attributes/capabilities/ACLs (marked as `@`)<sup>2</sup> |
 
