@@ -539,7 +539,7 @@ There are eight available fields for each listed file:
 1. File name
 2. Files counter (for directories)
 3. File inode
-4. Number of hard links
+4. Number of hard links (since 1.17.3)
 5. File permissions
 6. User/group IDs
 7. Time stamp<sup>1</sup>
