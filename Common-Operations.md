@@ -547,18 +547,19 @@ There are eight available fields for each listed file:
 
 <sup>1</sup> Time format can be customized via the `TimeStyle` option in the configuration file. See the [Time style](#time-styles) section below.
 
-Exception made of the name field, which is always displayed, the remaining seven fields can be toggled on/off and sorted anyway you like using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of at most 8 characters specifying which fields are to be displayed (and how). These characters are:
+Exception made of the name field, which is always displayed, the remaining seven fields can be toggled on/off and sorted anyway you like using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of at most 9 characters specifying which fields are to be displayed (and how). These characters are:
 
 | Character | Description |
 | --- | --- |
 | `f` | Files counter (for directories) |
 | `d` | File inode number |
-| `l` | Number of hard links |
+| `l` | Number of hard links (since 1.17.3) |
 | `p`\|`n` | File permissions: either symbolic (`p`) or numeric/octal (`n`) notation |
 | `i`\|`I` | User/group IDs: either as numbers (`i`) or as names (`I`) |
+| `G` | If `i\|I` is set, don't print groups (since 1.17.3) |
 | `a`\|`b`\|`m`\|`c` | Time stamp: last (`a`)ccess, (`b`)irth, (`m`)odification, or status (`c`)hange time |
 | `s`\|`S` | File size: either in human readable form (`s`) or in bytes (`S`)<sup>1</sup> |
-| `x` | Extended attributes/capabilities/ACLs (marked as `@`)<sup>2</sup> |
+| `x` | Extended attributes/capabilities/ACLs (marked as `@`) (requires `p\|n`)<sup>2</sup> |
 
 For example, to display all of these fields (symbolic permissions, numeric IDs, modification time, and size in bytes):
 
