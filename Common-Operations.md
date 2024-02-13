@@ -535,22 +535,25 @@ Type `/*<TAB>` to list previously used search patterns.
 
 By default, **clifm** only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd> or use the [`ll` command](https://github.com/leo-arch/clifm/wiki/Introduction#ll-lv). The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
 
-There are six available fields for each listed file:
+There are eight available fields for each listed file:
 1. File name
 2. Files counter (for directories)
-3. File permissions
-4. User/group IDs
-5. Time stamp<sup>1</sup>
-6. File size
+3. File inode
+4. Number of hard links
+5. File permissions
+6. User/group IDs
+7. Time stamp<sup>1</sup>
+8. File size
 
 <sup>1</sup> Time format can be customized via the `TimeStyle` option in the configuration file. See the [Time style](#time-styles) section below.
 
-Exception made of the first field, which is always displayed, the remaining five fields can be toggled on/off and sorted anyway you like using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of at most six characters specifying which fields are to be displayed (and how). These characters are:
+Exception made of the name field, which is always displayed, the remaining seven fields can be toggled on/off and sorted anyway you like using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of at most 7 characters specifying which fields are to be displayed (and how). These characters are:
 
 | Character | Description |
 | --- | --- |
 | `f` | Files counter (for directories) |
 | `d` | File inode number |
+| `l` | Number of hard links |
 | `p`\|`n` | File permissions: either symbolic (`p`) or numeric/octal (`n`) notation |
 | `i`\|`I` | User/group IDs: either as numbers (`i`) or as names (`I`) |
 | `a`\|`b`\|`m`\|`c` | Time stamp: last (`a`)ccess, (`b`)irth, (`m`)odification, or status (`c`)hange time |
@@ -560,7 +563,7 @@ Exception made of the first field, which is always displayed, the remaining five
 For example, to display all of these fields (symbolic permissions, numeric IDs, modification time, and size in bytes):
 
 ```sh
-PropFields="fdpimSx"
+PropFields="fdlpimSx"
 ```
 
 or, if you prefer to list only file permissions (numeric) and file size (human readable):
