@@ -553,13 +553,13 @@ Exception made of the name field, which is always displayed, the remaining seven
 | --- | --- |
 | `f` | Files counter (for directories) |
 | `d` | File inode number |
-| `l` | Number of hard links (since 1.17.3) |
+| `l` | Number of hard links<sup>1</sup> |
 | `p`\|`n` | File permissions: either symbolic (`p`) or numeric/octal (`n`) notation |
 | `i`\|`I` | User/group IDs: either as numbers (`i`) or as names (`I`) |
-| `G` | Don't print groups (requires `i\|I`) (since 1.17.3) |
-| `a`\|`b`\|`m`\|`c` | Time stamp: last (`a`)ccess, (`b`)irth, (`m`)odification, or status (`c`)hange time |
-| `s`\|`S` | File size: either in human readable form (`s`) or in bytes (`S`)<sup>1</sup> |
-| `x` | Extended attributes/capabilities/ACLs (marked as `@`) (requires `p\|n`)<sup>2</sup> |
+| `G` | Don't print groups (requires `i\|I`)<sup>1</sup> |
+| `a`\|`b`\|`m`\|`c` | Time stamp: last `a`ccess, `b`irth, `m`odification, or status `c`hange time<sup>1</sup> |
+| `s`\|`S` | File size: either in human readable form (`s`) or in bytes (`S`)<sup>2</sup> |
+| `x` | Extended attributes/capabilities/ACLs (marked as `@`) (requires `p\|n`)<sup>3</sup> |
 
 For example, to display all of these fields (symbolic permissions, numeric IDs, modification time, and size in bytes):
 
@@ -583,9 +583,11 @@ The default value is `"xfpIms"`.
 
 **The order of these characters** (exception made of `x` and `G`) **defines the order in which fields will be printed on the screen**. For example, if you want file sizes first: `sxfpIm`, or, for a more ls-like style, where sizes are displayed before timestamps: `xfpIsm`.
 
-<sup>1</sup> The file's size is affected by the `--si`, `--no-apparent-size` (used blocks instead of used bytes), and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz) can also be used to toggle full-dir-size on/off on the fly. <Note that, if full-dir-size is enabled, an exclamation mark (`!`) before sizes means that an error occurred while reading a subdirectory (for example, due to insufficient permissions), so sizes may not be accurate.
+<sup>1</sup> The `b`, `l`, and `G` switches are available since version `1.17.3`.
 
-<sup>2</sup> To list extended attributes and their values use the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop): `p FILE`. This feature is available on Linux only.
+<sup>2</sup> The file's size is affected by the `--si`, `--no-apparent-size` (used blocks instead of used bytes), and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz) can also be used to toggle full-dir-size on/off on the fly. <Note that, if full-dir-size is enabled, an exclamation mark (`!`) before sizes means that an error occurred while reading a subdirectory (for example, due to insufficient permissions), so sizes may not be accurate.
+
+<sup>3</sup> To list extended attributes and their values use the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop): `p FILE`. This feature is available on Linux only.
 
 ### Time styles
 
