@@ -556,7 +556,7 @@ Exception made of the name field, which is always displayed, the remaining seven
 | `l` | Number of hard links (since 1.17.3) |
 | `p`\|`n` | File permissions: either symbolic (`p`) or numeric/octal (`n`) notation |
 | `i`\|`I` | User/group IDs: either as numbers (`i`) or as names (`I`) |
-| `G` | If `i\|I` is set, don't print groups (since 1.17.3) |
+| `G` | Don't print groups (requires `i\|I`) (since 1.17.3) |
 | `a`\|`b`\|`m`\|`c` | Time stamp: last (`a`)ccess, (`b`)irth, (`m`)odification, or status (`c`)hange time |
 | `s`\|`S` | File size: either in human readable form (`s`) or in bytes (`S`)<sup>1</sup> |
 | `x` | Extended attributes/capabilities/ACLs (marked as `@`) (requires `p\|n`)<sup>2</sup> |
@@ -581,7 +581,7 @@ PropFields="-"
 
 The default value is `"xfpIms"`.
 
-**The order of these characters** (exception made of `x`) **defines the order in which fields will be printed on the screen**. For example, if you want file sizes first: `sxfpIm`, or, for a more ls-like style, where sizes are displayed before timestamps: `xfpIsm`.
+**The order of these characters** (exception made of `x` and `G`) **defines the order in which fields will be printed on the screen**. For example, if you want file sizes first: `sxfpIm`, or, for a more ls-like style, where sizes are displayed before timestamps: `xfpIsm`.
 
 <sup>1</sup> The file's size is affected by the `--si`, `--no-apparent-size` (used blocks instead of used bytes), and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz) can also be used to toggle full-dir-size on/off on the fly. <Note that, if full-dir-size is enabled, an exclamation mark (`!`) before sizes means that an error occurred while reading a subdirectory (for example, due to insufficient permissions), so sizes may not be accurate.
 
