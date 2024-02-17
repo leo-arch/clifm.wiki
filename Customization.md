@@ -569,7 +569,6 @@ For 24-bit colors (`3`), valid colors have this format: `#RRGGBB`
 
 The meaning of each **date shade** is:
 
-For 256 colors (or truecolor)
 | Code | Meaning | 
 | --- | --- |
 | SHADE1 | <= hour |
@@ -578,16 +577,8 @@ For 256 colors (or truecolor)
 | SHADE4 | <= month|
 | SHADE5 | > month |
 
-For 8 colors:
-| Code | Meaning | 
-| --- | --- |
-| SHADE1 | <= hour |
-| SHADE2 | <= day |
-| SHADE3 | > day |
-
 The meaning of each **size shade** is:
 
-For 256 colors (or truecolor):
 | Code | Meaning | 
 | --- | --- |
 | SHADE1 | byte |
@@ -595,13 +586,6 @@ For 256 colors (or truecolor):
 | SHADE3 | Mb |
 | SHADE4 | Gb |
 | SHADE5 | Bigger |
-
-For 8 colors:
-| Code | Meaning | 
-| --- | --- |
-| SHADE1 | byte/Kb |
-| SHADE2 | Mb |
-| SHADE3 | Bigger |
 
 An attribute (`0-9`) can be added to any color (either `ERROR` or `SHADE`) using a dash (`-`).
 For example:
@@ -612,16 +596,16 @@ For example:
 | `226-2` | Dimmed yellow (8-bit colors notation) |
 | `#ffaff00-4` | Underlined orange (24-bit colors notation) |
 
-**Note**: For `DateShades` to work, the `dd` color code (solid color for dates) needs to be unset (default). In the same way, for `SizeShades` to work, the `dz` color code (solid color for sizes) needs to be unset (default).
+**Note**: For `DateShades` to work, the `dd` color code (solid color for dates) must be unset (default). In the same way, for `SizeShades` to work, the `dz` color code (solid color for sizes) must be unset (default).
 
 Default values are:
 
 ```
-DateShades="1,31-2,36-1,36,36-2" (16 colors)
-DateShades="2,196-2,231,253,250,247,244" (256 colors)
+DateShades="1,31-2,36-1,36,36-2,36-2,36-2" (4-bit colors)
+DateShades="2,197-2,231,253,250,247,244" (256 colors)
 
-SizeShades="1,31-2,32,33,31" (16 colors)
-SizeShades="2,196-2,43,76,227,214,202" (256 colors)
+SizeShades="1,31-2,36,32,33,31,35" (4-bit colors)
+SizeShades="2,197-2,79,77,228,215,203" (256 colors)
 ```
 
 ### Color variables
