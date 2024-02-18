@@ -891,6 +891,7 @@ ls -L --prop-fields="pm" /bin
 ```
 
 Consult the [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) section for more information.
+
 ---
 
 ## stat(1) replacement
