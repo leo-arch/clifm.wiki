@@ -547,7 +547,7 @@ There are eight available fields for each listed file:
 
 <sup>1</sup> Time format can be customized via the `TimeStyle` option in the configuration file. See the [Time style](#time-styles) section below.
 
-Exception made of the name field, which is always displayed, the remaining seven fields can be toggled on/off and sorted anyway you like using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). `PropFields` takes a string of at most 9 characters specifying which fields are to be displayed (and how). These characters are:
+Exception made of the name field, which is always displayed, the remaining seven fields can be toggled on/off and sorted anyway you like using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), or `--prop-fields=FORMAT` in the command line. `PropFields` takes a string of at most 9 characters specifying which fields are to be displayed (and how). These characters are:
 
 | Character | Description |
 | --- | --- |
