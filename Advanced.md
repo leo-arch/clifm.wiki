@@ -878,12 +878,19 @@ Now run your alias as any other command (adding some extra options if needed):
 ls --icons /bin
 ```
 
-or, to list files properties:
+or, to list files properties (long view):
 
 ```sh
 ls -L /bin
 ```
 
+To customize information displayed in long view, use the `--prop-fields` switch. For example, to list only file permissions and modification time:
+
+```sh
+ls -L --prop-fields="pm" /bin
+```
+
+Consult the [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) section for more information.
 ---
 
 ## stat(1) replacement
