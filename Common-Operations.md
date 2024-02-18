@@ -583,6 +583,8 @@ The default value is `"xfpIms"`.
 
 **The order of these characters** (exception made of `x` and `G`) **defines the order in which fields will be printed on the screen**. For example, if you want file sizes first: `sxfpIm`, or, for a more ls-like style, where sizes are displayed before timestamps: `xfpIsm`.
 
+The space between fields (by default 1) can be doubled by setting the `PropFieldsGap` option in the configuration file to `2`.
+
 <sup>1</sup> The `b`, `l`, and `G` switches are available since version `1.17.3`.
 
 <sup>2</sup> The file's size is affected by the `--si`, `--no-apparent-size` (used blocks instead of used bytes), and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz) can also be used to toggle full-dir-size on/off on the fly. <Note that, if full-dir-size is enabled, an exclamation mark (`!`) before sizes means that an error occurred while reading a subdirectory (for example, due to insufficient permissions), so sizes may not be accurate.
