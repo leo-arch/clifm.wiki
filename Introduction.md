@@ -380,24 +380,26 @@ If not specified, the first workspace will be used. To start in a different work
 | Short | Long | Description |
 | --- | --- | --- |
 | `-a` | `--show-hidden` | Show hidden files |
+| `-A` | `--no-hidden` | Do not show hidden files |
 | `-b` | `--bookmarks-file=FILE` | Specify an alternative [bookmarks file](https://github.com/leo-arch/clifm/wiki/Specifics#bookmarks-file) |
 | `-c` | `--config-file=FILE` | Specify an alternative [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
 | `-D` | `--config-dir=DIR` | Use `DIR` as an alternative configuration directory. If configuration files do not exist already, they will be  created anew here |
 | `-e` | `--no-eln` | Do not print [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) at the left of each file name |
 | `-E` | `--eln-use-workspace-color` | ELN's use the current workspace color |
-| `-f` | `--no-dirs-first` | Do not list directories first |
-| `-F` | `--dirs-first` | List directories first (default) |
+| `-f` | `--dirs-first` | List directories first (default) |
+| `-F` | `--no-dirs-first` | Do not list directories first |
 | `-g` | `--pager` | Enable [Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager), the files list pager |
 | `-G` | `--no-pager` | Disable the [pager](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager) (default) |
 | `-h` | `--help` | Print a help summary and exit. For the complete help consult the manpage |
 | `-H` | `--horizontal-list` | List files horizontally instead of vertically |
-| `-i` | `--no-case-sensitive` | No case-sensitive files listing (default) |
-| `-I` | `--case-sensitive` | Case-sensitive files listing |
+| `-i` | `--no-case-sensitive` | Ignore case distinctions when listing files (default) |
+| `-I` | `--case-sensitive` | Do not ignore case distinctions when listing files |
 | `-k` | `--keybindings-file=FILE` | Specify an alternative [keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) file |
-| `-l` | `--long-view` | Enable long/detailed view mode |
+| `-l` | `--long-view` | Enable long/detail view mode |
+| `-L` | `--no-long-view` | Disable long/detail view mode |
 | `-m` | `--dirhist-map` | Enable the directory history map |
-| `-o` | `--no-autols` | `cd` works as the shell **cd**(1) command |
-| `-O` | `--autols` | `cd` lists files automatically (default) |
+| `-o` | `--autols` | `cd` lists files automatically (default) |
+| `-O` | `--no-autols` | `cd` does not list files automatically (just like the shell **cd**(1) command) |
 | `-p` | `--path=DIR` | Use _DIR_ as **clifm** starting path. **This option is deprecated**: use positional parameters instead. For example: `clifm /some/dir` |
 | `-P` | `--profile=PROFILE` | Use (or create) _PROFILE_ as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) |
 | `-r` | `--no-refresh-on-emtpy-line` | Do not refresh the current list of files when pressing <kbd>Enter</kbd> on an empty line |
