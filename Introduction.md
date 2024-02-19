@@ -395,8 +395,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-i` | `--no-case-sensitive` | No case-sensitive files listing (default) |
 | `-I` | `--case-sensitive` | Case-sensitive files listing |
 | `-k` | `--keybindings-file=FILE` | Specify an alternative [keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) file |
-| `-l` | `--no-long-view` | Disable long/detailed view mode (default) |
-| `-L` | `--long-view` | Enable long/detailed view mode |
+| `-l` | `--long-view` | Enable long/detailed view mode |
 | `-m` | `--dirhist-map` | Enable the directory history map |
 | `-o` | `--no-autols` | `cd` works as the shell **cd**(1) command |
 | `-O` | `--autols` | `cd` lists files automatically (default) |
