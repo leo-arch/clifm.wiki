@@ -431,6 +431,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--icons-use-file-color` | Icons color follow the corresponding file color (only if compiled with icons-in-terminal or nerd-fonts support) |
 | | `--int-vars` | Enable the use of internal variables |
 | | `--list-and-quit` | List files and quit. Example: `clifm --list-and-quit /media` |
+| | `--ls` | Short for `--list-and-quit` |
 | | `--lscolors` | Read file colors from **LS_COLORS**. Consult the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#color-support) for more information. |
 | | `--max-dirhist` | Maximum number of visited directories to remember |
 | | `--max-files=NUM` | List only up to _NUM_ files |
