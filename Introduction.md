@@ -477,8 +477,8 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--si` | Calculate sizes in powers of 1000 instead of 1024, as defined by the International System of Units (SI) | 
 | | `--smenutab` | Use smenu for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
-| | `--stat=FILE` | Run the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE and exit |
-| | `--stat-full=FILE` | Run the [`pp` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE and exit |
+| | `--stat FILE...` | Run the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE(s) and exit. This must be the **last option** on the command line. |
+| | `--stat-full FILE...` | Run the [`pp` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE(s) and exit. This must be the **last option** on the command line. |
 | | `--stdtab` | Use the standard mode (readline) for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
 | | `--virtual-dir=DIR` | Use `DIR` as **clifm**'s [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) |
