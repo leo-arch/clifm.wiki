@@ -967,7 +967,7 @@ Since the first directive is evaluated before the second one, this latter will a
 
 #### Autocommand files: `.cfm.in` and `.cfm.out`
 
-**Note**: Since version `1.16.11`, this feature must be enabled first by setting `ReadAutocmdFiles` to `true` (defaults to false) in the [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
+**Note**: Since version `1.16.11`, this feature must be enabled first by setting `ReadAutocmdFiles` to `true` (defaults to false) in the [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). Since version `1.17.7` this option is automatically set to `false` if running on an untrusted environment (i.e. with `--secure-cmds`, `--secure-env` or `--secure-env-full`).
 
 Two files are specifically checked by the autocommands function: `.cfm.in` and `.cfm.out` (they must be non-empty regular files of at most **PATH_MAX** (usually 4096) bytes, and no NUL byte must be contained in them).
 
