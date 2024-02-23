@@ -1250,6 +1250,7 @@ As a plus:
 2. The umask value is set to `0077` at startup, and the files creation mode (if using the [`new` command](https://github.com/leo-arch/clifm/wiki/Introduction#n-new)) is forced to `0600` for files and `0700` for directories.
 3. Non-standard file descriptors (>2) are closed.
 4. SUID/SGID privileges, if any, are dropped (since 1.15.10).
+5. [Autocommand files](https://github.com/leo-arch/clifm/wiki/Specifics#autocommand-files-cfmin-and-cfmout) are never read (since 1.17.7).
 
 <sup>1</sup> If you still need core dumps, you can compile using the **ALLOW_COREDUMPS** flag. See the [compilation page](https://github.com/leo-arch/clifm/tree/master/src#compiling-features-inout) for more information.
 
