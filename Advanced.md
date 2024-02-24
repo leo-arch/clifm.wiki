@@ -418,11 +418,29 @@ URxvt*font: xft:NAME:size=12
 
 ### 1. Dot filter
 
-Used to permanently exclude/include hidden files from the files list.
+Used to permanently exclude/include hidden files (more specifically dotfiles) from the files list.
 
-Use `-A`, `--show-hidden` to enable hidden files, and `-a`, `--no-hidden` to disable them.
+Use `-a`, `--show-hidden` to enable hidden files, and `-A`, `--no-hidden` to disable them.
 
-Use `hf on` or `hf off` to enable or disable hidden files respectively. <kbd>Alt-.</kbd> also toggles hidden files on/off.
+Use the `hh` command (or <kbd>Alt-.</kbd>) to toggle hidden files on/off on the fly.
+
+#### 1.b `.hidden` files
+
+Files listed in a special file named `.hidden` in the current directory will be hidden as well (even if they do not start with a dot) whenever hidden files are not shown. Both plain file names and wildcards are supported. For example, to hide all .pdf files, plus the directory `My_proyect`, and the files `test_file` and `hideme`, in the `~/Downloads` directory, create a file named `.hidden` in `~/Downloads` and add the following lines:
+
+```
+/These files will be hidden:
+My_proyect
+test_file
+hideme
+
+/And these as well
+*.pdf
+```
+
+**Note**: Empty lines and lines starting with a slash (`/`) are ignored.
+
+This feature is disabled by default. To enable it, set `ReadDotHidden` to `true` in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
 
 ### 2. Directories filter
 
