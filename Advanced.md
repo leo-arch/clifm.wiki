@@ -428,7 +428,9 @@ Use the `hh` command (or <kbd>Alt-.</kbd>) to toggle hidden files on/off on the 
 
 The usual way to hide files in Unix environments is via the use of dotfiles. But renaming files (just to make them hidden) is not always possible or desirable: renaming `~/Downloads` to `~/.Downloads` without affecting the rest of the system is just not possible.
 
-Files listed in a special file named `.hidden` in the current directory will be hidden as well (even if they do not start with a dot) _whenever hidden files are not shown_. Lines in a `.hidden` file are of two types: plain file names and wildcards (note that, when specifying plain file names, only base names, that is, names of files in the current directory, are allowed: lines containing a slash character are ignored).
+Files listed in a special file named `.hidden` in the current directory will be hidden as well (even if they do not start with a dot) _whenever hidden files are not shown_.
+
+Lines in a `.hidden` file are of two types: plain file names and wildcards. Note that, when specifying plain file names, only base names (that is, names of files in the current directory) are allowed: lines containing a slash character are ignored.
 
 For example, to hide all `.pdf` files, plus the directory `Secret` and all files starting with `test` in the `~/Downloads` directory, create a file named `.hidden` in `~/Downloads` and add the following lines:
 
