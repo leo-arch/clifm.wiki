@@ -426,21 +426,24 @@ Use the `hh` command (or <kbd>Alt-.</kbd>) to toggle hidden files on/off on the 
 
 #### 1.b `.hidden` files
 
-Files listed in a special file named `.hidden` in the current directory will be hidden as well (even if they do not start with a dot) whenever hidden files are not shown. Both plain file names and wildcards are supported. For example, to hide all .pdf files, plus the directory `My_proyect`, and the files `test_file` and `hideme`, in the `~/Downloads` directory, create a file named `.hidden` in `~/Downloads` and add the following lines:
+The usual way to hide files in Unix environments is via the use dotfiles. But renaming files (just to make them hidden) is not always possible or desirable.
+
+Files listed in a special file named `.hidden` in the current directory will be hidden as well (even if they do not start with a dot) whenever hidden files are not shown. Both plain file names and wildcards are supported. Note that only base names, that is, names of files in the current directory, are allowed (lines containing a slash character are ignored).
+
+For example, to hide all `.pdf` files, plus the directory `My_proyect` and all files starting with `test` in the `~/Downloads` directory, create a file named `.hidden` in `~/Downloads` and add the following lines:
 
 ```
 /These files will be hidden:
 My_proyect
-test_file
-hideme
+test*
 
 /And these as well
 *.pdf
 ```
 
-**Note**: Empty lines and lines starting with a slash (`/`) are ignored.
+**Note**: Empty lines are ignored, and lines starting with a slash (`/`) are comments.
 
-This feature is disabled by default. To enable it, set `ReadDotHidden` to `true` in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
+**This feature is disabled by default**. To enable it, set `ReadDotHidden` to `true` in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
 
 ### 2. Directories filter
 
