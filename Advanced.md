@@ -453,28 +453,28 @@ Use the <kbd>Alt-,</kbd> keybinding to toggle `list-directories-only` on/off. Th
 
 Used to filter files by name (via a regular expression) or by file type (via a file type character). Use the exclamation mark (`!`) at the beginning of a query to invert the meaning of the query.
 
-Supposing you want to exclude files ending with `.ext`, the three possible procedures would be:
+Supposing you want to exclude backup files (ending with `~`), the three possible procedures would be:
 
 a. Via the **CLIFM_FILTER** environment variable:
 
 ```sh
-export CLIFM_FILTER='!.*\.ext$'
+export CLIFM_FILTER='!.*~$'
 # or
-CLIFM_FILTER='!.*\.ext$' clifm
+CLIFM_FILTER='!.*~$' clifm
 ```
 
-**Note**: If using double quotes, escape the exclamation mark to prevent the shell from expanding the expression: `CLIFM_FILTER="\!.*\.ext$"`
+**Note**: If using double quotes, escape the exclamation mark to prevent the shell from expanding the expression: `CLIFM_FILTER="\!.*~$"`
 
 b. Via the **Filter** option in the configuration file:
 
 ```sh
-Filter=!.*\.ext$
+Filter=!.*~$
 ```
 
 c. Via the [`ft` command](https://github.com/leo-arch/clifm/wiki/Introduction#ft-filter) (do not quote the expression):
 
 ```sh
-ft !.*\.ext$
+ft !.*~$
 ```
 
 **Note**: Only the second procedure provides a permanent files filter.
