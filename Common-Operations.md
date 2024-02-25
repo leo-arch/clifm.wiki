@@ -587,7 +587,7 @@ The space between fields (by default 1) can be doubled by setting the `PropField
 
 <sup>1</sup> The `b`, `l`, and `G` switches are available since version `1.17.3`.
 
-<sup>2</sup> The file's size is affected by the `--si`, `--no-apparent-size` (used blocks instead of used bytes), and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz) can also be used to toggle full-dir-size on/off on the fly. <Note that, if full-dir-size is enabled, an exclamation mark (`!`) before sizes means that an error occurred while reading a subdirectory (for example, due to insufficient permissions), so sizes may not be accurate.
+<sup>2</sup> The file's size is affected by the `--si`, `--no-apparent-size` (used blocks instead of used bytes), and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz) can also be used to toggle full-dir-size on/off on the fly. Note that, if full-dir-size is enabled, a red colored size prefix (B, K, M, and so on) (an exclamation mark (!) before `1.17.8`) means that an error occurred while reading a subdirectory (for example, due to insufficient permissions), so sizes may not be accurate.
 
 <sup>3</sup> To list extended attributes and their values use the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop): `p FILE`. This feature is available on Linux only.
 
