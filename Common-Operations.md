@@ -542,12 +542,12 @@ There are eight available fields for each listed file:
 4. Number of hard links (since 1.17.3)
 5. File permissions
 6. User/group IDs
-7. Time stamp<sup>1</sup>
-8. File size
+7. File size
+8. Time stamp<sup>1</sup>
 
 <sup>1</sup> Time format can be customized via the `TimeStyle` option in the configuration file. See the [Time style](#time-styles) section below.
 
-Exception made of the name field, which is always displayed, the remaining seven fields can be toggled on/off and sorted anyway you like using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), or `--prop-fields=FORMAT` in the command line. This option takes a string of at most 9 characters specifying fields to be displayed and the displaying order. These characters are:
+Exception made of the name field, which is always displayed, the remaining fields can be toggled on/off and sorted anyway you like using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), or `--prop-fields=FORMAT` in the command line. This option takes a string of at most 9 characters specifying fields to be displayed and the displaying order. These characters are:
 
 | Character | Description |
 | --- | --- |
@@ -579,7 +579,7 @@ Use a single dash to disable all fields (except for file name):
 PropFields="-"
 ```
 
-The default value is `"xfpIms"`.
+The default value is `"xfpIsm"`.
 
 **The order of these characters** (exception made of `x` and `G`) **defines the order in which fields will be printed on the screen**. For example, if you want file sizes first: `sxfpIm`, or, for a more ls-like style, where sizes are displayed before timestamps: `xfpIsm`.
 
