@@ -396,7 +396,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-I` | `--case-sensitive` | Do not ignore case distinctions when listing files |
 | `-k` | `--keybindings-file=FILE` | Specify an alternative [keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) file |
 | `-l` | `--long-view` | Enable long/detail view mode |
-| `-L` | `--no-long-view` | Disable long/detail view mode |
+| `-L` | `--follow-symlinks-long` | If running in long view, show information for the file a symbolic link references rather than for the link itself |
 | `-m` | `--dirhist-map` | Enable the directory history map |
 | `-o` | `--autols` | `cd` lists files automatically (default) |
 | `-O` | `--no-autols` | `cd` does not list files automatically (just like the shell **cd**(1) command) |
