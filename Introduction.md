@@ -1373,7 +1373,7 @@ b. (since version `1.17`) Edit the jump database (via either `je` or `j --edit`)
 
 #### **k**
 
-If running in long view, toggle follow-symbolic-links on/off.
+If running in long view, toggle follow-symbolic-links on/off (<kbd>Alt-+</kbd> is also available). To run **clifm** with this option enabled from the start, use the `-L,--follow-symlink-long` command line switch.
 
 ---
 
