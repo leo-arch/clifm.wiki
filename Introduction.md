@@ -552,6 +552,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons) |
 | `j`, `jc`, `jl`, `jp`, `je` | | | Directory jumper | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-je) |
+| `k` | | | Toggle follow-links (long view only) | | [Here](#k) |
 | `kb` | `keybinds` | _[list] [edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds) |
 | `l`, `le` | | | Create/edit symbolic links | `l target_file link_name`  | [Here](#l-le) |
 | `ll`, `lv` | | | Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) | `ll` - <kbd>Alt-l</kbd> | [Here](#ll-lv) |
@@ -660,6 +661,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [history](#history)
 * [icons](#icons)
 * [j (jump)](#j-jc-jl-jp-je)
+* [k](#k)
 * [kb, keybinds](#kb-keybinds)
 * [l, le](#l-le)
 * [ll, lv](#ll-lv)
@@ -1366,6 +1368,12 @@ b. (since version `1.17`) Edit the jump database (via either `je` or `j --edit`)
 ```
 
 **NOTE**: An alternative way of navigating the jump database is using the [jumper plugin](https://github.com/leo-arch/clifm/blob/master/plugins/jumper.sh) (located in the plugins directory and bound by default to the `++` action name), which uses `FZF` to enable fuzzy searches. Enter `++` to perform a fuzzy search over the jump database.
+
+---
+
+#### **k**
+
+If running in long view, toggle follow-symbolic-links on/off.
 
 ---
 
