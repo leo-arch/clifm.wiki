@@ -887,13 +887,15 @@ You will be asked for a command to execute over selected files, for example: `ls
 
 ```bash
 # Emulate ls(1)
-clifm --list-and-quit --no-clear-screen --no-eln --no-classify --no-files-counter --no-hidden /bin
+clifm --list-and-quit --no-clear-screen --no-eln --no-classify --no-files-counter /bin
+# or (a bit shorter version)
+clifm --ls --no-clear-screen -e --no-classify --no-files-counter /bin
 ```
 
 To simplify this long command, write an alias in the corresponding shell configuration file (say `~/.bashrc`):
 
 ```bash
-alias lsc='clifm --list-and-quit --no-clear-screen --no-eln --no-classify --no-files-counter --no-hidden'
+alias lsc='clifm --ls --no-clear-screen --e --no-classify --no-files-counter'
 ```
 Now run your alias as any other command (adding some extra options if needed):
 
@@ -907,7 +909,7 @@ or, to list files properties (long view) and hidden files:
 lsc -al /bin
 ```
 
-To customize information displayed in long view, use the `--prop-fields` switch. For example, to display exactly the same fields displayed by **ls**(1) by default (permissions, links, user/group ID, size in bytes, and modification time):
+To customize information displayed in long view, use the `--prop-fields` switch. For example, to display exactly the same fields displayed by **ls**(1) by default (permissions, links, user/group ID names, size in bytes, and modification time):
 
 ```sh
 lsc -al --prop-fields="plISm" /bin
@@ -915,7 +917,7 @@ lsc -al --prop-fields="plISm" /bin
 
 Consult the [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) section for more information.
 
-**Note**: Bear in mind that **clifm**'s command line switches are not the same as those used by **ls**(1) nor any other files lister.
+**Note**: Bear in mind that **clifm**'s command line switches are not the same as those used by **ls**(1) nor any other files lister. Run `clifm --help` for more information.
 
 ---
 
