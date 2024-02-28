@@ -552,6 +552,7 @@ Exception made of the name field, which is always displayed, the remaining field
 | Character | Description |
 | --- | --- |
 | `f` | Files counter (for directories) |
+| `B` | File allocated blocks<sup>1</sup> |
 | `d` | File inode number |
 | `l` | Number of hard links<sup>1</sup> |
 | `p`\|`n` | File permissions: either symbolic (`p`) or numeric/octal (`n`) notation |
@@ -561,10 +562,10 @@ Exception made of the name field, which is always displayed, the remaining field
 | `s`\|`S` | File size: either in human readable form (`s`) or in bytes (`S`)<sup>2</sup> <sup>3</sup> <sup>4</sup> |
 | `x` | Extended attributes/capabilities/ACLs (marked as `@`) (requires `p\|n`)<sup>5</sup> |
 
-For example, to display all of these fields (symbolic permissions, numeric IDs, modification time, and size in bytes):
+For example, to display all of these fields (with symbolic permissions, numeric IDs, modification time, and size in bytes):
 
 ```sh
-PropFields="fdlpimSx"
+PropFields="fBdlpimSx"
 ```
 
 or, if you prefer to list only file permissions (numeric) and file size (human readable):
@@ -585,7 +586,7 @@ The default value is `"xfpIsm"`.
 
 The space between fields (by default 1) can be doubled by setting the `PropFieldsGap` option in the configuration file to `2`.
 
-<sup>1</sup> The `b`, `l`, and `G` switches are available since version `1.17.3`.
+<sup>1</sup> The `b`, `l`, and `G` switches are available since version `1.17.3`, and `B` since `1.17.10`.
 
 <sup>2</sup> The file's size is affected by the `--si` (powers of 1000 instead of 1024), `--no-apparent-size` (used blocks instead of used bytes), and `--full-dir-size` command line flags (see the [command line flags section](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)).  The [`fz` command](https://github.com/leo-arch/clifm/wiki/Introduction#fz) can also be used to toggle full-dir-size on/off on the fly.
 
