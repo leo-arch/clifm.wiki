@@ -147,10 +147,11 @@ The following codes are used for different elements of [**clifm**'s interface](h
 **File properties**
 | Code | Description |
 | --- | --- |
+| `db` | File allocated blocks (since `1.17.10`) |
 | `dd` | Last access/birth/change/modification time<sup>1</sup> |
-| `de` | File inode number (long view only) |
+| `de` | File inode number (long view only) (since `1.17.3`) |
 | `dg` | File ID (UID, GID) whenever the current user owns the file or is in the file's group |
-| `dk` | Number of links (long view only) |
+| `dk` | Number of links (long view only) (since `1.17.3`) |
 | `dn` | Dash (unset property) |
 | `do` | Octal value for file permissions |
 | `dp` | SUID, SGID, sticky bit |
