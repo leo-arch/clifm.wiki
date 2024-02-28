@@ -535,15 +535,16 @@ Type `/*<TAB>` to list previously used search patterns.
 
 By default, **clifm** only lists file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd> or use the [`ll` command](https://github.com/leo-arch/clifm/wiki/Introduction#ll-lv). The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
 
-There are eight available fields for each listed file:
+There are nine available fields for each listed file:
 1. File name
 2. Files counter (for directories)
 3. File inode
-4. Number of hard links (since 1.17.3)
-5. File permissions
-6. User/group IDs
-7. File size
-8. Time stamp<sup>1</sup>
+4. File allocated blocks (since 1.17.10)
+5. Number of hard links (since 1.17.3)
+6. File permissions
+7. User/group IDs
+8. File size
+9. Time stamp<sup>1</sup>
 
 <sup>1</sup> Time format can be customized via the `TimeStyle` option in the configuration file. See the [Time style](#time-styles) section below.
 
