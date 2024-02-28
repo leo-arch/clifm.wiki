@@ -895,7 +895,7 @@ clifm --ls --no-clear-screen -e --no-classify --no-files-counter /bin
 To simplify this long command, write an alias in the corresponding shell configuration file (say `~/.bashrc`):
 
 ```bash
-alias lsc='clifm --ls --no-clear-screen --e --no-classify --no-files-counter'
+alias lsc='clifm --ls --no-clear-screen -e --no-classify --no-files-counter'
 ```
 Now run your alias as any other command (adding some extra options if needed):
 
