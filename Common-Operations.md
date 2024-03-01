@@ -603,22 +603,24 @@ Via the `--time-style` command line switch, the `TimeStyle` option in the [confi
 
 | Format | Description
 | --- | --- |
-| `%Y-%m-%d` | ISO |
-| `%Y-%m-%d %H:%M` | Long ISO |
-| `%Y-%m-%d %H:%M:%S %z` | Full ISO |
-| `%F %T` | Legacy style (old versions) |
+| `+%Y-%m-%d` | ISO |
+| `+%Y-%m-%d %H:%M` | Long ISO |
+| `+%Y-%m-%d %H:%M:%S %z` | Full ISO |
+| `+%F %T` | Legacy style (old versions) |
 
 By default, timestamps are printed as follows:
 
 | Format | Description
 | --- | --- |
-| `%b %e %H:%M` | Less than 6 moths: abbreviated month name, day of the month (decimal number), plus hours and minutes |
-| `%b %e  %Y` | Older: abbreviated month name, day of the month (decimal number), and year (four digits) |
+| `+%b %e %H:%M` | Less than 6 moths: abbreviated month name, day of the month (decimal number), plus hours and minutes |
+| `+%b %e  %Y` | Older: abbreviated month name, day of the month (decimal number), and year (four digits) |
 
 If you prefer rather _relative_ timestamps:
 
 ```
-TimeStyle=relative
+TimeStyle=relative # In the config file, or
+clifm --time-style=relative # From the command line, or
+TIME_STYLE=relative clifm # From environment variable
 ```
 
 **Note**: Color shades are used by default to print timestamps and file sizes. Consult the [Colors page](https://github.com/leo-arch/clifm/wiki/Customization#shades) for information on how to customize these colors.
