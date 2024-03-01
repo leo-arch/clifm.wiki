@@ -546,7 +546,7 @@ There are nine available fields for each listed file:
 8. File size
 9. Time stamp<sup>1</sup>
 
-<sup>1</sup> Time format can be customized via the `TimeStyle` option in the configuration file. See the [Time style](#time-styles) section below.
+<sup>1</sup> To set a custom time format see the [Time style](#time-styles) section below.
 
 Exception made of the name field, which is always displayed, the remaining fields can be toggled on/off and sorted anyway you like using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), or `--prop-fields=FORMAT` in the command line. This option takes a string of at most 9 characters specifying fields to be displayed and the displaying order. These characters are:
 
@@ -599,7 +599,7 @@ The space between fields (by default 1) can be doubled by setting the `PropField
 
 ### Time styles
 
-Via the `TimeStyle` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) it is possible to set a custom time format for timestamps when running in long view. Valid format specifiers are those provided by **strftime**(3). A few examples:
+Via the `--time-style` command line switch, the `TimeStyle` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), and the **TIME_STYLE** environment variable (in this order of precedence), the user can set a custom time style for timestamps when running in long view. Valid styles are: **default**, **relative**, **iso**, **long-iso**, **full-iso**, and **+FORMAT**. FORMAT is interpreted like in **strftime**(3). A few examples:
 
 | Format | Description
 | --- | --- |
