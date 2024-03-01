@@ -1707,7 +1707,7 @@ By default, directories size is not shown. Use `pp` instead of just `p` to print
 
 Note that, unlike `p`, `pp` always follows symlinks. In case of symbolic links to directories, however, `p` prints information about the link _target_ if FILE ends with a slash. Otherwise, information about the link _itself_ is provided.
 
-The time format used to display file time information can be customized via the `PTimeStyle` option in the configuration file.
+The time format used to display file time information can be customized via the the `--ptime-style` command line option, the `PTimeStyle` option in the configuration file, and the **PTIME_STYLE** environment variable (in this order of precedence).
 
 ---
 
