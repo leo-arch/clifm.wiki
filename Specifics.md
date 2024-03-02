@@ -42,14 +42,15 @@ The following variables are read (if set) at initialization time:
 | `CLIFM_HISTFILE` | Path to a custom commands history file. |
 | `CLIFM_FILTER` | Define a [files filter](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters). If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). |
 | `CLIFM_SUDO_CMD` | Name of the authentication program to use (used to mount an archive, by the `prepend-sudo` function (bound by default to <kbd>Alt-v</kbd>) or to launch a new instance as root (`X` command). If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD). Example: `CLIFM_SUDO_CMD=doas clifm`. |
-| `CLIFM_SHELL` | An absolute path to the shell used by **clifm** to run external commands. Only shells defined in `/etc/shells` are allowed. |
-| `SHELL` | Same as `CLIFM_SHELL`. Note however that `CLIFM_SHELL` takes precedence over `SHELL`. |
+| `SHELL` | An absolute path to the shell used by **clifm** to run external commands. Only shells defined in `/etc/shells` are allowed. |
+| `CLIFM_SHELL` | Same as `SHELL` (takes precedence over `SHELL`). |
 | `TERM` | Terminal type for which output is to be prepared. |
 | `TMPDIR` | Path to a directory where temporary files will be created. |
 | `CLIFM_TMPDIR` | Same as `TMPDIR`, but specific to **clifm** (takes precedence over `TMPDIR`). |
 | `FZF_DEFAULT_OPTS` | Options to be passed to FZF (if used for TAB completion). |
 | `LS_COLORS` | If running with `--lscolors`, read colors from this variable. |
 | `TIME_STYLE` | If set from neither `--time-style` nor `TimeStyle` (in the configuration file) use this time style for the [long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode). See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
+| `CLIFM_TIME_STYLE` | Same as `TIME_STLYE`, but specific to **clifm** (takes precedence over `TIME_STYLE`). |
 | `PTIME_STYLE` | If set from neither `--ptime-style` nor `PTimeStyle` (in the configuration file) use this time style for the `p/pp` command and the `--stat`/`--stat-full` command line switches. See the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) for information about available styles. |
 
 <sup>1</sup> Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
