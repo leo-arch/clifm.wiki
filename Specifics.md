@@ -49,7 +49,7 @@ The following variables are read (if set) at initialization time:
 | `CLIFM_TMPDIR` | Same as `TMPDIR`, but specific to **clifm** (takes precedence over `TMPDIR`). |
 | `FZF_DEFAULT_OPTS` | Options to be passed to FZF (if used for TAB completion). |
 | `LS_COLORS` | If running with `--lscolors`, read colors from this variable. |
-| `TIME_STYLE` | If set from neither `--time-style` nor `TimeStyle` (in the configuration file) use this timestamp style for the [long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode). |
+| `TIME_STYLE` | If set from neither `--time-style` nor `TimeStyle` (in the configuration file) use this timestamp style for the [long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode). See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
 | `PTIME_STYLE` | If set from neither `--ptime-style` nor `PTimeStyle` (in the configuration file) use this timestamp style for the [`p/pp` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) and the `--stat`/`--stat-full` command line options. |
 
 <sup>1</sup> Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
@@ -206,7 +206,7 @@ The following is the list of options provided by the configuration file:
 | `SyntaxHighlighting` | _true_ | Enable/disable [syntax highlighting](#syntax-highlighting). | 
 | `TabCompletionMode` | _unset_ | The method used to display possible completions. Available options: `standard`, `fzf`, `fnf`, and `smenu`. If unset, defaults to `fzf`, and, if the `fzf` binary is not found in **PATH**, it falls back to `standard`. Consult the [TAB completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). |
 | `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new **clifm** instance (with the [`x` command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x)), this option specifies the command to be used to launch a terminal emulator to run **clifm** on it. |
-| `TimeStyle` | `%b %e %H:%M` for recent files (< 6 months), or `%b %e  %Y` | Style used to print times/dates in long view mode. Available styles: **default**, **relative**, **iso**, **long-iso**, **full-iso**, and **+FORMAT** (FORMAT is interpreted like in **strftime**(3)). |
+| `TimeStyle` | `%b %e %H:%M` for recent files (< 6 months), or `%b %e  %Y` | Style used to print times/dates in long view mode. See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
 | `Tips` | _true_ | Print a usage tip at startup. |
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions. |
 | `TrimNames` | _true_ | Trim file names longer than `MaxFilenameLen`. |
