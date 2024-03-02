@@ -1880,6 +1880,7 @@ With no argument, print the current sorting order. Else, set sorting order to _M
 | 10 | `owner` |
 | 11 | `group` |
 | 12 | `blocks` |
+| 13 | `links` |
 
 Both numbers and names are allowed. Bear in mind that methods 10 and 11 sort by owner and group ID _number_, not by owner and group _names_.
 
