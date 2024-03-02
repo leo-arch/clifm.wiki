@@ -615,7 +615,7 @@ To set a custom time style you can use (in this order of precedence):
 Valid styles (for all the three cases) are: **default**, **relative**, **iso**, **long-iso**, **full-iso**, and **+FORMAT** (FORMAT is interpreted like in [**strftime**(3)](https://linux.die.net/man/3/strftime)). A few examples:
 
 * `clifm --time-style=full-iso`
-* `TimeStyle="+%F %T"`
+* `TimeStyle="+%Y-%m-%d %H:%M:%S"`
 * `TIME_STYLE=relative clifm`
 
 **Note**: Color shades are used by default to print timestamps and file sizes. Consult the [Colors page](https://github.com/leo-arch/clifm/wiki/Customization#shades) for information on how to customize these colors.
