@@ -599,7 +599,7 @@ The space between fields (by default 1) can be doubled by setting the `PropField
 
 ### Time styles
 
-By default, timestamps are printed as follows:
+By default, timestamps in long view are printed as follows:
 
 | Format | Description
 | --- | --- |
@@ -608,15 +608,15 @@ By default, timestamps are printed as follows:
 
 To set a custom time style you can use (in this order of precedence):
 
-a. `--time-style` in the command line.
-b. `TimeStyle` in the configuration file.
-c. The **TIME_STYLE** environment variable.
+* `--time-style` in the command line.
+* `TimeStyle` in the configuration file.
+* The **TIME_STYLE** environment variable.
 
 Valid styles (for all the three cases) are: **default**, **relative**, **iso**, **long-iso**, **full-iso**, and **+FORMAT** (FORMAT is interpreted like in **strftime**(3)). A few examples:
 
-a. clifm --time-style=full-iso
-b. TimeStyle="+%F %T"
-c. TIME_STYLE=relative clifm
+* `clifm --time-style=full-iso`
+* `TimeStyle="+%F %T"`
+* `TIME_STYLE=relative clifm`
 
 **Note**: Color shades are used by default to print timestamps and file sizes. Consult the [Colors page](https://github.com/leo-arch/clifm/wiki/Customization#shades) for information on how to customize these colors.
 
