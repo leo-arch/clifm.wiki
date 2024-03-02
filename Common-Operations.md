@@ -610,7 +610,7 @@ To set a custom time style you can use (in this order of precedence):
 
 * `--time-style` in the command line.
 * `TimeStyle` in the configuration file.
-* The **TIME_STYLE** environment variable.
+* The **TIME_STYLE** environment variable (or **CLIFM_TIME_STYLE**).
 
 Valid styles (for all the three cases) are: **default**, **relative**, **iso**, **long-iso**, **full-iso**, and **+FORMAT** (FORMAT is interpreted like in [**strftime**(3)](https://linux.die.net/man/3/strftime)). A few examples:
 
