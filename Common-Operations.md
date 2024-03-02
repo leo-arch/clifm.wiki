@@ -531,7 +531,7 @@ Type `/*<TAB>` to list previously used search patterns.
 
 ### Long/detail view mode
 
-<p align="center"><img src="https://i.postimg.cc/CxKHM39g/clifm-long-view.png"></p>
+<p align="center"><img src="https://i.postimg.cc/MHrbftNB/clifm-long-view.png"></p>
 
 By default, **clifm** lists only file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd> or use the [`ll` command](https://github.com/leo-arch/clifm/wiki/Introduction#ll-lv). The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
 
