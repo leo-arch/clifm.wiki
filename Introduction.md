@@ -1882,9 +1882,13 @@ With no argument, print the current sorting order. Else, set sorting order to _M
 | 12 | `blocks` |
 | 13 | `links` |
 
-Both numbers and names are allowed. Bear in mind that methods 10 and 11 sort by owner and group ID _number_, not by owner and group _names_.
+Both numbers and names are allowed. Example: `st 2` or `st size`.
 
-By default, files are sorted from less to more (ex: from 'a' to 'z' if using the "name" method). Use the `rev` option to invert this order. Ex: `st rev` or `st 3 rev`. Switch back to the previous ordering running `st rev` again.
+Bear in mind that methods 10 and 11 sort by owner and group ID _number_, not by owner and group _names_.
+
+By default, files are sorted from less to more (ex: from `a` to `z` - if sorting by `name` or `version`). Use the `rev` option to invert this order. Ex: `st rev` or `st atime rev`. Switch back to the previous ordering running `st rev` again.
+
+The <kbd>Alt-z</kbd> and <kbd>Alt-x</kbd> keybindings can be used to switch back and forth respectively between sorting orders.
 
 **NOTE**: only `none`, `name`, `version`, `extension`, and `inode` are supported in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode).
 
