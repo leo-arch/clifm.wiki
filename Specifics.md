@@ -49,6 +49,8 @@ The following variables are read (if set) at initialization time:
 | `CLIFM_TMPDIR` | Same as `TMPDIR`, but specific to **clifm** (takes precedence over `TMPDIR`). |
 | `FZF_DEFAULT_OPTS` | Options to be passed to FZF (if used for TAB completion). |
 | `LS_COLORS` | If running with `--lscolors`, read colors from this variable. |
+| `TIME_STYLE` | If set from neither `--time-style` nor `TimeStyle` (in the configuration file) use this timestamp style for the [long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode). |
+| `PTIME_STYLE` | If set from neither `--ptime-style` nor `PTimeStyle` (in the configuration file) use this timestamp style for the [`p/pp` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) and the `--stat`/`--stat-full` command line options. |
 
 <sup>1</sup> Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
