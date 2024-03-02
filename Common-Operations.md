@@ -599,15 +599,6 @@ The space between fields (by default 1) can be doubled by setting the `PropField
 
 ### Time styles
 
-Via the `--time-style` command line switch, the `TimeStyle` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), and the **TIME_STYLE** environment variable (in this order of precedence), the user can set a custom time style for timestamps when running in long view. Valid styles are: **default**, **relative**, **iso**, **long-iso**, **full-iso**, and **+FORMAT**. FORMAT is interpreted like in **strftime**(3). A few examples:
-
-| Format | Description
-| --- | --- |
-| `+%Y-%m-%d` | ISO |
-| `+%Y-%m-%d %H:%M` | Long ISO |
-| `+%Y-%m-%d %H:%M:%S %z` | Full ISO |
-| `+%F %T` | Legacy style (old versions) |
-
 By default, timestamps are printed as follows:
 
 | Format | Description
@@ -615,13 +606,17 @@ By default, timestamps are printed as follows:
 | `+%b %e %H:%M` | Less than 6 moths: abbreviated month name, day of the month (decimal number), plus hours and minutes |
 | `+%b %e  %Y` | Older: abbreviated month name, day of the month (decimal number), and year (four digits) |
 
-If you prefer rather _relative_ timestamps:
+To set a custom time style you can use (in this order of precedence):
 
-```
-TimeStyle=relative # In the config file, or
-clifm --time-style=relative # From the command line, or
-TIME_STYLE=relative clifm # From environment variable
-```
+a. `--time-style` in the command line.
+b. `TimeStyle` in the configuration file.
+c. The **TIME_STYLE** environment variable.
+
+Valid styles (for all the three cases) are: **default**, **relative**, **iso**, **long-iso**, **full-iso**, and **+FORMAT** (FORMAT is interpreted like in **strftime**(3)). A few examples:
+
+a. clifm --time-style=full-iso
+b. TimeStyle="+%F %T"
+c. TIME_STYLE=relative clifm
 
 **Note**: Color shades are used by default to print timestamps and file sizes. Consult the [Colors page](https://github.com/leo-arch/clifm/wiki/Customization#shades) for information on how to customize these colors.
 
