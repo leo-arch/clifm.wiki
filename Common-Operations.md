@@ -612,7 +612,7 @@ To set a custom time style you can use (in this order of precedence):
 * `TimeStyle` in the configuration file.
 * The **TIME_STYLE** environment variable.
 
-Valid styles (for all the three cases) are: **default**, **relative**, **iso**, **long-iso**, **full-iso**, and **+FORMAT** (FORMAT is interpreted like in **strftime**(3)). A few examples:
+Valid styles (for all the three cases) are: **default**, **relative**, **iso**, **long-iso**, **full-iso**, and **+FORMAT** (FORMAT is interpreted like in [**strftime**(3)](https://linux.die.net/man/3/strftime)). A few examples:
 
 * `clifm --time-style=full-iso`
 * `TimeStyle="+%F %T"`
@@ -626,7 +626,7 @@ This feature is available since version 1.11. If upgrading from a previous versi
 2. Delete you default color scheme file (`~/.config/clifm/colors/default.clifm`).
 3. Restart **clifm**. A new, updated color scheme file will be created automatically.
 
-Or, just unset the color codes `dd` and `dz` (solid colors for timestamps and file sizes respectively) in the `InterfaceColors` section of the color scheme file (`cs edit` or <kbd>F8</f8>), in which case the default color shades will be used.
+Or, just unset the color codes `dd` and `dz` (solid colors for timestamps and file sizes respectively) in the `InterfaceColors` section of the color scheme file (`cs edit` or <kbd>F8</kbd>), in which case the default color shades will be used.
 
 ### More details?
 
