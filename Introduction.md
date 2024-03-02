@@ -1879,12 +1879,12 @@ With no argument, print the current sorting order. Else, set sorting order to _M
 | 9 | `inode` |
 | 10 | `owner` |
 | 11 | `group` |
-| 12 | `blocks` |
-| 13 | `links` |
+| 12 | `blocks` (since `1.17.11`) |
+| 13 | `links` (since `1.17.11`) |
 
 Both numbers and names are allowed. Example: `st 2` or `st size`.
 
-Bear in mind that methods 10 and 11 sort by owner and group ID _number_, not by owner and group _names_.
+Bear in mind that methods `10` and `11` sort by owner and group ID _number_, **not** by owner and group **names_.
 
 By default, files are sorted from less to more (ex: from `a` to `z` - if sorting by `name` or `version`). Use the `rev` option to invert this order. Ex: `st rev` or `st atime rev`. Switch back to the previous ordering running `st rev` again.
 
