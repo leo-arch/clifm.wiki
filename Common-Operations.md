@@ -533,9 +533,9 @@ Type `/*<TAB>` to list previously used search patterns.
 
 <p align="center"><img src="https://i.postimg.cc/MHrbftNB/clifm-long-view.png"></p>
 
-By default, **clifm** lists only file names. To toggle to detail or long view mode press <kbd>Alt-l</kbd> or use the [`ll` command](https://github.com/leo-arch/clifm/wiki/Introduction#ll-lv). The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
+By default, **clifm** lists only file names. To toggle detail or long view mode press <kbd>Alt-l</kbd> or use the [`ll` command](https://github.com/leo-arch/clifm/wiki/Introduction#ll-lv). The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
 
-There are nine available fields for each listed file:
+Available fields are:
 1. File name
 2. Files counter (for directories)
 3. File inode
@@ -583,7 +583,7 @@ PropFields="-"
 
 The default value is `"xfpIsm"`.
 
-**The order of these characters** (exception made of `x` and `G`) **defines the order in which fields will be printed on the screen**. For example, if you want file sizes first: `sxfpIm`, or, for a more ls-like style, where sizes are displayed before timestamps: `xfpIsm`.
+**The order of these characters** (exception made of `x` and `G`) **defines the order in which fields will be printed on the screen**. For example, if you want file sizes first: `sxfpIm`.
 
 The space between fields (by default 1) can be doubled by setting the `PropFieldsGap` option in the configuration file to `2`.
 
