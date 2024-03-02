@@ -1863,7 +1863,7 @@ Show the splash screen.
 
 Arguments: **[METHOD] [rev]**
 
-With no argument, print the current sorting order. Else, set sorting order to _METHOD_, where _METHOD_ could be: 
+With no argument, print the current sorting order. Else, set sorting order to _METHOD_, where _METHOD_ is one of: 
 
 | Number | Reference |
 | --- | --- |
@@ -1871,20 +1871,21 @@ With no argument, print the current sorting order. Else, set sorting order to _M
 | 1 | `name` |
 | 2 | `size` |
 | 3 | `atime` |
-| 4 | `btime` (`ctime` if not available) |
+| 4 | `btime` |
 | 5 | `ctime` |
 | 6 | `mtime` |
-| 7 | `version` (`name` if not available)<sup>1</sup> |
+| 7 | `version` |
 | 8 | `extension` |
 | 9 | `inode` |
 | 10 | `owner` |
 | 11 | `group` |
-
-<sup>1</sup> This is the default.
+| 12 | `blocks` |
 
 Both numbers and names are allowed. Bear in mind that methods 10 and 11 sort by owner and group ID _number_, not by owner and group _names_.
 
 By default, files are sorted from less to more (ex: from 'a' to 'z' if using the "name" method). Use the `rev` option to invert this order. Ex: `st rev` or `st 3 rev`. Switch back to the previous ordering running `st rev` again.
+
+**NOTE**: only `none`, `name`, `version`, `extension`, and `inode` are supported in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode).
 
 ---
 
