@@ -196,8 +196,8 @@ The following is the list of options provided by the configuration file:
 | `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
 | `ShowHiddenFiles` | _false_ | Whether to show dot-files (file names starting with a dot) or not. |
 | `SkipNonAlnumPrefix` | _true_ | When sorting files (either by `version` or `name`) skip non-alphanumeric characters. For example, `__gfile` is sorted as `gfile`, and thereby after `ffile`. This also impacts on hidden files: if set to false, `.hidden` will be listed before `afile`; otherwise, after `gfile`. |
-| `Sort` | _7_ (version) | Choose [sorting method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort). Only numbers are allowed. |
-| `SortReverse` | _false_ | By default, **clifm** sorts files from less to more (ex: from 'a' to 'z' if using the `name` method). To invert this ordering, set `SortReverse` to _true_ (you can also use the `--sort-reverse` command line option or the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort)). |
+| `Sort` | _version_ | Choose [sorting method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort). |
+| `SortReverse` | _false_ | Sort in reverse order (you can also use the `--sort-reverse` command line option or the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort)). |
 | `SplashScreen` | _false_ | Print **clifm**'s logo screen at startup. |
 | `StartingPath` | Current working directory | Specify **clifm**'s starting path. This option overrides `RestoreLastPath`. |
 | `Suggestions` | _true_ | Enable [auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions). |
