@@ -555,6 +555,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons) |
 | `j`, `jc`, `jl`, `jp`, `je` | | | Directory jumper | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-je) |
 | `k` | | | Toggle follow-links (long view only) | | [Here](#k) |
+| `kk` | | | Toggle max-filename-len | | [Here](#kk) |
 | `kb` | `keybinds` | _[list] [edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds) |
 | `l`, `le` | | | Create/edit symbolic links | `l target_file link_name`  | [Here](#l-le) |
 | `ll`, `lv` | | | Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) | `ll` - <kbd>Alt-l</kbd> | [Here](#ll-lv) |
@@ -664,6 +665,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [icons](#icons)
 * [j (jump)](#j-jc-jl-jp-je)
 * [k](#k)
+* [kk](#kk)
 * [kb, keybinds](#kb-keybinds)
 * [l, le](#l-le)
 * [ll, lv](#ll-lv)
@@ -1376,6 +1378,12 @@ b. (since version `1.17`) Edit the jump database (via either `je` or `j --edit`)
 #### **k**
 
 If running in long view, toggle follow-symbolic-links on/off (<kbd>Alt-+</kbd> is also available). To run **clifm** with this option enabled from the start, use the `-L,--follow-symlinks-long` command line switch.
+
+---
+
+#### **kk**
+
+Toggle max-filename-len on/off (<kbd>Ctrl-Alt-l</kbd> is also available).
 
 ---
 
