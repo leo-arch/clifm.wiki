@@ -887,15 +887,15 @@ You will be asked for a command to execute over selected files, for example: `ls
 
 ```bash
 # Emulate ls(1)
-clifm --list-and-quit --no-clear-screen --no-eln --no-classify --no-files-counter /bin
+clifm --list-and-quit --no-clear-screen --no-eln --no-classify /bin
 # or (a bit shorter version)
-clifm --ls --no-clear-screen -e --no-classify --no-files-counter /bin
+clifm --ls --no-clear-screen -e --no-classify /bin
 ```
 
 To simplify this long command, write an alias in the corresponding shell configuration file (say `~/.bashrc`):
 
 ```bash
-alias lsc='clifm --ls --no-clear-screen -e --no-classify --no-files-counter'
+alias lsc='clifm --ls --no-clear-screen -e --no-classify'
 ```
 Now run your alias as any other command (adding some extra options if needed):
 
