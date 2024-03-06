@@ -924,13 +924,15 @@ autocmd TARGET cmd,cmd,cmd
 | `lm` | Light mode | `lm=1` |
 | `lv` | Long/detail view | `lv=1` |
 | `mf` | Max files | `mf=100` |
-| `mn` | Max file name length | `mn=20` |
+| `mn` | Max file name length | `mn=20`<sup>1</sup> |
 | `od` | Only directories | `od=1` |
 | `pg` | Pager | `pg=0` |
-| `st` | Sort method | `st=5`<sup>1</sup> |
+| `st` | Sort method | `st=5`<sup>2</sup> |
 | `sr` | Reverse sort | `sr=1` |
 
-<sup>1</sup> Only numbers are allowed. For available values see the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort).
+<sup>1</sup> Set to a high value (say 999) to disable this limit.
+
+<sup>2</sup> Only numbers are allowed. For available values see the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort).
 
 A few example lines:
 
