@@ -927,8 +927,10 @@ autocmd TARGET cmd,cmd,cmd
 | `mn` | Max file name length | `mn=20` |
 | `od` | Only directories | `od=1` |
 | `pg` | Pager | `pg=0` |
-| `st` | Sort method | `st=5` |
+| `st` | Sort method | `st=5`<sup>1</sup> |
 | `sr` | Reverse sort | `sr=1` |
+
+<sup>1</sup> Only numbers are allowed. For available values see the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort).
 
 A few example lines:
 
