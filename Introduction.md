@@ -417,6 +417,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--case-sens-path-comp` | Do not ignore case when [completing file names](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) |
 | | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be accessed later by a [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) |
 | | `--color-scheme=NAME` | Use [color scheme](https://github.com/leo-arch/clifm/wiki/Customization#colors) NAME |
+| | `--color-links-as-target` | Colorize symbolic links using the target file color |
 | | `--cwd-in-title` | Print the current directory in the terminal window title |
 | | `--data-dir=DIR` | Load data files, such as plugins, color schemes, and default configuration files, from `DIR`. Usually, this directory is `/usr/local/share` or `/usr/share` |
 | | `--desktop-notifications` | Enable [desktop notifications](https://github.com/leo-arch/clifm/wiki/Specifics#desktop-notifications) |
@@ -448,7 +449,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-file-cap` | Do not check for files capabilities when listing files |
 | | `--no-file-ext` | Do not check files extension when listing files |
 | | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
-| | `--no-follow-symlinks` | Do not follow symlinks when listing files |
+| | `--no-follow-symlinks` | Do not follow symlinks when listing files (symbolic links to directories will be listed as regular files). This option overrides both `-L,--follow-symlinks-long` and `--color-links-as-target`. |
 | | `--no-fzfpreview` | Disable [file previews for TAB completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) |
 | | `--no-highlight` | Disable [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) |
 | | `--no-history` | Do not write commands into the history file |
