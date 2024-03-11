@@ -127,11 +127,21 @@ By default, and unlike the **ls**(1) shell command, **clifm** lists files automa
 
 There are several ways to open files:
 
-1. Automatically, via _Lira_ (**clifm**'s builtin resource opener). Type in the name of the file or its ELN and the file will be automatically opened using the application associated to its file name or file type:
+1. Automatically, via _Lira_ (**clifm**'s builtin resource opener). Type in the name of the file or its ELN and the file will be automatically opened using the application associated to its file name or MIME type:
 
 ```sh
 myfile # or just 12 (provided 12 is myfile's ELN)
 ```
+
+You can run `mm info` on any file to know what application would be used to open the file. Example output:
+
+```sh
+Name: video.mp4
+MIME type: video/mp4
+Associated application: ffplay [MIME]
+```
+
+**Note**: `[MIME]` means here that the associated application has been selected matching the file's MIME type (instead of its file name).
 
 _Lira_ can be customized to use whatever application you prefer to open your files. For more information consult the [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section.
 
