@@ -2046,6 +2046,7 @@ This function is only available for graphical environments.
 | <kbd>Alt-,</kbd> | Toggle list only directories on/off | `only-dirs` |
 | <kbd>Alt-l</kbd> | Toggle long view mode on/off | `toggle-long` |
 | <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> | Toggle hidden files on/off | `toggle-hidden` |
+| <kbd>Alt-+</kbd> | Toggle follow-links on/off (long view only) | `toggle-follow-links-long` |
 | <kbd>Ctrl-Alt-l</kbd> | Toggle max file name length on/off | `toggle-max-name-len` |
 | <kbd>Ctrl-Alt-i</kbd>, <kbd>Alt-TAB</kbd> | Toggle disk usage analyzer mode on/off | `toggle-disk-usage` |
 | <kbd>Alt-w</kbd> | Toggle full path file names in virtual directories | `toggle-virtualdir-full-paths` |
