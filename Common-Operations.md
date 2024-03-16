@@ -804,7 +804,7 @@ A few important tips before starting:
 | `=x<TAB>` | [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) | Quickly list all executable files in the current directory |
 | `@gzip<TAB>` | [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) | Quickly list all files in the current directory whose MIME type includes "gzip" |
 | `view` / <kbd>Alt+-</kbd> | [File previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) | Preview files in the current directory (depends on `fzf`). File previews are also available for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion-with-file-previews) |
-| `pg` / <kbd>Alt+0</kbd> | | Run [MAS, the files pager](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager), on the current directory |
+| `pg` / <kbd>Alt+0</kbd> | [Files pager](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager) | Run MAS, the files pager, on the current directory |
 
 <sup>1</sup> Take a look at the [`dh` command](https://github.com/leo-arch/clifm/wiki/Introduction#dh) as well.
 
