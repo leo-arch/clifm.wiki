@@ -2060,6 +2060,7 @@ This function is only available for graphical environments.
 | <kbd>Alt--</kbd> | Preview files in the current directory (`view` command) | `launch-view` |
 | <kbd>Alt-a</kbd> | Select all files in the current working directory | `select-all` |
 | <kbd>Alt-d</kbd> | Deselect all selected files | `deselect-all` |
+| <kbd>Alt-0</kbd> | Run MAS, the files pager, on the current directory | `run-pager` |
 | <kbd>Alt-p</kbd> | Change to pinned directory | `pinned-dir` |
 | <kbd>Alt-1</kbd> | Switch to workspace 1 | `workspace1` |
 | <kbd>Alt-2</kbd> | Switch to workspace 2 | `workspace2` |
