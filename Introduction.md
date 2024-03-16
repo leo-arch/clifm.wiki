@@ -1774,11 +1774,25 @@ Bear in mind that, when switching profiles, command line arguments will be ignor
 
 #### **pg, pager**
 
-Arguments: **[on, off, status, NUM]**
+Arguments: **[on, off, once, status, NUM]**
 
 Toggle `Mas`, the built-in pager, on/off. Useful to list directories with hundreds or thousands of files, the pager will start working, if set to `on`, whenever one screen page is not enough to list all files.
 
 Set it to any positive integer greater than 1 to run the pager only when the amount of files in the current directory is greater than or equal to this value, say 1000. 1 amounts to `on` and 0 to `off`.
+
+Set to `once` to run the pager only once. Since this is the default parameter, `pg` (with no parameter) is equivalent to `pg once`. <kbd>Alt-0</kbd> is also available.
+
+Note: You can also try the 'pager' plugin running 'gg'.
+
+While paging, the following keys are available:
+
+**?**, **h**: Help
+**Down arrow**, **Enter**, **Space**: Advance one line
+**Page down**: Advance one page
+**q**: Stop paging (without printing remaining files)
+**c**: Stop paging (printing remaining files)
+
+Note: For upwards scrolling, use whatever your terminal emulator has to offer (ex: mouse scrolling or some keybinding)
 
 Once in the pager, press <kbd>Down</kbd>, <kbd>Space</kbd> or <kbd>Enter</kbd> to move downwards one line, or <kbd>PageDown</kbd> to move downwards an entire page. To go upwards, use the shortcuts provided by your terminal emulator, for example, <kbd>Alt-PageUp</kbd> or <kbd>Alt-Up</kbd>. Press <kbd>c</kbd>, <kbd>p</kbd>, or <kbd>q</kbd> keys to stop the pager, and <kbd>h</kbd> or <kbd>?</kbd> for help.
 
