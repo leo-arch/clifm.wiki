@@ -1782,8 +1782,6 @@ Set it to any positive integer greater than 1 to run the pager only when the amo
 
 Set to `once` to run the pager only once. Since this is the default parameter, `pg` (with no parameter) is equivalent to `pg once`. <kbd>Alt-0</kbd> is also available.
 
-Note: You can also try the 'pager' plugin running 'gg'.
-
 While paging, the following keys are available:
 
 **?**, **h**: Help
@@ -1792,11 +1790,9 @@ While paging, the following keys are available:
 **q**: Stop paging (without printing remaining files)
 **c**: Stop paging (printing remaining files)
 
-Note: For upwards scrolling, use whatever your terminal emulator has to offer (ex: mouse scrolling or some keybinding)
+**Note**: For upwards scrolling, use whatever your terminal emulator has to offer (ex: mouse scrolling or some keybinding)
 
-Once in the pager, press <kbd>Down</kbd>, <kbd>Space</kbd> or <kbd>Enter</kbd> to move downwards one line, or <kbd>PageDown</kbd> to move downwards an entire page. To go upwards, use the shortcuts provided by your terminal emulator, for example, <kbd>Alt-PageUp</kbd> or <kbd>Alt-Up</kbd>. Press <kbd>c</kbd>, <kbd>p</kbd>, or <kbd>q</kbd> keys to stop the pager, and <kbd>h</kbd> or <kbd>?</kbd> for help.
-
-**Note**: An alternative pager is also available via the [pager.sh](https://github.com/leo-arch/clifm/blob/master/plugins/pager.sh) plugin, bound by default to the `gg` action. To run it, enter `gg`.
+**Note 2**: An alternative pager is also available via the [pager.sh](https://github.com/leo-arch/clifm/blob/master/plugins/pager.sh) plugin, bound by default to the `gg` action. To run it, enter `gg`.
 
 ---
 
