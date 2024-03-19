@@ -1785,15 +1785,21 @@ Set to `once` to run the pager only once. Since this is the default parameter, `
 
 While paging, the following keys are available:
 
-**?**, **h**: Help
-**Down arrow**, **Enter**, **Space**: Advance one line
-**Page down**: Advance one page
-**q**: Stop paging (without printing remaining files)
-**c**: Stop paging (printing remaining files)
+<kbd>?</kbd>, <kbd>h</kbd>: Help
+<kbd>Down arrow</kbd>, <kbd>Enter</kbd>, <kbd>Space</kbd>: Advance one line
+<kbd>Page down</kbd>: Advance one page
+<kbd>q</kbd>: Stop paging (without printing remaining files)
+<kbd>c</kbd>: Stop paging (printing remaining files)
 
-**Note**: For upwards scrolling, use whatever your terminal emulator has to offer (ex: mouse scrolling or some keybinding)
+**Note**: To scroll lines up use whatever your terminal emulator has to offer (ex: mouse scrolling or some keybinding)
 
-**Note 2**: An alternative pager is also available via the [pager.sh](https://github.com/leo-arch/clifm/blob/master/plugins/pager.sh) plugin, bound by default to the `gg` action. To run it, enter `gg`.
+By default, the pager lists files using the current listing mode (long or short). Use `PagerView` in the configuration file (or `--pager-view` in the command line) to force the use of a specific mode. Possibles values:
+
+`auto`: Use the current listing mode (default)
+`long`: List files in long view
+`short`: List files in short view
+
+**Note**: An alternative pager is also available via the [pager.sh](https://github.com/leo-arch/clifm/blob/master/plugins/pager.sh) plugin, bound by default to the `gg` action. To run it, enter `gg`.
 
 ---
 
