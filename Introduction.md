@@ -1795,8 +1795,8 @@ While paging, the following keys are available:
 
 By default, the pager lists files using the current listing mode (long or short). Use `PagerView` in the configuration file (or `--pager-view` in the command line) to force the use of a specific mode. Possibles values:
 
-`auto`: Use the current listing mode (default)
-`long`: List files in long view
+`auto`: Use the current listing mode (default) \
+`long`: List files in long view \
 `short`: List files in short view
 
 **Note**: An alternative pager is also available via the [pager.sh](https://github.com/leo-arch/clifm/blob/master/plugins/pager.sh) plugin, bound by default to the `gg` action. To run it, enter `gg`.
