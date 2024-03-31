@@ -392,33 +392,35 @@ When running for the first time, or whenever the MIME list file cannot be found,
 
 `Lira` will check this file line by line, and if a matching line is found, and if at least one of the specified applications exists, this application will be used to open the corresponding associated file. Else, the next line will be checked. In other words, the precedence order is top to bottom (for lines) and left to right (for applications).
 
-Bear in mind that these commands will be executed directly without shell intervention, so that no shell goodies (like pipes, conditions, loops, etc) are available. In case you need something more complex than a single command (including shell capabilities) write your own script and place the path to the script in place of the command. For example:
-
-```sh
-X:^text/.*:~/scripts/my_cool_script.sh
-```
-
 **NOTE**: In case of directories (whose MIME type is `inode/directory`), the entry will be used _only_ for the [open-with command](https://github.com/leo-arch/clifm/wiki/Introduction#ow).
 
 This file follows a few simple syntax rules:
 
 #### Syntax
 
-Each line in the MIME list file consists of:
+In its most basic form, each line in the MIME list file consists of:
 
-**a)** `X` or `!X` to specify GUI and non-GUI environments respectively. Omit it if the corresponding command works on both, GUI and non-GUI environments.
+**a)** A left value: this is just a regular expression indicating what we are trying to match (it can be a file name, a file extension, or a MIME type).
 
-**b)** `N`, to instruct `Lira` to match a file name instead of a MIME type;
+**b)** A right value: a semicolon separated list of commands to be used as the opening application (the first existing program found in this list will be used).
 
-**c)** A left value, containing either a file name or a MIME type to be matched. Regular expressions are supported (see the examples below);
+For example:
 
-**d)** A right value, a list of semicolon separated commands (and optionally the commands parameters) to be associated to the corresponding left value;
+```
+^text/.*=leafpad
+```
 
-Note that the syntax departs here from the _Freedesktop_ specification in that we do not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
+which is to be read as follows: Open text files (in this case we are partially matching a MIME type) using `leafpad`.
+
+As explained below, this basic rule can be modified to get much more control on **what** we are matching and **how** we execute the opening application.
+
+The syntax is this:
 
 ```sh
 [!][X:][N:]REGEX=CMD [ARGS] [%[f,x]] [![E,O]] [&]; ...
 ```
+
+Note that this syntax departs from the _Freedesktop_ specification in that we do not rely on desktop files (mostly used by desktop environments), but rather on **commands and parameters**.
 
 ### 1. The left value (REGEX)
 
@@ -439,7 +441,7 @@ X:^text/.*=leafpad
 !X:^text/.*=nano
 ```
 
-where the first rule is intended for use on graphical environments, where we can use `leafpad`, and the second one for non-graphical environments, where we rather prefer to use `nano`.
+where the first rule (via the `X` prefix) is intended for use on graphical environments, where we can use `leafpad`, and the second one (via the `!X` prefix) for non-graphical environments, where we rather prefer to use `nano`.
 
 #### 1.2. The `N` prefix
 
@@ -534,6 +536,15 @@ X:N:.*\.pdf$=$CLIFM_PDF %f &
 ```
 
 For more information take a look at the [mimelist file](https://github.com/leo-arch/clifm/wiki/Specifics#mimelist-file) itself. Access this file by pressing <kbd>F6</kbd> or entering `mm edit`.
+
+#### Using shell scripts
+
+Bear in mind that commands will be executed directly without shell intervention, so that no shell goodies (like pipes, conditions, loops, etc) are available. In case you need something more complex than a single command (including shell capabilities) write your own script and place the path to the script in place of the command. For example:
+
+```sh
+X:^text/.*:~/scripts/my_cool_script.sh
+```
+
 
 #### Using a third-party opener
 
