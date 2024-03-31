@@ -460,13 +460,13 @@ Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respec
 
 | Rule | Description |
 | --- | --- |
-| `X:^video/.*=mpv %f !E` | Open the file in the foreground and silence STDERR |
-| `X:^video/.*=mpv %f !EO &` (or `mpv %x`) | Open the file in the background and silence both STDERR and STDOUT |
-| `X:N:some_filename:leafpad %x;mousepad %x;kate %x;gedit %x` | Match a file name exactly<sup>1</sup> (GUI only)<sup>2</sup> |
-| `X:N:^str.*:leafpad %x;mousepad %x;kate %x;gedit %x` | Match a file name partially (all file names starting with `str`) |
+| `^video/.*=mpv %f !E` | Open video files with `mpv` in the foreground and silence STDERR |
+| `^video/.*=gmplayer %f !EO &` (or `gmplayer %x`) | Open video files with `gmplayer` in the background and silence both STDERR and STDOUT |
+| `X:N:some_filename=leafpad %x;mousepad %x;kate %x;gedit %x` | Match a file name exactly<sup>1</sup> (GUI only)<sup>2</sup> |
+| `X:N:^str.*=leafpad %x;mousepad %x;kate %x;gedit %x` | Match a file name partially (all file names starting with `str`) |
 | `!X:^audio/mp3$=mpv %f --terminal=no` | Match a single MIME type (non-GUI only) |
-| `N:.*\.txt$:nano;vim;vi;emacs` | Match a single file extension (this rule applies to both GUI and non-GUI environments) |
-| `X:N:.*\.(sh\|c\|py\|pl)$:geany %x;leafpad %x;nano` | Match multiple extensions |
+| `N:.*\.txt$=nano;vim;vi;emacs` | Match a single file extension (this rule applies to both GUI and non-GUI environments) |
+| `X:N:.*\.(sh\|c\|py\|pl)$=geany %x;leafpad %x;nano` | Match multiple extensions |
 | `X:^audio/.*=vlc %x;gmplayer %x;mplayer;mplayer2` | Match multiple MIME types<sup>3</sup> |
 
 <sup>1</sup> If the file name contains a dot, quote it like this: `some_file\.ext` to prevent the REGEX parser from interpreting it.
