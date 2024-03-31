@@ -580,12 +580,6 @@ clifm --open https://some_domain
 
 **NOTE**: When opening web resources **clifm** will query the mimelist file using `text/html` as MIME type. Whatever association it finds for this specific MIME type will be used to open the web resource.
 
-Positional parameters could be used as well, provided the parameter does not point to a directory name, in which case it will be used as **clifm** starting path. For instance:
-
-```sh
-clifm /path/to/my_file.jpg
-clifm https://some_domain
-```
 ---
 
 ## Expansions, completions, and suggestions
