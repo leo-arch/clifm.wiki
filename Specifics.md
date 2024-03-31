@@ -431,39 +431,43 @@ will be translated into: `mpv FILE --terminal=no`
 
 If the placeholder is not specified, the file to be opened will be appended to the command string. Thus, this: `mpv --terminal=no` amounts to this: `mpv --terminal=no FILE`
 
+#### STDERR and STDOUT
+
+Sometimes you might need to silence either standard error (STDERR), standard output (STDOUT), or both. Use `!E` and `!O` to silence them respectively. Both could be used together: `!EO`.
+
+#### The %x flag
+
+The `%x` flag can be used as a shorthand for `%f !EO &`: the command will be executed in the background and both STDOUT and STDERR will be silenced. This flag is recommended to open files via graphical applications.
+
 #### Running the opening application in the background
 
 * For GUI applications:
 ```sh
-APP %f &
+APP %x
 ```
 
 * For terminal applications:
 
 ```sh
-TERM -e APP %f &
+TERM -e APP %x
 ```
 
 Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respectively). The `-e` option might vary depending on the terminal emulator used.
 
 **NOTE**: In case of archives, the built-in [`ad` command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad) could be used as opening application.
 
-#### STDERR and STDOUT
-
-Sometimes you might need to silence either standard error (STDERR), standard output (STDOUT), or both. Use `!E` and `!O` to silence them respectively. Both could be used together: `!EO`.
-
 #### Examples
 
 | Rule | Description |
 | --- | --- |
-| `X:N:some_filename:leafpad;mousepad;kate;gedit` | Match a file name exactly<sup>1</sup> (GUI only)<sup>2</sup> |
-| `X:N:^str.*:leafpad;mousepad;kate;gedit` | Match a file name partially (all file names starting with `str`) |
+| `X:^video/.*=mpv %f !E` | Open the file in the foreground and silence STDERR |
+| `X:^video/.*=mpv %f !EO &` (or `mpv %x`) | Open the file in the background and silence both STDERR and STDOUT |
+| `X:N:some_filename:leafpad %x;mousepad %x;kate %x;gedit %x` | Match a file name exactly<sup>1</sup> (GUI only)<sup>2</sup> |
+| `X:N:^str.*:leafpad %x;mousepad %x;kate %x;gedit %x` | Match a file name partially (all file names starting with `str`) |
 | `!X:^audio/mp3$=mpv %f --terminal=no` | Match a single MIME type (non-GUI only) |
 | `N:.*\.txt$:nano;vim;vi;emacs` | Match a single file extension (this rule applies to both GUI and non-GUI environments) |
-| `X:N:.*\.(sh\|c\|py\|pl)$:geany;leafpad;nano` | Match multiple extensions |
-| `X:^audio/.*=mplayer;mplayer2;vlc;gmplayer` | Match multiple MIME types<sup>3</sup> |
-| `X:^video/.*=mpv %f !E` | Open the file in the foreground and silence STDERR |
-| `X:^video/.*=mpv %f !EO &` | Open the file in the background and silence both STDERR and STDOUT |
+| `X:N:.*\.(sh\|c\|py\|pl)$:geany %x;leafpad %x;nano` | Match multiple extensions |
+| `X:^audio/.*=vlc %x;gmplayer %x;mplayer;mplayer2` | Match multiple MIME types<sup>3</sup> |
 
 <sup>1</sup> If the file name contains a dot, quote it like this: `some_file\.ext` to prevent the REGEX parser from interpreting it.
 
