@@ -463,7 +463,7 @@ Here, we are not matching a specific file name, but a specific file extension, s
 
 ### 2. The right value (CMD)
 
-The right value is a semicolon separated list of commands, each of which contains a command, and optionally, command arguments and modifires. For example:
+The right value is a semicolon separated list of commands, each of which contains a command, and optionally, command arguments and modifiers. For example:
 
 ```
 X:N:.*\.txt$=leafpad --sync,geany,mousepad,nano
