@@ -417,10 +417,58 @@ Each line in the MIME list file consists of:
 Note that the syntax departs here from the _Freedesktop_ specification in that we do not rely on desktop files (mostly used by desktop environments), but rather on commands and parameters. In general thus, the syntax is this:
 
 ```sh
-[!][X][:N]:REGEX=CMD [ARGS] [%f] [![E,O]] [&]; ...
+[!][X:][N:]REGEX=CMD [ARGS] [%[f,x]] [![E,O]] [&]; ...
 ```
 
-#### The %f placeholder
+### 1. The left value (REGEX)
+
+#### 1.1. The `X` prefix
+
+Without any prefixes the rule will attempt to match MIME types, disregarding if we are running on a graphical or non-graphical environment. For example,
+
+```
+^text/.*=leafpad
+```
+
+instructs **clifm** to open all text files using `leafpad`, no matter if we are running on a graphical or non-graphical environment.
+
+However, we usually don't want to use `leafpad` if we're not running on a graphical environment. In this case, we can write a double rule as follows:
+
+```
+X:^text/.*=leafpad
+!X:^text/.*=nano
+```
+
+where the first rule is intended for use on graphical environments, where we can use `leafpad`, and the second one for non-graphical environments, where we rather prefer to use `nano`.
+
+#### 1.2. The `N` prefix
+
+Sometimes MIME types are not enough to identify a file, or we just want to match a specific file name. In this case, we can use the `N` prefix to tell **clifm** that we want to match a file name instead of a MIME type. For example:
+
+```
+X:N:^filename.txt$=leafpad
+```
+
+in which case we want to match exactly the file name `filename.txt` (no matter its MIME type).
+
+If we want to match **file extensions**, instead of entire file names, we can use a regular expression, as follows:
+
+```
+X:N:.*\.txt$=leafpad
+```
+
+Here, we are not matching a specific file name, but a specific file extension, so that the rule reads as follows: open all files ending with `.txt` using `leafpad`.
+
+### 2. The right value (CMD)
+
+The right value is a semicolon separated list of commands, each of which contains a command, and optionally, command arguments and modifires. For example:
+
+```
+X:N:.*\.txt$=leafpad --sync,geany,mousepad,nano
+```
+which means: Open `.txt` files (graphical environments only) using `leafpad --sync`, or, if not found, `geany`, `mousepad`, or `nano`, in this order. The file to be opened will be appended to the command string, say `leafpad --sync FILE`.
+
+#### 2.1. The %f placeholder
 
 Use the **%f** placeholder to specify the position of the file to be opened in the command, for example:
 ```sh
@@ -431,15 +479,17 @@ will be translated into: `mpv FILE --terminal=no`
 
 If the placeholder is not specified, the file to be opened will be appended to the command string. Thus, this: `mpv --terminal=no` amounts to this: `mpv --terminal=no FILE`
 
-#### STDERR and STDOUT
+#### 2.2. STDERR and STDOUT
 
-Sometimes you might need to silence either standard error (STDERR), standard output (STDOUT), or both. Use `!E` and `!O` to silence them respectively. Both could be used together: `!EO`.
+Sometimes you might need to silence either standard error (STDERR), standard output (STDOUT), or both. Use `!E` and `!O` to silence them respectively. Both could be used together: `!EO`. Example: `leafpad %f !EO`, or, to silence _only_ STDOUT: `leafpad %f !E`.
 
-#### The %x flag
+#### 2.3. Run in the background
 
-The `%x` flag can be used as a shorthand for `%f !EO &`: the command will be executed in the background and both STDOUT and STDERR will be silenced. This flag is recommended to open files via graphical applications.
+The ampersand character (`&`) can be used, as usual, to run the opening application in the background. Example: `leafpad %f &`.
 
-#### Running the opening application in the background
+#### 2.4. The `%x` flag
+
+The `%x` flag can be used as a shorthand for `%f !EO &`: the command will be executed in the background and both STDOUT and STDERR will be silenced. This flag is recommended to open files via graphical applications. Examples:
 
 * For GUI applications:
 ```sh
@@ -456,24 +506,22 @@ Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respec
 
 **NOTE**: In case of archives, the built-in [`ad` command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad) could be used as opening application.
 
-#### Examples
+### 3. Some use cases
 
 | Rule | Description |
 | --- | --- |
-| `^video/.*=mpv %f !E` | Open video files with `mpv` in the foreground and silence STDERR |
-| `^video/.*=gmplayer %f !EO &` (or `gmplayer %x`) | Open video files with `gmplayer` in the background and silence both STDERR and STDOUT |
-| `X:N:some_filename=leafpad %x;mousepad %x;kate %x;gedit %x` | Match a file name exactly<sup>1</sup> (GUI only)<sup>2</sup> |
+| `^video/.*=mpv %f !E` | Open video files with `mpv` in the foreground and silence STDERR (this rule applies to both GUI and non-GUI environments) |
+| `^video/.*=gmplayer %f !EO &` (or `gmplayer %x`) | Open video files with `gmplayer` in the background and silence both STDERR and STDOUT (this rule applies to both GUI and non-GUI environments) |
+| `X:N:^some_filename$=leafpad %x;mousepad %x;kate %x;gedit %x` | Match a file name exactly<sup>1</sup> (GUI only) |
 | `X:N:^str.*=leafpad %x;mousepad %x;kate %x;gedit %x` | Match a file name partially (all file names starting with `str`) |
-| `!X:^audio/mp3$=mpv %f --terminal=no` | Match a single MIME type (non-GUI only) |
 | `N:.*\.txt$=nano;vim;vi;emacs` | Match a single file extension (this rule applies to both GUI and non-GUI environments) |
-| `X:N:.*\.(sh\|c\|py\|pl)$=geany %x;leafpad %x;nano` | Match multiple extensions |
-| `X:^audio/.*=vlc %x;gmplayer %x;mplayer;mplayer2` | Match multiple MIME types<sup>3</sup> |
+| `X:N:.*\.(sh\|c\|py\|pl)$=geany %x;leafpad %x;nano` | Match multiple file extensions |
+| `!X:^audio/mp3$=mpv %f --terminal=no` | Match a single MIME type (non-GUI only) |
+| `X:^audio/.*=vlc %x;gmplayer %x;mplayer;mplayer2` | Match multiple MIME types, in this case any file whose main type is `audio`<sup>2</sup> |
 
 <sup>1</sup> If the file name contains a dot, quote it like this: `some_file\.ext` to prevent the REGEX parser from interpreting it.
 
-<sup>2</sup> Note the `N` character: it indicates that this rule is intended to match a file name instead of a MIME type, just as `X` means that this rule is aimed to _graphical_ environments, and `!X` that the rule is aimed to _non-graphical_ environments.
-
-<sup>3</sup> In case of MIME types, you can also write the entire expression without relying on any regular expression. For example: 
+<sup>2</sup> In case of MIME types, you can also write the entire expression without relying on any regular expression. For example: 
 `!X:text/plain=$TERM -e $EDITOR %f &;$VISUAL;nano;vi`
 
 #### Environment variables
