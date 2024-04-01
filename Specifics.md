@@ -396,7 +396,7 @@ When running for the first time, or whenever the MIME list file cannot be found,
 
 This file follows a few simple syntax rules:
 
-#### Syntax
+### 1. Syntax
 
 In its most basic form, each line in the MIME list file consists of:
 
@@ -422,9 +422,9 @@ The syntax is this:
 
 Note that this syntax departs from the _Freedesktop_ specification in that we do not rely on desktop files (mostly used by desktop environments), but rather on **commands and parameters**.
 
-### 1. The left value (REGEX)
+### 2. The left value (REGEX)
 
-#### 1.1. The `X` prefix
+#### 2.1. The `X` prefix
 
 Without any prefixes the rule will attempt to match MIME types, disregarding if we are running on a graphical or non-graphical environment. For example,
 
@@ -443,7 +443,7 @@ X:^text/.*=leafpad
 
 where the first rule (via the `X` prefix) is intended for use on graphical environments, where we can use `leafpad`, and the second one (via the `!X` prefix) for non-graphical environments, where we rather prefer to use `nano`.
 
-#### 1.2. The `N` prefix
+#### 2.2. The `N` prefix
 
 Sometimes MIME types are not enough to identify a file, or we just want to match a specific file name. In this case, we can use the `N` prefix to tell **clifm** that we want to match a file name instead of a MIME type. For example:
 
@@ -461,7 +461,7 @@ X:N:.*\.txt$=leafpad
 
 Here, we are not matching a specific file name, but a specific file extension, so that the rule reads as follows: open all files ending with `.txt` using `leafpad`.
 
-### 2. The right value (CMD)
+### 3. The right value (CMD)
 
 The right value is a semicolon separated list of commands, each of which contains a command, and optionally, command arguments and modifiers. For example:
 
@@ -470,7 +470,7 @@ X:N:.*\.txt$=leafpad --sync,geany,mousepad,nano
 ```
 which means: Open `.txt` files (graphical environments only) using `leafpad --sync`, or, if not found, `geany`, `mousepad`, or `nano`, in this order. The file to be opened will be appended to the command string, say `leafpad --sync FILE`.
 
-#### 2.1. The %f placeholder
+#### 3.1. The %f placeholder
 
 Use the **%f** placeholder to specify the position of the file to be opened in the command, for example:
 ```sh
@@ -481,15 +481,15 @@ will be translated into: `mpv FILE --terminal=no`
 
 If the placeholder is not specified, the file to be opened will be appended to the command string. Thus, this: `mpv --terminal=no` amounts to this: `mpv --terminal=no FILE`
 
-#### 2.2. STDERR and STDOUT
+#### 3.2. STDERR and STDOUT
 
 Sometimes you might need to silence either standard error (STDERR), standard output (STDOUT), or both. Use `!E` and `!O` to silence them respectively. Both could be used together: `!EO`. Example: `leafpad %f !EO`, or, to silence _only_ STDOUT: `leafpad %f !E`.
 
-#### 2.3. Run in the background
+#### 3.3. Run in the background
 
 The ampersand character (`&`) can be used, as usual, to run the opening application in the background. Example: `leafpad %f &`.
 
-#### 2.4. The `%x` flag
+#### 3.4. The `%x` flag
 
 The `%x` flag can be used as a shorthand for `%f !EO &`: the command will be executed in the background and both STDOUT and STDERR will be silenced. This flag is recommended to open files via graphical applications. Examples:
 
@@ -506,9 +506,26 @@ TERM -e APP %x
 
 Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respectively). The `-e` option might vary depending on the terminal emulator used.
 
-**NOTE**: In case of archives, the built-in [`ad` command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad) could be used as opening application.
+**Note**: In case of archives, the built-in [`ad` command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad) could be used as opening application.
 
-### 3. Some use cases
+#### 3.5. Environment variables
+
+Environment variables (e.g. `$TERM`, `$EDITOR`, `$VISUAL`, `$BROWSER`, and even `$PAGER`) are also recognized by `Lira`. You can even set custom environment variables to be used exclusively by **clifm**. For example, you can set `CLIFM_TERM`, `CLIFM_EDITOR`, and `CLIFM_PDF`, and then use them to define some associations:
+
+```sh
+X:text/plain=$CLIFM_TERM -e $CLIFM_EDITOR %f &
+X:N:.*\.pdf$=$CLIFM_PDF %f &
+```
+
+#### 3.6. Using shell scripts
+
+Bear in mind that commands will be executed directly without shell intervention, so that no shell goodies (like pipes, conditions, loops, etc) are available. In case you need something more complex than a single command (including shell capabilities) write your own script and place the path to the script in place of the command. For example:
+
+```sh
+X:^text/.*:~/scripts/my_cool_script.sh
+```
+
+### 4. Some use cases
 
 | Rule | Description |
 | --- | --- |
@@ -526,27 +543,9 @@ Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respec
 <sup>2</sup> In case of MIME types, you can also write the entire expression without relying on any regular expression. For example: 
 `!X:text/plain=$TERM -e $EDITOR %f &;$VISUAL;nano;vi`
 
-#### Environment variables
-
-Environment variables (e.g. `$TERM`, `$EDITOR`, `$VISUAL`, `$BROWSER`, and even `$PAGER`) are also recognized by `Lira`. You can even set custom environment variables to be used exclusively by **clifm**. For example, you can set `CLIFM_TERM`, `CLIFM_EDITOR`, and `CLIFM_PDF`, and then use them to define some associations:
-
-```sh
-X:text/plain=$CLIFM_TERM -e $CLIFM_EDITOR %f &
-X:N:.*\.pdf$=$CLIFM_PDF %f &
-```
-
 For more information take a look at the [mimelist file](https://github.com/leo-arch/clifm/wiki/Specifics#mimelist-file) itself. Access this file by pressing <kbd>F6</kbd> or entering `mm edit`.
 
-#### Using shell scripts
-
-Bear in mind that commands will be executed directly without shell intervention, so that no shell goodies (like pipes, conditions, loops, etc) are available. In case you need something more complex than a single command (including shell capabilities) write your own script and place the path to the script in place of the command. For example:
-
-```sh
-X:^text/.*:~/scripts/my_cool_script.sh
-```
-
-
-#### Using a third-party opener
+### 5. Using a third-party opener
 
 This can be done in two ways:
 
@@ -567,8 +566,7 @@ b. Tell `Lira` to open all files, no matter the MIME type or file name, via the 
 .*=rifle
 ```
 
-
-#### Using _clifm_ as a standalone resource opener
+### 6. Using _clifm_ as a standalone resource opener
 
 Even though **clifm** is a file manager, it can be used as a standalone resource opener as well via the `--open` command line option. For example:
 
@@ -578,7 +576,7 @@ clifm --open /path/to/my_dir
 clifm --open https://some_domain
 ```
 
-**NOTE**: When opening web resources **clifm** will query the mimelist file using `text/html` as MIME type. Whatever association it finds for this specific MIME type will be used to open the web resource.
+**Note**: When opening web resources **clifm** will query the mimelist file using `text/html` as MIME type. Whatever association it finds for this specific MIME type will be used to open the web resource.
 
 ---
 
