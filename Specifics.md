@@ -483,15 +483,15 @@ If the placeholder is not specified, the file to be opened will be appended to t
 
 #### 3.2. STDERR and STDOUT
 
-Sometimes you might need to silence either standard error (STDERR), standard output (STDOUT), or both. Use `!E` and `!O` to silence them respectively. Both could be used together: `!EO`. Example: `leafpad %f !EO`, or, to silence _only_ STDOUT: `leafpad %f !E`.
+Sometimes we might need to silence either standard error (STDERR), standard output (STDOUT), or both. Use `!E` and `!O` to silence them respectively. Both could be used together: `!EO`. Example: `leafpad %f !EO`, or, to silence _only_ STDERR: `leafpad %f !E`.
 
-#### 3.3. Run in the background
+#### 3.3. Running in the background
 
 The ampersand character (`&`) can be used, as usual, to run the opening application in the background. Example: `leafpad %f &`.
 
 #### 3.4. The `%x` flag
 
-The `%x` flag can be used as a shorthand for `%f !EO &`: the command will be executed in the background and both STDOUT and STDERR will be silenced. This flag is recommended to open files via graphical applications. Examples:
+The `%x` flag is a shorthand for `%f !EO &`: the command will be executed in the background and both STDOUT and STDERR will be silenced. This flag is recommended to open files via graphical applications. Examples:
 
 * For GUI applications:
 ```sh
@@ -510,7 +510,7 @@ Replace `TERM` and `APP` by the appropriate values (say, `xterm` and `vi` respec
 
 #### 3.5. Environment variables
 
-Environment variables (e.g. `$TERM`, `$EDITOR`, `$VISUAL`, `$BROWSER`, and even `$PAGER`) are also recognized by `Lira`. You can even set custom environment variables to be used exclusively by **clifm**. For example, you can set `CLIFM_TERM`, `CLIFM_EDITOR`, and `CLIFM_PDF`, and then use them to define some associations:
+Environment variables (e.g. `$EDITOR`, `$VISUAL`, `$BROWSER`, and even `$PAGER`) are also recognized by `Lira`. You can even set custom environment variables to be used exclusively by **clifm**. For example, you can set `CLIFM_TERM`, `CLIFM_EDITOR`, and `CLIFM_PDF`, and then use them to define some associations:
 
 ```sh
 X:text/plain=$CLIFM_TERM -e $CLIFM_EDITOR %f &
