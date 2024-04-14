@@ -558,7 +558,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `j`, `jc`, `jl`, `jp`, `je` | | | Directory jumper | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-je) |
 | `k` | | | Toggle follow-links (long view only) | | [Here](#k) |
 | `kk` | | | Toggle max-filename-len | | [Here](#kk) |
-| `kb` | `keybinds` | _[conflict] [list] [edit [APP]] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds) |
+| `kb` | `keybinds` | _[list] [edit [APP]] [conflict] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds) |
 | `l`, `le` | | | Create/edit symbolic links | `l target_file link_name`  | [Here](#l-le) |
 | `ll`, `lv` | | | Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) | `ll` - <kbd>Alt-l</kbd> | [Here](#ll-lv) |
 | `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm) |
@@ -1391,7 +1391,7 @@ Toggle max-filename-len on/off (<kbd>Ctrl-Alt-l</kbd> is also available).
 
 #### **kb, keybinds**
 
-Arguments: **[conflict] [list] [edit [APP]] [reset] [readline]**
+Arguments: **[list] [edit [APP]] [conflict] [reset] [readline]**
 
 With no argument (of if the argument is `list`), prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise). If you somehow messed up your keybinds, you can check keybdings conflicts with the `conflict` subcommand, or use the `reset` subcommand to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by **clifm**, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
 
