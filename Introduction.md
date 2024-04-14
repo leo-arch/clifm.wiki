@@ -2108,13 +2108,14 @@ This function is only available for graphical environments.
 | <kbd>F2</kbd> | List commands | `show-cmds` |
 | <kbd>F3</kbd> | List keybindings | `show-kbinds` |
 | <kbd>F6</kbd> | Open the MIME list file | `open-mime` |
-| _unset_ | Open the jump database file | `open-jump-db` |
 | <kbd>F7</kbd> | Open the shotgun configuration file | `open-preview` |
 | <kbd>F8</kbd> | Open the current color scheme file | `edit-color-scheme` |
 | <kbd>F9</kbd> | Open the keybindings file | `open-keybinds` |
 | <kbd>F10</kbd> | Open the main configuration file | `open-config` |
 | <kbd>F11</kbd> | Open the bookmarks file | `open-bookmarks` |
 | <kbd>F12</kbd> | Quit | `quit` |
+| _unset_ | Open the jump database file | `open-jump-db` |
+| _unset_ | Display the commands history list (same as `!<TAB>`) | `cmd-hist` |
 
 <sup>1</sup> This column refers to the name of the function in the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.clifm). These names are used for [keybindings customization](https://github.com/leo-arch/clifm/wiki/Customization#keybindings). An empty value means that the keybinding for this particular function is not customizable \
 <sup>2</sup> Besides space, the following characters are taken as word delimiters: `/.-_=,:;@+*&$#<>%~|({[]})¿?¡!` \
