@@ -168,28 +168,28 @@ The URI file scheme for local file systems is also supported. For example, `file
 
 | Operation | Command | Keybinding
 | --- | --- | --- |
-| Create `FILE`(s) and/or `DIR`(s) | `n FILE... DIR/...` | <kbd>Alt-n</kbd> |
+| Create `FILE(s)` and/or `DIR(s)` | `n FILE... DIR/...` | <kbd>Alt-n</kbd> |
 | Open `FILE`<sup>1</sup> | `FILE` | |
 | Copy `FILE1` to `FILE2` | `c FILE1 FILE2`<sup>2</sup> | |
 | Copy `FILE` to a remote location | `cr FILE`<sup>2</sup> <sup>3</sup> | |
 | Move `FILE1` to `FILE2` | `m FILE1 FILE2`<sup>2</sup> | |
-| Delete `FILE`(s) | `r FILE(s)`<sup>2</sup> | |
+| Delete `FILE(s)` | `r FILE...`<sup>2</sup> | |
 | Rename `FILE1` into `FILE2` | `m FILE1 FILE2` | |
 | Symlink `FILE2` to `FILE1` | `l FILE1 FILE2` | |
-| Trash `FILE`(s) | `t FILE(s)` | |
+| Trash `FILE`(s) | `t FILE...` | |
 | List trashed files | `t` | |
 | Restore (undelete) trashed files | `u` |  <kbd>Ctrl-Alt-u</kbd> |
 | Empty the trash can | `t clear` | |
 | Remove `FILE` from trash | `t del` | |
-| Interactively change permissions of `FILE`(s) | `pc FILE...` |
-| Interactively change ownership of `FILE`(s) | `oc FILE...` |
-| Duplicate `FILE`(s) | `d FILE(s)` | |
-| Archive/compress `FILE`(s) | `ac FILE...` | |
+| Interactively change permissions of `FILE...` | `pc FILE...` |
+| Interactively change ownership of `FILE...` | `oc FILE...` |
+| Duplicate `FILE(s)` | `d FILE...` | |
+| Archive/compress `FILE(s)` | `ac FILE...` | |
 | Dearchive/decompress `FILE` | `ad FILE` | |
-| Bulk rename `FILE`(s) | `br FILE(s)` | |
-| Toggle executable bit on `FILE`(s) | `te FILE...` | |
-| Export `FILE`(s) | `exp FILE...` | |
-| Select `FILE`(s) | `s FILE...` | |
+| Bulk rename `FILE(s)` | `br FILE...` | |
+| Toggle executable bit on `FILE...` | `te FILE...` | |
+| Export `FILE(s)` | `exp FILE...` | |
+| Select `FILE(s)` | `s FILE...` | |
 | Select all files in the current directory | `s * .*` | <kbd>Alt-a</kbd> |
 | Deselect all selected files | `ds *` | <kbd>Alt-d</kbd> |
 | Copy selected files into current directory | `c sel` | <kbd>Ctrl-Atl-v</kbd> |
