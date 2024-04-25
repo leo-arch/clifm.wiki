@@ -223,20 +223,20 @@ Windows' users who compiled **clifm** under Cygwin or MinGW might be confronted 
 
    **a)** Create a directory, say `c:\usr\clifm\utils`.\
    **b)** Place a symbolic link here (named `find.exe`) pointing to the Unix `find` implementation (probably prvided by Cygwin or MSYS).\
-   **c)** Modify your `PATH` environment variable as follows: `set PATH=c:\usr\clifm\utils;%PATH`
+   **c)** Modify your **PATH** environment variable as follows: `PATH=c:\usr\clifm\utils;%PATH%`
 
-**Note**: Keep in mind that this `PATH` variable will be inherited by all child processes executed by **clifm**.
+**Note**: Keep in mind that this **PATH** variable will be inherited by all child processes executed by **clifm**.
 
 2. Creating **symbolic links** depends on most Windows machines on a [local security policy which must be switched on manually](https://superuser.com/questions/104845/permission-to-make-symbolic-links-in-windows-7). At least the MSYS implementation of `ln` (a program to create symbolic links) requires an environment variable (**MSYS**) to be set in order to work properly, that is, to unlock the Unix-like behavior:
 
 ```
-set MSYS="winsymlinks:native"
+MSYS="winsymlinks:native"
 ```
 
 3. For some purposes, like displaying different sections of the manual page (via <kbd>F1</kbd>, <kbd>F2</kbd>, and <kbd>F3</kbd>), **clifm** uses an **external pager**, like `more`, `less`, or `bat`. Set your preferred pager in the **PAGER** environment variable as follows:
 
 ```
-set PAGER=bat
+PAGER=bat
 ```
 
 Keep in mind that this application name must be found in the `PATH` variable. See the point 1 above.
@@ -244,10 +244,21 @@ Keep in mind that this application name must be found in the `PATH` variable. Se
 4. Some Windows terminal emulators do not play nice with **bold fonts**, used by default by **clifm** to display directory names, among other things. Now, if your terminal emulator does not properly support bold fonts, this might lead to readability issues. In this case, it is better to tell **clifm** to disable bold fonts altogether via the `--no-bold` command line switch:
 
 ```
-c:\path\to\clifm.exe --no-bold %1 %2 %3 %4 %5 %6 %7 %8 %9
+clifm.exe --no-bold %1 %2 %3 %4 %5 %6 %7 %8 %9
 ```
 
-5. In the same vein, **clifm** makes use of **colors** with a sophisticated shading algorithm. Now, since some Windows terminal emulators (like `ConEmu` and derivatives) are not able to handle some of these colors properly, we recommend rather `mintty` and `wt` (the Windows Terminal) to avoid these color problems.
+5. In the same vein, **clifm** makes use of **colors** with a sophisticated shading algorithm. Now, since some Windows terminal emulators (like `ConEmu` and derivatives) are not able to handle some of these colors properly, we recommend rather using `mintty` and `wt` (the Windows Terminal) to avoid these color problems.
+
+It might quite convenient to implement all of the above tips using a batch file, say `clifm.bat`, with this content:
+
+```
+@echo off
+set PATH=c:\usr\clifm\utils;%PATH%
+set PAGER=bat
+set MSYS="winsymlinks:native"
+c:\path\to\clifm.exe --no-bold %1 %2 %3 %4 %5 %6 %7 %8 %9
+```
+Now run `clifm.bat` instead of `clifm.exe` and you are done.
 
 Thanks to [@muellerto](https://github.com/muellerto) for compiling this useful list.
 
