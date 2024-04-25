@@ -17,6 +17,7 @@
 - [File previews](#large_blue_diamond-is-it-possible-to-preview-files)
 - [Aliases](#large_blue_diamond-how-do-i-import-my-aliases)
 - [The shell](#large_blue_diamond-how-do-i-run-with-a-different-shell)
+- [Tips for Windows users](#large_blue_diamond-windows-tips)
 
 ---
 
@@ -211,6 +212,44 @@ CLIFM_SHELL="/bin/zsh" clifm
 ```
 
 **Note**: Bear in mind that only shells defined in `/etc/shells` are allowed.
+
+---
+
+### :large_blue_diamond: Windows Tips
+
+Windows' users who compiled **clifm** under Cygwin or MinGW might be confronted with a few challenges.
+
+1. **Clifm** requires some **external tooling**, such as `find`, `fzf`, `cp`, `rm`, `ln`, and `sh`. But `find` might be a problem here, since Windows provides its own version (`find.exe`), a rather primitive tool compared to the Unix version. Now, because the path to this `find.exe` is set quite at the beginning of the **PATH** environment variable, we need to set a path to the Unix version before it, so that the Unix version will be found before the Windows version when calling this program:
+
+   **a)** Create a directory, say `c:\usr\clifm\utils`.\
+   **b)** Place a symbolic link here (named `find.exe`) pointing to the Unix `find` implementation (probably prvided by Cygwin or MSYS).\
+   **c)** Modify your `PATH` environment variable as follows: `set PATH=c:\usr\clifm\utils;%PATH`
+
+**Note**: Keep in mind that this `PATH` variable will be inherited by all child processes executed by **clifm**.
+
+2. Creating **symbolic links** depends on most Windows machines on a [local security policy which must be switched on manually](https://superuser.com/questions/104845/permission-to-make-symbolic-links-in-windows-7). At least the MSYS implementation of `ln` (a program to create symbolic links) requires an environment variable (**MSYS**) to be set in order to work properly, that is, to unlock the Unix-like behavior:
+
+```
+set MSYS="winsymlinks:native"
+```
+
+3. For some purposes, like displaying different sections of the manual page (via <kbd>F1</kbd>, <kbd>F2</kbd>, and <kbd>F3</kbd>), **clifm** uses an **external pager**, like `more`, `less`, or `bat`. Set your preferred pager in the **PAGER** environment variable as follows:
+
+```
+set PAGER=bat
+```
+
+Keep in mind that this application name must be found in the `PATH` variable. See the point 1 above.
+
+4. Some Windows terminal emulators do not play nice with **bold fonts**, used by default by **clifm** to display directory names, among other things. Now, if your terminal emulator does not properly support bold fonts, this might lead to readability issues. In this case, it is better to tell **clifm** to disable bold fonts altogether via the `--no-bold` command line switch:
+
+```
+c:\path\to\clifm.exe --no-bold %1 %2 %3 %4 %5 %6 %7 %8 %9
+```
+
+5. In the same vein, **clifm** makes use of **colors** with a sophisticated shading algorithm. Now, since some Windows terminal emulators (like `ConEmu` and derivatives) are not able to handle some of these colors properly, we recommend rather `mintty` and `wt` (the Windows Terminal) to avoid these color problems.
+
+Thanks to [@muellerto](https://github.com/muellerto) for compiling this useful list.
 
 ---
 
