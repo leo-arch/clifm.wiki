@@ -163,6 +163,7 @@ The following is the list of options provided by the configuration file:
 | `Histignore` | _^[q,Q]$\|^quit$\|^exit$\|^ .*\|^#.*\|^[0-9]+$\|^\\.+$_ | A regular expression to exclude command lines from the commands history list. The default value excludes: 1. exit commands (`q`, `Q`, `exit`, `quit`), 2. commands starting with a space character, 3. commented lines, 4. single numbers (ELN's), and 5. commands consisting only of dots (`.`, `..`, and backdir expressions (three or more consecutive dots). |
 | `Icons` | _false_ | Enable/disable icons. |
 | `LightMode` | _false_ | Enable the light mode to get some extra performance. See the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section for details. |
+| `LinkCreationMode` | _literal_ | How should the [`l` command](https://github.com/leo-arch/clifm/wiki/Introduction#l-le) create symbolic links (possible values: `absolute`, `relative`, `literal`). |
 | `ListDirsFirst` | _true_ | Whether to list directories first or not. |
 | `ListingMode` | _0_ | How should files be listed. This option accepts two values: `0` (vertically - `ls(1)`-like), and `1` (horizontally). |
 | `LongViewMode` | _false_ | List files properties next to file names instead of just file names. |
