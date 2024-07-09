@@ -1408,6 +1408,8 @@ l file.zst link
 
 This command creates a symbolic link to `file.zst` named `link`. If the link name is omitted (here `link`), the symbolic link is created as `target_basename.link` (in this example, `file.zst.link`) in the current directory.
 
+By default, the link target is created literally (like `ln -s` would). The link creation mode can be set via the `LinkCreationMode` option in the configuration file. Available modes are: `absolute`, `relative` (like `ln -rs` would), and `literal` (default).
+
 To edit a symbolic link target use the `le` command as follows:
 
 ```sh
