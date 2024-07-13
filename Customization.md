@@ -140,7 +140,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `sd` | Internal commands description |
 | `sf` | ELN, bookmark, tag, and file names |
 | `sh` | Commands history entries |
-| `sp` | Suggestions pointer (ex: `12 > filename`, where `>` is the suggestion pointer) |
+| `sp` | Suggestions pointer (e.g.: `12 > filename`, where `>` is the suggestion pointer) |
 | `sx` | **Clifm**'s internal commands and parameters |
 | `sz` | File names (fuzzy) |
 
@@ -761,7 +761,7 @@ A prompt code, both for the regular and the warning ones, is build following alm
 | `\n` | A newline character |
 | `\r` | A carriage return |
 | `\a` | A bell character |
-| `\d` | The date, in abbreviated form (ex: `Tue May 26`) |
+| `\d` | The date, in abbreviated form (e.g.: `Tue May 26`) |
 | `\t` | The time, in 24-hour HH:MM:SS format |
 | `\T` | The time, in 12-hour HH:MM:SS format |
 | `\@` | The time, in 12-hour am/pm format |
@@ -920,13 +920,13 @@ The suggestions system includes a secondary, warning prompt, used to highlight w
 
 The wrong command name check is omitted if the input string:
 
-* Is quoted (ex: `"string"` or `'string'`)
-* Is bracketed (ex: `(string)`, `[string]`, or `{string}`)
-* It starts with a stream redirection character (ex: `<string` or `>string`)
-* Is a comment (ex: `#string`)
+* Is quoted (e.g.: `"string"` or `'string'`)
+* Is bracketed (e.g.: `(string)`, `[string]`, or `{string}`)
+* It starts with a stream redirection character (e.g.: `<string` or `>string`)
+* Is a comment (e.g.: `#string`)
 * It starts with one or more spaces
-* Is an assignment (ex: `foo=var`)
-* It is escaped (ex: `\string`)
+* Is an assignment (e.g.: `foo=var`)
+* It is escaped (e.g.: `\string`)
 
 The warning prompt could be customized by means of the same rules used by [the regular prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt). To use a custom warning prompt modify the `WarningPrompt` line in the prompts file.<sup>1</sup> It defaults to `\[\e[0;2;31m\](!) > `: the last line of the regular prompt will become "`(!) > `", printed in a dimmed red color, including the input string.
 
@@ -1060,7 +1060,7 @@ open-config:\033\133\062\064\176 (Oct)
 open-config:\e[24~ (Symbol)
 ```
 
-GNU emacs escape sequences are also allowed (ex: `\M-a`, <kbd>Alt-a</kbd> in most keyboards, or `\C-r` for <kbd>Ctrl-r</kbd>). Some codes, especially those involving keys like <kbd>Ctrl</kbd> or the <kbd>arrow keys</kbd>, vary depending on the terminal emulator and the system settings. These keybindings should be set up thus on a per terminal basis. You can also consult the terminfo database via the `infocmp` command. See [**terminfo**(5)](https://www.man7.org/linux/man-pages/man5/terminfo.5.html) and [**infocmp**(1)](https://linux.die.net/man/1/infocmp).
+GNU emacs escape sequences are also allowed (e.g.: `\M-a`, <kbd>Alt-a</kbd> in most keyboards, or `\C-r` for <kbd>Ctrl-r</kbd>). Some codes, especially those involving keys like <kbd>Ctrl</kbd> or the <kbd>arrow keys</kbd>, vary depending on the terminal emulator and the system settings. These keybindings should be set up thus on a per terminal basis. You can also consult the terminfo database via the `infocmp` command. See [**terminfo**(5)](https://www.man7.org/linux/man-pages/man5/terminfo.5.html) and [**infocmp**(1)](https://linux.die.net/man/1/infocmp).
 
 **NOTE**: You can also try [this program](https://gist.github.com/osa1/86015faeb92f840f9328080dd9276bd9), but it only provides hex codes for the corresponding key presses.
 

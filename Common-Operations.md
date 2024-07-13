@@ -219,7 +219,7 @@ Only two commands are involved: [t (standing for `trash`)](https://github.com/le
 
 | Action | Command |
 | --- | --- |
-| Trash `FILE`(s)<sup>1</sup> | `t FILE(s)`. Ex: `t 1 file2 *.txt sel` |
+| Trash `FILE`(s)<sup>1</sup> | `t FILE(s)`. E.g.: `t 1 file2 *.txt sel` |
 | List trashed files | `t` |
 | Permanently remove some trashed files<sup>2</sup> | `t del` | 
 | Restore (undelete) all trashed files | <kbd>Ctrl-Alt-u</kbd> |

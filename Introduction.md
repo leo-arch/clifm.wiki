@@ -724,7 +724,7 @@ A similar function is provided by the [backdir function](#bd).
 
 #### _FILE/DIR_
 
-If the **autocd** and **auto-open** functions are enabled, which is the default, open _FILE_ or change directory to _DIR_. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. See the [open](https://github.com/leo-arch/clifm/wiki/Introduction#o-open) and [cd](https://github.com/leo-arch/clifm/wiki/Introduction#cd) commands respectively. If the file is not a directory, it will be opened with the default associated application (see the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime)). To open the file with a different application, use the [`ow` command](#ow-elnfilename-application) or append the desired application to the end of the input string. Ex: `file app`. Of course, `app file` also works.
+If the **autocd** and **auto-open** functions are enabled, which is the default, open _FILE_ or change directory to _DIR_. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. See the [open](https://github.com/leo-arch/clifm/wiki/Introduction#o-open) and [cd](https://github.com/leo-arch/clifm/wiki/Introduction#cd) commands respectively. If the file is not a directory, it will be opened with the default associated application (see the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime)). To open the file with a different application, use the [`ow` command](#ow-elnfilename-application) or append the desired application to the end of the input string. E.g.: `file app`. Of course, `app file` also works.
 
 ---
 
@@ -931,7 +931,7 @@ These following rules are used to compose clean/safe file names:
 
 Modified file names will be listed on screen asking the user for confirmation, allowing besides to edit (by pressing `e`) the list of modified file names via a text editor.
 
-If the replacement file name already exists, a dash and a number (starting from 1) will be appended. Ex: `file-3`.
+If the replacement file name already exists, a dash and a number (starting from 1) will be appended. E.g.: `file-3`.
 
 **NOTE**: For more information about Unix file names consut the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#nix-file-naming-conventions).
 
@@ -1047,7 +1047,7 @@ NOTE: This built-in bulk rename function won't deal with deletions, replacements
 | --- | --- | --- |
 | `c` | `cp -iRp` | When using the `sel` keyword and no destiny is provided, `c` will copy selected files into the current directory. |
 | `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files into the current directory (i.e. `m sel` amounts to `m sel .`). Otherwise, whenever `sel` is not used, but just a source file name (and no destiny is provided), the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package), providing an interactive renaming function: it prompts the user to enter a new name using the source file name as base, so that it does not need to be typed twice. For this alternative prompt, only TAB completion for file names is available. |
-| `r` | `rm` (for files) and `rm -r` (for directories)<sup>1</sup> | The user is prompted for confirmation whenever the list of files contains: 1. at least one directory, 2. three or more files, 3. at least one non-explicitly-expanded ELN (ex: `r 12`). |
+| `r` | `rm` (for files) and `rm -r` (for directories)<sup>1</sup> | The user is prompted for confirmation whenever the list of files contains: 1. at least one directory, 2. three or more files, 3. at least one non-explicitly-expanded ELN (e.g.: `r 12`). |
 | `md` | `mkdir -p` | |
 
 By default, the `c`, `m`, and `r` commands execute **cp**(1), **mv**(1), and **rm**(1) respectively in interactive mode to prompt the user before operations. Since this might sometimes be intrusive, it is possible to turn interactivity off in two different ways:
@@ -1083,7 +1083,7 @@ Directories check order:
 3. Check **CDPATH** environment variable and append `/DIR` to each of the paths specified here. If the result of the concatenation is a valid directory, change into it. 
 4. Check directories in the current working directory. If a matching directory is found, change to it.
 
-You can use either ELN's or a string to indicate the directory you want. Ex: `cd 12` or `cd ~/media`. If `autocd` is enabled (default), `cd 12` and `cd ~/media` could be written as `12` and `~/media` respectively as well.
+You can use either ELN's or a string to indicate the directory you want. E.g.: `cd 12` or `cd ~/media`. If `autocd` is enabled (default), `cd 12` and `cd ~/media` could be written as `12` and `~/media` respectively as well.
 
 Unlike the shell **cd**(1) command, clifm's built-in `cd` function not only changes the current directory, but also lists its content (provided the option `AutoLs` is enabled, which is the default) according to a comprehensive list of [color codes](https://github.com/leo-arch/clifm/wiki/Customization#colors). By default, the output of `cd` is much like this shell command: `cd DIR && ls \-\-color=auto \-\-group\-directories\-first`.
 
@@ -1166,7 +1166,7 @@ Deselect one or more selected files.
 
 If no parameter is provided, the user is prompted to either mark entries to be deselected or to edit the selections file via a text editor to manually deselect files.
 
-Use `*`, `a` or `all` to the function to deselect all selected files at once. Ex: `ds *`.
+Use `*`, `a` or `all` to the function to deselect all selected files at once. E.g.: `ds *`.
 
 You can also pass the file name(s) (or ELN's) to be deselected as a parameter. For example: `ds myfile 24`.
 
@@ -1794,7 +1794,7 @@ While paging, the following keys are available:
 <kbd>q</kbd>: Stop paging (without printing remaining files)
 <kbd>c</kbd>: Stop paging (printing remaining files)
 
-**Note**: To scroll lines up use whatever your terminal emulator has to offer (ex: mouse scrolling or some keybinding)
+**Note**: To scroll lines up use whatever your terminal emulator has to offer (e.g.: mouse scrolling or some keybinding)
 
 By default, the pager lists files using the current listing mode (long or short). Use `PagerView` in the configuration file (or `--pager-view` in the command line) to force the use of a specific mode. Possibles values:
 
@@ -1915,7 +1915,7 @@ Both numbers and names are allowed. Example: `st 2` or `st size`.
 
 Bear in mind that methods `10` and `11` sort by owner and group ID _number_, **not** by owner and group **names_.
 
-By default, files are sorted from less to more (ex: from `a` to `z` - if sorting by `name` or `version`). Use the `rev` option to invert this order. Ex: `st rev` or `st atime rev`. Switch back to the previous ordering running `st rev` again.
+By default, files are sorted from less to more (e.g.: from `a` to `z` - if sorting by `name` or `version`). Use the `rev` option to invert this order. E.g.: `st rev` or `st atime rev`. Switch back to the previous ordering running `st rev` again.
 
 The <kbd>Alt-z</kbd> and <kbd>Alt-x</kbd> keybindings can be used to switch back and forth respectively between sorting orders.
 
