@@ -216,7 +216,7 @@ The following is the list of options provided by the configuration file:
 | `Umask` | Value inherited from the shell | Set the file mode creation mask (`077` is recommended). This option is ignored in [secure mode](https://github.com/leo-arch/clifm/wiki/Specifics#security). |
 | `Unicode` | _true_ | Whether to be Unicode aware or not. If using a 100% ASCII setup (e.g. English), you can turn this off. |
 | `WelcomeMessage` | _true_ | Print a welcome message at program startup. |
-| `WelcomeMessageStr` | _unset_ | Set a custom welcome message, for example, some inspirational phrase like "Do not forget to feed the dogs!". |
+| `WelcomeMessageStr` | _unset_ | Set a custom welcome message, for example, some inspirational phrase like "Do not forget to feed the dogs!". Colors are available via escape codes. E.g.: "\e[34mThey're hungry!\e[0m". An ending new line character will be appended automatically. |
 | `WorkspaceNames` | _unset_ | A comma separated list of workspace names in the form `NUM=NAME`. Example: `"1=Main,2=Extra,3=GIT"`. If unset, workspaces are unnamed. |
 
 **<sup>1</sup>** List of file type indicators:
