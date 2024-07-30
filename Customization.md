@@ -178,7 +178,6 @@ The following codes are used for different elements of [**clifm**'s interface](h
 **Miscellaneous interface elements**
 | Code | Description |
 | --- | --- |
-| `bm` | Entries in the bookmarks screen |
 | `df` | Default color<sup>1</sup> |
 | `dl` | Dividing line<sup>2</sup> |
 | `el` | ELN's<sup>3</sup> |
