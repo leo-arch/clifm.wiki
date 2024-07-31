@@ -238,7 +238,7 @@ will print regular files underlined and using a bold orange foreground color on 
 
 **NOTE**: Bear in mind that a color scheme (or theme) does not need to specify colors for each code, but only for those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directories color to, say, red, and ELN's to bold magenta, you can create a color scheme file (named for example `red.clifm`) under the `colors` directory with the following content:
 
-```
+```sh
 FiletypeColors="di=01;31;ed=02;31"
 InterfaceColors="el=01;35"
 ```
@@ -247,9 +247,9 @@ Only `di`, `ed`, and `el` are defined. Undefined codes will be set to the defaul
 
 For 256 colors, Xterm-like color names can be used as well. In the case of 24-bit colors, (both the [RGB](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) and the [HEX](https://en.wikipedia.org/wiki/Web_colors) format are supported).
 
-#### Hex color codes
+### 256-colors
 
-Six digits hexadecimal color codes are also supported using this format: `#RRGGBB[-[1-9]]`, where 1-9 is a display attribute (only one attribute is allowed):
+Though ANSI escape sequences can be used to specify 8-bit colors (aka 256-colors), the following short syntax can be used as well: `@NUM[-[1-9]]`, where `1-9` is a display attribute (only one attribute is allowed):
 
 | Number | Name |
 | --- | --- |
@@ -263,10 +263,19 @@ Six digits hexadecimal color codes are also supported using this format: `#RRGGB
 | `8` | Conceal or hide (Not widely supported) |
 | `9` | Crossed-out, or strike |
 
-For example, to get underlined red ELN's:
+For instance,
 
 ```
-el=#ff0000-1
+di=@160-1
+```
+means that directories (`di`) will be printed in bold (`1`) red (`160`).
+
+#### Hex color codes
+
+Six digits hexadecimal color codes are also supported using this format: `#RRGGBB[-[1-9]]`, where `1-9` is a display attribute (only one attribute is allowed). For example, to get underlined red ELN's:
+
+```
+el=#ff0000-4
 ```
 
 or, if you prefer directories to be printed in Royal Blue:
