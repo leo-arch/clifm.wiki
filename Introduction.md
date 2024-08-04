@@ -541,7 +541,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns) |
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
 | | `config` | _[edit [APP]] [dump] [reset]_ | Open/edit the main configuration file | `config edit` - <kbd>F10</kbd> | [Here](#config) |
-| `cs` | `colorschemes` | _[edit [APP]] [name] [NAME]_ | List, set or edit color schemes | `cs default-256` (change color scheme to `default-256`) | [Here](#cs-colorschemes) |
+| `cs` | `colorschemes` | _[edit [APP]] [name] [preview] [NAME]_ | List, set or edit color schemes | `cs nord` (change color scheme to `nord`) | [Here](#cs-colorschemes) |
 | `d` | `dup` | _FILE..._ | Duplicate files | `d file1 file2` | [Here](#d-dup) |
 | `dh` | | _[STRING] [PATH] [!ELN]_ | Access the directory history list | `dh <TAB>` | [Here](#dh) |
 | `ds` | `desel` | _[*, a, all] [FILE ...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt-d</kbd> | [Here](#ds-desel) |
@@ -1067,7 +1067,7 @@ To use these commands without any of these arguments, or with any other argument
 
 #### **colors**
 
-Print the list of currently used color codes.
+Print the list of currently used color codes (same as `cs preview`).
 
 ---
 
@@ -1122,11 +1122,13 @@ The `dump` subcommand prints all setttings (as defined in the main configuration
 
 #### **cs, colorschemes**
 
-Arguments: **[edit [APP]] [n, name] [NAME]**
+Arguments: **[edit [APP]] [n, name] [p, preview] [NAME]**
 
 With no arguments, list available color schemes.
 
 To print the current color scheme name use the `name` subcommand: `cs name` (or `cs n`).
+
+To preview the current color scheme use the `preview` subcommand: `cs preview` (or `cs p`).
 
 Use the `edit` subcommand to open/edit the configuration file of the current color scheme (open the file with `APP` if specified, or with the default associated application otherwise).
 
