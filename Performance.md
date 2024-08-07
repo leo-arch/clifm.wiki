@@ -96,7 +96,7 @@ Data retrieved using `strace -c`
 | rnr | 15,782 |
 | fff | 11,895 |
 | ranger | 10,461 |
-| **clifm** | **9,713** |
+| **clifm** | **9,713**<sup>1</sup> |
 | mc | 9,194 |
 | clex | 8,403 |
 | exa | 5,645 |
@@ -105,6 +105,8 @@ Data retrieved using `strace -c`
 | **clifm (light)** | **1,508** |
 | ls | 964 |
 | lf | 322 |
+
+<sup>1</sup> A third of these syscalls are used to check files for capabilities. If you don't need this check, you can run with `--no-file-cap`.
 
 ### c.2) Listing time: **clifm** vs **ls**(1) (listing 100,000 files)
 
