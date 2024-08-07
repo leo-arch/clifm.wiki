@@ -106,7 +106,7 @@ Data retrieved using `strace -c`
 | ls | 964 |
 | lf | 322 |
 
-<sup>1</sup> A third of these syscalls are used to check files for capabilities. If you don't need this check, you can run with `--no-file-cap`.
+<sup>1</sup> A third of these syscalls are used to check files for capabilities. If you don't need this check, you can run with `--no-file-cap` (note that on non-Linux systems this check is never performed).
 
 ### c.2) Listing time: **clifm** vs **ls**(1) (listing 100,000 files)
 
