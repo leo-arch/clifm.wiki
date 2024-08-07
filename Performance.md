@@ -96,12 +96,13 @@ Data retrieved using `strace -c`
 | rnr | 15,782 |
 | fff | 11,895 |
 | ranger | 10,461 |
+| **clifm** | **9,713** |
 | mc | 9,194 |
 | clex | 8,403 |
 | exa | 5,645 |
 | broot | 5,088 |
 | nnn | 3,786 |
-| **clifm** | **1,508** |
+| **clifm (light)** | **1,508** |
 | ls | 964 |
 | lf | 322 |
 
