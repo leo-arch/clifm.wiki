@@ -10,7 +10,7 @@
     - [Listing time](#c2-listing-time-clifm-vs-ls-listing-100000-files)
 - [Optimization](#2-optimization)
   - [Getting some extra performance](#getting-some-extra-performance)
-  - [CliFM and terminal emulators](#clifm-and-terminal-emulators)
+  - [Clifm and terminal emulators](#clifm-and-terminal-emulators)
 
 # 1) Statistics
 
@@ -94,7 +94,6 @@ Data retrieved using `strace -c`
 | lsd | 65,607 |
 | xplr | 30,955 |
 | rnr | 15,782 |
-| **clifm** | **13,397**<sup>1</sup> |
 | fff | 11,895 |
 | ranger | 10,461 |
 | mc | 9,194 |
@@ -102,11 +101,9 @@ Data retrieved using `strace -c`
 | exa | 5,645 |
 | broot | 5,088 |
 | nnn | 3,786 |
-| **clifm (light)** | **1,508** |
+| **clifm** | **1,508** |
 | ls | 964 |
 | lf | 322 |
-
-<sup>1</sup> On Linux, **clifm** checks for files capabilities using [**cap_get_file**(3)](https://www.man7.org/linux/man-pages/man3/cap_get_file.3.html), which performs 2 system calls per file: **capget**(2) and **getxattr**(2), considerably increasing thus the amount of system calls. In case you don't need to know about capabilities, run with `--no-file-cap` (in which case the amount of system calls drops to 9,321). Also, **clifm** loads executable binaries in PATH for the completion system, which needs more than 3,000 system calls (depending on the amount of binaries found). If we skip this step (via the `-x` flag) we get a grand total of 5,911 system calls. 
 
 ### c.2) Listing time: **clifm** vs **ls**(1) (listing 100,000 files)
 
