@@ -6,7 +6,7 @@
     - [Binary size](#b1-binary-size)
     - [Package size](#b2-package-size)
  - [Performance](#c-performance)
-    - [System calls](#c1-syscalls-listing-4079-files)
+    - [System calls](#c1-syscalls-listing-3549-files)
     - [Listing time](#c2-listing-time-clifm-vs-ls-listing-100000-files)
 - [Optimization](#2-optimization)
   - [Getting some extra performance](#getting-some-extra-performance)
