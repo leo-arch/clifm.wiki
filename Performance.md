@@ -147,7 +147,7 @@ sys 0.83
 
 ---
 
-As you can see, **clifm** performs quite well on each of the testing fields, positioning itself overall among the two or three most performant terminal file managers for Unix systems.
+As you can see, **clifm** performs quite well on each of the testing fields, positioning itself overall among the most performant terminal file managers for Unix systems.
 
 # 2) Optimization
 
