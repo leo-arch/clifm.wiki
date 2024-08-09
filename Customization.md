@@ -156,6 +156,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `do` | Octal value for file permissions |
 | `dp` | SUID, SGID, sticky bit |
 | `dr` | Read permission bit |
+| `dt` | Timestamp identification mark |
 | `dw` | Write permission bit |
 | `dxd` | Executable permission bit (directories) |
 | `dxr` | Executable permission bit (regular files) |
