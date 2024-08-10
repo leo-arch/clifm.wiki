@@ -150,19 +150,21 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `db` | File allocated blocks (since `1.17.10`) |
 | `dd` | Last access/birth/change/modification time<sup>1</sup> |
 | `de` | File inode number (long view only) (since `1.17.3`) |
-| `dg` | File ID (UID, GID) whenever the current user owns the file or is in the file's group |
+| `dg` | Group ID (provided the user has access to the file) |
 | `dk` | Number of links (long view only) (since `1.17.3`) |
 | `dn` | Dash (unset property) |
 | `do` | Octal value for file permissions |
 | `dp` | SUID, SGID, sticky bit |
 | `dr` | Read permission bit |
-| `dt` | Timestamp identification mark |
+| `dt` | Timestamp identification mark<sup>2</sup> (since `1.19.11`) |
+| `du` | User ID (provided the user has access to the file) (since `1.19.11`) |
 | `dw` | Write permission bit |
 | `dxd` | Executable permission bit (directories) |
 | `dxr` | Executable permission bit (regular files) |
 | `dz` | File size<sup>1</sup> |
 
-<sup>1</sup> If unset, gradient colors will be used based on either file size or timestamp (default since version 1.10.8).
+<sup>1</sup> If unset (default), gradient colors are used based on either file size or timestamp.\
+<sup>2</sup> If unset (default), a dimmed version of the current timestamp color is used.
 
 **Prompt elements**
 | Code | Description |
