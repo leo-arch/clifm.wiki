@@ -158,7 +158,7 @@ The following is the list of options provided by the configuration file:
 | `Filter` | _unset_ | Use a regular expression to [filter file names](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files. |
 | `FullDirSize` | _false_ | When running in long view mode, print the size of directories and their contents. |
 | `FuzzyMatching` | _true_ | Enable fuzzy matching for filename/path completions and suggestions. |
-| `FuzzyAlgorithm` | _2_ | Either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). |
+| `FuzzyAlgorithm` | _2_ | Either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Bear in mind, however, that `2` will falback to `1` if the qeury string contains no Unicode characters. |
 | `FzfPreview` | _true_ | Enable file previews for TAB completion ([fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun). Set to `hidden` to start with the preview window hidden (toggle it via <kbd>Alt-p</kbd>). |
 | `Histignore` | _^[q,Q]$\|^quit$\|^exit$\|^ .*\|^#.*\|^[0-9]+$\|^\\.+$_ | A regular expression to exclude command lines from the commands history list. The default value excludes: 1. exit commands (`q`, `Q`, `exit`, `quit`), 2. commands starting with a space character, 3. commented lines, 4. single numbers (ELN's), and 5. commands consisting only of dots (`.`, `..`, and backdir expressions (three or more consecutive dots). |
 | `Icons` | _false_ | Enable/disable icons. |
@@ -216,7 +216,6 @@ The following is the list of options provided by the configuration file:
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions. |
 | `TrimNames` | _true_ | Trim file names longer than `MaxFilenameLen`. |
 | `Umask` | Value inherited from the shell | Set the file mode creation mask (`077` is recommended). This option is ignored in [secure mode](https://github.com/leo-arch/clifm/wiki/Specifics#security). |
-| `Unicode` | _true_ | Whether to be Unicode aware or not. If using a 100% ASCII setup (e.g. English), you can turn this off. |
 | `WelcomeMessage` | _true_ | Print a welcome message at program startup. |
 | `WelcomeMessageStr` | _unset_ | Set a custom welcome message, for example, some inspirational phrase like `"Do not forget to feed the dogs!"`. Colors are available via escape codes. E.g.: `"\e[34mThey're hungry!\e[0m"`. An ending new line character will be appended automatically. |
 | `WorkspaceNames` | _unset_ | A comma separated list of workspace names in the form `NUM=NAME`. Example: `"1=Main,2=Extra,3=GIT"`. If unset, workspaces are unnamed. |
