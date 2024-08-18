@@ -226,7 +226,7 @@ Only two commands are involved: [t (standing for `trash`)](https://github.com/le
 | Restore (undelete) some trashed files<sup>3</sup> | `u`
 | Empty the trash can | `t clear` or `t empty` |
 
-**<sup>1<sup>** Trashed files are stored in `${XDG_DATA_HOME:-$HOME/.local/share}/Trash` \
+**<sup>1<sup>** The Trash directory is `$XDG_DATA_HOME/Trash`, falling back to `$HOME/.local/share/Trash`. To set an alternative trash directory use the `-T,--trash-dir` command line option. \
 **<sup>2<sup>** The user will be presented with a screen to chose files to be removed from the trash can. TAB completion is also available: `t del` <kbd>TAB</kbd> \
 **<sup>3<sup>** The user will be presented with a screen to chose files to be restored to their original location. TAB completion is also available: `u` <kbd>TAB</kbd>
 
