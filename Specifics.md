@@ -193,7 +193,7 @@ The following is the list of options provided by the configuration file:
 | `Readonly` | _false_ | Run in [read-only mode](https://github.com/leo-arch/clifm/wiki/Specifics#read-only-mode). |
 | `RestoreLastPath` | _false_ | If set to _true_, start **clifm** in the last visited directory (and in the last used workspace). This option is overridden by `StartingPath`. |
 | `RlEditMode` | _1_ | Set readline editing mode: `0` for `vi` and `1` for `emacs`. |
-| `rmForce` | _false_ | If set to _true_, the `r` command will never prompt before removals: **rm**(1) is invoked with the `-f` flag. |
+| `rmForce` | _false_ | If set to _true_, do not ask for confirmation when removing files (`r` command only): **rm**(1) is invoked with the `-f` flag. |
 | `SearchStrategy` | _2_ | **Clifm** provides three search strategies: `0` = glob-only, `1` = regex-only, and `2` = glob-regex. This applies to the [quick search function](https://github.com/leo-arch/clifm/wiki/Introduction#pattern). |
 | `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
 | `ShowHiddenFiles` | _false_ | Whether to show dot-files (file names starting with a dot) or not. |
@@ -210,10 +210,11 @@ The following is the list of options provided by the configuration file:
 | `TabCompletionMode` | _unset_ | The method used to display possible completions. Available options: `standard`, `fzf`, `fnf`, and `smenu`. If unset, defaults to `fzf`, and, if the `fzf` binary is not found in **PATH**, it falls back to `standard`. Consult the [TAB completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). |
 | `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new **clifm** instance (with the [`x` command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x)), this option specifies the command to be used to launch a terminal emulator to run **clifm** on it. |
 | `TimeFollowsSort` | _true_ | If sorting files by time, use the same time files are sorted by for the time field in long view (disregarding the value set in `PropFields`). |
-| `TimestampMark` | _false_ | Append an `a`, `b`, `c`, or `m` to timestamps (long view only) to indicate the kind of timestamp, i.e.  access, birth, status change, or modification time respectively. |
+| `TimestampMark` | _false_ | Append an `a`, `b`, `c`, or `m` to timestamps (long view only) to indicate the kind of timestamp, i.e.  access, birth, status change, or modification time respectively. If using relative times, uppercase letters are used instead. |
 | `TimeStyle` | `%b %e %H:%M` for recent files (< 6 months), or `%b %e  %Y` | Style used to print times/dates in long view mode. See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
 | `Tips` | _true_ | Print a usage tip at startup. |
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions. |
+| `TrashForce` | _true_ | If set to _true_, do not ask for confirmation when trashing files. |
 | `TrimNames` | _true_ | Trim file names longer than `MaxFilenameLen`. |
 | `Umask` | Value inherited from the shell | Set the file mode creation mask (`077` is recommended). This option is ignored in [secure mode](https://github.com/leo-arch/clifm/wiki/Specifics#security). |
 | `WelcomeMessage` | _true_ | Print a welcome message at program startup. |
