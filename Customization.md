@@ -955,7 +955,7 @@ This is the line dividing the current list of files and the prompt (see the [int
 
 If only one character is specified (by default, "-"), it will be repeatedly printed to fulfill the current line up to the edge of the screen or terminal window.
 
-If you don't want to cover the whole line, specify three or more characters, in which case only these characters (and no more) will be used as dividing line. For example: "------->", or "💀💀💀💀".
+If you don't want to cover the whole line, specify two or more characters, in which case only these characters (and no more) will be used as dividing line. For example: "------->", or "💀💀💀💀".
 
 To use an empty line, set `DividingLine` to `"0"` (as a character, not as a number).
 
