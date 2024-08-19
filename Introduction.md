@@ -1912,6 +1912,7 @@ With no argument, print the current sorting order. Else, set sorting order to _M
 | 11 | `group` |
 | 12 | `blocks` (since `1.17.11`) |
 | 13 | `links` (since `1.17.11`) |
+| 14 | `type` (since `1.20.1`) |
 
 Both numbers and names are allowed. Example: `st 2` or `st size`.
 
@@ -1921,7 +1922,7 @@ By default, files are sorted from less to more (e.g.: from `a` to `z` - if sorti
 
 The <kbd>Alt-z</kbd> and <kbd>Alt-x</kbd> keybindings can be used to switch back and forth respectively between sorting orders.
 
-**NOTE**: only `none`, `name`, `version`, `extension`, and `inode` are supported in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode).
+**NOTE**: only `none`, `name`, `version`, `extension`, `inode`, and `type` are supported in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode).
 
 ---
 
