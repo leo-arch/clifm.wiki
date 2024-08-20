@@ -591,7 +591,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `splash` | | Show the splash screen | `splash` | [Here](#splash) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
-| `t` | `trash` | _[ELN/FILE ... n] [list] [clear, empty] [del [FILE(s)]]_ | Trash files | `t34` | [Here](#t-trash) |
+| `t` | `trash` | _[ELN/FILE ... n] [list] [clear, empty] [del [FILE(s)]]_ | Move files to the trash can | `t34` | [Here](#t-trash) |
 | | `tag` | _[add, del, list, list-full, merge, new, rename, untag] [FILE]... [[:]TAG]_ | Main command of the files tagging system | `tag add file1 file2 :images` | [Here](#tag) |
 | `te` | | _FILE..._ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te) |
 | | `tips` | |  Print the list of **clifm** tips | `tips` | [Here](#tips) |
@@ -1936,9 +1936,13 @@ Print statistics (such as amount of directories, executable files, SUID, SGID, o
 
 Arguments: **[ELN/FILE ... n] [list] [clear, empty] [del [FILE ...]]**
 
-With no argument (or by passing the `list` option), it prints a list of currently trashed files. The `clear` or `empty` option removes all files from the trash can, while the `del` option lists trashed files allowing you to remove one or more of them (TAB completion is avaiable for the `del` parameters to list currently trashed files). To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/#u-undel-untrash--a-all-files).
+Move specified files to the trash can. E.g. `t file1 file2`.
 
-The trash directory is `$XDG_DATA_HOME/Trash`, usually `~/.local/share/Trash`. Since this trash system follows the Freedesktop specification, it is able to handle files trashed by different Trash implementations.
+With no argument (or by passing the `list` subcommand), it prints the list of currently trashed files. The `clear` (or `empty`) subcommand removes all files from the trash can, while the `del` subcommand lists trashed files allowing you to remove one or more of them (TAB completion is avaiable for the `del` parameters to list currently trashed files). To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/#u-undel-untrash--a-all-files).
+
+The trash directory is `$XDG_DATA_HOME/Trash`, falling back to `$HOME/.local/share/Trash`. To set an alternative trash directory, use the `-T,--trash-dir` command line option.
+
+Since this trash system follows the Freedesktop specification, it is able to handle files trashed by different Trash implementations.
 
 For a more detailed explanation see the [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) section.
 
