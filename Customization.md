@@ -1041,7 +1041,9 @@ Refer to the following sections for more information about each of these options
 
 **Clifm** ships [these keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) by default. However, they can be freely modified using the `kb edit` command (or pressing <kbd>F9</kbd>) or editing the keybindings file to your liking. See the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section.
 
-Since **clifm** does not depend on the curses library, keybindings are set up via [ANSI escape codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797), for example, `\[17~` for <kbd>F6</kbd> key. The two main difficulties with ANSI escape codes are: 1) They are not intuitive at all, and 2) They vary depending on the terminal emulator used. This is why we provide a plugin (`kbgen`) to more easily configure your keybindings.
+The GNU emacs notation is the main way to setup your keybindings. For example, `\C-a` for <kbd>Control-A</kbd> or `\C-\M-x` for <kbd>Control-Alt-X</kbd>.
+
+When special keys like function or arrow keys are involved, the thing is a bit more tricky. Since **clifm** does not depend on the curses library, keybindings are set up via [ANSI escape codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797), for example, `\[17~` for <kbd>F6</kbd> key. The two main difficulties with ANSI escape codes are: 1) They are not intuitive at all, and 2) They vary depending on the terminal emulator used. This is why we provide a plugin (`kbgen`) to more easily configure your keybindings.
 
 The plugin can be found in the plugins directory as a C source file. The first step, therefore, is to compile this source file to produce a binary file. Compile as follows:
 
@@ -1070,8 +1072,6 @@ open-config:\x1b\x5b\x32\x34\x7e (Hex)
 open-config:\033\133\062\064\176 (Oct)
 open-config:\e[24~ (Symbol)
 ```
-
-GNU emacs escape sequences are also allowed (e.g.: `\M-a`, <kbd>Alt-a</kbd> in most keyboards, or `\C-r` for <kbd>Ctrl-r</kbd>). Some codes, especially those involving keys like <kbd>Ctrl</kbd> or the <kbd>arrow keys</kbd>, vary depending on the terminal emulator and the system settings. These keybindings should be set up thus on a per terminal basis. You can also consult the terminfo database via the `infocmp` command. See [**terminfo**(5)](https://www.man7.org/linux/man-pages/man5/terminfo.5.html) and [**infocmp**(1)](https://linux.die.net/man/1/infocmp).
 
 **NOTE**: You can also try [this program](https://gist.github.com/osa1/86015faeb92f840f9328080dd9276bd9), but it only provides hex codes for the corresponding key presses.
 
