@@ -16,6 +16,7 @@
 - [Color schemes](#large_blue_diamond-how-do-i-change-the-color-scheme)
 - [File previews](#large_blue_diamond-is-it-possible-to-preview-files)
 - [Aliases](#large_blue_diamond-how-do-i-import-my-aliases)
+- [Keybindings for custom commands](#large_blue_diamond-keybindings-for-custom-commands)
 - [The shell](#large_blue_diamond-how-do-i-run-with-a-different-shell)
 - [Tips for Windows users](#large_blue_diamond-windows-tips)
 
@@ -212,6 +213,12 @@ CLIFM_SHELL="/bin/zsh" clifm
 ```
 
 **Note**: Bear in mind that only shells defined in `/etc/shells` are allowed.
+
+---
+
+### :large_blue_diamond: Keybindings for custom commands
+
+Consult the [keybindings section](https://github.com/leo-arch/clifm/wiki/Customization#keybindings-for-plugins).
 
 ---
 
