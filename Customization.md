@@ -1095,6 +1095,8 @@ plugin1=myplugin.sh
 
 **3)** Set a keybinding for `pluginx` using the `kb edit` command. For example: `plugin1:\M-7`, that is to say, `Alt-7`.
 
+For a concrete example take a look at [this discussion](https://github.com/leo-arch/clifm/discussions/302).
+
 In case of issues, consult the [keybindings issues section](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings-issues). 
 
 ---
