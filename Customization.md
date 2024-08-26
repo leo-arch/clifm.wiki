@@ -1083,11 +1083,11 @@ If this file cannot not be found for any reason, `readline` falls back to `~/.in
 
 ### Keybindings for plugins
 
-**Clifm** provides four customizable keybindings for custom plugins. The procedure for setting a keybinding for a plugin is the following:
+**Clifm** provides sixteen customizable keybindings for custom plugins. The procedure for setting a keybinding for a plugin is the following:
 
 **1)** Copy your plugin to the plugins directory (or use any of the plugins already in there)
 
-**2)** Link `pluginx` (where `x` is the plugin number `[1-4]`) to your plugin using the `actions edit` command. For example: 
+**2)** Link `pluginx` (where `x` is the plugin number `[1-16]`) to your plugin using the `actions edit` command. For example: 
 
 ```sh
 plugin1=myplugin.sh
