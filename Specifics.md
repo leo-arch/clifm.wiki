@@ -52,6 +52,8 @@ The following variables are read (if set) at initialization time:
 | `TIME_STYLE` | If set from neither `--time-style` nor `TimeStyle` (in the configuration file) use this time style for the [long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode). See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
 | `CLIFM_TIME_STYLE` | Same as `TIME_STLYE`, but specific to **clifm** (takes precedence over `TIME_STYLE`). |
 | `PTIME_STYLE` | If set from neither `--ptime-style` nor `PTimeStyle` (in the configuration file) use this time style for the `p/pp` command and the `--stat`/`--stat-full` command line switches. See the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) for information about available styles. |
+| `CLIFM_COLUMNS` | Number of terminal columns |
+| `CLIFM_LINES` | Number of terminal lines |
 
 <sup>1</sup> Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
