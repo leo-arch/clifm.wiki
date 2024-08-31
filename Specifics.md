@@ -38,7 +38,7 @@ The following variables are read (if set) at initialization time:
 | `CLIFM_SIZE_SHADES` | Same as above, but for file sizes.<sup>1</sup> |
 | `NO_COLOR` / `CLIFM_NO_COLOR` | Instruct **clifm** to run colorless. |
 | `CLIFM_FORCE_COLOR` / `CLICOLOR_FORCE` | Force **clifm** to use colors (even if the terminal informs not supporting colors). |
-| `COLORTERM` | If set to `truecolor` or `24bit` **clifm** will attempt to run in 256 color mode (using the `default-256` color scheme), provided the `ColorScheme` option in the main config file is unset. |
+| `COLORTERM` | If set to either `truecolor` or `24bit` **clifm** will attempt to run in 256 color mode (using the `default-256` color scheme), provided the `ColorScheme` option in the main config file is unset. |
 | `CLIFM_HISTFILE` | Path to a custom commands history file. |
 | `CLIFM_FILTER` | Define a [files filter](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters). If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). |
 | `CLIFM_SUDO_CMD` | Name of the authentication program to use (used to mount an archive, by the `prepend-sudo` function (bound by default to <kbd>Alt-v</kbd>) or to launch a new instance as root (`X` command). If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD). Example: `CLIFM_SUDO_CMD=doas clifm`. |
