@@ -64,7 +64,6 @@ Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Adv
 | `CLIFM` | This variable is set to the path to the configuration directory (by default `~/.config/clifm/profiles/default`). By inspecting this variable other programs can find out if they were spawned by **clifm**. It can also be used to quickly jump into the configuration directory: `cd $CLIFM` or just `$CLIFM`. |
 | `CLIFM_PID` | This variable is set to **clifm**'s process ID (current instance). |
 | `CLIFM_VERSION` | Version number of **clifm**'s running instance. |
-| `CLIFM_COLORLESS` | Set to `1` if running colorless (either via the **NO_COLOR** or **CLIFM_NO_COLOR** environment variables, or the `--no-color` command line option). |
 | `CLIFM_VIRTUAL_DIR` | This variable is set to the path to the currently used virtual directory only if (and while) the [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) function is executed. |
 | `SHLVL` | Incremented by one each time a new shell is started. |
 | `CLIFMLVL` | Same as `SHLVL`, but specific to **clifm**. |
@@ -91,6 +90,7 @@ When running a plugin (since `1.20.4`), the following environment variables are 
 | --- | --- |
 | `CLIFM_BUS` | The path to a pipe by means of which plugins can talk to **clifm** (consult the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information) |
 | `CLIFM_COLOR_SCHEME` | Set to the name of the current color scheme |
+| `CLIFM_COLORLESS` | Set to `1` if running without colors |
 | `CLIFM_CUR_WS` | Set to the current workspace number |
 | `CLIFM_DIRS_FIRST` | Set to **1** if `list-dirs-first` is enabled. Otherwise it is set to **0** |
 | `CLIFM_FILES_COUNTER` | Set to **1** if `files-counter` is enabled. Otherwise it is set to **0** |
