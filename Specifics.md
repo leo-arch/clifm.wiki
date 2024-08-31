@@ -90,7 +90,7 @@ If `Notifications` is set to `false` for the current prompt (see the [prompt pag
 
 **Note**: Besides these environment variables, escape codes for state information are also available. See the prompt section referenced above.
 
-When running a plugin, the following environment variables are set:
+When running a plugin (since `1.20.4`), the following environment variables are set:
 
 | Variable name | Description |
 | --- | --- |
