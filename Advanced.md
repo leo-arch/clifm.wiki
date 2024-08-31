@@ -121,6 +121,8 @@ In this way, <kbd>Alt-7</kbd> will now execute `myplugin.sh`.
 
 Though the above plugins are provided at installation time, you can write your owns as you like, with any language you like, and for whatever goal you want. Writing plugins is generally quite easy, but your mileage may vary depending on what you are trying to achieve. A good place to start is examining the provided [plugins](https://github.com/leo-arch/clifm/tree/master/plugins) and reading the `actions` command description, just as the [Environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment) and [Files](https://github.com/leo-arch/clifm/wiki/Specifics#files) sections.
 
+When running a plugin, and as a way to assist the plugins writer, **clifm** exports status information via environment variables. For example, **CLIFM_LONG_VIEW** is set to `1` if currently running in long view. For the complete list of exported values consult the [Environment section](https://github.com/leo-arch/clifm/wiki/Specifics#environment). For a concrete usage example take a look at [this discussion](https://github.com/leo-arch/clifm/discussions/302).
+
 A convenient [helper script](https://github.com/leo-arch/clifm/blob/master/plugins/plugins-helper) is provided to get a consistent look across all plugins, specially those running FZF. Edit this file is you want to change the way FZF plugins look. This helper script is located in `DATADIR/clifm/plugins/plugins-helper`, but it will be overridden by `XDG_CONFIG_HOME/clifm/plugins/plugins-helper` if found. The location of this file is set by **clifm** itself in the **CLIFM_PLUGINS_HELPER** environment variable to be used by plugins. Source the file and use any of the functions and variables provided by it to write a new FZF plugin: 
 
 ```sh
