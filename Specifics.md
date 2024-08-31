@@ -90,6 +90,28 @@ If `Notifications` is set to `false` for the current prompt (see the [prompt pag
 
 **Note**: Besides these environment variables, escape codes for state information are also available. See the prompt section referenced above.
 
+When running a plugin, the following environment variables are set:
+
+| Variable name | Description |
+| --- | --- |
+| `CLIFM_COLOR_SCHEME` | Set to the name of the current color scheme |
+| `CLIFM_CUR_WS` | Set to the current workspace number |
+| `CLIFM_DIRS_FIRST` | Set to **1** if `list-dirs-first` is enabled. Otherwise it is set to **0** |
+| `CLIFM_FILES_COUNTER` | Set to **1** if `files-counter` is enabled. Otherwise it is set to **0** |
+| `CLIFM_FILES_FILTER` | Set to the files filter string. Unset if no files filter is set |
+| `CLIFM_FILTER_REVERSE` | Set to **1** if `filter-reverse` is set or to **0** otherwise (unset if no files filter is set) |
+| `CLIFM_FOLLOW_LINKS` | Set to **1** if `follow-symlinks` is enabled. Otherwise it is set to **0** |
+| `CLIFM_LIGHT_MODE` | Set to **1** if `light-mode` is enabled. Otherwise it is set to **0** |
+| `CLIFM_LONG_VIEW` | Set to **1** if `long-view` is enabled. Otherwise it is set to **0** |
+| `CLIFM_MAX_FILES` | Set to MAX_FILES if `max-files` is set. Unset otherwise. |
+| `CLIFM_ONLY_DIRS` | Set to **1** if `only-dirs` is enabled. Otherwise it is set to **0** |
+| `CLIFM_SEL_FILES` | Set to the number of currently selected files (unset if there are no selected files) |
+| `CLIFM_SHOW_HIDDEN` | Set to **1** if `show-hidden` is enabled. Otherwise it is set to **0** |
+| `CLIFM_SORT_REVERSE` | Set to **1** if `sort-reverse` is enabled. Otherwise it is set to **0** |
+| `CLIFM_SORT_STYLE` | Set to the current sorting method |
+| `CLIFM_TRASH_FILES` | Set to the number of currently trashed files (unset if there are no trashed files) |
+| `CLIFM_TRIM_NAMES` | Set to **1** if `trim-names` is enabled. Otherwise it is set to **0** |
+
 ---
 
 ## Files
