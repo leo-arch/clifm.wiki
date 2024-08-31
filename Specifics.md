@@ -62,15 +62,10 @@ Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Adv
 | Variable name | Description |
 | --- | --- |
 | `CLIFM` | This variable is set to the path to the configuration directory (by default `~/.config/clifm/profiles/default`). By inspecting this variable other programs can find out if they were spawned by **clifm**. It can also be used to quickly jump into the configuration directory: `cd $CLIFM` or just `$CLIFM`. |
-| `CLIFM_PROFILE` | This variable is set to the current profile of **clifm** (if using two or more instances of **clifm** under different profiles, the last one will be used). Specially useful to develop **clifm** [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) on a per profile basis. |
-| `CLIFM_SELFILE` | The path to the current selections file. |
 | `CLIFM_PID` | This variable is set to **clifm**'s process ID (current instance). |
 | `CLIFM_VERSION` | Version number of **clifm**'s running instance. |
 | `CLIFM_COLORLESS` | Set to `1` if running colorless (either via the **NO_COLOR** or **CLIFM_NO_COLOR** environment variables, or the `--no-color` command line option). |
-| `CLIFM_PLUGINS_HELPER` | Location of the `plugins-helper` file. |
-| `CLIFM_BUS` | This variable (set immediately before running a plugin, and removed immediately afterwards) contains the path to a pipe by means of which plugins can talk to **clifm**. See the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information. |
 | `CLIFM_VIRTUAL_DIR` | This variable is set to the path to the currently used virtual directory only if (and while) the [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) function is executed. |
-| `CLIFM_LINE` | When [running a plugin via a keybinding](https://github.com/leo-arch/clifm/wiki/Advanced#b-keybindings-for-plugins), this variable holds the content of the current line buffer. For a usage example see the [xclip.sh plugin](https://github.com/leo-arch/clifm/blob/master/plugins/xclip.sh). |
 | `SHLVL` | Incremented by one each time a new shell is started. |
 | `CLIFMLVL` | Same as `SHLVL`, but specific to **clifm**. |
 
@@ -94,6 +89,7 @@ When running a plugin (since `1.20.4`), the following environment variables are 
 
 | Variable name | Description |
 | --- | --- |
+| `CLIFM_BUS` | The path to a pipe by means of which plugins can talk to **clifm** (consult the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information) |
 | `CLIFM_COLOR_SCHEME` | Set to the name of the current color scheme |
 | `CLIFM_CUR_WS` | Set to the current workspace number |
 | `CLIFM_DIRS_FIRST` | Set to **1** if `list-dirs-first` is enabled. Otherwise it is set to **0** |
@@ -102,10 +98,14 @@ When running a plugin (since `1.20.4`), the following environment variables are 
 | `CLIFM_FILTER_REVERSE` | Set to **1** if `filter-reverse` is set or to **0** otherwise (unset if no files filter is set) |
 | `CLIFM_FOLLOW_LINKS` | Set to **1** if `follow-symlinks` is enabled. Otherwise it is set to **0** |
 | `CLIFM_LIGHT_MODE` | Set to **1** if `light-mode` is enabled. Otherwise it is set to **0** |
+| `CLIFM_LINE` | When [running a plugin via a keybinding](https://github.com/leo-arch/clifm/wiki/Advanced#b-keybindings-for-plugins), this variable holds the content of the current line buffer (for a usage example see the [xclip.sh plugin](https://github.com/leo-arch/clifm/blob/master/plugins/xclip.sh)) |
 | `CLIFM_LONG_VIEW` | Set to **1** if `long-view` is enabled. Otherwise it is set to **0** |
 | `CLIFM_MAX_FILES` | Set to MAX_FILES if `max-files` is set. Unset otherwise. |
 | `CLIFM_ONLY_DIRS` | Set to **1** if `only-dirs` is enabled. Otherwise it is set to **0** |
+| `CLIFM_PLUGINS_HELPER` | Set to the path to the `plugins-helper` file |
+| `CLIFM_PROFILE` | Set to the name of the current profile |
 | `CLIFM_SEL_FILES` | Set to the number of currently selected files (unset if there are no selected files) |
+| `CLIFM_SELFILE` | The path to the current selections file |
 | `CLIFM_SHOW_HIDDEN` | Set to **1** if `show-hidden` is enabled. Otherwise it is set to **0** |
 | `CLIFM_SORT_REVERSE` | Set to **1** if `sort-reverse` is enabled. Otherwise it is set to **0** |
 | `CLIFM_SORT_STYLE` | Set to the current sorting method |
