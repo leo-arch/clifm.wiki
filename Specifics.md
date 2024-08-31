@@ -36,8 +36,8 @@ The following variables are read (if set) at initialization time:
 | `CLIFM_IFACE_COLORS` | Same as above, but for different elements of [**clifm**'s interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface).<sup>1</sup> |
 | `CLIFM_DATE_SHADES` | A comma separated list of colors used to print timestamps according to the file's age.<sup>1</sup> |
 | `CLIFM_SIZE_SHADES` | Same as above, but for file sizes.<sup>1</sup> |
-| `NO_COLOR` / `CLIFM_NO_COLOR` / `CLICOLOR` | Instruct **clifm** to run colorless. `CLICOLOR` must be set to `0`. |
-| `CLIFM_FORCE_COLOR` | Force **clifm** to use colors (even if the terminal informs that it does not support colors). |
+| `NO_COLOR` / `CLIFM_NO_COLOR` | Instruct **clifm** to run colorless. |
+| `CLIFM_FORCE_COLOR` / `CLICOLOR_FORCE` | Force **clifm** to use colors (even if the terminal informs not supporting colors). |
 | `COLORTERM` | If set to `truecolor` or `24bit` **clifm** will attempt to run in 256 color mode (using the `default-256` color scheme), provided the `ColorScheme` option in the main config file is unset. |
 | `CLIFM_HISTFILE` | Path to a custom commands history file. |
 | `CLIFM_FILTER` | Define a [files filter](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters). If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). |
