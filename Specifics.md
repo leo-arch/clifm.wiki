@@ -43,7 +43,7 @@ The following variables are read (if set) at initialization time:
 | `CLIFM_FILTER` | Define a [files filter](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters). If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). |
 | `CLIFM_SUDO_CMD` | Name of the authentication program to use (used to mount an archive, by the `prepend-sudo` function (bound by default to <kbd>Alt-v</kbd>) or to launch a new instance as root (`X` command). If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD). Example: `CLIFM_SUDO_CMD=doas clifm`. |
 | `SHELL` | An absolute path to the shell used by **clifm** to run external commands. Only shells defined in `/etc/shells` are allowed. |
-| `CLIFM_SHELL` | Same as `SHELL` (takes precedence over `SHELL`). |
+| `CLIFM_SHELL` | Same as `SHELL`, but specific to **clifm** (takes precedence over `SHELL`). |
 | `TERM` | Terminal type for which output is to be prepared. |
 | `TMPDIR` | Path to a directory where temporary files will be created. |
 | `CLIFM_TMPDIR` | Same as `TMPDIR`, but specific to **clifm** (takes precedence over `TMPDIR`). |
