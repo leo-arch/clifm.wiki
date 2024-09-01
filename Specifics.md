@@ -248,12 +248,14 @@ The following is the list of options provided by the configuration file:
 **<sup>1</sup>** List of file type indicators:
 | Indicator | File type |
 | --- | --- |
-|`/` | Directories |
-|`@` | Symbolic links |
-|`=` | Sockets |
-|`\|` | FIFO/pipes |
-|`*` | Executable files |
-|`?` | Unknown file types |
+| `/` | Directory |
+| `@` | Symbolic link |
+| `=` | Socket |
+| `\|` | FIFO/pipe |
+| `*` | Executable file |
+| `+` | Block device |
+| `-` | Character device |
+| `?` | Unknown file type |
 
 #### PROFILE FILE
 
