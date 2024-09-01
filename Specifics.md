@@ -1307,7 +1307,7 @@ Since **clifm** executes OS commands, it needs to provide a way to securely run 
 * Secure environment
 * Secure commands
 
-Both features are aimed to protect the program and the system as such from malicious input, either coming from environment variables or from indirect input, that is to say, input coming not from the command line (which is to be taken as trusted input), but from files: this is the case of default associated applications (the `mime` command), autocommands, (un)mount commands (via the `net` command), just as profile and prompt commands.
+Both features are aimed to protect the program and the system as such from malicious input, either coming from environment variables or from indirect input, that is to say, input coming not from the command line (which is to be taken as trusted input), but from files: this is the case of default associated applications (the `mime` command), plugins, autocommands, (un)mount commands (via the `net` command), just as profile and prompt commands.
 
 In an untrusted environment, an attacker could cause unexpected and insecure behavior (even command injection) using environment variables,<sup>1</sup> or inject malicious commands via indirect input, commands which will be later executed by **clifm** without the user's consent (i.e. automatically). This is why we provide a mechanism to _minimize_ this danger: if running in an untrusted environment, the secure environment and secure commands features are there to prevent (at least as far as possible) this kind of attacks.<sup>2</sup>
 
@@ -1356,13 +1356,15 @@ Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources
 
 ### B) Secure commands
 
-Some commands are automatically executed by **clifm**: (un)mount commands (via the `net` command), opening applications (via `Lira`), just as prompt, profile, and autocommands. These commands are read from a configuration file and then executed. Now, if an attacker has access to any of these files, she might force **clifm** to run any arbitrary command, and thereby possibly exposing the whole system. 
+Some commands are automatically executed by **clifm**: (un)mount commands (via the `net` command), opening applications (via `Lira`), just as prompt, profile, plugins, and autocommands. These commands are read from a configuration file and then executed. Now, if an attacker has access to any of these files, she might force **clifm** to run any arbitrary command, and thereby possibly exposing the whole system. 
 
-Every time a command is thus _automatically_ executed via the system shell (i.e. without the user's direct consent), the secure commands function performs three different, though intrinsically related tasks aimed to mitigate command injection and/or unexpected behavior:
+Every time a command is thus _automatically_ executed via the system shell (i.e. without the user's direct consent), the secure commands function performs four different, though intrinsically related tasks aimed to mitigate command injection and/or unexpected behavior:
 
-**a**) Only command _base names_ are allowed: `nano`, for instance, is allowed, while `/usr/bin/nano` is not. In this way we can guarantee that only commands found in a sanitized **PATH** (see the point `c` below) will be executed. This is done in order to prevent the execution of custom binaries/scripts, for example: `/tmp/exec_file`.
+**a**) Plugins are disabled.
 
-**b)** Commands are validated using a **whitelist** of safe characters (mostly to prevent stream redirection, conditional execution, and so on, for example, `your_command;some_injected_command`). This set of safe characters slightly vary depending on the command being executed (because they allow different syntaxes):
+**b**) Only command _base names_ are allowed: `nano`, for instance, is allowed, while `/usr/bin/nano` is not. In this way we can guarantee that only commands found in a sanitized **PATH** (see the point `d` below) will be executed. This is done in order to prevent the execution of custom binaries/scripts, for example: `/tmp/exec_file`.
+
+**c)** Commands are validated using a **whitelist** of safe characters (mostly to prevent stream redirection, conditional execution, and so on, for example, `your_command;some_injected_command`). This set of safe characters slightly vary depending on the command being executed (because they allow different syntaxes):
 
 * Net command: `a-zA-Z -_.,/=`
 * Prompt, profile, autocommands: `a-zA-Z -_.,/"'`
@@ -1372,7 +1374,7 @@ Every time a command is thus _automatically_ executed via the system shell (i.e.
 
 Commands containing _at least one_ unsafe character will be rejected. Of course, we cannot (and should not) prevent what looks like legitimate, benign commands from being executed. But we can stop commands that, in an untrusted environment, look suspicious. This is specially the case of stream redirection (`>`), pipes (`|`), sequential (`;`) and conditional execution (`&&`, `||`), command substitution (`$(cmd)`), and environment variables (`$VAR`).
 
-**c)** A [sanitized environment](#a-secure-environment) is set.
+**d)** A [sanitized environment](#a-secure-environment) is set.
 
 To enable the secure-commands mode use the `--secure-cmds` command line switch. Note that secure-environment is implied: running `clifm --secure-cmds` is equivalent to `clifm --secure-cmds --secure-env`. To run on a **fully** sanitized environment, run as follows: `--secure-cmds --secure-env-full`.
 
