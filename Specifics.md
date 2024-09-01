@@ -1356,11 +1356,11 @@ Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources
 
 ### B) Secure commands
 
-Some commands are automatically executed by **clifm**: (un)mount commands (via the `net` command), opening applications (via `Lira`), just as prompt, profile, plugins, and autocommands. These commands are read from a configuration file and then executed. Now, if an attacker has access to any of these files, she might force **clifm** to run any arbitrary command, and thereby possibly exposing the whole system. 
+Some commands are automatically executed by **clifm**: (un)mount commands (via the `net` command), opening applications (via `Lira`), plugins, just as prompt, profile, and autocommands. These commands are read from a configuration file and then executed. Now, if an attacker has access to any of these files, they might force **clifm** to run any arbitrary command, and thereby possibly exposing the whole system. 
 
 Every time a command is thus _automatically_ executed via the system shell (i.e. without the user's direct consent), the secure commands function performs four different, though intrinsically related tasks aimed to mitigate command injection and/or unexpected behavior:
 
-**a**) Plugins are disabled.
+**a**) Plugins are disabled: plugins are basically a set of external commands, and as such, inherently insecure.
 
 **b**) Only command _base names_ are allowed: `nano`, for instance, is allowed, while `/usr/bin/nano` is not. In this way we can guarantee that only commands found in a sanitized **PATH** (see the point `d` below) will be executed. This is done in order to prevent the execution of custom binaries/scripts, for example: `/tmp/exec_file`.
 
