@@ -1198,11 +1198,13 @@ pf del my_profile
 
 ## Light mode
 
-In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**<sup>1</sup> was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, **clifm** in light mode list files **40% faster**.<sup>2</sup>
+In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**<sup>1</sup> was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, **clifm** in light mode list files **40% faster**.<sup>2</sup> <sup>3</sup>
 
 <sup>1</sup> Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file, the [`lm` command](https://github.com/leo-arch/clifm/wiki/Introduction#lm) or pressing <kbd>Alt-y</kbd>.
 
-<sup>2</sup> For more performance information consult the [statistics section](https://github.com/leo-arch/clifm/wiki/Performance).
+<sup>2</sup> When using the long view, however, and since we need to display files information, **fstatat**(3) will be used anyway, so that the speed bust is mostly lost.
+
+<sup>3</sup> For more performance information consult the [statistics section](https://github.com/leo-arch/clifm/wiki/Performance).
 
 ### What is lost when running in light mode?
 
@@ -1307,7 +1309,7 @@ Since **clifm** executes OS commands, it needs to provide a way to securely run 
 * Secure environment
 * Secure commands
 
-Both features are aimed to protect the program and the system as such from malicious input, either coming from environment variables or from indirect input, that is to say, input coming not from the command line (which is to be taken as trusted input), but from files: this is the case of default associated applications (the `mime` command), plugins, autocommands, (un)mount commands (via the `net` command), just as profile and prompt commands.
+Both features are aimed to protect the program and the system as such from malicious input, either coming from environment variables or from indirect input, that is to say, input coming not from the command line (which is to be taken as trusted input), but from files: this is the case of default associated applications (the `mime` command), aliases, plugins, autocommands, (un)mount commands (via the `net` command), just as profile and prompt commands.
 
 In an untrusted environment, an attacker could cause unexpected and insecure behavior (even command injection) using environment variables,<sup>1</sup> or inject malicious commands via indirect input, commands which will be later executed by **clifm** without the user's consent (i.e. automatically). This is why we provide a mechanism to _minimize_ this danger: if running in an untrusted environment, the secure environment and secure commands features are there to prevent (at least as far as possible) this kind of attacks.<sup>2</sup>
 
@@ -1356,7 +1358,7 @@ Consult the [resources section](https://github.com/leo-arch/clifm/wiki/Resources
 
 ### B) Secure commands
 
-Some commands are automatically executed by **clifm**: (un)mount commands (via the `net` command), opening applications (via `Lira`), plugins, just as prompt, profile, and autocommands. These commands are read from a configuration file and then executed. Now, if an attacker has access to any of these files, they might force **clifm** to run any arbitrary command, and thereby possibly exposing the whole system. 
+Some commands are automatically executed by **clifm**: (un)mount commands (via the `net` command), opening applications (via `Lira`), aliases, and plugins, just as prompt, profile, and autocommands. These commands are read from a configuration file and then executed. Now, if an attacker has access to any of these files, they might force **clifm** to run any arbitrary command, and thereby possibly exposing the whole system. 
 
 Every time a command is thus _automatically_ executed via the system shell (i.e. without the user's direct consent), the secure commands function performs four different, though intrinsically related tasks aimed to mitigate command injection and/or unexpected behavior:
 
