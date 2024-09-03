@@ -206,19 +206,19 @@ The following codes are used for different elements of [**clifm**'s interface](h
 
 Color codes are basically traditional [ANSI color codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#color-codes) less the escape character and the final `m`. Thus, for instance, if you want non-empty directories to be bold blue, add this to the `FiletypeColors` line in the corresponding color scheme file:
 ```sh
-di=01;34
+di=1;34
 ```
 
 If you want ELN's to be red, add this code to the `InterfaceColors` line:
 
 ```sh
-el=00;31
+el=0;31
 ```
 
 Color codes can be used for file extensions as well (regular files only) using this format: `*.ext=color`. For example, to print C source files in bold green, add this to the `ExtColors` line in the corresponding color scheme file:
 
 ```sh
-*.c=01;32
+*.c=1;32
 ```
 
 **Note**: Non-accessible (non-readable by the current user), executable (including SUID and SGID) files, and files with capabilities take precedence over file extensions. For example, the file `file.mp3`, if executable, will be printed using the color code associated to executable files (`ex`) even if there is a color code associated to `.mp3` files.
@@ -836,7 +836,7 @@ Colorization is made using either of the two following methods:
 
 **1**) Bash-style full escape sequences. For example, `\[\e[1;31m\]`, for bold red.
 
-**2**) Using the `%{COLOR}` syntax, where COLOR is:
+**2**) (Since 1.20.5) Using the `%{COLOR}` syntax, where COLOR is:
 
 **a**) A color name/attribute.
 
@@ -846,13 +846,13 @@ Attribute names: `reset`, `bold`, `dim`, `italic`, `underline`, `reverse`.
 
 For instance `%{reset}%{bold}%{red}`.
 
-**b**) A number in the range 0-255 (256-colors). E.g. `%{196}`.
+**b**) A number in the range 0-255 (256-colors). E.g., `%{196}`.
 
-**c**) A `#` followed by a six digits hexadecimal number (#RRGGBB). E.g. `%{#ff0000}`.
+**c**) A `#` followed by a six digits hexadecimal number (#RRGGBB). E.g., `%{#ff0000}`.
 
 Attribute names can be used in all the three cases. E.g., `%{bold}%{red}`, `%{dim}%{196}`, or `%{reverse}%{#ff0000}`
 
-A single attribute can also be added to any of the three color forms via a single character prefix followed by a colon (`:`). Allowed prefixes are:
+A single attribute can also be added to any of the three color forms via a single character prefix followed by a colon (`:`).
 
 | Prefix | Description |
 | --- | --- |
@@ -866,9 +866,9 @@ A single attribute can also be added to any of the three color forms via a singl
 
 For example, `%{d:red}` for dimmed red, or `%{u:#ff0000}` for underlined red.
 
-To specify two or more attributes use the standalone attribute names. E.g., `%{bold}%{u:green}` or `%{bold}%{underline}%{green}`.
+To specify **two or more attributes** use the standalone attribute names. E.g., `%{bold}%{u:green}` or `%{bold}%{underline}%{green}`.
 
-To specify a background color (instead of foreground), use the `k:` prefix. E.g., `%{u:red}%{k:blue}` will print underlined red on a blue background.
+To specify a **background color** (instead of foreground), use the `k:` prefix. E.g., `%{u:red}%{k:blue}` will print underlined red on a blue background.
 
 By default, for example, **clifm**'s prompt line is this: 
 
