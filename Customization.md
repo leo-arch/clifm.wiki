@@ -834,23 +834,46 @@ Escape codes for prompt notifications, mostly used for custom prompts which need
 
 Colorization is made using either of the two following methods:
 
-**1**) Bash-style full escape sequences. For example, `\[\e[1;31m\]`, for bold red.
+**1**) Bash-style full escape sequences. For example:
+
+```
+\[\e[1;31m\] # Bold red
+Or, for a 24-bit color:
+\[e[1;38;5;128;37;45m\]
+```
 
 **2**) (Since 1.20.5) Using the `%{COLOR}` syntax, where COLOR is:
 
-**a**) A color name/attribute.
+ **a**) A color/attribute name.
 
-Color names: `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`
+ Color names: `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`
 
-Attribute names: `reset`, `bold`, `dim`, `italic`, `underline`, `reverse`.
+ Attribute names: `reset`, `bold`, `dim`, `italic`, `underline`, `reverse`.
 
-For instance `%{reset}%{bold}%{red}`.
+ For instance:
+```
+%{reset}%{bold}%{red}
+```
 
-**b**) A number in the range 0-255 (256-colors). E.g., `%{196}`.
+**b**) A number in the range 0-255 (256-colors). E.g.:
 
-**c**) A `#` followed by a six digits hexadecimal number (#RRGGBB). E.g., `%{#ff0000}`.
+```
+%{196}
+```
 
-Attribute names can be used in all the three cases. E.g., `%{bold}%{red}`, `%{dim}%{196}`, or `%{reverse}%{#ff0000}`
+**c**) A `#` followed by a six digits hexadecimal number (#RRGGBB). E.g.:
+
+```
+%{#ff0000}
+```
+
+Attribute names can be used in all the three cases. E.g.:
+
+```
+%{bold}%{red}
+%{dim}%{196}
+%{reverse}%{#ff0000}
+```
 
 A single attribute can also be added to any of the three color forms via a single character prefix followed by a colon (`:`).
 
@@ -864,11 +887,26 @@ A single attribute can also be added to any of the three color forms via a singl
 | r | Reverse |
 | u | Underline |
 
-For example, `%{d:red}` for dimmed red, or `%{u:#ff0000}` for underlined red.
+For example:
 
-To specify **two or more attributes** use the standalone attribute names. E.g., `%{bold}%{u:green}` or `%{bold}%{underline}%{green}`.
+```
+%{d:red} # for dimmed red
+%{u:#ff0000} # for underlined red
+```
+To specify **two or more attributes** use the standalone attribute names. E.g.:
 
-To specify a **background color** (instead of foreground), use the `k:` prefix. E.g., `%{u:red}%{k:blue}` will print underlined red on a blue background.
+```
+%{bold}%{u:green}
+Or,
+%{bold}%{underline}%{green}
+```
+
+To specify a **background color** (instead of foreground), use the `k:` prefix. E.g.:
+
+```
+%{u:red}%{k:blue}
+```
+will print underlined red on a blue background.
 
 By default, for example, **clifm**'s prompt line is this: 
 
