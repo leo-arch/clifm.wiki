@@ -729,7 +729,7 @@ The prompt (both regular and warning ones) is taken from the `Prompt` line in th
 prompt=clifm
 
 # By code
-prompt="\e[0;31m> \e[0m"
+prompt="%{b:red}> %{reset}"
 ```
 
 Prompt names are defined in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm) and can be listed via the `prompt list` (or `prompt list <TAB>`) command. \
@@ -757,7 +757,9 @@ Prompt="security-scanner"
 
 ### 2. The prompt code
 
-A prompt code, both for the regular and the warning ones, is build following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), string literals, and escape codes can be used to build the prompt line and its colors. This is the list of supported escape codes:
+A prompt code, both for the regular and the warning ones, is built following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), string literals, color notation (see below), and ANSI escape sequences can be used to build the prompt line.
+
+#### a. Escape codes
 
 | Escape code | Description |
 | --- | --- |
@@ -828,13 +830,53 @@ Escape codes for prompt notifications, mostly used for custom prompts which need
 
 **Note**: Except for `\#`, nothing is printed if the number is zero (i.e. no selected, no trashed files, and so on).
 
+#### b. Colors
+
+Colorization is made using either of the two following methods:
+
+**1**) Bash-style full escape sequences. For example, `\[\e[1;31m\]`, for bold red.
+
+**2**) Using the `%{COLOR}` syntax, where COLOR is:
+
+**a**) A color name/attribute.
+
+Color names: `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`
+
+Attribute names: `reset`, `bold`, `dim`, `italic`, `underline`, `reverse`.
+
+For instance `%{reset}%{bold}%{red}`.
+
+**b**) A number in the range 0-255 (256-colors). E.g. `%{196}`.
+
+**c**) A `#` followed by a six digits hexadecimal number (#RRGGBB). E.g. `%{#ff0000}`.
+
+Attribute names can be used in all the three cases. E.g., `%{bold}%{red}`, `%{dim}%{196}`, or `%{reverse}%{#ff0000}`
+
+A single attribute can also be added to any of the three color forms via a single character prefix followed by a colon (`:`). Allowed prefixes are:
+
+| Prefix | Description |
+| --- | --- |
+| b | Bold |
+| d | Dim |
+| i | Italic |
+| k | bacKground |
+| n | Normal/reset |
+| r | Reverse |
+| u | Underline |
+
+For example, `%{d:red}` for dimmed red, or `%{u:#ff0000}` for underlined red.
+
+To specify two or more attributes use the standalone attribute names. E.g., `%{bold}%{u:green}` or `%{bold}%{underline}%{green}`.
+
+To specify a background color (instead of foreground), use the `k:` prefix. E.g., `%{u:red}%{k:blue}` will print underlined red on a blue background.
+
 By default, for example, **clifm**'s prompt line is this: 
 
 | Code string | Look |
 | --- | --- |
-| `\[\e[0m\][\S\[\e[0m\]]\l \A \u:\H \[\e[0;36m\]\w\n\[\e[0m\]<\z\[\e[0m\]> \[\e[0;34m\]\$ \[\e[0m\]` | ![prompt](https://i.postimg.cc/ZKNZVnxz/prompt2.png) |
+| `%{reset}\I[\S%{reset}]\l \A \u:\H %{cyan}\w%{reset}\n<\z%{reset}> %{blue}\$%{reset} ` | ![prompt](https://i.postimg.cc/ZKNZVnxz/prompt2.png) |
 
-A more "classic" prompt could be construed as follows:
+A more "classic" prompt could be built as follows:
 
 ```sh
 \u@\h \w> 
@@ -892,7 +934,7 @@ The code for each of these prompts can be found in the [prompts file](https://gi
 We all want to keep our systems safe. One of the many ways to get a bit of safety is by checking that there is no file in our file system that could somehow compromise our machines. SUID, SGID, executable, and world-writable files are to be count among these dangers.<sup>1</sup> This is why it could be useful to build a little files scanner for our prompt using the above mentioned files statistics escape codes. This is the code for our scanner:
 
 ```sh
-\[\e[0m\]\[\e[1;31m\]\U\[\e[0m\]:\[\e[1;33m\]\G\[\e[0m\]:\[\e[1;32m\]\O\[\e[0m\]:\[\e[1;34m\]\X\[\e[0m\]
+%{reset}%{b:red}\U%{reset}:%{b:yellow}\G%{reset}:%{b:green}\O%{reset}:%{b:blue}\X%{reset}
 ```
 
 By adding this code to our prompt line, we get something like this:
