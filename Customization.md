@@ -838,7 +838,9 @@ Colorization is made using either of the two following methods:
 
 ```
 \[\e[1;31m\] # Bold red
+```
 Or, for a 24-bit color:
+```
 \[e[1;38;5;128;37;45m\]
 ```
 
@@ -861,7 +863,7 @@ Or, for a 24-bit color:
 %{196}
 ```
 
-**c**) A `#` followed by a three/six digits hexadecimal number. E.g.:
+**c**) A `#` followed by either a three or six digits hexadecimal number. E.g.:
 
 ```
 %{#ff0000}
@@ -875,7 +877,7 @@ Attribute names can be used in all the three cases. E.g.:
 %{reverse}%{#ff0000}
 ```
 
-A single attribute can also be added to any of the three color forms via a single character prefix followed by a colon (`:`).
+A single attribute can also be added via a character prefix followed by a colon (`:`).
 
 | Prefix | Description |
 | --- | --- |
@@ -914,7 +916,7 @@ By default, for example, **clifm**'s prompt line is this:
 | --- | --- |
 | `%{reset}\I[\S%{reset}]\l \A \u:\H %{cyan}\w%{reset}\n<\z%{reset}> %{blue}\$%{reset} ` | ![prompt](https://i.postimg.cc/ZKNZVnxz/prompt2.png) |
 
-A more "classic" prompt could be built as follows:
+A more "classic" prompt can be built as follows:
 
 ```sh
 \u@\h \w> 
