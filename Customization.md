@@ -275,7 +275,7 @@ means that directories (`di`) will be printed in bold (`1`) red (`160`).
 
 #### Hex color codes
 
-Six digits hexadecimal color codes are also supported using this format: `#RRGGBB[-[1-9]]`, where `1-9` is a display attribute (only one attribute is allowed). For example, to get underlined red ELN's:
+Three/six digits hexadecimal color codes are also supported using this format: `#RRGGBB[-[1-9]]` (or `#RGB[-[1-9]]`), where `1-9` is a display attribute (only a single attribute is allowed). For example, to get underlined red ELN's:
 
 ```
 el=#ff0000-4
@@ -861,7 +861,7 @@ Or, for a 24-bit color:
 %{196}
 ```
 
-**c**) A `#` followed by a six digits hexadecimal number (#RRGGBB). E.g.:
+**c**) A `#` followed by a three/six digits hexadecimal number. E.g.:
 
 ```
 %{#ff0000}
