@@ -831,55 +831,23 @@ Once you quit **clifm**, your shell will automatically change to the last visite
 
 ## File picker
 
-This file picker function allows you to use **clifm** as a file selector or picker for another shell command.
+The [file picker plugin](https://github.com/leo-arch/clifm/blob/master/plugins/file_picker.sh) allows you to use **clifm** as a file selector/picker for another shell command or program.
 
-1) Customize the below function (you can find it in `/usr/share/clifm/functions/file_picker.sh`) as you need:
-
-```sh
-p() {
-	# Options to be passed to clifm
-	CLIFM_OPTIONS=""
-
-	clifm $CLIFM_OPTIONS
-	sel_file="$(find "${XDG_CONFIG_HOME:=${HOME}/.config}/clifm" -name 'selbox*')"
-	if [ -z "$sel_file" ]; then
-		sel_file="$(find /tmp/clifm -name 'selbox*')"
-	fi
-
-	if [ -f "$sel_file" ]; then
-		cmd=""
-		while [ -z "$cmd" ]; do
-			printf "Enter command ('q' to quit): "
-			read -r cmd
-		done
-
-		[ "$cmd" != "q" ] && sed 's/ /\\ /g' "$sel_file" | xargs $cmd
-		rm -- "$sel_file"
-	else
-		printf "No selected files\n" >&2
-	fi
-}
-```
-
-2) Source the file:
+Usage:
 
 ```sh
-source /usr/share/clifm/functions/file_picker.sh
+file_picker.sh [FILE]
 ```
 
-or copy the function to your shell configuration file (e.g., `.bashrc`, `.zshrc`, etc).
+**Clifm** will be executed as usual. Select the files you need and exit. If FILE is specified, selected files are written to FILE, or to stdout otherwise.
 
-3) Restart your shell for changes to take effect.
-4) Run the `p` function:
+Note that by default `xterm` is used as terminal emulator. Edit the plugin file and set the CLIFM_TERM variable to your preferred terminal application (you can also set **CLIFM_TERM** as an environment variable).
+
+Example usage:
 
 ```sh
-p
+ls -ld $(file_picker.sh)
 ```
-
-(yes, just `p`)
-
-**Clifm** will be executed: select the files you need and quit via the `q` command \
-You will be asked for a command to execute over selected files, for example: `ls -l`
 
 ---
 
