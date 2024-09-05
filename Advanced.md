@@ -843,7 +843,7 @@ file_picker.sh [FILE]
 
 Note that by default `xterm` is used as terminal emulator. Edit the plugin file and set the CLIFM_TERM variable to your preferred terminal application (you can also set **CLIFM_TERM** as an environment variable).
 
-Example usage:
+Usage example:
 
 ```sh
 ls -ld $(file_picker.sh)
