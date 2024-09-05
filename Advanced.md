@@ -841,11 +841,16 @@ file_picker.sh [FILE]
 
 **Clifm** will be executed as usual. Select the files you need and exit. If FILE is specified, selected files are written to FILE, or to stdout otherwise.
 
-Note that by default `xterm` is used as terminal emulator. Edit the plugin file and set the CLIFM_TERM variable to your preferred terminal application (you can also set **CLIFM_TERM** as an environment variable).
-
 Usage example:
 
 ```sh
+ls -ld $(file_picker.sh)
+```
+
+Note that by default `xterm` is used as terminal emulator. Edit the plugin file and set the CLIFM_TERM variable to your preferred terminal application (you can also set **CLIFM_TERM** as an environment variable). For example:
+
+```sh
+export CLIFM_TERM="alacritty"
 ls -ld $(file_picker.sh)
 ```
 
