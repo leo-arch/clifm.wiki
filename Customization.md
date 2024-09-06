@@ -850,7 +850,7 @@ Or, for a 24-bit color:
 
  Color names: `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`
 
- Attribute names: `reset`, `bold`, `dim`, `italic`, `underline`, `reverse`.
+ Attribute names: `reset`, `bold`, `dim`, `italic`, `underline`, `reverse`, `strike`.
 
  For instance:
 ```
@@ -881,13 +881,14 @@ A single attribute can also be added via a character prefix followed by a colon 
 
 | Prefix | Description |
 | --- | --- |
-| b | Bold |
-| d | Dim |
-| i | Italic |
-| k | bacKground |
-| n | Normal/reset |
-| r | Reverse |
-| u | Underline |
+| `b` | Bold |
+| `d` | Dim |
+| `i` | Italic |
+| `k` | bacKground |
+| `n` | Normal/reset |
+| `r` | Reverse |
+| `s` | Strike |
+| `u` | Underline |
 
 For example:
 
@@ -909,6 +910,13 @@ To specify a **background color** (instead of foreground), use the `k:` prefix. 
 %{u:red}%{k:blue}
 ```
 will print underlined red on a blue background.
+
+Excluding the `n` and `k` prefixes, writing a prefix in **uppercase** turns off _only_ the corresponding attribute (unlike `n`, which turns off _all_ attributes). For example:
+
+```
+%{b:red}%{k:blue}text%{B:red}text
+```
+will print "text" twice, first in bold red on a blue background, and then in red (no bold) keeping the blue background. 
 
 By default, for example, **clifm**'s prompt line is this: 
 
