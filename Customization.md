@@ -779,9 +779,10 @@ A prompt code, both for the regular and the warning ones, is built following alm
 | `\T` | The time, in 12-hour HH:MM:SS format |
 | `\@` | The time, in 12-hour am/pm format |
 | `\A` | The time, in 24-hour HH:MM format |
-| `\w` | The full current working directory, with **HOME** abbreviated with a tilde |
-| `\W` | The basename of $PWD, with $HOME abbreviated with a tilde |
-| `\p` | A mix of the two above, it abbreviates the current working directory only if longer than `PathMax` (a value defined in the configuration file). |
+| `\w` | The full current working directory, with **$HOME** abbreviated with a tilde (`~`) |
+| `\W` | The basename of the current working directory, with **$HOME** abbreviated with a tilde |
+| `\p` | A mix of the two above, it abbreviates the current working directory only if longer than 40 characters. To change this value set the **CLIFM_PROMPT_P_MAX_PATH** environment variable to a value greater than zero. |
+| `\f` | Abbreviate every path component but the last to a single character. To change the number of characters per path component, set the **CLIFM_PROMPT_F_DIR_LEN** environment variable to a value greater than zero (defaults to 1). To keep some path components unshortened, set the **CLIFM_PROMPT_F_FULL_LEN_DIRS** to a value greater than zero (defaults to 1). |
 | `\z` | Exit code of the last executed command (colored according to `xs` (success) and `xf` (failure) codes in the `InterfaceColors` section in the color scheme file) |
 | `\i` | The value of **CLIFMLVL** (number of nested instances of **clifm**) |
 | `\I` | Same as `\i`, but formatted as `(n)` (nothing is printed if **CLIFMLVL** is 1) |
