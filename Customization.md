@@ -757,7 +757,7 @@ Prompt="security-scanner"
 
 ### 2. The prompt code
 
-A prompt code, both for the regular and the warning ones, is built following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), string literals, color notation (see below), and ANSI escape sequences can be used to build the prompt line.
+A prompt code, both for the regular and the warning ones, is built following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), prompt modules (in the form `${module}`), string literals, color notation (see below), and ANSI escape sequences can be used to build the prompt line.
 
 #### a. Escape codes
 
@@ -928,13 +928,39 @@ By default, for example, **clifm**'s prompt line is this:
 A more "classic" prompt can be built as follows:
 
 ```sh
-\u@\h \w> 
+%{green}\u@\h %{blue}\w%{reset}> 
 ```
 
-or, using now command substitution:
+#### c. Prompt modules and command substitution
 
-```sh
-$(whoami)@$(hostname) $(pwd)> 
+Since escape codes are limited and internal to **Clifm**, prompt modules and command substitution are designed to provide external information to the prompt.
+
+While command substitution work much like in regular shells, invoking shell commands (e.g. `$(uname -s)`), prompt modules are programs/scripts located in the plugins directory (either local or system wide).
+
+To run a prompt module write `${NAME}`. For example, to run the git prompt module: `${m_git_prompt_status}`. **Clifm** will look for this module in the local plugins directory (`~/.config/clifm/plugins`), and, if not found, in the data directory (usually, `/usr/local/share/clifm/plugins`). 
+
+Note that you can also run a prompt module using command substitution, in which case you need to indicate the path to the module. For example, instead of
+
+```
+${m_git_prompt_status}
+```
+
+you can write
+
+```
+$(/usr/local/share/clifm/plugins/m_git_prompt_status)
+```
+
+By way of example, you can build a classic prompt using command substitution as follows:
+
+```
+$(whoami)@$(hostname) $(pwd)>
+```
+
+If you want to add git status information to this prompt, use the git prompt module:
+
+```
+$(whoami)@$(hostname) $(pwd) (${m_git_prompt_status})>
 ```
 
 ### 3. Advanced prompt customization
