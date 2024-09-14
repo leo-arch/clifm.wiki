@@ -784,6 +784,7 @@ A prompt code, both for the regular and the warning ones, is built following alm
 | `\p` | A mix of the two above, it abbreviates the current working directory only if longer than 40 characters. To change this value set the **CLIFM_PROMPT_P_MAX_PATH** environment variable to a value greater than zero. |
 | `\f` | Abbreviate every path component but the last to a single character. To change the number of characters per path component, set the **CLIFM_PROMPT_F_DIR_LEN** environment variable to a value greater than zero (defaults to 1). To keep some path components unshortened, set the **CLIFM_PROMPT_F_FULL_LEN_DIRS** to a value greater than zero (defaults to 1). |
 | `\z` | Exit code of the last executed command (colored according to `xs` (success) and `xf` (failure) codes in the `InterfaceColors` section in the color scheme file) |
+| `\b` | Execution time of the last command (in seconds). Use the **CLIFM_PROMPT_B_MIN** environment variable to print times only if bigger than the specified value (defaults to 0, i.e., print always), and the **CLIFM_PROMPT_B_PRECISION** variable to print only the specified value of decimal places (defaults to 2). |
 | `\i` | The value of **CLIFMLVL** (number of nested instances of **clifm**) |
 | `\I` | Same as `\i`, but formatted as `(n)` (nothing is printed if **CLIFMLVL** is 1) |
 | `\$` | `#`, if the effective user ID is 0 (root), and `$` otherwise |
