@@ -1115,6 +1115,24 @@ clifm -w4 /etc
 
 By default, the prompt displays the current workspace number (or name, if defined) enclosed in square brackets, as shown in [interface description image](https://github.com/leo-arch/clifm/wiki/Introduction#interface).
 
+### The _w:_ construct
+
+To directly operate on a workspace (namely, the path it points to) you can use the `w:` construct followed by the workspace number or name. For example, to copy all .png files in the current directory to the third workspace (the directory it point to) you can enter:
+
+```
+c *.png w:3
+```
+
+which is crearly easier and shorter than the alternative procedure:
+
+```
+s *.png
+ws 3
+c sel
+```
+
+Press <kbd>TAB</kbd> after `w:` to get the list of available workspaces: `w:<TAB>`.
+
 ### Workspace settings
 
 #### 1. Autocommands
