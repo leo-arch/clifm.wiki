@@ -852,12 +852,30 @@ Or, for a 24-bit color:
 
  Color names: `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`
 
- Attribute names: `reset`, `bold`, `dim`, `italic`, `underline`, `reverse`, `strike`.
+ Attribute names: `bold`, `dim`, `italic`, `underline`, `reverse`, `strike`.
 
  For instance:
 ```
-%{reset}%{bold}%{red}
+%{bold}%{red}
 ```
+
+Removing a **specific** attribute can be done using any of the following keywords:
+
+`freset`: set Foreground color to terminal default \
+`kreset`: set bacKground color to terminal default \
+`ureset`: remove Underline attribute \
+`ireset`: remove Italic attribute \
+`breset`: remove Bold attribute \
+`dreset`: remove Dim attribute \
+`sreset`: remove Strikethrough attribute \
+`rreset`: remove Reverse attribute \
+`reset`:  reset **all** attributes to terminal default values
+
+For example: 
+```
+%{bold}%{underline}%{red}text%{ureset}text%{reset}
+```
+prints `text` twice, first in a bold underlined red, and then in bold red (no underline).
 
 **b**) A number in the range 0-255 (256-colors). E.g.:
 
@@ -913,12 +931,12 @@ To specify a **background color** (instead of foreground), use the `k:` prefix. 
 ```
 will print underlined red on a blue background.
 
-Excluding the `n` and `k` prefixes, writing a prefix in **uppercase** turns off _only_ the corresponding attribute (unlike `n`, which turns off _all_ attributes). For example:
+Writing a prefix in **uppercase** turns off _only_ the corresponding attribute (unlike `n`, which turns off _all_ attributes). For example:
 
 ```
 %{b:red}%{k:blue}text%{B:red}text
 ```
-will print "text" twice, first in bold red on a blue background, and then in red (no bold) keeping the blue background. 
+will print `text` twice, first in bold red on a blue background, and then in red (no bold) keeping the blue background. Note that `N` sets the foreground color to the terminal default value, while `K` sets the background color to the terminal default value.
 
 By default, for example, **clifm**'s prompt line is this: 
 
