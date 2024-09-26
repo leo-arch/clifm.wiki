@@ -846,36 +846,26 @@ Or, for a 24-bit color:
 \[e[1;38;5;128;37;45m\]
 ```
 
-**2**) (Since 1.20.5) Using the `%{COLOR}` syntax, where COLOR is:
+**2**) (Since 1.21) Using the `%{COLOR}` syntax, where COLOR is:
 
  **a**) A color/attribute name.
 
- Color names: `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`
+ **Color names**: `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`
 
- Attribute names: `bold`, `dim`, `italic`, `underline`, `reverse`, `strike`.
+ To get the full-brightness variant of any of the above colors use the `br` prefix followed by the color name (e.g.: `brblue` or `brblack`). \
+ Note that `brblack` has has higher brightness than `black` (close to gray).
 
- For instance:
-```
-%{bold}%{red}
-```
+ **Attribute names**: `bold`, `dim`, `italic`, `underline`, `reverse`, `strike`.
 
-Removing a **specific** attribute can be done using any of the following keywords:
+ To disable **a specific** attribute use the `no` prefix followed by the attribute name (e.g.: `nounderline` or `nobold`).
 
-`freset`: set Foreground color to terminal default \
-`kreset`: set bacKground color to terminal default \
-`ureset`: remove Underline attribute \
-`ireset`: remove Italic attribute \
-`breset`: remove Bold attribute \
-`dreset`: remove Dim attribute \
-`sreset`: remove Strikethrough attribute \
-`rreset`: remove Reverse attribute \
-`reset`:  reset **all** attributes to terminal default values
+ To disable **all** previous attributes use the `reset` keyword.
 
 For example: 
 ```
-%{bold}%{underline}%{red}text%{ureset}text%{reset}
+%{bold}%{underline}%{brred}text%{nounderline}text%{reset}
 ```
-prints `text` twice, first in a bold underlined red, and then in bold red (no underline).
+prints `text` twice, first in a bold underlined bright red, and then in a bold bright red (no underline), disabling all attributes afterwards. 
 
 **b**) A number in the range 0-255 (256-colors). E.g.:
 
@@ -936,7 +926,8 @@ Writing a prefix in **uppercase** turns off _only_ the corresponding attribute (
 ```
 %{b:red}%{k:blue}text%{B:red}text
 ```
-will print `text` twice, first in bold red on a blue background, and then in red (no bold) keeping the blue background. Note that `N` sets the foreground color to the terminal default value, while `K` sets the background color to the terminal default value.
+will print `text` twice, first in bold red on a blue background, and then in red (no bold) keeping the blue background. \
+Note that `N` sets the _foreground_ color to the default terminal value, while `K` sets the _background_ color to the default terminal value.
 
 By default, for example, **clifm**'s prompt line is this: 
 
