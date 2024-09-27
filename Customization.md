@@ -836,7 +836,7 @@ Escape codes for prompt notifications, mostly used for custom prompts which need
 
 Colorization is made using either of the two following methods:
 
-**1**) Bash-style full escape sequences. For example:
+**1**) Bash-style ANSI escape codes. For example:
 
 ```
 \[\e[1;31m\] # Bold red
@@ -845,6 +845,8 @@ Or, for a 24-bit color:
 ```
 \[e[1;38;5;128;37;45m\]
 ```
+
+Note that `\[` and `\]` are used to indicate that the string is made of non-printing characters.
 
 **2**) (Since 1.21) Using the `%{COLOR}` syntax, where COLOR is:
 
@@ -866,6 +868,13 @@ For example:
 %{bold}%{underline}%{brred}text%{nounderline}text%{reset}
 ```
 prints `text` twice, first in a bold underlined bright red, and then in a bold bright red (no underline), disabling all attributes afterwards. 
+
+Use the special `fgreset` and `bgreset` keywords to set the foreground and background color respectively to the default terminal value. For example:
+
+```
+%{k:red}%{blue}text%{bgreset}
+```
+prints `text` in blue on a red background, and then resets the background color (keeping the foreground color). 
 
 **b**) A number in the range 0-255 (256-colors). E.g.:
 
