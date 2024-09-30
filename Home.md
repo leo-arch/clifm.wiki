@@ -34,6 +34,7 @@
     - [ELN (entry list number)](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns)
     - [Navigation](https://github.com/leo-arch/clifm/wiki/Common-Operations#navigation)
     - [Opening files](https://github.com/leo-arch/clifm/wiki/Common-Operations#opening-files)
+    - [Sorting files](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort)
     - [Basic file operations](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-operations)
     - [Selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection)
     - [Search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching)
