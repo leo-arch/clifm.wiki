@@ -722,7 +722,7 @@ When running colorless this way, no ANSI escape code is used (exception made of 
 
 ### 1. Setting your prompt
 
-The prompt (both regular and warning ones) is taken from the `Prompt` line in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm). This line could be set to either a prompt name or a [prompt code](#2-the-prompt-code). Example:
+The prompt is taken from the `Prompt` line in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm). This line could be set to either a prompt name or a [prompt code](#2-the-prompt-code). Example:
 
 ```sh
 # By name
@@ -743,9 +743,10 @@ Each prompt includes these values:
 | --- | --- |
 | | The name of the prompt (in square brackets). Example: `[my_cool_prompt]`. This name is to be used to invoke this prompt in the color scheme file as described below |
 | `RegularPrompt` | The code used to build the regular prompt. Consult the [prompt code](#2-the-prompt-code) and [advanced prompt customization](#3-advanced-prompt-customization) sections below |
-| `Notifications` | Set to either `true` or `false`, it tells **clifm** whether to automatically insert [notifications](#4-prompt-notifications) at the left of the prompt. You might need to set this option to `false` if building a custom prompt. See the examples provided by the prompt file |
-| `EnableWarningPrompt` | Set to either `true`  or `false`, it says whether **clifm** should switch to an alternative prompt used to highlight invalid/non-existent command names as you type. See the [warning prompt section](#5-the-warning-prompt) below |
-| `WarningPrompt` | The code used to build the warning prompt. If `EnableWarningPrompt` is set to `false`, this line will be ignored |
+| `Notifications` | Set to either `true` or `false`, it tells **clifm** whether to automatically insert [notifications](#4-prompt-notifications) at the left of the prompt. You might need to set this option to `false` if building a custom prompt. See the examples provided by the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm). |
+| `RightPrompt` | The code used to build the right prompt. See the [right prompt section](#6-the-right-prompt) below for details.|
+| `EnableWarningPrompt` | Set to either `true`  or `false`, it says whether **clifm** should switch to an alternative prompt used to highlight invalid/non-existent command names as you type. See the [warning prompt section](#5-the-warning-prompt) below for details. |
+| `WarningPrompt` | The code used to build the warning prompt. If `EnableWarningPrompt` is set to `false`, this line will be ignored. |
 
 To permanently set a given prompt, set `Prompt` in the color scheme file (via `cs edit`) to the name of the prompt you like, for example:
 
@@ -757,7 +758,7 @@ Prompt="security-scanner"
 
 ### 2. The prompt code
 
-A prompt code, both for the regular and the warning ones, is built following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), prompt modules (in the form `${module}`), string literals, color notation (see below), and ANSI escape sequences can be used to build the prompt line.
+A prompt code (for the regular, right, and warning prompts) is built following almost the same escape codes and rules used by the Bash prompt, except that it does not accept shell functions (like conditionals and loops). Command substitution (in the form `$(cmd)`), prompt modules (in the form `${module}`), string literals, color notation (see below), and ANSI escape sequences can be used to build the prompt line.
 
 #### a. Escape codes
 
@@ -1080,6 +1081,16 @@ The warning prompt could be customized by means of the same rules used by [the r
 To disable this feature use the `--no-warning-prompt` command line option or set the `WarningPrompt` option to `false` in prompts file. 
 
 **NOTE**: Bear in mind that the warning prompt depends on the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), so that it won't be available if this system is disabled.
+
+### 6. The right prompt
+
+The right prompt is just like the regular prompt, but printed on the right side of the screen. A few caveats:
+
+1. Right prompts only work with multiline regular prompts (in the case of a single line regular prompt, the right prompt is not printed).
+2. Multiple lines are not supported by right prompts (only the first line will be printed).
+3. If the decoded right prompt exceeds the amount of available terminal columns, the prompt is not printed.
+
+For a concrete usage example see the `info` prompt in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm).
 
 ---
 
