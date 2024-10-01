@@ -52,6 +52,7 @@
   - [Actions (plugins)](https://github.com/leo-arch/clifm/wiki/Specifics#actions)
   - [Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands)
   - [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles)
+  - [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases)
   - [TAB completion (includes _fzf_ integration)](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions)
   - [_Gemini_, the auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions)
   - [Syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting)
