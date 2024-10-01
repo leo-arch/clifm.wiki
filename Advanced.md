@@ -483,7 +483,7 @@ ft !.*~$
 
 **Note**: Only the second procedure provides a permanent files filter.
 
-To filter by file type, instead of file name, use the `=` keyword. For example, to list only symbolic links in the current directory
+To filter by file type, instead of file name, use the `=` keyword (see below). For example, to list only symbolic links in the current directory
 
 ```sh
 ft =l
@@ -590,11 +590,14 @@ Available file type characters:
 | `c` | Character devices |
 | `C` | Files with capabilities<sup>1</sup> <sup>2</sup> |
 | `d` | Directories |
-| `D` | Doors (Solaris only) |
+| `D` | Empty directories |
+| `O` | Doors (Solaris only) |
 | `f` | Regular files |
+| `F` | Empty regular files |
 | `g` | SGID files<sup>2</sup> |
 | `h` | Multi-hardlink files (directories excluded) |
 | `l` | Symbolic links |
+| `L` | Broken symbolic links |
 | `o` | Other-writable files<sup>2</sup> |
 | `p` | FIFO/pipes |
 | `s` | Sockets |
