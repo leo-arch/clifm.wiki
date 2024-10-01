@@ -37,21 +37,21 @@
 
 ---
 ## **Clifm** specifics
+[Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
+[Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-je) \
+[Resource opener (file launcher)](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) \
+[Actions (plugins)](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
+[Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) \
+[Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \
+[Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) \
 [The prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) \
-[Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) \
 [TAB completion (with _fzf_ integration)](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
 [Auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) \
 [Syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) \
 [File tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) \
-[Actions (plugins)](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
-[Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-je) \
-[Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) \
-[Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \
-[Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) \
 [File names cleaner](https://github.com/leo-arch/clifm/wiki/Introduction#bb-bleach) \
 [Fastback and backdir](https://github.com/leo-arch/clifm/wiki/Introduction#fastback) \
 [Remote file systems management](https://github.com/leo-arch/clifm/wiki/Introduction#net) \
-[Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
 [Light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) \
 [Read-only mode](https://github.com/leo-arch/clifm/wiki/Specifics#read-only-mode) \
 [Stealth mode (incognito)](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode) \
