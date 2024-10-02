@@ -590,16 +590,17 @@ Available file type characters:
 | `c` | Character devices |
 | `C` | Files with capabilities<sup>1</sup> <sup>2</sup> |
 | `d` | Directories |
-| `D` | Empty directories |
-| `O` | Doors (Solaris only) |
+| `D` | Empty directories<sup>2</sup> |
 | `f` | Regular files |
-| `F` | Empty regular files |
+| `F` | Empty regular files<sup>2</sup> |
 | `g` | SGID files<sup>2</sup> |
-| `h` | Multi-hardlink files (directories excluded) |
+| `h` | Multi-hardlink files (directories excluded)<sup>2</sup> |
 | `l` | Symbolic links |
-| `L` | Broken symbolic links |
+| `L` | Broken symbolic links<sup>2</sup> |
+| `O` | Doors (Solaris only) |
 | `o` | Other-writable files<sup>2</sup> |
 | `p` | FIFO/pipes |
+| `P` | Ports (Solaris only) |
 | `s` | Sockets |
 | `t` | File with the sticky bit set<sup>2</sup> |
 | `u` | SUID files<sup>2</sup> |
