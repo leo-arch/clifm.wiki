@@ -26,6 +26,7 @@
 [Navigation](https://github.com/leo-arch/clifm/wiki/Common-Operations#navigation) \
 [Opening files](https://github.com/leo-arch/clifm/wiki/Common-Operations#opening-files) \
 [Sorting files](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort) \
+[Filtering files](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) \
 [Basic file operations](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-operations) \
 [Selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) \
 [Search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) \
@@ -68,7 +69,6 @@
 [File previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) \
 [Bulk operations](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-operations) \
 [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives) \
-[File filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) \
 [Virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) \
 [cp/mv progress bar](https://github.com/leo-arch/clifm/wiki/Advanced#cpmv-with-a-progress-bar) \
 [Send files to Android device](https://github.com/leo-arch/clifm/wiki/Advanced#send-files-to-android-device) \
