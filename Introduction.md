@@ -1245,7 +1245,7 @@ To filter by file type instead of file name use the `=` keyword followed by a fi
 | `ft =l` | List only symlinks |
 | `ft !=s` | Exclude socket files |
 
-The complete list of file type characters can be found in the [file filters section](https://github.com/leo-arch/clifm/wiki/Advanced#quickly-filtering-files-with-the-tab-key). 
+The complete list of file type characters can be found in the [file filters section](https://github.com/leo-arch/clifm/wiki/Advanced#5-filter-expressions). 
 
 The filter will be lost at program exit. To permanently set a files filter use the `Filter` option (in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)). You can also use the `CLIFM_FILTER` environment variable (see below).
 
