@@ -501,7 +501,7 @@ Once you are done, unset the filter:
 ft unset
 ```
 
-See below for the list of available file type characters.
+See below for the list of [available file type characters](#available-file-type-characters).
 
 ### 4. The quick search function
 
@@ -582,7 +582,7 @@ The `=x` and `=l` expressions will be automatically expanded to executable files
 <sup>1</sup> _Multi-selection is available if using the [FZF TAB completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_. \
 <sup>2</sup> <kbd>Alt-,</kbd> can also be used to toggle `list-directories-only` on/off.
 
-Available file type characters:
+#### Available file type characters
 
 | Char | Description |
 | --- | --- |
