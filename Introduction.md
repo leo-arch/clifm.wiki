@@ -1394,9 +1394,21 @@ Toggle max-filename-len on/off (<kbd>Ctrl-Alt-l</kbd> is also available).
 
 #### **kb, keybinds**
 
-Arguments: **[list] [edit [APP]] [conflict] [reset] [readline]**
+Arguments: **[list] [bind FUNCTION] [edit [APP]] [conflict] [reset] [readline]**
 
-With no argument (of if the argument is `list`), prints the current keyboard codes and their associated functions. To edit the keybindings file, use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise). If you somehow messed up your keybinds, you can check keybdings conflicts with the `conflict` subcommand, or use the `reset` subcommand to create a fresh keybindings file. To see a list of the readline keybindings, use the `readline` option. Note that these keybindings are not provided by **clifm**, but by readline itself, and as such depend on the system settings (they can be customized however via the `~/.inputrc` file).
+With no argument (of if the argument is `list`), this command prints the current key bindings and their associated functions.
+
+This is [the list of default key bindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings). Use the `bind` subcommand to customize them to your liking.
+
+Type `kb bind <TAB>` to get the list of available functions.
+
+Enter `kb bind FUNCTION` to set FUNCTION to a new key binding. For example, `kb bind previous-dir` to set a new key binding for the `previous-dir` function. You'll see a little prompt: press the keys combination you want to associate to the specified function and then press <kbd>Enter</kbd>. While in this prompt, press <kbd>Ctrl-d</kbd> to abort or <kbd>Ctrl-c</kbd> to clear the line. 
+
+To manually edit the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.clifm), use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise).
+
+If you somehow messed up your key bindings, you can check for key binding conflicts with the `conflict` subcommand, or use the `reset` subcommand to create a fresh keybindings file.
+
+To see a list of the readline keybindings, use the `readline` option. For more information consult the [readline page](https://github.com/leo-arch/clifm/wiki/Customization/#readline-keybindings).
 
 ---
 
