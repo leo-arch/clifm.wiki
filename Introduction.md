@@ -1398,7 +1398,7 @@ Arguments: **[list] [bind FUNCTION] [edit [APP]] [conflict] [reset] [readline]**
 
 With no argument (of if the argument is `list`), this command prints the current key bindings and their associated functions.
 
-This is [the list of default key bindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings). Use the `bind` subcommand to customize them to your liking.
+This is [the list of default key bindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings). Use the `bind` subcommand (since 1.21.3) to customize them to your liking.
 
 Type `kb bind <TAB>` to get the list of available functions.
 
