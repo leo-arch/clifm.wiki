@@ -1186,7 +1186,10 @@ Refer to the following sections for more information about each of these options
 
 ## Keybindings
 
-**Clifm** ships [these keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) by default. However, they can be freely modified using the `kb edit` command (or pressing <kbd>F9</kbd>) or editing the keybindings file to your liking. See the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section.
+**Clifm** ships [these keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) by default. However, They can be customized using the [kb bind command](https://github.com/leo-arch/clifm/wiki/Introduction#kb-keybinds) (or manually editing the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.clifm) via `kb edit`).
+
+<!---
+However, they can be freely modified using the `kb edit` command (or pressing <kbd>F9</kbd>) or editing the keybindings file to your liking. See the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section.
 
 The GNU emacs notation is the main way to setup your keybindings. For example, `\C-a` for <kbd>Control-A</kbd> or `\C-\M-x` for <kbd>Control-Alt-X</kbd>.
 
@@ -1221,6 +1224,7 @@ open-config:\e[24~ (Symbol)
 ```
 
 **NOTE**: You can also try [this program](https://gist.github.com/osa1/86015faeb92f840f9328080dd9276bd9), but it only provides hex codes for the corresponding key presses.
+-->
 
 ### Readline keybindings
 
