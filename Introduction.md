@@ -1402,7 +1402,7 @@ This is [the list of default key bindings](https://github.com/leo-arch/clifm/wik
 
 Type `kb bind <TAB>` to get the list of available functions.
 
-Enter `kb bind FUNCTION` to set FUNCTION to a new key binding. For example, `kb bind previous-dir` to set a new key binding for the `previous-dir` function. You'll see a little prompt: press the keys combination you want to associate to the specified function and then press <kbd>Enter</kbd>. While in this prompt, press <kbd>Ctrl-d</kbd> to abort or <kbd>Ctrl-c</kbd> to clear the line. 
+Enter `kb bind FUNCTION` to set FUNCTION to a new key binding. For example, `kb bind previous-dir` to set a new key binding for the `previous-dir` function. You'll see a little prompt: press the key combination you want to associate to the specified function and then press <kbd>Enter</kbd>. While in this prompt, press <kbd>Ctrl-d</kbd> to abort or <kbd>Ctrl-c</kbd> to clear the line. 
 
 To manually edit the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.clifm), use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise).
 
