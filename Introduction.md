@@ -458,6 +458,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-suggestions` | Disable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | | `--no-tips` | Disable startup tips |
 | | `--no-trim-names` | Do not trim file names longer than `MaxFilenameLen` (see the configuration file) |
+| | `--no-unicode` | Do not use Unicode characters |
 | | `--no-warning-prompt` | Disable the [warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) (used to highlight invalid command names) |
 | | `--no-welcome-message` | Disable the welcome message |
 | | `--only-dirs` | List only directories and symbolic links to directories |
