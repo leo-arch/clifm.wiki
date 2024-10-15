@@ -137,7 +137,7 @@ This is the list of external applications used by **clifm**.
 | | [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) | Optional<sup>2</sup> |
 | | [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) | Optional<sup>2</sup> |
 
-<sup>1</sup> Though optional, `fzf` is highly recommended, as is tightly integrated into **clifm** (including file/image previews).
+<sup>1</sup> Though optional, `fzf` is highly recommended, as is tightly integrated into **clifm** (including file/image previews). Minimum required version 0.18.0.
 
 <sup>2</sup> Applications used here are user dependent and thoroughly configurable.
 
