@@ -131,7 +131,6 @@ This is the list of external applications used by **clifm**.
 | vlock (Linux) \| bashlock (macOS) \| lock(1) (BSD) \| peaclock (Haiku) | Lock terminal (<kbd>Alt-o</kbd>) | Optional |
 | udevil \| udiskctl | [(Un)mount removable devices](https://github.com/leo-arch/clifm/wiki/Introduction#media) | Optional |
 | rsync | [Duplicate files](https://github.com/leo-arch/clifm/wiki/Introduction#d-dup) | Optional |
-| du | [Directory size](https://github.com/leo-arch/clifm/wiki/Common-Operations#more-details) | Optional |
 | find | [Recursive search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) | Optional |
 | man | Quick manpage access (<kbd>F1</kbd>-<kbd>F3</kbd>) | Optional |
 | fzf \| [fnf](https://github.com/leo-arch/fnf) \| smenu | [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | Optional<sup>1</sup> |
