@@ -699,7 +699,7 @@ Bookmarks can be managed either from the command line of from the bookmarks scre
 The general syntax for the bookmarks command is as follows:
 
 ```sh
-bm, bookmarks [a, add FILE NAME] [d, del [NAME]] [edit [APP]]
+bm, bookmarks [a, add FILENAME NAME] [d, del NAME] [edit [APP]]
 ```
 
 You can list, access, create, delete, and edit bookmarks from the command line as follows:
