@@ -541,7 +541,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns) |
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
 | | `config` | _[edit [APP]] [dump] [reset]_ | Open/edit the main configuration file | `config edit` - <kbd>F10</kbd> | [Here](#config) |
-| `cs` | `colorschemes` | _[edit [APP]] [name] [preview] [NAME]_ | List, set or edit color schemes | `cs nord` (change color scheme to `nord`) | [Here](#cs-colorschemes) |
+| `cs` | `colorschemes` | _[edit [APP]] [name] [preview] [check-ext] [COLORSCHEME]_ | List, set or edit color schemes | `cs nord` (change color scheme to `nord`) | [Here](#cs-colorschemes) |
 | `d` | `dup` | _FILE..._ | Duplicate files | `d file1 file2` | [Here](#d-dup) |
 | `dh` | | _[STRING] [PATH] [!ELN]_ | Access the directory history list | `dh <TAB>` | [Here](#dh) |
 | `ds` | `desel` | _[*, a, all] [FILE ...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt-d</kbd> | [Here](#ds-desel) |
@@ -1122,17 +1122,18 @@ The `dump` subcommand prints all setttings (as defined in the main configuration
 
 #### **cs, colorschemes**
 
-Arguments: **[edit [APP]] [n, name] [p, preview] [NAME]**
+Arguments: **[edit [APP]] [n, name] [p, preview] [check-ext] [NAME]**
 
-With no arguments, list available color schemes.
+| Command | Description |
+| --- | --- |
+| `cs` | List available color schemes |
+| `cs COLORSCHEME` | Switch to the color scheme named COLORSCHEME |
+| `cs name` / `cs n` | Print the current color shceme name |
+| `cs preview` / `cs p` | Preview the current color scheme |
+| `cs check-ext` | Check for file extension conflicts |
+| `cs edit` | Edit the current color scheme<sup>1</sup> |
 
-To print the current color scheme name use the `name` subcommand: `cs name` (or `cs n`).
-
-To preview the current color scheme use the `preview` subcommand: `cs preview` (or `cs p`).
-
-Use the `edit` subcommand to open/edit the configuration file of the current color scheme (open the file with `APP` if specified, or with the default associated application otherwise).
-
-If `NAME` is specified (`cs NAME`), just switch to the color scheme named _NAME_. TAB completion is available for this function: `cs <TAB>`.
+<sup>1</sup>The file is opened with `APP` if specified, or with the default associated application otherwise.
 
 ---
 
