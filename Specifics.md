@@ -1005,6 +1005,7 @@ autocmd TARGET cmd,cmd,cmd
 | --- | --- | -- |
 | `cs` | Color scheme | `cs=nord` |
 | `fc` | Files counter | `fc=0` |
+| `ft` | Files filter | `ft=.*\.pdf$` |
 | `hf` | Hidden files | `hf=0` |
 | `lm` | Light mode | `lm=1` |
 | `lv` | Long/detail view | `lv=1` |
