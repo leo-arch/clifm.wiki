@@ -1005,20 +1005,22 @@ autocmd TARGET cmd,cmd,cmd
 | --- | --- | -- |
 | `cs` | Color scheme | `cs=nord` |
 | `fc` | Files counter | `fc=0` |
-| `ft` | Files filter | `ft=.*\.pdf$` |
+| `ft` | Files filter | `ft=.*\.pdf$`<sup>1</sup> |
 | `hf` | Hidden files | `hf=0` |
 | `lm` | Light mode | `lm=1` |
 | `lv` | Long/detail view | `lv=1` |
 | `mf` | Max files | `mf=100` |
-| `mn` | Max file name length | `mn=20`<sup>1</sup> |
+| `mn` | Max file name length | `mn=20`<sup>2</sup> |
 | `od` | Only directories | `od=1` |
 | `pg` | Pager | `pg=0` |
-| `st` | Sort method | `st=5`<sup>2</sup> |
+| `st` | Sort method | `st=5`<sup>3</sup> |
 | `sr` | Reverse sort | `sr=1` |
 
-<sup>1</sup> Set to a high value (say 999) to disable this limit.
+<sup>1</sup> Use `ft=unset` to remove the current filter.
 
-<sup>2</sup> Only numbers are allowed. For available values see the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort).
+<sup>2</sup> Set to a high value (say 999) to disable this limit.
+
+<sup>3</sup> Only numbers are allowed. For available values see the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort).
 
 A few example lines:
 
