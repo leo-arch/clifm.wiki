@@ -976,7 +976,7 @@ Heavily inspired by [vifm](https://vifm.info/vimdoc.shtml), the `autocommands` f
 
 This function was mostly devised as a way to improve performance for remote file systems (usually slower than local ones) by allowing you to turn off some features (like the files counter) that might greatly affect performance under some circumstances (like remote connections). However, the autocommands function is not restricted to this specific use case: use it for whatever purpose you find useful, for example, to display a kind welcome message for your documents directory, or some friendly reminder like "Do not touch!".
 
-Add a line preceded by the `autocmd` keyword to the config file. The general syntax is:
+Add a line preceded by the `autocmd` keyword to the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). The general syntax is:
 
 ```sh
 autocmd TARGET cmd,cmd,cmd
