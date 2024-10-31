@@ -1033,12 +1033,15 @@ autcomd ~/important !printf "Important: keep your fingers outta here!\n" && read
 autocmd /usr/bin mf=100,pg=1
 
 #4. Lots of media files (with large file names). Trim file names to 20 chars max and run the files previewer
-autocmd ~/Downloads mn=20,!~/.config/clifm/plugins/fzfnav.sh
+autocmd ~/media mn=20,!~/.config/clifm/plugins/fzfnav.sh
 
-#5. I want the second workspace, no matter what the current directory is, to list files in long/detail mode:
+#5 .part files are annoying. Let's hide them from the Downloads directory
+autocmd ~/Downloads/** ft=!.*\.part$
+
+#6. I want the second workspace, no matter what the current directory is, to list files in long view:
 autocmd @ws2 lv=1
 
-#6. Mmm, just because I can. Be creative!
+#7. Mmm, just because I can. Be creative!
 autocmd /home/user hf=0,lv=1,cs=gruvbox
 autocmd / lv=1,fc=0,st=5,cs=solarized
 ```
