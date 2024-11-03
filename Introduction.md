@@ -529,6 +529,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `actions` | _[list] [edit [APP]]_ | List actions or edit the actions file | `actions edit` | [Here](#actions) |
 | | `alias` | _[import FILE] [list] [NAME]_ | Print, list, or import aliases from FILE | `alias import ~/.bashrc` | [Here](#alias) |
 | `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open) |
+| | `auto` | _[unset] [OPTION=VALUE],..._ | Set a temporary autocommand for the current directory | `auto lv=1,cs=nord` | [Here](#auto) |
 | `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back) |
 | `bb` | `bleach` | _ELN/FILE..._ | Rename file names using only safe characters | `bb Downloads/*` | [Here](#bb-bleach) |
 | `bd` | | _NAME_ | Change to parent directory matching _NAME_ | `bd git` | [Here](#bd) |
@@ -640,6 +641,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [actions](#actions)
 * [alias](#alias)
 * [ao auto-open](#ao-auto-open)
+* [auto](#auto)
 * [b, back](#b-back)
 * [bb, bleach](#bb-bleach)
 * [bd](#bd-name)
@@ -877,6 +879,39 @@ alias c1='file3'
 Arguments: **[on, off, status]**
 
 Toggle the auto-open function on/off. If set to on, `FILE` amounts to `open FILE`.
+
+---
+
+#### **auto**
+
+Arguments: **[unset | OPTION=VALUE,...]**
+
+Set a temporary autocommand for the current directory.
+
+Unlike [autocommands defined in the configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands), which are permanent, options set via the `auto` command are valid only for the current directory and the current session (i.e., they are lost at program exit).
+
+These options take precedence over both permament autocommands and regular options (set either via the command line or the configuration file).
+
+**Examples**
+
+List files in the current directory in long view
+```
+auto lv=1
+```
+List only PDF files, set the color scheme to nord, and sort files by size
+```
+auto ft=.*\.pdf$,cs=nord,st=size
+```
+Unset the files filter and the color scheme, and change sort to blocks
+```
+auto ft=unset,cs=unset,st=blocks
+```
+Unset all temporary autocommands set for the current directory
+```
+auto unset
+```
+
+For the list of available option codes consult the [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) section or enter `help autocommands`.
 
 ---
 
