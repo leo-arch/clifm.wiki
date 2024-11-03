@@ -888,7 +888,7 @@ Arguments: **[unset | OPTION=VALUE,...]**
 
 Set a temporary autocommand for the current directory.
 
-Unlike [autocommands defined in the configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands), which are permanent, options set via the `auto` command are valid only for the current directory and the current session (i.e., they are lost at program exit).
+Unlike [permanent autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands), defined in the configuration file, options set via the `auto` command are **valid only for the current directory and the current session** (i.e., they are lost at program exit).
 
 These options take precedence over both permament autocommands and regular options (set either via the command line or the configuration file).
 
@@ -902,11 +902,17 @@ List only PDF files, set the color scheme to nord, and sort files by size
 ```
 auto ft=.*\.pdf$,cs=nord,st=size
 ```
+The same list of options can be specified sequentially (i.e., previous options are kept)
+```
+auto ft=.*\.pdf$
+auto cs=nord
+auto st=size
+```
 Unset the files filter and the color scheme, and change sort to blocks
 ```
 auto ft=unset,cs=unset,st=blocks
 ```
-Unset all temporary autocommands set for the current directory
+Unset all temporary autocommands previously set for the current directory
 ```
 auto unset
 ```
