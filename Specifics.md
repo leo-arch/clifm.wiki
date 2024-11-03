@@ -974,6 +974,8 @@ For more information about actions and plugins, see the [plugins](https://github
 
 Heavily inspired by [vifm](https://vifm.info/vimdoc.shtml), the `autocommands` function allows the user a fine-grained control over **clifm** settings.
 
+**Note**: We describe here _permanent_ autocommands, which need to be defined in the configuration file. _Temporary_ autocommands (set via the command line and valid only for the currrent directory and the current session) are also available via the [auto](https://github.com/leo-arch/clifm/wiki/Introduction#auto) command.
+
 This function was mostly devised as a way to improve performance for remote file systems (usually slower than local ones) by allowing you to turn off some features (like the files counter) that might greatly affect performance under some circumstances (like remote connections). However, the autocommands function is not restricted to this specific use case: use it for whatever purpose you find useful, for example, to display a kind welcome message for your documents directory, or some friendly reminder like "Do not touch!".
 
 Add a line preceded by the `autocmd` keyword to the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). The general syntax is:
@@ -1006,6 +1008,7 @@ autocmd TARGET cmd,cmd,cmd
 | `cs` | Color scheme | `cs=nord` |
 | `fc` | Files counter | `fc=0` |
 | `ft` | Files filter | `ft=.*\.pdf$`<sup>1</sup> |
+| `fz` | Full directory size | fz=1 |
 | `hf` | Hidden files | `hf=0` |
 | `lm` | Light mode | `lm=1` |
 | `lv` | Long/detail view | `lv=1` |
