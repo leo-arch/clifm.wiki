@@ -1005,25 +1005,21 @@ autocmd TARGET cmd,cmd,cmd
 
 | Code | Description | Example |
 | --- | --- | -- |
-| `cs` | Color scheme | `cs=nord` |
+| `cs` | Color scheme | `cs=nord`<sup>1</sup> |
 | `fc` | Files counter | `fc=0` |
-| `ft` | Files filter | `ft=.*\.pdf$`<sup>1</sup> |
-| `fz` | Full directory size | fz=1 |
+| `ft` | Files filter | `ft=.*\.pdf$` |
+| `fz` | Full directory size | `fz=1` |
 | `hf` | Hidden files | `hf=0` |
 | `lm` | Light mode | `lm=1` |
 | `lv` | Long/detail view | `lv=1` |
 | `mf` | Max files | `mf=100` |
-| `mn` | Max file name length | `mn=20`<sup>2</sup> |
+| `mn` | Max file name length | `mn=20` |
 | `od` | Only directories | `od=1` |
 | `pg` | Pager | `pg=0` |
-| `st` | Sort method | `st=5`<sup>3</sup> |
+| `st` | Sort method | `st=size`<sup>3</sup> |
 | `sr` | Reverse sort | `sr=1` |
 
-<sup>1</sup> Use `ft=unset` to remove the current filter.
-
-<sup>2</sup> Set to a high value (say 999) to disable this limit.
-
-<sup>3</sup> Only numbers are allowed. For available values see the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort).
+<sup>1</sup> Use the `unset` keyword to remove a value. For example, `ft=unset` to remove any previous files filter.
 
 A few example lines:
 
@@ -1048,7 +1044,7 @@ autocmd @ws2 lv=1
 
 #7. Mmm, just because I can. Be creative!
 autocmd /home/user hf=0,lv=1,cs=gruvbox
-autocmd / lv=1,fc=0,st=5,cs=solarized
+autocmd / lv=1,fc=0,st=size,cs=solarized
 ```
 
 The first example is the recommended configuration for directories containing remote file systems.
