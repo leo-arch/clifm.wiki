@@ -1009,9 +1009,9 @@ autocmd TARGET cmd,cmd,cmd
 | `fc` | Files counter | `fc=0` |
 | `ft` | Files filter | `ft=.*\.pdf$` |
 | `fz` | Full directory size | `fz=1` |
-| `hf` | Hidden files | `hf=0` |
+| `hf`\|`hh` | Hidden files | `hf=0` |
 | `lm` | Light mode | `lm=1` |
-| `lv` | Long/detail view | `lv=1` |
+| `lv`\|`ll` | Long/detail view | `lv=1` |
 | `mf` | Max files | `mf=100` |
 | `mn` | Max file name length | `mn=20` |
 | `od` | Only directories | `od=1` |
