@@ -888,7 +888,7 @@ Arguments: **[list | unset | OPTION=VALUE,...]**
 
 Set a temporary autocommand for the current directory.
 
-Unlike [permanent autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands), defined in the configuration file, options set via the `auto` command are **valid only for the current directory and the current session** (i.e., they are lost at program exit).
+Unlike [permanent autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands), defined in the configuration file, options set via the `auto` command are **temporary**, i.e., valid only for the current directory and the current session.
 
 These options take precedence over both permament autocommands and regular options (set either via the command line or the configuration file).
 
