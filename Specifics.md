@@ -986,17 +986,17 @@ autocmd TARGET cmd,cmd,cmd
 
 `TARGET` specifies the object to which subsequent commands will apply. It can match either directory names (paths) or workspaces. 
 
-1. To match directory names use a glob pattern. If no glob metacharacter is provided, the string will be compared as is to the current working directory. To invert the meaning of a pattern, prepend an exclamation mark. To match all directories under a specific directory (including this directory itself) use the double asterisk (`**`). A few examples:
+1. To match directory names use a glob pattern (as specified by [**glob**(7)](https://www.man7.org/linux/man-pages/man7/glob.7.html)). If no glob metacharacter is provided, the string will be compared as is to the current working directory. To invert the meaning of a pattern, prepend an exclamation mark. To match all directories under a specific directory (including this directory itself) use the double asterisk (`**`). A few examples:
 
 | Target | Description |
 | --- | --- |
 | `~/Downloads` | Match exactly the `Downloads` directory (and only this directory) in your home directory |
-| `~/Downloads/*` | Match all subdirectories in `~/Downloads` (_excluding_ the `Downloads` directory itself) |
-| `~/Downloads/**` | _Recursively_ match all subdirectories in `~/Downloads` (_including_ the `Downloads` directory itself) |
-| `~/Downloads/*.d` | Match all subdirectories in `~/Downloads` ending with `.d` (_excluding_ the `Downloads` directory itself) |
-| `!~/Downloads` | Match everything _except_ the `~/Downloads` directory |
+| `~/Downloads/*` | Recursivelly match all subdirectories in `~/Downloads` (**excluding** the `Downloads` directory itself) |
+| `~/Downloads/**` | Recursively match all subdirectories in `~/Downloads` (**including** the `Downloads` directory itself) |
+| `~/Downloads/*.d` | Match all subdirectories in `~/Downloads` ending with `.d` (**excluding** the `Downloads` directory itself) |
+| `!~/Downloads` | Match everything **except** the `~/Downloads` directory |
 
-2. `TARGET` is also able to match workspaces using the ampersand character (`@`) followed by the `ws` keyword and then the workspace number. For example, to match the third workspace: `@ws3`, and to match the first workspace: `@ws1`. 
+2. `TARGET` is also able to match workspaces using the ampersand character (`@`) followed by the `ws` keyword and then the workspace number. For example, to match the third workspace: `@ws3`, and to match the first workspace: `@ws1`. To match all workspaces execpt the second one: `!@ws2`.
 
 `TARGET` is followed by a comma separated list of commands:
 
@@ -1005,21 +1005,23 @@ autocmd TARGET cmd,cmd,cmd
 
 | Code | Description | Example |
 | --- | --- | -- |
-| `cs` | Color scheme | `cs=nord`<sup>1</sup> |
+| `cs` | Color scheme | `cs=nord` |
 | `fc` | Files counter | `fc=0` |
 | `ft` | Files filter | `ft=.*\.pdf$` |
 | `fz` | Full directory size | `fz=1` |
 | `hf`\|`hh` | Hidden files | `hf=0` |
 | `lm` | Light mode | `lm=1` |
 | `lv`\|`ll` | Long/detail view | `lv=1` |
-| `mf` | Max files | `mf=100` |
-| `mn` | Max file name length | `mn=20` |
+| `mf` | Max files | `mf=100`<sup>1</sup> |
+| `mn` | Max file name length | `mn=20`<sup>1</sup> |
 | `od` | Only directories | `od=1` |
 | `pg` | Pager | `pg=0` |
 | `st` | Sort method | `st=size`<sup>3</sup> |
 | `sr` | Reverse sort | `sr=1` |
 
-<sup>1</sup> Use the `unset` keyword to remove a value. For example, `ft=unset` to remove any previous files filter.
+To remove a value, set the option to an empty value. For example, to remove the files filter and the color scheme : `ft=,cs=`.
+
+<sup>1</sup> This option support the `unset` keyword to remove the corresponding limit. For example, `mf=unset,mn=unset`.
 
 A few example lines:
 
