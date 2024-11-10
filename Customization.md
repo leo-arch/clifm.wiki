@@ -169,6 +169,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 **Prompt elements**
 | Code | Description |
 | --- | --- |
+| `ac` | Autocommand indicator |
 | `em` | Error message indicator |
 | `nm` | Notice message indicator |
 | `wm` | Warning message indicator |
