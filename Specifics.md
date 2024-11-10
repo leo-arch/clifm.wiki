@@ -974,7 +974,7 @@ For more information about actions and plugins, see the [plugins](https://github
 
 Heavily inspired by [vifm](https://vifm.info/vimdoc.shtml), the `autocommands` function allows the user a fine-grained control over **clifm** settings.
 
-**Note**: We describe here _permanent_ autocommands, which need to be defined in the configuration file. _Temporary_ autocommands (set via the command line and valid only for the currrent directory and the current session) are also available via the [auto](https://github.com/leo-arch/clifm/wiki/Introduction#auto) command.
+**Note**: We describe here _permanent_ autocommands, which need to be defined in the configuration file. _Temporary_ autocommands (set via the command line and valid only for the current directory and the current session) are also available via the [auto](https://github.com/leo-arch/clifm/wiki/Introduction#auto) command.
 
 This function was mostly devised as a way to improve performance for remote file systems (usually slower than local ones) by allowing you to turn off some features (like the files counter) that might greatly affect performance under some circumstances (like remote connections). However, the autocommands function is not restricted to this specific use case: use it for whatever purpose you find useful, for example, to display a kind welcome message for your documents directory, or some friendly reminder like "Do not touch!".
 
@@ -1016,12 +1016,12 @@ autocmd TARGET cmd,cmd,cmd
 | `mn` | Max file name length | `mn=20`<sup>1</sup> |
 | `od` | Only directories | `od=1` |
 | `pg` | Pager | `pg=0` |
-| `st` | Sort method | `st=size`<sup>3</sup> |
+| `st` | Sort method | `st=size` |
 | `sr` | Reverse sort | `sr=1` |
 
 To remove a value, set the option to an empty value. For example, to remove the files filter and the color scheme : `ft=,cs=`.
 
-<sup>1</sup> This option support the `unset` keyword to remove the corresponding limit. For example, `mf=unset,mn=unset`.
+<sup>1</sup> This option supports the `unset` keyword to remove the corresponding limit. For example, `mf=unset,mn=unset`.
 
 A few example lines:
 
