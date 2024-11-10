@@ -1055,7 +1055,7 @@ As seen in the fourth example, plugins can be used here as well: in this case, w
 
 **NOTE**: If you decide to use a plugin, bear in mind that it won't be able to communicate with **clifm**, because `autocommands` always executes commands as external applications using the system shell.
 
-Bear in mind that _autocmd_ directives are evaluated from top to bottom, so that subsequent matching entries will overwrite previous ones.
+Bear in mind that _autocmd_ directives are evaluated from top to bottom, so that subsequent matching entries will overwrite options set previous entries.
 
 #### Autocommand notifications
 
