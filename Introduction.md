@@ -907,7 +907,7 @@ List only PDF files, set the color scheme to nord, and sort files by size
 ```
 auto ft=.*\.pdf$,cs=nord,st=size
 ```
-The same list of options can be specified sequentially (i.e., previous options are kept)
+The same list of options can be specified sequentially (i.e., previous options are preserved)
 ```
 auto ft=.*\.pdf$
 auto cs=nord
