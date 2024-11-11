@@ -161,7 +161,7 @@ The following is the list of options provided by the configuration file:
 | --- | --- | --- |
 | `ApparentSize` | _true_ | Print file sizes as used bytes (apparent size), instead of used blocks (actual disk usage). |
 | `Autocd` | _true_ | If set to _true_, a command name that is the name of a directory is executed as if it were the argument to the [`cd` command](https://github.com/leo-arch/clifm/wiki/Introduction#cd): `DIR` works just like `cd DIR`. |
-| `AutoLs` | _true_ | Should files be listed automatically when changing the current directory? |
+| `AutoLs` | _true_ | List files automatically after changing the current directory |
 | `AutoOpen` | _true_ | If set to _true_, a command name that is the name of a file is executed as if it were the argument to the [`open` command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open): `FILE` works just like `open FILE`. |
 | `AutoSuggestions` | _false_ | If set to _true_, enable the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions). See also the `SuggestFiletypeColor` and `SuggestionStrategy` options. |
 | `CaseSensitiveList` | _false_ | Enable case sensitive listing for files in the current directory. |
@@ -186,6 +186,7 @@ The following is the list of options provided by the configuration file:
 | `FzfPreview` | _true_ | Enable file previews for TAB completion ([fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun). Set to `hidden` to start with the preview window hidden (toggle it via <kbd>Alt-p</kbd>). |
 | `Histignore` | _^[q,Q]$\|^quit$\|^exit$\|^ .*\|^#.*\|^[0-9]+$\|^\\.+$_ | A regular expression to exclude command lines from the commands history list. The default value excludes: 1. exit commands (`q`, `Q`, `exit`, `quit`), 2. commands starting with a space character, 3. commented lines, 4. single numbers (ELN's), and 5. commands consisting only of dots (`.`, `..`, and backdir expressions (three or more consecutive dots). |
 | `Icons` | _false_ | Enable/disable icons. |
+| `InformAutocmd` | _prompt_ | Inform about [autocommand options](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) set for the current directory. Available values: `false`, `mini`, `short`, `long`, `full`, and `prompt`. A more detailed description can be found in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) itself. |
 | `LightMode` | _false_ | Enable the light mode to get some extra performance. See the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section for details. |
 | `LinkCreationMode` | _literal_ | How should the [`l` command](https://github.com/leo-arch/clifm/wiki/Introduction#l-le) create symbolic links (possible values: `absolute`, `relative`, `literal`). |
 | `ListDirsFirst` | _true_ | Whether to list directories first or not. |
