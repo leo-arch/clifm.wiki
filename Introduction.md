@@ -884,7 +884,7 @@ Toggle the auto-open function on/off. If set to on, `FILE` amounts to `open FILE
 
 #### **auto**
 
-Arguments: **[list | unset | OPTION=VALUE,...]**
+Arguments: **[list | none | unset | OPTION=VALUE,...]**
 
 Set a temporary autocommand for the current directory.
 
@@ -921,7 +921,10 @@ Unset all temporary autocommands previously set for the current directory
 ```
 auto unset
 ```
-
+Reload the current directory ignoring all autocommands (including permanent autocommands)
+```
+auto none
+```
 For the list of available option codes consult the [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) section or enter `help autocommands`.
 
 ---
