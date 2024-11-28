@@ -522,7 +522,11 @@ The ampersand character (`&`) can be used, as usual, to run the opening applicat
 
 #### 3.4. The `%x` flag
 
-The `%x` flag is a shorthand for `%f !EO &`: the command will be executed in the background and both STDOUT and STDERR will be silenced. This flag is recommended to open files via graphical applications. Examples:
+The `%x` flag is a shorthand for `%f !EO &`: the command will be executed in the background and both STDOUT and STDERR will be silenced. As a plus, the command is executed in a new session (i.e. detached from the running terminal - via **setsid**(3)). This flag is recommended to open files via graphical applications.
+
+**Note**: For Ranger users, this flag is equivalent to `flag f` in `rifle.conf`.
+
+A few examples:
 
 * For GUI applications:
 ```sh
