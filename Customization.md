@@ -697,11 +697,11 @@ msgcat --color=test
 For further information about terminals and color support visit https://gist.github.com/XVilka/8346728.
 
 **NOTE**: It might happen that, for some reason, you need to force **clifm** to use colors despite the value of the `TERM` variable.
-The OpenBSD console, for example, sets `TERM` to `vt220` by default, which, according to the `terminfo` database, does not support color. However, the OpenBSD console does actually support color. In this case, you can set the `CLIFM_FORCE_COLOR` to either `true` or `1` to use color even if the value of `TERM` says otherwise.
+The OpenBSD console, for example, sets `TERM` to `vt220` by default, which, according to the `terminfo` database, does not support color. However, the OpenBSD console does actually support colors. In this case, you can set the `CLIFM_FORCE_COLOR` to either `true` or `1` to use color even if the value of `TERM` says otherwise.
 
 ---
 
-To see a colored list of the currently used file color codes run `colors` in **clifm**.
+To see a preview of the current color scheme use the `cs preview` command.
 
 By default, **clifm** ships several themes. Some extra themes however are provided by the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository (for Archlinux users, the package is available on the [AUR](https://aur.archlinux.org/packages/clifm-colors-git)).
 
