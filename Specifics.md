@@ -151,7 +151,9 @@ m FILE.cfm FILE.clifm
 
 #### CONFIGURATION FILE
 
-The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/local/share/clifm`), and if not found, it will be created anew with default values. In this file you can permanently set up **clifm** options, define [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases), [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands), and [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands).
+The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/local/share/clifm`), and if not found, it will be created anew with default values. To use an alternative configuration file `-c,--config-file` and **$CLIFMRC** (in this precendence order) are available.
+
+In this file you can permanently set up **clifm** options, define [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases), [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands), and [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands).
 
 Access the configuration file via the [`config` command](https://github.com/leo-arch/clifm/wiki/Introduction#config) or pressing <kbd>F10</kbd>.
 
