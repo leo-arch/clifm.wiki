@@ -74,9 +74,9 @@
 
 - [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
   - [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions)
+  - [File/image previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)
   - [Bulk operations](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-operations)
   - [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
-  - [File previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)
   - [Virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories)
   - [_cp_/_mv_ progress bar](https://github.com/leo-arch/clifm/wiki/Advanced#cpmv-with-a-progress-bar)
   - [Send files to Android device](https://github.com/leo-arch/clifm/wiki/Advanced#send-files-to-android-device)
