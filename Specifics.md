@@ -152,7 +152,15 @@ m FILE.cfm FILE.clifm
 
 #### CONFIGURATION FILE
 
-The [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc`. It will be copied from `DATADIR/clifm` (usually `/usr/local/share/clifm`), and if not found, it will be created anew with default values. To use an alternative configuration file `-c,--config-file` and **$CLIFMRC** (in this precendence order) are available.
+The [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is looked up in these places (and in this order):
+
+1. `-c`,`--config-file` switch
+2. **$CLIFMRC** variable
+3. `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc` directory
+
+If **$XDG_CONFIG_HOME** is not set, `$HOME/.config` is used instead. If running with secure-environment (via either `--secure-cmds`, `--secure-env`, or `--secure-env-full`) no environment variable is read, so that the home directory is taken from the passwd database (via **getpwuid**(3)).
+
+**PROFILE** is by default `default` (unless set via the `-P`,`--profile` command line switch).
 
 In this file you can permanently set up **clifm** options, define [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases), [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands), and [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands).
 
