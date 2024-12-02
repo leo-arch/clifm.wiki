@@ -62,10 +62,11 @@ Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Adv
 
 | Variable name | Description |
 | --- | --- |
-| `CLIFM` | This variable is set to the path to the configuration directory (by default `~/.config/clifm/profiles/default`). By inspecting this variable other programs can find out if they were spawned by **clifm**. It can also be used to quickly jump into the configuration directory: `cd $CLIFM` or just `$CLIFM`. |
-| `CLIFM_PID` | This variable is set to **clifm**'s process ID (current instance). |
+| `CLIFM` | Path to the configuration directory (by default `~/.config/clifm/profiles/default`). By inspecting this variable other programs can find out if they were spawned by **clifm**. It can also be used to quickly jump into the configuration directory: `cd $CLIFM` or just `$CLIFM`. |
+| `CLIFMRC` | Path to the main configuration file (by default `~/.config/clifm/profiles/default/clifmrc`). |
+| `CLIFM_PID` | **Clifm**'s process ID (current instance). |
 | `CLIFM_VERSION` | Version number of **clifm**'s running instance. |
-| `CLIFM_VIRTUAL_DIR` | This variable is set to the path to the currently used virtual directory only if (and while) the [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) function is executed. |
+| `CLIFM_VIRTUAL_DIR` | Path to the currently used virtual directory only if (and while) the [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) function is executed. |
 | `SHLVL` | Incremented by one each time a new shell is started. |
 | `CLIFMLVL` | Same as `SHLVL`, but specific to **clifm**. |
 
