@@ -236,14 +236,21 @@ Consult [fzf(1)](https://www.mankier.com/1/fzf) for more information.
 
 #### d. Getting image previews with the shotgun
 
-By default, `shotgun` performs only text based previews (including ASCII previews for image files). However, it is possible to make it display proper 24-bit images using the [`clifmimg` plugin](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug).
+<h4 align="center">Previewing images via the <i>clifmimg</i> plugin</h4>
+<p align="center"><img src="https://i.postimg.cc/vH9qnGJY/unicode.png"></p>
 
-![image_previews](https://i.postimg.cc/vH9qnGJY/unicode.png)
+By default, image previews are disabled. To enable them, run `view edit` (or press <kbd>F7</kbd>) to edit shotgun's configuration file and uncomment the `clifmimg` lines at the top of the file. For example:
+
+```sh
+^image/.*=~/.config/clifm/clifmimg image;
+```
+
+For more information consult the [image previews](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug) section.
 
 ### BFG - **Clifm**'s files previewer
 
-<p align="center"><img src="https://i.postimg.cc/PfWnw9Xd/file-preview.png"></p>
 <h4 align="center">The <i>fzfnav</i> plugin doing its previewing stuff</h4>
+<p align="center"><img src="https://i.postimg.cc/PfWnw9Xd/file-preview.png"></p>
 
 _If we have a ranger, and a rifle, and a pistol (and now a shotgun as well), why not a [BFG](https://en.wikipedia.org/wiki/BFG_(weapon))?_
 
