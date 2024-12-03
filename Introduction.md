@@ -18,6 +18,10 @@
 
 ## What is **clifm**?
 
+First and foremost, **_clifm_ is not a shell**, and should not be used as a shell: that is what a proper shell is intended for. **_Clifm_ is a file manager** and is intended to be used to perform operations on files, just like any other file manager.
+
+This said, why is **clifm** different from any other file manager?
+
 | Command line interface (CLI) | Text-based user interface (TUI) |
 | --- | --- |
 ![CLI](https://i.postimg.cc/mgWChcgd/cli.png) | ![TUI](https://i.postimg.cc/fLy01m8b/tui.png) |
