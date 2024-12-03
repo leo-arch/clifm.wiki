@@ -545,7 +545,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `cd` | | _[ELN/DIR]_ | Change directory to _ELN/DIR_ | `cd 2` or `cd mydir` | [Here](#cd) |
 | `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns) |
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
-| | `config` | _[edit [APP]] [dump] [reset]_ | Open/edit the main configuration file | `config edit` - <kbd>F10</kbd> | [Here](#config) |
+| | `config` | _[edit [APP]] [dump] [reset] [reload]_ | Open/edit the main configuration file | `config edit` - <kbd>F10</kbd> | [Here](#config) |
 | `cs` | `colorschemes` | _[edit [APP]] [name] [preview] [check-ext] [COLORSCHEME]_ | List, set or edit color schemes | `cs nord` (change color scheme to `nord`) | [Here](#cs-colorschemes) |
 | `d` | `dup` | _FILE..._ | Duplicate files | `d file1 file2` | [Here](#d-dup) |
 | `dh` | | _[STRING] [PATH] [!ELN]_ | Access the directory history list | `dh <TAB>` | [Here](#dh) |
@@ -1160,9 +1160,11 @@ Show this list of commands. A more convenient way of getting information about *
 
 #### **config**
 
-Arguments: **[edit [APP]] [dump] [reset]**
+Arguments: **[edit [APP]] [dump] [reset] [reload]**
 
 Use the `edit` subcommand to open/edit the main [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) (<kbd>F10</kbd> key is also available). If an application is specified (for example `config edit vi`), it will be used to open the file (otherwise, the default associated program is used). Note that, since `edit` is the default action, it can be omitted: run `config` to open the configuration file, or `config vi` to open it using `vi`.
+
+Reload the configuration file and update the current settings via the `reload` subcommand.
 
 Use the `reset` subcommand to generate a fresh configuration file and create a backup copy of the old one (named `clifmrc.YYYYMMDD@HH:MM:SS`).
 
