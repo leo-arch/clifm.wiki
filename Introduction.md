@@ -440,6 +440,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--max-dirhist` | Maximum number of visited directories to remember |
 | | `--max-files=NUM` | List only up to _NUM_ files |
 | | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if `\z` is used in the prompt) |
+| | `--mimelist-file=FILE` | Set FILE as [Lira's](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) configuration file. |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media) |
 | | `--no-apparent-size` | Print file sizes as _used blocks_ instead of used bytes (apparent size) |
 | | `--no-bold` | Disable bold colors (applies to all color schemes) |
@@ -481,7 +482,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--secure-env-full` | Run **clifm** in a secure environment (full mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
 | | `--sel-file=FILE` | Set FILE as custom [selections file](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) (since version 1.9.1) |
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
-| | `--shotgun-file=FILE` | Set FILE as [shotgun's](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) configuration file. Only effective if used with `--preview` |
+| | `--shotgun-file=FILE` | Set FILE as [shotgun's](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) configuration file. |
 | | `--si` | Calculate sizes in powers of 1000 instead of 1024, as defined by the International System of Units (SI) | 
 | | `--smenutab` | Use smenu for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
