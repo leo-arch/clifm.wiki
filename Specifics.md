@@ -427,11 +427,13 @@ Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration 
 
 ## Resource opener
 
-As **clifm**'s built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as [standalone resource opener](#using-clifm-as-a-standalone-resource-opener)). It does this by automatically parsing a [MIME list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm): it looks first for a matching pattern (either a MIME type or a file name), then checks the existence of the command associated with this pattern, and finally executes it.
+As **clifm**'s built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as a [standalone resource opener](#using-clifm-as-a-standalone-resource-opener)). It does this by automatically parsing a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm): it first looks here for a matching pattern (either a MIME type or a file name), then checks for the existence of the command associated with this pattern, and finally executes it.
 
-`Lira` is controlled via the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the [MIME list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm).
+The configuration file used by Lira is by default `~/.config/clifm/profiles/PROFILE/mimelist.clifm` (where PROFILE is the name of your current profile). To set a different configuration file use the `--mimelist-file` command line switch.
 
-When running for the first time, or whenever the MIME list file cannot be found, **clifm** will copy the MIME definitions file from the **DATADIR** system directory (usually `/usr/share/clifm/mimelist.clifm`). 
+`Lira` is controlled via the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction/#mm-mime-info-elnfilename-edit-import). File associations are stored in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm) and can be edited via the `mm edit` command (<kbd>F6</kbd> is also available).
+
+When running for the first time, or whenever the configuration file cannot be found, **clifm** will attempt to copy the file from the **DATADIR** system directory, usually `/usr/share/clifm/mimelist.clifm` (if the file cannot be found here, it will be created anew with default values). 
 
 `Lira` will check this file line by line, and if a matching line is found, and if at least one of the specified applications exists, this application will be used to open the corresponding associated file. Else, the next line will be checked. In other words, the precedence order is top to bottom (for lines) and left to right (for applications).
 
