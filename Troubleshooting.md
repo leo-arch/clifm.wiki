@@ -37,7 +37,13 @@ If the issue persists, you can always [open a new issue](https://github.com/leo-
 
 ## Icons
 
-You most likely need to install an emoji fonts package. See the [icons section](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk).
+### Icons are just empty squares 
+
+You most likely need to install an emoji fonts package (or [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal#installation) or some patched [Nerdfont](https://www.nerdfonts.com/)). Consult the [Icons page](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk).
+
+### Too little space between icons and file names
+
+Consult the [issues section of the Icons page](https://github.com/leo-arch/clifm/wiki/Advanced/#issues-with-icons).
 
 ---
 
