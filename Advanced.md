@@ -408,7 +408,7 @@ Bear in mind that, if running in [light mode](https://github.com/leo-arch/clifm/
 
 ### Issues with icons
 
-**a)** Too little space between icons and file names. Some VTE-based terminals, for example, render icons (specifically Nerdfonts) in a way that icons and file names are too close to each other.  In this case, you can increase this space setting the `IconPad` option in the configuration file to `2`. Valid values for this option are: `0`, `1` (default), and `2`. Of course, if you feel there's too much space between icons and file names, you can try setting `IconPad` to `0`.
+**a)** Too little space between icons and file names. Some VTE-based terminals, for example, render icons (specifically Nerdfonts) in a way that icons and file names are too close to each other.  In this case, you can increase this space setting the `IconsGap` option in the configuration file to `2`. Valid values for this option are: `0`, `1` (default), and `2`. Of course, if you feel there's too much space between icons and file names, you can try setting `IconsGap` to `0`.
 
 **b)** If experiencing some other issue when trying to enable icons, consider the following suggestions:
 
