@@ -362,13 +362,15 @@ make
 * [Download some patched Nerdfont](https://www.nerdfonts.com/)
 * Install it, normally copying the font file to `~/.fonts`, and then running `fc-cache -f ~/.fonts`. Restart your terminal emulator.
 * Change your terminal emulator's font to the patched Nerdfont. Some GUI menu should do the trick. If no GUI is available, you need to rely on the `.Xresources` file.
-* Clone this repository and recompile **clifm** passing the `-D_NERD` option directly to the compiler (say `gcc` or `clang`),<sup>1</sup> or run `make` as follows:
+* Clone this repository and recompile **clifm** passing the `-D_NERD` option directly to the compiler (say `gcc` or `clang`),<sup>1</sup> or run `make` as follows:<sup>2</sup>
 
 ```sh
 export CPPFLAGS="$CPPFLAGS -D_NERD"
 make
 ```
 <sup>1</sup> Consult the [compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) page for more information.
+
+<sup>2</sup> For Arch Linux users, there's an AUR package ([clifm-nerd](https://aur.archlinux.org/packages/clifm-nerd)) already compiled with Nerdfonts support. 
 
 **2)** Once the icons are set, using any of the methods described above, run **clifm** with the `--icons` command line option, or, once in the program itself, enter `icons on`. \
 That's it.
@@ -406,7 +408,9 @@ Bear in mind that, if running in [light mode](https://github.com/leo-arch/clifm/
 
 ### Issues with icons
 
-If experiencing some issue when trying to enable icons, consider the following suggestions:
+**a)** Too little space between icons and file names. Some VTE-based terminals, for example, render icons (specifically Nerdfonts) in a way that icons and file names are too close to each other.  In this case, you can increase this space setting the `IconPad` option in the configuration file to `2`. Valid values for this option are: `0`, `1` (default), and `2`. Of course, if you feel there's too much space between icons and file names, you can try setting `IconPad` to `0`.
+
+**b)** If experiencing some other issue when trying to enable icons, consider the following suggestions:
 
 **1)** Make sure a proper font is installed. Consult the [icons section](#icons-smirk). \
 **2)** Check whether your terminal supports Unicode:
