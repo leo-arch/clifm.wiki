@@ -1352,7 +1352,7 @@ Arguments: **[on, off]**
 
 Toggle icons on/off
 
-**Note**: Depending on how the terminal renders icons, the apparent space between icons and file names may not be the most appropiate. This space can be adjusted using the `IconPad` option in the configuration file (valid values: 0, 1, 2).
+**Note**: Depending on how the terminal renders icons, the apparent space between icons and file names may not be the most appropiate. This space can be adjusted using the `IconsGap` option in the configuration file. Valid values are `0`, `1` (default), and `2`.
 
 ---
 
