@@ -156,9 +156,15 @@ This is the list of external applications used by **clifm**.
 
 **1**. [From a package manager](https://repology.org/project/clifm/versions).
 
-**Note**: For Archlinux users, the latest released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as a binary version ([clifm-bin](https://aur.archlinux.org/packages/clifm-bin)) and the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)), is available in the AUR. Binary packages can also be found in the following unofficial repositories: [chaotic-aur](https://github.com/chaotic-aur), [andontie-aur](https://aur.andontie.net/), and [TheRepoClub](https://arch.linuxrepos.org).
+**Note**: For Archlinux users, the latest released version ([clifm](https://aur.archlinux.org/packages/clifm)), just as a binary version ([clifm-bin](https://aur.archlinux.org/packages/clifm-bin)), the development version ([clifm-git](https://aur.archlinux.org/packages/clifm-git)), and a version with Nerdfonts icons support ([clifm-nerd](https://aur.archlinux.org/packages/clifm-nerd)), is available in the AUR. Binary packages can also be found in the following unofficial repositories: [chaotic-aur](https://github.com/chaotic-aur), [andontie-aur](https://aur.andontie.net/), and [TheRepoClub](https://arch.linuxrepos.org).
 
 **2**. [Binary packages](https://software.opensuse.org//download.html?project=home%3Aarchcrack&package=clifm) for some of the major Linux distributions (Archlinux, CentOS, Debian, Fedora, OpenSUSE, and Ubuntu) are available via the OpenSUSE Build System. 
+
+**3**. For x86_64 systems, the binary package can also be installed via [AM](https://github.com/ivan-hc/AM) as follows:
+
+```sh
+am -i clifm
+```
 
 ## Compiling/installing from source
 
