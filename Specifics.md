@@ -149,8 +149,6 @@ m FILE.cfm FILE.clifm
 
 ---
 
-**Note**: If `$XDG_CONFIG_HOME` is not set, `$HOME/.config/` is used instead.
-
 #### CONFIGURATION FILE
 
 The [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) is looked up in these places (and in this order):
@@ -159,7 +157,7 @@ The [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc
 2. **$CLIFMRC** variable
 3. `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/clifmrc` directory
 
-If **$XDG_CONFIG_HOME** is not set, `$HOME/.config` is used instead. If running with secure-environment (via either `--secure-cmds`, `--secure-env`, or `--secure-env-full`) no environment variable is read, so that the home directory is taken from the passwd database (via **getpwuid**(3)).
+If **$XDG_CONFIG_HOME** is not set, `$HOME/.config` is used instead. If running with secure-environment (via either `--secure-cmds`, `--secure-env`, or `--secure-env-full`) no environment variable is read, so that the home directory is taken from the password database (via **getpwuid**(3)).
 
 **PROFILE** is by default `default` (unless set via the `-P`,`--profile` command line switch).
 
@@ -186,6 +184,7 @@ The following is the list of options provided by the configuration file:
 | `ColorLinksAsTarget` | _false_ | Symbolic links are colored according to the target file. An indicator character (`@`) is placed at the beginning of the name to mark it as a symbolic link (note that this character is not printed if the file is selected or if icons are enabled). |
 | `ColorScheme` | _default_ | [Color schemes](https://github.com/leo-arch/clifm/wiki/Customization#colors) are stored in the colors directory. By default, the `default` color scheme is used. Visit https://github.com/leo-arch/clifm-colors to get some more. |
 | `cpCmd` | _0_ | Set the default copy command. Available options are: `0` = `cp -iRp`, `1` = `cp -Rp`, `2` = `advcp -giRp`, `3` = `advcp -gRp`, `4` = `wcp`, and `5` = `rsync -avP`. Options 2-5 include a progress bar for the copy command. |
+| `DefaultAnswer` | _empty_ | A command separated list of fields specifying default answers for specific confirmation prompts. Consult the [configuration file itself](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) for more information. |
 | `Dirhistignore` | _unset_ | A regular expression to exclude directories from the directory history list (including the jump database). For example, use `^/home/user/Downloads.*\|^/media.*` to exclude the `~/Downloads` and `/media` directories (including all subdirectories). |
 | `DirhistMap` | _false_ | If set to _true_, print a map of the current position in the directory history list, showing previous, current, and next entries. |
 | `DiskUsage` | _false_ | Print disk usage of the file system the current directory belongs to (in the form `FREE/TOTAL (FREE_PERCENTAGE) FS_TYPE DEV_NAME)`. |
