@@ -1,6 +1,6 @@
 <img align="left" src="https://i.postimg.cc/Gm5vxMLp/256x256c.png" alt="CliFM logo" width="70" height="70">
 
-# CliFM
+# Clifm
 
 ---
 [Wiki Home](https://github.com/leo-arch/clifm/wiki)
