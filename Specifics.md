@@ -1393,7 +1393,7 @@ As a plus:
 
 <sup>1</sup> If you still need core dumps, you can compile using the **ALLOW_COREDUMPS** flag. See the [compilation page](https://github.com/leo-arch/clifm/tree/master/src#compiling-features-inout) for more information.
 
-**b)** `Full`: this mode is just like the regular mode, except that _nothing is imported from the environment at all_ and only **PATH** and **IFS** are set (as described above). Everything else remains unset, and it's the user's responsibility to set environment variables (via the `export` function) as needed. In this case, you might want to set, at least, **TERM**, **LANG**, and **TZ**, and, if running in a graphical environment, **DISPLAY**.
+**b)** `Full`: this mode is just like the regular mode, except that _nothing is imported from the environment at all_ and only **PATH**, **HOME**, **SHELL**, **USER**, and **IFS** are set (as described above). Everything else remains unset, and it's the user's responsibility to set environment variables (via the `export` function) as needed. In this case, you might want to set, at least, **TERM**, **LANG**, and **TZ**, and, if running in a graphical environment, **DISPLAY**.
 
 Be aware that enabling `secure-environment` (specially in full mode) might break some functions and/or programs, depending on the system configuration.
 
