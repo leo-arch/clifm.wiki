@@ -1640,7 +1640,7 @@ exit 0
 
 If the command is successful, `file.sh` will be created as a copy of `~/.config/clifm/templates/sh`.
 
-Note that you can name your templates whatever you like (whith any content you like) provided you create new files using the template name as extension. E.g.: `n file.my_super_cool_template`. In this way, you can use as many templates as you wish.
+Note that template names are not limited to actual file extensions: you can name your templates whatever you like (with any content you want) provided new files are created using the template name as extension. E.g.: `n file.my_super_cool_template`. In this way, you can use as many templates as you wish.
 
 #### Safe file names
 
