@@ -1614,6 +1614,31 @@ Parent directories are created automatically if they do not exist. For instance,
 
 If no file name is specified (same a <kbd>Alt-n</kbd>), the user will be prompted to enter one.
 
+#### File templates
+
+New regular files will be created from a template file if:
+
+1. The file to be created has a file name extension (e.g., `file.html`).
+2. A file named like this extension, here `html`, exists in the templates directory.<sup>1</sup>
+
+If both conditions are met, running `n file.html` will create a new file named `file.html` which is a copy of the `html` file in the templates directory (`~/.config/clifm/templates/html`).
+
+<sup>1</sup> The templates directory is by default `~/.config/clifm/templates/` (unless the `--config-dir=DIR` command line flag was set when running the current instance of **clifm**, in which case `DIR/templates/` is used instead.
+
+By way of example:
+
+1. Create the file `~/.config/clifm/templates/sh` with the following content:
+
+```sh
+#!/bin/sh
+
+
+exit 0
+```
+
+2. Run this command: `n file.sh`.
+
+If the command is successful, `file.sh` will be created as a copy of `~/.config/clifm/templates/sh`.
 #### Safe file names
 
 File name validation is performed over new names before creation. In case of an unsafe name, the user is warned and asked for confirmation.
