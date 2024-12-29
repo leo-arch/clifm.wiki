@@ -1600,7 +1600,7 @@ With no arguments, prints the list of messages in the current session. The `clea
 
 #### **n, new**
 
-Arguments: **[FILE, DIR/]...**
+Arguments: **[FILE[@TEMPLATE], DIR/]...**
 
 Create new files and/or directories.
 
@@ -1616,14 +1616,22 @@ If no file name is specified (same a <kbd>Alt-n</kbd>), the user will be prompte
 
 #### File templates
 
+#### 1. Automatic templates
+
 New regular files will be created from a template file if:
 
-1. The file to be created has a file name extension (e.g., `file.html`).
-2. A file named like this extension, here `html`, exists in the templates directory.<sup>1</sup>
+a. The file to be created has a file name extension (e.g., `file.html`).
+b. A file named like this extension, here `html`, exists in the templates directory.<sup>1</sup>
 
-If both conditions are met, running `n file.html` will create a new file named `file.html` which is a copy of the `html` file in the templates directory (`~/.config/clifm/templates/html`).
+If both conditions are met, running `n file.html` will create a new file named `file.html` which is a copy of the `html` file in the templates directory.
 
-<sup>1</sup> The templates directory is by default `~/.config/clifm/templates/` (unless the `--config-dir=DIR` command line flag was set when running the current instance of **clifm**, in which case `DIR/templates/` is used instead.
+#### 2. Explicit templates
+
+If a file name is followed by the expression`@TEMPLATE`, where TEMPLATE is any regular file found in the templates directory<sup>1</sup>, the file will be created as a copy of the corresponding file template. E.g.: `n file.sh@my_script.sh`.
+
+TAB completion is available for explicit templates: `n file@<TAB>`.
+
+<sup>1</sup> The templates directory is by default `~/.config/clifm/templates` (unless the `--config-dir=DIR` command line flag was set when running the current instance of **clifm**, in which case `DIR/templates` is used instead.
 
 By way of example:
 
@@ -1636,7 +1644,15 @@ By way of example:
 exit 0
 ```
 
-2. Run this command: `n file.sh`.
+2. Run this command:
+
+```
+n file.sh
+```
+Or, using now an explicit template:
+```
+n file.sh@sh
+```
 
 If the command is successful, `file.sh` will be created as a copy of `~/.config/clifm/templates/sh`.
 
