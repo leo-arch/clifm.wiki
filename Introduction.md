@@ -1631,11 +1631,11 @@ If a file name is followed by the expression`@TEMPLATE`, where TEMPLATE is any r
 
 TAB completion is available for explicit templates: `n file@<TAB>`.
 
-<sup>1</sup> The templates directory is by default `~/.config/clifm/templates` (unless the `--config-dir=DIR` command line flag was set when running the current instance of **clifm**, in which case `DIR/templates` is used instead.
+<sup>1</sup> The templates directory is **$CLIFM_TEMPLATES_DIR**, **$XDG_TEMPLATES_DIR**, or `~/Templates`, in this precedence order.
 
 By way of example:
 
-1. Create the file `~/.config/clifm/templates/sh` with the following content:
+1. Create the file `~/Templates/sh` with the following content:
 
 ```sh
 #!/bin/sh
@@ -1654,7 +1654,7 @@ Or, using now an explicit template:
 n file.sh@sh
 ```
 
-If the command is successful, `file.sh` will be created as a copy of `~/.config/clifm/templates/sh`.
+If the command is successful, `file.sh` will be created as a copy of `~/Templates/sh`.
 
 Note that template names are not limited to actual file extensions: you can name your templates whatever you like (with any content you want) provided new files are created using the template name as extension. E.g.: `n file.my_super_cool_template`. In this way, you can use as many templates as you wish.
 
