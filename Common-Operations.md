@@ -168,10 +168,10 @@ The URI file scheme for local file systems is also supported. For example, `file
 
 | Operation | Command | Keybinding
 | --- | --- | --- |
-| Create `FILE(s)` and/or `DIR(s)` | `n FILE... DIR/...` | <kbd>Alt-n</kbd> |
-| Open `FILE`<sup>1</sup> | `FILE` | |
-| Copy `FILE1` to `FILE2` | `c FILE1 FILE2`<sup>2</sup> | |
-| Copy `FILE` to a remote location | `cr FILE`<sup>2</sup> <sup>3</sup> | |
+| Create `FILE(s)` and/or `DIR(s)`<sup>1</sup> | `n FILE... DIR/...` | <kbd>Alt-n</kbd> |
+| Open `FILE`<sup>2</sup> | `FILE` | |
+| Copy `FILE1` to `FILE2` | `c FILE1 FILE2`<sup>3</sup> | |
+| Copy `FILE` to a remote location | `cr FILE`<sup>3</sup> <sup>4</sup> | |
 | Move `FILE1` to `FILE2` | `m FILE1 FILE2`<sup>2</sup> | |
 | Delete `FILE(s)` | `r FILE...`<sup>2</sup> | |
 | Rename `FILE1` into `FILE2` | `m FILE1 FILE2` | |
@@ -204,11 +204,13 @@ The URI file scheme for local file systems is also supported. For example, `file
 | Open/change to last selected file | | <kbd>Ctrl-Alt-g</kbd> | |
 | Bookmark last selected file | | <kbd>Ctrl-Alt-b</kbd> |
 
-<sup>1</sup> For more information consult the [Opening files](#opening-files) section above.
+<sup>1</sup> [File templates](https://github.com/leo-arch/clifm/wiki/Introduction#n-new) are supported (regular files only).
 
-<sup>2</sup> For more information about these commands consult the corresponding [description page](https://github.com/leo-arch/clifm/wiki/Introduction#c-m-md-r).
+<sup>2</sup> For more information consult the [Opening files](#opening-files) section above.
 
-<sup>2</sup> `cr` is the invocation name (action name) of the [`cprm`](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) [plugin](https://github.com/leo-arch/clifm/wiki/Advanced#plugins). Enter `cr --help` for more information. Remote locations need to be configured first (`cr --edit`).
+<sup>3</sup> For more information about these commands consult the corresponding [description page](https://github.com/leo-arch/clifm/wiki/Introduction#c-m-md-r).
+
+<sup>4</sup> `cr` is the invocation name (action name) of the [`cprm`](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) [plugin](https://github.com/leo-arch/clifm/wiki/Advanced#plugins). Enter `cr --help` for more information. Remote locations need to be configured first (`cr --edit`).
 
 ---
 
