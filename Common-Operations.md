@@ -172,8 +172,8 @@ The URI file scheme for local file systems is also supported. For example, `file
 | Open `FILE`<sup>2</sup> | `FILE` | |
 | Copy `FILE1` to `FILE2` | `c FILE1 FILE2`<sup>3</sup> | |
 | Copy `FILE` to a remote location | `cr FILE`<sup>3</sup> <sup>4</sup> | |
-| Move `FILE1` to `FILE2` | `m FILE1 FILE2`<sup>2</sup> | |
-| Delete `FILE(s)` | `r FILE...`<sup>2</sup> | |
+| Move `FILE1` to `FILE2` | `m FILE1 FILE2`<sup>3</sup> | |
+| Delete `FILE(s)` | `r FILE...`<sup>3</sup> | |
 | Rename `FILE1` into `FILE2` | `m FILE1 FILE2` | |
 | Symlink `FILE2` to `FILE1` | `l FILE1 FILE2` | |
 | Trash `FILE`(s) | `t FILE...` | |
