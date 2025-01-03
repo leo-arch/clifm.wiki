@@ -442,7 +442,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--int-vars` | Enable the use of internal variables |
 | | `--list-and-quit` | List files and quit. Example: `clifm --list-and-quit /media` |
 | | `--ls` | Short for `--list-and-quit` |
-| | `--lscolors` | Read file colors from **LS_COLORS**. Consult the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#color-support) for more information. |
+| | `--lscolors` | Read file colors from **LS_COLORS** (or the BSD-style **LSCOLORS**). Consult the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#color-support) for more information. |
 | | `--max-dirhist` | Maximum number of visited directories to remember |
 | | `--max-files=NUM` | List only up to _NUM_ files |
 | | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if `\z` is used in the prompt) |
