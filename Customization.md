@@ -64,7 +64,7 @@ By default, **clifm** ships several themes, though more can be found in our [col
 
 If 256 colors support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file or the `--color-scheme` command line switch), **clifm** will attempt to load the 256 colors version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm). Otherwise, it falls back to the [16 colors version](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm).
 
-**LS_COLORS** is also supported. See the [LS_COLORS support](#ls_colors-support) section for more details.
+**LS_COLORS**, just as **LSCOLORS** (BSD style), is also supported. See the [LS_COLORS support](#ls_colors-support) section for more details.
 
 ### Color detection
 
@@ -643,7 +643,7 @@ define MY_SPECIAL_COLOR=DarkTurquoise
 
 ### LS_COLORS support
 
-Besides **clifm**-specific themes, **LS_COLORS** (since version 1.15.8) is also supported via the `--lscolors` command line switch (GNU ls only). A few examples:
+Besides **clifm**-specific themes, **LS_COLORS**, just as **LSCOLORS** (BSD style), is also supported via the `--lscolors` command line switch. A few examples:
 
 1. Via [vivid](https://github.com/sharkdp/vivid)
 
@@ -662,6 +662,12 @@ clifm --lscolors
 
 ```sh
 LS_COLORS=$(vivid generate nord) clifm --lscolors --color-scheme=nord
+```
+
+3. Manually. For example, let's try the default BSD colors:
+
+```sh
+LSCOLORS="exfxcxdxbxegedabagacad" clifm --lscolors
 ```
 
 **Note**: Bear in mind that clifm-specific colors (like empty directories or inaccessible files) will be disabled. Note also that colors for specific file names, as defined in **LS_COLORS**, are not supported (only file extensions are supported). Consult [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the [GNU guideline](https://www.gnu.org/software/coreutils/manual/html_node/dircolors-invocation.html#dircolors-invocation) for more information.
