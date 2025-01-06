@@ -2133,17 +2133,21 @@ Show **clifm** version details.
 
 #### **view**
 
-Arguments: **[edit [APP]]**
+Arguments: **[edit [APP] | purge]**
 
 Preview files in the current directory in full screen. **fzf**(1) is required. <kbd>Alt--</kbd> is also available.
 
-To edit the previewer configuration file, enter `view edit`, or `view edit vi` to open it with a specific application, in this case **vi**(1).
-
 Since version 1.8.1, this command allows files selection. Mark files with <kbd>TAB</kbd> and then press <kbd>Enter</kbd> or <kbd>Right</kbd> to confirm: marked files will be automatically sent to the Selection box.
+
+Run `view purge` to purge the thumbnails directory (`$XDG_CACHE_HOME/clifm/thumbnails`) of dangling thumbnails (since 1.22.12).<sup>1</sup>
+
+To edit the previewer configuration file, enter `view edit`, or `view edit vi` to open it with a specific application, in this case **vi**(1).
 
 The [`clifimg` plugin](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug) can be used to make `view` display images as well.
 
 For more information see the [shotgun section](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun).
+
+<sup>1</sup> Make sure you're running an up to date version of the [`clifmimg` script](https://github.com/leo-arch/clifm/blob/master/misc/tools/imgprev/clifmimg): if not, copy the current version to `$XDG_CONFIG_HOME/clifm`. This script is responsible of generating image thumbnails and keeping the thumbnails database (`$XDG_CACHE_HOME/clifm/thumbnails/thumbnails.info`) up to date.
 
 ---
 
