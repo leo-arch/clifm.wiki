@@ -611,7 +611,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
 | `vv` | | _FILE... DIR_ | Copy _FILE(s)_ into _DIR_ and bulk rename them at once | `vv sel mydir` | [Here](#vv) |
 | `ver` | `version` | | Show **clifm** version details | `ver` | [Here](#ver-version) |
-| | `view` | _[edit [APP]]_ | Preview files in the current directory in full screen | `view` | [Here](#view) |
+| | `view` | _[edit [APP] | purge]_ | Preview files in the current directory in full screen | `view` | [Here](#view) |
 | `ws` | | _[NUM/NAME, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt-n</kbd>, where `n` is the workspace number | [Here](#ws) |
 | `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of **clifm** (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl-x</kbd> | [Here](#x-x) |
 
