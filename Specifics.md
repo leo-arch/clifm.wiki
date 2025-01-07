@@ -516,7 +516,7 @@ X:N:.*\.txt$=leafpad --sync,geany,mousepad,nano
 ```
 which means: Open `.txt` files (graphical environments only) using `leafpad --sync`, or, if not found, `geany`, `mousepad`, or `nano`, in this order. The file to be opened will be appended to the command string, say `leafpad --sync FILE`.
 
-#### 3.1. The %f placeholder
+#### 3.1. The %f and %u placeholders
 
 Use the **%f** placeholder to specify the position of the file to be opened in the command, for example:
 ```sh
@@ -525,7 +525,15 @@ mpv %f --terminal=no
 
 will be translated into: `mpv FILE --terminal=no`
 
-If the placeholder is not specified, the file to be opened will be appended to the command string. Thus, this: `mpv --terminal=no` amounts to this: `mpv --terminal=no FILE`
+(since 1.22.13) The **%u** placeholder is expanded to the **file URI** for the original file name. For example, if the file name is `/home/user/this is a test file.txt`,
+
+```sh
+cmd %u
+```
+
+will be expanded to `cmd file:///home/user/this%20is%20a%20test%20file.txt`
+
+If neither **%f** nor **%u** are specified, the file to be opened will be appended to the command string. Thus, this: `mpv --terminal=no` amounts to this: `mpv --terminal=no FILE`
 
 #### 3.2. STDERR and STDOUT
 
