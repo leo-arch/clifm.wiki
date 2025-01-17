@@ -1616,6 +1616,8 @@ If no file name is specified (same a <kbd>Alt-n</kbd>), the user will be prompte
 
 #### File templates
 
+Available since version `1.22.10`.
+
 #### 1. Automatic templates
 
 New regular files will be created from a template file if:
