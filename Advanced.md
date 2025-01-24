@@ -57,7 +57,6 @@ Plugins are linked to action names via a [configuration file](https://github.com
 | [ihelp.sh](https://github.com/leo-arch/clifm/tree/master/plugins/ihelp.sh) | `ih` | Interactive manpage navigation | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
 | [img_viewer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/img_viewer.sh) | `i` | View images as thumbnails | [sxiv](https://github.com/muennich/sxiv), feh or [lsix](https://github.com/hackerb9/lsix) |
 | [jumper.sh](https://github.com/leo-arch/clifm/tree/master/plugins/jumper.sh) | `++` | Fuzzy directory jumper | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
-| [kbgen](https://github.com/leo-arch/clifm/tree/master/plugins/kbgen.c)<sup>2</sup> | `kbgen` | Generate escape sequences for keyboard presses to customize **clifm** keybindings | |
 | [decrypt.sh](https://github.com/leo-arch/clifm/tree/master/plugins/decrypt.sh) | `kd` | Decrypt a GnuPG encrypted file (usually encrypted via the [encryption plugin](https://github.com/leo-arch/clifm/tree/master/plugins/encrypt.sh) (see below)) | gpg, tar, sed, grep |
 | [encrypt.sh](https://github.com/leo-arch/clifm/tree/master/plugins/encrypt.sh) | `ke` | Encrypt files/dirs using GnuPG | gpg, tar, sed, [fzf](https://github.com/junegunn/fzf), awk, xargs |
 | [mime_list.sh](https://github.com/leo-arch/clifm/tree/master/plugins/mime_list.sh) | `ml` | List files by MIME type | |
@@ -79,6 +78,7 @@ To run a plugin, say `pager.sh`, you only need to enter its corresponding action
 
 <sup>1</sup> Consult the [Send files to Android device](#send-files-to-android-device) section for details.
 
+<!---
 <sup>2</sup> The `kbgen` plugin is a C program, and as such needs to be compiled first. Go to the plugins directory and compile as follows:
 
 ```sh
@@ -95,6 +95,7 @@ gcc -o kbgen kbgen.c -lncurses
 
 This will produce the `kbgen` binary file necessary to run the plugin.
 <br />
+-->
 
 ### B. Keybindings for plugins
 
