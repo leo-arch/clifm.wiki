@@ -2047,7 +2047,9 @@ The <kbd>Alt-z</kbd> and <kbd>Alt-x</kbd> keybindings can be used to switch back
 
 **NOTE**: only `none`, `name`, `version`, `extension`, `inode`, and `type` are supported in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode).
 
-To permanently set the sorting order use the `Sort` option in the configuration file.
+To permanently set the sorting order use the `Sort` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
+
+**TIP**: To pin file names to the top of the files list use the `PrioritySortChar` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) (since 1.23.3).
 
 ---
 
