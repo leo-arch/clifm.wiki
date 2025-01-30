@@ -2049,7 +2049,7 @@ The <kbd>Alt-z</kbd> and <kbd>Alt-x</kbd> keybindings can be used to switch back
 
 To permanently set the sorting order use the `Sort` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
 
-**TIP**: To pin file names to the top of the files list use the `PrioritySortChar` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) (since 1.23.3).
+**TIP**: Take a look at the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) for extra sorting options (`PrioritySortChar` (since 1.23.3), `ShowHiddenFiles`, `ListDirsFirst`).
 
 ---
 
