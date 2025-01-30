@@ -110,7 +110,7 @@ When running a plugin (since `1.20.4`), the following environment variables are 
 | `CLIFM_PROFILE` | Set to the name of the current profile |
 | `CLIFM_SEL_FILES` | Set to the number of currently selected files (unset if there are no selected files) |
 | `CLIFM_SELFILE` | The path to the current selections file |
-| `CLIFM_SHOW_HIDDEN` | Set to **1** if `show-hidden` is enabled. Otherwise it is set to **0** |
+| `CLIFM_SHOW_HIDDEN` | Set to **1**-**3** if `show-hidden` is enabled (`true`, `first`, `last`, in this order). Otherwise it is set to **0** |
 | `CLIFM_SORT_REVERSE` | Set to **1** if `sort-reverse` is enabled. Otherwise it is set to **0** |
 | `CLIFM_SORT_STYLE` | Set to the current sorting method |
 | `CLIFM_TRASH_FILES` | Set to the number of currently trashed files (unset if there are no trashed files) |
