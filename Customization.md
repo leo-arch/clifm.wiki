@@ -908,14 +908,22 @@ A single attribute can also be added via a character prefix followed by a colon 
 
 | Prefix | Description |
 | --- | --- |
-| `b` | Bold |
-| `d` | Dim |
-| `i` | Italic |
-| `k` | bacKground |
-| `n` | Normal/reset |
-| `r` | Reverse |
-| `s` | Strike |
-| `u` | Underline |
+| `b` | Set bold |
+| `B` | Disable bold (normal intensity) |
+| `d` | Set dim (decreases intensity) |
+| `D` | Disable dim (normal intensity) |
+| `i` | Set italic |
+| `I` | Disable italic |
+| `k` | Set a bacKground color |
+| `K` | Set background color to terminal default |
+| `n` | Normal/reset (turn off all attributes) |
+| `N` | Set foreground color to terminal default |
+| `r` | Set reverse |
+| `R` | Disable reverse |
+| `s` | Set strike |
+| `S` | Disable strike |
+| `u` | Set underline |
+| `U` | Disable underline |
 
 For example:
 
