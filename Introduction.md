@@ -591,7 +591,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
 | `pc` | | _FILE..._ | Interactively change files permissions | `pc file.txt` | [Here](#pc) |
 | `pf` | `profile` | _[list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-profile) |
-| `pg` | `pager` | _[on, off, status, NUM]_ | Handle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager)_, the built-in pager | `pg on` | [Here](#pg-pager) |
+| `pg` | `pager` | _[on, off, status, NUM]_ | Handle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager)_, the built-in pager | `pg` | [Here](#pg-pager) |
 | | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin) |
 | | `prompt` | _[set NAME, list, edit, reload, unset]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt) |
 | `q`, `Q`, | `quit`, `exit` | | Gracefully quit **clifm**. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
@@ -1905,11 +1905,15 @@ Bear in mind that, when switching profiles, command line arguments will be ignor
 
 Arguments: **[on, off, once, status, NUM]**
 
-Toggle `Mas`, the built-in pager, on/off. Useful to list directories with hundreds or thousands of files, the pager will start working, if set to `on`, whenever one screen page is not enough to list all files.
+Run or set `Mas`, the built-in files pager.
+
+With no parameter, just run the pager (<kbd>Alt-0</kbd> is also available).
+
+If set to `on`, run the pager whenever the list of files does no fit on the screen.
 
 Set it to any positive integer greater than 1 to run the pager only when the amount of files in the current directory is greater than or equal to this value, say 1000. 1 amounts to `on` and 0 to `off`.
 
-Set to `once` to run the pager only once. Since this is the default parameter, `pg` (with no parameter) is equivalent to `pg once`. <kbd>Alt-0</kbd> is also available.
+Set to `once` to run the pager only once (overwriting whatever was its previous value).
 
 While paging, the following keys are available:
 
