@@ -290,10 +290,10 @@ cd arttime
 2. Add this line to the profile file:
 
 ```sh
-~/.local/bin/artprint -t "Welcome to CliFM" -a $(ls ~/.local/share/arttime/textart | shuf | sed -n 1p); read -r
+~/.local/bin/artprint -t "Welcome to Clifm" -a $(ls ~/.local/share/arttime/textart | shuf | sed -n 1p); read -r
 ```
 
-This will print a random ascii art (taken from the `arttime` gallery) followed by a "Welcome to CliFM" message.
+This will print a random ascii art (taken from the `arttime` gallery) followed by a "Welcome to Clifm" message.
 
 Or, maybe you want to make cow say a few smart lines:
 
