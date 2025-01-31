@@ -1120,6 +1120,16 @@ For `.cfm.out`:
 printf "Leaving %s ..." "$OLDPWD" && read -n1
 ```
 
+A more useful example: Automatically remove temporary files from the current directory using the `.cfm.in` file.
+
+```sh
+find . -regextype posix-egrep -regex '\./(.*~$|#.*#$|\.~.*#$|~\$.*)' -exec rm -f {} \;
+```
+Or, to remove files older than 5 days: 
+```sh
+find . -mtime +5 -exec rm -f {} \;
+```
+
 ---
 
 ## Workspaces
