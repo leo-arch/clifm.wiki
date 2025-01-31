@@ -1130,6 +1130,9 @@ Or, to remove files older than 5 days:
 find . -mtime +5 -exec rm -f {} \;
 ```
 
+> [!TIP]
+> The same can be achieved using a [profile command](https://github.com/leo-arch/clifm/wiki/Specifics#profile-file).
+
 ---
 
 ## Workspaces
