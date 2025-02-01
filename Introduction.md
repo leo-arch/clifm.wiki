@@ -1726,6 +1726,14 @@ AutoUnmount=true
 AutoMount=false
 ```
 
+> [!TIP]
+> When mounting a slow file system (say, an FTP server), it is recommended to set an [autocommand](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) for the corresponding mountpoint disabling some **clifm** features that might slow things down. Open the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) (enter `config` or press <kbd>F10</kbd>), go to the AUTOCOMMANDS section and add a new autocommand. For example:
+>
+> ```sh
+> autocmd ~/mounts/my_ftp_server/** lm=1,fc=0
+> ```
+>The light mode (`lm`) prevents some files processing, and the filescounter (`fc`) is expensive: disable it.
+
 **1.b. Mounting local file systems**
 
 Though originally intended to manage remote file systems, `net` can also manage **local file systems**. Just provide the appropriate mount and unmount commands.
