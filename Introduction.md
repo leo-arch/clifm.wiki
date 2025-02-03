@@ -1471,6 +1471,8 @@ Enter `kb bind FUNCTION` to set FUNCTION to a new key binding. For example, `kb 
 
 To manually edit the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.clifm), use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise).
 
+To unbind a function run `kb edit` and comment out the corresponding entry. Note that some functions may have several entries, binding them to different key bindings: comment them out all if required.
+
 If you somehow messed up your key bindings, you can check for key binding conflicts with the `conflict` subcommand, or use the `reset` subcommand to create a fresh keybindings file.
 
 To see a list of the readline keybindings, use the `readline` option. For more information consult the [readline page](https://github.com/leo-arch/clifm/wiki/Customization/#readline-keybindings).
