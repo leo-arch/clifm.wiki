@@ -199,15 +199,17 @@ Executed via the `--preview` command line switch, `shotgun` performs file previe
 clifm --preview myfile.txt
 ```
 
-Though it may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by **clifm**'s TAB completion running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions): every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as described above), generating a preview of the corresponding file using the application defined in the configuration file (see below). Set the `FzfPreview` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `false` (or run with `--no-fzfpreview`) to disable this feature.
+Though it may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by **clifm**'s TAB completion running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions): every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as described above), generating a preview of the corresponding file using the application defined in the [configuration file](#b-configuration-file).
 
 `Shotgun` is also used by the [`view` command](https://github.com/leo-arch/clifm/wiki/Introduction#view) to preview files in the current directory in full screen.
 
+Set the `FzfPreview` option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `false` (or run with `--no-fzfpreview`) to disable this feature.
+
 #### b. Configuration file
 
-Previewing applications (based on either MIME type or file name) are defined in a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`) using the same syntax used by [`Lira` (the built-in resource opener)](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener). Run `view edit` (<kbd>F7</kbd> is also available) to edit the configuration file.
+Previewing applications (based on either MIME type or file name) are defined in a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`) using the same syntax used by [`Lira` (the built-in resource opener)](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener). Run `view edit` (or press <kbd>F7</kbd>) to edit the configuration file.
 
-If running as a standalone files previewer (i.e., outside _clifm_), you can set an alternative configuration file via the `--shotgun-file` command line option. Example:
+If running as a standalone files previewer (i.e., outside **clifm**), you can set an alternative configuration file via the `--shotgun-file` command line option. Example:
 
 ```sh
 clifm --shotgun-file=/path/to/shotgun/file --preview=/path/to/file
