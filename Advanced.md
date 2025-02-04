@@ -193,7 +193,7 @@ rm "$CLIFM_SELFILE"
 
 #### a. Usage
 
-Executed via the `--preview` command line switch, `shotgun` performs file preview for any file passed as argument. For example:
+Executed via the `--preview` command line switch, `shotgun` generates a preview of any file passed as argument. For example:
 
 ```sh
 clifm --preview myfile.txt
