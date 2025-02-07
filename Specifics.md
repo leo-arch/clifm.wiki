@@ -446,7 +446,8 @@ When running for the first time, or whenever the configuration file cannot be fo
 
 ### A note about MIME types
 
-Feature available only since version 1.23.6.
+> [!NOTE]
+> Feature available only since version 1.23.6.
 
 File MIME types are determined using [`libmagic`](https://manned.org/libmagic.3) –the same library used by [**file**(1)](https://manned.org/file.1)–, which, though highly reliable, is not bullet-proof. Sometimes it fails, either because the appropriate MIME type is not in its database, or because the database is just wrong. In these cases, you can associate file extensions to MIME types using a specific file (by default, `~/.mime.types`).<sup>1</sup>
 
