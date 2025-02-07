@@ -443,7 +443,22 @@ When running for the first time, or whenever the configuration file cannot be fo
 
 **NOTE**: In case of directories (whose MIME type is `inode/directory`), the entry will be used _only_ for the [open-with command](https://github.com/leo-arch/clifm/wiki/Introduction#ow).
 
-This file follows a few simple syntax rules:
+### A note about MIME types
+
+File MIME types are determined using [`libmagic`](https://manned.org/libmagic.3) –the same library used by [**file**(1)](https://manned.org/file.1)–, which, though highly reliable, is not bullet-proof. Sometimes it fails, either because the appropriate MIME type is not in its database, or because the database is just wrong. In these cases, you can associate file extensions to MIME types using a specific file (by default, `~/.mime.types`).<sup>1</sup>
+
+By way of example, `libmagic` knows nothing about [ILBM image files](https://en.wikipedia.org/wiki/ILBM), and returns `application/zip` for [OpenRaster images](https://en.wikipedia.org/wiki/OpenRaster). Create `~/.mime.types` with the following content:
+```
+image/x-ilbm       iff lbm
+image/openraster  ora
+```
+Restart **clifm** and these MIME types will be immediately associated to all files having the specified extensions.<sup>2</sup>
+
+If required, edit the [mimelist](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm) and the [preview](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) files (`mm edit` and `view edit`, to specify how files are opened and previewed respectively), and add a new line handling the corresponding MIME types (say, `image/x-ilbm=...` and `image/openraster=...`).
+
+<sup>1</sup> To use a different file, set **$CLIFM_MIMETYPES_FILE** to the desired file, for example, `CLIFM_MIMETYPES_FILE=/etc/mime.types clifm`. For more information about this file consult https://en.wikipedia.org/wiki/Media_type#mime.types.
+
+<sup>2</sup> Take a look at [this issue in Ranger](https://github.com/ranger/ranger/issues/1804) for another concrete example.
 
 ### 1. Syntax
 
