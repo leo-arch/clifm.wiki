@@ -57,6 +57,7 @@ The following variables are read (if set) at initialization time:
 | `PTIME_STYLE` | If set from neither `--ptime-style` nor `PTimeStyle` (in the configuration file) use this time style for the `p/pp` command and the `--stat`/`--stat-full` command line switches. See the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) for information about available styles. |
 | `CLIFM_COLUMNS` | Number of terminal columns |
 | `CLIFM_LINES` | Number of terminal lines |
+| `CLIFM_MIMETYPES_FILE` | Set a custom [mimetypes file](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) instead of the default (`~/.mime.types`) |
 
 <sup>1</sup> Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
