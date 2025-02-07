@@ -57,7 +57,7 @@ The following variables are read (if set) at initialization time:
 | `PTIME_STYLE` | If set from neither `--ptime-style` nor `PTimeStyle` (in the configuration file) use this time style for the `p/pp` command and the `--stat`/`--stat-full` command line switches. See the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) for information about available styles. |
 | `CLIFM_COLUMNS` | Number of terminal columns |
 | `CLIFM_LINES` | Number of terminal lines |
-| `CLIFM_MIMETYPES_FILE` | Set a custom [mimetypes file](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) instead of the default (`~/.mime.types`) |
+| `CLIFM_MIMETYPES_FILE` | (since 1.23.6) Set a custom [mimetypes file](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) instead of the default (`~/.mime.types`) |
 
 <sup>1</sup> Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
@@ -445,6 +445,8 @@ When running for the first time, or whenever the configuration file cannot be fo
 **NOTE**: In case of directories (whose MIME type is `inode/directory`), the entry will be used _only_ for the [open-with command](https://github.com/leo-arch/clifm/wiki/Introduction#ow).
 
 ### A note about MIME types
+
+Feature available only since version 1.23.6.
 
 File MIME types are determined using [`libmagic`](https://manned.org/libmagic.3) –the same library used by [**file**(1)](https://manned.org/file.1)–, which, though highly reliable, is not bullet-proof. Sometimes it fails, either because the appropriate MIME type is not in its database, or because the database is just wrong. In these cases, you can associate file extensions to MIME types using a specific file (by default, `~/.mime.types`).<sup>1</sup>
 
