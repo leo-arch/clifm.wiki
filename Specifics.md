@@ -449,7 +449,7 @@ When running for the first time, or whenever the configuration file cannot be fo
 > [!NOTE]
 > Feature available only since version 1.23.6.
 
-File MIME types are determined using [`libmagic`](https://manned.org/libmagic.3) –the same library used by [**file**(1)](https://manned.org/file.1)–, which, though highly reliable, is not bullet-proof. Sometimes it fails, either because the appropriate MIME type is not in its database, or because the database is just wrong. In these cases, you can associate file extensions to MIME types using a specific file (by default, `~/.mime.types`).<sup>1</sup>
+File MIME types are determined using [`libmagic`](https://manned.org/libmagic.3) –the same library used by [**file**(1)](https://manned.org/file.1)–, which, though highly reliable, is not bullet-proof. Sometimes it fails, either because the appropriate MIME type is not in its database, or because the database is just wrong. In either case, you can associate file extensions to MIME types using a specific file (by default, `~/.mime.types`).<sup>1</sup>
 
 By way of example, `libmagic` knows nothing about [ILBM image files](https://en.wikipedia.org/wiki/ILBM), and returns `application/zip` for [OpenRaster images](https://en.wikipedia.org/wiki/OpenRaster). Create `~/.mime.types` with the following content:
 ```
@@ -458,7 +458,7 @@ image/openraster  ora
 ```
 Restart **clifm** and these MIME types will be immediately associated to all files having the specified extensions.<sup>2</sup>
 
-If required, edit the [mimelist](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm) and the [preview](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) files (`mm edit` and `view edit`, to specify how files are opened and previewed respectively), and add a new line handling the corresponding MIME types (say, `image/x-ilbm=...` and `image/openraster=...`).
+If required, edit the [mimelist](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm) and the [preview](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) files (`mm edit` and `view edit`, to specify how files are opened and previewed respectively), and add a new line handling the corresponding MIME types (say, `image/x-ilbm=APP` and `image/openraster=APP`).
 
 <sup>1</sup> To use a different file, set **$CLIFM_MIMETYPES_FILE** to the desired file, for example, `CLIFM_MIMETYPES_FILE=/etc/mime.types clifm`. For more information about this file consult https://en.wikipedia.org/wiki/Media_type#mime.types.
 
