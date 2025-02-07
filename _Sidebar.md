@@ -78,6 +78,7 @@
 [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) \
 [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)  \
 [Customization](https://github.com/leo-arch/clifm/wiki/Customization) \
+[Custom MIME types](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) \
 [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) \
 [Files picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker) \
 [Files lister (ls-mode)](https://github.com/leo-arch/clifm/wiki/Advanced#files-lister-ls-mode) \
