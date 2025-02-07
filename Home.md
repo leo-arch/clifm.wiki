@@ -93,6 +93,7 @@
     - [Keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings)
     - [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases)
     - [Profile and prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands)
+  - [Custom MIME types](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types)
   - [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)
   - [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit)
   - [Files picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker)
