@@ -456,13 +456,15 @@ By way of example, `libmagic` knows nothing about [ILBM image files](https://en.
 image/x-ilbm       iff lbm
 image/openraster  ora
 ```
-Restart **clifm** and these MIME types will be immediately associated to all files having the specified extensions.<sup>2</sup> To test it, run `mm info` on any of these files.
+Restart **clifm** and these MIME types will be immediately associated to all files having the specified extensions.<sup>2</sup> To test it, run `mm info` on any of these files.<sup>3</sup>
 
 If required, edit the [mimelist](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm) and the [preview](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) files (`mm edit` and `view edit`, to specify how files are opened and previewed respectively), and add a new line handling the corresponding MIME types (say, `image/x-ilbm=APP` and `image/openraster=APP`).
 
 <sup>1</sup> To use a different file, set **$CLIFM_MIMETYPES_FILE** to the desired file, for example, `CLIFM_MIMETYPES_FILE=/etc/mime.types clifm`. For more information about this file consult https://en.wikipedia.org/wiki/Media_type#mime.types.
 
 <sup>2</sup> Take a look at [this issue in Ranger](https://github.com/ranger/ranger/issues/1804) for another concrete example.
+
+<sup>3</sup> In case of issues, bear in mind that the `mime.types` file is read top to bottom, and that, in case of conclicts (mostly duplicate extensions), only the last entry is effective.
 
 ### 1. Syntax
 
