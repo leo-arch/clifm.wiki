@@ -456,7 +456,7 @@ By way of example, `libmagic` knows nothing about [ILBM image files](https://en.
 image/x-ilbm       iff lbm
 image/openraster  ora
 ```
-Restart **clifm** and these MIME types will be immediately associated to all files having the specified extensions.<sup>2</sup>
+Restart **clifm** and these MIME types will be immediately associated to all files having the specified extensions.<sup>2</sup> To test it, run `mm info` on any of these files.
 
 If required, edit the [mimelist](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm) and the [preview](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) files (`mm edit` and `view edit`, to specify how files are opened and previewed respectively), and add a new line handling the corresponding MIME types (say, `image/x-ilbm=APP` and `image/openraster=APP`).
 
