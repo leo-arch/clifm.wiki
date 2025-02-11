@@ -465,6 +465,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-history` | Do not write commands into the history file |
 | | `--no-open-auto` | Same as `no-cd-auto`, but for regular files |
 | | `--no-refresh-on-resize` | Do not attempt to [refresh the files list upon window's resize](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-on-tiling-window-managers-and-terminal-multiplexers) |
+| | `--no-report-cwd`  | Do not report the working directory to the underliying terminal. The OSC-7 escape sequence is used to make the report, but some ancient terminals, like  the GTK2-based VTE, do not support this sequence. Use this switch if you see something like this before **clifm**'s prompt: `^7;file://<path>^`, where \<path\> is the current directory. |
 | | `--no-restore-last-path` | By default, **clifm** saves the last visited directory to be restored in the next session. Use this option to disable this feature |
 | | `--no-suggestions` | Disable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | | `--no-tips` | Disable startup tips |
