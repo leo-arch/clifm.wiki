@@ -31,7 +31,6 @@ The following variables are read (if set) at initialization time:
 
 | Variable name | Description |
 | --- | --- |
-| `CLIFMRC` | Path to the main [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). This value is overriden by `-c,--config-file` |
 | `CLIFM_FILE_COLORS` | A colon separated list of file type color codes.<sup>1</sup> |
 | `CLIFM_EXT_COLORS` | Same as above, but for file extensions.<sup>1</sup> |
 | `CLIFM_IFACE_COLORS` | Same as above, but for different elements of [**clifm**'s interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface).<sup>1</sup> |
