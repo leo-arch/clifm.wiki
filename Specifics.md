@@ -465,7 +465,7 @@ If required, edit the [mimelist](https://github.com/leo-arch/clifm/blob/master/m
 
 <sup>3</sup> In case of issues, bear in mind that the `mime.types` file is read top to bottom, and that, in case of conclicts (mostly duplicate extensions), only the last entry is effective.
 
-> [!NOTE]
+> [!WARNING]
 > Though sometimes convenient, determining file types by means of file name extensions alone is unreliable: a file, no matter its type, can bear any file extension, without restriction. Because of this, you might end up executing a command that was not intended due to wrong file identification. Be extra careful when doing this.
 
 ### 1. Syntax
