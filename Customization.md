@@ -645,7 +645,7 @@ define MY_SPECIAL_COLOR=DarkTurquoise
 
 ### LS_COLORS support
 
-Besides **clifm**-specific themes, **LS_COLORS**, just as **LSCOLORS** (BSD style), is also supported via the `--lscolors` command line switch. A few examples:
+Besides **clifm**-specific themes, **LS_COLORS**, just as **LSCOLORS** (FreeBSD style), is also supported via the `--lscolors` command line switch. A few examples:
 
 1. Via [vivid](https://github.com/sharkdp/vivid)
 
@@ -653,26 +653,33 @@ Besides **clifm**-specific themes, **LS_COLORS**, just as **LSCOLORS** (BSD styl
 LS_COLORS=$(vivid generate nord) clifm --lscolors
 ```
 
-2. Via a custom dircolors file (for example [Nord](https://github.com/nordtheme/dircolors)):
+2. Via [dircolors](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) (default values):
+
+```sh
+eval $(dircolors)
+clifm --lscolors
+```
+
+Or, using now a custom file (for example [Nord](https://github.com/nordtheme/dircolors)):
 
 ```sh
 eval $(dircolors FILE)
 clifm --lscolors
 ```
 
-`--lscolors` can be used together with `--color-scheme`: while the former sets file type and file extension colors, the latter takes care of interface colors. For example:
-
-```sh
-LS_COLORS=$(vivid generate nord) clifm --lscolors --color-scheme=nord
-```
-
-3. Manually. For example, let's try the default BSD colors:
+3. Manually. For example, let's try the default FreeBSD colors:
 
 ```sh
 LSCOLORS="exfxcxdxbxegedabagacad" clifm --lscolors
 ```
 
-**Note**: Bear in mind that clifm-specific colors (like empty directories or inaccessible files) will be disabled. Note also that colors for specific file names, as defined in **LS_COLORS**, are not supported (only file extensions are supported). Consult [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the [GNU guideline](https://www.gnu.org/software/coreutils/manual/html_node/dircolors-invocation.html#dircolors-invocation) for more information about **LS_COLORS**, or the [FreeBSD **ls**(1) manpage](https://man.freebsd.org/cgi/man.cgi?query=ls&sektion=1&manpath=FreeBSD+5.0-RELEASE) in regards to **LSCOLORS**.
+The `--lscolors` option can be used together with `--color-scheme`: while the former sets file type and (if using GNU **LS_COLORS**) file extension colors, the latter takes care of interface colors. For example:
+
+```sh
+LS_COLORS=$(vivid generate nord) clifm --lscolors --color-scheme=nord
+```
+
+**Note**: Bear in mind that clifm-specific colors (like empty directories or inaccessible files) will be disabled. Note also that colors for specific file names, as defined in **LS_COLORS**, are not supported (only file extensions are supported). Consult [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the [GNU guideline](https://www.gnu.org/software/coreutils/manual/html_node/dircolors-invocation.html#dircolors-invocation) for more information about **LS_COLORS**, or the [FreeBSD **ls**(1) manpage](https://man.freebsd.org/cgi/man.cgi?query=ls&sektion=1&manpath=FreeBSD+5.0-RELEASE) regarding **LSCOLORS**.
 
 ### Environment
 
