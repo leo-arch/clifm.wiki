@@ -100,8 +100,8 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `fi` | Regular file |
 | `ln` | Symlink |
 | `mh` | Multi-link file |
-| `nd` | Directory with no read/exec permission |
-| `nf` | File with no access permission |
+| `nd` | Directory with no read/exec permission<sup>1</sup> |
+| `nf` | File with no access permission<sup>1</sup> |
 | `no` | Unknown file type |
 | `oo` | Doors/Ports (Solaris) |
 | `or` | Orphaned or broken symbolic link |
@@ -113,6 +113,8 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `st` | Sticky and not other writable directory |
 | `tw` | Sticky and other writable directory |
 | `uf` | Inaccessible files (**stat**(2) error) |
+
+<sup>1</sup> If unset, the corresponding file type color is used and an exclamation mark is printed before the file name in the files list (provided icons are disabled -otherwise the lock icon is used- and **clifm** is not running in light mode -in light mode access checks are not performed). The color used for the exclamation mark is `xf` (see below).
 
 **NOTE**: [LSCOLORS Generator](https://geoff.greer.fm/lscolors/) provides a nice and graphical way of constructing a LS_COLORS line.
 
