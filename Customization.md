@@ -114,7 +114,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `tw` | Sticky and other writable directory |
 | `uf` | Inaccessible files (**stat**(2) error) |
 
-<sup>1</sup> If unset, the corresponding file type color is used and an exclamation mark is printed before the file name in the files list (provided icons are disabled -otherwise the lock icon is used- and **clifm** is not running in light mode -in light mode access checks are not performed). The color used for the exclamation mark is `xf` (see below).
+<sup>1</sup> (since 1.23.9) If unset, the corresponding file type color is used and an exclamation mark is printed before the file name in the files list (provided icons are disabled -otherwise the lock icon is used- and **clifm** is not running in light mode -in light mode access checks are not performed). The color used for the exclamation mark is `xf` (see below).
 
 **NOTE**: [LSCOLORS Generator](https://geoff.greer.fm/lscolors/) provides a nice and graphical way of constructing a LS_COLORS line.
 
