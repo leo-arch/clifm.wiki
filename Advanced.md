@@ -44,7 +44,7 @@ Plugins are linked to action names via a [configuration file](https://github.com
 | [clip.sh](https://github.com/leo-arch/clifm/tree/master/plugins/clip.sh) | `clip` | Send/get files from the primary clipboard | xclip or xsel (X: Linux - BSD), wl-copy/wl-paste (Wayland: Linux - BSD), clipboard (Haiku), clip (Cygwin), pbcopy/pbget (MacOS), termux-clipboard-set/termux-clipboard-get (Termux), [clipboard](https://github.com/Slackadays/Clipboard) (cross-platform) |
 | [colors.sh](https://github.com/leo-arch/clifm/tree/master/plugins/colors.sh) | | Check your terminal color capabilities | |
 | [cprm.sh](https://github.com/leo-arch/clifm/tree/master/plugins/cprm.sh)<sup>1</sup> | `cr` | Copy a file or directory to a remote location | [fzf](https://github.com/junegunn/fzf), and one of these: **scp**(1), [ffsend](https://github.com/timvisee/ffsend), or [croc](https://github.com/schollz/croc) |
-| [disk_analyzer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/disk_analyzer.sh) | `da` | Navigate the file system with FZF and print (sub)directories size via `du(1)` | du, [fzf](https://github.com/junegunn/fzf) |
+| [disk_analyzer.sh](https://github.com/leo-arch/clifm/tree/master/plugins/disk_analyzer.sh) | `da` | Navigate the filesystem with FZF and print (sub)directories size via `du(1)` | du, [fzf](https://github.com/junegunn/fzf) |
 | [dragondrop.sh](https://github.com/leo-arch/clifm/tree/master/plugins/dragondrop.sh) | `dragon` | Drag and drop files | [dragon](https://github.com/mwh/dragon) or dragon-drag-and-drop |
 | [fdups.sh](https://github.com/leo-arch/clifm/tree/master/plugins/fdups.sh) | `fdups` | Find and remove duplicate files | find, md5sum, sort, uniq, xargs, sed, stat |
 | [finder.sh](https://github.com/leo-arch/clifm/tree/master/plugins/finder.sh) | `+` | Fuzzy files finder | [fzf](https://github.com/junegunn/fzf) or [rofi](https://github.com/davatorium/rofi) |
@@ -207,7 +207,7 @@ Set the `FzfPreview` option in the [main configuration file](https://github.com/
 
 #### b. Configuration file
 
-Previewing applications (based on either MIME type or file name) are defined in a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`) using the same syntax used by [`Lira` (the built-in resource opener)](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener). Run `view edit` (or press <kbd>F7</kbd>) to edit the configuration file.
+Previewing applications (based on either MIME type or filename) are defined in a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`) using the same syntax used by [`Lira` (the built-in resource opener)](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener). Run `view edit` (or press <kbd>F7</kbd>) to edit the configuration file.
 
 You can set an alternative configuration file via the `--shotgun-file` command line option.
 
@@ -307,7 +307,7 @@ It is highly recommended nonetheless to edit `BFG` configuration file and set yo
 
 For those file types that need to be converted into images before being displayed (GIF's, PDF's, Videos, Postscript files, office documents, and so on), the corresponding images are cached (in `${XDG_CACHE_HOME:-$HOME/.cache}/clifm/previews`) to avoid the process of converting files once and again. If possible, preview images will be loaded from the cache directory for better performance.
 
-Cached images are stored using `MD5` hashes instead of the original file names to uniquely identify files.
+Cached images are stored using `MD5` hashes instead of the original filenames to uniquely identify files.
 
 ### Replacing BFG
 
@@ -378,7 +378,7 @@ That's it.
 
 For the time being there is no option to customize icons. However, if you feel adventurous, you can edit the source code and [recompile the program](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation). Icons are defined in the [icons.h](https://github.com/leo-arch/clifm/blob/master/src/icons.h) header file in the form of constants taken from [icons-in-terminal.h](https://github.com/leo-arch/clifm/blob/master/src/icons-in-terminal.h) (provided by the [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) project), [icons-nerdfont.h](https://github.com/leo-arch/clifm/blob/master/src/icons-nerdfont.h), and [icons-emoji.h](https://github.com/leo-arch/clifm/blob/master/src/icons-emoji.h).
 
-Changing icons is done by replacing the appropriate value for each icon you want to change (codepoints for `nerdonts` and `icons-in-terminal`, for example, `\u1234`, or the actual emoji if using rather `emoji-icons`). For example, the `icons.h` file specifies that (when using `icons-in-terminal` icons) the icon for files ending with `.pdf` is `ICON_PDF`, whose value is set to `FA_FILE_PDF_O`, defined as `\ue27a` in `icons-in-terminal.h`. So, to change the icon for file names ending with `.pdf` you only need to edit the value of `ICON_PDF` in `icons.h`. You can choose one of the following procedures:
+Changing icons is done by replacing the appropriate value for each icon you want to change (codepoints for `nerdonts` and `icons-in-terminal`, for example, `\u1234`, or the actual emoji if using rather `emoji-icons`). For example, the `icons.h` file specifies that (when using `icons-in-terminal` icons) the icon for files ending with `.pdf` is `ICON_PDF`, whose value is set to `FA_FILE_PDF_O`, defined as `\ue27a` in `icons-in-terminal.h`. So, to change the icon for filenames ending with `.pdf` you only need to edit the value of `ICON_PDF` in `icons.h`. You can choose one of the following procedures:
 
 1) change the value of `ICON_PDF` to the Unicode code point you want, say `\u1234`:
 ```c
@@ -399,7 +399,7 @@ As you can see, the icons color could be easily customized in this same file, us
 
 **Note**: `emoji-icons` use their own color, so that there is no need to manually specify any color. \
 **Note 2**: The icons check precedence is performed from greater to lesser specificity:
-1. Filename or filename.extension (try to match exact file names)
+1. Filename or filename.extension (try to match exact filenames)
 2. Extension
 3. File type
 
@@ -407,7 +407,7 @@ Bear in mind that, if running in [light mode](https://github.com/leo-arch/clifm/
 
 ### Issues with icons
 
-**a)** Too little space between icons and file names. Some VTE-based terminals, for example, render icons (specifically Nerdfonts) in a way that icons and file names are too close to each other.  In this case, you can increase this space setting the `IconsGap` option in the configuration file to `2`. Valid values for this option are: `0`, `1` (default), and `2`. Of course, if you feel there's too much space between icons and file names, you can try setting `IconsGap` to `0`.
+**a)** Too little space between icons and filenames. Some VTE-based terminals, for example, render icons (specifically Nerdfonts) in a way that icons and filenames are too close to each other.  In this case, you can increase this space setting the `IconsGap` option in the configuration file to `2`. Valid values for this option are: `0`, `1` (default), and `2`. Of course, if you feel there's too much space between icons and filenames, you can try setting `IconsGap` to `0`.
 
 **b)** If experiencing some other issue when trying to enable icons, consider the following suggestions:
 
@@ -442,7 +442,7 @@ The usual way to hide files in Unix environments is via the use of dotfiles. But
 
 Files listed in a special file named `.hidden` in the current directory will be hidden as well (even if they do not start with a dot) _whenever hidden files are not shown_.
 
-Lines in a `.hidden` file are of two types: plain file names and wildcards. Note that, when specifying plain file names, only base names (that is, names of files in the current directory) are allowed: lines containing a slash character are ignored.
+Lines in a `.hidden` file are of two types: plain filenames and wildcards. Note that, when specifying plain filenames, only base names (that is, names of files in the current directory) are allowed: lines containing a slash character are ignored.
 
 For example, to hide all `.pdf` files, plus the directory `Secret` and all files starting with `test` in the `~/Downloads` directory, create a file named `.hidden` in `~/Downloads` and add the following lines:
 
@@ -493,7 +493,7 @@ ft !.*~$
 
 **Note**: Only the second procedure provides a permanent files filter.
 
-To filter by file type, instead of file name, use the `=` keyword (see below). For example, to list only symbolic links in the current directory
+To filter by file type, instead of filename, use the `=` keyword (see below). For example, to list only symbolic links in the current directory
 
 ```sh
 ft =l
@@ -525,9 +525,9 @@ Use the quick search function (supporting both regular expressions, wildcards, a
 
 ### 5. Filter expressions
 
-When working with large lists of files, it is often useful to be able to quickly filter files, either by file name, MIME type, or file type.
+When working with large lists of files, it is often useful to be able to quickly filter files, either by filename, MIME type, or file type.
 
-**1.** To filter files by **file name**, use the appropriate glob expression and then hit <kbd>TAB</kbd>:<sup>1</sup>
+**1.** To filter files by **filename**, use the appropriate glob expression and then hit <kbd>TAB</kbd>:<sup>1</sup>
 
 ```sh
 p *.PDF<TAB>
@@ -682,11 +682,11 @@ The user can operate on these files as if they were any other regular file, sinc
 
 Once in the virtual directory, files are listed by default using only the base name of the target file. For example, if the target file is `/home/user/Downloads/myfile.tar.gz`, this file will be listed as `myfile.tar.gz`. If this file already exists in the virtual directory (because there is another target file with the same base name, say, `/home/user/Documents/tars/myfile.tar.gz`), a random six digits suffix will be appended to the file (for instance, `myfile.tar.gz.12Rgj6`).
 
-Since this listing mode does not allow the user to get a clear idea of the actual location of each listed file, a keybinding (by default <kbd>Alt-w</kbd>) is available to toggle short (base names only) and long file names: in this latter case, file names are listed using the full path to the target file, replacing slashes by colons (`:`). For example, if the target file is `/home/user/Downloads/myfile.tar.gz`, it will be listed in the virtual directory as `home:user:Downloads:myfile.tar.gz`.
+Since this listing mode does not allow the user to get a clear idea of the actual location of each listed file, a keybinding (by default <kbd>Alt-w</kbd>) is available to toggle short (base names only) and long filenames: in this latter case, filenames are listed using the full path to the target file, replacing slashes by colons (`:`). For example, if the target file is `/home/user/Downloads/myfile.tar.gz`, it will be listed in the virtual directory as `home:user:Downloads:myfile.tar.gz`.
  
 If you prefer the long names approach, you can use the `--virtual-dir-full-paths` command line flag. 
 
-**Tip**: If file names are too long, specially if using the long name mode, you can toggle max name length on/off pressing <kbd>Ctrl-Alt-l</kbd>.
+**Tip**: If filenames are too long, specially if using the long name mode, you can toggle max name length on/off pressing <kbd>Ctrl-Alt-l</kbd>.
 
 **Note**: Since the virtual directory is deleted at program exit, the restore last path function is disabled when listing in this way.
 
@@ -713,7 +713,7 @@ find -maxdepth 1 -size +500k -print0 | tr '\0' '\n' | sed 's/\.\///g' | clifm --
 
 The above command will pass all files in the current directory bigger than 500KiB to **clifm**.
 
-**Note**: If restore-last-path is enabled in the configuration file, and you pass to **clifm** relative paths, and **clifm**'s last path is not the current directory, then it has no way to locate those files in the file system. To avoid this scenario, always run with `--no-restore-last-path`.
+**Note**: If restore-last-path is enabled in the configuration file, and you pass to **clifm** relative paths, and **clifm**'s last path is not the current directory, then it has no way to locate those files in the filesystem. To avoid this scenario, always run with `--no-restore-last-path`.
 
 You can also use stream redirection:
 
@@ -746,7 +746,7 @@ Once executed, the `vt` plugin will launch a new instance of **clifm** (on a new
 
 <sup>1</sup> By default, the terminal emulator used is `xterm`, but can easily be customized by editing the plugin script (`virtualize.sh`).
 
-If navigating the file system, you can quickly go back to the virtual directory using the `-d` option:
+If navigating the filesystem, you can quickly go back to the virtual directory using the `-d` option:
 
 ```sh
 vt -d
@@ -982,7 +982,7 @@ It is clear that renaming the files one by one with the shell `mv` command is no
 br abc*
 ```
 
-Each file name to be renamed will copied into a text file and opened via the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) for text files. Here you can modify each file name as you please. Once the file is saved and the editor is closed, **clifm** will ask for confirmation: if you accept, all files will be renamed at once.
+Each filename to be renamed will copied into a text file and opened via the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) for text files. Here you can modify each filename as you please. Once the file is saved and the editor is closed, **clifm** will ask for confirmation: if you accept, all files will be renamed at once.
 
 ### 2. Remove files in bulk
 

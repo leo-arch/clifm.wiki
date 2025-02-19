@@ -178,10 +178,10 @@ The following is the list of options provided by the configuration file:
 | `AutoSuggestions` | _false_ | If set to _true_, enable the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions). See also the `SuggestFiletypeColor` and `SuggestionStrategy` options. |
 | `CaseSensitiveList` | _false_ | Enable case sensitive listing for files in the current directory. |
 | `CaseSensitiveDirJump` | _false_ | Enable case sensitive lookup for the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function (via the [`j` command](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-je)). |
-| `CaseSensitivePathComp` | _false_ | Enable case sensitive completion for file names. |
+| `CaseSensitivePathComp` | _false_ | Enable case sensitive completion for filenames. |
 | `CaseSensitiveSearch` | _false_ | Enable case sensitive searching (via the [quick search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) function). |
 | `CdOnQuit` | _false_ | Write the last visited directory to `$XDG_CONFIG_HOME/clifm/.last` to be later accessed by the corresponding [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) at program exit. |
-| `Classify` | _true_ | If running with colors, append directory indicator and files counter to directories. If running without colors (via the `--no-colors` command line option), append file type indicator at the end of file names._<sup>1</sup>_ Bear in mind that when running in light mode the check for executable files won't be performed, and thereby no indicator will be added to executable files. Note: Setting this option to `false` disables the files counter as well. |
+| `Classify` | _true_ | If running with colors, append directory indicator and files counter to directories. If running without colors (via the `--no-colors` command line option), append file type indicator at the end of filenames._<sup>1</sup>_ Bear in mind that when running in light mode the check for executable files won't be performed, and thereby no indicator will be added to executable files. Note: Setting this option to `false` disables the files counter as well. |
 | `ClearScreen` | _true_ | Clear the screen before listing files. Possible values: `true`, `false`, and `internal` (restrict this behaviour to internal commands only: shell commands won't clear the screen). Note that, if set to `internal`, the current list of files won't be refreshed even if an external command creates, removes, or renames a file in the current directory. |
 | `ColorLinksAsTarget` | _false_ | Symbolic links are colored according to the target file. An indicator character (`@`) is placed at the beginning of the name to mark it as a symbolic link (note that this character is not printed if the file is selected or if icons are enabled). |
 | `ColorScheme` | _default_ | [Color schemes](https://github.com/leo-arch/clifm/wiki/Customization#colors) are stored in the colors directory. By default, the `default` color scheme is used. Visit https://github.com/leo-arch/clifm-colors to get some more. |
@@ -189,26 +189,26 @@ The following is the list of options provided by the configuration file:
 | `DefaultAnswer` | _empty_ | A command separated list of fields specifying default answers for specific confirmation prompts. Consult the [configuration file itself](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) for more information. |
 | `Dirhistignore` | _unset_ | A regular expression to exclude directories from the directory history list (including the jump database). For example, use `^/home/user/Downloads.*\|^/media.*` to exclude the `~/Downloads` and `/media` directories (including all subdirectories). |
 | `DirhistMap` | _false_ | If set to _true_, print a map of the current position in the directory history list, showing previous, current, and next entries. |
-| `DiskUsage` | _false_ | Print disk usage of the file system the current directory belongs to (in the form `FREE/TOTAL (FREE_PERCENTAGE) FS_TYPE DEV_NAME)`. |
+| `DiskUsage` | _false_ | Print disk usage of the filesystem where the current directory resides (in the form `FREE/TOTAL (FREE_PERCENTAGE) FS_TYPE DEV_NAME)`. |
 | `ExternalCommands` | _true_ | Should **clifm** be allowed to run external, shell commands? |
 | `FilesCounter` | _true_ | The amount of files contained by a directory is informed next to the directory name (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). However, this feature might slow things down when, for example, listing files on a remote server. The files counter can be disabled here, via the `--no-files-counter` option, or using the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc) while in the program itself. The `Classify` option must be set to `true`. |
-| `Filter` | _unset_ | Use a regular expression to [filter file names](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files. |
+| `Filter` | _unset_ | Use a regular expression to [filter filenames](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files. |
 | `FullDirSize` | _false_ | When running in long view mode, print the size of directories and their contents. |
 | `FuzzyMatching` | _true_ | Enable fuzzy matching for filename/path completions and suggestions. |
 | `FuzzyAlgorithm` | _2_ | Either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Bear in mind, however, that `2` will falback to `1` if the qeury string contains no Unicode characters. |
 | `FzfPreview` | _true_ | Enable file previews for TAB completion ([fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun). Set to `hidden` to start with the preview window hidden (toggle it via <kbd>Alt-p</kbd>). |
 | `Histignore` | _^[q,Q]$\|^quit$\|^exit$\|^ .*\|^#.*\|^[0-9]+$\|^\\.+$_ | A regular expression to exclude command lines from the commands history list. The default value excludes: 1. exit commands (`q`, `Q`, `exit`, `quit`), 2. commands starting with a space character, 3. commented lines, 4. single numbers (ELN's), and 5. commands consisting only of dots (`.`, `..`, and backdir expressions (three or more consecutive dots). |
 | `Icons` | _false_ | Enable/disable icons. |
-| `IconsGap` | _1_ | Number of spaces between icons and file names. Valid values: 0, 1, 2. |
+| `IconsGap` | _1_ | Number of spaces between icons and filenames. Valid values: 0, 1, 2. |
 | `InformAutocmd` | _prompt_ | Inform about [autocommand options](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) set for the current directory. Available values: `none`, `mini`, `short`, `long`, `full`, and `prompt`. A more detailed description can be found in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) itself. |
 | `LightMode` | _false_ | Enable the light mode to get some extra performance. See the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section for details. |
 | `LinkCreationMode` | _literal_ | How should the [`l` command](https://github.com/leo-arch/clifm/wiki/Introduction#l-le) create symbolic links (possible values: `absolute`, `relative`, `literal`). |
 | `ListDirsFirst` | _true_ | Whether to list directories first or not. |
 | `ListingMode` | _0_ | How should files be listed. This option accepts two values: `0` (vertically - `ls(1)`-like), and `1` (horizontally). |
-| `LongViewMode` | _false_ | List files properties next to file names instead of just file names. |
+| `LongViewMode` | _false_ | List files properties next to filenames instead of just filenames. |
 | `LogMsgs` | _false_ | Log errors and warnings generated by **clifm**. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log) for more information. |
 | `LogCmds` | _false_ | Log commands entered in the command line. See the [`log` command](https://github.com/leo-arch/clifm/wiki/Introduction#log) for more information. |
-| `MaxFilenameLen` | _unset_ | Maximum file name length for listed files. File names larger than `MaxFilenameLen` will be trimmed at `MaxFilenameLen` using a tilde. If unset, no file name is trimmed (same as `TrimNames=false`). |
+| `MaxFilenameLen` | _unset_ | Maximum filename length for listed files. Filenames larger than `MaxFilenameLen` will be truncated at `MaxFilenameLen` using a tilde. If unset, no filename is truncated (same as `TrimNames=false`). |
 | `MaxDirhist` | _100_ | Maximum amount of visited directories to remember. |
 | `MaxHistory` | _1000_ | Maximum amount of commands to remember. |
 | `MaxLog` | _1000_ | Maximum amount of logs to keep. |
@@ -216,19 +216,19 @@ The following is the list of options provided by the configuration file:
 | `mvCmd` | _0_ | Set the default command to move files. Available options are: `0` = `mv -i`, `1` = `mv`, `2` = `advmv -gi`, and `3` = `advmv -g`. Options 2 and 3 include a progress bar for the move command. |
 | `MaxJumpTotalRank` | _100000_ | When the sum of all ranks in the jump database reaches `MaxJumpTotalRank`, all ranks will be reduced 10%, and those falling below `MinJumpRank` will be deleted (exception made of directories in workspaces, bookmarked and pinned directories). |
 | `MaxPath` | _40_ | `MaxPath` is only used for the `/p` option of the prompt: the current working directory will be abbreviated to its basename (everything after last slash) whenever the current path is longer than `MaxPath`. | 
-| `MinFilenameTrim` | _20_ | Minimum length at which a file name can be trimmed in long view mode. |
+| `MinFilenameTrim` | _20_ | Minimum length at which a filename can be truncated in long view mode. |
 | `MinJumpRank` | _10_ | When a directory rank in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) falls below `MinJumpRank`, it will be forgotten (exception made of directories in workspaces, bookmarked and pinned directories). If set to 0, directories are kept indefinitely. |
 | `Opener` | _unset_ | Choose the resource opener to open files with their default associated application, for example, Ranger's [**rifle**(1)](https://manpages.org/rifle) or [**xdg-open**(1)](https://manpages.org/xdg-open). If unset, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), **clifm**'s built-in opener, is used instead. |
 | `Pager` | _false_ | Enable `Mas`, the files list pager. Consult the [`pg` command]() for more information. |
 | `PreviewMaxSize` | _unset_ | Do not preview files larger than this value. Supported size units: `K`, `M`, `G`, `T` (e.g. `100M`). Supported size range: 1K-2047G. Set to -1 (or empty) to disable this feature (no limit). |
 | `PrintDirCmds` | _false_ |  Print the list of commands executed in the current directory (the list is reset after changing the directory). |
 | `PrintSelfiles` | _false_ | If set to _true_, always print the list of selected files. Since this list could become quite extensive, you can limit the number of printed entries using the `MaxPrintSelfiles` option (`-1` = no limit, `0` = auto (never print more than half terminal height), or any custom value). |
-| `PrioritySortChar` | _unset_ | (Since 1.23.3) Sort file names starting with `PrioritySortChar` first. Leave empty to unset. Supported values: ASCII characters from SPACE to TILDE (do not quote the value). TIP: A common value for this option is underscore (`_`). |
+| `PrioritySortChar` | _unset_ | (Since 1.23.3) Sort filenames starting with `PrioritySortChar` first. Leave empty to unset. Supported values: ASCII characters from SPACE to TILDE (do not quote the value). TIP: A common value for this option is underscore (`_`). |
 | `PrivateWorkspaceSettings` | _false_ | If set to `true`, settings changed in the current workspace (only via the command line or keyboard shortcuts) are kept private to that workspace and made persistent (for the current session only), even when switching workspaces. See the [workspaces section](https://github.com/leo-arch/clifm/wiki/Specifics#workspace-settings) for more information. |
 | `PropFields` | `xfpIms` | Customize fields displayed in long view. See the [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) section for more information. |
 | `PropFieldsGap` | `1` | Single or double space between fields in long view. See [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) for more information. |
 | `PTimeStyle` | `%Y-%m-%d %H:%M:%S.%N %z` | Same as `TimeStyle` (see below), but for the [`p`/`pp` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop). Available styles: **default**, **iso**, **long-iso**, **full-iso**, **full-iso-nano**, and **+FORMAT** (FORMAT is interpreted like in **strftime**(3)). Nano-second precision is available via the `%N` modifier. |
-| `PurgeJumpDB` | _false_ | If set to _true_, remove non-existent directories from the jump database at startup. Note that this will remove paths pointing to unmounted file systems (like removable devices or remote locations) which you still might want to keep for later access. Non-existent directories, however, will be eventually removed anyway due to their low rank value (see the [frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm)). |
+| `PurgeJumpDB` | _false_ | If set to _true_, remove non-existent directories from the jump database at startup. Note that this will remove paths pointing to unmounted filesystems (like removable devices or remote locations) which you still might want to keep for later access. Non-existent directories, however, will be eventually removed anyway due to their low rank value (see the [frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm)). |
 | `QuotingStyle` | _backslash_ | How to quote expanded ELN's (regular files only). Available options: `backslash`, `single`, and `double` (quotes). |
 | `ReadAutocmdFiles` | _false_ | Read and run [autocommand files](https://github.com/leo-arch/clifm/wiki/Specifics#autocommand-files-cfmin-and-cfmout). |
 | `Readonly` | _false_ | Run in [read-only mode](https://github.com/leo-arch/clifm/wiki/Specifics#read-only-mode). |
@@ -237,7 +237,7 @@ The following is the list of options provided by the configuration file:
 | `rmForce` | _false_ | If set to _true_, do not ask for confirmation when removing files (`r` command only): **rm**(1) is invoked with the `-f` flag. |
 | `SearchStrategy` | _2_ | **Clifm** provides three search strategies: `0` = glob-only, `1` = regex-only, and `2` = glob-regex. This applies to the [quick search function](https://github.com/leo-arch/clifm/wiki/Introduction#pattern). |
 | `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
-| `ShowHiddenFiles` | _false_ | Show hidden files (file names starting with a dot). Supported values: `true`, `false`, `first`, `last`. |
+| `ShowHiddenFiles` | _false_ | Show hidden files (filenames starting with a dot). Supported values: `true`, `false`, `first`, `last`. |
 | `SkipNonAlnumPrefix` | _true_ | When sorting files (either by `version` or `name`) skip non-alphanumeric characters. For example, `__gfile` is sorted as `gfile`, and thereby after `ffile`. This also impacts on hidden files: if set to false, `.hidden` will be listed before `afile`; otherwise, after `gfile`. |
 | `Sort` | _version_ | Choose [sorting method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort). |
 | `SortReverse` | _false_ | Sort in reverse order (you can also use the `--sort-reverse` command line option or the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort)). |
@@ -245,7 +245,7 @@ The following is the list of options provided by the configuration file:
 | `StartingPath` | Current working directory | Specify **clifm**'s starting path. This option overrides `RestoreLastPath`. |
 | `Suggestions` | _true_ | Enable [auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions). |
 | `SuggestCmdDesc` | _true_ | Suggest a brief description for internal commands (since version 1.9.2). |
-| `SuggestFiletypeColor` | _false_ | It set to true, suggest file names using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page. |
+| `SuggestFiletypeColor` | _false_ | It set to true, suggest filenames using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page. |
 | `SuggestionStrategy` | _ehfj-ac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page. |
 | `SyntaxHighlighting` | _true_ | Enable/disable [syntax highlighting](#syntax-highlighting). | 
 | `TabCompletionMode` | _unset_ | The method used to display possible completions. Available options: `standard`, `fzf`, `fnf`, and `smenu`. If unset, defaults to `fzf`, and, if the `fzf` binary is not found in **PATH**, it falls back to `standard`. Consult the [TAB completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). |
@@ -256,7 +256,7 @@ The following is the list of options provided by the configuration file:
 | `Tips` | _true_ | Print a usage tip at startup. |
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions. |
 | `TrashForce` | _false_ | If set to _true_, do not ask for confirmation when trashing files. |
-| `TrimNames` | _true_ | Trim file names longer than `MaxFilenameLen`. |
+| `TrimNames` | _true_ | Truncate filenames longer than `MaxFilenameLen`. |
 | `Umask` | Value inherited from the shell | Set the file mode creation mask (`077` is recommended). This option is ignored in [secure mode](https://github.com/leo-arch/clifm/wiki/Specifics#security). |
 | `WelcomeMessage` | _true_ | Print a welcome message at program startup. |
 | `WelcomeMessageStr` | _unset_ | Set a custom welcome message, for example, some inspirational phrase like `"Do not forget to feed the dogs!"`. Colors are available via escape codes. E.g.: `"\e[34mThey're hungry!\e[0m"`. An ending new line character will be appended automatically. |
@@ -415,7 +415,7 @@ Once all entries in the initial list of matches have been filtered via the above
 
 Automatic maintenance is done on the database as follows:
 
-**a)** If `PurgeJumpDB` is set to `true` (see the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)), each entry in the database is checked at startup to remove non-existent directories. This option is set to `false` by default to avoid removing paths pointing to unmounted file systems (like removable devices and remote locations) which you still might want to keep for later access. Non-existing directories, however, will be automatically removed anyway due to their low rank value (see point `b` below).
+**a)** If `PurgeJumpDB` is set to `true` (see the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)), each entry in the database is checked at startup to remove non-existent directories. This option is set to `false` by default to avoid removing paths pointing to unmounted filesystems (like removable devices and remote locations) which you still might want to keep for later access. Non-existing directories, however, will be automatically removed anyway due to their low rank value (see point `b` below).
 
 **b)** Once the sum total of ranks reaches `MaxJumpTotalRank` (by default `100000`), each individual rank is divided by a dynamic factor so that the total rank becomes less than or equal to `MaxJumpTotalRank`.
 
@@ -431,7 +431,7 @@ Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration 
 
 ## Resource opener
 
-As **clifm**'s built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as a [standalone resource opener](#using-clifm-as-a-standalone-resource-opener)). It does this by automatically parsing a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm): it first looks here for a matching pattern (either a MIME type or a file name), then checks for the existence of the command associated with this pattern, and finally executes it.
+As **clifm**'s built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as a [standalone resource opener](#using-clifm-as-a-standalone-resource-opener)). It does this by automatically parsing a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm): it first looks here for a matching pattern (either a MIME type or a filename), then checks for the existence of the command associated with this pattern, and finally executes it.
 
 The configuration file used by Lira is by default `~/.config/clifm/profiles/PROFILE/mimelist.clifm` (where PROFILE is the name of your current profile). To set a different configuration file use the `--mimelist-file` command line switch.
 
@@ -466,13 +466,13 @@ If required, edit the [mimelist](https://github.com/leo-arch/clifm/blob/master/m
 <sup>3</sup> In case of issues, bear in mind that the `mime.types` file is read top to bottom, and that, in case of conclicts (mostly duplicate extensions), only the last entry is effective.
 
 > [!WARNING]
-> Though sometimes convenient, determining file types by means of file name extensions alone is unreliable: a file, no matter its type, can bear any file extension, without restriction. Because of this, you might end up executing a command that was not intended due to wrong file identification. Be extra careful when doing this.
+> Though sometimes convenient, determining file types by means of filename extensions alone is unreliable: a file, no matter its type, can bear any file extension, without restriction. Because of this, you might end up executing a command that was not intended due to wrong file identification. Be extra careful when doing this.
 
 ### 1. Syntax
 
 In its most basic form, each line in the MIME list file consists of:
 
-**a)** A left value: this is just a regular expression indicating what we are trying to match (it can be a file name, a file extension, or a MIME type).
+**a)** A left value: this is just a regular expression indicating what we are trying to match (it can be a filename, a file extension, or a MIME type).
 
 **b)** A right value: a semicolon separated list of commands to be used as the opening application (the first existing program found in this list will be used).
 
@@ -517,21 +517,21 @@ where the first rule (via the `X` prefix) is intended for use on graphical envir
 
 #### 2.2. The `N` prefix
 
-Sometimes MIME types are not enough to identify a file, or we just want to match a specific file name. In this case, we can use the `N` prefix to tell **clifm** that we want to match a file name instead of a MIME type. For example:
+Sometimes MIME types are not enough to identify a file, or we just want to match a specific filename. In this case, we can use the `N` prefix to tell **clifm** that we want to match a filename instead of a MIME type. For example:
 
 ```
 X:N:^filename.txt$=leafpad
 ```
 
-in which case we want to match exactly the file name `filename.txt` (no matter its MIME type).
+in which case we want to match exactly the filename `filename.txt` (no matter its MIME type).
 
-If we want to match **file extensions**, instead of entire file names, we can use a regular expression, as follows:
+If we want to match **file extensions**, instead of entire filenames, we can use a regular expression, as follows:
 
 ```
 X:N:.*\.txt$=leafpad
 ```
 
-Here, we are not matching a specific file name, but a specific file extension, so that the rule reads as follows: open all files ending with `.txt` using `leafpad`.
+Here, we are not matching a specific filename, but a specific file extension, so that the rule reads as follows: open all files ending with `.txt` using `leafpad`.
 
 ### 3. The right value (CMD)
 
@@ -551,7 +551,7 @@ mpv %f --terminal=no
 
 will be translated into: `mpv FILE --terminal=no`
 
-(since 1.22.13) The **%u** placeholder is expanded to the **file URI** for the original file name. For example, if the file name is `/home/user/this is a test file.txt`,
+(since 1.22.13) The **%u** placeholder is expanded to the **file URI** for the original filename. For example, if the filename is `/home/user/this is a test file.txt`,
 
 ```sh
 cmd %u
@@ -617,14 +617,14 @@ X:^text/.*:~/scripts/my_cool_script.sh
 | --- | --- |
 | `^video/.*=mpv %f !E` | Open video files with `mpv` in the foreground and silence STDERR (this rule applies to both GUI and non-GUI environments) |
 | `^video/.*=gmplayer %f !EO &` (or `gmplayer %x`) | Open video files with `gmplayer` in the background and silence both STDERR and STDOUT (this rule applies to both GUI and non-GUI environments) |
-| `X:N:^some_filename$=leafpad %x;mousepad %x;kate %x;gedit %x` | Match a file name exactly<sup>1</sup> (GUI only) |
-| `X:N:^str.*=leafpad %x;mousepad %x;kate %x;gedit %x` | Match a file name partially (all file names starting with `str`) |
+| `X:N:^some_filename$=leafpad %x;mousepad %x;kate %x;gedit %x` | Match a filename exactly<sup>1</sup> (GUI only) |
+| `X:N:^str.*=leafpad %x;mousepad %x;kate %x;gedit %x` | Match a filename partially (all filenames starting with `str`) |
 | `N:.*\.txt$=nano;vim;vi;emacs` | Match a single file extension (this rule applies to both GUI and non-GUI environments) |
 | `X:N:.*\.(sh\|c\|py\|pl)$=geany %x;leafpad %x;nano` | Match multiple file extensions |
 | `!X:^audio/mp3$=mpv %f --terminal=no` | Match a single MIME type (non-GUI only) |
 | `X:^audio/.*=vlc %x;gmplayer %x;mplayer;mplayer2` | Match multiple MIME types, in this case any file whose main type is `audio`<sup>2</sup> |
 
-<sup>1</sup> If the file name contains a dot, quote it like this: `some_file\.ext` to prevent the REGEX parser from interpreting it.
+<sup>1</sup> If the filename contains a dot, quote it like this: `some_file\.ext` to prevent the REGEX parser from interpreting it.
 
 <sup>2</sup> In case of MIME types, you can also write the entire expression without relying on any regular expression. For example: 
 `!X:text/plain=$TERM -e $EDITOR %f &;$VISUAL;nano;vi`
@@ -646,7 +646,7 @@ or, if you prefer [**xdg-open**(1)](https://manpages.org/xdg-open):
 Opener=xdg-open
 ```
 
-b. Tell `Lira` to open all files, no matter the MIME type or file name, via the desired opener. For example:
+b. Tell `Lira` to open all files, no matter the MIME type or filename, via the desired opener. For example:
 
 ```sh
 .*=rifle
@@ -804,7 +804,7 @@ If this variable is unset, the following options are used instead:
 
 #### Quoting system
 
-**Clifm** uses a Bash-style quoting system, so that this file name: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
+**Clifm** uses a Bash-style quoting system, so that this filename: `this is a test@version{1}` is expanded as follows: `this\ is\ a\ test\@version\{1\}`
 
 #### Case sensitivity
 
@@ -812,7 +812,7 @@ By default, path completion via the <kbd>TAB</kbd> key is performed ignoring cas
 
 #### Fuzzy match
 
-**Clifm** can perform fuzzy completion (just as suggestions) for file names and paths. For example `dwn`<kbd>TAB</kbd> will be completed as `Downloads` and suggested as `dwn > Downloads`. To enable this feature use the `--fuzzy-match` command line switch.
+**Clifm** can perform fuzzy completion (just as suggestions) for filenames and paths. For example `dwn`<kbd>TAB</kbd> will be completed as `Downloads` and suggested as `dwn > Downloads`. To enable this feature use the `--fuzzy-match` command line switch.
 
 When fuzzy matching is enabled the matching process is as follows (where NEEDLE is the query string and HAYSTACK is the string to be compared to):
 
@@ -852,7 +852,7 @@ Version 2 is used by default, though only if the query string contains at least 
 
 ### ELN ranges
 
-ELN's and ELN ranges will be also automatically expanded, provided the corresponding ELN's actually exist, that is to say, provided some file name is listed on the screen under those numbers.
+ELN's and ELN ranges will be also automatically expanded, provided the corresponding ELN's actually exist, that is to say, provided some filename is listed on the screen under those numbers.
 
 For example: `diff 1 118` will only expand `1`, but not `118`, if there is no ELN `118`.
 
@@ -862,13 +862,13 @@ If this feature somehow conflicts with the command you want to run, say, `chmod 
 
 Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELN's `2`, and `23` to `31`, into the current working directory.
 
-To make it easier to identify which files are contained in a range, TAB completion for ranges is available, not to complete though, but to list the file names comprised in a given range of ELN's.
+To make it easier to identify which files are contained in a range, TAB completion for ranges is available, not to complete though, but to list the filenames comprised in a given range of ELN's.
 
 ---
 
 ### Auto-suggestions
 
-`Gemini` is a built-in auto-suggestions system (similar to the one provided by the [Fish shell](https://fishshell.com/docs/2.3/index.html#autosuggestions)). As you type, `Gemini` will suggest already used commands, internal parameters (fixed and non-fixed parameters like profiles, color schemes, and remotes names), file names, visited directories, bookmarks, aliases, and programs in your `PATH`.
+`Gemini` is a built-in auto-suggestions system (similar to the one provided by the [Fish shell](https://fishshell.com/docs/2.3/index.html#autosuggestions)). As you type, `Gemini` will suggest already used commands, internal parameters (fixed and non-fixed parameters like profiles, color schemes, and remotes names), filenames, visited directories, bookmarks, aliases, and programs in your `PATH`.
 
 <p align="center"><img src="https://i.postimg.cc/CK3sCvhg/autosuggestions2.png"></p>
 
@@ -884,7 +884,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 | --- | --- | --- |
 | 1 | **Clifm** commands and parameters (including the `sel` keyword)<sup>3</sup> | First word for commands and second or more for parameters |
 | 2 | Entries in the commands history list (already used commands) | First word |
-| 3 | File names in the current working directory | Always<sup>1</sup> <sup>4</sup> |
+| 3 | Filenames in the current working directory | Always<sup>1</sup> <sup>4</sup> |
 | 4 | Directories in the jump database (already visited directories) | Always<sup>1</sup> |
 | 5 | Path completion | Always<sup>1</sup> <sup>4</sup> |
 | 6 | Program names in `PATH`<sup>3</sup> | First word |
@@ -904,7 +904,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 
 <sup>5</sup> You can disable this feature via the `SuggestCmdDesc` option in the configuration file (since version 1.9.2).
 
-Bear in mind that suggestions for ELN's, aliases, bookmark names, the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je), just as file names and paths (if fuzzy-suggestions are enabled) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
+Bear in mind that suggestions for ELN's, aliases, bookmark names, the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je), just as filenames and paths (if fuzzy-suggestions are enabled) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
 
 <p align="center"><img src="https://i.postimg.cc/nVYG7YNy/suggestion-bm3.png"></p>
 
@@ -942,9 +942,9 @@ The color of the suggested string could be customized in the [color schemes file
 | `sh` | Command history suggestions (_2 above_) | `02;35` (dimmed magenta) |
 | `sp` | Suggestions pointer: Greater-than sign (`>`) used when suggesting ELN's, bookmarks and aliases names | `02;31` (dimmed red) |
 | `sx` | Suggestions for **clifm** internal commands and parameters (_1 above_) | `02;32` (dimmed green) |
-| `sz` | File names (fuzzy) (_3-5 above_) | `02;04;35` (dimmed underlined magenta) |
+| `sz` | Filenames (fuzzy) (_3-5 above_) | `02;04;35` (dimmed underlined magenta) |
 
-_<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest file names using the corresponding file type color instead of the generic one defined by the `sf` code. This applies to checks 3-5 and 8-9 above.
+_<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest filenames using the corresponding file type color instead of the generic one defined by the `sf` code. This applies to checks 3-5 and 8-9 above.
 
 **NOTE**: Bear in mind that [the warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) depends on the suggestions system, so that it won't be available if this system is disabled.
 
@@ -1032,7 +1032,7 @@ Heavily inspired by [vifm](https://vifm.info/vimdoc.shtml), the `autocommands` f
 
 **Note**: We describe here _permanent_ autocommands, which need to be defined in the configuration file. _Temporary_ autocommands (set via the command line and valid only for the current directory and the current session) are also available via the [auto](https://github.com/leo-arch/clifm/wiki/Introduction#auto) command.
 
-This function was mostly devised as a way to improve performance for remote file systems (usually slower than local ones) by allowing you to turn off some features (like the files counter) that might greatly affect performance under some circumstances (like remote connections). However, the autocommands function is not restricted to this specific use case: use it for whatever purpose you find useful, for example, to display a kind welcome message for your documents directory, or some friendly reminder like "Do not touch!".
+This function was mostly devised as a way to improve performance for remote filesystems (usually slower than local ones) by allowing you to turn off some features (like the files counter) that might greatly affect performance under some circumstances (like remote connections). However, the autocommands function is not restricted to this specific use case: use it for whatever purpose you find useful, for example, to display a kind welcome message for your documents directory, or some friendly reminder like "Do not touch!".
 
 Add a line preceded by the `autocmd` keyword to the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). The general syntax is:
 
@@ -1069,7 +1069,7 @@ autocmd TARGET cmd,cmd,cmd
 | `lm` | Light mode | `lm=1` |
 | `lv`\|`ll` | Long/detail view | `lv=1` |
 | `mf` | Max files | `mf=100`<sup>1</sup> |
-| `mn` | Max file name length | `mn=20`<sup>1</sup> |
+| `mn` | Max filename length | `mn=20`<sup>1</sup> |
 | `od` | Only directories | `od=1` |
 | `pg` | Pager | `pg=0` |
 | `st` | Sort method | `st=size` |
@@ -1091,7 +1091,7 @@ autcomd ~/important !printf "Important: keep your fingers outta here!\n" && read
 #3. This directory has thousands of files. Show only the first hundred and enable the pager
 autocmd /usr/bin mf=100,pg=1
 
-#4. Lots of media files (with large file names). Trim file names to 20 chars max and run the files previewer
+#4. Lots of media files (with large filenames). Truncate filenames to 20 chars max and run the files previewer
 autocmd ~/media mn=20,!~/.config/clifm/plugins/fzfnav.sh
 
 #5 .part files are annoying. Let's hide them from the Downloads directory
@@ -1105,7 +1105,7 @@ autocmd /home/user hf=0,lv=1,cs=gruvbox
 autocmd / lv=1,fc=0,st=size,cs=solarized
 ```
 
-The first example is the recommended configuration for directories containing remote file systems.
+The first example is the recommended configuration for directories containing remote filesystems.
 
 As seen in the fourth example, plugins can be used here as well: in this case, we want to run `fzfnav` (to make use of the files preview capability) whenever we enter into the `Downloads` directory, usually containing videos, music, and images.
 
@@ -1311,13 +1311,13 @@ Since we cannot rely on the information provided by **fstatat(3)**:
 
 * The file extension check is ignored as well for performance reasons, so that the color per extension feature is disabled.
 
-**Note**: Bear in mind, however, that in case of `d_type` returning a value of `DT_UNKNOWN`, **clifm** will fall back to **stat**(3) to get basic file classification: we might be facing a file system not returning the `d_type` value (in which case `DT_UNKNOWN` is returned for all file types), for example, loop devices.
+**Note**: Bear in mind, however, that in case of `d_type` returning a value of `DT_UNKNOWN`, **clifm** will fall back to **stat**(3) to get basic file classification: we might be facing a filesystem not returning the `d_type` value (in which case `DT_UNKNOWN` is returned for all file types), for example, loop devices.
 
 ---
 
 ## Read-only mode
 
-Sometimes you may just want to browse the file system without actually modifying anything in it. See for example [this feature request](https://github.com/vifm/vifm/issues/768). **Clifm**'s `read-only` mode allows you to do exactly that: commands able to modify the file system (provided they were invoked directly and excplicitly) are disabled.<sup>1</sup> Note, however, that this mode provides only a weak and basic protection: aliased commands, plugins, scripts, etc. can still be executed as usual, no matter what commands they run.
+Sometimes you may just want to browse the filesystem without actually modifying anything in it. See for example [this feature request](https://github.com/vifm/vifm/issues/768). **Clifm**'s `read-only` mode allows you to do exactly that: commands able to modify the filesystem (provided they were invoked directly and excplicitly) are disabled.<sup>1</sup> Note, however, that this mode provides only a weak and basic protection: aliased commands, plugins, scripts, etc. can still be executed as usual, no matter what commands they run.
 
 When running in this mode, the prompt will let you know by printing `RO` at the left of the prompt. The color used to print this indicator can be customized via the `ro` color code in the color scheme file.<sup>2</sup>
 
@@ -1333,7 +1333,7 @@ To enable the read-only mode run **clifm** with `--readonly` or set the `Readonl
 
 **Clifm**'s commitment to privacy and anonymity is reflected not only in the complete lack of spying and anti-privacy features in the source code (no data collection at all), but also via the so called `stealth mode`.
 
-When running in stealth mode (_aka_ incognito or private mode) no file is read, just as no file is written to the filesystem: **clifm** runs entirely in memory, so that no trace of your presence is left on the host system (besides whatever remains in memory itself, including temporary files, stored in `P_tmpdir`, usually `/tmp`, and removed immediately after use).<sup>1</sup> Of course, the user still can modify the file system as she pleases via regular file management commands, but needles to say, this is not **clifm**'s responsibility.
+When running in stealth mode (_aka_ incognito or private mode) no file is read, just as no file is written to the filesystem: **clifm** runs entirely in memory, so that no trace of your presence is left on the host system (besides whatever remains in memory itself, including temporary files, stored in `P_tmpdir`, usually `/tmp`, and removed immediately after use).<sup>1</sup> Of course, the user still can modify the filesystem as she pleases via regular file management commands, but needles to say, this is not **clifm**'s responsibility.
 
 Because no file is read, options and settings are set to the default values. However, this does not mean that customization is not possible in stealth mode. In fact, [command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options) and several [environment variables](https://github.com/leo-arch/clifm/wiki/Specifics#environment) have been implemented to make this possible. Note, however, that the use of environment variables, if not properly unset after use, somehow defeats the idea of a program running in stealth mode.
 
@@ -1343,11 +1343,11 @@ To start **clifm** in stealth mode use the `-S, --stealth-mode` command line opt
 
 An uppercase `s` (by default bold blue) at the left of the prompt indicates that you are running in stealth mode.
 
-<sup>1</sup> Nowadays, `/tmp` is almost always mounted as a `tmpfs` (RAM) file system. However, bear in mind that this is required neither by the [POSIX](http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap10.html) nor the [FSH](https://www.pathname.com/fhs/pub/fhs-2.3.html#TMPTEMPORARYFILES) standards: even running in stealth mode, **clifm** might be writing to disk after all.
+<sup>1</sup> Nowadays, `/tmp` is almost always mounted as a `tmpfs` (RAM) filesystem. However, bear in mind that this is required neither by the [POSIX](http://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap10.html) nor the [FSH](https://www.pathname.com/fhs/pub/fhs-2.3.html#TMPTEMPORARYFILES) standards: even running in stealth mode, **clifm** might be writing to disk after all.
 
 ### Testing stealth mode
 
-To make sure **clifm** won't access the file system while running in stealth mode, you can use **inotifywait**(1), from the  `inotify-tools` package, to monitor **clifm**'s directories as follows:<sup>1</sup>
+To make sure **clifm** won't access the filesystem while running in stealth mode, you can use **inotifywait**(1), from the  `inotify-tools` package, to monitor **clifm**'s directories as follows:<sup>1</sup>
 
 ```sh
 inotifywait -m -r /usr/share/clifm/ ~/.config/clifm

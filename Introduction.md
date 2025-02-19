@@ -95,11 +95,11 @@ Who is **clifm** aimed to then?
 
 * The main key to **clifm**'s design is, as you can guess, the decision **not to rely on the TUI (curses-based interface)**. Do we avoid the TUI because it is bad? **not at all**. The TUI is in fact an amazing interface, and TUI file managers are just great. We decided to leave this interface aside mainly because of two reasons: 1) a non-TUI, purely CLI file manager simply deserves to exist, and 2) we just love the command line, as simple as that. After all, Unix and FLOSS is the land of freedom, and freedom implies choices, and choices imply alternatives.
 
-* So, without the TUI, the question is: how do we access files? The obvious answer is: "Like in the shell, via file names." But there's still another option: numbers, that is to say, numbers corresponding to each listed file name: it is easier to type just `1` than an entire file name. This is what we call [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns), namely, `Entry List Number`. And thereby, the TUI was replaced by **a fully command line interface using both file names and ELN's**.
+* So, without the TUI, the question is: how do we access files? The obvious answer is: "Like in the shell, via filenames." But there's still another option: numbers, that is to say, numbers corresponding to each listed filename: it is easier to type just `1` than an entire filename. This is what we call [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns), namely, `Entry List Number`. And thereby, the TUI was replaced by **a fully command line interface using both filenames and ELN's**.
 
 * In a purely command line environment we can only type commands; and that's what we did. But in order to make our commands easy and fast we needed to implement really [short commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary), ideally one character long (most of them however supporting also a long alternative). Some [keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) ended up being useful too.
 
-* But typing could be cumbersome and tricky sometimes, specially when it comes to long file names or paths. The same goes for numbers (or ELN's): is this number really the number of the file I want? To address this issue, we developed a [completion/expansion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) and Fish-like [autosuggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) system based on [readline(3)](https://linux.die.net/man/3/readline). And do not think we didn't try alternatives to readline ([editline](https://github.com/troglobit/editline), [linenoise](https://github.com/antirez/linenoise)). But for better or worse readline is the most complete line editing library out there, and since we rely 100% on the command line, we really need this powerful library.
+* But typing could be cumbersome and tricky sometimes, specially when it comes to long filenames or paths. The same goes for numbers (or ELN's): is this number really the number of the file I want? To address this issue, we developed a [completion/expansion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) and Fish-like [autosuggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) system based on [readline(3)](https://linux.die.net/man/3/readline). And do not think we didn't try alternatives to readline ([editline](https://github.com/troglobit/editline), [linenoise](https://github.com/antirez/linenoise)). But for better or worse readline is the most complete line editing library out there, and since we rely 100% on the command line, we really need this powerful library.
 
 ### Goals
 
@@ -196,7 +196,7 @@ Install the following build dependencies using the package manager provided by y
 | `atool`, `archivemount`, `p7zip`, `cdrtools` / `cdrkit` | | Optional | [Archiving and compression support](https://github.com/leo-arch/clifm/wiki/Advanced#archives) |
 | [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) / [Nerd Fonts](https://www.nerdfonts.com/) | | Optional | [Icons support](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) |
 | [fzf](https://github.com/junegunn/fzf) / [smenu](https://github.com/p-gen/smenu) / [fnf](https://github.com/leo-arch/fnf) | | Optional | [Alternative modes for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). FZF is used by several [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) |
-| `udevil` / `udisks2` | | Optional (Linux only) | Mount/unmount local file systems without password (via the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media)) |
+| `udevil` / `udisks2` | | Optional (Linux only) | Mount/unmount local filesystems without password (via the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media)) |
 
 ### 2. Compile and install
 
@@ -393,7 +393,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-b` | `--bookmarks-file=FILE` | Specify an alternative [bookmarks file](https://github.com/leo-arch/clifm/wiki/Specifics#bookmarks-file) |
 | `-c` | `--config-file=FILE` | Specify an alternative [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
 | `-D` | `--config-dir=DIR` | Use `DIR` as an alternative configuration directory. If configuration files do not exist already, they will be  created anew here |
-| `-e` | `--no-eln` | Do not print [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) at the left of each file name |
+| `-e` | `--no-eln` | Do not print [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) at the left of each filename |
 | `-E` | `--eln-use-workspace-color` | ELN's use the current workspace color |
 | `-f` | `--dirs-first` | List directories first (default) |
 | `-F` | `--no-dirs-first` | Do not list directories first |
@@ -423,7 +423,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-z` | `--sort=METHOD` | Sort files by _[METHOD](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort)_. Example: `--sort=inode` |
 | | `--bell=STYLE` | Set the terminal bell style, where STYLE is one of: `0` = none, `1` = audible, `2` = visual (requires readline >= 8.1), `3` = flash. Defaults to `2`, and, if not possible, `0` |
 | | `--case-sens-dirjump` | Do not ignore case when consulting the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) |
-| | `--case-sens-path-comp` | Do not ignore case when [completing file names](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) |
+| | `--case-sens-path-comp` | Do not ignore case when [completing filenames](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) |
 | | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be accessed later by a [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) |
 | | `--color-scheme=NAME` | Use [color scheme](https://github.com/leo-arch/clifm/wiki/Customization#colors) NAME |
 | | `--color-links-as-target` | Colorize symbolic links using the target file color |
@@ -450,7 +450,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media) |
 | | `--no-apparent-size` | Print file sizes as _used blocks_ instead of used bytes (apparent size) |
 | | `--no-bold` | Disable bold colors (applies to all color schemes) |
-| | `--no-cd-auto` | By default, **clifm** changes directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or file name (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
+| | `--no-cd-auto` | By default, **clifm** changes directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or filename (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
 | | `--no-classify` | Do not append file type indicators<sup>1</sup> |
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
 | | `--no-color` | Disable colors<sup>1</sup> |
@@ -469,7 +469,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-restore-last-path` | By default, **clifm** saves the last visited directory to be restored in the next session. Use this option to disable this feature |
 | | `--no-suggestions` | Disable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | | `--no-tips` | Disable startup tips |
-| | `--no-trim-names` | Do not trim file names longer than `MaxFilenameLen` (see the configuration file) |
+| | `--no-trim-names` | Do not truncate filenames longer than `MaxFilenameLen` (see the configuration file) |
 | | `--no-unicode` | Do not use Unicode characters |
 | | `--no-warning-prompt` | Disable the [warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) (used to highlight invalid command names) |
 | | `--no-welcome-message` | Disable the welcome message |
@@ -499,7 +499,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--time-style=STYLE` | Date/time style used in long view. See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
 | | `--virtual-dir=DIR` | Use `DIR` as **clifm**'s [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) |
-| | `--virtual-dir-full-paths` | Print file names in [virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) as full paths instead of just base names |
+| | `--virtual-dir-full-paths` | Print filenames in [virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) as full paths instead of just base names |
 | | `--vt100` | Run in [VT100 mode](https://github.com/leo-arch/clifm/wiki/Extra#clifm-running-on-a-dec-vt100-terminal-1978) |
 
 <sup>1</sup> When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
@@ -543,7 +543,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open) |
 | | `auto` | _[list] [unset] [OPTION=VALUE],..._ | Set a temporary autocommand for the current directory | `auto lv=1,cs=nord` | [Here](#auto) |
 | `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back) |
-| `bb` | `bleach` | _ELN/FILE..._ | Rename file names using only safe characters | `bb Downloads/*` | [Here](#bb-bleach) |
+| `bb` | `bleach` | _ELN/FILE..._ | Rename filenames using only ASCII characters | `bb Downloads/*` | [Here](#bb-bleach) |
 | `bd` | | _NAME_ | Change to parent directory matching _NAME_ | `bd git` | [Here](#bd) |
 | `bl` | | _ELN/FILE..._ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl) |
 | `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [NAME]_ | Manage bookmarks | `bm mybookmark` - <kbd>Alt-b</kbd> | [Here](#bm-bookmarks) |
@@ -583,7 +583,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint | `mp` - <kbd>Alt-m</kbd> | [Here](#mp-mountpoints) |
 | `msg` | `messages` | _[clear]_ | List or clear program messages | `msg clear` - <kbd>Alt-t</kbd> | [Here](#msg-messages) |
 | `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories | `n file` or `n dir/` - <kbd>Alt-n</kbd> | [Here](#n-new) |
-| | `net` | _[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]_ | Manage remote file systems | `net mount smb_work` | [Here](#net) |
+| | `net` | _[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]_ | Manage remote filesystems | `net mount smb_work` | [Here](#net) |
 | `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ | `o5` | [Here](#o-open) |
 | `oc` | | _FILE..._ | Interactively change files ownership | `oc file.txt` | [Here](#oc) |
 | | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) | `opener xdg-open` | [Here](#opener) |
@@ -626,10 +626,10 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 `ELN` stands for `Entry List Number`. For example: in the line `12 openbox` (when listing files), `12` is the ELN corresponding to the file named `openbox`. The slash followed by a number (`/xx`) after directories and symbolic links to directories (the files counter) indicates the amount of files contained by the corresponding directory, excluding self and parent directories (`.` and `..` respectively).
 
 #### ELN-filename conflict
-In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files, and one of them in named `2`, then **clifm** cannot know in advance if the command refers to the ELN `2` or to the file named `2`. In we want the ELN, we just write the ELN number, for example: `s2`. But if we want the file name, we need to escape the file name using the backlash character: `s \2`.
+In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files, and one of them in named `2`, then **clifm** cannot know in advance if the command refers to the ELN `2` or to the file named `2`. In we want the ELN, we just write the ELN number, for example: `s2`. But if we want the filename, we need to escape the filename using the backlash character: `s \2`.
 
 #### Fused parameters
-**Clifm** supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion and auto-suggestions for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a **clifm** command, escape the file name to prevent the split; for example: `s \o12`.
+**Clifm** supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion and auto-suggestions for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a **clifm** command, escape the filename to prevent the split; for example: `s \o12`.
 
 #### Commands history
 
@@ -812,7 +812,7 @@ Arguments: **ELN/FILE ... n**
 
 Archive/compress and dearchive/decompress one or multiple files and/or directories. The archiver function brings two modes: `ac`, to generate archives or compressed files, and `ad`, to decompress or dearchive files, either just listing, extracting, recompressing, or mounting their content. In this latter case, the mountpoint used automatically is `$HOME/.config/clifm/PROFILE/mounts/ARCHIVE_NAME`.
 
-The function accepts single and multiple file names, wildcards, ELN ranges, and the `sel` keyword. For example: `ac sel`, `ac 4-25 myfile`, or `ad *.tar.gz`. Multiple archive/compression formats are supported, including `Zstandard`. When it comes to `ISO 9660` files only single files are supported.
+The function accepts single and multiple filenames, wildcards, ELN ranges, and the `sel` keyword. For example: `ac sel`, `ac 4-25 myfile`, or `ad *.tar.gz`. Multiple archive/compression formats are supported, including `Zstandard`. When it comes to `ISO 9660` files only single files are supported.
 
 The archive mount function for non ISO files depends on `archivemount`, while the remaining functions depend on `atool` and other third-party utilities for archive formats support, for example, `p7zip`. `p7zip` is also used to manage most decompressing options for `ISO 9660` files, except for `mount`, in which case **mount**(8) is used. Creation of ISO files is done via **genisoimage**(1). For more information consult **atool**(1), **archivemount**(1), **zstd**(1), and **7z**(1).
 
@@ -974,27 +974,27 @@ The best way of navigating the directory history list, however, is via the [dire
 
 Arguments: **ELN/FILE ... n**
 
-_Bleach_ is a built-in file names cleaner (based on [detox](https://github.com/dharple/detox)), whose main aim is to rename file names using only safe characters.
+_Bleach_ is a builtin filenames sanitizer (based on [detox](https://github.com/dharple/detox)), whose main aim is to rename filenames using only ASCII characters.
 
-_Bleach_ cleans file names up either by removing unsafe (extended-ASCII/Unicode) characters without an ASCII alternative/similar character, or by translating these unsafe characters into an alternative ASCII character based on familiarity/similarity.<sup>1</sup>
+_Bleach_ sanitize filenames by either removing extended-ASCII/Unicode characters without an ASCII alternative/similar character, or by translating these characters into an alternative ASCII character based on familiarity/similarity.<sup>1</sup>
 
-These following rules are used to compose clean/safe file names:
+These following rules are used to generate new filenames:
 
 * NUL (`\0`) and slash (`/`) characters are completely disallowed
 * Only characters from the [Portable Filename Characters Set](https://dwheeler.com/essays/fixing-unix-linux-filenames.html#standards) (a-zA-Z0-9._-) are allowed
 * { [ ( ) ] } are replaced by a dash (`-`). Everything else is replaced by an underscore (`_`)
 * Unicode characters are translated, whenever possible, into an ASCII replacement. Otherwise, they are just ignored. For example, `Á` will be replaced by `A` (`ě` by `e`, `Ĭ` by `I`, and so on),<sup>2</sup> but 😀 (the smiley face) will be simply ignored. A few special signs will be translated into text, for instance, `£` will be replaced by `_pound_` and `€` by `EUR`. Translations are made via a [translation table](https://github.com/leo-arch/clifm/blob/master/src/cleaner_table.h)
-* File names never start with a dash (`-`)
+* Filenames never start with a dash (`-`)
 * Files named `.` and `..` are not allowed
-* Append `.bleach` to one character long file names
-* Do not let a replacement file name start with a dot (hidden) if the original does not
-* Max file name length is `NAME_MAX` (usually 255)
+* Append `.bleach` to one character long filenames
+* Do not let a replacement filename start with a dot (hidden) if the original does not
+* Max filename length is `NAME_MAX` (usually 255)
 
-Modified file names will be listed on screen asking the user for confirmation, allowing besides to edit (by pressing `e`) the list of modified file names via a text editor.
+Modified filenames will be listed on screen asking the user for confirmation, allowing besides to edit (by pressing `e`) the list of modified filenames via a text editor.
 
-If the replacement file name already exists, a dash and a number (starting from 1) will be appended. E.g.: `file-3`.
+If the replacement filename already exists, a dash and a number (starting from 1) will be appended. E.g.: `file-3`.
 
-**NOTE**: For more information about Unix file names consut the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#nix-file-naming-conventions).
+**NOTE**: For more information about Unix filenames consut the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#nix-file-naming-conventions).
 
 **Usage examples**:
 
@@ -1013,7 +1013,7 @@ Since downloaded files are often a source of issues:
 bb Downloads/*
 ```
 
-<sup>1</sup> [pathchk(1)](https://linux.die.net/man/1/pathchk) is another useful tool when it comes to unsafe file names. \
+<sup>1</sup> [pathchk(1)](https://linux.die.net/man/1/pathchk) is another useful tool when it comes to unsafe filenames. \
 <sup>1</sup> Following the convention, the german vowels `ä`, `ö`, `ü` (and upper case variants) are translated as `ae`, `oe`, and `ue`, respectively.
 
 ---
@@ -1074,7 +1074,7 @@ Arguments: **FILE... [:EDITOR]**
 
 Bulk rename FILE(s)
 
-Each file name will be copied into a temporary file, which will be opened via EDITOR (default associated application for plain text files if omitted), letting the user modify it. Once the file has been modified and saved, the modifications are printed on the screen and the user is asked for confirmation. Examples:
+Each filename will be copied into a temporary file, which will be opened via EDITOR (default associated application for plain text files if omitted), letting the user modify it. Once the file has been modified and saved, the modifications are printed on the screen and the user is asked for confirmation. Examples:
 
 Bulk rename all files ending with .pdf in the current directory:
 
@@ -1096,7 +1096,7 @@ or, using `vi`:
 br sel :vi
 ```
 
-NOTE: This built-in bulk rename function won't deal with deletions, replacements, file name conflicts and the like. For a smarter alternative use **qmv**(1).
+NOTE: This built-in bulk rename function won't deal with deletions, replacements, filename conflicts and the like. For a smarter alternative use **qmv**(1).
 
 ---
 
@@ -1107,7 +1107,7 @@ NOTE: This built-in bulk rename function won't deal with deletions, replacements
 | Internal command | Shell command | Observations |
 | --- | --- | --- |
 | `c` | `cp -iRp` | When using the `sel` keyword and no destiny is provided, `c` will copy selected files into the current directory. |
-| `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files into the current directory (i.e. `m sel` amounts to `m sel .`). Otherwise, whenever `sel` is not used, but just a source file name (and no destiny is provided), the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package), providing an interactive renaming function: it prompts the user to enter a new name using the source file name as base, so that it does not need to be typed twice. For this alternative prompt, only TAB completion for file names is available. |
+| `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files into the current directory (i.e. `m sel` amounts to `m sel .`). Otherwise, whenever `sel` is not used, but just a source filename (and no destiny is provided), the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package), providing an interactive renaming function: it prompts the user to enter a new name using the source filename as base, so that it does not need to be typed twice. For this alternative prompt, only TAB completion for filenames is available. |
 | `r` | `rm` (for files) and `rm -r` (for directories)<sup>1</sup> | The user is prompted for confirmation whenever the list of files contains: 1. at least one directory, 2. three or more files, 3. at least one non-explicitly-expanded ELN (e.g.: `r 12`). |
 | `md` | `mkdir -p` | |
 
@@ -1204,7 +1204,7 @@ Arguments: **[edit [APP]] [n, name] [p, preview] [check-ext] [NAME]**
 
 Arguments: **FILE ...**
 
-Duplicate the file _FILE_, where _FILE_ could be either a directory or a regular file. The user will be asked for a destiny directory. The duplicated file names are generated by appending `.copy` to the basename of each source file. For example: `d /my/file` will copy `/my/file` into the directory selected by the user as `file.copy`. If `file.copy` already exists, an extra suffix will be added as follows: `file.copy-N`, where _N_ is a positive integer (starting at 1).
+Duplicate the file _FILE_, where _FILE_ could be either a directory or a regular file. The user will be asked for a destiny directory. The duplicate filenames are generated by appending `.copy` to the basename of each source file. For example: `d /my/file` will copy `/my/file` into the directory selected by the user as `file.copy`. If `file.copy` already exists, an extra suffix will be added as follows: `file.copy-N`, where _N_ is a positive integer (starting at 1).
 
 If **rsync**(1) is found, it will be used as follows: `rsync -aczvAXHS --progress`. Else, **cp**(1) will be used: `cp -a`.
 
@@ -1234,7 +1234,7 @@ If no parameter is provided, the user is prompted to either mark entries to be d
 
 Use `*`, `a` or `all` to the function to deselect all selected files at once. E.g.: `ds *`.
 
-You can also pass the file name(s) (or ELN's) to be deselected as a parameter. For example: `ds myfile 24`.
+You can also pass the filename(s) (or ELN's) to be deselected as a parameter. For example: `ds myfile 24`.
 
 TAB completion is available for this command.
 
@@ -1244,7 +1244,7 @@ TAB completion is available for this command.
 
 Arguments: **[FILE ...]**
 
-With no argument, export the list of files in the current working directory to a temporary file. Otherwise, export only those specified as further arguments: they could be directories, file names, ELN's or some search expression like "*.c".
+With no argument, export the list of files in the current working directory to a temporary file. Otherwise, export only those specified as further arguments: they could be directories, filenames, ELN's or some search expression like "*.c".
 
 ---
 
@@ -1290,7 +1290,7 @@ Print an extract from 'What is Free Software?', written by Richard Stallman.
 
 Arguments: **[unset] [[!]REGEX,=FILE-TYPE-CHAR]**
 
-Filter the current list of files either by file name (using a regular expression) or file type (via specific file type characters).
+Filter the current list of files either by filename (using a regular expression) or file type (via specific file type characters).
 
 With no argument, print the current filter. To remove the current filter use the `unset` option. To set a new filter enter `ft` followed by a query. For example:
 
@@ -1301,7 +1301,7 @@ With no argument, print the current filter. To remove the current filter use the
 | `ft .*\.pdf$` | List only .pdf files |
 | `ft ^D.*` | List only files starting with `D` |
 
-To filter by file type instead of file name use the `=` keyword followed by a file type character. Examples:
+To filter by file type instead of filename use the `=` keyword followed by a file type character. Examples:
 
 | Command | Description |
 | --- | --- |
@@ -1359,7 +1359,7 @@ Arguments: **[on, off]**
 
 Toggle icons on/off
 
-**Note**: Depending on how the terminal renders icons, the apparent space between icons and file names may not be the most appropiate. This space can be adjusted using the `IconsGap` option in the configuration file. Valid values are `0`, `1` (default), and `2`.
+**Note**: Depending on how the terminal renders icons, the apparent space between icons and filenames may not be the most appropiate. This space can be adjusted using the `IconsGap` option in the configuration file. Valid values are `0`, `1` (default), and `2`.
 
 ---
 
@@ -1557,7 +1557,7 @@ When unmounting, and if the current directory is inside the mountpoint, **clifm*
 
 To get information about a device, enter and `i` followed by the ELN of the desired device. For example: `i12`.
 
-**NOTE**: If you experience some issue mounting `exFAT` file systems when using `udevil`, consult https://github.com/IgnorantGuru/udevil/issues/89
+**NOTE**: If you experience some issue mounting `exFAT` filesystems when using `udevil`, consult https://github.com/IgnorantGuru/udevil/issues/89
 
 ---
 
@@ -1579,7 +1579,7 @@ This is `Lira`, **clifm**'s built-in resource opener.
 
 Use the `open` subcommand to open _FILE_ with the default associated application. Note that, since `open` is the default action, it can be omitted: `mm FILE`. This command is the same as `open FILE` (or `o FILE` in its abbreviated form), or just `FILE` (if `auto-open` is enabled).
 
-The `info` subcommand prints MIME information about _FILE_: its MIME type and, if any, the application associated to this file name or its MIME type.
+The `info` subcommand prints MIME information about _FILE_: its MIME type and, if any, the application associated to this filename or its MIME type.
 
 The `edit` subcommand allows you to edit and customize the MIME list file. For example, if a file has no default associated application, first get its MIME info (running `mm info FILE`), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section for information about the mimelist file syntax.
 
@@ -1607,7 +1607,7 @@ Arguments: **[FILE[@TEMPLATE], DIR/]...**
 
 Create new files and/or directories.
 
-File names ending with a slash (`/`) will be created as directories, otherwise, as empty regular files. For example, let's create a regular file named `myfile` and a directory named `my dir`:
+Filenames ending with a slash (`/`) will be created as directories, otherwise, as empty regular files. For example, let's create a regular file named `myfile` and a directory named `my dir`:
 
 ```sh
 n myfile mydir/
@@ -1615,7 +1615,7 @@ n myfile mydir/
 
 Parent directories are created automatically if they do not exist. For instance, if you run `n dir/file` on an empty directory, the directory `dir` will be created before creating the regular file `file`. 
 
-If no file name is specified (same a <kbd>Alt-n</kbd>), the user will be prompted to enter one.
+If no filename is specified (same a <kbd>Alt-n</kbd>), the user will be prompted to enter one.
 
 #### File templates
 
@@ -1625,14 +1625,14 @@ Available since version `1.22.10`.
 
 New regular files will be created from a template file if:
 
-a. The file to be created has a file name extension (e.g., `file.html`).
+a. The file to be created has a filename extension (e.g., `file.html`).
 b. A file named like this extension, here `html`, exists in the templates directory.<sup>1</sup>
 
 If both conditions are met, running `n file.html` will create a new file named `file.html` which is a copy of the `html` file in the templates directory.
 
 #### 2. Explicit templates
 
-If a file name is followed by the expression`@TEMPLATE`, where TEMPLATE is any regular file found in the templates directory<sup>1</sup>, the file will be created as a copy of the corresponding file template. E.g.: `n file.sh@my_script.sh`.
+If a filename is followed by the expression`@TEMPLATE`, where TEMPLATE is any regular file found in the templates directory<sup>1</sup>, the file will be created as a copy of the corresponding file template. E.g.: `n file.sh@my_script.sh`.
 
 TAB completion is available for explicit templates: `n file@<TAB>`.
 
@@ -1663,11 +1663,11 @@ If the command is successful, `file.sh` will be created as a copy of `~/Template
 
 Note that template names are not limited to actual file extensions: you can name your templates whatever you like (with any content you want) provided new files are created using the template name as extension. E.g.: `n file.my_super_cool_template`. In this way, you can use as many templates as you wish.
 
-#### Safe file names
+#### Safe filenames
 
-File name validation is performed over new names before creation. In case of an unsafe name, the user is warned and asked for confirmation.
+Filename validation is performed over new names before creation. In case of an unsafe name, the user is warned and asked for confirmation.
 
-A file name (namely, any component of a path) is considered unsafe if:
+A filename (namely, any component of a path) is considered unsafe if:
 
 1. Starts with a dash (`-`): command option flags collision
 2. Is a reserved keyword/expression (internal): fastback (`...`), ELN/range (`12`, `1-45`), and MIME/file type expansion (`@query`, `=x`)
@@ -1676,7 +1676,7 @@ A file name (namely, any component of a path) is considered unsafe if:
 7. Contains embedded shell meta-characters (`*?:[]\"<>|(){}&'!\;$`)
 8. It is too long (larger than **NAME_MAX**, usually 255 bytes)
 
-For more information about safe file names consult https://dwheeler.com/essays/fixing-unix-linux-filenames.html.
+For more information about safe filenames consult https://dwheeler.com/essays/fixing-unix-linux-filenames.html.
 
 ---
 
@@ -1686,7 +1686,7 @@ Arguments: **[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]**
 
 **1. The configuration file**
 
-The `net` command manages connections to remote file systems via a samba-like configuration file (`$HOME/.config/clifm/profiles/PROFILE/nets.clifm`). Here you can specify multiple remotes and options for each of these remotes.<sup>1</sup> The syntax of this file is as follows:
+The `net` command manages connections to remote filesystems via a samba-like configuration file (`$HOME/.config/clifm/profiles/PROFILE/nets.clifm`). Here you can specify multiple remotes and options for each of these remotes.<sup>1</sup> The syntax of this file is as follows:
 
 | Option | Values | Example | Description |
 | --- | --- | --- | --- |
@@ -1701,7 +1701,7 @@ The `net` command manages connections to remote file systems via a samba-like co
 <sup>1</sup> `%m` is used as a placeholder for `Mountpoint`. `%m` will be replaced by the value of `Mountpoint`. \
 <sup>2</sup> If running **clifm** as a normal, unprivileged user, you will probably need to run the mount and unmount commands as root. 
 
-**1.a. Mounting remote file systems**
+**1.a. Mounting remote filesystems**
 
 In this case, just a few examples are enough:
 
@@ -1717,7 +1717,7 @@ AutoUnmount=false
 AutoMount=false
 ```
 
-**b)** A SSH file system (sshfs):
+**b)** A SSH filesystem (sshfs):
 
 ```ini
 [ssh_share]
@@ -1730,16 +1730,16 @@ AutoMount=false
 ```
 
 > [!TIP]
-> When mounting a slow file system (say, an FTP server), it is recommended to set an [autocommand](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) for the corresponding mountpoint disabling some **clifm** features that might slow things down. Open the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) (enter `config` or press <kbd>F10</kbd>), go to the AUTOCOMMANDS section and add a new autocommand. For example:
+> When mounting a slow filesystem (say, an FTP server), it is recommended to set an [autocommand](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) for the corresponding mountpoint disabling some **clifm** features that might slow things down. Open the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) (enter `config` or press <kbd>F10</kbd>), go to the AUTOCOMMANDS section and add a new autocommand. For example:
 >
 > ```sh
 > autocmd ~/mounts/my_ftp_server/** lm=1,fc=0
 > ```
 >The light mode (`lm`) prevents some files processing, and the filescounter (`fc`) is expensive: disable it.
 
-**1.b. Mounting local file systems**
+**1.b. Mounting local filesystems**
 
-Though originally intended to manage remote file systems, `net` can also manage **local file systems**. Just provide the appropriate mount and unmount commands.
+Though originally intended to manage remote filesystems, `net` can also manage **local filesystems**. Just provide the appropriate mount and unmount commands.
 
 Since the device name assigned by the kernel might change accross reboots (specially when it comes to removable drives), it is recommended to mount using the device's `UUID` (_Universal Unique Identifier_) instead of its drive name. For example: 
 
@@ -1747,7 +1747,7 @@ Since the device name assigned by the kernel might change accross reboots (speci
 MountCmd=sudo mount -U c98d91g4-6781... %m
 ```
 
-Here's an example of how to set up `net` to mount USB devices, one with a FAT file system, and another one with an ISO9660 file system:
+Here's an example of how to set up `net` to mount USB devices, one with a FAT filesystem, and another one with an ISO9660 filesystem:
 
 ```ini
 [Sandisk USB]
@@ -1840,7 +1840,7 @@ With no argument, prints the currently used resource opener (by default, `Lira`,
 
 Arguments: **ELN/FILENAME [APP]**
 
-If no application is specified, print a list of available applications associated to _ELN/FILENAME_ (either via its MIME type or file name), allowing the user to choose one of these applications, and then open the file with the selected application. In simple words, this is what in most GUI file managers is called `Open with...`. Available applications are taken from the [MIME list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm), and only actually installed applications are listed.
+If no application is specified, print a list of available applications associated to _ELN/FILENAME_ (either via its MIME type or filename), allowing the user to choose one of these applications, and then open the file with the selected application. In simple words, this is what in most GUI file managers is called `Open with...`. Available applications are taken from the [MIME list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm), and only actually installed applications are listed.
 
 This command supports TAB completion: type `ow filename <TAB>` and those applications able to open _FILENAME_ will be listed.
 
@@ -1952,7 +1952,7 @@ Arguments: **[FILE/DIR]**
 
 Pin a file or a directory to be accessed later via the comma (`,`) keyword. For example, run `pin mydir` and then access `mydir` as follows: `cd ,` where the comma is automatically expanded to the pinned file, in this case `mydir`. The comma keyword could be used with any command, either internal or external, e.g, `ls ,`.
 
-With no arguments, the `pin` command prints the current pinned file, if any. If an argument is given, it will be taken as a file name to be pinned. Running this command again, frees the previous pinned files and sets a new one. In other words, only one pin is supported at a time.
+With no arguments, the `pin` command prints the current pinned file, if any. If an argument is given, it will be taken as a filename to be pinned. Running this command again, frees the previous pinned files and sets a new one. In other words, only one pin is supported at a time.
 
 An easy alternative to create as many pins or shortcuts as you want, and how you want, is to use the [alias function](https://github.com/leo-arch/clifm/wiki/Customization#aliases). [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) could also be used to achieve a very similar result.
 
@@ -2002,7 +2002,7 @@ Remove files and/or directories in bulk using a text editor.
 
 `rr` sends all files in _DIR_ (or in the current directory if _DIR_ is omitted) to a temporary file and opens it using _EDITOR_ (or the default associated application for `text/plain` MIME type if _EDITOR_ is omitted).
 
-Once in the editor, remove the lines corresponding to the files you want to delete, save changes and close the editor. Removed file names will be listed and the user asked for confirmation to actually remove these files. 
+Once in the editor, remove the lines corresponding to the files you want to delete, save changes and close the editor. Removed filenames will be listed and the user asked for confirmation to actually remove these files. 
 
 An alternative way of removing files in bulk is via the selection function: [select a few files here and there](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection), and then enter `r sel`.
 
@@ -2116,7 +2116,7 @@ Print the list of **clifm** tips
 
 Arguments: **[*, a, all] [FILE ...]
 
-If file names are passed as parameters (usually via TAB completion), undelete these files, that is to say, restore them to their original location. Otherwise, this function prints a list of currently trashed files allowing the user to choose one or more of these files to be undeleted. You can also undelete all trashed files at once using the `*`, `a` or `all` parameter, for example: `u *`.
+If filenames are passed as parameters (usually via TAB completion), undelete these files, that is to say, restore them to their original location. Otherwise, this function prints a list of currently trashed files allowing the user to choose one or more of these files to be undeleted. You can also undelete all trashed files at once using the `*`, `a` or `all` parameter, for example: `u *`.
 
 ---
 
@@ -2220,9 +2220,9 @@ This function is only available for graphical environments.
 | <kbd>Alt-l</kbd> | Toggle long view mode on/off | `toggle-long` |
 | <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> | Toggle hidden files on/off | `toggle-hidden` |
 | <kbd>Alt-+</kbd> | Toggle follow-links on/off (long view only) | `toggle-follow-links-long` |
-| <kbd>Ctrl-Alt-l</kbd> | Toggle max file name length on/off | `toggle-max-name-len` |
+| <kbd>Ctrl-Alt-l</kbd> | Toggle max filename length on/off | `toggle-max-name-len` |
 | <kbd>Ctrl-Alt-i</kbd>, <kbd>Alt-TAB</kbd> | Toggle disk usage analyzer mode on/off | `toggle-disk-usage` |
-| <kbd>Alt-w</kbd> | Toggle full path file names in virtual directories | `toggle-virtualdir-full-paths` |
+| <kbd>Alt-w</kbd> | Toggle full path filenames in virtual directories | `toggle-virtualdir-full-paths` |
 | <kbd>Ctrl-l</kbd> | Refresh the screen (reprint files in current directory and update prompt) | `refresh-screen` |
 | <kbd>Alt-o</kbd> | Lock terminal | `lock` |
 | <kbd>Alt-t</kbd> | Clear program messages | `clear-msgs` |

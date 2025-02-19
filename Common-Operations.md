@@ -17,11 +17,11 @@
 
 ## ELN's
 
-The expression `ELN` is crucial for **clifm**.<sup>1</sup> It stands for `Entry List Number` and could be used for any operation involving file names in the current directory. For example, given the following list of files:
+The expression `ELN` is crucial for **clifm**.<sup>1</sup> It stands for `Entry List Number` and could be used for any operation involving filenames in the current directory. For example, given the following list of files:
 
 <p align="center"><img src="https://i.postimg.cc/zfZrsrpH/elns.png" /></p>
 
-we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its file name or its ELN: `Documents` or just `5`. TAB completion is available to automatically expand a given ELN into its corresponding file name (minimizing thus the chances of inadvertently operating on the wrong file(s)).
+we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its filename or its ELN: `Documents` or just `5`. TAB completion is available to automatically expand a given ELN into its corresponding filename (minimizing thus the chances of inadvertently operating on the wrong file(s)).
 
 Entering `Documents` is thus equivalent to entering just `5`: both will `cd` into the `Documents` directory.
 
@@ -60,7 +60,7 @@ file 3-7
 
 to run **file**(1) over files from 3 through 7.
 
-The second field of the range can be omitted (since version 1.15.11), in which case the ELN of the last listed file name is assumed. For example, provided there are 100 listed files, `s1-` will select all files (this command is equivalent to `s1-100` or `s *`).
+The second field of the range can be omitted (since version 1.15.11), in which case the ELN of the last listed filename is assumed. For example, provided there are 100 listed files, `s1-` will select all files (this command is equivalent to `s1-100` or `s *`).
 
 
 Since ranges, just as ELN's, could be a bit tricky, TAB completion is available to make sure that this particular range actually includes the desired filenames.
@@ -70,13 +70,13 @@ Since ranges, just as ELN's, could be a bit tricky, TAB completion is available 
 ---
 
 ### Completions and suggestions
-For file names and ELN's, and ELN ranges **TAB completion** is available. The procedure is as straightforward as well known:
+For filenames and ELN's, and ELN ranges **TAB completion** is available. The procedure is as straightforward as well known:
 
 `5` -> <kbd>TAB</kbd> -> `Documents`
 
 `Doc` -> <kbd>TAB</kbd> -> `Documents`
 
-If the **auto-suggestions** system is enabled, `Documents` will be automatically printed (by default in an underlined cyan color) next to the current input string _as you type_. If the typed string refers to a file name, the suggestion will just complete the input string. When it comes to ELN's (like the `5` above), the file name corresponding to this ELN will be printed as follows:
+If the **auto-suggestions** system is enabled, `Documents` will be automatically printed (by default in an underlined cyan color) next to the current input string _as you type_. If the typed string refers to a filename, the suggestion will just complete the input string. When it comes to ELN's (like the `5` above), the filename corresponding to this ELN will be printed as follows:
 
 ```sh
 5_ > Documents
@@ -127,7 +127,7 @@ By default, and unlike the **ls**(1) shell command, **clifm** lists files automa
 
 There are several ways to open files:
 
-1. Automatically, via _Lira_ (**clifm**'s builtin resource opener). Type in the name of the file or its ELN and the file will be automatically opened using the application associated to its file name or MIME type:
+1. Automatically, via _Lira_ (**clifm**'s builtin resource opener). Type in the name of the file or its ELN and the file will be automatically opened using the application associated to its filename or MIME type:
 
 ```sh
 myfile # or just 12 (provided 12 is myfile's ELN)
@@ -141,11 +141,11 @@ MIME type: video/mp4
 Associated application: ffplay [MIME]
 ```
 
-**Note**: `[MIME]` means here that the associated application has been selected matching the file's MIME type (instead of its file name).
+**Note**: `[MIME]` means here that the associated application has been selected matching the file's MIME type (instead of its filename).
 
 _Lira_ can be customized to use whatever application you prefer to open your files. For more information consult the [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section.
 
-2. As usual, the file name preceded by the application name (plus parameters):
+2. As usual, the filename preceded by the application name (plus parameters):
 
 ```sh
 nano myfile
@@ -164,7 +164,7 @@ ow myfile <TAB>
 ## File Operations
 
 **NB**: Whenever files and/or directories in the current directory are involved, they can be replaced by the corresponding [ELN](#elns). So, supposing the ELN for `myfile` is `12`, `p myfile` works the same as `p 12` (`p12`, without space, works as well). \
-The URI file scheme for local file systems is also supported. For example, `file:///etc/hosts` amounts to this: `/etc/hosts`.
+The URI file scheme for local filesystems is also supported. For example, `file:///etc/hosts` amounts to this: `/etc/hosts`.
 
 | Operation | Command | Keybinding
 | --- | --- | --- |
@@ -252,11 +252,11 @@ The syntax of the `s` command is this:
 s, sel ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]
 ```
 
-If not in light mode,<sup>1</sup> once a file is selected, and if the file is in the current working directory, the corresponding file name will be marked with an asterisk (colored according to the value of `li` in the color scheme file - by default bold green), at the left of the file name (and at the right of its ELN).
+If not in light mode,<sup>1</sup> once a file is selected, and if the file is in the current working directory, the corresponding filename will be marked with an asterisk (colored according to the value of `li` in the color scheme file - by default bold green), at the left of the filename (and at the right of its ELN).
 
 <sup>1</sup> _Selected files are tracked via device and inode numbers, obtained via a call to **stat**(2). But since in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) all calls to this function are avoided for performance reasons, tracking selected files is not possible_.
 
-The `s` command allows you to send one or multiple elements (either files or directories) to the `Selection Box`. `sel` accepts individual elements, range of elements, say 1-6, file names and paths, just as wildcards (globbing) and regular expressions. Example:
+The `s` command allows you to send one or multiple elements (either files or directories) to the `Selection Box`. `sel` accepts individual elements, range of elements, say 1-6, filenames and paths, just as wildcards (globbing) and regular expressions. Example:
 
 ```sh
 s 1 4-10 ^r file* filename /path/to/filename
@@ -555,10 +555,10 @@ Type `/*<TAB>` to list previously used search patterns.
 
 <p align="center"><img src="https://i.postimg.cc/MHrbftNB/clifm-long-view.png"></p>
 
-By default, **clifm** lists only file names. To toggle detail or long view mode press <kbd>Alt-l</kbd> or use the [`ll` command](https://github.com/leo-arch/clifm/wiki/Introduction#ll-lv). The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
+By default, **clifm** lists only filenames. To toggle detail or long view mode press <kbd>Alt-l</kbd> or use the [`ll` command](https://github.com/leo-arch/clifm/wiki/Introduction#ll-lv). The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
 
 Available fields are:
-1. File name
+1. Filename
 2. Files counter (for directories)
 3. File inode
 4. File allocated blocks (since 1.17.10)
@@ -597,7 +597,7 @@ or, if you prefer to list only file permissions (numeric) and file size (human r
 PropFields="ns"
 ```
 
-Use a single dash to disable all fields (except for file name):
+Use a single dash to disable all fields (except for filename):
 
 ```sh
 PropFields="-"
@@ -790,7 +790,7 @@ You can also make use of help topics: type `help <TAB>` to get the list of avail
 
 A few important tips before starting:
 
-**1)** ELN is one of the key notions of **clifm**. `ELN` amounts to `Entry List Number`, that is, the number at the left of each listed file name that can be used in place of the corresponding file name. Consult the [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) and the [interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) sections for more details. **Any shell command, just as internal commands, can make use of ELN's**. For example: `diff 1 2`.
+**1)** ELN is one of the key notions of **clifm**. `ELN` amounts to `Entry List Number`, that is, the number at the left of each listed filename that can be used in place of the corresponding filename. Consult the [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) and the [interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) sections for more details. **Any shell command, just as internal commands, can make use of ELN's**. For example: `diff 1 2`.
 
 **2)** Always try <kbd>TAB</kbd>: [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) is available for many things.
 
@@ -840,7 +840,7 @@ A few important tips before starting:
 | `p t:mypdfs` | [Tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) | Print the file properties of all files tagged as `mypdfs` |
 | `c sel` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Copy selected files into the current directory (since version 1.9.9 `s:` works exactly as `sel`: `c s:`)|
 | `c 34 file_copy` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Create a copy (named `file_copy`) of the file whose ELN is `34`. You can also use the [`d` command](https://github.com/leo-arch/clifm/wiki/Introduction#d-dup) to duplicate a file |
-| `m 45 3` | [Move/rename files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Move the file whose ELN is `45` to the directory whose ELN is `3`. To rename the file issue `m 45`: a secondary prompt will be displayed to edit the file name inline. `m 45 NEW_NAME` is also allowed |
+| `m 45 3` | [Move/rename files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Move the file whose ELN is `45` to the directory whose ELN is `3`. To rename the file issue `m 45`: a secondary prompt will be displayed to edit the filename inline. `m 45 NEW_NAME` is also allowed |
 | `r sel mydir 27` | [Remove files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Remove all selected files, plus the directory named `mydir` and the file whose ELN is `27`. To remove files in bulk via a text editor use the [`rr` command](https://github.com/leo-arch/clifm/wiki/Introduction#rr). |
 | `t 12-18` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Send the files whose ELN's are `12` through `18` to the trash can |
 | `t del` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Select trashed files and remove them permanently. You can also use <kbd>TAB</kbd> (`t del <TAB>`) to get the complete list of trashed files, select a few, and then remove all of them from the trash can |

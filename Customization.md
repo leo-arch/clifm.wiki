@@ -25,7 +25,7 @@ Each color scheme file may include any (or all) of the following options:
 | --- | --- | --- |
 | `FiletypeColors` | Colors for different file types, such as directory, regular files, and so on | [Here](#colors) |
 | `InterfaceColors` | Colors for **clifm**'s interface, such as ELN's, file properties bits, suggestions, syntax highlighting, etc. | [Here](#colors) |
-| `ExtColors` | Colors for files based on file name's extension | [Here](#colors) |
+| `ExtColors` | Colors for files based on filename extensions | [Here](#colors) |
 | `DateShades` | A comma separated list of colors to colorize timestamps<sup>1</sup> |
 | `SizeShades` | A comma separated list of colors to colorize file sizes<sup>1</sup> |
 | `DirIconColor` | Color for directories icon (when [icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) are enabled) | [Here](#colors) | 
@@ -114,7 +114,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `tw` | Sticky and other writable directory |
 | `uf` | Inaccessible files (**stat**(2) error) |
 
-<sup>1</sup> (since 1.23.9) If unset, the corresponding file type color is used and an exclamation mark is printed before the file name in the files list (provided icons are disabled -otherwise the lock icon is used- and **clifm** is not running in light mode -in light mode access checks are not performed). The color used for the exclamation mark is `xf` (see below).
+<sup>1</sup> (since 1.23.9) If unset, the corresponding file type color is used and an exclamation mark is printed before the filename in the files list (provided icons are disabled -otherwise the lock icon is used- and **clifm** is not running in light mode -in light mode access checks are not performed). The color used for the exclamation mark is `xf` (see below).
 
 **NOTE**: [LSCOLORS Generator](https://geoff.greer.fm/lscolors/) provides a nice and graphical way of constructing a LS_COLORS line.
 
@@ -139,11 +139,11 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `sb` | Shell builtins |
 | `sc` | Aliases and shell command names |
 | `sd` | Internal commands description |
-| `sf` | ELN, bookmark, tag, and file names |
+| `sf` | ELN, bookmark, tag, and filenames |
 | `sh` | Commands history entries |
 | `sp` | Suggestions pointer (e.g.: `12 > filename`, where `>` is the suggestion pointer) |
 | `sx` | **Clifm**'s internal commands and parameters |
-| `sz` | File names (fuzzy) |
+| `sz` | Filenames (fuzzy) |
 
 **File properties**
 | Code | Description |
@@ -190,13 +190,13 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `lc` | Symbolic link indicator (only for `ColorLinksAsTarget`)<sup>4</sup> |
 | `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list, and others) |
 | `ts` | Matching prefix for TAB completed possible entries
-| `tt` | Tilde character (`~`) for trimmed file names |
+| `tt` | Tilde character (`~`) for truncated filenames |
 | `wc` | Welcome message |
 | `wsN` | Color for workspace N (1-8) |
 | `xs` | Exit code: success |
 | `xf` | Exit code: failure |
 
-<sup>1</sup> The default color is used when no specific color needs to be used, that is, as the base color of the interface. For example, after printing a file name, the color will be set back to `df`. As a rule of thumb and for consistency reasons, this color should be set to the foreground color of the console/terminal emulator, that is to say, `00`, which is the default.
+<sup>1</sup> The default color is used when no specific color needs to be used, that is, as the base color of the interface. For example, after printing a filename, the color will be set back to `df`. As a rule of thumb and for consistency reasons, this color should be set to the foreground color of the console/terminal emulator, that is to say, `00`, which is the default.
 
 <sup>2</sup> If unset, the color of the current workspace will be used instead.
 
@@ -679,7 +679,7 @@ The `--lscolors` option can be used together with `--color-scheme`: while the fo
 LS_COLORS=$(vivid generate nord) clifm --lscolors --color-scheme=nord
 ```
 
-**Note**: Bear in mind that clifm-specific colors (like empty directories or inaccessible files) will be disabled. Note also that colors for specific file names, as defined in **LS_COLORS**, are not supported (only file extensions are supported). Consult [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the [GNU guideline](https://www.gnu.org/software/coreutils/manual/html_node/dircolors-invocation.html#dircolors-invocation) for more information about **LS_COLORS**, or the [FreeBSD **ls**(1) manpage](https://man.freebsd.org/cgi/man.cgi?query=ls&sektion=1&manpath=FreeBSD+5.0-RELEASE) regarding **LSCOLORS**.
+**Note**: Bear in mind that clifm-specific colors (like empty directories or inaccessible files) will be disabled. Note also that colors for specific filenames, as defined in **LS_COLORS**, are not supported (only file extensions are supported). Consult [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the [GNU guideline](https://www.gnu.org/software/coreutils/manual/html_node/dircolors-invocation.html#dircolors-invocation) for more information about **LS_COLORS**, or the [FreeBSD **ls**(1) manpage](https://man.freebsd.org/cgi/man.cgi?query=ls&sektion=1&manpath=FreeBSD+5.0-RELEASE) regarding **LSCOLORS**.
 
 ### Environment
 
@@ -1050,7 +1050,7 @@ The code for each of these prompts can be found in the [prompts file](https://gi
 
 ### A simple use case for the files statistics escape codes
 
-We all want to keep our systems safe. One of the many ways to get a bit of safety is by checking that there is no file in our file system that could somehow compromise our machines. SUID, SGID, executable, and world-writable files are to be count among these dangers.<sup>1</sup> This is why it could be useful to build a little files scanner for our prompt using the above mentioned files statistics escape codes. This is the code for our scanner:
+We all want to keep our systems safe. One of the many ways to get a bit of safety is by checking that there is no file in our filesystem that could somehow compromise our machines. SUID, SGID, executable, and world-writable files are to be count among these dangers.<sup>1</sup> This is why it could be useful to build a little files scanner for our prompt using the above mentioned files statistics escape codes. This is the code for our scanner:
 
 ```sh
 %{reset}%{b:red}\U%{reset}:%{b:yellow}\G%{reset}:%{b:green}\O%{reset}:%{b:blue}\X%{reset}
@@ -1184,7 +1184,7 @@ Almost every aspect of the list of files can be customized to make this list loo
 | Feature | Default value | Command line option | Config file option | Command | Keybinding | 
 | --- | --- | --- | --- | -- | --- |
 | List mode | _Vertical list (ls-like)_ | `-H`, `--horizontal-list` | `ListingMode` | | |
-| Max file names length | _unset_ | | `MaxFilenameLen` | | | 
+| Max filename length | _unset_ | | `MaxFilenameLen` | | | 
 | Display ELN's | _true_ | `--no-eln` | | | |
 | Columns | _enabled_ | `--no-columns` | | `cl`, `columns` | |
 | [Colors](#colors) | _enabled_ | `--no-colors` | `ColorScheme` | `cs`, `colorscheme` | |

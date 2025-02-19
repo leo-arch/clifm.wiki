@@ -26,7 +26,7 @@
 
 People often asks how does **clifm** compare to other file managers. The answer is simple: it doesn't. And here's why.
 
-**Clifm** is not so much about features (though it provides [quite a lot of them](https://github.com/leo-arch/clifm#heavy_check_mark-features)), but about design, about the way in which you interact with your file system.
+**Clifm** is not so much about features (though it provides [quite a lot of them](https://github.com/leo-arch/clifm#heavy_check_mark-features)), but about design, about the way in which you interact with your filesystem.
 
 Most terminal file managers out there (if not all) are built using the **TUI** design principles, much like `Midnight Commander` and `Ranger`. But **clifm** is built rather based on the **CLI** design principles: do not navigate through a big menu of files, but **just type it!**, exactly as you do in your shell, but easier and faster.
 
@@ -40,7 +40,7 @@ For more information see the [introductory section](https://github.com/leo-arch/
 
 ![interface](https://i.postimg.cc/Y0kjMF3g/interface-description.png)
 
-**ELN**: It stands for `Entry List Number`. Each entry in the files list has its own number, which can be used as a _shortcut to corresponding file_. For example, to print file properties of the file whose ELN is `12` you can enter `p 12` (the actual file name will be suggested next to the ELN; press <kbd>Right</kbd> to accept the suggestion). In the same way, to change to a directory or to open a file (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)) enter its ELN.
+**ELN**: It stands for `Entry List Number`. Each entry in the files list has its own number, which can be used as a _shortcut to corresponding file_. For example, to print file properties of the file whose ELN is `12` you can enter `p 12` (the actual filename will be suggested next to the ELN; press <kbd>Right</kbd> to accept the suggestion). In the same way, to change to a directory or to open a file (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)) enter its ELN.
 
 **Files counter**: The amount of files contained by a given directory
 
@@ -58,7 +58,7 @@ Files creation, for both regular files and directories, is performed by the [`n`
 | `n dir/` | Create a directory named `dir` <sup>1</sup> |
 | `n file dir/` | Both of the above at once |
 
-<sup>1</sup> If a file name ends with a slash, it is created as a directory, otherwise, as an empty regular file.
+<sup>1</sup> If a filename ends with a slash, it is created as a directory, otherwise, as an empty regular file.
 
 Parent directories are created automatically if they don't exist. For instance, if you run the command `n dir/file` on an empty directory, the directory `dir` will be automatically created before the regular file `file`.
 
@@ -108,8 +108,8 @@ Absolutely. You can filter files by **name**, **MIME type**, and **file type**. 
 | `=l<TAB>` | List all symbolic links in the current directory |
 | `@<TAB>` | List all MIME types in the current directory |
 | `@image<TAB>` | List all files whose MIME type matches `image` in the current directory |
-| `*.pdf<TAB>` | List all file names ending with `.pdf` |
-| `/file*` | Print a list of all file names starting with `file` in the current directory |
+| `*.pdf<TAB>` | List all filenames ending with `.pdf` |
+| `/file*` | Print a list of all filenames starting with `file` in the current directory |
 
 For more information consult the [file filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) and the [files search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) sections.
 

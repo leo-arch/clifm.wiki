@@ -110,7 +110,7 @@ Data retrieved using `strace -c`
 
 ### c.2) Listing time: **clifm** vs **ls**(1) (listing 100,000 files)
 
-Note that the **clifm** commands below attempt to replicate the corresponding `ls` output, focusing only on listing speed (which is why we disable some **clifm**-specific features: config files (`-S`), external commands (`-x`), ELN's (`-e`), file capabilities and extension checks (`--no-file-cap`, `--no-file-ext`), and names trimming (`--no-trim-names`)).
+Note that the **clifm** commands below attempt to replicate the corresponding `ls` output, focusing only on listing speed (which is why we disable some **clifm**-specific features: config files (`-S`), external commands (`-x`), ELN's (`-e`), file capabilities and extension checks (`--no-file-cap`, `--no-file-ext`), and names truncation (`--no-trim-names`)).
 
 These tests have been performed using **time**(1) with the `-p` option.
 
