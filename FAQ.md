@@ -40,7 +40,7 @@ For more information see the [introductory section](https://github.com/leo-arch/
 
 ![interface](https://i.postimg.cc/Y0kjMF3g/interface-description.png)
 
-**ELN**: It stands for `Entry List Number`. Each entry in the files list has its own number, which can be used as a _shortcut to corresponding file_. For example, to print file properties of the file whose ELN is `12` you can enter `p 12` (the actual filename will be suggested next to the ELN; press <kbd>Right</kbd> to accept the suggestion). In the same way, to change to a directory or to open a file (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)) enter its ELN.
+**ELN**: It stands for `Entry List Number`. Each entry in the file list has its own number, which can be used as a _shortcut to corresponding file_. For example, to print file properties of the file whose ELN is `12` you can enter `p 12` (the actual filename will be suggested next to the ELN; press <kbd>Right</kbd> to accept the suggestion). In the same way, to change to a directory or to open a file (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)) enter its ELN.
 
 **Files counter**: The amount of files contained by a given directory
 

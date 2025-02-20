@@ -8,7 +8,7 @@
   - [FZF window](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)
   - [A modern look](#unicode)
 * [Custom commands](#custom-commands)
-* [Files listing](#files-listing)
+* [File listing](#files-listing)
 * [Keybindings](#keybindings)
 * [Aliases](#aliases)
 * [Profile and prompt commands](#profile-and-prompt-commands)
@@ -114,7 +114,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `tw` | Sticky and other writable directory |
 | `uf` | Inaccessible files (**stat**(2) error) |
 
-<sup>1</sup> (since 1.23.9) If unset, the corresponding file type color is used and an exclamation mark is printed before the filename in the files list (provided icons are disabled -otherwise the lock icon is used- and **clifm** is not running in light mode -in light mode access checks are not performed). The color used for the exclamation mark is `xf` (see below).
+<sup>1</sup> (since 1.23.9) If unset, the corresponding file type color is used and an exclamation mark is printed before the filename in the file list (provided icons are disabled -otherwise the lock icon is used- and **clifm** is not running in light mode -in light mode access checks are not performed). The color used for the exclamation mark is `xf` (see below).
 
 **NOTE**: [LSCOLORS Generator](https://geoff.greer.fm/lscolors/) provides a nice and graphical way of constructing a LS_COLORS line.
 
@@ -1173,11 +1173,11 @@ Prompt="curves"
 
 ---
 
-## Files listing
+## File listing
 
 <p align="center"><img src="https://i.postimg.cc/Zqp4sgLK/clifm-interface8.png"></p>
 
-Since this is file manager, listing files is one of the most important aspects of **clifm**. Unlike most terminal file managers out there, **clifm** does not make use of any menu-based interface (traditionally curses based): it rather lists files as any other files listing utility for the terminal (notably `ls(1)`) would do, using colors for different file types and ELNs (entry list numbers) for each listed file.
+Since this is file manager, listing files is one of the most important aspects of **clifm**. Unlike most terminal file managers out there, **clifm** does not make use of any menu-based interface (traditionally curses based): it rather lists files as any other file listing utility for the terminal (notably `ls(1)`) would do, using colors for different file types and ELNs (entry list numbers) for each listed file.
 
 Almost every aspect of the list of files can be customized to make this list look and behave as you want.
 

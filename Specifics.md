@@ -219,7 +219,7 @@ The following is the list of options provided by the configuration file:
 | `MinFilenameTrim` | _20_ | Minimum length at which a filename can be truncated in long view mode. |
 | `MinJumpRank` | _10_ | When a directory rank in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) falls below `MinJumpRank`, it will be forgotten (exception made of directories in workspaces, bookmarked and pinned directories). If set to 0, directories are kept indefinitely. |
 | `Opener` | _unset_ | Choose the resource opener to open files with their default associated application, for example, Ranger's [**rifle**(1)](https://manpages.org/rifle) or [**xdg-open**(1)](https://manpages.org/xdg-open). If unset, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), **clifm**'s built-in opener, is used instead. |
-| `Pager` | _false_ | Enable `Mas`, the files list pager. Consult the [`pg` command]() for more information. |
+| `Pager` | _false_ | Enable `Mas`, the file list pager. Consult the [`pg` command]() for more information. |
 | `PreviewMaxSize` | _unset_ | Do not preview files larger than this value. Supported size units: `K`, `M`, `G`, `T` (e.g. `100M`). Supported size range: 1K-2047G. Set to -1 (or empty) to disable this feature (no limit). |
 | `PrintDirCmds` | _false_ |  Print the list of commands executed in the current directory (the list is reset after changing the directory). |
 | `PrintSelfiles` | _false_ | If set to _true_, always print the list of selected files. Since this list could become quite extensive, you can limit the number of printed entries using the `MaxPrintSelfiles` option (`-1` = no limit, `0` = auto (never print more than half terminal height), or any custom value). |
@@ -276,7 +276,7 @@ The following is the list of options provided by the configuration file:
 
 #### PROFILE FILE
 
-The profile file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.clifm`.  In this file you can add those commands you want to be executed at startup, even before files listing, for example, to display some ascii art, which can be done as follows:
+The profile file is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/profile.clifm`.  In this file you can add those commands you want to be executed at startup, even before listing files, for example, to display some ascii art, which can be done as follows:
 
 1. Install [arttime](https://github.com/reportaman/arttime):
 
@@ -1057,7 +1057,7 @@ autocmd TARGET cmd,cmd,cmd
 `TARGET` is followed by a comma separated list of commands:
 
 * `!CMD`: The exclamation mark allows you to run shell commands, custom binaries or scripts 
-* The following codes are used to control **clifm**'s files list:
+* The following codes are used to control **clifm**'s file list:
 
 | Code | Description | Example |
 | --- | --- | -- |
@@ -1506,7 +1506,7 @@ Now, why don't we provide a built-in mechanism to securely delete files?
 
 ### A Note on Tiling Window Managers and Terminal Multiplexers
 
-Since version 1.6, **clifm** implements a feature called `refresh-on-resize`: it will attempt to keep the contents of the screen, mostly the files list, in sync with the terminal window's size. This feature is specially relevant for tiling window managers and terminal multiplexers, where opening applications and/or files usually implies creating new windows and resizing existing ones.
+Since version 1.6, **clifm** implements a feature called `refresh-on-resize`: it will attempt to keep the contents of the screen, mostly the file list, in sync with the terminal window's size. This feature is specially relevant for tiling window managers and terminal multiplexers, where opening applications and/or files usually implies creating new windows and resizing existing ones.
 
 The procedure is quite simply, but twofold (depending on whether the application/file was opened in foreground or in the background):
 

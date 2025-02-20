@@ -14,7 +14,7 @@
 * [Multiple instances](#multiple-instances)
 * [CD on quit](#cd-on-quit)
 * [File picker](#file-picker)
-* [Files lister (ls-mode)](#files-lister-ls-mode)
+* [File lister (ls-mode)](#files-lister-ls-mode)
 * [stat(1) replacement](#stat1-replacement)
 * [Subshell notification](#subshell-notification)
 * [Bulk operations](#bulk-operations)
@@ -430,7 +430,7 @@ URxvt*font: xft:NAME:size=12
 
 ### 1. Dot filter
 
-Used to permanently exclude/include hidden files (more specifically dotfiles) from the files list.
+Used to permanently exclude/include hidden files (more specifically dotfiles) from the file list.
 
 Use `-a`, `--show-hidden` to enable hidden files, and `-A`, `--no-hidden` to disable them.
 
@@ -870,9 +870,9 @@ ls -ld $(file_picker.sh)
 
 ---
 
-## Files lister (ls-mode)
+## File lister (ls-mode)
 
-**Clifm** can be used as a simple (**ls**(1)-like) files lister via the `--list-and-quit` command line option. For example:
+**Clifm** can be used as a simple (**ls**(1)-like) file lister via the `--list-and-quit` command line option. For example:
 
 ```bash
 # Emulate ls(1)
@@ -906,7 +906,7 @@ lsc -al --prop-fields="plISm" /bin
 
 Consult the [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) section for more information.
 
-**Note**: Bear in mind that **clifm**'s command line switches are not the same as those used by **ls**(1) nor any other files lister. Run `clifm --help` for more information.
+**Note**: Bear in mind that **clifm**'s command line switches are not the same as those used by **ls**(1) nor any other file lister. Run `clifm --help` for more information.
 
 ---
 

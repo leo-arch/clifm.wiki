@@ -397,7 +397,7 @@ If not specified, the first workspace will be used. To start in a different work
 | `-E` | `--eln-use-workspace-color` | ELNs use the current workspace color |
 | `-f` | `--dirs-first` | List directories first (default) |
 | `-F` | `--no-dirs-first` | Do not list directories first |
-| `-g` | `--pager` | Enable [Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager), the files list pager |
+| `-g` | `--pager` | Enable [Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager), the file list pager |
 | `-G` | `--no-pager` | Disable the [pager](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager) (default) |
 | `-h` | `--help` | Print a help summary and exit. For the complete help consult the manpage |
 | `-H` | `--horizontal-list` | List files horizontally instead of vertically |
@@ -454,7 +454,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-classify` | Do not append file type indicators<sup>1</sup> |
 | | `--no-clear-screen` | Do not clear the screen before listing directories |
 | | `--no-color` | Disable colors<sup>1</sup> |
-| | `--no-columns` | Disable columned files listing |
+| | `--no-columns` | Disable columned file listing |
 | | `--no-dir-jumper` | Disable the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function |
 | | `--no-file-cap` | Do not check for files capabilities when listing files |
 | | `--no-file-ext` | Do not check files extension when listing files |
@@ -464,7 +464,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-highlight` | Disable [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) |
 | | `--no-history` | Do not write commands into the history file |
 | | `--no-open-auto` | Same as `no-cd-auto`, but for regular files |
-| | `--no-refresh-on-resize` | Do not attempt to [refresh the files list upon window's resize](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-on-tiling-window-managers-and-terminal-multiplexers) |
+| | `--no-refresh-on-resize` | Do not attempt to [refresh the file list upon window's resize](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-on-tiling-window-managers-and-terminal-multiplexers) |
 | | `--no-report-cwd`  | (since 1.23.7) Do not report the working directory to the underliying terminal. The OSC-7 escape sequence is used to make the report, but some ancient terminals, like  the GTK2-based VTE, do not support this sequence. Use this switch if you see something like this before **clifm**'s prompt: `^7;file://<path>^`, where \<path\> is the current directory. |
 | | `--no-restore-last-path` | By default, **clifm** saves the last visited directory to be restored in the next session. Use this option to disable this feature |
 | | `--no-suggestions` | Disable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
@@ -1148,7 +1148,7 @@ You can use either ELNs or a string to indicate the directory you want. E.g.: `c
 
 Unlike the shell **cd**(1) command, clifm's built-in `cd` function not only changes the current directory, but also lists its content (provided the option `AutoLs` is enabled, which is the default) according to a comprehensive list of [color codes](https://github.com/leo-arch/clifm/wiki/Customization#colors). By default, the output of `cd` is much like this shell command: `cd DIR && ls \-\-color=auto \-\-group\-directories\-first`.
 
-Automatic files listing can be disabled either setting `AutoLs` to `false` in the configuration file or running **clifm** with the `-o` or `--no-autols` option.
+Automatic file listing can be disabled either setting `AutoLs` to `false` in the configuration file or running **clifm** with the `-o` or `--no-autols` option.
 
 ---
 
@@ -1511,7 +1511,7 @@ Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Ope
 
 Arguments: **[on, off]**
 
-Toggle the light mode on/off. This option, aimed to make files listing faster than the default mode, is especially useful for really old hardware or when working on remote machines. For more details see the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) section.
+Toggle the light mode on/off. This option, aimed to make file listing faster than the default mode, is especially useful for really old hardware or when working on remote machines. For more details see the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) section.
 
 ---
 
