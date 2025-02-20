@@ -95,11 +95,11 @@ Who is **clifm** aimed to then?
 
 * The main key to **clifm**'s design is, as you can guess, the decision **not to rely on the TUI (curses-based interface)**. Do we avoid the TUI because it is bad? **not at all**. The TUI is in fact an amazing interface, and TUI file managers are just great. We decided to leave this interface aside mainly because of two reasons: 1) a non-TUI, purely CLI file manager simply deserves to exist, and 2) we just love the command line, as simple as that. After all, Unix and FLOSS is the land of freedom, and freedom implies choices, and choices imply alternatives.
 
-* So, without the TUI, the question is: how do we access files? The obvious answer is: "Like in the shell, via filenames." But there's still another option: numbers, that is to say, numbers corresponding to each listed filename: it is easier to type just `1` than an entire filename. This is what we call [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns), namely, `Entry List Number`. And thereby, the TUI was replaced by **a fully command line interface using both filenames and ELN's**.
+* So, without the TUI, the question is: how do we access files? The obvious answer is: "Like in the shell, via filenames." But there's still another option: numbers, that is to say, numbers corresponding to each listed filename: it is easier to type just `1` than an entire filename. This is what we call [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns), namely, `Entry List Number`. And thereby, the TUI was replaced by **a fully command line interface using both filenames and ELNs**.
 
 * In a purely command line environment we can only type commands; and that's what we did. But in order to make our commands easy and fast we needed to implement really [short commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary), ideally one character long (most of them however supporting also a long alternative). Some [keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) ended up being useful too.
 
-* But typing could be cumbersome and tricky sometimes, specially when it comes to long filenames or paths. The same goes for numbers (or ELN's): is this number really the number of the file I want? To address this issue, we developed a [completion/expansion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) and Fish-like [autosuggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) system based on [readline(3)](https://linux.die.net/man/3/readline). And do not think we didn't try alternatives to readline ([editline](https://github.com/troglobit/editline), [linenoise](https://github.com/antirez/linenoise)). But for better or worse readline is the most complete line editing library out there, and since we rely 100% on the command line, we really need this powerful library.
+* But typing could be cumbersome and tricky sometimes, specially when it comes to long filenames or paths. The same goes for numbers (or ELNs): is this number really the number of the file I want? To address this issue, we developed a [completion/expansion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) and Fish-like [autosuggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) system based on [readline(3)](https://linux.die.net/man/3/readline). And do not think we didn't try alternatives to readline ([editline](https://github.com/troglobit/editline), [linenoise](https://github.com/antirez/linenoise)). But for better or worse readline is the most complete line editing library out there, and since we rely 100% on the command line, we really need this powerful library.
 
 ### Goals
 
@@ -393,8 +393,8 @@ If not specified, the first workspace will be used. To start in a different work
 | `-b` | `--bookmarks-file=FILE` | Specify an alternative [bookmarks file](https://github.com/leo-arch/clifm/wiki/Specifics#bookmarks-file) |
 | `-c` | `--config-file=FILE` | Specify an alternative [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
 | `-D` | `--config-dir=DIR` | Use `DIR` as an alternative configuration directory. If configuration files do not exist already, they will be  created anew here |
-| `-e` | `--no-eln` | Do not print [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) at the left of each filename |
-| `-E` | `--eln-use-workspace-color` | ELN's use the current workspace color |
+| `-e` | `--no-eln` | Do not print [ELNs](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) at the left of each filename |
+| `-E` | `--eln-use-workspace-color` | ELNs use the current workspace color |
 | `-f` | `--dirs-first` | List directories first (default) |
 | `-F` | `--no-dirs-first` | Do not list directories first |
 | `-g` | `--pager` | Enable [Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager), the files list pager |
@@ -629,7 +629,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files, and one of them in named `2`, then **clifm** cannot know in advance if the command refers to the ELN `2` or to the file named `2`. In we want the ELN, we just write the ELN number, for example: `s2`. But if we want the filename, we need to escape the filename using the backlash character: `s \2`.
 
 #### Fused parameters
-**Clifm** supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char tab completion and auto-suggestions for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a **clifm** command, escape the filename to prevent the split; for example: `s \o12`.
+**Clifm** supports fused parameters for internal commands taking an ELN or range of ELNs as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char tab completion and auto-suggestions for ELNs won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a **clifm** command, escape the filename to prevent the split; for example: `s \o12`.
 
 #### Commands history
 
@@ -637,7 +637,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 
 1) Commands starting with space: usefull when you want to explictly avoid recording your command
 2) A few fixed commands: `rf`, `history`, and `.`
-3) Single ELN's such as `9`, `74` or `75`
+3) Single ELNs such as `9`, `74` or `75`
 4) History expansion commands (!)
 5) Consequtively equal commands
 
@@ -738,7 +738,7 @@ A similar function is provided by the [backdir function](#bd).
 
 #### _FILE/DIR_
 
-If the **autocd** and **auto-open** functions are enabled, which is the default, open _FILE_ or change directory to _DIR_. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELN's, of course, are allowed. Example: `12`. See the [open](https://github.com/leo-arch/clifm/wiki/Introduction#o-open) and [cd](https://github.com/leo-arch/clifm/wiki/Introduction#cd) commands respectively. If the file is not a directory, it will be opened with the default associated application (see the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime)). To open the file with a different application, use the [`ow` command](#ow-elnfilename-application) or append the desired application to the end of the input string. E.g.: `file app`. Of course, `app file` also works.
+If the **autocd** and **auto-open** functions are enabled, which is the default, open _FILE_ or change directory to _DIR_. In other words, `FILE` amounts to `open FILE` or `o FILE`, and `DIR` to `cd DIR`. ELNs, of course, are allowed. Example: `12`. See the [open](https://github.com/leo-arch/clifm/wiki/Introduction#o-open) and [cd](https://github.com/leo-arch/clifm/wiki/Introduction#cd) commands respectively. If the file is not a directory, it will be opened with the default associated application (see the [`mime` command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime)). To open the file with a different application, use the [`ow` command](#ow-elnfilename-application) or append the desired application to the end of the input string. E.g.: `file app`. Of course, `app file` also works.
 
 ---
 
@@ -1144,7 +1144,7 @@ Directories check order:
 3. Check **CDPATH** environment variable and append `/DIR` to each of the paths specified here. If the result of the concatenation is a valid directory, change into it. 
 4. Check directories in the current working directory. If a matching directory is found, change to it.
 
-You can use either ELN's or a string to indicate the directory you want. E.g.: `cd 12` or `cd ~/media`. If `autocd` is enabled (default), `cd 12` and `cd ~/media` could be written as `12` and `~/media` respectively as well.
+You can use either ELNs or a string to indicate the directory you want. E.g.: `cd 12` or `cd ~/media`. If `autocd` is enabled (default), `cd 12` and `cd ~/media` could be written as `12` and `~/media` respectively as well.
 
 Unlike the shell **cd**(1) command, clifm's built-in `cd` function not only changes the current directory, but also lists its content (provided the option `AutoLs` is enabled, which is the default) according to a comprehensive list of [color codes](https://github.com/leo-arch/clifm/wiki/Customization#colors). By default, the output of `cd` is much like this shell command: `cd DIR && ls \-\-color=auto \-\-group\-directories\-first`.
 
@@ -1234,7 +1234,7 @@ If no parameter is provided, the user is prompted to either mark entries to be d
 
 Use `*`, `a` or `all` to the function to deselect all selected files at once. E.g.: `ds *`.
 
-You can also pass the filename(s) (or ELN's) to be deselected as a parameter. For example: `ds myfile 24`.
+You can also pass the filename(s) (or ELNs) to be deselected as a parameter. For example: `ds myfile 24`.
 
 Tab completion is available for this command.
 
@@ -1244,7 +1244,7 @@ Tab completion is available for this command.
 
 Arguments: **[FILE ...]**
 
-With no argument, export the list of files in the current working directory to a temporary file. Otherwise, export only those specified as further arguments: they could be directories, filenames, ELN's or some search expression like "*.c".
+With no argument, export the list of files in the current working directory to a temporary file. Otherwise, export only those specified as further arguments: they could be directories, filenames, ELNs or some search expression like "*.c".
 
 ---
 

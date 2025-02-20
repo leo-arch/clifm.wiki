@@ -24,7 +24,7 @@ Each color scheme file may include any (or all) of the following options:
 | Option | Description | Full description |
 | --- | --- | --- |
 | `FiletypeColors` | Colors for different file types, such as directory, regular files, and so on | [Here](#colors) |
-| `InterfaceColors` | Colors for **clifm**'s interface, such as ELN's, file properties bits, suggestions, syntax highlighting, etc. | [Here](#colors) |
+| `InterfaceColors` | Colors for **clifm**'s interface, such as ELNs, file properties bits, suggestions, syntax highlighting, etc. | [Here](#colors) |
 | `ExtColors` | Colors for files based on filename extensions | [Here](#colors) |
 | `DateShades` | A comma separated list of colors to colorize timestamps<sup>1</sup> |
 | `SizeShades` | A comma separated list of colors to colorize file sizes<sup>1</sup> |
@@ -125,7 +125,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `hc` | Comments: `#comment` |
 | `hd` | Slashes: `/` |
 | `he` | Expansion operators: `* ~` |
-| `hn` | Numbers (including ELN's) |
+| `hn` | Numbers (including ELNs) |
 | `hp` | Commands parameters: `-p --parameter` |
 | `hq` | Quotes: `"str" 'str'` |
 | `hr` | Redirection operator: `>` |
@@ -185,7 +185,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | --- | --- |
 | `df` | Default color<sup>1</sup> |
 | `dl` | Dividing line<sup>2</sup> |
-| `el` | ELN's<sup>3</sup> |
+| `el` | ELNs<sup>3</sup> |
 | `fc` | Files counter |
 | `lc` | Symbolic link indicator (only for `ColorLinksAsTarget`)<sup>4</sup> |
 | `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list, and others) |
@@ -211,7 +211,7 @@ Color codes are basically traditional [ANSI color codes](https://gist.github.com
 di=1;34
 ```
 
-If you want ELN's to be red, add this code to the `InterfaceColors` line:
+If you want ELNs to be red, add this code to the `InterfaceColors` line:
 
 ```sh
 el=0;31
@@ -241,7 +241,7 @@ fi=04;38;2;245;76;00;48;2;00;00;255
 
 will print regular files underlined and using a bold orange foreground color on a blue background.
 
-**NOTE**: Bear in mind that a color scheme (or theme) does not need to specify colors for each code, but only for those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directories color to, say, red, and ELN's to bold magenta, you can create a color scheme file (named for example `red.clifm`) under the `colors` directory with the following content:
+**NOTE**: Bear in mind that a color scheme (or theme) does not need to specify colors for each code, but only for those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directories color to, say, red, and ELNs to bold magenta, you can create a color scheme file (named for example `red.clifm`) under the `colors` directory with the following content:
 
 ```sh
 FiletypeColors="di=01;31;ed=02;31"
@@ -277,7 +277,7 @@ means that directories (`di`) will be printed in bold (`1`) red (`160`).
 
 #### Hex color codes
 
-Three/six digits hexadecimal color codes are also supported using this format: `#RRGGBB[-[1-9]]` (or `#RGB[-[1-9]]`), where `1-9` is a display attribute (only a single attribute is allowed). For example, to get underlined red ELN's:
+Three/six digits hexadecimal color codes are also supported using this format: `#RRGGBB[-[1-9]]` (or `#RGB[-[1-9]]`), where `1-9` is a display attribute (only a single attribute is allowed). For example, to get underlined red ELNs:
 
 ```
 el=#ff0000-4
@@ -1177,7 +1177,7 @@ Prompt="curves"
 
 <p align="center"><img src="https://i.postimg.cc/Zqp4sgLK/clifm-interface8.png"></p>
 
-Since this is file manager, listing files is one of the most important aspects of **clifm**. Unlike most terminal file managers out there, **clifm** does not make use of any menu-based interface (traditionally curses based): it rather lists files as any other files listing utility for the terminal (notably `ls(1)`) would do, using colors for different file types and ELN's (entry list numbers) for each listed file.
+Since this is file manager, listing files is one of the most important aspects of **clifm**. Unlike most terminal file managers out there, **clifm** does not make use of any menu-based interface (traditionally curses based): it rather lists files as any other files listing utility for the terminal (notably `ls(1)`) would do, using colors for different file types and ELNs (entry list numbers) for each listed file.
 
 Almost every aspect of the list of files can be customized to make this list look and behave as you want.
 
@@ -1185,7 +1185,7 @@ Almost every aspect of the list of files can be customized to make this list loo
 | --- | --- | --- | --- | -- | --- |
 | List mode | _Vertical list (ls-like)_ | `-H`, `--horizontal-list` | `ListingMode` | | |
 | Max filename length | _unset_ | | `MaxFilenameLen` | | | 
-| Display ELN's | _true_ | `--no-eln` | | | |
+| Display ELNs | _true_ | `--no-eln` | | | |
 | Columns | _enabled_ | `--no-columns` | | `cl`, `columns` | |
 | [Colors](#colors) | _enabled_ | `--no-colors` | `ColorScheme` | `cs`, `colorscheme` | |
 | Count files in directories | _enabled_ | `--no-files-counter` | `FilesCounter` | `fc` | |

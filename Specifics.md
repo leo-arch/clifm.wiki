@@ -197,7 +197,7 @@ The following is the list of options provided by the configuration file:
 | `FuzzyMatching` | _true_ | Enable fuzzy matching for filename/path completions and suggestions. |
 | `FuzzyAlgorithm` | _2_ | Either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Bear in mind, however, that `2` will falback to `1` if the qeury string contains no Unicode characters. |
 | `FzfPreview` | _true_ | Enable file previews for tab completion ([fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun). Set to `hidden` to start with the preview window hidden (toggle it via <kbd>Alt-p</kbd>). |
-| `Histignore` | _^[q,Q]$\|^quit$\|^exit$\|^ .*\|^#.*\|^[0-9]+$\|^\\.+$_ | A regular expression to exclude command lines from the commands history list. The default value excludes: 1. exit commands (`q`, `Q`, `exit`, `quit`), 2. commands starting with a space character, 3. commented lines, 4. single numbers (ELN's), and 5. commands consisting only of dots (`.`, `..`, and backdir expressions (three or more consecutive dots). |
+| `Histignore` | _^[q,Q]$\|^quit$\|^exit$\|^ .*\|^#.*\|^[0-9]+$\|^\\.+$_ | A regular expression to exclude command lines from the commands history list. The default value excludes: 1. exit commands (`q`, `Q`, `exit`, `quit`), 2. commands starting with a space character, 3. commented lines, 4. single numbers (ELNs), and 5. commands consisting only of dots (`.`, `..`, and backdir expressions (three or more consecutive dots). |
 | `Icons` | _false_ | Enable/disable icons. |
 | `IconsGap` | _1_ | Number of spaces between icons and filenames. Valid values: 0, 1, 2. |
 | `InformAutocmd` | _prompt_ | Inform about [autocommand options](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) set for the current directory. Available values: `none`, `mini`, `short`, `long`, `full`, and `prompt`. A more detailed description can be found in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) itself. |
@@ -229,7 +229,7 @@ The following is the list of options provided by the configuration file:
 | `PropFieldsGap` | `1` | Single or double space between fields in long view. See [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) for more information. |
 | `PTimeStyle` | `%Y-%m-%d %H:%M:%S.%N %z` | Same as `TimeStyle` (see below), but for the [`p`/`pp` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop). Available styles: **default**, **iso**, **long-iso**, **full-iso**, **full-iso-nano**, and **+FORMAT** (FORMAT is interpreted like in **strftime**(3)). Nano-second precision is available via the `%N` modifier. |
 | `PurgeJumpDB` | _false_ | If set to _true_, remove non-existent directories from the jump database at startup. Note that this will remove paths pointing to unmounted filesystems (like removable devices or remote locations) which you still might want to keep for later access. Non-existent directories, however, will be eventually removed anyway due to their low rank value (see the [frecency algorithm](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm)). |
-| `QuotingStyle` | _backslash_ | How to quote expanded ELN's (regular files only). Available options: `backslash`, `single`, and `double` (quotes). |
+| `QuotingStyle` | _backslash_ | How to quote expanded ELNs (regular files only). Available options: `backslash`, `single`, and `double` (quotes). |
 | `ReadAutocmdFiles` | _false_ | Read and run [autocommand files](https://github.com/leo-arch/clifm/wiki/Specifics#autocommand-files-cfmin-and-cfmout). |
 | `Readonly` | _false_ | Run in [read-only mode](https://github.com/leo-arch/clifm/wiki/Specifics#read-only-mode). |
 | `RestoreLastPath` | _false_ | If set to _true_, start **clifm** in the last visited directory (and in the last used workspace). This option is overridden by `StartingPath`. |
@@ -699,8 +699,8 @@ Tab completion is available for the following commands/cases:
 | Search patterns (quick search) | Example: `/*.pdf` ➔ <kbd>TAB</kbd> | :heavy_check_mark: | :heavy_check_mark: |
 | Wildcards | Example: `s *.[ch]` ➔ <kbd>TAB</kbd> ➔ All files ending with `.c` and `.h` will be listed. Only glob expressions in the _last path component_ will be expanded | :heavy_check_mark: | :heavy_check_mark: |
 | File types | Example: `=x` ➔ <kbd>TAB</kbd> ➔ List all executable files in the current directory. See the [files filter](https://github.com/leo-arch/clifm/wiki/Introduction/#filter-files-with-the-tab-key) section for more information | :heavy_check_mark: | :heavy_check_mark: |
-| ELN's | Example: `s 12` ➔ <kbd>TAB</kbd> ➔ `s filename` (or, if 12 refers to a directory, `s dir/`). See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | :x: | :x: |
-| ELN ranges | See the [ELN's section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | :heavy_check_mark: <sup>1</sup> | :heavy_check_mark: |
+| ELNs | Example: `s 12` ➔ <kbd>TAB</kbd> ➔ `s filename` (or, if 12 refers to a directory, `s dir/`). See the [ELNs section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | :x: | :x: |
+| ELN ranges | See the [ELNs section](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) | :heavy_check_mark: <sup>1</sup> | :heavy_check_mark: |
 | `sel` keyword | See [the sel keyword](#the-sel-keyword) | :heavy_check_mark: <sup>1</sup> | :heavy_check_mark: |
 | Deselection | Via the [`ds, desel` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel) (only for second word or more) | :heavy_check_mark: <sup>1</sup> | :heavy_check_mark: |
 | Bookmark paths | Via the [`b:NAME` construct](https://github.com/leo-arch/clifm/wiki/Common-Operations#operating-on-specific-bookmarks) | :heavy_check_mark: | :heavy_check_mark: |
@@ -852,7 +852,7 @@ Version 2 is used by default, though only if the query string contains at least 
 
 ### ELN ranges
 
-ELN's and ELN ranges will be also automatically expanded, provided the corresponding ELN's actually exist, that is to say, provided some filename is listed on the screen under those numbers.
+ELNs and ELN ranges will be also automatically expanded, provided the corresponding ELNs actually exist, that is to say, provided some filename is listed on the screen under those numbers.
 
 For example: `diff 1 118` will only expand `1`, but not `118`, if there is no ELN `118`.
 
@@ -860,9 +860,9 @@ In the same way, the range `1-118` will only be expanded provided there are 118 
 
 If this feature somehow conflicts with the command you want to run, say, `chmod 644 ...`, because the current amount of files is equal or larger than 644 (in which case **clifm** will attempt to expand that number), then you can run the command as external: `;chmod 644...`
 
-Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELN's `2`, and `23` to `31`, into the current working directory.
+Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELNs `2`, and `23` to `31`, into the current working directory.
 
-To make it easier to identify which files are contained in a range, tab completion for ranges is available, not to complete though, but to list the filenames comprised in a given range of ELN's.
+To make it easier to identify which files are contained in a range, tab completion for ranges is available, not to complete though, but to list the filenames comprised in a given range of ELNs.
 
 ---
 
@@ -891,7 +891,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 | 7 | Shell builtins<sup>2</sup>  <sup>3</sup> | First word |
 | 8 | Aliases names | Always |
 | 9 | Bookmark names | Always |
-| 9 | ELN's | Always |
+| 9 | ELNs | Always |
 | 10 | Brief description for internal commands | First word<sup>5</sup> |
 
 <sup>1</sup> Only provided `autocd` (for directories) and/or `auto-open` functions are enabled (default). Otherwise, the checks are made only for the second or more words.
@@ -904,7 +904,7 @@ When looking for suggestions, `Gemini` will perform one or more of the following
 
 <sup>5</sup> You can disable this feature via the `SuggestCmdDesc` option in the configuration file (since version 1.9.2).
 
-Bear in mind that suggestions for ELN's, aliases, bookmark names, the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je), just as filenames and paths (if fuzzy-suggestions are enabled) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
+Bear in mind that suggestions for ELNs, aliases, bookmark names, the [jump function](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je), just as filenames and paths (if fuzzy-suggestions are enabled) do not work as the remaining suggestions: they do not suggest possible completions for the current input string, but rather the value pointed to by it. For example, in the following image, the string `4` is said to point to `.github` because the current list of files includes a file named `.github` whose ELN is `4`.
 
 <p align="center"><img src="https://i.postimg.cc/nVYG7YNy/suggestion-bm3.png"></p>
 
@@ -919,7 +919,7 @@ The order of these checks could be customized via the `SuggestionStrategy` optio
 | `a` | Aliases names |
 | `b` | Bookmark names |
 | `c` | Path completion |
-| `e` | ELN's |
+| `e` | ELNs |
 | `f` | Files in the current directory |
 | `h` | Commands history |
 | `j` | The directory jumper database |
@@ -940,7 +940,7 @@ The color of the suggested string could be customized in the [color schemes file
 | `sd` | Internal commands description | `02;37` (dimmed gray) |
 | `sf` | Bookmarks, file and directory names suggestions (_3-5, and 8-9 above_) | `02;04;36` (dimmed underlined cyan)_<sup>1</sup>_ |
 | `sh` | Command history suggestions (_2 above_) | `02;35` (dimmed magenta) |
-| `sp` | Suggestions pointer: Greater-than sign (`>`) used when suggesting ELN's, bookmarks and aliases names | `02;31` (dimmed red) |
+| `sp` | Suggestions pointer: Greater-than sign (`>`) used when suggesting ELNs, bookmarks and aliases names | `02;31` (dimmed red) |
 | `sx` | Suggestions for **clifm** internal commands and parameters (_1 above_) | `02;32` (dimmed green) |
 | `sz` | Filenames (fuzzy) (_3-5 above_) | `02;04;35` (dimmed underlined magenta) |
 

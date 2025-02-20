@@ -1,7 +1,7 @@
 # Common Operations
 
 ## Table of contents
-* [ELN's](#elns)
+* [ELNs](#elns)
 * [Navigation](#navigation)
 * [Opening files](#opening-files)
 * [Basic file operations](#file-operations)
@@ -15,7 +15,7 @@
 
 ---
 
-## ELN's
+## ELNs
 
 The expression `ELN` is crucial for **clifm**.<sup>1</sup> It stands for `Entry List Number` and could be used for any operation involving filenames in the current directory. For example, given the following list of files:
 
@@ -37,7 +37,7 @@ r5
 ```
 to remove the directory
 
-**NOTE**: In the case of internal commands, ELN's could be written **fused** to the command name, as in this case (`s5` indeed is equivalent to `s 5`). However, this does not apply to external commands.
+**NOTE**: In the case of internal commands, ELNs could be written **fused** to the command name, as in this case (`s5` indeed is equivalent to `s 5`). However, this does not apply to external commands.
 
 or, using now a shell, external command:
 
@@ -63,20 +63,20 @@ to run **file**(1) over files from 3 through 7.
 The second field of the range can be omitted (since version 1.15.11), in which case the ELN of the last listed filename is assumed. For example, provided there are 100 listed files, `s1-` will select all files (this command is equivalent to `s1-100` or `s *`).
 
 
-Since ranges, just as ELN's, could be a bit tricky, tab completion is available to make sure that this particular range actually includes the desired filenames.
+Since ranges, just as ELNs, could be a bit tricky, tab completion is available to make sure that this particular range actually includes the desired filenames.
 
 <sup>1</sup> As far as I know, the first file manager to implement this notion of `ELN` (though not called as such), was [nffm](https://github.com/mariostg/nffm). The project is sadly no longer maintained.
 
 ---
 
 ### Completions and suggestions
-For filenames and ELN's, and ELN ranges **tab completion** is available. The procedure is as straightforward as well known:
+For filenames and ELNs, and ELN ranges **tab completion** is available. The procedure is as straightforward as well known:
 
 `5` -> <kbd>TAB</kbd> -> `Documents`
 
 `Doc` -> <kbd>TAB</kbd> -> `Documents`
 
-If the **auto-suggestions** system is enabled, `Documents` will be automatically printed (by default in an underlined cyan color) next to the current input string _as you type_. If the typed string refers to a filename, the suggestion will just complete the input string. When it comes to ELN's (like the `5` above), the filename corresponding to this ELN will be printed as follows:
+If the **auto-suggestions** system is enabled, `Documents` will be automatically printed (by default in an underlined cyan color) next to the current input string _as you type_. If the typed string refers to a filename, the suggestion will just complete the input string. When it comes to ELNs (like the `5` above), the filename corresponding to this ELN will be printed as follows:
 
 ```sh
 5_ > Documents
@@ -658,7 +658,7 @@ To get more detailed information about one or more files properties, use the `p`
 p5 10
 ```
 
-to get information about those files whose ELN's are 5 and 10. The output format is based on the output of the [stat(1)](https://www.man7.org/linux/man-pages/man1/stat.1.html) shell command, but, again, it is completely independent from it.
+to get information about those files whose ELNs are 5 and 10. The output format is based on the output of the [stat(1)](https://www.man7.org/linux/man-pages/man1/stat.1.html) shell command, but, again, it is completely independent from it.
 
 In the case of directories, you can use the `pp` command to include the total directory size as well (gathered via **du**(1)). Example:
 
@@ -790,7 +790,7 @@ You can also make use of help topics: type `help <TAB>` to get the list of avail
 
 A few important tips before starting:
 
-**1)** ELN is one of the key notions of **clifm**. `ELN` amounts to `Entry List Number`, that is, the number at the left of each listed filename that can be used in place of the corresponding filename. Consult the [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) and the [interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) sections for more details. **Any shell command, just as internal commands, can make use of ELN's**. For example: `diff 1 2`.
+**1)** ELN is one of the key notions of **clifm**. `ELN` amounts to `Entry List Number`, that is, the number at the left of each listed filename that can be used in place of the corresponding filename. Consult the [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) and the [interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) sections for more details. **Any shell command, just as internal commands, can make use of ELNs**. For example: `diff 1 2`.
 
 **2)** Always try <kbd>TAB</kbd>: [Tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) is available for many things.
 
@@ -842,7 +842,7 @@ A few important tips before starting:
 | `c 34 file_copy` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Create a copy (named `file_copy`) of the file whose ELN is `34`. You can also use the [`d` command](https://github.com/leo-arch/clifm/wiki/Introduction#d-dup) to duplicate a file |
 | `m 45 3` | [Move/rename files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Move the file whose ELN is `45` to the directory whose ELN is `3`. To rename the file issue `m 45`: a secondary prompt will be displayed to edit the filename inline. `m 45 NEW_NAME` is also allowed |
 | `r sel mydir 27` | [Remove files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Remove all selected files, plus the directory named `mydir` and the file whose ELN is `27`. To remove files in bulk via a text editor use the [`rr` command](https://github.com/leo-arch/clifm/wiki/Introduction#rr). |
-| `t 12-18` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Send the files whose ELN's are `12` through `18` to the trash can |
+| `t 12-18` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Send the files whose ELNs are `12` through `18` to the trash can |
 | `t del` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Select trashed files and remove them permanently. You can also use <kbd>TAB</kbd> (`t del <TAB>`) to get the complete list of trashed files, select a few, and then remove all of them from the trash can |
 | `t empty` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Empty the trash can |
 | `u` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Undelete trashed files (restore them to their original location). Hit <kbd>TAB</kbd> to get the list of trashed files: `u <TAB>` |

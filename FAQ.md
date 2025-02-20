@@ -122,7 +122,7 @@ Easy. Just use the [`s` command](https://github.com/leo-arch/clifm/wiki/Introduc
 | Command | Description |
 | --- | --- |
 | `s *.c` | Select files with `.c` extension |
-| `s 1-12` | Select files whose ELN's are 1 through 12 (the first 12 files) |
+| `s 1-12` | Select files whose ELNs are 1 through 12 (the first 12 files) |
 | `s t:pdf` | Select all files tagged as `pdf` |
 | `s *.c 1-12 t:pdf` | All of the above at once |
 
