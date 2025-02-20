@@ -63,7 +63,7 @@ If using rather the fzfnav/BFG plugin, consult the [description page](https://gi
 
 ## FZF
 
-Consult the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specifics#troubleshooting-fzf).
+Consult the [Tab completion page](https://github.com/leo-arch/clifm/wiki/Specifics#troubleshooting-fzf).
 
 ---
 

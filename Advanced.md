@@ -189,7 +189,7 @@ rm "$CLIFM_SELFILE"
 ### Shotgun
 
 <p align="center"><img src="https://i.postimg.cc/mks6Ygs2/file-previewer.png"></p>
-<h4 align="center">FZF TAB completion with file previews using the shotgun</h4>
+<h4 align="center">Fzf tab completion with file previews using the shotgun</h4>
 
 #### a. Usage
 
@@ -199,7 +199,7 @@ Executed via the `--preview` command line switch, `shotgun` generates a preview 
 clifm --preview myfile.txt
 ```
 
-Though it may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by **clifm**'s TAB completion running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions): every time TAB completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as described above), generating a preview of the corresponding file using the application defined in the [configuration file](#b-configuration-file).
+Though it may be used as a standalone and general purpose file previewer (similar in this regard to [pistol](https://github.com/doronbehar/pistol)), it is mainly aimed to be used by **clifm**'s tab completion running in [FZF mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions): every time tab completion is invoked for files, `shotgun` will be executed with the currently highlighted file as argument (as described above), generating a preview of the corresponding file using the application defined in the [configuration file](#b-configuration-file).
 
 `Shotgun` is also used by the [`view` command](https://github.com/leo-arch/clifm/wiki/Introduction#view) to preview files in the current directory in full screen.
 
@@ -589,7 +589,7 @@ p =x =l
 
 The `=x` and `=l` expressions will be automatically expanded to executable files and symlinks respectively after pressing <kbd>Enter</kbd>. 
 
-<sup>1</sup> _Multi-selection is available if using the [FZF TAB completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_. \
+<sup>1</sup> _Multi-selection is available if using the [fzf tab completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_. \
 <sup>2</sup> <kbd>Alt-,</kbd> can also be used to toggle `list-directories-only` on/off.
 
 #### Available file type characters
@@ -616,7 +616,7 @@ The `=x` and `=l` expressions will be automatically expanded to executable files
 | `u` | SUID files<sup>2</sup> |
 | `x` | Executable files<sup>2</sup> |
 
-<sup>1</sup> Only for TAB completion \
+<sup>1</sup> Only for tab completion \
 <sup>2</sup> Not available in light mode
 
 #### Grouping files (via automatic expansion)
@@ -774,7 +774,7 @@ cd Do*
 
 to access a directory called `Documents`.
 
-**NOTE**: If more than one file matches your glob expression, the first one will be used. A better (more secure) alternative in this case would be to use [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions)
+**NOTE**: If more than one file matches your glob expression, the first one will be used. A better (more secure) alternative in this case would be to use [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions)
 
 However, the true power of glob and regular expressions is manifested by the [search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) and [selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) functions. For example:
 

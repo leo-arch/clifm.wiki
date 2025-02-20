@@ -137,7 +137,7 @@ This is the list of external applications used by **clifm**.
 | rsync | [Duplicate files](https://github.com/leo-arch/clifm/wiki/Introduction#d-dup) | Optional |
 | find | [Recursive search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) | Optional |
 | man | Quick manpage access (<kbd>F1</kbd>-<kbd>F3</kbd>) | Optional |
-| fzf \| [fnf](https://github.com/leo-arch/fnf) \| smenu | [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | Optional<sup>1</sup> |
+| fzf \| [fnf](https://github.com/leo-arch/fnf) \| smenu | [Tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | Optional<sup>1</sup> |
 | | [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) | Optional<sup>2</sup> |
 | | [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) | Optional<sup>2</sup> |
 
@@ -195,7 +195,7 @@ Install the following build dependencies using the package manager provided by y
 | `MacPorts`, `gmake`, `gettext`, `readline`, `libmagic` | _MacOS_ | Compilation/Base | |
 | `atool`, `archivemount`, `p7zip`, `cdrtools` / `cdrkit` | | Optional | [Archiving and compression support](https://github.com/leo-arch/clifm/wiki/Advanced#archives) |
 | [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) / [Nerd Fonts](https://www.nerdfonts.com/) | | Optional | [Icons support](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) |
-| [fzf](https://github.com/junegunn/fzf) / [smenu](https://github.com/p-gen/smenu) / [fnf](https://github.com/leo-arch/fnf) | | Optional | [Alternative modes for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). FZF is used by several [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) |
+| [fzf](https://github.com/junegunn/fzf) / [smenu](https://github.com/p-gen/smenu) / [fnf](https://github.com/leo-arch/fnf) | | Optional | [Alternative modes for tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). FZF is used by several [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) |
 | `udevil` / `udisks2` | | Optional (Linux only) | Mount/unmount local filesystems without password (via the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media)) |
 
 ### 2. Compile and install
@@ -283,7 +283,7 @@ To uninstall the package run
 ```sh
 make -f misc/cygwin/Makefile uninstall
 ```
-**Note**: The `fzf` package provided by Cygwin is quite outdated. If you cannot install the latest version, try one of the [alternative TAB completion modes](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion): `standard`, `smenu`, or `fnf`.
+**Note**: The `fzf` package provided by Cygwin is quite outdated. If you cannot install the latest version, try one of the [alternative tab completion modes](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion): `standard`, `smenu`, or `fnf`.
 
 
 #### :small_blue_diamond: e. Haiku
@@ -434,9 +434,9 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--full-dir-size` | If running in long view mode, print the size of directories _and their contents_ |
 | | `--fuzzy-algo` | Fuzzy matching algorithm: either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Defaults to `2` |
 | | `--fuzzy-matching` | Enable fuzzy matching for filename/path completions and suggestions |
-| | `--fzfpreview-hidden` | Enable [file previews for TAB completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) with the preview window hidden (toggle it via <kbd>Alt-p</kbd>) |
-| | `--fzftab` | Use fzf for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) (default if `fzf` binary is found). | |
-| | `--fnftab` | Use fnf for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | |
+| | `--fzfpreview-hidden` | Enable [file previews for tab completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) with the preview window hidden (toggle it via <kbd>Alt-p</kbd>) |
+| | `--fzftab` | Use fzf for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) (default if `fzf` binary is found). | |
+| | `--fnftab` | Use fnf for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
 | | `--icons-use-file-color` | Icons color follow the corresponding file color (only if compiled with icons-in-terminal or nerd-fonts support) |
 | | `--int-vars` | Enable the use of internal variables |
@@ -460,7 +460,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-file-ext` | Do not check files extension when listing files |
 | | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
 | | `--no-follow-symlinks` | Do not follow symlinks when listing files (symbolic links to directories will be listed as regular files). This option overrides both `-L,--follow-symlinks-long` and `--color-links-as-target`. |
-| | `--no-fzfpreview` | Disable [file previews for TAB completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) |
+| | `--no-fzfpreview` | Disable [file previews for tab completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) |
 | | `--no-highlight` | Disable [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) |
 | | `--no-history` | Do not write commands into the history file |
 | | `--no-open-auto` | Same as `no-cd-auto`, but for regular files |
@@ -491,11 +491,11 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles |
 | | `--shotgun-file=FILE` | Set FILE as [shotgun's](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) configuration file. |
 | | `--si` | Calculate sizes in powers of 1000 instead of 1024, as defined by the International System of Units (SI) | 
-| | `--smenutab` | Use smenu for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
+| | `--smenutab` | Use smenu for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order) |
 | | `--stat FILE...` | Run the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE(s) and exit. This must be the **last option** on the command line. |
 | | `--stat-full FILE...` | Run the [`pp` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE(s) and exit. This must be the **last option** on the command line. |
-| | `--stdtab` | Use the standard mode (readline) for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)
+| | `--stdtab` | Use the standard mode (readline) for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)
 | | `--time-style=STYLE` | Date/time style used in long view. See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
 | | `--virtual-dir=DIR` | Use `DIR` as **clifm**'s [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) |
@@ -524,7 +524,7 @@ For more information about each of these commands click on the link provided by 
 
 Help for all internal commands can be accessed via the `-h` or `--help` options.
 
-**NOTE**: TAB completion and [auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) are available for long commands.
+**NOTE**: Tab completion and [auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) are available for long commands.
 
 **NOTE 2**: Arguments enclosed in square brackets (`[]`) are optional.
 
@@ -629,7 +629,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files, and one of them in named `2`, then **clifm** cannot know in advance if the command refers to the ELN `2` or to the file named `2`. In we want the ELN, we just write the ELN number, for example: `s2`. But if we want the filename, we need to escape the filename using the backlash character: `s \2`.
 
 #### Fused parameters
-**Clifm** supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char TAB completion and auto-suggestions for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a **clifm** command, escape the filename to prevent the split; for example: `s \o12`.
+**Clifm** supports fused parameters for internal commands taking an ELN or range of ELN's as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char tab completion and auto-suggestions for ELN's won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a **clifm** command, escape the filename to prevent the split; for example: `s \o12`.
 
 #### Commands history
 
@@ -730,7 +730,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 
 #### Fastback
 
-**Clifm** implements a fastback function, that is to say, the conversion of `... n` or `cmd ... n` into `../.. n` or `cmd ../.. n`. In other words, subsequent dots after `..` will be converted each into `/..`. For example, if you are in your home directory and type `...` or `cd ...`, and since `...` amounts to `../..`, you will be taken to the root directory. TAB completion and suggestions are available for this function.
+**Clifm** implements a fastback function, that is to say, the conversion of `... n` or `cmd ... n` into `../.. n` or `cmd ../.. n`. In other words, subsequent dots after `..` will be converted each into `/..`. For example, if you are in your home directory and type `...` or `cd ...`, and since `...` amounts to `../..`, you will be taken to the root directory. Tab completion and suggestions are available for this function.
 
 <p align="left"><img src="https://i.postimg.cc/1RNqXZwf/fastback.png"></p>
 
@@ -1026,7 +1026,7 @@ Arguments: **[QUERY]**
 
 With no arguments, `bd` prints a menu with all parent directories relative to the current directory, allowing the user to choose an entry. Otherwise, it checks the absolute current directory against the provided query string (_QUERY_): if only one match is found, it automatically changes to that directory; if multiple matches are found, the list of matches is printed in a selection menu. If _QUERY_ is a directory name, `bd` just changes to that directory, be it a parent of the current directory or not.
 
-TAB completion and suggestions are available for this function. 
+Tab completion and suggestions are available for this function. 
 
 **Example**:
 
@@ -1107,7 +1107,7 @@ NOTE: This built-in bulk rename function won't deal with deletions, replacements
 | Internal command | Shell command | Observations |
 | --- | --- | --- |
 | `c` | `cp -iRp` | When using the `sel` keyword and no destiny is provided, `c` will copy selected files into the current directory. |
-| `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files into the current directory (i.e. `m sel` amounts to `m sel .`). Otherwise, whenever `sel` is not used, but just a source filename (and no destiny is provided), the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package), providing an interactive renaming function: it prompts the user to enter a new name using the source filename as base, so that it does not need to be typed twice. For this alternative prompt, only TAB completion for filenames is available. |
+| `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files into the current directory (i.e. `m sel` amounts to `m sel .`). Otherwise, whenever `sel` is not used, but just a source filename (and no destiny is provided), the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package), providing an interactive renaming function: it prompts the user to enter a new name using the source filename as base, so that it does not need to be typed twice. For this alternative prompt, only tab completion for filenames is available. |
 | `r` | `rm` (for files) and `rm -r` (for directories)<sup>1</sup> | The user is prompted for confirmation whenever the list of files contains: 1. at least one directory, 2. three or more files, 3. at least one non-explicitly-expanded ELN (e.g.: `r 12`). |
 | `md` | `mkdir -p` | |
 
@@ -1214,7 +1214,7 @@ If **rsync**(1) is found, it will be used as follows: `rsync -aczvAXHS --progres
 
 Arguments: **[QUERY] [PATH] [!ELN]**
 
-With no parameters, it prints the directory history list.<sup>1</sup> To filter this list pass a query string: only entries matching this string will be displayed. In both cases, TAB completion is available. For example: `dh down<TAB>` will list only those entries matching "down" (fuzzily, if `fuzzy-matching` is enabled).
+With no parameters, it prints the directory history list.<sup>1</sup> To filter this list pass a query string: only entries matching this string will be displayed. In both cases, tab completion is available. For example: `dh down<TAB>` will list only those entries matching "down" (fuzzily, if `fuzzy-matching` is enabled).
 
 To access a specific entry, you can pass the entry number preceded by an exclamation mark. For example, if you want the entry number 12, enter `dh !12` to change to the corresponding directory.
 
@@ -1236,7 +1236,7 @@ Use `*`, `a` or `all` to the function to deselect all selected files at once. E.
 
 You can also pass the filename(s) (or ELN's) to be deselected as a parameter. For example: `ds myfile 24`.
 
-TAB completion is available for this command.
+Tab completion is available for this command.
 
 ---
 
@@ -1349,7 +1349,7 @@ You can use the exclamation mark (<kbd>!</kbd>) to perform some history commands
 | `!!` | Execute the last command |
 | `!n` | Execute the command number 'n' in the history list |
 | `!-n` | Execute the `last - n` command in the history list |
-| `!QUERY` | Execute the command starting with `QUERY`. TAB completion is available: `!QUERY<TAB>` |
+| `!QUERY` | Execute the command starting with `QUERY`. Tab completion is available: `!QUERY<TAB>` |
 
 ---
 
@@ -1391,7 +1391,7 @@ Basic usage of the `j` command:
 
 <sup>1</sup> Both the slash and te backslash could be used together in one command. For example, `j a\ b/` tells `Kangaroo` to search for an entry whose first path segment contains `a` and whose last segment contains `b`.
 
-**NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, **clifm** will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion. Otherwise, it will be ignored. You can also use TAB completion to print the list of matches for the current query string. For example: `j - c`<kbd>TAB</kbd> to list all entries in the directory history list containing a dash (`-`) and a `c`.
+**NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, **clifm** will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion. Otherwise, it will be ignored. You can also use tab completion to print the list of matches for the current query string. For example: `j - c`<kbd>TAB</kbd> to list all entries in the directory history list containing a dash (`-`) and a `c`.
 
 **NOTE 2**: To prevent directories from being added to the database, use the [DirhistIgnore](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) option in the main configuration file.
 
@@ -1634,7 +1634,7 @@ If both conditions are met, running `n file.html` will create a new file named `
 
 If a filename is followed by the expression`@TEMPLATE`, where TEMPLATE is any regular file found in the templates directory<sup>1</sup>, the file will be created as a copy of the corresponding file template. E.g.: `n file.sh@my_script.sh`.
 
-TAB completion is available for explicit templates: `n file@<TAB>`.
+Tab completion is available for explicit templates: `n file@<TAB>`.
 
 <sup>1</sup> The templates directory is **$CLIFM_TEMPLATES_DIR**, **$XDG_TEMPLATES_DIR**, or `~/Templates`, in this precedence order.
 
@@ -1778,7 +1778,7 @@ If the device data is unknown, as it often happens when it comes to removable de
 | | `net` (or `net list`) | List the configuration for each remote available in the configuration file | 
 | `edit` | `net edit` | Edit the remotes configuration file. If no further argument is specified, the file will be opened with the current resource opener. However, you can pass an application as second parameter to open the configuration file. Example `net edit nano` |
 | `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` using the mount command and the mounpoint specified in the confifuration file, and automatically cd into the corresponding mountpoint. Since `mount` is the default action, it can be omitted: `net smb_work` |
-| `u, unmount NAME` | `net u smb_work` | Unmount the remote named `smb_work` using the unmount command specified in the configuration file. TAB completion is available for this function too |
+| `u, unmount NAME` | `net u smb_work` | Unmount the remote named `smb_work` using the unmount command specified in the configuration file. Tab completion is available for this function too |
 
 **NOTE**: If you only need to copy some files to a remote location (including mobile phones) without the need to mount the resource, you can make use of the [cprm.sh](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) plugin, bound by default to the `cr` action. Set up your remotes (`cr --edit`) and then send the file you want (`cr FILE`). That's all.
 
@@ -1842,7 +1842,7 @@ Arguments: **ELN/FILENAME [APP]**
 
 If no application is specified, print a list of available applications associated to _ELN/FILENAME_ (either via its MIME type or filename), allowing the user to choose one of these applications, and then open the file with the selected application. In simple words, this is what in most GUI file managers is called `Open with...`. Available applications are taken from the [MIME list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm), and only actually installed applications are listed.
 
-This command supports TAB completion: type `ow filename <TAB>` and those applications able to open _FILENAME_ will be listed.
+This command supports tab completion: type `ow filename <TAB>` and those applications able to open _FILENAME_ will be listed.
 
 ---
 
@@ -2080,7 +2080,7 @@ Arguments: **[ELN/FILE ... n] [list] [clear, empty] [del [FILE ...]]**
 
 Move specified files to the trash can. E.g. `t file1 file2`.
 
-With no argument (or by passing the `list` subcommand), it prints the list of currently trashed files. The `clear` (or `empty`) subcommand removes all files from the trash can, while the `del` subcommand lists trashed files allowing you to remove one or more of them (TAB completion is avaiable for the `del` parameters to list currently trashed files). To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/#u-undel-untrash--a-all-files).
+With no argument (or by passing the `list` subcommand), it prints the list of currently trashed files. The `clear` (or `empty`) subcommand removes all files from the trash can, while the `del` subcommand lists trashed files allowing you to remove one or more of them (tab completion is avaiable for the `del` parameters to list currently trashed files). To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/#u-undel-untrash--a-all-files).
 
 The trash directory is `$XDG_DATA_HOME/Trash`, falling back to `$HOME/.local/share/Trash`. To set an alternative trash directory, use the `-T,--trash-dir` command line option.
 
@@ -2116,7 +2116,7 @@ Print the list of **clifm** tips
 
 Arguments: **[*, a, all] [FILE ...]
 
-If filenames are passed as parameters (usually via TAB completion), undelete these files, that is to say, restore them to their original location. Otherwise, this function prints a list of currently trashed files allowing the user to choose one or more of these files to be undeleted. You can also undelete all trashed files at once using the `*`, `a` or `all` parameter, for example: `u *`.
+If filenames are passed as parameters (usually via tab completion), undelete these files, that is to say, restore them to their original location. Otherwise, this function prints a list of currently trashed files allowing the user to choose one or more of these files to be undeleted. You can also undelete all trashed files at once using the `*`, `a` or `all` parameter, for example: `u *`.
 
 ---
 

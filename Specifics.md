@@ -5,7 +5,7 @@
 * [Files](#files)
 * [_Kangaroo_, the directory jumper](#kangaroos-frecency-algorithm)
 * [_Lira_, the resource opener](#resource-opener)
-* [TAB completion](#tab-completion)
+* [Tab completion](#tab-completion)
 * [_Gemini_, the auto-suggestions system](#auto-suggestions)
 * [Syntax-highlighting](#syntax-highlighting)
 * [Actions/plugins](#actions)
@@ -49,7 +49,7 @@ The following variables are read (if set) at initialization time:
 | `TERM` | Terminal type for which output is to be prepared. |
 | `TMPDIR` | Path to a directory where temporary files will be created. |
 | `CLIFM_TMPDIR` | Same as `TMPDIR`, but specific to **clifm** (takes precedence over `TMPDIR`). |
-| `FZF_DEFAULT_OPTS` | Options to be passed to FZF (if used for TAB completion). |
+| `FZF_DEFAULT_OPTS` | Options to be passed to FZF (if used for tab completion). |
 | `LS_COLORS` | If running with `--lscolors`, read colors from this variable. |
 | `TIME_STYLE` | If set from neither `--time-style` nor `TimeStyle` (in the configuration file) use this time style for the [long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode). See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
 | `CLIFM_TIME_STYLE` | Same as `TIME_STLYE`, but specific to **clifm** (takes precedence over `TIME_STYLE`). |
@@ -196,7 +196,7 @@ The following is the list of options provided by the configuration file:
 | `FullDirSize` | _false_ | When running in long view mode, print the size of directories and their contents. |
 | `FuzzyMatching` | _true_ | Enable fuzzy matching for filename/path completions and suggestions. |
 | `FuzzyAlgorithm` | _2_ | Either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Bear in mind, however, that `2` will falback to `1` if the qeury string contains no Unicode characters. |
-| `FzfPreview` | _true_ | Enable file previews for TAB completion ([fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun). Set to `hidden` to start with the preview window hidden (toggle it via <kbd>Alt-p</kbd>). |
+| `FzfPreview` | _true_ | Enable file previews for tab completion ([fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun). Set to `hidden` to start with the preview window hidden (toggle it via <kbd>Alt-p</kbd>). |
 | `Histignore` | _^[q,Q]$\|^quit$\|^exit$\|^ .*\|^#.*\|^[0-9]+$\|^\\.+$_ | A regular expression to exclude command lines from the commands history list. The default value excludes: 1. exit commands (`q`, `Q`, `exit`, `quit`), 2. commands starting with a space character, 3. commented lines, 4. single numbers (ELN's), and 5. commands consisting only of dots (`.`, `..`, and backdir expressions (three or more consecutive dots). |
 | `Icons` | _false_ | Enable/disable icons. |
 | `IconsGap` | _1_ | Number of spaces between icons and filenames. Valid values: 0, 1, 2. |
@@ -248,7 +248,7 @@ The following is the list of options provided by the configuration file:
 | `SuggestFiletypeColor` | _false_ | It set to true, suggest filenames using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page. |
 | `SuggestionStrategy` | _ehfj-ac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page. |
 | `SyntaxHighlighting` | _true_ | Enable/disable [syntax highlighting](#syntax-highlighting). | 
-| `TabCompletionMode` | _unset_ | The method used to display possible completions. Available options: `standard`, `fzf`, `fnf`, and `smenu`. If unset, defaults to `fzf`, and, if the `fzf` binary is not found in **PATH**, it falls back to `standard`. Consult the [TAB completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). |
+| `TabCompletionMode` | _unset_ | The method used to display possible completions. Available options: `standard`, `fzf`, `fnf`, and `smenu`. If unset, defaults to `fzf`, and, if the `fzf` binary is not found in **PATH**, it falls back to `standard`. Consult the [Tab completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). |
 | `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new **clifm** instance (with the [`x` command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x)), this option specifies the command to be used to launch a terminal emulator to run **clifm** on it. |
 | `TimeFollowsSort` | _true_ | If sorting files by time, use the same time files are sorted by for the time field in long view (disregarding the value set in `PropFields`). |
 | `TimestampMark` | _false_ | Append an `a`, `b`, `c`, or `m` to timestamps (long view only) to indicate the kind of timestamp, i.e.  access, birth, status change, or modification time respectively. If using relative times, uppercase letters are used instead. |
@@ -668,9 +668,9 @@ clifm --open https://some_domain
 
 ## Expansions, completions, and suggestions
 
-### TAB completion
+### Tab completion
 
-**Clifm** provides two main TAB completion modes: `standard` and `fzf` (though `fnf` and `smenu` are also supported. See below)
+**Clifm** provides two main tab completion modes: `standard` and `fzf` (though `fnf` and `smenu` are also supported. See below)
 
 **Standard mode**
 
@@ -686,7 +686,7 @@ By default, **clifm** uses the `fzf` mode if the `fzf` binary is found in **PATH
 
 ---
 
-TAB completion is available for the following commands/cases:
+Tab completion is available for the following commands/cases:
 
 | | Observation | Multi-selection (fzf/fnf mode) | File previews (fzf mode)<sup>3</sup> |
 | --- | --- | --- | --- |
@@ -743,7 +743,7 @@ To use `fzf` global settings (defined in **FZF_DEFAULT_OPTS**), set `FzfTabOptio
 
 <sup>2</sup> Default values for this option are: `--color=16,prompt:6,fg+:-1,pointer:4,hl:5,hl+:5,gutter:-1,marker=2,border:7:dim --bind tab:accept,right:accept,left:abort,alt-p:toggle-preview,change:top,alt-up:preview-page-up,alt-down:preview-page-down --inline-info --layout=reverse-list --preview-window=wrap,border-left`.
 
-#### TAB completion with file previews?
+#### Tab completion with file previews?
 
 Yes, if running in [fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) file previews are available by default (disable this feature via the `--no-fzfpreview` command line switch or setting  the`FzfPreview` option in the main configuration file to `false`). See the [shotgun section](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) for more information.
 
@@ -779,7 +779,7 @@ For more information consult **fnf**(1).
 
 #### A different alternative: _smenu_
 
-[smenu](https://github.com/p-gen/smenu) can also be used to display TAB completion matches. Run **clifm** with the `--smenutab` switch, or set `TabCompletionMode` to `smenu` in the configuration file.
+[smenu](https://github.com/p-gen/smenu) can also be used to display tab completion matches. Run **clifm** with the `--smenutab` switch, or set `TabCompletionMode` to `smenu` in the configuration file.
 
 `smenu` is executed using the following parameters:
 ```sh
@@ -862,7 +862,7 @@ If this feature somehow conflicts with the command you want to run, say, `chmod 
 
 Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELN's `2`, and `23` to `31`, into the current working directory.
 
-To make it easier to identify which files are contained in a range, TAB completion for ranges is available, not to complete though, but to list the filenames comprised in a given range of ELN's.
+To make it easier to identify which files are contained in a range, tab completion for ranges is available, not to complete though, but to list the filenames comprised in a given range of ELN's.
 
 ---
 
@@ -1182,7 +1182,7 @@ Via the `WorkspaceNames` option in the configuration file you can name your work
 ws NAME
 ``` 
 
-TAB completion is available for workspaces. Type `ws <TAB>` to get the list of available workspaces (by name, if defined, of by number).
+Tab completion is available for workspaces. Type `ws <TAB>` to get the list of available workspaces (by name, if defined, of by number).
 
 You can also select your starting workspace via command line parameters using the `-w`, `--workspace` option. This option can be used in combination with positional parameters to set the starting path as well. So, to start in `/etc` in the fourth workspace, run **clifm** as follows:
 
@@ -1287,7 +1287,7 @@ To delete a profile, use, again, the `pf` command:
 pf del my_profile
 ```
 
-**NOTE**: TAB completion is available for profile names.
+**NOTE**: Tab completion is available for profile names.
 
 ---
 
@@ -1426,7 +1426,7 @@ The `secure-environment` function forces **clifm** to run on such a sanitized en
 
 There are two secure-environment modes, the regular, and the full one. To enable the regular mode, run **clifm** with the `--secure-env` command line option. Otherwise, enable the full mode using `--secure-env-full`.
 
-**a)** `Regular`: in this mode, the inherited environment is cleared, though a few variables are preserved to keep **clifm** running as stable as possible. These preserved variables are: **TERM**, **DISPLAY**, **LANG**, **TZ**, and, if FZF TAB completion mode is enabled, **FZF_DEFAULT_OPTS**.
+**a)** `Regular`: in this mode, the inherited environment is cleared, though a few variables are preserved to keep **clifm** running as stable as possible. These preserved variables are: **TERM**, **DISPLAY**, **LANG**, **TZ**, and, if fzf tab completion mode is enabled, **FZF_DEFAULT_OPTS**.
 
 The following variables are set in an environment agnostic way (that is, securely):
 * **HOME**, **SHELL**, and **USER** are retrieved using **getpwuid(3)**

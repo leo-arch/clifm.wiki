@@ -21,7 +21,7 @@ The expression `ELN` is crucial for **clifm**.<sup>1</sup> It stands for `Entry 
 
 <p align="center"><img src="https://i.postimg.cc/zfZrsrpH/elns.png" /></p>
 
-we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its filename or its ELN: `Documents` or just `5`. TAB completion is available to automatically expand a given ELN into its corresponding filename (minimizing thus the chances of inadvertently operating on the wrong file(s)).
+we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its filename or its ELN: `Documents` or just `5`. Tab completion is available to automatically expand a given ELN into its corresponding filename (minimizing thus the chances of inadvertently operating on the wrong file(s)).
 
 Entering `Documents` is thus equivalent to entering just `5`: both will `cd` into the `Documents` directory.
 
@@ -63,14 +63,14 @@ to run **file**(1) over files from 3 through 7.
 The second field of the range can be omitted (since version 1.15.11), in which case the ELN of the last listed filename is assumed. For example, provided there are 100 listed files, `s1-` will select all files (this command is equivalent to `s1-100` or `s *`).
 
 
-Since ranges, just as ELN's, could be a bit tricky, TAB completion is available to make sure that this particular range actually includes the desired filenames.
+Since ranges, just as ELN's, could be a bit tricky, tab completion is available to make sure that this particular range actually includes the desired filenames.
 
 <sup>1</sup> As far as I know, the first file manager to implement this notion of `ELN` (though not called as such), was [nffm](https://github.com/mariostg/nffm). The project is sadly no longer maintained.
 
 ---
 
 ### Completions and suggestions
-For filenames and ELN's, and ELN ranges **TAB completion** is available. The procedure is as straightforward as well known:
+For filenames and ELN's, and ELN ranges **tab completion** is available. The procedure is as straightforward as well known:
 
 `5` -> <kbd>TAB</kbd> -> `Documents`
 
@@ -229,8 +229,8 @@ Only two commands are involved: [t (standing for `trash`)](https://github.com/le
 | Empty the trash can | `t clear` or `t empty` |
 
 **<sup>1<sup>** The Trash directory is `$XDG_DATA_HOME/Trash`, falling back to `$HOME/.local/share/Trash`. To set an alternative trash directory use the `-T,--trash-dir` command line option. \
-**<sup>2<sup>** The user will be presented with a screen to chose files to be removed from the trash can. TAB completion is also available: `t del` <kbd>TAB</kbd> \
-**<sup>3<sup>** The user will be presented with a screen to chose files to be restored to their original location. TAB completion is also available: `u` <kbd>TAB</kbd>
+**<sup>2<sup>** The user will be presented with a screen to chose files to be removed from the trash can. Tab completion is also available: `t del` <kbd>TAB</kbd> \
+**<sup>3<sup>** The user will be presented with a screen to chose files to be restored to their original location. Tab completion is also available: `u` <kbd>TAB</kbd>
 
 **NOTE**: In order to prevent accidental deletions, the [remove command (r)](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) could be instructed to always trash files instead of simply remove them. To achieve this use the `--trash-as-rm` command line option or the `TrashAsRm` option in the configuration file.
 
@@ -331,7 +331,7 @@ The `s:` construct can also be used in place of `sel`. For example, `r s:` to re
 
 #### 2.1 Operating on _specific_ selected files
 
-If using the TAB completion in FZF mode, you can operate only on _some_ selected files as follows: 
+If using tab completion in fzf mode, you can operate only on _some_ selected files as follows: 
 
 ```sh
 CMD sel<TAB>
@@ -437,7 +437,7 @@ Both short and long formats can be used:
 <sup>1</sup> Tags are created if they do not exist. \
 <sup>2</sup> Since `add` is the default action, it can be omitted: `tag *.png :images :png`. \
 <sup>3</sup> All files tagged as `png` will be now tagged as `images`, and the `png` tag will be removed. \
-<sup>4</sup> TAB completion is available to complete tagged files. If using the FZF mode, multiple files can be selected using <kbd>TAB</kbd>.
+<sup>4</sup> Tab completion is available to complete tagged files. If using the FZF mode, multiple files can be selected using <kbd>TAB</kbd>.
 
 #### 4. Operating on tagged files
 
@@ -452,9 +452,9 @@ Tag expressions, that is, the `t:TAG` construct, are used to operate on tagged f
 
 #### 4.1 Operating on _specific_ tagged files
 
-**NOTE**: This feature, as always when multi-selection is involved, is only available when TAB completion mode is set to `FZF`. See the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion).
+**NOTE**: This feature, as always when multi-selection is involved, is only available when tab completion mode is set to `fzf`. See the [Tab completion page](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion).
 
-You may not want to operate on _all_ files tagged as some specific tag, say `work`, but rather on _some_ of them only. TAB completion is used to achieve this aim.
+You may not want to operate on _all_ files tagged as some specific tag, say `work`, but rather on _some_ of them only. Tab completion is used to achieve this aim.
 
 Let's suppose you have a tag named `work` which contains ten tagged files, but you need to operate (say, print the file properties) only on two of them, say, `work1.odt` and `work2.odt`:
 
@@ -738,7 +738,7 @@ Edit here your bookmarks to your liking (either name or path can be edited).
 
 To delete a bookmark, remove the corresponding line from the bookmarks file.
 
-**Note**: A handy use for the bookmarks function is to create bookmarks using short names, which will be later easily accessible via TAB completion and the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions).
+**Note**: A handy use for the bookmarks function is to create bookmarks using short names, which will be later easily accessible via tab completion and the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions).
 
 **NOTE**: If you are a Ranger or a Midnight Commander user, you can import bookmarks using the [bm_import.sh](https://github.com/leo-arch/clifm/blob/master/plugins/bm_import.sh) plugin, bound by default to the `bmi` action. Just run `bmi BOOKMARKS_FILE` (usually `~/.local/share/ranger/bookmarks` for Ranger and `~/.config/mc/hotlist` for Midnight Commander).
 
@@ -792,7 +792,7 @@ A few important tips before starting:
 
 **1)** ELN is one of the key notions of **clifm**. `ELN` amounts to `Entry List Number`, that is, the number at the left of each listed filename that can be used in place of the corresponding filename. Consult the [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) and the [interface](https://github.com/leo-arch/clifm/wiki/Introduction#interface) sections for more details. **Any shell command, just as internal commands, can make use of ELN's**. For example: `diff 1 2`.
 
-**2)** Always try <kbd>TAB</kbd>: [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) is available for many things.
+**2)** Always try <kbd>TAB</kbd>: [Tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) is available for many things.
 
 **3)** Pay attention to **clifm**'s `suggestions`: whenever a possible completion/expansion is available, `Gemini`, the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), will print it next to the current cursor position: if that is what you want, press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion: the text typed so far will be automatically replaced by the given suggestion. Otherwise, the suggestion will be ignored. You can disable suggestions via the `--no-suggestions` command line option or setting `Suggestions` to `false`in the configuration file. 
 
@@ -803,9 +803,9 @@ A few important tips before starting:
 | `5` | [Change directory](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Change to the directory whose **ELN** is `5`. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `5` is the directory you want: `5<TAB>` |
 | `bm net` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Change to the bookmark named `net` (the same can be achieved via `b:net`). You can also press <kbd>Alt-b</kbd> to open the bookmarks screen and select your bookmark from here. `bm <TAB>` / `b:<TAB>` can also be used to list available bookmarks |
 | `j <TAB>` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je) | Navigate through the list of visited directories<sup>1</sup> |
-| `j xproj` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je) | The `j` command allows you to fuzzy jump into already visited directories. In this example, jump to `~/media/data/docs/work/mike/xproject`, provided this directory has been already visited (that is, it is in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)). For more accuracy you can try `j mike xproj`. TAB completion and suggestions are available for this command to make the search easier. For example, `j xproj<TAB>` will list all directories in the jump database matching the given query, in this case, `xproj` |
+| `j xproj` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je) | The `j` command allows you to fuzzy jump into already visited directories. In this example, jump to `~/media/data/docs/work/mike/xproject`, provided this directory has been already visited (that is, it is in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)). For more accuracy you can try `j mike xproj`. Tab completion and suggestions are available for this command to make the search easier. For example, `j xproj<TAB>` will list all directories in the jump database matching the given query, in this case, `xproj` |
 | `..` / <kbd>Shift-Up</kbd> / <kbd>Alt-u</kbd> | | Change to the parent directory |
-| `...` | [Fastback function](https://github.com/leo-arch/clifm/wiki/Introduction#fastback-function) | Each subsequent dot after the first two dots will be understood as an extra `/..`. In this case, we change to the parent directory of the current parent directory. TAB completion and suggestions are available |
+| `...` | [Fastback function](https://github.com/leo-arch/clifm/wiki/Introduction#fastback-function) | Each subsequent dot after the first two dots will be understood as an extra `/..`. In this case, we change to the parent directory of the current parent directory. Tab completion and suggestions are available |
 | `bd <TAB>` | [Backdir function](https://github.com/leo-arch/clifm/wiki/Introduction#bd) | Quickly change to any parent directory |
 | `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | [Back](https://github.com/leo-arch/clifm/wiki/Introduction#b-back) / [Forth](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth) | Go back in the directory history list (the previously visited directory). **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go forth in the directory history list |
 | `ws2` / <kbd>Alt-2</kbd> | [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) | Switch to the second workspace. To go back to the first workspace, enter `ws1` or press <kbd>Alt-1</kbd> |
@@ -815,7 +815,7 @@ A few important tips before starting:
 | `/*.png<TAB>` | [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) | Quickly list all PDF files in the current directory |
 | `=x<TAB>` | [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) | Quickly list all executable files in the current directory |
 | `@gzip<TAB>` | [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters) | Quickly list all files in the current directory whose MIME type includes "gzip" |
-| `view` / <kbd>Alt+-</kbd> | [File previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) | Preview files in the current directory (depends on `fzf`). File previews are also available for [TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion-with-file-previews) |
+| `view` / <kbd>Alt+-</kbd> | [File previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) | Preview files in the current directory (depends on `fzf`). File previews are also available for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion-with-file-previews) |
 | `pg` / <kbd>Alt+0</kbd> | [Files pager](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager) | Run MAS, the files pager, on the current directory |
 
 <sup>1</sup> Take a look at the [`dh` command](https://github.com/leo-arch/clifm/wiki/Introduction#dh) as well.
@@ -830,11 +830,11 @@ A few important tips before starting:
 | `n mydir/ && mydir` | | Create a directory named `mydir` and cd into it at once (provided the first operation was successful). If the second command does not depend on the success of the first, use the semicolon instead: `cmd1; cmd2` |
 | `/*.png` / `/.*png$` | [Files search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) | Search for files ending with `.png` in the current directory (both wildcards and regular expressions are supported). To just search for files containing `query` in their names, issue `/query` |
 | `s *.c :my_project/` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select all C files in the directory `my_project/`. If `:dir` is omitted, the query is made in the current directory |
-| `s /media/*<TAB>` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) and [Wildcards expansion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) | Interactively select files in the directory `/media` using wildcards expansion (non-standard TAB completion mode only, i.e., `fzf`, `fnf`, or `smenu`) |
+| `s /media/*<TAB>` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) and [Wildcards expansion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) | Interactively select files in the directory `/media` using wildcards expansion (non-standard tab completion mode only, i.e., `fzf`, `fnf`, or `smenu`) |
 | `s 1-4 8 19-26` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select multiple files in the current directory by ELN. `s <TAB>` is also allowed |
 | `sb` / <kbd>Alt-s</kbd> | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | List currently selected files |
 | `ds` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Deselect a few files. Use `ds *` or <kbd>Alt-d</kbd> to deselect all files at once |
-| `bm` / <kbd>Alt-b</kbd> | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Open the bookmarks screen. Here you can select the desired bookmark by entering the corresponding ELN, shortcut, or name.<sup>1</sup> You can also specify the desired bookmark in the command line as follows: `bm NAME`, where `NAME` is a bookmark name (TAB completion is available: `bm <TAB>`) |
+| `bm` / <kbd>Alt-b</kbd> | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Open the bookmarks screen. Here you can select the desired bookmark by entering the corresponding ELN, shortcut, or name.<sup>1</sup> You can also specify the desired bookmark in the command line as follows: `bm NAME`, where `NAME` is a bookmark name (tab completion is available: `bm <TAB>`) |
 | `bm add mydir/ md` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Bookmark the directory named `mydir/` as `md`. Regular files can also be bookmarked. To delete a bookmark run `bm del NAME` or `bm del <TAB>` to select the bookmark name to be deleted<sup>1</sup> |
 | `ta *.pdf :mypdfs` | [Tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) | Tag all PDF files in the current directory as `mypdfs` |
 | `p t:mypdfs` | [Tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) | Print the file properties of all files tagged as `mypdfs` |

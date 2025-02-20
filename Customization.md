@@ -31,7 +31,7 @@ Each color scheme file may include any (or all) of the following options:
 | `DirIconColor` | Color for directories icon (when [icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) are enabled) | [Here](#colors) | 
 | `Prompt` | **Clifm**'s prompt | [Here](#the-prompt) |
 | `DividingLine` | The line dividing the current list of files and the prompt | [Here](#the-dividing-line) |
-| `FzfTabOptions` | Options to be passed to `fzf` when using the [fzf mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion), including colors | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
+| `FzfTabOptions` | Options to be passed to `fzf` when using the [fzf mode for tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion), including colors | [Here](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) |
 
 <sup>1</sup> More information on how to set up these fields in the default color scheme file. 
 
@@ -189,7 +189,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `fc` | Files counter |
 | `lc` | Symbolic link indicator (only for `ColorLinksAsTarget`)<sup>4</sup> |
 | `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list, and others) |
-| `ts` | Matching prefix for TAB completed possible entries
+| `ts` | Matching prefix for tab completed possible entries
 | `tt` | Tilde character (`~`) for truncated filenames |
 | `wc` | Welcome message |
 | `wsN` | Color for workspace N (1-8) |
@@ -1139,7 +1139,7 @@ The color of this line is set via the `dl` color code in the [color scheme file]
 
 ### FZF window
 
-Refer to the [TAB completion page](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion).
+Refer to the [Tab completion page](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion).
 
 ---
 
@@ -1167,7 +1167,7 @@ Prompt="curves"
 
 3. If `FzfPreview` is enabled, remove the `--no-unicode` option from `FfzTabOptions` (bottom of the color scheme file) to tell fzf to draw the preview window using Unicode characters.
 
-**Note**: Here we are using TAB completion in [fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) with [file previews](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion-with-file-previews) enabled and [image preview](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug) support.
+**Note**: Here we are using tab completion in [fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) with [file previews](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion-with-file-previews) enabled and [image preview](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug) support.
 
 **Note 2**: To add icons, please consult the [icons section](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk).
 

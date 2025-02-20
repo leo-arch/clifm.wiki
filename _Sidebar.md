@@ -46,7 +46,7 @@
 [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \
 [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) \
 [The prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt) \
-[TAB completion (with _fzf_ integration)](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
+[Tab completion (with _fzf_ integration)](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
 [Auto-suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) \
 [Syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) \
 [File tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) \
@@ -65,7 +65,7 @@
 
 ---
 ## Advanced tricks
-[FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
+[Fzf mode for tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) \
 [File/image previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview) \
 [Bulk operations](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-operations) \
 [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives) \

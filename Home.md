@@ -54,7 +54,7 @@
   - [Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands)
   - [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles)
   - [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases)
-  - [TAB completion (includes _fzf_ integration)](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions)
+  - [Tab completion (includes _fzf_ integration)](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions)
   - [_Gemini_, the auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions)
   - [Syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting)
   - [The prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt)
@@ -73,7 +73,7 @@
   - [Tiling WM's and terminal multiplexers](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-on-tiling-window-managers-and-terminal-multiplexers)
 
 - [Advanced tricks](https://github.com/leo-arch/clifm/wiki/Advanced)
-  - [FZF mode for TAB completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions)
+  - [Fzf mode for tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions)
   - [File/image previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview)
   - [Bulk operations](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-operations)
   - [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives)
