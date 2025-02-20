@@ -431,7 +431,7 @@ Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration 
 
 ## File opener
 
-As **clifm**'s builtin file opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as a [standalone file opener](#using-clifm-as-a-standalone-file-opener)). It does this by automatically parsing a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm): it first looks here for a matching pattern (either a MIME type or a filename), then checks for the existence of the command associated with this pattern, and finally executes it.
+As **clifm**'s builtin file opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as a [standalone file opener](#6-using-clifm-as-a-standalone-file-opener)). It does this by automatically parsing a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm): it first looks here for a matching pattern (either a MIME type or a filename), then checks for the existence of the command associated with this pattern, and finally executes it.
 
 The configuration file used by Lira is by default `~/.config/clifm/profiles/PROFILE/mimelist.clifm` (where PROFILE is the name of your current profile). To set a different configuration file use the `--mimelist-file` command line switch.
 
