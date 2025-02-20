@@ -36,7 +36,7 @@ The difference between these two kinds of interfaces relies basically on the way
 
 * [CLI programs](https://en.wikipedia.org/wiki/Command-line_interface) use a command interpreter (or shell) to receive commands entered by the user and then execute the corresponding actions: the user-program interaction is made entirely via text. In other words, a CLI program is a [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop). The basic structure is always the same: **R**ead (user input via a command line), **E**valuate/Execute the command, **P**rint the results, **L**oop (start all over again).<sup>3</sup> Your everyday shell (say Bash, ZSH or Fish) is such a REPL or command line program.
 
-Now, whenever we think of terminal file managers, we just do not think of a command line interface, but rather of a TUI; and the reason is quite simple: because *in fact*, almost all, if not all, terminal file managers happen to be TUI programs.<sup>4</sup> But this does not imply at all that these notions are actually the same thing; terminal file managers are not necessarily TUI applications. And **clifm** is the living proof of this: a truly command line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks), [files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection), [tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files), [file filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters), [bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-operations), [directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-je), [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands), [auto-cd and auto-open](https://github.com/leo-arch/clifm/wiki/Introduction#filedir), [profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles), [workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces), [trash system](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files), [resource opener](https://github.com/leo-arch/clifm/wiki/Common-Operations#opening-files), [git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration), [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins), and more.
+Now, whenever we think of terminal file managers, we just do not think of a command line interface, but rather of a TUI; and the reason is quite simple: because *in fact*, almost all, if not all, terminal file managers happen to be TUI programs.<sup>4</sup> But this does not imply at all that these notions are actually the same thing; terminal file managers are not necessarily TUI applications. And **clifm** is the living proof of this: a truly command line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks), [files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection), [tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files), [file filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters), [bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-operations), [directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-je), [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands), [auto-cd and auto-open](https://github.com/leo-arch/clifm/wiki/Introduction#filedir), [profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles), [workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces), [trash system](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files), [file opener](https://github.com/leo-arch/clifm/wiki/Common-Operations#opening-files), [git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration), [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins), and more.
 
 Briefly put, **clifm** feels less like a program running on top of the shell and more like this very shell put into file management mode: it is indeed a **full-featured CLI file manager for the terminal**.
 
@@ -139,7 +139,7 @@ This is the list of external applications used by **clifm**.
 | man | Quick manpage access (<kbd>F1</kbd>-<kbd>F3</kbd>) | Optional |
 | fzf \| [fnf](https://github.com/leo-arch/fnf) \| smenu | [Tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | Optional<sup>1</sup> |
 | | [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) | Optional<sup>2</sup> |
-| | [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) | Optional<sup>2</sup> |
+| | [File opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) | Optional<sup>2</sup> |
 
 <sup>1</sup> Though optional, `fzf` is highly recommended, as is tightly integrated into **clifm** (including file/image previews). Minimum required version 0.18.0.
 
@@ -446,7 +446,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--max-dirhist` | Maximum number of visited directories to remember |
 | | `--max-files=NUM` | List only up to _NUM_ files |
 | | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if `\z` is used in the prompt) |
-| | `--mimelist-file=FILE` | Set FILE as [Lira's](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) configuration file. |
+| | `--mimelist-file=FILE` | Set FILE as [Lira's](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) configuration file. |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media) |
 | | `--no-apparent-size` | Print file sizes as _used blocks_ instead of used bytes (apparent size) |
 | | `--no-bold` | Disable bold colors (applies to all color schemes) |
@@ -474,8 +474,8 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-warning-prompt` | Disable the [warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) (used to highlight invalid command names) |
 | | `--no-welcome-message` | Disable the welcome message |
 | | `--only-dirs` | List only directories and symbolic links to directories |
-| | `--open=FILE` | Run as a standalone [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener): open FILE and exit, where FILE could be a regular file or a directory, using either standard notation (`/dir/file`) or the URI file scheme (`file:///dir/file`), or a URL (`www.domain` or `https://domain`) |
-| | `--opener=APPLICATION` | Resource opener to use instead of [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), **clifm**'s built-in opener |
+| | `--open=FILE` | Run as a standalone [file opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener): open FILE and exit, where FILE could be a regular file or a directory, using either standard notation (`/dir/file`) or the URI file scheme (`file:///dir/file`), or a URL (`www.domain` or `https://domain`) |
+| | `--opener=APPLICATION` | File opener to use instead of [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener), **clifm**'s built-in opener |
 | | `--pager-view=MODE` | How to list files in the pager. Possible values: `auto` (default), `long`, and `short`. |
 | | `--physical-size` | Same as `--no-apparent-size` |
 | | `--preview=FILE` | Run as a standalone file previewer: display a preview of FILE (via [shotgun](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun)) and exit. It can be used with `--shotgun-file` to set a custom configuration file for shotgun |
@@ -1575,13 +1575,13 @@ If no argument is provided, `mf` just prints the current value.
 
 Arguments: **[open FILE] [info FILE] [edit [APP]] [import]**
 
-This is `Lira`, **clifm**'s built-in resource opener.
+This is `Lira`, **clifm**'s builtin file opener.
 
 Use the `open` subcommand to open _FILE_ with the default associated application. Note that, since `open` is the default action, it can be omitted: `mm FILE`. This command is the same as `open FILE` (or `o FILE` in its abbreviated form), or just `FILE` (if `auto-open` is enabled).
 
 The `info` subcommand prints MIME information about _FILE_: its MIME type and, if any, the application associated to this filename or its MIME type.
 
-The `edit` subcommand allows you to edit and customize the MIME list file. For example, if a file has no default associated application, first get its MIME info (running `mm info FILE`), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section for information about the mimelist file syntax.
+The `edit` subcommand allows you to edit and customize the MIME list file. For example, if a file has no default associated application, first get its MIME info (running `mm info FILE`), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [file opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) section for information about the mimelist file syntax.
 
 Finally, via the `import` subcommand **clifm** will attempt to import MIME associations from the system (checking those paths specified by the [Freedesktop specification](https://specifications.freedesktop.org/mime-apps-spec/mime-apps-spec-latest.html)). If at least one association is successfully imported, it will be stored as `mimelist.clifm.XXXXXX`, where `XXXXXX` is a random six characters alphanumerical string. Afterwards, you can add these new associations to your mimelist file using the `mm edit` command.
 
@@ -1776,7 +1776,7 @@ If the device data is unknown, as it often happens when it comes to removable de
 | Option | Example | Description |
 | --- | --- | --- |
 | | `net` (or `net list`) | List the configuration for each remote available in the configuration file | 
-| `edit` | `net edit` | Edit the remotes configuration file. If no further argument is specified, the file will be opened with the current resource opener. However, you can pass an application as second parameter to open the configuration file. Example `net edit nano` |
+| `edit` | `net edit` | Edit the remotes configuration file. If no further argument is specified, the file will be opened with the current file opener. However, you can pass an application as second parameter to open the configuration file. Example `net edit nano` |
 | `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` using the mount command and the mounpoint specified in the confifuration file, and automatically cd into the corresponding mountpoint. Since `mount` is the default action, it can be omitted: `net smb_work` |
 | `u, unmount NAME` | `net u smb_work` | Unmount the remote named `smb_work` using the unmount command specified in the configuration file. Tab completion is available for this function too |
 
@@ -1790,7 +1790,7 @@ Arguments: **ELN/FILE [APPLICATION]**
 
 Open _FILE_, which can be either a directory, in which case it works just like the cd command, a regular file, or a symbolic link to either of the two. For example: `o 12` (or just `o12`), `o filename`, `o /path/to/filename`.
 
-By default, the open function will open files with the default application associated to them via `Lira`, the built-in resource opener (see the [mime command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime)). However, if you want to open a file with a different application, use the [ow command](#ow-elnfilename-application), or add the application name as second parameter, e.g. `o 12 leafpad`.
+By default, the open function will open files with the default application associated to them via `Lira`, the builtin file opener (see the [mime command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime)). However, if you want to open a file with a different application, use the [ow command](#ow-elnfilename-application), or add the application name as second parameter, e.g. `o 12 leafpad`.
 
 If you want to run the program in the background, add the ampersand character, as usual: `o 12 &`, `o 12&`, `o12&`, or (if auto-open es enabled) just `12&`.
 
@@ -1832,7 +1832,7 @@ Use the [`pc` command](#pc-elnfile-) to edit files permissions.
 
 Arguments: **[default] [APP]**
 
-With no argument, prints the currently used resource opener (by default, `Lira`, clifm's built-in opener). Otherwise, set _APP_ as opener or, if `default` is passed instead, use `Lira`.
+With no argument, prints the currently used file opener (by default, `Lira`, clifm's built-in opener). Otherwise, set _APP_ as opener or, if `default` is passed instead, use `Lira`.
 
 ---
 

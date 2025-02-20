@@ -4,7 +4,7 @@
 * [Environment](#environment)
 * [Files](#files)
 * [_Kangaroo_, the directory jumper](#kangaroos-frecency-algorithm)
-* [_Lira_, the resource opener](#resource-opener)
+* [_Lira_, the file opener](#file-opener)
 * [Tab completion](#tab-completion)
 * [_Gemini_, the auto-suggestions system](#auto-suggestions)
 * [Syntax-highlighting](#syntax-highlighting)
@@ -218,7 +218,7 @@ The following is the list of options provided by the configuration file:
 | `MaxPath` | _40_ | `MaxPath` is only used for the `/p` option of the prompt: the current working directory will be abbreviated to its basename (everything after last slash) whenever the current path is longer than `MaxPath`. | 
 | `MinFilenameTrim` | _20_ | Minimum length at which a filename can be truncated in long view mode. |
 | `MinJumpRank` | _10_ | When a directory rank in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm) falls below `MinJumpRank`, it will be forgotten (exception made of directories in workspaces, bookmarked and pinned directories). If set to 0, directories are kept indefinitely. |
-| `Opener` | _unset_ | Choose the resource opener to open files with their default associated application, for example, Ranger's [**rifle**(1)](https://manpages.org/rifle) or [**xdg-open**(1)](https://manpages.org/xdg-open). If unset, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), **clifm**'s built-in opener, is used instead. |
+| `Opener` | _unset_ | Choose the file opener for opening files with their default associated application, for example, Ranger's [**rifle**(1)](https://manpages.org/rifle) or [**xdg-open**(1)](https://manpages.org/xdg-open). If unset, [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener), **clifm**'s built-in opener, is used instead. |
 | `Pager` | _false_ | Enable `Mas`, the file list pager. Consult the [`pg` command]() for more information. |
 | `PreviewMaxSize` | _unset_ | Do not preview files larger than this value. Supported size units: `K`, `M`, `G`, `T` (e.g. `100M`). Supported size range: 1K-2047G. Set to -1 (or empty) to disable this feature (no limit). |
 | `PrintDirCmds` | _false_ |  Print the list of commands executed in the current directory (the list is reset after changing the directory). |
@@ -342,7 +342,7 @@ The file used to define custom actions is `$XDG_CONFIG_HOME/clifm/profiles/PROFI
 
 #### MIMELIST FILE
 
-The [mime list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.clifm`. It will be copied from `DATADIR/clifm`. This file, used by [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener), is just a list of file types and file names/extensions and their associated opening applications.
+The [mime list file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm) is `$XDG_CONFIG_HOME/clifm/profiles/PROFILE/mimelist.clifm`. It will be copied from `DATADIR/clifm`. This file, used by [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener), is just a list of file types and file names/extensions and their associated opening applications.
 
 #### PREVIEW FILE
 
@@ -429,9 +429,9 @@ Both `MinJumpRank` and `MaxJumpTotalRank` can be modified in the [configuration 
 
 ---
 
-## Resource opener
+## File opener
 
-As **clifm**'s built-in resource opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as a [standalone resource opener](#using-clifm-as-a-standalone-resource-opener)). It does this by automatically parsing a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm): it first looks here for a matching pattern (either a MIME type or a filename), then checks for the existence of the command associated with this pattern, and finally executes it.
+As **clifm**'s builtin file opener, `Lira` takes care of opening files when no opening application has been specified in the command line (or when used as a [standalone file opener](#using-clifm-as-a-standalone-file-opener)). It does this by automatically parsing a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm): it first looks here for a matching pattern (either a MIME type or a filename), then checks for the existence of the command associated with this pattern, and finally executes it.
 
 The configuration file used by Lira is by default `~/.config/clifm/profiles/PROFILE/mimelist.clifm` (where PROFILE is the name of your current profile). To set a different configuration file use the `--mimelist-file` command line switch.
 
@@ -652,9 +652,9 @@ b. Tell `Lira` to open all files, no matter the MIME type or filename, via the d
 .*=rifle
 ```
 
-### 6. Using _clifm_ as a standalone resource opener
+### 6. Using _clifm_ as a standalone file opener
 
-Even though **clifm** is a file manager, it can be used as a standalone resource opener as well via the `--open` command line option. For example:
+Even though **clifm** is a file manager, it can be used as a standalone file opener as well via the `--open` command line option. For example:
 
 ```sh
 clifm --open /path/to/my_file.jpg

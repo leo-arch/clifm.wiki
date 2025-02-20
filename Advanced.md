@@ -207,7 +207,7 @@ Set the `FzfPreview` option in the [main configuration file](https://github.com/
 
 #### b. Configuration file
 
-Previewing applications (based on either MIME type or filename) are defined in a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`) using the same syntax used by [`Lira` (the built-in resource opener)](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener). Run `view edit` (or press <kbd>F7</kbd>) to edit the configuration file.
+Previewing applications (based on either MIME type or filename) are defined in a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`) using the same syntax used by [`Lira` (the builtin file opener)](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener). Run `view edit` (or press <kbd>F7</kbd>) to edit the configuration file.
 
 You can set an alternative configuration file via the `--shotgun-file` command line option.
 
@@ -260,7 +260,7 @@ A [configuration file](https://github.com/leo-arch/clifm/blob/master/plugins/BFG
 | Option | Default value | Description |
 | --- | --- | --- |
 | `BFG_FILE` | `${XDG_CONFIG_HOME:-$HOME/.config}/clifm/plugins/BFG.sh` | Location of the `BFG` script |
-| `OPENER` | `clifm` | Resource opener used to open files |
+| `OPENER` | `clifm` | File opener used to open files |
 | `PREVIEWDIR` | `${XDG_CACHE_HOME:-$HOME/.cache}/clifm/previews` | `BFG` caches images to speed up the previewing process. Specify here where to store these cached files |
 | `USE_SCOPE` | `0` | Set to `1` to use Ranger's scope previewer |
 | `SCOPE_FILE` | `${XDG_CONFIG_HOME:-$HOME/.config}/ranger/scope.sh` | Location of the `scope.sh` script |
@@ -982,7 +982,7 @@ It is clear that renaming the files one by one with the shell `mv` command is no
 br abc*
 ```
 
-Each filename to be renamed will copied into a text file and opened via the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) for text files. Here you can modify each filename as you please. Once the file is saved and the editor is closed, **clifm** will ask for confirmation: if you accept, all files will be renamed at once.
+Each filename to be renamed will copied into a text file and opened via the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) for text files. Here you can modify each filename as you please. Once the file is saved and the editor is closed, **clifm** will ask for confirmation: if you accept, all files will be renamed at once.
 
 ### 2. Remove files in bulk
 

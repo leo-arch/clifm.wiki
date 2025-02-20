@@ -48,7 +48,7 @@
 - [**Clifm** specifics](https://github.com/leo-arch/clifm/wiki/Specifics)
   - [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces)
   - [_Kangaroo_, the directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je)
-  - [_Lira_, the resource opener (file launcher)](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)
+  - [_Lira_, the file opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener)
   - [_Shotgun_, the files previewer](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun)
   - [Actions (plugins)](https://github.com/leo-arch/clifm/wiki/Specifics#actions)
   - [Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands)

@@ -127,7 +127,7 @@ By default, and unlike the **ls**(1) shell command, **clifm** lists files automa
 
 There are several ways to open files:
 
-1. Automatically, via _Lira_ (**clifm**'s builtin resource opener). Type in the name of the file or its ELN and the file will be automatically opened using the application associated to its filename or MIME type:
+1. Automatically, via _Lira_ (**clifm**'s builtin file opener). Type in the name of the file or its ELN and the file will be automatically opened using the application associated to its filename or MIME type:
 
 ```sh
 myfile # or just 12 (provided 12 is myfile's ELN)
@@ -143,7 +143,7 @@ Associated application: ffplay [MIME]
 
 **Note**: `[MIME]` means here that the associated application has been selected matching the file's MIME type (instead of its filename).
 
-_Lira_ can be customized to use whatever application you prefer to open your files. For more information consult the [Resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section.
+_Lira_ can be customized to use whatever application you prefer to open your files. For more information consult the [File opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) section.
 
 2. As usual, the filename preceded by the application name (plus parameters):
 
@@ -823,7 +823,7 @@ A few important tips before starting:
 ### File operations
 | Command | Full description | Brief description |
 | --- | --- | --- |
-| `myfile.txt` | [Open files](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Open `myfile.txt`. The default associated application will be used to open the file. See the [resource opener section](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) and the [`mm` command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime) to manage default opening applications. The [`open` command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open) could be used as well: `o myfile.txt` |
+| `myfile.txt` | [Open files](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Open `myfile.txt`. The default associated application will be used to open the file. See the [file opener section](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) and the [`mm` command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime) to manage default opening applications. The [`open` command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open) could be used as well: `o myfile.txt` |
 | `12` | [Open files](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `12` is the file you want: `12<TAB>`. Use the ampersand character to open the file in the background: `12&` |
 | `n myfile` | [Create files](https://github.com/leo-arch/clifm/wiki/Introduction#n-new) | Create a new file named `myfile`. Since **clifm** is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` |
 | `n mydir/` / `md mydir` | [Create files](https://github.com/leo-arch/clifm/wiki/Introduction#n-new) | Create a new directory named `mydir` (note the ending slash in the `n` command). You can also use [mkdir(1)](https://www.man7.org/linux/man-pages/man1/mkdir.1.html) |

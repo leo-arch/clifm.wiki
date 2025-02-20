@@ -135,7 +135,7 @@ If using a 256-colors or 24-bit color scheme, dimming doesn't work. For example:
 
 ## Bulk rename/remove not working
 
-When renaming/removing files in bulk (via the `br` or `rr` commands respectively), **clifm** attempts to open a temporary text file (with the list of files to be renamed/removed) via [Lira, our built-in files opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener). In case no opening application was found, the operation fails. In this case, try specifying the opening application yourself using the `:EDITOR` parameter. For example:
+When renaming/removing files in bulk (via the `br` or `rr` commands respectively), **clifm** attempts to open a temporary text file (with the list of files to be renamed/removed) via [Lira, our builtin file opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener). In case no opening application was found, the operation fails. In this case, try specifying the opening application yourself using the `:EDITOR` parameter. For example:
 
 ```sh
 br *.pdf :nano

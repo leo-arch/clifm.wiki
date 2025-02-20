@@ -40,7 +40,7 @@
 ## **Clifm** specifics
 [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) \
 [Directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-je) \
-[Resource opener (file launcher)](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) \
+[File opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) \
 [Actions (plugins)](https://github.com/leo-arch/clifm/wiki/Specifics#actions) \
 [Autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) \
 [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) \

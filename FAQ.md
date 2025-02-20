@@ -40,7 +40,7 @@ For more information see the [introductory section](https://github.com/leo-arch/
 
 ![interface](https://i.postimg.cc/Y0kjMF3g/interface-description.png)
 
-**ELN**: It stands for `Entry List Number`. Each entry in the file list has its own number, which can be used as a _shortcut to corresponding file_. For example, to print file properties of the file whose ELN is `12` you can enter `p 12` (the actual filename will be suggested next to the ELN; press <kbd>Right</kbd> to accept the suggestion). In the same way, to change to a directory or to open a file (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener)) enter its ELN.
+**ELN**: It stands for `Entry List Number`. Each entry in the file list has its own number, which can be used as a _shortcut to corresponding file_. For example, to print file properties of the file whose ELN is `12` you can enter `p 12` (the actual filename will be suggested next to the ELN; press <kbd>Right</kbd> to accept the suggestion). In the same way, to change to a directory or to open a file (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener)) enter its ELN.
 
 **Files counter**: The amount of files contained by a given directory
 
@@ -163,7 +163,7 @@ Let's say you want to open PDF files with Okular. The procedure is quite straigh
 1. Open the Mimelist file, where opening applications are defined: `mm edit` (or <kbd>F6</kbd>).
 2. Search for the PDF section and place Okular as the first opening application: `X:.*/pdf$:okular;...`
 
-For more information see the [resource opener](https://github.com/leo-arch/clifm/wiki/Specifics#resource-opener) section.
+For more information see the [file opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) section.
 
 ---
 
