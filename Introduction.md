@@ -469,7 +469,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-restore-last-path` | By default, **clifm** saves the last visited directory to be restored in the next session. Use this option to disable this feature |
 | | `--no-suggestions` | Disable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | | `--no-tips` | Disable startup tips |
-| | `--no-trim-names` | Do not truncate filenames longer than `MaxFilenameLen` (see the configuration file) |
+| | `--no-truncate-names` | Do not truncate filenames longer than `MaxFilenameLen` (see the configuration file) |
 | | `--no-unicode` | Do not use Unicode characters |
 | | `--no-warning-prompt` | Disable the [warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) (used to highlight invalid command names) |
 | | `--no-welcome-message` | Disable the welcome message |

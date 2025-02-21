@@ -110,13 +110,13 @@ Data retrieved using `strace -c`
 
 ### c.2) Listing time: **clifm** vs **ls**(1) (listing 100,000 files)
 
-Note that the **clifm** commands below attempt to replicate the corresponding `ls` output, focusing only on listing speed (which is why we disable some **clifm**-specific features: config files (`-S`), external commands (`-x`), ELNs (`-e`), file capabilities and extension checks (`--no-file-cap`, `--no-file-ext`), and names truncation (`--no-trim-names`)).
+Note that the **clifm** commands below attempt to replicate the corresponding `ls` output, focusing only on listing speed (which is why we disable some **clifm**-specific features: config files (`-S`), external commands (`-x`), ELNs (`-e`), file capabilities and extension checks (`--no-file-cap`, `--no-file-ext`), and names truncation (`--no-truncate-names`)).
 
 These tests have been performed using **time**(1) with the `-p` option.
 
 #### a. Normal mode
 
-`clifm -Sxe --list-and-quit --no-file-cap --no-file-ext --no-trim-names`:
+`clifm -Sxe --list-and-quit --no-file-cap --no-file-ext --no-truncate-names`:
 
 ```
 real 0.94
@@ -132,7 +132,7 @@ sys 0.34
 ```
 #### b. Long/detail mode
 
-`clifm -LSxe --list-and-quit --no-file-cap --no-file-ext --no-trim-names --no-color`:
+`clifm -LSxe --list-and-quit --no-file-cap --no-file-ext --no-truncate-names --no-color`:
 
 ```
 real 1.98
