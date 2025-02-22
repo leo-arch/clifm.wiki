@@ -2227,7 +2227,7 @@ This function is only available for graphical environments.
 | <kbd>Alt-o</kbd> | Lock terminal | `lock` |
 | <kbd>Alt-t</kbd> | Clear program messages | `clear-msgs` |
 | <kbd>Alt-m</kbd> | List mountpoints | `mountpoints` |
-| <kbd>Alt-b</kbd> | Launch the Bookmarks Manager | `bookmarks` |
+| <kbd>Alt-b</kbd> | Launch the Bookmark Manager | `bookmarks` |
 | <kbd>Alt-h</kbd> | Show directory history | `show-dirhist` |
 | <kbd>Alt-s</kbd> | Open the Selection Box | `selbox` |
 | <kbd>Alt--</kbd> | Preview files in the current directory (`view` command) | `launch-view` |
