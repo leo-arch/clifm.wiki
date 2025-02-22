@@ -462,7 +462,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-follow-symlinks` | Do not follow symlinks when listing files (symbolic links to directories will be listed as regular files). This option overrides both `-L,--follow-symlinks-long` and `--color-links-as-target`. |
 | | `--no-fzfpreview` | Disable [file previews for tab completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) |
 | | `--no-highlight` | Disable [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) |
-| | `--no-history` | Do not write commands into the history file |
+| | `--no-history` | Do not write commands to the history file |
 | | `--no-open-auto` | Same as `no-cd-auto`, but for regular files |
 | | `--no-refresh-on-resize` | Do not attempt to [refresh the file list upon window's resize](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-on-tiling-window-managers-and-terminal-multiplexers) |
 | | `--no-report-cwd`  | (since 1.23.7) Do not report the working directory to the underliying terminal. The OSC-7 escape sequence is used to make the report, but some ancient terminals, like  the GTK2-based VTE, do not support this sequence. Use this switch if you see something like this before **clifm**'s prompt: `^7;file://<path>^`, where \<path\> is the current directory. |
@@ -610,7 +610,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `tips` | |  Print the list of **clifm** tips | `tips` | [Here](#tips) |
 | `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash) |
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
-| `vv` | | _FILE... DIR_ | Copy _FILE(s)_ into _DIR_ and bulk rename them at once | `vv sel mydir` | [Here](#vv) |
+| `vv` | | _FILE... DIR_ | Copy _FILE(s)_ to _DIR_ and bulk rename them at once | `vv sel mydir` | [Here](#vv) |
 | `ver` | `version` | | Show **clifm** version details | `ver` | [Here](#ver-version) |
 | | `view` | _[edit [APP] \| purge]_ | Preview files in the current directory in full screen | `view` | [Here](#view) |
 | `ws` | | _[NUM/NAME, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt-n</kbd>, where `n` is the workspace number | [Here](#ws) |
@@ -870,7 +870,7 @@ However, a neat usage for the alias function is not so much to bind short keys t
 To create multiple aliases for files at once, this is the recommended procedure:
 
 1) Select all files you want to alias with the `sel` function: `s file1 file2 file3 ...`. \
-2) Export the selected files into a temporary file running `exp sel`; \
+2) Export the selected files to a temporary file running `exp sel`; \
 3) Edit this file to contain only valid alias lines:
 
 ```sh
@@ -1074,7 +1074,7 @@ Arguments: **FILE... [:EDITOR]**
 
 Bulk rename FILE(s)
 
-Each filename will be copied into a temporary file, which will be opened via EDITOR (default associated application for plain text files if omitted), letting the user modify it. Once the file has been modified and saved, the modifications are printed on the screen and the user is asked for confirmation. Examples:
+Each filename will be copied to a temporary file, which will be opened via EDITOR (default associated application for plain text files if omitted), letting the user modify it. Once the file has been modified and saved, the modifications are printed on the screen and the user is asked for confirmation. Examples:
 
 Bulk rename all files ending with .pdf in the current directory:
 
@@ -1106,8 +1106,8 @@ NOTE: This built-in bulk rename function won't deal with deletions, replacements
 
 | Internal command | Shell command | Observations |
 | --- | --- | --- |
-| `c` | `cp -iRp` | When using the `sel` keyword and no destiny is provided, `c` will copy selected files into the current directory. |
-| `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files into the current directory (i.e. `m sel` amounts to `m sel .`). Otherwise, whenever `sel` is not used, but just a source filename (and no destiny is provided), the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package), providing an interactive renaming function: it prompts the user to enter a new name using the source filename as base, so that it does not need to be typed twice. For this alternative prompt, only tab completion for filenames is available. |
+| `c` | `cp -iRp` | When using the `sel` keyword and no destiny is provided, `c` will copy selected files to the current directory. |
+| `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files to the current directory (i.e. `m sel` amounts to `m sel .`). Otherwise, whenever `sel` is not used, but just a source filename (and no destiny is provided), the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package), providing an interactive renaming function: it prompts the user to enter a new name using the source filename as base, so that it does not need to be typed twice. For this alternative prompt, only tab completion for filenames is available. |
 | `r` | `rm` (for files) and `rm -r` (for directories)<sup>1</sup> | The user is prompted for confirmation whenever the list of files contains: 1. at least one directory, 2. three or more files, 3. at least one non-explicitly-expanded ELN (e.g.: `r 12`). |
 | `md` | `mkdir -p` | |
 
@@ -1140,8 +1140,8 @@ Change the current working directory to _ELN/DIR_.
 
 Directories check order:
 1. If no argument, change to the home directory (**HOME**, or, if **HOME** is not set, the sixth field of the entry corresponding to the current user in `/etc/passwd`)
-2. If argument is an absolute path (begins with a slash character), or the first component is dot (`.`) or dot-dot (`..`), convert to canonical form (via **realpath**(3)) and, if a valid directory, change into it.
-3. Check **CDPATH** environment variable and append `/DIR` to each of the paths specified here. If the result of the concatenation is a valid directory, change into it. 
+2. If argument is an absolute path (begins with a slash character), or the first component is dot (`.`) or dot-dot (`..`), convert to canonical form (via **realpath**(3)) and, if a valid directory, change to it.
+3. Check **CDPATH** environment variable and append `/DIR` to each of the paths specified here. If the result of the concatenation is a valid directory, change to it. 
 4. Check directories in the current working directory. If a matching directory is found, change to it.
 
 You can use either ELNs or a string to indicate the directory you want. E.g.: `cd 12` or `cd ~/media`. If `autocd` is enabled (default), `cd 12` and `cd ~/media` could be written as `12` and `~/media` respectively as well.
@@ -1204,7 +1204,7 @@ Arguments: **[edit [APP]] [n, name] [p, preview] [check-ext] [NAME]**
 
 Arguments: **FILE ...**
 
-Duplicate the file _FILE_, where _FILE_ could be either a directory or a regular file. The user will be asked for a destiny directory. The duplicate filenames are generated by appending `.copy` to the basename of each source file. For example: `d /my/file` will copy `/my/file` into the directory selected by the user as `file.copy`. If `file.copy` already exists, an extra suffix will be added as follows: `file.copy-N`, where _N_ is a positive integer (starting at 1).
+Duplicate the file _FILE_, where _FILE_ could be either a directory or a regular file. The user will be asked for a destiny directory. The duplicate filenames are generated by appending `.copy` to the basename of each source file. For example: `d /my/file` will copy `/my/file` to the directory selected by the user as `file.copy`. If `file.copy` already exists, an extra suffix will be added as follows: `file.copy-N`, where _N_ is a positive integer (starting at 1).
 
 If **rsync**(1) is found, it will be used as follows: `rsync -aczvAXHS --progress`. Else, **cp**(1) will be used: `cp -a`.
 
@@ -1384,7 +1384,7 @@ Basic usage of the `j` command:
 | Command | Example | Description |
 | --- | --- | --- |
 | `j` | `j` | List the entries in the jump database, printing 1) the order number of the corresponding entry, 2) the number of visits, 3) the days since the first visit, 4) the hours since the last visit, 5) the rank value, and 6) the directory name itself. An asterisk next to the rank value means that the corresponding directory is bookmarked, the current working directory in some workspace, or pinned |
-| `j STR` | `j d` | Search for _STR_ in the database and cd into the best ranked matching entry. `j down` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. Bear in mind that if _STR_ is an actual directory, `Kangaroo` will just cd into it without performing any query |
+| `j STR` | `j d` | Search for _STR_ in the database and cd to the best ranked matching entry. `j down` will probably take you to `/home/user/Downloads`, provided this directory has been already visited and is the best ranked match in the database. Bear in mind that if _STR_ is an actual directory, `Kangaroo` will just cd to it without performing any query |
 | `j STR STR` | `j et mo` | Multiple query strings could be passed to the function. For instance, `j et mo` will first check for `et` in the jump database and then will further filter the search using the second parameter: `mo`. It will most probably take you (again, provided the directory has been already visited and is the best ranked match) to `/etc/modprobe.d` directory |
 | `j STR/` | `j src/` | Search for an entry in the database whose _last_ path segment contains `STR`. Let's suppose we have two entries matching `src` in the database: `/media/src/images` and `/home/user/Downloads/clifm/src`. If the first entry is better ranked than the second, `j src` will match this first entry. However, if what you really want is the second entry, appending a slash to the query string instructs `Kangaroo` to only match entries having `src` in the _last_ path segment, here `/home/user/Downloads/clifm/src` |
 | `j STR\` | `j src\`<sup>1</sup> | Search for an entry in the database whose _first_ path segment contains `STR` | 
@@ -1523,7 +1523,7 @@ Manage the program logs, either message or command logs.
 
 Use `on`, `off`, and `clear` and `status` to enable, disable, clear logs, and query the current status of the log function, either for commands or for messages. For example: `log cmd on`, to enable command logs, or `log msg status` to query the status of the message logs.
 
-If logs are enabled, they are written into the [logs file](https://github.com/leo-arch/clifm/wiki/Specifics#logs-file) (usually `~/.config/clifm/profiles/PROFILE/log.clifm`). This file contains two kinds of logs: messages, and commands.
+If logs are enabled, they are written to the [logs file](https://github.com/leo-arch/clifm/wiki/Specifics#logs-file) (usually `~/.config/clifm/profiles/PROFILE/log.clifm`). This file contains two kinds of logs: messages, and commands.
 
 1. Message logs are just a record of errors and warnings generated by **clifm**.
 
@@ -1551,9 +1551,9 @@ Enable command logs using the `CmdLogs` option in the configuration file, or the
 
 List available storage devices and mount/unmount the selected one using either [udevil](https://github.com/IgnorantGuru/udevil) or [udisks2](https://github.com/storaged-project/udisks) (at least one of these must be installed. `udevil` will be preferred over `udisks2`). If the device is unmounted, it will be automatically mounted, and if mounted, it will be automatically unmounted.
 
-Though mountpoints are determined by the mounting application itself (`udevil` or `udisks2`), **clifm** will automatically cd into the corresponding mountpoint whenever the mount operation was successful.
+Though mountpoints are determined by the mounting application itself (`udevil` or `udisks2`), **clifm** will automatically cd to the corresponding mountpoint whenever the mount operation was successful.
 
-When unmounting, and if the current directory is inside the mountpoint, **clifm** will attempt to cd into the previous visited directory, and, if none, into the home directory, before unmounting the device.
+When unmounting, and if the current directory is inside the mountpoint, **clifm** will attempt to cd to the previous visited directory, and, if none, to the home directory, before unmounting the device.
 
 To get information about a device, enter and `i` followed by the ELN of the desired device. For example: `i12`.
 
@@ -1777,7 +1777,7 @@ If the device data is unknown, as it often happens when it comes to removable de
 | --- | --- | --- |
 | | `net` (or `net list`) | List the configuration for each remote available in the configuration file | 
 | `edit` | `net edit` | Edit the remotes configuration file. If no further argument is specified, the file will be opened with the current file opener. However, you can pass an application as second parameter to open the configuration file. Example `net edit nano` |
-| `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` using the mount command and the mounpoint specified in the confifuration file, and automatically cd into the corresponding mountpoint. Since `mount` is the default action, it can be omitted: `net smb_work` |
+| `m, mount NAME` | `net m smb_work` | If not already mounted, mount the remote named `smb_work` using the mount command and the mounpoint specified in the confifuration file, and automatically cd to the corresponding mountpoint. Since `mount` is the default action, it can be omitted: `net smb_work` |
 | `u, unmount NAME` | `net u smb_work` | Unmount the remote named `smb_work` using the unmount command specified in the configuration file. Tab completion is available for this function too |
 
 **NOTE**: If you only need to copy some files to a remote location (including mobile phones) without the need to mount the resource, you can make use of the [cprm.sh](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) plugin, bound by default to the `cr` action. Set up your remotes (`cr --edit`) and then send the file you want (`cr FILE`). That's all.
@@ -2130,14 +2130,14 @@ This command takes no argument. It just frees the current pin and, if it exists,
 
 Arguments: **FILE... DIR**
 
-Copy _FILE(s)_ into _DIR_ and bulk rename then at once. Examples:
+Copy _FILE(s)_ to _DIR_ and bulk rename then at once. Examples:
 
-Copy all selected files into `mydir` and rename them:
+Copy all selected files to `mydir` and rename them:
 
 ```sh
 vv sel mydir
 ```
-Copy all PDF files into `mydir` and rename them:
+Copy all PDF files to `mydir` and rename them:
 ```sh
 vv *.pdf mydir
 ```
@@ -2253,8 +2253,8 @@ This function is only available for graphical environments.
 | <kbd>Ctrl-Alt-t</kbd> | Trash selected files | `trash-sel` |
 | <kbd>Ctrl-Alt-u</kbd> | Restore trashed files | `untrash-all` |
 | <kbd>Ctrl-Alt-g</kbd> | Open/change-to last selected file/directory | `open-sel` |
-| <kbd>Ctrl-Alt-n</kbd> | Move selected files into the current directory | `move-sel` |
-| <kbd>Ctrl-Alt-v</kbd> | Copy selected files into the current directory | `copy-sel` |
+| <kbd>Ctrl-Alt-n</kbd> | Move selected files to the current directory | `move-sel` |
+| <kbd>Ctrl-Alt-v</kbd> | Copy selected files to the current directory | `copy-sel` |
 | <kbd>Alt-y</kbd> | Toggle light mode on/off | `toggle-light` |
 | <kbd>Alt-z</kbd> | Switch to previous sorting method | `sort-previous` |
 | <kbd>Alt-x</kbd> | Switch to next sorting method | `sort-next` |

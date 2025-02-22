@@ -23,7 +23,7 @@ The expression `ELN` is crucial for **clifm**.<sup>1</sup> It stands for `Entry 
 
 we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its filename or its ELN: `Documents` or just `5`. Tab completion is available to automatically expand a given ELN into its corresponding filename (minimizing thus the chances of inadvertently operating on the wrong file(s)).
 
-Entering `Documents` is thus equivalent to entering just `5`: both will `cd` into the `Documents` directory.
+Entering `Documents` is thus equivalent to entering just `5`: both will `cd` to the `Documents` directory.
 
 Of course, any file operation (be it internal or external) could be used instead. For example:
 
@@ -174,7 +174,7 @@ The URI file scheme for local filesystems is also supported. For example, `file:
 | Copy `FILE` to a remote location | `cr FILE`<sup>3</sup> <sup>4</sup> | |
 | Move `FILE1` to `FILE2` | `m FILE1 FILE2`<sup>3</sup> | |
 | Delete `FILE(s)` | `r FILE...`<sup>3</sup> | |
-| Rename `FILE1` into `FILE2` | `m FILE1 FILE2` | |
+| Rename `FILE1` to `FILE2` | `m FILE1 FILE2` | |
 | Symlink `FILE2` to `FILE1` | `l FILE1 FILE2` | |
 | Trash `FILE`(s) | `t FILE...` | |
 | List trashed files | `t` | |
@@ -192,10 +192,10 @@ The URI file scheme for local filesystems is also supported. For example, `file:
 | Select `FILE(s)` | `s FILE...` | |
 | Select all files in the current directory | `s * .*` | <kbd>Alt-a</kbd> |
 | Deselect all selected files | `ds *` | <kbd>Alt-d</kbd> |
-| Copy selected files into current directory | `c sel` | <kbd>Ctrl-Atl-v</kbd> |
-| Copy selected files into `DIR` | `c sel DIR` | | 
-| Move selected files into current directory | `m sel` | <kbd>Ctrl-Alt-n</kbd> |
-| Move selected files into `DIR` | `m sel DIR` | |
+| Copy selected files to current directory | `c sel` | <kbd>Ctrl-Atl-v</kbd> |
+| Copy selected files to `DIR` | `c sel DIR` | | 
+| Move selected files to the current directory | `m sel` | <kbd>Ctrl-Alt-n</kbd> |
+| Move selected files to `DIR` | `m sel DIR` | |
 | Remove selected files | `r sel` | <kbd>Ctrl-Alt-d</kbd> |
 | Trash selected files | `t sel` | <kbd>Ctrl-Alt-t</kbd> | 
 | Bulk rename selected files | `br sel` | <kbd>Ctrl-Alt-r</kbd> |
@@ -720,7 +720,7 @@ You can list, access, create, delete, and edit bookmarks from the command line a
 
 ### 2. The bookmarks screen
 
-With no argument, `bm` opens the bookmarks screen (<kbd>Alt-b</kbd> is also available). Here you can cd into the desired bookmark by entering either its ELN, shortcut, or name.
+With no argument, `bm` opens the bookmarks screen (<kbd>Alt-b</kbd> is also available). Here you can cd to the desired bookmark by entering either its ELN, shortcut, or name.
 
 In this screen you can also add, remove or edit your bookmarks by entering `e` to edit the bookmarks file (<kbd>F11</kbd> is available as well), which is simply a list of lines with this format:
 
@@ -803,7 +803,7 @@ A few important tips before starting:
 | `5` | [Change directory](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Change to the directory whose **ELN** is `5`. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `5` is the directory you want: `5<TAB>` |
 | `bm net` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Change to the bookmark named `net` (the same can be achieved via `b:net`). You can also press <kbd>Alt-b</kbd> to open the bookmarks screen and select your bookmark from here. `bm <TAB>` / `b:<TAB>` can also be used to list available bookmarks |
 | `j <TAB>` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je) | Navigate through the list of visited directories<sup>1</sup> |
-| `j xproj` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je) | The `j` command allows you to fuzzy jump into already visited directories. In this example, jump to `~/media/data/docs/work/mike/xproject`, provided this directory has been already visited (that is, it is in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)). For more accuracy you can try `j mike xproj`. Tab completion and suggestions are available for this command to make the search easier. For example, `j xproj<TAB>` will list all directories in the jump database matching the given query, in this case, `xproj` |
+| `j xproj` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je) | The `j` command allows you to fuzzy jump to already visited directories. In this example, jump to `~/media/data/docs/work/mike/xproject`, provided this directory has been already visited (that is, it is in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)). For more accuracy you can try `j mike xproj`. Tab completion and suggestions are available for this command to make the search easier. For example, `j xproj<TAB>` will list all directories in the jump database matching the given query, in this case, `xproj` |
 | `..` / <kbd>Shift-Up</kbd> / <kbd>Alt-u</kbd> | | Change to the parent directory |
 | `...` | [Fastback function](https://github.com/leo-arch/clifm/wiki/Introduction#fastback-function) | Each subsequent dot after the first two dots will be understood as an extra `/..`. In this case, we change to the parent directory of the current parent directory. Tab completion and suggestions are available |
 | `bd <TAB>` | [Backdir function](https://github.com/leo-arch/clifm/wiki/Introduction#bd) | Quickly change to any parent directory |
@@ -827,7 +827,7 @@ A few important tips before starting:
 | `12` | [Open files](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Open the file whose ELN is 12. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `12` is the file you want: `12<TAB>`. Use the ampersand character to open the file in the background: `12&` |
 | `n myfile` | [Create files](https://github.com/leo-arch/clifm/wiki/Introduction#n-new) | Create a new file named `myfile`. Since **clifm** is integrated into the system shell, you can also use any of the commands you usually use to create new files. For example: `touch myfile` |
 | `n mydir/` / `md mydir` | [Create files](https://github.com/leo-arch/clifm/wiki/Introduction#n-new) | Create a new directory named `mydir` (note the ending slash in the `n` command). You can also use [mkdir(1)](https://www.man7.org/linux/man-pages/man1/mkdir.1.html) |
-| `n mydir/ && mydir` | | Create a directory named `mydir` and cd into it at once (provided the first operation was successful). If the second command does not depend on the success of the first, use the semicolon instead: `cmd1; cmd2` |
+| `n mydir/ && mydir` | | Create a directory named `mydir` and cd to it at once (provided the first operation was successful). If the second command does not depend on the success of the first, use the semicolon instead: `cmd1; cmd2` |
 | `/*.png` / `/.*png$` | [Files search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) | Search for files ending with `.png` in the current directory (both wildcards and regular expressions are supported). To just search for files containing `query` in their names, issue `/query` |
 | `s *.c :my_project/` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select all C files in the directory `my_project/`. If `:dir` is omitted, the query is made in the current directory |
 | `s /media/*<TAB>` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) and [Wildcards expansion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) | Interactively select files in the directory `/media` using wildcards expansion (non-standard tab completion mode only, i.e., `fzf`, `fnf`, or `smenu`) |
@@ -838,7 +838,7 @@ A few important tips before starting:
 | `bm add mydir/ md` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Bookmark the directory named `mydir/` as `md`. Regular files can also be bookmarked. To delete a bookmark run `bm del NAME` or `bm del <TAB>` to select the bookmark name to be deleted<sup>1</sup> |
 | `ta *.pdf :mypdfs` | [Tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) | Tag all PDF files in the current directory as `mypdfs` |
 | `p t:mypdfs` | [Tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) | Print the file properties of all files tagged as `mypdfs` |
-| `c sel` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Copy selected files into the current directory (since version 1.9.9 `s:` works exactly as `sel`: `c s:`)|
+| `c sel` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Copy selected files to the current directory (since version 1.9.9 `s:` works exactly as `sel`: `c s:`)|
 | `c 34 file_copy` | [Copy files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Create a copy (named `file_copy`) of the file whose ELN is `34`. You can also use the [`d` command](https://github.com/leo-arch/clifm/wiki/Introduction#d-dup) to duplicate a file |
 | `m 45 3` | [Move/rename files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Move the file whose ELN is `45` to the directory whose ELN is `3`. To rename the file issue `m 45`: a secondary prompt will be displayed to edit the filename inline. `m 45 NEW_NAME` is also allowed |
 | `r sel mydir 27` | [Remove files](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) | Remove all selected files, plus the directory named `mydir` and the file whose ELN is `27`. To remove files in bulk via a text editor use the [`rr` command](https://github.com/leo-arch/clifm/wiki/Introduction#rr). |

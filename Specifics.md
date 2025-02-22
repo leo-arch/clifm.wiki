@@ -64,7 +64,7 @@ Except when running in [stealth mode](https://github.com/leo-arch/clifm/wiki/Adv
 
 | Variable name | Description |
 | --- | --- |
-| `CLIFM` | Path to the configuration directory (by default `~/.config/clifm/profiles/default`). By inspecting this variable other programs can find out if they were spawned by **clifm**. It can also be used to quickly jump into the configuration directory: `cd $CLIFM` or just `$CLIFM`. |
+| `CLIFM` | Path to the configuration directory (by default `~/.config/clifm/profiles/default`). By inspecting this variable other programs can find out if they were spawned by **clifm**. It can also be used to quickly jump to the configuration directory: `cd $CLIFM` or just `$CLIFM`. |
 | `CLIFMRC` | Path to the main configuration file (by default `~/.config/clifm/profiles/default/clifmrc`). |
 | `CLIFM_PID` | **Clifm**'s process ID (current instance). |
 | `CLIFM_VERSION` | Version number of **clifm**'s running instance. |
@@ -137,7 +137,7 @@ Those already using previous versions of **clifm** will be asked, after installi
 In case you wish to perform the transition manually instead, follow these steps:
 
 1. Run **clifm**, and, after being asked whether to automatically rename config files, press `n`. **Clifm** will start as usual, but using the new configuration files. Old config files will be kept, but won't be read.
-2. cd into the appropriate directories (those containing `.cfm` files, i.e, `clifm`, `clifm/colors`, and `/clifm/profiles`)
+2. cd to the appropriate directories (those containing `.cfm` files, i.e, `clifm`, `clifm/colors`, and `/clifm/profiles`)
 3. Bulk rename old `.cfm` files as `.clifm` files (new config files will be replaced by the old ones, but using now the new names): 
 ```sh
 br *.cfm
@@ -332,7 +332,7 @@ The directory used to store programs or scripts pointed to by actions (in other 
 
 #### COLORS DIRECTORY
 
-This directory, `DATADIR/clifm/colors`, contains available [color schemes](https://github.com/leo-arch/clifm-colors) as files with a `.clifm` extension. Color schemes are automatically copied into the local directory (`$XDG_CONFIG_HOME/clifm/colors`) as soon as you ask to edit the current color scheme (via the `cs edit` command).
+This directory, `DATADIR/clifm/colors`, contains available [color schemes](https://github.com/leo-arch/clifm-colors) as files with a `.clifm` extension. Color schemes are automatically copied to the local directory (`$XDG_CONFIG_HOME/clifm/colors`) as soon as you ask to edit the current color scheme (via the `cs edit` command).
 
 If designing or editing a color scheme, the default one (`default.clifm`) could be used as a guide. Color schemes found in the local directory takes precedence over those in the data directory.
 
@@ -841,12 +841,12 @@ Version 2 is used by default, though only if the query string contains at least 
 | --- | --- |
 | `sel<TAB>` / `s:<TAB>` / `sb` | List currently selected files<sup>1</sup> |
 | `p sel` | List file properties of _all_ selected files |
-| `c sel` | Copy selected files into the current directory<sup>2</sup> |
+| `c sel` | Copy selected files to the current directory<sup>2</sup> |
 | `chmod +x sel` | Set the executable bit on all selected files |
 
 <sup>1</sup> `s:` works exactly as `sel`, except that it does not need to be preceded by a command. `sb` will open the deselection screen.
 
-<sup>2</sup> If the destiny directory is omitted, selected files are copied/moved into the current working directory, that is to say, `c sel` amounts to `c sel .`. The same goes for the `m` command. If you want to copy or move several files into some specific directory, specify the desired directory: `c sel 12` or `m sel 12` (provided the ELN 12 corresponds to a directory).
+<sup>2</sup> If the destiny directory is omitted, selected files are copied/moved to the current working directory, that is to say, `c sel` amounts to `c sel .`. The same goes for the `m` command. If you want to copy or move several files to some specific directory, specify the desired directory: `c sel 12` or `m sel 12` (provided the ELN 12 corresponds to a directory).
 
 ---
 
@@ -860,7 +860,7 @@ In the same way, the range `1-118` will only be expanded provided there are 118 
 
 If this feature somehow conflicts with the command you want to run, say, `chmod 644 ...`, because the current amount of files is equal or larger than 644 (in which case **clifm** will attempt to expand that number), then you can run the command as external: `;chmod 644...`
 
-Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELNs `2`, and `23` to `31`, into the current working directory.
+Of course, combinations of all these features is also possible. Example: `c sel file* 2 23-31` will copy all selected files, plus all files whose name starts with "file", plus those files corresponding to the ELNs `2`, and `23` to `31`, to the current working directory.
 
 To make it easier to identify which files are contained in a range, tab completion for ranges is available, not to complete though, but to list the filenames comprised in a given range of ELNs.
 
@@ -1107,7 +1107,7 @@ autocmd / lv=1,fc=0,st=size,cs=solarized
 
 The first example is the recommended configuration for directories containing remote filesystems.
 
-As seen in the fourth example, plugins can be used here as well: in this case, we want to run `fzfnav` (to make use of the files preview capability) whenever we enter into the `Downloads` directory, usually containing videos, music, and images.
+As seen in the fourth example, plugins can be used here as well: in this case, we want to run `fzfnav` (to make use of the files preview capability) whenever we enter the `Downloads` directory, usually containing videos, music, and images.
 
 **NOTE**: If you decide to use a plugin, bear in mind that it won't be able to communicate with **clifm**, because `autocommands` always executes commands as external applications using the system shell.
 
@@ -1357,7 +1357,7 @@ Leave `inotiofywait` running and then launch **clifm** as usual (in stealth mode
 
 <sup>1</sup> You can also use `fswatch`.
 
-**NOTE**: If you only need to temporarily disable history, because you will enter some sentive information in the command line, you can prevent your commands from being written into the history file by disabling history. Enter `history off`, that's all. Once you're done, reenable history: `history on`. Also, commands entered with a leading space will not be recorded at all. To disable history for the whole session use the `--no-history` command line switch.
+**NOTE**: If you only need to temporarily disable history, because you will enter some sentive information in the command line, you can prevent your commands from being written to the history file by disabling history. Enter `history off`, that's all. Once you're done, reenable history: `history on`. Also, commands entered with a leading space will not be recorded at all. To disable history for the whole session use the `--no-history` command line switch.
 
 ---
 

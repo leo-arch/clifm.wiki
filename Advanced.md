@@ -38,7 +38,7 @@ Plugins are linked to action names via a [configuration file](https://github.com
 
 | Plugin | Default action name | Brief description | Dependencies |
 | --- | --- | --- | --- |
-| [batch_copy.sh](https://github.com/leo-arch/clifm/tree/master/plugins/batch_copy.sh) | `bcp` | Copy multiple files and/or directories into multiple files and/or directories at once |
+| [batch_copy.sh](https://github.com/leo-arch/clifm/tree/master/plugins/batch_copy.sh) | `bcp` | Copy multiple files and/or directories to multiple files and/or directories at once |
 | [batch_create.sh](https://github.com/leo-arch/clifm/tree/master/plugins/batch_create.sh) | `bn` | Create multiple files and/or directories at once |
 | [bm_import.sh](https://github.com/leo-arch/clifm/tree/master/plugins/bm_import.sh) | `bmi` | Import bookmarks from either Ranger or Midnight Commander |
 | [clip.sh](https://github.com/leo-arch/clifm/tree/master/plugins/clip.sh) | `clip` | Send/get files from the primary clipboard | xclip or xsel (X: Linux - BSD), wl-copy/wl-paste (Wayland: Linux - BSD), clipboard (Haiku), clip (Cygwin), pbcopy/pbget (MacOS), termux-clipboard-set/termux-clipboard-get (Termux), [clipboard](https://github.com/Slackadays/Clipboard) (cross-platform) |
@@ -800,7 +800,7 @@ For more information consult the [search](https://github.com/leo-arch/clifm/wiki
 
 ## Multiple instances
 
-Sometimes it is useful to have several open windows each running a terminal, and, in our case, **clifm**. Indeed, you can browse files in one instance of the program, pick or select a few files, and then operate on these files using a second (or third) instance, for example, to copy or move selected files into a new directory, or whatever you like. 
+Sometimes it is useful to have several open windows each running a terminal, and, in our case, **clifm**. Indeed, you can browse files in one instance of the program, pick or select a few files, and then operate on these files using a second (or third) instance, for example, to copy or move selected files to a new directory, or whatever you like. 
 
 Using multiple terminal windows is not the only way though: you can also use some terminal multiplexer like Tmux, GNU Screen or [dvtm](https://github.com/martanne/dvtm).
 
@@ -810,7 +810,7 @@ A better, because native, alternative to this procedure is the use of **clifm**'
 
 ## CD on quit
 
-This shell function allows your shell to cd into the last directory visited by **clifm** to keep directories in sync. The general procedure is as follows: run **clifm** and, after exit, read the `.last` file and cd into the path specified there.
+This shell function allows your shell to cd to the last directory visited by **clifm** to keep directories in sync. The general procedure is as follows: run **clifm** and, after exit, read the `.last` file and cd to the path specified there.
 
 1) Customize the below function (you can find it in `/usr/share/clifm/functions/cd_on_quit.sh`) as you need:
 
@@ -982,7 +982,7 @@ It is clear that renaming the files one by one with the shell `mv` command is no
 br abc*
 ```
 
-Each filename to be renamed will copied into a text file and opened via the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) for text files. Here you can modify each filename as you please. Once the file is saved and the editor is closed, **clifm** will ask for confirmation: if you accept, all files will be renamed at once.
+Each filename to be renamed will copied to a text file and opened via the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) for text files. Here you can modify each filename as you please. Once the file is saved and the editor is closed, **clifm** will ask for confirmation: if you accept, all files will be renamed at once.
 
 ### 2. Remove files in bulk
 
@@ -1092,9 +1092,9 @@ Target="android@192.168.0.165:/storage/emulated/0/Download"
 
 ### 3. Copy files
 
-Run `cr FILE/DIR`, where `FILE/DIR` is the regular file or directory you want to copy.<sup>1</sup> You'll be asked for the remote location by name (using FZF). Finally, you'll be asked for the SSH server password and the file will be copied into `Target` (as specified in step 2).
+Run `cr FILE/DIR`, where `FILE/DIR` is the regular file or directory you want to copy.<sup>1</sup> You'll be asked for the remote location by name (using FZF). Finally, you'll be asked for the SSH server password and the file will be copied to `Target` (as specified in step 2).
 
-<sup>1</sup> To copy multiple files at once you can either archive them (see the [ac command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad)) and then use this archive as `FILE`, or copy them into an empty directory and then pass this directory as `DIR`.
+<sup>1</sup> To copy multiple files at once you can either archive them (see the [ac command](https://github.com/leo-arch/clifm/wiki/Introduction#ac-ad)) and then use this archive as `FILE`, or copy them to an empty directory and then pass this directory as `DIR`.
 
 ---
 
