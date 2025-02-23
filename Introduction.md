@@ -2215,14 +2215,14 @@ This function is only available for graphical environments.
 | <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> | Accept the entire suggestion | |
 | <kbd>Alt-Right</kbd>, <kbd>Alt-f</kbd> | Accept the first suggested word only | |
 | <kbd>Alt-n</kbd> | Create new file or directory | `create-file` |
-| <kbd>Alt-g</kbd> | Toggle list-directories-first on/off | `dirs-first` |
-| <kbd>Alt-,</kbd> | Toggle list only directories on/off | `only-dirs` |
-| <kbd>Alt-l</kbd> | Toggle long view mode on/off | `toggle-long` |
-| <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> | Toggle hidden files on/off | `toggle-hidden` |
-| <kbd>Alt-+</kbd> | Toggle follow-links on/off (long view only) | `toggle-follow-links-long` |
-| <kbd>Ctrl-Alt-l</kbd> | Toggle max filename length on/off | `toggle-max-name-len` |
-| <kbd>Ctrl-Alt-i</kbd>, <kbd>Alt-TAB</kbd> | Toggle disk usage analyzer mode on/off | `toggle-disk-usage` |
-| <kbd>Alt-w</kbd> | Toggle full path filenames in virtual directories | `toggle-virtualdir-full-paths` |
+| <kbd>Alt-g</kbd> | Toggle list-directories-first | `dirs-first` |
+| <kbd>Alt-,</kbd> | Toggle list-only-directories | `only-dirs` |
+| <kbd>Alt-l</kbd> | Toggle long-view-mode | `toggle-long` |
+| <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> | Toggle hidden files | `toggle-hidden` |
+| <kbd>Alt-+</kbd> | Toggle follow-links (long view only) | `toggle-follow-links-long` |
+| <kbd>Ctrl-Alt-l</kbd> | Toggle max-filename-length | `toggle-max-name-len` |
+| <kbd>Ctrl-Alt-i</kbd>, <kbd>Alt-TAB</kbd> | Toggle disk usage analyzer mode | `toggle-disk-usage` |
+| <kbd>Alt-w</kbd> | Toggle full-path-filenames (virtual directories) | `toggle-virtualdir-full-paths` |
 | <kbd>Ctrl-l</kbd> | Refresh the screen (reprint files in current directory and update prompt) | `refresh-screen` |
 | <kbd>Alt-o</kbd> | Lock terminal | `lock` |
 | <kbd>Alt-t</kbd> | Clear program messages | `clear-msgs` |
@@ -2231,35 +2231,32 @@ This function is only available for graphical environments.
 | <kbd>Alt-h</kbd> | Show directory history | `show-dirhist` |
 | <kbd>Alt-s</kbd> | Open the Selection Box | `selbox` |
 | <kbd>Alt--</kbd> | Preview files in the current directory (`view` command) | `launch-view` |
-| <kbd>Alt-a</kbd> | Select all files in the current working directory | `select-all` |
-| <kbd>Alt-d</kbd> | Deselect all selected files | `deselect-all` |
+| <kbd>Alt-a</kbd> | Select all files in the current directory | `select-all` |
+| <kbd>Alt-d</kbd> | Deselect all files | `deselect-all` |
 | <kbd>Alt-0</kbd> | Run MAS, the files pager, on the current directory | `run-pager` |
-| <kbd>Alt-p</kbd> | Change to pinned directory | `pinned-dir` |
+| <kbd>Alt-p</kbd> | Change to the pinned directory | `pinned-dir` |
 | <kbd>Alt-1</kbd> | Switch to workspace 1 | `workspace1` |
 | <kbd>Alt-2</kbd> | Switch to workspace 2 | `workspace2` |
 | <kbd>Alt-3</kbd> | Switch to workspace 3 | `workspace3` |
 | <kbd>Alt-4</kbd> | Switch to workspace 4 | `workspace4` |
-| <kbd>Alt-r</kbd> | Change to root directory | `root-dir` |
-| <kbd>Alt-e</kbd>, <kbd>Home</kbd> | Change to home directory | `home-dir` |
-| <kbd>Alt-u</kbd>, <kbd>Shift-Up</kbd> | Change to parent directory | `parent-dir` |
-| <kbd>Alt-j</kbd>, <kbd>Shift-Left</kbd> | Change to previous visited directory | `previous-dir` |
-| <kbd>Alt-k</kbd>, <kbd>Shift-Right</kbd> | Change to next visited directory | `next-dir` |
-| <kbd>Ctrl-Alt-o</kbd> | Switch to previous profile | `previous-profile` |
-| <kbd>Ctrl-Alt-p</kbd> | Switch to next profile | `next-profile` |
+| <kbd>Alt-r</kbd> | Change to the root directory | `root-dir` |
+| <kbd>Alt-e</kbd>, <kbd>Home</kbd> | Change to the home directory | `home-dir` |
+| <kbd>Alt-u</kbd>, <kbd>Shift-Up</kbd> | Change to the parent directory | `parent-dir` |
+| <kbd>Alt-j</kbd>, <kbd>Shift-Left</kbd> | Change to the previous visited directory | `previous-dir` |
+| <kbd>Alt-k</kbd>, <kbd>Shift-Right</kbd> | Change to the next visited directory | `next-dir` |
+| <kbd>Ctrl-Alt-o</kbd> | Switch to the previous profile | `previous-profile` |
+| <kbd>Ctrl-Alt-p</kbd> | Switch to the next profile | `next-profile` |
 | <kbd>Ctrl-Alt-a</kbd> | Archive selected files | `archive-sel` |
 | <kbd>Ctrl-Alt-e</kbd> | Export selected files | `export-sel` |
 | <kbd>Ctrl-Alt-r</kbd> | Rename selected files | `rename-sel` |
 | <kbd>Ctrl-Alt-d</kbd> | Remove selected files | `remove-sel` |
 | <kbd>Ctrl-Alt-t</kbd> | Trash selected files | `trash-sel` |
-| <kbd>Ctrl-Alt-u</kbd> | Restore trashed files | `untrash-all` |
-| <kbd>Ctrl-Alt-g</kbd> | Open/change-to last selected file/directory | `open-sel` |
-| <kbd>Ctrl-Alt-n</kbd> | Move selected files to the current directory | `move-sel` |
-| <kbd>Ctrl-Alt-v</kbd> | Copy selected files to the current directory | `copy-sel` |
-| <kbd>Alt-y</kbd> | Toggle light mode on/off | `toggle-light` |
-| <kbd>Alt-z</kbd> | Switch to previous sorting method | `sort-previous` |
-| <kbd>Alt-x</kbd> | Switch to next sorting method | `sort-next` |
-| <kbd>Ctrl-x</kbd> | Launch new instance of the program | `new-instance` |
-| <kbd>Alt-v</kbd> | Prepend `CLIFM_SUDO_CMD` (if not set, defaults to `sudo` or `doas`) to the current command line | `prepend-sudo` |
+| <kbd>Ctrl-Alt-v</kbd> | Copy selected files to the current directory | `paste-sel` (since 1.23.11 also `copy-sel`) |
+| <kbd>Alt-y</kbd> | Toggle light-mode | `toggle-light` |
+| <kbd>Alt-z</kbd> | Switch to previous sort method | `sort-previous` |
+| <kbd>Alt-x</kbd> | Switch to next sort method | `sort-next` |
+| <kbd>Ctrl-x</kbd> | Launch new instance of **clifm** | `new-instance` |
+| <kbd>Alt-v</kbd> | Prepend `CLIFM_SUDO_CMD` (typically `sudo` or `doas`) to the current command line | `prepend-sudo` |
 | <kbd>F1</kbd> | Go to the manpage | `show-manpage` |
 | <kbd>F2</kbd> | List commands | `show-cmds` |
 | <kbd>F3</kbd> | List keybindings | `show-kbinds` |
@@ -2270,6 +2267,9 @@ This function is only available for graphical environments.
 | <kbd>F10</kbd> | Open the main configuration file | `open-config` |
 | <kbd>F11</kbd> | Open the bookmarks file | `open-bookmarks` |
 | <kbd>F12</kbd> | Quit | `quit` |
+| _unset_ | Restore all trashed files | `untrash-all` |
+| _unset_ | Open/change-to the last selected file/directory | `open-sel` |
+| _unset_ | Move selected files to the current directory | `move-sel` |
 | _unset_ | Open the jump database file | `open-jump-db` |
 | _unset_ | Display the commands history list (same as `!<TAB>`) | `cmd-hist` |
 
