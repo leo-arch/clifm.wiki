@@ -1462,19 +1462,19 @@ Toggle max-filename-len on/off (<kbd>Ctrl-Alt-l</kbd> is also available).
 
 Arguments: **[list] [bind FUNCTION] [edit [APP]] [conflict] [reset] [readline]**
 
-With no argument (of if the argument is `list`), this command prints the current key bindings and their associated functions.
+With no argument (of if the argument is `list`), this command prints the current keybindings and their associated functions.
 
-This is [the list of default key bindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings). Use the `bind` subcommand (since 1.21.3) to customize them to your liking.
+This is [the list of default keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings). Use the `bind` subcommand (since 1.21.3) to customize them to your liking.
 
 Type `kb bind <TAB>` to get the list of available functions.
 
-Enter `kb bind FUNCTION` to set FUNCTION to a new key binding. For example, `kb bind previous-dir` to set a new key binding for the `previous-dir` function. You'll see a little prompt: press the key combination you want to associate to the specified function and then press <kbd>Enter</kbd>. While in this prompt, press <kbd>Ctrl-d</kbd> to abort or <kbd>Ctrl-c</kbd> to clear the line. 
+Enter `kb bind FUNCTION` to set FUNCTION to a new keybinding. For example, `kb bind previous-dir` to set a new keybinding for the `previous-dir` function. You'll see a little prompt: press the key combination you want to associate to the specified function and then press <kbd>Enter</kbd>. While in this prompt, press <kbd>Ctrl-d</kbd> to abort or <kbd>Ctrl-c</kbd> to clear the line. 
 
 To manually edit the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.clifm), use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise).
 
-To unbind a function run `kb edit` and comment out the corresponding entry. Note that some functions may have several entries, binding them to different key bindings: comment them out all if required.
+To unbind a function run `kb edit` and comment out the corresponding entry. Note that some functions may have several entries, binding them to different keybindings: comment them out all if required.
 
-If you somehow messed up your key bindings, you can check for key binding conflicts with the `conflict` subcommand, or use the `reset` subcommand to create a fresh keybindings file.
+If you somehow messed up your keybindings, you can check for keybinding conflicts with the `conflict` subcommand, or use the `reset` subcommand to create a fresh keybindings file.
 
 To see a list of the readline keybindings, use the `readline` option. For more information consult the [readline page](https://github.com/leo-arch/clifm/wiki/Customization/#readline-keybindings).
 
