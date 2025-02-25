@@ -465,7 +465,6 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-history` | Do not write commands to the history file |
 | | `--no-open-auto` | Same as `no-cd-auto`, but for regular files |
 | | `--no-refresh-on-resize` | Do not attempt to [refresh the file list upon window's resize](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-on-tiling-window-managers-and-terminal-multiplexers) |
-| | `--no-report-cwd`  | (since 1.23.7) Do not report the working directory to the underliying terminal. The OSC-7 escape sequence is used to make the report, but some ancient terminals, like  the GTK2-based VTE, do not support this sequence. Use this switch if you see something like this before **clifm**'s prompt: `^7;file://<path>^`, where \<path\> is the current directory. |
 | | `--no-restore-last-path` | By default, **clifm** saves the last visited directory to be restored in the next session. Use this option to disable this feature |
 | | `--no-suggestions` | Disable the [autosuggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) |
 | | `--no-tips` | Disable startup tips |
@@ -483,6 +482,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--prop-fields=FORMAT` | Set a custom format string for long view. Consult the [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) section for information on how to construct this format string. |
 | | `--ptime-style=STYLE` | Date/time style used by the `p/pp` command. See the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) for information about available styles. |
 | | `--readonly` | Run in [read-only mode](https://github.com/leo-arch/clifm/wiki/Specifics#read-only-mode) |
+| | `--report-cwd`  | (since 1.23.11) Report the current directory to the underliying terminal (via the OSC-7 escape sequence, not supported by all terminals) |
 | | `--rl-vi-mode` | Set readline to `vi` editing mode (defaults to `emacs` editing mode) |
 | | `--secure-cmds` | Filter commands sent to the OS to minimize the danger of command injection when running in untrusted environments. Consult the [secure commands section](https://github.com/leo-arch/clifm/wiki/Specifics#b-secure-commands)
 | | `--secure-env` | Run **clifm** in a secure environment (regular mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
