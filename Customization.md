@@ -1066,7 +1066,7 @@ This tells us that in the current directory we have 24 SUID files (printed in bo
 
 **NOTE**: A predefined prompt with this files scanner integrated can be found in the [prompts.clifm file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm).
 
-**NOTE 2**: Most of the information these escape codes rely on depends on **stat**(3). Now, since **stat**(3) is not used when running in **light mode** (for performance reasons), this information won't be available in light mode either.
+**NOTE 2**: Most of the information these escape codes rely on depends on **stat**(3). Now, since **stat**(3) is not used when running in **light mode** (for performance reasons), this information will not be available in light mode either.
 
 <sup>1</sup> See our [resources page](https://github.com/leo-arch/clifm/wiki/Resources#file-system-security).
 
@@ -1104,7 +1104,7 @@ The warning prompt could be customized by means of the same rules used by [the r
 
 To disable this feature use the `--no-warning-prompt` command line option or set the `WarningPrompt` option to `false` in prompts file. 
 
-**NOTE**: Bear in mind that the warning prompt depends on the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), so that it won't be available if this system is disabled.
+**NOTE**: Bear in mind that the warning prompt depends on the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), so that it will not be available if this system is disabled.
 
 ### 6. The right prompt
 
@@ -1389,7 +1389,7 @@ where `FILE` can be any file containing aliases defined according to the [POSIX 
 | ZSH | `alias import ~/.zshrc` |
 | Fish | `alias import ~/.config/fish/config.fish` |
 
-**Note**: When creating aliases always make sure they won't conflict with other commands. Since aliases are evaluated before command names as such, aliases has priority over them. If you set an alias named `c`, for example, you won't be able to use the [`c` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r), unless you create another alias for this latter, say `cc` or whatever alias you prefer.
+**Note**: When creating aliases always make sure they will not conflict with other commands. Since aliases are evaluated before command names as such, aliases has priority over them. If you set an alias named `c`, for example, you will not be able to use the [`c` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r), unless you create another alias for this latter, say `cc` or whatever alias you prefer.
 
 ---
 

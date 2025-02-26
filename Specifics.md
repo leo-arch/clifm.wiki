@@ -136,7 +136,7 @@ Those already using previous versions of **clifm** will be asked, after installi
 
 In case you wish to perform the transition manually instead, follow these steps:
 
-1. Run **clifm**, and, after being asked whether to automatically rename config files, press `n`. **Clifm** will start as usual, but using the new configuration files. Old config files will be kept, but won't be read.
+1. Run **clifm**, and after being asked whether to automatically rename configuration files, press `n`. **Clifm** will then start as usual, using the new configuration files. Old configuration files will be kept, but will not be read.
 2. cd to the appropriate directories (those containing `.cfm` files, i.e, `clifm`, `clifm/colors`, and `/clifm/profiles`)
 3. Bulk rename old `.cfm` files as `.clifm` files (new config files will be replaced by the old ones, but using now the new names): 
 ```sh
@@ -181,8 +181,8 @@ The following is the list of options provided by the configuration file:
 | `CaseSensitivePathComp` | _false_ | Enable case sensitive completion for filenames. |
 | `CaseSensitiveSearch` | _false_ | Enable case sensitive searching (via the [quick search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) function). |
 | `CdOnQuit` | _false_ | Write the last visited directory to `$XDG_CONFIG_HOME/clifm/.last` to be later accessed by the corresponding [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) at program exit. |
-| `Classify` | _true_ | If running with colors, append directory indicator and files counter to directories. If running without colors (via the `--no-colors` command line option), append file type indicator at the end of filenames._<sup>1</sup>_ Bear in mind that when running in light mode the check for executable files won't be performed, and thereby no indicator will be added to executable files. Note: Setting this option to `false` disables the files counter as well. |
-| `ClearScreen` | _true_ | Clear the screen before listing files. Possible values: `true`, `false`, and `internal` (restrict this behaviour to internal commands only: shell commands won't clear the screen). Note that, if set to `internal`, the current list of files won't be refreshed even if an external command creates, removes, or renames a file in the current directory. |
+| `Classify` | _true_ | If running with colors, append directory indicator and files counter to directories. If running without colors (via the `--no-colors` command line option), append file type indicator at the end of filenames._<sup>1</sup>_ Bear in mind that when running in light mode the check for executable files will not be performed, and thereby no indicator will be added to executable files. Note: Setting this option to `false` disables the files counter as well. |
+| `ClearScreen` | _true_ | Clear the screen before listing files. Possible values: `true`, `false`, and `internal` (restrict this behaviour to internal commands only: shell commands will not clear the screen). Note that, if set to `internal`, the current list of files will not be refreshed even if an external command creates, removes, or renames a file in the current directory. |
 | `ColorLinksAsTarget` | _false_ | Symbolic links are colored according to the target file. An indicator character (`@`) is placed at the beginning of the name to mark it as a symbolic link (note that this character is not printed if the file is selected or if icons are enabled). |
 | `ColorScheme` | _default_ | [Color schemes](https://github.com/leo-arch/clifm/wiki/Customization#colors) are stored in the colors directory. By default, the `default` color scheme is used. Visit https://github.com/leo-arch/clifm-colors to get some more. |
 | `cpCmd` | _0_ | Set the default copy command. Available options are: `0` = `cp -iRp`, `1` = `cp -Rp`, `2` = `advcp -giRp`, `3` = `advcp -gRp`, `4` = `wcp`, and `5` = `rsync -avP`. Options 2-5 include a progress bar for the copy command. |
@@ -378,7 +378,7 @@ The [directory jumper database](https://github.com/leo-arch/clifm/wiki/Specifics
 
 The information stored in the database, always per directory, is:
 
-**a)** `Permanent entry` (`+`): this directory won't be deleted no matter its rank (since version `1.17`)
+**a)** `Permanent entry` (`+`): this directory will not be deleted no matter its rank (since version `1.17`)
 **b)** `Number of visits` \
 **c)** `Date of first visit` (seconds since the Unix epoch) \
 **d)** `Date of the last visit` \
@@ -946,7 +946,7 @@ The color of the suggested string could be customized in the [color schemes file
 
 _<sup>1</sup>_ You can set `SuggestFiletypeColor` to `true` in the configuration file to suggest filenames using the corresponding file type color instead of the generic one defined by the `sf` code. This applies to checks 3-5 and 8-9 above.
 
-**NOTE**: Bear in mind that [the warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) depends on the suggestions system, so that it won't be available if this system is disabled.
+**NOTE**: Bear in mind that [the warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) depends on the suggestions system, so that it will not be available if this system is disabled.
 
 #### Troubleshooting
 
@@ -962,7 +962,7 @@ This might be due to the suggestions strategy order. For example, if an alias na
 
 ##### a. FreeBSD
 
-Suggestions won't work on the default FreeBSD console (`vt`, _aka_ `Newcons`), since it does not support `ECMA-48` status report commands, necessary to get the current cursor position to print suggestions. As a workaround, you can switch to the `sc` console (_aka_ `syscons`), which does support `ECMA-48` commands. Edit `/boot/loader.conf` and set `kern.vty` to `sc`:
+Suggestions will not work on the default FreeBSD console (`vt`, _aka_ `Newcons`), since it does not support `ECMA-48` status report commands, necessary to get the current cursor position to print suggestions. As a workaround, you can switch to the `sc` console (_aka_ `syscons`), which does support `ECMA-48` commands. Edit `/boot/loader.conf` and set `kern.vty` to `sc`:
 
 ```sh
 kern.vty="sc"
@@ -977,12 +977,12 @@ clifm
 ```
 
 However, there are two drawbacks with this workaround:
-1) X won't work
-2) <kbd>Alt</kbd> keybindings won't work either. To fix this issue consult the [Keybindings issues section](https://github.com/leo-arch/clifm/wiki/Introduction/#keybindings-issues).
+1) X will not work
+2) <kbd>Alt</kbd> keybindings will not work either. To fix this issue consult the [Keybindings issues section](https://github.com/leo-arch/clifm/wiki/Introduction/#keybindings-issues).
 
 ##### b. NetBSD
 
-For the time being, suggestions won't work for the default NetBSD console (`wsvt25`).
+For the time being, suggestions will not work for the default NetBSD console (`wsvt25`).
 
 ---
 
@@ -1109,7 +1109,7 @@ The first example is the recommended configuration for directories containing re
 
 As seen in the fourth example, plugins can be used here as well: in this case, we want to run `fzfnav` (to make use of the files preview capability) whenever we enter the `Downloads` directory, usually containing videos, music, and images.
 
-**NOTE**: If you decide to use a plugin, bear in mind that it won't be able to communicate with **clifm**, because `autocommands` always executes commands as external applications using the system shell.
+**NOTE**: If you decide to use a plugin, bear in mind that it will not be able to communicate with **clifm**, because `autocommands` always executes commands as external applications using the system shell.
 
 Bear in mind that _autocmd_ directives are evaluated from top to bottom, so that subsequent matching entries will overwrite options set previous entries.
 
@@ -1347,7 +1347,7 @@ An uppercase `s` (by default bold blue) at the left of the prompt indicates that
 
 ### Testing stealth mode
 
-To make sure **clifm** won't access the filesystem while running in stealth mode, you can use **inotifywait**(1), from the  `inotify-tools` package, to monitor **clifm**'s directories as follows:<sup>1</sup>
+To make sure **clifm** will not access the filesystem while running in stealth mode, you can use **inotifywait**(1), from the  `inotify-tools` package, to monitor **clifm**'s directories as follows:<sup>1</sup>
 
 ```sh
 inotifywait -m -r /usr/share/clifm/ ~/.config/clifm

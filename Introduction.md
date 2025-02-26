@@ -629,7 +629,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files, and one of them in named `2`, then **clifm** cannot know in advance if the command refers to the ELN `2` or to the file named `2`. In we want the ELN, we just write the ELN number, for example: `s2`. But if we want the filename, we need to escape the filename using the backlash character: `s \2`.
 
 #### Fused parameters
-**Clifm** supports fused parameters for internal commands taking an ELN or range of ELNs as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char tab completion and auto-suggestions for ELNs won't be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a **clifm** command, escape the filename to prevent the split; for example: `s \o12`.
+**Clifm** supports fused parameters for internal commands taking an ELN or range of ELNs as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char tab completion and auto-suggestions for ELNs will not be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a **clifm** command, escape the filename to prevent the split; for example: `s \o12`.
 
 #### Commands history
 
@@ -863,7 +863,7 @@ Consult the [aliases section](https://github.com/leo-arch/clifm/wiki/Customizati
 <!---
 With no argument (or with `list`), it prints the list of available aliases, if any. To get information about a specific alias, type `alias` followed by the corresponding alias name. To write a new alias enter `config` (or press <kbd>F10</kbd>) to open the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) and add a line like this one: `alias name='command args...'` or `alias name='directory'`.
 
-To import aliases from a file, provided it contains aliases in the specified form, use the `import` option. Aliases conflicting with some of the internal commands won't be imported.
+To import aliases from a file, provided it contains aliases in the specified form, use the `import` option. Aliases conflicting with some of the internal commands will not be imported.
 
 However, a neat usage for the alias function is not so much to bind short keys to commands, but to files and directories visited regularly. In this way, it is possible to bind as many files or directories, no matter how deep they are in the filesystem, to very short strings, even single characters. For example, `alias w='/some/file/deep/in/the/filesystem'`. Now, no matter where we are, we can enter `w`, provided **autocd** and/or **auto-open** function are enabled, to access the file or directory we want. Theoretically at least, this procedure could be repeated until the system memory is exhausted.
 
@@ -1096,7 +1096,7 @@ or, using `vi`:
 br sel :vi
 ```
 
-NOTE: This built-in bulk rename function won't deal with deletions, replacements, filename conflicts and the like. For a smarter alternative use **qmv**(1).
+NOTE: This built-in bulk rename function will not deal with deletions, replacements, filename conflicts and the like. For a smarter alternative use **qmv**(1).
 
 ---
 
@@ -1425,7 +1425,7 @@ Finally, `jl` prints the matches for the given query string(s), but without chan
 
 To shrink the database use the `--purge` option. Without parameters, non-existent (un-stat'able directories) are removed from the database. If a numeric parameter is passed, instead, all entries ranked below this number will be removed. For example, to remove all entries ranked below 100: `j --purge 100`.
 
-<sup>1</sup> `je` and `j --edit` can be used to manually edit the database file. This is useful, for example, to remove a specific directory from the database: remove the corresponding line, save, and quit the editor. Bear in mind that, if the directory is in the directory history (see the [`dh` command](https://github.com/leo-arch/clifm/wiki/Introduction#dh)), it won't be removed from the jump database.
+<sup>1</sup> `je` and `j --edit` can be used to manually edit the database file. This is useful, for example, to remove a specific directory from the database: remove the corresponding line, save, and quit the editor. Bear in mind that, if the directory is in the directory history (see the [`dh` command](https://github.com/leo-arch/clifm/wiki/Introduction#dh)), it will not be removed from the jump database.
 
 #### Excluding and keeping directories
 
@@ -2283,20 +2283,20 @@ Some of the above keybindings might not work on your console/terminal emulator, 
 
 #### 1) Default keybindings will just not work:
 
-* _Haiku terminal_: Most of these keybindings won't work on the Haiku terminal, since <kbd>Alt</kbd> plays here the role <kbd>Ctrl</kbd> usually plays in most other systems (see the [Haiku documentation](https://www.haiku-os.org/docs/userguide/en/keyboard-shortcuts.html)). To fix this [set your custom keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings).
+* _Haiku terminal_: Most of these keybindings will not work on the Haiku terminal, since <kbd>Alt</kbd> plays here the role <kbd>Ctrl</kbd> usually plays in most other systems (see the [Haiku documentation](https://www.haiku-os.org/docs/userguide/en/keyboard-shortcuts.html)). To fix this [set your custom keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings).
 
 * _Kernel built-in console_: Key sequences involving <kbd>Shift</kbd> (<kbd>Shift-Up</kbd>, <kbd>Shift-Left</kbd>, and <kbd>Shift-Right</kbd> in our case) will just not work. You can either bind the corresponding functions to another keybinding or use the alternative key sequences instead: <kbd>Alt-u</kbd>, <kbd>Alt-j</kbd>, and <kbd>Alt-k</kbd> respectively
 
 #### 2) Keybindings are not bound/recognized by the console/terminal emulator:
 
-**a)** _Tmux_ / _Screen_: If running **clifm** on Tmux/Screen, and Tmux/Screen is running on top of an Xterm, keybindings won't work. To fix this make sure to set the following resource in your `.Xresources` file and then restart Xterm:
+**a)** _Tmux_ / _Screen_: If running **clifm** on Tmux/Screen, and Tmux/Screen is running on top of an Xterm, keybindings will not work. To fix this make sure to set the following resource in your `.Xresources` file and then restart Xterm:
 
 ```
 echo "XTerm*metaSendsEscape: true" >> ~/.Xresources
 xrdb merge ~/.Xresources
 ```
 
-**b)** _FreeBSD_ (_sc_), _DragonFly_ (_cons25_), _NetBSD (wsvt25), and OpenBSD (vt220) kernel consoles_: Key sequences involving <kbd>Alt</kbd> won't work out of the box. Here's how to make it work:
+**b)** _FreeBSD_ (_sc_), _DragonFly_ (_cons25_), _NetBSD (wsvt25), and OpenBSD (vt220) kernel consoles_: Key sequences involving <kbd>Alt</kbd> will not work out of the box. Here's how to make it work:
 
 * On _FreeBSD_ / _DragonFly_:
 You need to create a customized keymap based on your current keymap (here I use `us` as example). First, copy `/usr/share/syscons/keymaps/us.iso.kbd` to `/usr/share/syscons/keymaps/us.clifm.kbd`. Next, edit `us.clifm.kbd` and replace all instances of `lalt` with `meta` (if you want the Right Alt key as well, do the same for `ralt`). Next, remap the `Alt key` to the `Windows key`, whose scancode is, in my case, `105` (to find the scancode for a given key, you can use the `misc/kbdscan` port):
