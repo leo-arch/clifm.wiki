@@ -1284,7 +1284,7 @@ To enable the Kitty Keyboard Protocol, follow these steps:
 2. Configure **clifm** to use this new file instead of the default one (`~/.config/clifm/keybindings.clifm`) by using the `-k` command line switch. Alternatively, you can replace the default file with the new one.
 
 > [!NOTE]
-> You should also copy the [readline configuration file](https://github.com/leo-arch/clifm/blob/master/misc/kitty/readline.clifm) to `~/.config/clifm` (replacing the  old one). This instructs readline to use `CSI u` sequences for some of its most common keybindings such as <kbd>Ctrl-k</kbd>, <kbd>Ctrl-a</kbd>, and <kbd>Ctrl-e</kbd> (you can add missing keybindings manually).
+> You should also copy the [readline configuration file](https://github.com/leo-arch/clifm/blob/master/misc/kitty/readline.clifm) to `~/.config/clifm` (replacing the  old one). This instructs readline to use `CSI u` sequences for some of its most common keybindings, such as <kbd>Ctrl-k</kbd>, <kbd>Ctrl-a</kbd>, and <kbd>Ctrl-e</kbd> (you can add missing keybindings manually).
 
 3. If your terminal is not already set up to send `CSI u` sequences, use the `--kitty-keys` command line switch.
 
