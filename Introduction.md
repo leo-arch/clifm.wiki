@@ -440,6 +440,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
 | | `--icons-use-file-color` | Icons color follow the corresponding file color (only if compiled with icons-in-terminal or nerd-fonts support) |
 | | `--int-vars` | Enable the use of internal variables |
+| | `--kitty-keys` | (since 1.24.3) Ask the terminal to use the Kitty Keyboard Protocol. For  more information consult the [Kitty Keyboard Protocol](https://github.com/leo-arch/clifm/wiki/Customization#kitty-keyboard-protocol-support) section. |
 | | `--list-and-quit` | List files and quit. Example: `clifm --list-and-quit /media` |
 | | `--ls` | Short for `--list-and-quit` |
 | | `--lscolors` | Read file colors from **LS_COLORS** (or the BSD-style **LSCOLORS**). Consult the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#color-support) for more information. |
