@@ -1274,6 +1274,29 @@ For a concrete example take a look at [this discussion](https://github.com/leo-a
 
 In case of issues, consult the [keybindings issues section](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings-issues). 
 
+### Kitty keyboard protocol support
+
+Since version 1.24.3, the [Kitty Keyboard Protocol](https://sw.kovidgoyal.net/kitty/keyboard-protocol/) is supported, offering a significant improvement over the current handling of keyboard events in terminals. This protocol utilizes `CSI u` escape sequences and introduces several enhancements, including the ability to use extra modifier keys such as Super, Meta, and Hyper.
+
+To enable the Kitty Keyboard Protocol, follow these steps:
+
+1. Download the specially crafted keybindings configuration file designed to handle `CSI u` escape sequences.
+2. Configure **clifm** to use this new file instead of the default one (~/.config/clifm/keybindings.clifm) by using the `-k` command line switch. Alternatively, you can replace the default file with the new one.
+3. If your terminal is not already set up to send `CSI u` sequences, use the `--kitty-keys` command line switch.
+
+Summarizing, and once you have the replacement keybindings file in place, run the following command:
+
+```sh
+clifm -k /path/to/keybindings/file --kitty-keys
+```
+
+> [!IMPORTANT]
+> When using the Kitty Keyboard Protocol, the <kbd>Ctrl-D</kbd> shortcut (used to quit secondary prompts) will no longer work. To resolve this issue, add the following line to your `kitty.conf` file:
+> ```sh
+> map control+d send_text kitty \x04
+> ```
+>This will force the terminal to emit the old value for this specific key binding, providing a workaround for the issue.
+
 ---
 
 ## Custom commands
