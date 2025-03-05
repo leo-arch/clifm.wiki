@@ -1290,8 +1290,11 @@ Summarizing, and once you have the replacement keybindings file in place, run th
 clifm -k /path/to/keybindings/file --kitty-keys
 ```
 
+> [!NOTE]
+> You may also need to update your readline  configuration file. Download the [current file](https://github.com/leo-arch/clifm/blob/master/misc/readline.clifm) and copy it to `~/.config/clifm`. This file adds bindings for the most common functions (such as <kbd>Ctrl-k</kbd>, <kbd>Ctrl-a</kbd>, and <kbd>Ctrl-e</kbd>) using `CSI u` sequences. To add missing functions you can edit the file manually.
+
 > [!IMPORTANT]
-> When using the Kitty Keyboard Protocol, the <kbd>Ctrl-D</kbd> shortcut (used to quit secondary prompts) will no longer work. To resolve this issue, add the following line to your `kitty.conf` file:
+> When using the Kitty Keyboard Protocol, the <kbd>Ctrl-d</kbd> shortcut (used to quit secondary prompts) will no longer work. To resolve this issue, add the following line to your `kitty.conf` file:
 > ```sh
 > map control+d send_text kitty \x04
 > ```
