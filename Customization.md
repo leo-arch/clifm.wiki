@@ -1280,7 +1280,7 @@ Since version 1.24.3, the [Kitty Keyboard Protocol](https://sw.kovidgoyal.net/ki
 
 To enable the Kitty Keyboard Protocol, follow these steps:
 
-1. Download the specially crafted keybindings configuration file designed to handle `CSI u` escape sequences.
+1. Download the [specially crafted keybindings configuration file](https://github.com/leo-arch/clifm/blob/master/misc/kitty/keybindings.clifm) designed to handle `CSI u` escape sequences.
 2. Configure **clifm** to use this new file instead of the default one (`~/.config/clifm/keybindings.clifm`) by using the `-k` command line switch. Alternatively, you can replace the default file with the new one.
 3. If your terminal is not already set up to send `CSI u` sequences, use the `--kitty-keys` command line switch.
 
@@ -1290,8 +1290,11 @@ Summarizing, and once you have the replacement keybindings file in place, run th
 clifm -k /path/to/keybindings/file --kitty-keys
 ```
 
+> [!NOTE]
+> You may also need to update your readline  configuration file. Download the [current file](https://github.com/leo-arch/clifm/blob/master/misc/readline.clifm) and copy it to `~/.config/clifm`. This file adds bindings for the most common functions (such as <kbd>Ctrl-k</kbd>, <kbd>Ctrl-a</kbd>, and <kbd>Ctrl-e</kbd>) using `CSI u` sequences. To add missing functions you can edit the file manually.
+
 > [!IMPORTANT]
-> When using the Kitty Keyboard Protocol, the <kbd>Ctrl-D</kbd> shortcut (used to quit secondary prompts) will no longer work. To resolve this issue, add the following line to your `kitty.conf` file:
+> When using the Kitty Keyboard Protocol, the <kbd>Ctrl-d</kbd> shortcut (used to quit secondary prompts) will no longer work. To resolve this issue, add the following line to your `kitty.conf` file:
 > ```sh
 > map control+d send_text kitty \x04
 > ```
