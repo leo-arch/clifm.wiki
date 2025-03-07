@@ -429,7 +429,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--color-links-as-target` | Colorize symbolic links using the target file color |
 | | `--cwd-in-title` | Print the current directory in the terminal window title |
 | | `--data-dir=DIR` | Load data files, such as plugins, color schemes, and default configuration files, from `DIR`. Usually, this directory is `/usr/local/share` or `/usr/share` |
-| | `--desktop-notifications` | Enable [desktop notifications](https://github.com/leo-arch/clifm/wiki/Specifics#desktop-notifications) |
+| | `--desktop-notifications[=STYLE]` | Set the [desktop notifications](https://github.com/leo-arch/clifm/wiki/Specifics#desktop-notifications) style. Supported values: `kitty`, `system` or `false` (prior to version 1.23.4, this option takes no value and defaults to `system`). |
 | | `--disk-usage` | Show disk usage for the filesystem the current directory belongs to (in the form `FREE/TOTAL (FREE_PERCENTAGE) FS_TYPE DEV_NAME`) |
 | | `--full-dir-size` | If running in long view mode, print the size of directories _and their contents_ |
 | | `--fuzzy-algo` | Fuzzy matching algorithm: either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Defaults to `2` |

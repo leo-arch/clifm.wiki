@@ -1377,11 +1377,13 @@ It could be a good idea to run with the `--disk-usage` command line switch to ke
 
 ## Desktop notifications
 
-Errors, warnings, and notices are sent to the notification daemon instead of being printed immediately before the next prompt.
+Errors, warnings, and notices are displayed using dekstop notificationsi nstead of being printed immediately before the next prompt.
 
-To enable this feature use the `--desktop-notifications` command line flag or set `DesktopNotifications` to `true` in the configuration file (<kbd>F10</kbd>).
+To enable this feature use the `--desktop-notifications` command line flag or the `DesktopNotifications` option in the configuration file (<kbd>F10</kbd>). Supported values are: `kitty`, `system`, or `false`. 
 
-Notifications are sent using the following command:
+If set to `kitty`, notifications are displayed using the [Kitty Notifications Protocol](https://sw.kovidgoyal.net/kitty/desktop-notifications/) (requires the Kitty terminal or a terminal supporting this protocol).
+
+If set to `system`, notifications are displayed using one of the following commands:
 
 | OS | Command |
 | --- | --- |
