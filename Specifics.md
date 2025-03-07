@@ -1377,7 +1377,7 @@ It could be a good idea to run with the `--disk-usage` command line switch to ke
 
 ## Desktop notifications
 
-Errors, warnings, and notices are displayed using dekstop notificationsi nstead of being printed immediately before the next prompt.
+Errors, warnings, and notices are displayed using dekstop notifications instead of being printed immediately before the next prompt.
 
 To enable this feature use the `--desktop-notifications` command line flag or the `DesktopNotifications` option in the configuration file (<kbd>F10</kbd>). Supported values are: `kitty`, `system`, or `false`. 
 
