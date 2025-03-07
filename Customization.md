@@ -1189,12 +1189,12 @@ Almost every aspect of the list of files can be customized to make this list loo
 | Columns | _enabled_ | `--no-columns` | | `cl`, `columns` | |
 | [Colors](#colors) | _enabled_ | `--no-colors` | `ColorScheme` | `cs`, `colorscheme` | |
 | Count files in directories | _enabled_ | `--no-files-counter` | `FilesCounter` | `fc` | |
-| Directories first | _true_ | `-f`, `--no-dirs-first`, and `-F`, `--dirs-first` | `ListDirsFirst` | `ff`, `dirs-first` | <kbd>Alt-g</kbd> |
+| Directories first | _true_ | `-f`, `--no-dirs-first`, and `-F`, `--dirs-first` | `ListDirsFirst` | `ff`, `dirs-first` | <kbd>Alt+g</kbd> |
 | [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) | _disabled_ | `--icons` | `Icons` | `icons` | |
-| Sorting method | _name_ | `-z`, `--sort` | `Sort`, `SortReverse` | `st`, `sort` | <kbd>Alt-z</kbd>, <kbd>Alt-x</kbd> |
+| Sorting method | _name_ | `-z`, `--sort` | `Sort`, `SortReverse` | `st`, `sort` | <kbd>Alt+z</kbd>, <kbd>Alt+x</kbd> |
 | Case (in)sensitive list | _Insensitive_ | `-i`, `--no-case-sensitive`, and `-I`, `--case-sensitive` | `CaseSensitiveList` | |
-| Hidden files | _Not shown_ | `-a`, `--no-hidden`, and `-A`, `--show-hidden` | `ShowHiddenFiles` | `hh`, `hidden` | <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> |
-| Long/detail view | _normal view_ | `-L`, `--long-view` | `LongView` | `ll` | <kbd>Alt-l</kbd>|
+| Hidden files | _Not shown_ | `-a`, `--no-hidden`, and `-A`, `--show-hidden` | `ShowHiddenFiles` | `hh`, `hidden` | <kbd>Alt+i</kbd>, <kbd>Alt+.</kbd> |
+| Long/detail view | _normal view_ | `-L`, `--long-view` | `LongView` | `ll` | <kbd>Alt+l</kbd>|
 | Filter files | _No filter_ | | `Filter` | `ft`, `filter` | |
 | Max displayed files | _No limit_ | `--max-files` | `MaxFiles` | `mf` | |
 
@@ -1215,7 +1215,7 @@ Refer to the following sections for more information about each of these options
 <!---
 However, they can be freely modified using the `kb edit` command (or pressing <kbd>F9</kbd>) or editing the keybindings file to your liking. See the [files](https://github.com/leo-arch/clifm/wiki/Specifics#files) section.
 
-The GNU emacs notation is the main way to setup your keybindings. For example, `\C-a` for <kbd>Control-A</kbd> or `\C-\M-x` for <kbd>Control-Alt-X</kbd>.
+The GNU emacs notation is the main way to setup your keybindings. For example, `\C-a` for <kbd>Control-A</kbd> or `\C-\M-x` for <kbd>Control+Alt+X</kbd>.
 
 When special keys like function or arrow keys are involved, the thing is a bit more tricky. Since **clifm** does not depend on the curses library, keybindings are set up via [ANSI escape codes](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797), for example, `\[17~` for <kbd>F6</kbd> key. The two main difficulties with ANSI escape codes are: 1) They are not intuitive at all, and 2) They vary depending on the terminal emulator used. This is why we provide a plugin (`kbgen`) to more easily configure your keybindings.
 
@@ -1252,7 +1252,7 @@ open-config:\e[24~ (Symbol)
 
 ### Readline keybindings
 
-Keybindings provided by `readline` (e.g. <kbd>Ctrl-a</kbd>, to move the cursor to the beginning of the line, or <kbd>Ctrl-e</kbd>, to move it to the end) are controlled via a custom configuration file to prevent conflicts with **clifm**'s own keybindings. This file, `readline.clifm`, is located in the main configuration directory (usually, `~/.config/clifm`) and can be customized using the same rules used by readline's `inputrc` file. See http://tiswww.case.edu/php/chet/readline/readline.html#SEC9. 
+Keybindings provided by `readline` (e.g. <kbd>Ctrl+a</kbd>, to move the cursor to the beginning of the line, or <kbd>Ctrl+e</kbd>, to move it to the end) are controlled via a custom configuration file to prevent conflicts with **clifm**'s own keybindings. This file, `readline.clifm`, is located in the main configuration directory (usually, `~/.config/clifm`) and can be customized using the same rules used by readline's `inputrc` file. See http://tiswww.case.edu/php/chet/readline/readline.html#SEC9. 
 
 If this file cannot not be found for any reason, `readline` falls back to `~/.inputrc`, and then to `/etc/inputrc`. 
 
@@ -1268,7 +1268,7 @@ If this file cannot not be found for any reason, `readline` falls back to `~/.in
 plugin1=myplugin.sh
 ```
 
-**3)** Set a keybinding for `pluginx` using the `kb edit` command. For example: `plugin1:\M-7`, that is to say, `Alt-7`.
+**3)** Set a keybinding for `pluginx` using the `kb edit` command. For example: `plugin1:\M-7`, that is to say, `Alt+7`.
 
 For a concrete example take a look at [this discussion](https://github.com/leo-arch/clifm/discussions/302).
 
@@ -1291,10 +1291,10 @@ clifm -k /path/to/keybindings/file --kitty-keys
 ```
 
 > [!NOTE]
-> You may also need to update your readline  configuration file. Download the [current file](https://github.com/leo-arch/clifm/blob/master/misc/readline.clifm) and copy it to `~/.config/clifm`. This file adds bindings for the most common functions (such as <kbd>Ctrl-k</kbd>, <kbd>Ctrl-a</kbd>, and <kbd>Ctrl-e</kbd>) using `CSI u` sequences. To add missing functions you can edit the file manually.
+> You may also need to update your readline  configuration file. Download the [current file](https://github.com/leo-arch/clifm/blob/master/misc/readline.clifm) and copy it to `~/.config/clifm`. This file adds bindings for the most common functions (such as <kbd>Ctrl+k</kbd>, <kbd>Ctrl+a</kbd>, and <kbd>Ctrl+e</kbd>) using `CSI u` sequences. To add missing functions you can edit the file manually.
 
 > [!IMPORTANT]
-> When using the Kitty Keyboard Protocol, the <kbd>Ctrl-d</kbd> shortcut (used to quit secondary prompts) will no longer work. To resolve this issue, add the following line to your `kitty.conf` file:
+> When using the Kitty Keyboard Protocol, the <kbd>Ctrl+d</kbd> shortcut (used to quit secondary prompts) will no longer work. To resolve this issue, add the following line to your `kitty.conf` file:
 > ```sh
 > map control+d send_text kitty \x04
 > ```

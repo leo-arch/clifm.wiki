@@ -84,7 +84,7 @@ If the **auto-suggestions** system is enabled, `Documents` will be automatically
 
 where the underscore represents the current cursor position.
 
-To accept the given suggestion, press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd>: the text typed so far will be automatically replaced by the corresponding suggestion.
+To accept the given suggestion, press <kbd>Right</kbd> or <kbd>Ctrl+f</kbd>: the text typed so far will be automatically replaced by the corresponding suggestion.
 
 For more information about the suggestions system, consult the [suggestions page](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions).
 
@@ -97,21 +97,21 @@ By default, and unlike the **ls**(1) shell command, **clifm** lists files automa
 | Action | Command | Keybinding
 |---|---|---|
 | Change directory to `DIR` | `DIR` / `ELN` | |
-| Change to `HOME` | `cd` / `~` | <kbd>Alt-e</kbd> / <kbd>Home</kbd> |
-| Change to / | `/` | <kbd>Alt-r</kbd> |
-| Go back | `b` | <kbd>Shift-Left</kbd> / <kbd>Alt-j</kbd> |
-| Go forward | `f` | <kbd>Shift-Right</kbd> / <kbd>Alt-k</kbd> | 
-| Switch workspaces | `ws[1-8]` | <kbd>Alt-[1-4]</kbd> |
-| Reprint files in current directory | `rf` / `.` | <kbd>Enter</kbd> / <kbd>Ctrl-r</kbd> |
-| Go to parent directory | `..` | <kbd>Shift-up</kbd> / <kbd>Alt-u</kbd> |
+| Change to `HOME` | `cd` / `~` | <kbd>Alt+e</kbd> / <kbd>Home</kbd> |
+| Change to / | `/` | <kbd>Alt+r</kbd> |
+| Go back | `b` | <kbd>Shift+Left</kbd> / <kbd>Alt+j</kbd> |
+| Go forward | `f` | <kbd>Shift+Right</kbd> / <kbd>Alt+k</kbd> | 
+| Switch workspaces | `ws[1-8]` | <kbd>Alt+[1-4]</kbd> |
+| Reprint files in current directory | `rf` / `.` | <kbd>Enter</kbd> / <kbd>Ctrl+r</kbd> |
+| Go to parent directory | `..` | <kbd>Shift+up</kbd> / <kbd>Alt+u</kbd> |
 | Jump to /some/deep/directory<sup>2</sup> | `j so dir` |
 | Go up 2 directories<sup>3</sup> | `...` | |
-| Bookmarks<sup>2</sup> | `bm` | <kbd>Alt-b</kbd> |
+| Bookmarks<sup>2</sup> | `bm` | <kbd>Alt+b</kbd> |
 | Change to pinned directory<sup>5</sup> | `,` | |
-| Change to mountpoint | `mp` | <kbd>Alt-m</kbd> |
-| Change to first visited directory | | <kbd>Ctrl-Alt-j</kbd> |
-| Change to last visited directory | | <kbd>Ctrl-Alt-k</kbd> |
-| Print directory history | `bh` / `fh` | <kbd>Alt-h</kbd> |
+| Change to mountpoint | `mp` | <kbd>Alt+m</kbd> |
+| Change to first visited directory | | <kbd>Ctrl+Alt+j</kbd> |
+| Change to last visited directory | | <kbd>Ctrl+Alt+k</kbd> |
+| Print directory history | `bh` / `fh` | <kbd>Alt+h</kbd> |
 
 **NOTES**
 
@@ -168,7 +168,7 @@ The URI file scheme for local filesystems is also supported. For example, `file:
 
 | Operation | Command | Keybinding
 | --- | --- | --- |
-| Create `FILE(s)` and/or `DIR(s)`<sup>1</sup> | `n FILE... DIR/...` | <kbd>Alt-n</kbd> |
+| Create `FILE(s)` and/or `DIR(s)`<sup>1</sup> | `n FILE... DIR/...` | <kbd>Alt+n</kbd> |
 | Open `FILE`<sup>2</sup> | `FILE` | |
 | Copy `FILE1` to `FILE2` | `c FILE1 FILE2`<sup>3</sup> | |
 | Copy `FILE` to a remote location | `cr FILE`<sup>3</sup> <sup>4</sup> | |
@@ -178,7 +178,7 @@ The URI file scheme for local filesystems is also supported. For example, `file:
 | Symlink `FILE2` to `FILE1` | `l FILE1 FILE2` | |
 | Trash `FILE`(s) | `t FILE...` | |
 | List trashed files | `t` | |
-| Restore (undelete) trashed files | `u` |  <kbd>Ctrl-Alt-u</kbd> |
+| Restore (undelete) trashed files | `u` |  <kbd>Ctrl+Alt+u</kbd> |
 | Empty the trash can | `t clear` | |
 | Remove `FILE` from trash | `t del` | |
 | Interactively change permissions of `FILE...` | `pc FILE...` |
@@ -190,19 +190,19 @@ The URI file scheme for local filesystems is also supported. For example, `file:
 | Toggle executable bit on `FILE...` | `te FILE...` | |
 | Export `FILE(s)` | `exp FILE...` | |
 | Select `FILE(s)` | `s FILE...` | |
-| Select all files in the current directory | `s * .*` | <kbd>Alt-a</kbd> |
-| Deselect all selected files | `ds *` | <kbd>Alt-d</kbd> |
-| Copy selected files to current directory | `c sel` | <kbd>Ctrl-Atl-v</kbd> |
+| Select all files in the current directory | `s * .*` | <kbd>Alt+a</kbd> |
+| Deselect all selected files | `ds *` | <kbd>Alt+d</kbd> |
+| Copy selected files to current directory | `c sel` | <kbd>Ctrl+Atl+v</kbd> |
 | Copy selected files to `DIR` | `c sel DIR` | | 
-| Move selected files to the current directory | `m sel` | <kbd>Ctrl-Alt-n</kbd> |
+| Move selected files to the current directory | `m sel` | <kbd>Ctrl+Alt+n</kbd> |
 | Move selected files to `DIR` | `m sel DIR` | |
-| Remove selected files | `r sel` | <kbd>Ctrl-Alt-d</kbd> |
-| Trash selected files | `t sel` | <kbd>Ctrl-Alt-t</kbd> | 
-| Bulk rename selected files | `br sel` | <kbd>Ctrl-Alt-r</kbd> |
-| Export selected files | `exp sel` | <kbd>Ctrl-Alt-e</kbd> |
-| Archive selected files | `ac sel` | <kbd>Ctrl-Alt-a</kbd> |
-| Open/change to last selected file | | <kbd>Ctrl-Alt-g</kbd> | |
-| Bookmark last selected file | | <kbd>Ctrl-Alt-b</kbd> |
+| Remove selected files | `r sel` | <kbd>Ctrl+Alt+d</kbd> |
+| Trash selected files | `t sel` | <kbd>Ctrl+Alt+t</kbd> | 
+| Bulk rename selected files | `br sel` | <kbd>Ctrl+Alt+r</kbd> |
+| Export selected files | `exp sel` | <kbd>Ctrl+Alt+e</kbd> |
+| Archive selected files | `ac sel` | <kbd>Ctrl+Alt+a</kbd> |
+| Open/change to last selected file | | <kbd>Ctrl+Alt+g</kbd> | |
+| Bookmark last selected file | | <kbd>Ctrl+Alt+b</kbd> |
 
 <sup>1</sup> [File templates](https://github.com/leo-arch/clifm/wiki/Introduction#n-new) are supported (regular files only).
 
@@ -224,7 +224,7 @@ Only two commands are involved: [t (standing for `trash`)](https://github.com/le
 | Trash `FILE`(s)<sup>1</sup> | `t FILE(s)`. E.g.: `t 1 file2 *.txt sel` |
 | List trashed files | `t` |
 | Permanently remove some trashed files<sup>2</sup> | `t del` | 
-| Restore (undelete) all trashed files | <kbd>Ctrl-Alt-u</kbd> |
+| Restore (undelete) all trashed files | <kbd>Ctrl+Alt+u</kbd> |
 | Restore (undelete) some trashed files<sup>3</sup> | `u`
 | Empty the trash can | `t clear` or `t empty` |
 
@@ -302,11 +302,11 @@ s ^[r|R].*d$ /etc/*.conf
 
 will select all files starting with either `r` or `R` and ending with `d` in the current working directory, plus all `.conf` files in the `/etc` directory. However, this use is discouraged if both patterns refer to the same directory, since the second one might override the result of the first one.
 
-It is important to note that glob expressions are evaluated before regular expressions, in such a way that any pattern that could be understood by both kinds of pattern matching mechanisms will be evaluated first according to the former, that is, as a glob expression. For example, `.*`, as regular expression, should match all files. However, since glob expressions are evaluated first, it will only match hidden files (files starting with a dot). To select all files using a glob expression, try `.* *`, or, with a regular expression: `^` or `(.*?)`. The keyboard shortcut <kbd>Alt-a</kbd> is also available to perform the same operation.
+It is important to note that glob expressions are evaluated before regular expressions, in such a way that any pattern that could be understood by both kinds of pattern matching mechanisms will be evaluated first according to the former, that is, as a glob expression. For example, `.*`, as regular expression, should match all files. However, since glob expressions are evaluated first, it will only match hidden files (files starting with a dot). To select all files using a glob expression, try `.* *`, or, with a regular expression: `^` or `(.*?)`. The keyboard shortcut <kbd>Alt+a</kbd> is also available to perform the same operation.
 
 The Selection Box is accessible to different instances of the program, provided they use the same profile (see the [profiles section](https://github.com/leo-arch/clifm/wiki/Specifics#profiles)). By default, indeed, each profile keeps a private Selection Box, being thus not accessible to other profiles. You can nonetheless modify this behavior via the `ShareSelbox` option in the configuration file. If the `ShareSelbox` option is enabled, selected files are stored in `~/.config/clifm/selbox.clifm`. Otherwise, the corresponding profiles directory is used instead: `~/.config/clifm/profiles/PROFILE/selbox.clifm` (this is the default).
 
-Use the `sb` command (or <kbd>Alt-s</kbd>) to show the entries currently contained in the `Selection Box`.
+Use the `sb` command (or <kbd>Alt+s</kbd>) to show the entries currently contained in the `Selection Box`.
 
 ### 2. Operating on selected files
 <p align="center"><img src="https://i.postimg.cc/TwdZxYb1/sel.gif"></p>
@@ -370,7 +370,7 @@ Marked selected files will be inserted in the place of `%f`. If `%f` is not spec
 #### 2.2 Deselecting files
 There are several ways of deselecting files, all of them involving the `ds` command:
 
-**a**. Enter `ds`: you'll be prompted to select files to be deselected. To deselect all selected files at once, enter `ds *` or press <kbd>Alt-d</kbd>.
+**a**. Enter `ds`: you'll be prompted to select files to be deselected. To deselect all selected files at once, enter `ds *` or press <kbd>Alt+d</kbd>.
 
 **b**. Type `ds <TAB>`: if running in FZF mode, you'll see the list of currently selected files. Mark (using the <kbd>TAB</kbd> key) those files to be deselected and then press <kbd>Enter</kbd>.
 
@@ -555,7 +555,7 @@ Type `/*<TAB>` to list previously used search patterns.
 
 <p align="center"><img src="https://i.postimg.cc/MHrbftNB/clifm-long-view.png"></p>
 
-By default, **clifm** lists only filenames. To toggle detail or long view mode press <kbd>Alt-l</kbd> or use the [`ll` command](https://github.com/leo-arch/clifm/wiki/Introduction#ll-lv). The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
+By default, **clifm** lists only filenames. To toggle detail or long view mode press <kbd>Alt+l</kbd> or use the [`ll` command](https://github.com/leo-arch/clifm/wiki/Introduction#ll-lv). The output is quite similar to that of the `ls -l` shell command, though it does not depends on [ls(1)](https://www.man7.org/linux/man-pages/man1/ls.1.html) at all.
 
 Available fields are:
 1. Filename
@@ -720,7 +720,7 @@ You can list, access, create, delete, and edit bookmarks from the command line a
 
 ### 2. The bookmarks screen
 
-With no argument, `bm` opens the bookmarks screen (<kbd>Alt-b</kbd> is also available). Here you can cd to the desired bookmark by entering either its ELN, shortcut, or name.
+With no argument, `bm` opens the bookmarks screen (<kbd>Alt+b</kbd> is also available). Here you can cd to the desired bookmark by entering either its ELN, shortcut, or name.
 
 In this screen you can also add, remove or edit your bookmarks by entering `e` to edit the bookmarks file (<kbd>F11</kbd> is available as well), which is simply a list of lines with this format:
 
@@ -794,21 +794,21 @@ A few important tips before starting:
 
 **2)** Always try <kbd>TAB</kbd>: [Tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) is available for many things.
 
-**3)** Pay attention to **clifm**'s `suggestions`: whenever a possible completion/expansion is available, `Gemini`, the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), will print it next to the current cursor position: if that is what you want, press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion: the text typed so far will be automatically replaced by the given suggestion. Otherwise, the suggestion will be ignored. You can disable suggestions via the `--no-suggestions` command line option or setting `Suggestions` to `false`in the configuration file. 
+**3)** Pay attention to **clifm**'s `suggestions`: whenever a possible completion/expansion is available, `Gemini`, the [auto-suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), will print it next to the current cursor position: if that is what you want, press <kbd>Right</kbd> or <kbd>Ctrl+f</kbd> to accept the suggestion: the text typed so far will be automatically replaced by the given suggestion. Otherwise, the suggestion will be ignored. You can disable suggestions via the `--no-suggestions` command line option or setting `Suggestions` to `false`in the configuration file. 
 
 ### Navigation
 | Command | Full description | Brief description |
 | --- | --- | --- |
 | `/etc` | [Change directory](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Change the current directory to `/etc`. The `cd` command could be used as well: `cd /etc` |
 | `5` | [Change directory](https://github.com/leo-arch/clifm/wiki/Introduction#filedir) | Change to the directory whose **ELN** is `5`. **TIP**: Press <kbd>TAB</kbd> (or just pay attention to the auto-suggestion) to make sure `5` is the directory you want: `5<TAB>` |
-| `bm net` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Change to the bookmark named `net` (the same can be achieved via `b:net`). You can also press <kbd>Alt-b</kbd> to open the bookmarks screen and select your bookmark from here. `bm <TAB>` / `b:<TAB>` can also be used to list available bookmarks |
+| `bm net` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Change to the bookmark named `net` (the same can be achieved via `b:net`). You can also press <kbd>Alt+b</kbd> to open the bookmarks screen and select your bookmark from here. `bm <TAB>` / `b:<TAB>` can also be used to list available bookmarks |
 | `j <TAB>` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je) | Navigate through the list of visited directories<sup>1</sup> |
 | `j xproj` | [Kangaroo](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-jo-je) | The `j` command allows you to fuzzy jump to already visited directories. In this example, jump to `~/media/data/docs/work/mike/xproject`, provided this directory has been already visited (that is, it is in the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroo-frecency-algorithm)). For more accuracy you can try `j mike xproj`. Tab completion and suggestions are available for this command to make the search easier. For example, `j xproj<TAB>` will list all directories in the jump database matching the given query, in this case, `xproj` |
-| `..` / <kbd>Shift-Up</kbd> / <kbd>Alt-u</kbd> | | Change to the parent directory |
+| `..` / <kbd>Shift+Up</kbd> / <kbd>Alt+u</kbd> | | Change to the parent directory |
 | `...` | [Fastback function](https://github.com/leo-arch/clifm/wiki/Introduction#fastback-function) | Each subsequent dot after the first two dots will be understood as an extra `/..`. In this case, we change to the parent directory of the current parent directory. Tab completion and suggestions are available |
 | `bd <TAB>` | [Backdir function](https://github.com/leo-arch/clifm/wiki/Introduction#bd) | Quickly change to any parent directory |
-| `b` / <kbd>Shift-left</kbd> / <kbd>Alt-j</kbd> | [Back](https://github.com/leo-arch/clifm/wiki/Introduction#b-back) / [Forth](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth) | Go back in the directory history list (the previously visited directory). **NOTE**: Enter `f`, or press <kbd>Shift-right</kbd> or <kbd>Alt-k</kbd> to go forth in the directory history list |
-| `ws2` / <kbd>Alt-2</kbd> | [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) | Switch to the second workspace. To go back to the first workspace, enter `ws1` or press <kbd>Alt-1</kbd> |
+| `b` / <kbd>Shift+left</kbd> / <kbd>Alt+j</kbd> | [Back](https://github.com/leo-arch/clifm/wiki/Introduction#b-back) / [Forth](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth) | Go back in the directory history list (the previously visited directory). **NOTE**: Enter `f`, or press <kbd>Shift+right</kbd> or <kbd>Alt+k</kbd> to go forth in the directory history list |
+| `ws2` / <kbd>Alt+2</kbd> | [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces) | Switch to the second workspace. To go back to the first workspace, enter `ws1` or press <kbd>Alt+1</kbd> |
 | `mp` | | Change to a mountpoint |
 | `pin dir` | | Pin the directory named `dir` |
 | `,` | | Change to the pinned directory |
@@ -832,9 +832,9 @@ A few important tips before starting:
 | `s *.c :my_project/` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select all C files in the directory `my_project/`. If `:dir` is omitted, the query is made in the current directory |
 | `s /media/*<TAB>` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) and [Wildcards expansion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) | Interactively select files in the directory `/media` using wildcards expansion (non-standard tab completion mode only, i.e., `fzf`, `fnf`, or `smenu`) |
 | `s 1-4 8 19-26` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Select multiple files in the current directory by ELN. `s <TAB>` is also allowed |
-| `sb` / <kbd>Alt-s</kbd> | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | List currently selected files |
-| `ds` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Deselect a few files. Use `ds *` or <kbd>Alt-d</kbd> to deselect all files at once |
-| `bm` / <kbd>Alt-b</kbd> | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Open the bookmarks screen. Here you can select the desired bookmark by entering the corresponding ELN, shortcut, or name.<sup>1</sup> You can also specify the desired bookmark in the command line as follows: `bm NAME`, where `NAME` is a bookmark name (tab completion is available: `bm <TAB>`) |
+| `sb` / <kbd>Alt+s</kbd> | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | List currently selected files |
+| `ds` | [Files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) | Deselect a few files. Use `ds *` or <kbd>Alt+d</kbd> to deselect all files at once |
+| `bm` / <kbd>Alt+b</kbd> | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Open the bookmarks screen. Here you can select the desired bookmark by entering the corresponding ELN, shortcut, or name.<sup>1</sup> You can also specify the desired bookmark in the command line as follows: `bm NAME`, where `NAME` is a bookmark name (tab completion is available: `bm <TAB>`) |
 | `bm add mydir/ md` | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) | Bookmark the directory named `mydir/` as `md`. Regular files can also be bookmarked. To delete a bookmark run `bm del NAME` or `bm del <TAB>` to select the bookmark name to be deleted<sup>1</sup> |
 | `ta *.pdf :mypdfs` | [Tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) | Tag all PDF files in the current directory as `mypdfs` |
 | `p t:mypdfs` | [Tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) | Print the file properties of all files tagged as `mypdfs` |
@@ -855,13 +855,13 @@ A few important tips before starting:
 ### Misc
 | Command | Full description | Brief description |
 | --- | --- | --- |
-| `rf` / <kbd>Enter</kbd> / <kbd>Ctrl-l</kbd> | | Clear/refresh the screen |
-| `ll` / <kbd>Alt-l</kbd> | [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) | Toggle detail/long view mode on/off |
-| `hh` / <kbd>Alt-.</kbd> | | Toggle hidden files on/off |
+| `rf` / <kbd>Enter</kbd> / <kbd>Ctrl+l</kbd> | | Clear/refresh the screen |
+| `ll` / <kbd>Alt+l</kbd> | [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) | Toggle detail/long view mode on/off |
+| `hh` / <kbd>Alt+.</kbd> | | Toggle hidden files on/off |
 | `config` / <kbd>F10</kbd> | [Configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#files) | View and/or edit the main configuration file |
-| <kbd>Alt-TAB</kbd> | [Usage analyzer](https://github.com/leo-arch/clifm/wiki/Specifics#disk-usage-analyzer) | Toggle the disk usage analyzer mode |
+| <kbd>Alt+Tab</kbd> | [Usage analyzer](https://github.com/leo-arch/clifm/wiki/Specifics#disk-usage-analyzer) | Toggle the disk usage analyzer mode |
 | `pf set test` | [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) | Change to the profile named `test`. If the profile does not exist, it will be created |
-| `st size rev` | [Sort files](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort) | Sort the current list of files by size in reverse order. You can use <kbd>Alt-z</kbd> and <kbd>Alt-x</kbd> to quickly switch the sorting order | 
+| `st size rev` | [Sort files](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort) | Sort the current list of files by size in reverse order. You can use <kbd>Alt+z</kbd> and <kbd>Alt+x</kbd> to quickly switch the sorting order | 
 | `actions` | [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) | List available actions/plugins |
 | `icons on` | [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) | Enable icons |
 | `q` | [Quit](https://github.com/leo-arch/clifm/wiki/Introduction#q-quit-exit-q) | I'm tired, quit |

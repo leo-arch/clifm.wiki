@@ -44,7 +44,7 @@ For more information see the [introductory section](https://github.com/leo-arch/
 
 **Files counter**: The amount of files contained by a given directory
 
-**Workspace indicator**: **Clifm** provides up to 8 workspaces, each with its own independent path. To switch workspaces use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws). Example: `ws 2` (to switch to the second workspace). <kbd>Alt-[1-4]</kbd> is also available.
+**Workspace indicator**: **Clifm** provides up to 8 workspaces, each with its own independent path. To switch workspaces use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws). Example: `ws 2` (to switch to the second workspace). <kbd>Alt+[1-4]</kbd> is also available.
 
 ---
 
@@ -66,7 +66,7 @@ Parent directories are created automatically if they don't exist. For instance, 
 
 ### :large_blue_diamond: How do I clear the screen?
 
-To clear the screen enter `rf` (`.` will also do the trick). You can also press <kbd>Enter</kbd> (on an empty line) or <kbd>Ctrl-l</kbd>.
+To clear the screen enter `rf` (`.` will also do the trick). You can also press <kbd>Enter</kbd> (on an empty line) or <kbd>Ctrl+l</kbd>.
 
 ---
 

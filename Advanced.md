@@ -115,7 +115,7 @@ plugin1=myplugin.sh
 plugin1:\M-7
 ```
 
-In this way, <kbd>Alt-7</kbd> will now execute `myplugin.sh`.
+In this way, <kbd>Alt+7</kbd> will now execute `myplugin.sh`.
 <br />
 
 ### C. Writing plugins
@@ -223,11 +223,11 @@ To customize the appearance of the preview window, use the `--preview-window` op
 
 | Key | Action |
 | --- | --- |
-| <kbd>Alt-p</kbd> | Toggle the preview window on/off |
-| <kbd>Ctrl-Up</kbd> / <kbd>Shift-Up</kbd> | Scroll the preview window up one line |
-| <kbd>Ctrl-Down</kbd> / <kbd>Shift-Down</kbd> | Scroll the preview window down one line |
-| <kbd>Alt-Up</kbd> | Scroll the preview window up one page |
-| <kbd>Alt-Down</kbd> | Scroll the preview window down one page |
+| <kbd>Alt+p</kbd> | Toggle the preview window on/off |
+| <kbd>Ctrl+Up</kbd> / <kbd>Shift+Up</kbd> | Scroll the preview window up one line |
+| <kbd>Ctrl+Down</kbd> / <kbd>Shift+Down</kbd> | Scroll the preview window down one line |
+| <kbd>Alt+Up</kbd> | Scroll the preview window up one page |
+| <kbd>Alt+Down</kbd> | Scroll the preview window down one page |
 
 Keybindings can be customized using the `--bind` option in the `FzfTabOptions` field in the color scheme file.
 
@@ -434,7 +434,7 @@ Used to permanently exclude/include hidden files (more specifically dotfiles) fr
 
 Use `-a`, `--show-hidden` to enable hidden files, and `-A`, `--no-hidden` to disable them.
 
-Use the `hh` command (or <kbd>Alt-.</kbd>) to toggle hidden files on/off on the fly.
+Use the `hh` command (or <kbd>Alt+.</kbd>) to toggle hidden files on/off on the fly.
 
 #### 1.b `.hidden` files
 
@@ -461,7 +461,7 @@ test*
 
 ### 2. Directories filter
 
-Use the <kbd>Alt-,</kbd> keybinding to toggle `list-directories-only` on/off. The `--only-dirs` command line flag can be used as well. 
+Use the <kbd>Alt+,</kbd> keybinding to toggle `list-directories-only` on/off. The `--only-dirs` command line flag can be used as well. 
 
 ### 3. Files filter (either by name or file type)
 
@@ -590,7 +590,7 @@ p =x =l
 The `=x` and `=l` expressions will be automatically expanded to executable files and symlinks respectively after pressing <kbd>Enter</kbd>. 
 
 <sup>1</sup> _Multi-selection is available if using the [fzf tab completion mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)_. \
-<sup>2</sup> <kbd>Alt-,</kbd> can also be used to toggle `list-directories-only` on/off.
+<sup>2</sup> <kbd>Alt+,</kbd> can also be used to toggle `list-directories-only` on/off.
 
 #### Available file type characters
 
@@ -682,11 +682,11 @@ The user can operate on these files as if they were any other regular file, sinc
 
 Once in the virtual directory, files are listed by default using only the base name of the target file. For example, if the target file is `/home/user/Downloads/myfile.tar.gz`, this file will be listed as `myfile.tar.gz`. If this file already exists in the virtual directory (because there is another target file with the same base name, say, `/home/user/Documents/tars/myfile.tar.gz`), a random six digits suffix will be appended to the file (for instance, `myfile.tar.gz.12Rgj6`).
 
-Since this listing mode does not allow the user to get a clear idea of the actual location of each listed file, a keybinding (by default <kbd>Alt-w</kbd>) is available to toggle short (base names only) and long filenames: in this latter case, filenames are listed using the full path to the target file, replacing slashes by colons (`:`). For example, if the target file is `/home/user/Downloads/myfile.tar.gz`, it will be listed in the virtual directory as `home:user:Downloads:myfile.tar.gz`.
+Since this listing mode does not allow the user to get a clear idea of the actual location of each listed file, a keybinding (by default <kbd>Alt+w</kbd>) is available to toggle short (base names only) and long filenames: in this latter case, filenames are listed using the full path to the target file, replacing slashes by colons (`:`). For example, if the target file is `/home/user/Downloads/myfile.tar.gz`, it will be listed in the virtual directory as `home:user:Downloads:myfile.tar.gz`.
  
 If you prefer the long names approach, you can use the `--virtual-dir-full-paths` command line flag. 
 
-**Tip**: If filenames are too long, specially if using the long name mode, you can toggle max name length on/off pressing <kbd>Ctrl-Alt-l</kbd>.
+**Tip**: If filenames are too long, specially if using the long name mode, you can toggle max name length on/off pressing <kbd>Ctrl+Alt+l</kbd>.
 
 **Note**: Since the virtual directory is deleted at program exit, the restore last path function is disabled when listing in this way.
 
@@ -752,7 +752,7 @@ If navigating the filesystem, you can quickly go back to the virtual directory u
 vt -d
 ```
 
-The navigation keys (see the [Navigation section](https://github.com/leo-arch/clifm/wiki/Common-Operations#navigation)) and the **CLIFM_VIRTUAL_DIR** environment variable are also available: <kbd>Shift-Left</kbd>/<kbd>Shift-Right</kbd> or `cd $CLIFM_VIRTUAL_DIR`.
+The navigation keys (see the [Navigation section](https://github.com/leo-arch/clifm/wiki/Common-Operations#navigation)) and the **CLIFM_VIRTUAL_DIR** environment variable are also available: <kbd>Shift+Left</kbd>/<kbd>Shift+Right</kbd> or `cd $CLIFM_VIRTUAL_DIR`.
 
 **Tip**: [Write an alias](https://github.com/leo-arch/clifm/wiki/Customization#aliases) to make this even easier:
 
@@ -804,7 +804,7 @@ Sometimes it is useful to have several open windows each running a terminal, and
 
 Using multiple terminal windows is not the only way though: you can also use some terminal multiplexer like Tmux, GNU Screen or [dvtm](https://github.com/martanne/dvtm).
 
-A better, because native, alternative to this procedure is the use of **clifm**'s [workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces): do not change windows, no even terminals; just switch workspaces with a single keybinding (`Alt-[1-4]`)!
+A better, because native, alternative to this procedure is the use of **clifm**'s [workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces): do not change windows, no even terminals; just switch workspaces with a single keybinding (`Alt+[1-4]`)!
 
 ---
 

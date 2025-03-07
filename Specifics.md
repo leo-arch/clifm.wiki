@@ -43,7 +43,7 @@ The following variables are read (if set) at initialization time:
 | `CLIFM_TEMPLATES_DIR` | Path the the file templates directory (used by the [`n` command](https://github.com/leo-arch/clifm/wiki/Introduction#n-new)). If unset, it falls back to **$XDG_TEMPLATES_DIR** (or `~/Templates` if unset). |
 | `CLIFM_HISTFILE` | Path to a custom commands history file. |
 | `CLIFM_FILTER` | Define a [files filter](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters). If set, this variable overrides the `Filter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). |
-| `CLIFM_SUDO_CMD` | Name of the authentication program to use (used to mount an archive, by the `prepend-sudo` function (bound by default to <kbd>Alt-v</kbd>) or to launch a new instance as root (`X` command). If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD). Example: `CLIFM_SUDO_CMD=doas clifm`. |
+| `CLIFM_SUDO_CMD` | Name of the authentication program to use (used to mount an archive, by the `prepend-sudo` function (bound by default to <kbd>Alt+v</kbd>) or to launch a new instance as root (`X` command). If not set, defaults to `sudo` (or `doas`, if compiled on OpenBSD). Example: `CLIFM_SUDO_CMD=doas clifm`. |
 | `SHELL` | An absolute path to the shell used by **clifm** to run external commands. Only shells defined in `/etc/shells` are allowed. |
 | `CLIFM_SHELL` | Same as `SHELL`, but specific to **clifm** (takes precedence over `SHELL`). |
 | `TERM` | Terminal type for which output is to be prepared. |
@@ -196,7 +196,7 @@ The following is the list of options provided by the configuration file:
 | `FullDirSize` | _false_ | When running in long view mode, print the size of directories and their contents. |
 | `FuzzyMatching` | _true_ | Enable fuzzy matching for filename/path completions and suggestions. |
 | `FuzzyAlgorithm` | _2_ | Either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Bear in mind, however, that `2` will falback to `1` if the qeury string contains no Unicode characters. |
-| `FzfPreview` | _true_ | Enable file previews for tab completion ([fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun). Set to `hidden` to start with the preview window hidden (toggle it via <kbd>Alt-p</kbd>). |
+| `FzfPreview` | _true_ | Enable file previews for tab completion ([fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun). Set to `hidden` to start with the preview window hidden (toggle it via <kbd>Alt+p</kbd>). |
 | `Histignore` | _^[q,Q]$\|^quit$\|^exit$\|^ .*\|^#.*\|^[0-9]+$\|^\\.+$_ | A regular expression to exclude command lines from the commands history list. The default value excludes: 1. exit commands (`q`, `Q`, `exit`, `quit`), 2. commands starting with a space character, 3. commented lines, 4. single numbers (ELNs), and 5. commands consisting only of dots (`.`, `..`, and backdir expressions (three or more consecutive dots). |
 | `Icons` | _false_ | Enable/disable icons. |
 | `IconsGap` | _1_ | Number of spaces between icons and filenames. Valid values: 0, 1, 2. |
@@ -721,9 +721,9 @@ Tab completion is available for the following commands/cases:
 
 <sup>1</sup> Press <kbd>TAB</kbd> to expand possible matches, then press <kbd>TAB</kbd> again over the desired entry to select it. Once desired entries are selected, press <kbd>Enter</kbd> or <kbd>Right</kbd>: selected entries will be inserted into the command line. The following keybindings are available:
 
-  **Ctrl-s**: select all entries \
-  **Ctrl-d**: deselect all entries \
-  **Ctrl-t**: toggle selected entries
+  **Ctrl+s**: select all entries \
+  **Ctrl+d**: deselect all entries \
+  **Ctrl+t**: toggle selected entries
 
 <sup>2</sup> Multi-selection, provided there is no slash in the query string, is available for the following commands: `ac`, `ad`, `bb`, `br`, `d`/`dup`, `p`/`pr`/`prop`, `r`, `s`, `t`/`tr`/`trash` , and `te`. 
 
@@ -874,9 +874,9 @@ To make it easier to identify which files are contained in a range, tab completi
 
 The white text before the cursor is what is actually typed so far, while the text after the cursor (here printed in a dimmed magenta color), is the suggested text.
 
-To accept the entire suggestion press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> (otherwise, keep typing and the suggestion will be ignored). The whole line will turn white (or whatever is the color you use for the text typed in the command line) and the cursor will be moved to the end of the line. Then you can press <kbd>Enter</kbd> as usual to execute the suggested command.
+To accept the entire suggestion press <kbd>Right</kbd> or <kbd>Ctrl+f</kbd> (otherwise, keep typing and the suggestion will be ignored). The whole line will turn white (or whatever is the color you use for the text typed in the command line) and the cursor will be moved to the end of the line. Then you can press <kbd>Enter</kbd> as usual to execute the suggested command.
 
-To accept the _first suggested word only_, press <kbd>Alt-Right</kbd> or <kbd>Alt-f</kbd>.
+To accept the _first suggested word only_, press <kbd>Alt+Right</kbd> or <kbd>Alt+f</kbd>.
 
 When looking for suggestions, `Gemini` will perform one or more of the following checks:
 
@@ -908,7 +908,7 @@ Bear in mind that suggestions for ELNs, aliases, bookmark names, the [jump funct
 
 <p align="center"><img src="https://i.postimg.cc/nVYG7YNy/suggestion-bm3.png"></p>
 
-When accepting the suggestion (by pressing <kbd>Right</kbd> or <kbd>Ctrl-f</kbd>), the string typed so far will be replaced by the corresponding suggestion.
+When accepting the suggestion (by pressing <kbd>Right</kbd> or <kbd>Ctrl+f</kbd>), the string typed so far will be replaced by the corresponding suggestion.
 
 #### Suggestion checks order
 
@@ -1166,7 +1166,7 @@ Note: The above image shows **clifm** running in the first workspace (`[1]`)
 
 **Clifm** supports up to eight workspaces (also known as `tabs`). Each workspace has its own persistent path (or current directory), though everything else, like profile, settings, and selected files, is shared among workspaces. Workspaces allows the user to easily switch between the most used directories: do one thing in a workspace and then switch to a second or third one to continue working.
 
-To switch between workspaces you can use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws) or press <kbd>Alt-[1-4]</kbd>. For example, to switch to workspace 3:
+To switch between workspaces you can use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws) or press <kbd>Alt+[1-4]</kbd>. For example, to switch to workspace 3:
 
 ```sh
 ws3
@@ -1174,7 +1174,7 @@ ws3
 
 or 
 
-<kbd>Alt-3</kbd>
+<kbd>Alt+3</kbd>
 
 Via the `WorkspaceNames` option in the configuration file you can name your workspaces whatever you like. For example, setting `WorkspaceNames` to `"1=α,2=β,3=γ"` you have the frist three workspaces named as the first three greek letters. Workspace names can be used in place of workspace numbers:
 
@@ -1231,17 +1231,17 @@ However, you can use private settings for workspaces using the `PrivateWorkspace
 | Option | Command/keybinding |
 | --- | --- |
 | `Color scheme` | `cs` |
-| `Dirs first` | `Alt-g` |
+| `Dirs first` | `Alt+g` |
 | `Files counter` | `fc` |
 | `Filter` | `ft` |
-| `Hidden files` | `Alt-.` |
-| `Long view` | `Alt-l` |
-| `Light mode` | `Alt-y` |
+| `Hidden files` | `Alt+.` |
+| `Long view` | `Alt+l` |
+| `Light mode` | `Alt+y` |
 | `Max files` | `mf` |
-| `Only dirs` | `Alt-,` |
+| `Only dirs` | `Alt+,` |
 | `Pager` | `pg` |
-| `Sort` | `st`, `Alt-z / Alt-x` |
-| `Toggle max name length` | `Ctrl-Alt-l` |
+| `Sort` | `st`, `Alt+z / Alt+x` |
+| `Toggle max name length` | `Ctrl+Alt+l` |
 
 Bear in mind:
 1. Workspace options set via autocommands (see point 1 in this section) override any of the above options.
@@ -1277,7 +1277,7 @@ To switch between profiles while running **clifm**, issue this command:
 pf set my_profile
 ```
 
-You can also use <kbd>Ctrl-Atl-o</kbd> and <kbd>Ctrl-Atl-p</kbd> to switch to the previous and next profile respectively.
+You can also use <kbd>Ctrl+Atl+o</kbd> and <kbd>Ctrl+Atl+p</kbd> to switch to the previous and next profile respectively.
 
 ### Deleting a profile
 
@@ -1295,7 +1295,7 @@ pf del my_profile
 
 In default or normal mode, [fstatat(3)](https://www.man7.org/linux/man-pages/man3/fstatat.3p.html) is used to gather information about listed files. Since this function, especially when executed hundreds (and even thousands) of times, is quite time consuming, the **light mode**<sup>1</sup> was implemented as an alternative listing process omitting all calls to this function. Compared to the normal mode, **clifm** in light mode list files **40% faster**.<sup>2</sup> <sup>3</sup>
 
-<sup>1</sup> Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file, the [`lm` command](https://github.com/leo-arch/clifm/wiki/Introduction#lm) or pressing <kbd>Alt-y</kbd>.
+<sup>1</sup> Enable the light mode using the `-y, --light-mode` command line option, the `LightMode` option in the configuration file, the [`lm` command](https://github.com/leo-arch/clifm/wiki/Introduction#lm) or pressing <kbd>Alt+y</kbd>.
 
 <sup>2</sup> When using the long view, however, and since we need to display files information, **fstatat**(3) will be used anyway, so that the speed bust is mostly lost.
 
@@ -1363,7 +1363,7 @@ Leave `inotiofywait` running and then launch **clifm** as usual (in stealth mode
 
 ## Disk usage analyzer
 
-When running in disk usage analyzer mode (`-t, --disk-usage-analyzer` or <kbd>Alt-TAB</kbd> / <kbd>Ctrl-Alt-i</kbd>) **clifm** allows you to navigate the files system having file sizes for each entry in the current directory in view: here you can operate on files as usual, for example, removing unneeded/old large files. It is equivalent to `--long-view --sort=size --full-dir-size --no-dirs-first`.
+When running in disk usage analyzer mode (`-t, --disk-usage-analyzer` or <kbd>Alt+Tab</kbd> / <kbd>Ctrl+Alt+i</kbd>) **clifm** allows you to navigate the files system having file sizes for each entry in the current directory in view: here you can operate on files as usual, for example, removing unneeded/old large files. It is equivalent to `--long-view --sort=size --full-dir-size --no-dirs-first`.
 
 The total size of the current directory, plus the name and size of the largest file, will be printed after the list of files.
 

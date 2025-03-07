@@ -132,7 +132,7 @@ This is the list of external applications used by **clifm**.
 | advcpmv, [wcp](https://github.com/wheybags/wcp), rsync | [Copy, move with progress bar](https://github.com/leo-arch/clifm/wiki/Advanced#cpmv-with-a-progress-bar) | Optional |
 | $CLIFM_SHELL \| $SHELL \| sh | Shell commands | Optional |
 | 7z, mount, dd, mkisofs, zstd, atool, archivemount | [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives) | Optional |
-| vlock (Linux) \| bashlock (macOS) \| lock(1) (BSD) \| peaclock (Haiku) | Lock terminal (<kbd>Alt-o</kbd>) | Optional |
+| vlock (Linux) \| bashlock (macOS) \| lock(1) (BSD) \| peaclock (Haiku) | Lock terminal (<kbd>Alt+o</kbd>) | Optional |
 | udevil \| udiskctl | [(Un)mount removable devices](https://github.com/leo-arch/clifm/wiki/Introduction#media) | Optional |
 | rsync | [Duplicate files](https://github.com/leo-arch/clifm/wiki/Introduction#d-dup) | Optional |
 | find | [Recursive search](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching) | Optional |
@@ -434,7 +434,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--full-dir-size` | If running in long view mode, print the size of directories _and their contents_ |
 | | `--fuzzy-algo` | Fuzzy matching algorithm: either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Defaults to `2` |
 | | `--fuzzy-matching` | Enable fuzzy matching for filename/path completions and suggestions |
-| | `--fzfpreview-hidden` | Enable [file previews for tab completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) with the preview window hidden (toggle it via <kbd>Alt-p</kbd>) |
+| | `--fzfpreview-hidden` | Enable [file previews for tab completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) with the preview window hidden (toggle it via <kbd>Alt+p</kbd>) |
 | | `--fzftab` | Use fzf for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) (default if `fzf` binary is found). | |
 | | `--fnftab` | Use fnf for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) | |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk) |
@@ -537,17 +537,17 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | | _FILE/DIR_ | Open _FILE_ or change to _DIR_. Auto-open (`ao`) and autocd (`acd`) must be set to on (default) | `/media` or `12` (provided `12` is a valid ELN) | [Here](#filedir) |
 | `/` | | _PATTERN [-filetype] [-x] [DIR]_ | Search for files | `/*.png` | [Here](#pattern) |
 | `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell | `;chmod 644 file` | [Here](#cmd-cmd) |
-| `ac`, `ad` | | _ELN/FILE..._ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl-Alt-a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad) |
+| `ac`, `ad` | | _ELN/FILE..._ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl+Alt+a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad) |
 | `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | `acd off` | [Here](#acd-autocd) |
 | | `actions` | _[list] [edit [APP]]_ | List actions or edit the actions file | `actions edit` | [Here](#actions) |
 | | `alias` | _[import FILE] [list] [NAME]_ | Print, list, or import aliases from FILE | `alias import ~/.bashrc` | [Here](#alias) |
 | `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open) |
 | | `auto` | _[list] [unset] [OPTION=VALUE],..._ | Set a temporary autocommand for the current directory | `auto lv=1,cs=nord` | [Here](#auto) |
-| `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift-Left</kbd> or <kbd>Alt-j</kbd> | [Here](#b-back) |
+| `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift+Left</kbd> or <kbd>Alt+j</kbd> | [Here](#b-back) |
 | `bb` | `bleach` | _ELN/FILE..._ | Rename filenames using only ASCII characters | `bb Downloads/*` | [Here](#bb-bleach) |
 | `bd` | | _NAME_ | Change to parent directory matching _NAME_ | `bd git` | [Here](#bd) |
 | `bl` | | _ELN/FILE..._ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl) |
-| `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [NAME]_ | Manage bookmarks | `bm mybookmark` - <kbd>Alt-b</kbd> | [Here](#bm-bookmarks) |
+| `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [NAME]_ | Manage bookmarks | `bm mybookmark` - <kbd>Alt+b</kbd> | [Here](#bm-bookmarks) |
 | `br` | `bulk` | _ELN/FILE... [:EDITOR]_ | Bulk rename files | `br sel` | [Here](#br-bulk) |
 |  `c`, `m`, `r`, `md` | | | Copy, move/rename, delete files, and create directories respectively | `m 34 2` (move the file whose ELN is `34` to the directory whose ELN is `2`) | [Here](#c-m-md-r) |
 | | `colors` | | Print the list of currently used color codes | `colors` | [Here](#colors) |
@@ -558,16 +558,16 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `cs` | `colorschemes` | _[edit [APP]] [name] [preview] [check-ext] [COLORSCHEME]_ | List, set or edit color schemes | `cs nord` (change color scheme to `nord`) | [Here](#cs-colorschemes) |
 | `d` | `dup` | _FILE..._ | Duplicate files | `d file1 file2` | [Here](#d-dup) |
 | `dh` | | _[STRING] [PATH] [!ELN]_ | Access the directory history list | `dh <TAB>` | [Here](#dh) |
-| `ds` | `desel` | _[*, a, all] [FILE ...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt-d</kbd> | [Here](#ds-desel) |
-| `exp` | | _[FILE...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl-Alt-e</kbd> | [Here](#exp) |
+| `ds` | `desel` | _[*, a, all] [FILE ...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt+d</kbd> | [Here](#ds-desel) |
+| `exp` | | _[FILE...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl+Alt+e</kbd> | [Here](#exp) |
 | `ext` | | _[on, off, status]_ | Toggle external commands on/off | `ext off` | [Here](#ext) |
-| `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | `f` - <kbd>Shift-Right</kbd> or <kbd>Alt-k</kbd> | [Here](#f-forth) |
-| `fc` | | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt-g</kbd> | [Here](#fc) |
-| `ff` |  `dirs-first` | _[on, off, status]_ | Toggle list directories first on/off | `ff on` - <kbd>Alt-g</kbd> | [Here](#ff-dirs-first) |
+| `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | `f` - <kbd>Shift+Right</kbd> or <kbd>Alt+k</kbd> | [Here](#f-forth) |
+| `fc` | | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt+g</kbd> | [Here](#fc) |
+| `ff` |  `dirs-first` | _[on, off, status]_ | Toggle list directories first on/off | `ff on` - <kbd>Alt+g</kbd> | [Here](#ff-dirs-first) |
 | `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman | `fs` | [Here](#fs) |
 | `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter) |
 | `fz` | | _[on, off]_ | Toggle full directory size on/off (only for long view mode) | `fz on` | [Here](#fz) |
-| `hf, hh` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hh` - <kbd>Alt-.</kbd> | [Here](#hf-hh-hidden) |
+| `hf, hh` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hh` - <kbd>Alt+.</kbd> | [Here](#hf-hh-hidden) |
 | | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons) |
 | `j`, `jc`, `jl`, `jp`, `je` | | | Directory jumper | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-je) |
@@ -575,15 +575,15 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `kk` | | | Toggle max-filename-len | | [Here](#kk) |
 | `kb` | `keybinds` | _[list] [edit [APP]] [conflict] [reset] [readline]_ | Handle keybindings | `kb edit` -  <kbd>F9</kbd> | [Here](#kb-keybinds) |
 | `l`, `le` | | | Create/edit symbolic links | `l target_file link_name`  | [Here](#l-le) |
-| `ll`, `lv` | | | Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) | `ll` - <kbd>Alt-l</kbd> | [Here](#ll-lv) |
-| `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt-y</kbd> | [Here](#lm) |
+| `ll`, `lv` | | | Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) | `ll` - <kbd>Alt+l</kbd> | [Here](#ll-lv) |
+| `lm` | | _[on, off]_ | Toggle the [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) on/off | `lm on` - <kbd>Alt+y</kbd> | [Here](#lm) |
 | | `log` | _[cmd, msg [list, on, off, status, clear]]_ | Enable, disable, clear, list or check status of program logs | `log` | [Here](#log) |
 | | `media` | | Handle storage devices | `media` | [Here](#media) | 
 | `mf` | | _[NUM, unset]_ | List only up to _NUM_ files (`unset` removes the limit) | `mf 20` | [Here](#mf) |
 | `mm` | `mime` | _[open FILE] [info FILE] [edit] [import]_ | Manage default opening applications | `mm info 12`, `mm edit` - <kbd>F6</kbd> | [Here](#mm-mime) |
-| `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint | `mp` - <kbd>Alt-m</kbd> | [Here](#mp-mountpoints) |
-| `msg` | `messages` | _[clear]_ | List or clear program messages | `msg clear` - <kbd>Alt-t</kbd> | [Here](#msg-messages) |
-| `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories | `n file` or `n dir/` - <kbd>Alt-n</kbd> | [Here](#n-new) |
+| `mp` | `mountpoints` | | List available mountpoints and change the current working directory to the selected mountpoint | `mp` - <kbd>Alt+m</kbd> | [Here](#mp-mountpoints) |
+| `msg` | `messages` | _[clear]_ | List or clear program messages | `msg clear` - <kbd>Alt+t</kbd> | [Here](#msg-messages) |
+| `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories | `n file` or `n dir/` - <kbd>Alt+n</kbd> | [Here](#n-new) |
 | | `net` | _[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]_ | Manage remote filesystems | `net mount smb_work` | [Here](#net) |
 | `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ | `o5` | [Here](#o-open) |
 | `oc` | | _FILE..._ | Interactively change files ownership | `oc file.txt` | [Here](#oc) |
@@ -592,30 +592,30 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `p` | `prop` | _FILE..._ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-prop) |
 | | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
 | `pc` | | _FILE..._ | Interactively change files permissions | `pc file.txt` | [Here](#pc) |
-| `pf` | `profile` | _[list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl-Alt-[o/p]</kbd> | [Here](#pf-profile) |
+| `pf` | `profile` | _[list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]_ | Handle profiles | `pf set myprofile` - <kbd>Ctrl+Alt+[o/p]</kbd> | [Here](#pf-profile) |
 | `pg` | `pager` | _[on, off, status, NUM]_ | Handle _[Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager)_, the built-in pager | `pg` | [Here](#pg-pager) |
 | | `pin` | _[FILE/DIR]_ | Pin a file or directory | `pin DIR` | [Here](#pin) |
 | | `prompt` | _[set NAME, list, edit, reload, unset]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt) |
 | `q`, `Q`, | `quit`, `exit` | | Gracefully quit **clifm**. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
-| `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` | `rf` - <kbd>Ctrl-r</kbd> | [Here](#rf-refresh) |
+| `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` | `rf` - <kbd>Ctrl+r</kbd> | [Here](#rf-refresh) |
 | `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file | `rl` | [Here](#rl-reload) |
 | `rr` | | _[DIR] [:EDITOR]_ | Bulk remove files via a text editor | `rr mydir :vi` | [Here](#rr) | 
 | `s` | `sel` | _ELN/FILE... [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel) |
-| `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt-s</kbd> | [Here](#sb-selbox) |
+| `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt+s</kbd> | [Here](#sb-selbox) |
 | | `splash` | | Show the splash screen | `splash` | [Here](#splash) |
-| `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt-[x/z]</kbd> | [Here](#st-sort) |
+| `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt+[x/z]</kbd> | [Here](#st-sort) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
 | `t` | `trash` | _[ELN/FILE ... n] [list] [clear, empty] [del [FILE(s)]]_ | Move files to the trash can | `t34` | [Here](#t-trash) |
 | | `tag` | _[add, del, list, list-full, merge, new, rename, untag] [FILE]... [[:]TAG]_ | Main command of the files tagging system | `tag add file1 file2 :images` | [Here](#tag) |
 | `te` | | _FILE..._ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te) |
 | | `tips` | |  Print the list of **clifm** tips | `tips` | [Here](#tips) |
-| `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt-u</kbd> | [Here](#u-undel-untrash) |
+| `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt+u</kbd> | [Here](#u-undel-untrash) |
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
 | `vv` | | _FILE... DIR_ | Copy _FILE(s)_ to _DIR_ and bulk rename them at once | `vv sel mydir` | [Here](#vv) |
 | `ver` | `version` | | Show **clifm** version details | `ver` | [Here](#ver-version) |
 | | `view` | _[edit [APP] \| purge]_ | Preview files in the current directory in full screen | `view` | [Here](#view) |
-| `ws` | | _[NUM/NAME, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt-n</kbd>, where `n` is the workspace number | [Here](#ws) |
-| `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of **clifm** (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl-x</kbd> | [Here](#x-x) |
+| `ws` | | _[NUM/NAME, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt+n</kbd>, where `n` is the workspace number | [Here](#ws) |
+| `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of **clifm** (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl+Alt+x</kbd> | [Here](#x-x) |
 
 **NOTE**: Some shell builtin commands have been implemented to make them work in **clifm**: `pwd`, `export`, `unset`, and `umask`. For more information use the `--help` option with any of these commands.
 
@@ -963,7 +963,7 @@ Unlike `cd ..`, which sends you to the parent directory of the current directory
 
 Finally, you can also clear this history list by typing `b clear`.
 
-If you want to go forth, instead of backwards, in the directory history list, use the [forth command](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth): in short, enter `f` or press <kbd>Shift-Right</kbd> (or <kbd>Alt-k</kbd>).
+If you want to go forth, instead of backwards, in the directory history list, use the [forth command](https://github.com/leo-arch/clifm/wiki/Introduction#f-forth): in short, enter `f` or press <kbd>Shift+Right</kbd> (or <kbd>Alt+k</kbd>).
 
 To prevent directories from being added to the directory history list, use the [DirhistIgnore](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) option in the main configuration file.
 
@@ -1392,7 +1392,7 @@ Basic usage of the `j` command:
 
 <sup>1</sup> Both the slash and te backslash could be used together in one command. For example, `j a\ b/` tells `Kangaroo` to search for an entry whose first path segment contains `a` and whose last segment contains `b`.
 
-**NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, **clifm** will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, press <kbd>Right</kbd> or <kbd>Ctrl-f</kbd> to accept the suggestion. Otherwise, it will be ignored. You can also use tab completion to print the list of matches for the current query string. For example: `j - c`<kbd>TAB</kbd> to list all entries in the directory history list containing a dash (`-`) and a `c`.
+**NOTE**: Since it is not always obvious or easy to know where exactly a query string will take you, **clifm** will print, at the right of the cursor, the path matched by `Kangaroo` as you type. If the suggested path is the actually intended path, press <kbd>Right</kbd> or <kbd>Ctrl+f</kbd> to accept the suggestion. Otherwise, it will be ignored. You can also use tab completion to print the list of matches for the current query string. For example: `j - c`<kbd>TAB</kbd> to list all entries in the directory history list containing a dash (`-`) and a `c`.
 
 **NOTE 2**: To prevent directories from being added to the database, use the [DirhistIgnore](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) option in the main configuration file.
 
@@ -1449,13 +1449,13 @@ b. (since version `1.17`) Edit the jump database (via either `je` or `j --edit`)
 
 #### **k**
 
-If running in long view, toggle follow-symbolic-links on/off (<kbd>Alt-+</kbd> is also available). To run **clifm** with this option enabled from the start, use the `-L,--follow-symlinks-long` command line switch.
+If running in long view, toggle follow-symbolic-links on/off (<kbd>Alt++</kbd> is also available). To run **clifm** with this option enabled from the start, use the `-L,--follow-symlinks-long` command line switch.
 
 ---
 
 #### **kk**
 
-Toggle max-filename-len on/off (<kbd>Ctrl-Alt-l</kbd> is also available).
+Toggle max-filename-len on/off (<kbd>Ctrl+Alt+l</kbd> is also available).
 
 ---
 
@@ -1469,7 +1469,7 @@ This is [the list of default keybindings](https://github.com/leo-arch/clifm/wiki
 
 Type `kb bind <TAB>` to get the list of available functions.
 
-Enter `kb bind FUNCTION` to set FUNCTION to a new keybinding. For example, `kb bind previous-dir` to set a new keybinding for the `previous-dir` function. You'll see a little prompt: press the key combination you want to associate to the specified function and then press <kbd>Enter</kbd>. While in this prompt, press <kbd>Ctrl-d</kbd> to abort or <kbd>Ctrl-c</kbd> to clear the line. 
+Enter `kb bind FUNCTION` to set FUNCTION to a new keybinding. For example, `kb bind previous-dir` to set a new keybinding for the `previous-dir` function. You'll see a little prompt: press the key combination you want to associate to the specified function and then press <kbd>Enter</kbd>. While in this prompt, press <kbd>Ctrl+d</kbd> to abort or <kbd>Ctrl+c</kbd> to clear the line. 
 
 To manually edit the [keybindings file](https://github.com/leo-arch/clifm/blob/master/misc/keybindings.clifm), use the `edit` option (the file will be opened with `APP`, if specified, or with the default associated application otherwise).
 
@@ -1504,7 +1504,7 @@ The user is prompted to enter a new link target using the current target as temp
 
 #### **ll, lv**
 
-Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) (<kbd>Alt-l</kbd> is also available)
+Toggle [long/detail view mode](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) (<kbd>Alt+l</kbd> is also available)
 
 ---
 
@@ -1616,7 +1616,7 @@ n myfile mydir/
 
 Parent directories are created automatically if they do not exist. For instance, if you run `n dir/file` on an empty directory, the directory `dir` will be created before creating the regular file `file`. 
 
-If no filename is specified (same a <kbd>Alt-n</kbd>), the user will be prompted to enter one.
+If no filename is specified (same a <kbd>Alt+n</kbd>), the user will be prompted to enter one.
 
 #### File templates
 
@@ -1809,7 +1809,7 @@ A new prompt is displayed using the actual ownership of the file(s) to be edited
 
 ```sh
 oc 12
-Edit file ownership (Ctrl-d to quit)
+Edit file ownership (Ctrl+d to quit)
 > root:root
 ```
 
@@ -1879,7 +1879,7 @@ Both symbolic and octal notation for the new permission set are allowed. Example
 
 ```sh
 pc 12
-Edit file permissions (Ctrl-d to quit)
+Edit file permissions (Ctrl+d to quit)
 > rw-------
 ```
 
@@ -1919,7 +1919,7 @@ Arguments: **[on, off, once, status, NUM]**
 
 Run or set `Mas`, the built-in files pager.
 
-With no parameter, just run the pager (<kbd>Alt-0</kbd> is also available).
+With no parameter, just run the pager (<kbd>Alt+0</kbd> is also available).
 
 If set to `on`, run the pager whenever the list of files does no fit on the screen.
 
@@ -1985,7 +1985,7 @@ Gracefully quit **clifm**. Use `Q` to gracefully quit and enable the CD on quit 
 
 #### **rf, refresh**
 
-Refresh the screen, that is, reprint files in the current directory and update the prompt (<kbd>Ctrl-l</kbd> is also available). If the current directory is not accessible for any reason, `rf` will go up until it finds an accessible one, and  then will change to that directory.
+Refresh the screen, that is, reprint files in the current directory and update the prompt (<kbd>Ctrl+l</kbd> is also available). If the current directory is not accessible for any reason, `rf` will go up until it finds an accessible one, and  then will change to that directory.
 
 ---
 
@@ -2059,7 +2059,7 @@ Methods `10` and `11` sort by owner and group ID **names** _if using ID names in
 
 By default, files are sorted from less to more (e.g.: from `a` to `z` - if sorting by `name` or `version`). Use the `rev` option to invert this order. E.g.: `st rev` or `st atime rev`. Switch back to the previous ordering running `st rev` again.
 
-The <kbd>Alt-z</kbd> and <kbd>Alt-x</kbd> keybindings can be used to switch back and forth respectively between sorting orders.
+The <kbd>Alt+z</kbd> and <kbd>Alt+x</kbd> keybindings can be used to switch back and forth respectively between sorting orders.
 
 **NOTE**: Only `none`, `name`, `version`, `extension`, `inode`, and `type` are supported in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode).
 
@@ -2155,7 +2155,7 @@ Show **clifm** version details.
 
 Arguments: **[edit [APP] | purge]**
 
-Preview files in the current directory in full screen. **fzf**(1) is required. <kbd>Alt--</kbd> is also available.
+Preview files in the current directory in full screen. **fzf**(1) is required. <kbd>Alt+-</kbd> is also available.
 
 Since version 1.8.1, this command allows files selection. Mark files with <kbd>TAB</kbd> and then press <kbd>Enter</kbd> or <kbd>Right</kbd> to confirm: marked files will be automatically sent to the Selection box.
 
@@ -2177,7 +2177,7 @@ Arguments: **[NUM/NAME, +, -]**
 
 **Clifm** offers up to eight workspaces, each with its own independent path.
 
-With no argument, the `ws` command prints the list of workspaces (names, if defined) and its corresponding paths, highlighting the current workspace. Use `NUM` to switch to workspace _NUM_, _NAME_ to swith to the workspace named _NAME_, the plus sign (`+`) to switch to the next workspace, and the minus sign (`-`) to switch to the previous workspace. Four keyboard shortcuts are available to easily switch to any of the first four workspaces: <kbd>Alt-[1-4]</kbd>.
+With no argument, the `ws` command prints the list of workspaces (names, if defined) and its corresponding paths, highlighting the current workspace. Use `NUM` to switch to workspace _NUM_, _NAME_ to swith to the workspace named _NAME_, the plus sign (`+`) to switch to the next workspace, and the minus sign (`-`) to switch to the previous workspace. Four keyboard shortcuts are available to easily switch to any of the first four workspaces: <kbd>Alt+[1-4]</kbd>.
 
 Every time an empty workspace is created, it starts in the path to the workspace from which it was invoked (in other words, in the current working directory).
 
@@ -2201,63 +2201,63 @@ This function is only available for graphical environments.
 
 | Keyboard shortcut | Action | Name <sup>1</sup> |
 | --- | --- | --- |
-| <kbd>Ctrl-a</kbd>, <kbd>Home</kbd> | Move the cursor to the beginning of the line | |
-| <kbd>Ctrl-e</kbd>, <kbd>End</kbd> | Move the cursor to the end of the line | |
-| <kbd>Ctrl-Alt-j</kbd> | Switch to vi editing mode | |
-| <kbd>Ctrl-Alt-e</kbd> | Switch back to emacs editing mode | |
-| <kbd>Ctrl-f</kbd> | Move the cursor one character right, or accept the given suggestion if available | |
-| <kbd>Ctrl-b</kbd> | Move the cursor one character left | |
-| <kbd>Ctrl-k</kbd> | Delete line starting form current cursor position | |
-| <kbd>Alt-c</kbd>, <kbd>Ctrl-u</kbd> | Delete the entire line | `clear-line` |
-| <kbd>Alt-q</kbd> | Delete the last word<sup>2</sup> | |
-| <kbd>Ctrl-y</kbd> | Copy the line buffer to the clipboard<sup>3</sup> | |
-| <kbd>Up</kbd>, <kbd>Ctrl-p</kbd> | Move to the previous entry in the commands history | |
-| <kbd>Down</kbd>, <kbd>Ctrl-n</kbd> | Move to the next entry in the commands history | |
-| <kbd>Right</kbd>, <kbd>Ctrl-f</kbd> | Accept the entire suggestion | |
-| <kbd>Alt-Right</kbd>, <kbd>Alt-f</kbd> | Accept the first suggested word only | |
-| <kbd>Alt-n</kbd> | Create new file or directory | `create-file` |
-| <kbd>Alt-g</kbd> | Toggle list-directories-first | `dirs-first` |
-| <kbd>Alt-,</kbd> | Toggle list-only-directories | `only-dirs` |
-| <kbd>Alt-l</kbd> | Toggle long-view-mode | `toggle-long` |
-| <kbd>Alt-i</kbd>, <kbd>Alt-.</kbd> | Toggle hidden files | `toggle-hidden` |
-| <kbd>Alt-+</kbd> | Toggle follow-links (long view only) | `toggle-follow-links-long` |
-| <kbd>Ctrl-Alt-l</kbd> | Toggle max-filename-length | `toggle-max-name-len` |
-| <kbd>Ctrl-Alt-i</kbd>, <kbd>Alt-TAB</kbd> | Toggle disk usage analyzer mode | `toggle-disk-usage` |
-| <kbd>Alt-w</kbd> | Toggle full-path-filenames (virtual directories) | `toggle-virtualdir-full-paths` |
-| <kbd>Ctrl-l</kbd> | Refresh the screen (reprint files in current directory and update prompt) | `refresh-screen` |
-| <kbd>Alt-o</kbd> | Lock terminal | `lock` |
-| <kbd>Alt-t</kbd> | Clear program messages | `clear-msgs` |
-| <kbd>Alt-m</kbd> | List mountpoints | `mountpoints` |
-| <kbd>Alt-b</kbd> | Launch the Bookmark Manager | `bookmarks` |
-| <kbd>Alt-h</kbd> | Show directory history | `show-dirhist` |
-| <kbd>Alt-s</kbd> | Open the Selection Box | `selbox` |
-| <kbd>Alt--</kbd> | Preview files in the current directory (`view` command) | `launch-view` |
-| <kbd>Alt-a</kbd> | Select all files in the current directory | `select-all` |
-| <kbd>Alt-d</kbd> | Deselect all files | `deselect-all` |
-| <kbd>Alt-0</kbd> | Run MAS, the files pager, on the current directory | `run-pager` |
-| <kbd>Alt-p</kbd> | Change to the pinned directory | `pinned-dir` |
-| <kbd>Alt-1</kbd> | Switch to workspace 1 | `workspace1` |
-| <kbd>Alt-2</kbd> | Switch to workspace 2 | `workspace2` |
-| <kbd>Alt-3</kbd> | Switch to workspace 3 | `workspace3` |
-| <kbd>Alt-4</kbd> | Switch to workspace 4 | `workspace4` |
-| <kbd>Alt-r</kbd> | Change to the root directory | `root-dir` |
-| <kbd>Alt-e</kbd>, <kbd>Home</kbd> | Change to the home directory | `home-dir` |
-| <kbd>Alt-u</kbd>, <kbd>Shift-Up</kbd> | Change to the parent directory | `parent-dir` |
-| <kbd>Alt-j</kbd>, <kbd>Shift-Left</kbd> | Change to the previous visited directory | `previous-dir` |
-| <kbd>Alt-k</kbd>, <kbd>Shift-Right</kbd> | Change to the next visited directory | `next-dir` |
-| <kbd>Ctrl-Alt-o</kbd> | Switch to the previous profile | `previous-profile` |
-| <kbd>Ctrl-Alt-p</kbd> | Switch to the next profile | `next-profile` |
-| <kbd>Ctrl-Alt-a</kbd> | Archive selected files | `archive-sel` |
-| <kbd>Ctrl-Alt-e</kbd> | Export selected files | `export-sel` |
-| <kbd>Ctrl-Alt-r</kbd> | Rename selected files | `rename-sel` |
-| <kbd>Ctrl-Alt-d</kbd> | Remove selected files | `remove-sel` |
-| <kbd>Ctrl-Alt-t</kbd> | Trash selected files | `trash-sel` |
-| <kbd>Ctrl-Alt-v</kbd> | Copy selected files to the current directory | `paste-sel` (since 1.23.11 also `copy-sel`) |
-| <kbd>Alt-y</kbd> | Toggle light-mode | `toggle-light` |
-| <kbd>Alt-z</kbd> | Switch to previous sort method | `sort-previous` |
-| <kbd>Alt-x</kbd> | Switch to next sort method | `sort-next` |
-| <kbd>Ctrl-x</kbd> | Launch new instance of **clifm** | `new-instance` |
-| <kbd>Alt-v</kbd> | Prepend `CLIFM_SUDO_CMD` (typically `sudo` or `doas`) to the current command line | `prepend-sudo` |
+| <kbd>Ctrl+a</kbd>, <kbd>Home</kbd> | Move the cursor to the beginning of the line | |
+| <kbd>Ctrl+e</kbd>, <kbd>End</kbd> | Move the cursor to the end of the line | |
+| <kbd>Ctrl+Alt+j</kbd> | Switch to vi editing mode | |
+| <kbd>Ctrl+Alt+e</kbd> | Switch back to emacs editing mode | |
+| <kbd>Ctrl+f</kbd> | Move the cursor one character right, or accept the given suggestion if available | |
+| <kbd>Ctrl+b</kbd> | Move the cursor one character left | |
+| <kbd>Ctrl+k</kbd> | Delete line starting form current cursor position | |
+| <kbd>Alt+c</kbd>, <kbd>Ctrl+u</kbd> | Delete the entire line | `clear-line` |
+| <kbd>Alt+q</kbd> | Delete the last word<sup>2</sup> | |
+| <kbd>Ctrl+y</kbd> | Copy the line buffer to the clipboard<sup>3</sup> | |
+| <kbd>Up</kbd>, <kbd>Ctrl+p</kbd> | Move to the previous entry in the commands history | |
+| <kbd>Down</kbd>, <kbd>Ctrl+n</kbd> | Move to the next entry in the commands history | |
+| <kbd>Right</kbd>, <kbd>Ctrl+f</kbd> | Accept the entire suggestion | |
+| <kbd>Alt+Right</kbd>, <kbd>Alt+f</kbd> | Accept the first suggested word only | |
+| <kbd>Alt+n</kbd> | Create new file or directory | `create-file` |
+| <kbd>Alt+g</kbd> | Toggle list-directories-first | `dirs-first` |
+| <kbd>Alt+,</kbd> | Toggle list-only-directories | `only-dirs` |
+| <kbd>Alt+l</kbd> | Toggle long-view-mode | `toggle-long` |
+| <kbd>Alt+i</kbd>, <kbd>Alt+.</kbd> | Toggle hidden files | `toggle-hidden` |
+| <kbd>Alt++</kbd> | Toggle follow-links (long view only) | `toggle-follow-links-long` |
+| <kbd>Ctrl+Alt+l</kbd> | Toggle max-filename-length | `toggle-max-name-len` |
+| <kbd>Ctrl+Alt+i</kbd>, <kbd>Alt+Tab</kbd> | Toggle disk usage analyzer mode | `toggle-disk-usage` |
+| <kbd>Alt+w</kbd> | Toggle full-path-filenames (virtual directories) | `toggle-virtualdir-full-paths` |
+| <kbd>Ctrl+l</kbd> | Refresh the screen (reprint files in current directory and update prompt) | `refresh-screen` |
+| <kbd>Alt+o</kbd> | Lock terminal | `lock` |
+| <kbd>Alt+t</kbd> | Clear program messages | `clear-msgs` |
+| <kbd>Alt+m</kbd> | List mountpoints | `mountpoints` |
+| <kbd>Alt+b</kbd> | Launch the Bookmark Manager | `bookmarks` |
+| <kbd>Alt+h</kbd> | Show directory history | `show-dirhist` |
+| <kbd>Alt+s</kbd> | Open the Selection Box | `selbox` |
+| <kbd>Alt+-</kbd> | Preview files in the current directory (`view` command) | `launch-view` |
+| <kbd>Alt+a</kbd> | Select all files in the current directory | `select-all` |
+| <kbd>Alt+d</kbd> | Deselect all files | `deselect-all` |
+| <kbd>Alt+0</kbd> | Run MAS, the files pager, on the current directory | `run-pager` |
+| <kbd>Alt+p</kbd> | Change to the pinned directory | `pinned-dir` |
+| <kbd>Alt+1</kbd> | Switch to workspace 1 | `workspace1` |
+| <kbd>Alt+2</kbd> | Switch to workspace 2 | `workspace2` |
+| <kbd>Alt+3</kbd> | Switch to workspace 3 | `workspace3` |
+| <kbd>Alt+4</kbd> | Switch to workspace 4 | `workspace4` |
+| <kbd>Alt+r</kbd> | Change to the root directory | `root-dir` |
+| <kbd>Alt+e</kbd>, <kbd>Home</kbd> | Change to the home directory | `home-dir` |
+| <kbd>Alt+u</kbd>, <kbd>Shift+Up</kbd> | Change to the parent directory | `parent-dir` |
+| <kbd>Alt+j</kbd>, <kbd>Shift+Left</kbd> | Change to the previous visited directory | `previous-dir` |
+| <kbd>Alt+k</kbd>, <kbd>Shift+Right</kbd> | Change to the next visited directory | `next-dir` |
+| <kbd>Ctrl+Alt+o</kbd> | Switch to the previous profile | `previous-profile` |
+| <kbd>Ctrl+Alt+p</kbd> | Switch to the next profile | `next-profile` |
+| <kbd>Ctrl+Alt+a</kbd> | Archive selected files | `archive-sel` |
+| <kbd>Ctrl+Alt+e</kbd> | Export selected files | `export-sel` |
+| <kbd>Ctrl+Alt+r</kbd> | Rename selected files | `rename-sel` |
+| <kbd>Ctrl+Alt+d</kbd> | Remove selected files | `remove-sel` |
+| <kbd>Ctrl+Alt+t</kbd> | Trash selected files | `trash-sel` |
+| <kbd>Ctrl+Alt+v</kbd> | Copy selected files to the current directory | `paste-sel` (since 1.23.11 also `copy-sel`) |
+| <kbd>Alt+y</kbd> | Toggle light-mode | `toggle-light` |
+| <kbd>Alt+z</kbd> | Switch to previous sort method | `sort-previous` |
+| <kbd>Alt+x</kbd> | Switch to next sort method | `sort-next` |
+| <kbd>Ctrl+Alt+x</kbd> | Launch new instance of **clifm** | `new-instance` |
+| <kbd>Alt+v</kbd> | Prepend `CLIFM_SUDO_CMD` (typically `sudo` or `doas`) to the current command line | `prepend-sudo` |
 | <kbd>F1</kbd> | Go to the manpage | `show-manpage` |
 | <kbd>F2</kbd> | List commands | `show-cmds` |
 | <kbd>F3</kbd> | List keybindings | `show-kbinds` |
@@ -2286,7 +2286,7 @@ Some of the above keybindings might not work on your console/terminal emulator, 
 
 * _Haiku terminal_: Most of these keybindings will not work on the Haiku terminal, since <kbd>Alt</kbd> plays here the role <kbd>Ctrl</kbd> usually plays in most other systems (see the [Haiku documentation](https://www.haiku-os.org/docs/userguide/en/keyboard-shortcuts.html)). To fix this [set your custom keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings).
 
-* _Kernel built-in console_: Key sequences involving <kbd>Shift</kbd> (<kbd>Shift-Up</kbd>, <kbd>Shift-Left</kbd>, and <kbd>Shift-Right</kbd> in our case) will just not work. You can either bind the corresponding functions to another keybinding or use the alternative key sequences instead: <kbd>Alt-u</kbd>, <kbd>Alt-j</kbd>, and <kbd>Alt-k</kbd> respectively
+* _Kernel built-in console_: Key sequences involving <kbd>Shift</kbd> (<kbd>Shift+Up</kbd>, <kbd>Shift+Left</kbd>, and <kbd>Shift+Right</kbd> in our case) will just not work. You can either bind the corresponding functions to another keybinding or use the alternative key sequences instead: <kbd>Alt+u</kbd>, <kbd>Alt+j</kbd>, and <kbd>Alt+k</kbd> respectively
 
 #### 2) Keybindings are not bound/recognized by the console/terminal emulator:
 
@@ -2313,7 +2313,7 @@ keymap="us.clifm.kbd"
 ```
 **Note**: For more information about this issue, consult [this article](https://www.emacswiki.org/emacs/MetaKeyProblems) from the `EmacsWiki` \
 **Note 2**: **Clifm** provides a copy of [us.clifm.kbd](https://github.com/leo-arch/clifm/blob/master/misc/freebsd/us.clifm.kbd). For other keymaps, you need to manually create the keymap file as described here. \
-**Note 3**: If you prefer not to go through all this hassle, you can use <kbd>Esc</kbd> instead of <kbd>Alt</kbd>, for example, <kbd>Esc-.</kbd> instead of <kbd>Alt-.</kbd> to toggle hidden files on-off.
+**Note 3**: If you prefer not to go through all this hassle, you can use <kbd>Esc</kbd> instead of <kbd>Alt</kbd>, for example, <kbd>Esc-.</kbd> instead of <kbd>Alt+.</kbd> to toggle hidden files on-off.
 
 * On _OpenBSD_:
 1) Copy `/etc/examples/wsconsctl.conf` to `/etc` (if it does not already exist)
@@ -2324,7 +2324,7 @@ You might need to reboot the machine for changes to take effect.
 Add the `metaesc` flag to your current encoding in `/etc/wscons.conf`. Example: `encoding us.metaesc`
 You might need to reboot the machine for changes to take effect.
 
-**c)** _Konsole_ terminal emulator: If <kbd>Shift-Left</kbd> and <kbd>Shift-Right</kbd> are not already bound to any function, you need to bind them manually. Go to `Settings -> Edit current profile -> Keyboard -> Default (Xfree4)`, and add these values:
+**c)** _Konsole_ terminal emulator: If <kbd>Shift+Left</kbd> and <kbd>Shift+Right</kbd> are not already bound to any function, you need to bind them manually. Go to `Settings -> Edit current profile -> Keyboard -> Default (Xfree4)`, and add these values:
 ```sh
 Left+Shift	\E[1;2D
 Right+Shift	\E[1;2C
