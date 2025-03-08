@@ -801,7 +801,6 @@ A prompt code (for the regular, right, and warning prompts) is built following a
 | `\f` | Abbreviate every path component but the last to a single character. To change the number of displayed characters per path component, set the **CLIFM_PROMPT_F_DIR_LEN** environment variable to a value greater than zero (defaults to 1). To keep some path components unshortened, set the **CLIFM_PROMPT_F_FULL_LEN_DIRS** to a value greater than zero (defaults to 1). |
 | `\z` | Exit code of the last executed command (colored according to `xs` (success) and `xf` (failure) codes in the `InterfaceColors` section in the color scheme file) |
 | `\b` | Execution time of the last command (in seconds). Use the **CLIFM_PROMPT_B_MIN** environment variable to print times only if bigger than the specified value (defaults to 0, i.e., print always), and the **CLIFM_PROMPT_B_PRECISION** variable to print only the specified value of decimal places (defaults to 2). |
-| `\v` | (since 1.24.3) If running in vi editing mode, print `(ins)` or `(cmd)` if in insert or command mode respectively. |
 | `\y` | Print an `A` if an [autocommand](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) was executed in the current directory |
 | `\i` | The value of **CLIFMLVL** (number of nested instances of **clifm**) |
 | `\I` | Same as `\i`, but formatted as `(n)` (nothing is printed if **CLIFMLVL** is 1) |
@@ -841,6 +840,7 @@ Escape codes for prompt notifications, mostly used for custom prompts which need
 
 | Escape code | Description |
 | --- | --- |
+| `\v` | (since 1.24.3) If running in vi editing mode, print `(ins)` or `(cmd)` if in insert or command mode respectively. |
 | `\*` | `*` + amount of selected files |
 | `\%` | `T` + amount of trashed files |
 | `\#` | `R` if root user |
