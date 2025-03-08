@@ -2203,8 +2203,8 @@ This function is only available for graphical environments.
 | --- | --- | --- |
 | <kbd>Ctrl+a</kbd>, <kbd>Home</kbd> | Move the cursor to the beginning of the line | |
 | <kbd>Ctrl+e</kbd>, <kbd>End</kbd> | Move the cursor to the end of the line | |
-| <kbd>Ctrl+Alt+j</kbd> | Switch to vi editing mode | |
-| <kbd>Ctrl+Alt+e</kbd> | Switch back to emacs editing mode | |
+| <kbd>Ctrl+Alt+j</kbd> | Switch to the vi editing mode (since 1.24.4 this keybinding toggles the vi mode and <kbd>Ctrl+Alt+e</kbd> is unset) | `toggle-vi-mode` (since 1.24.4) |
+| <kbd>Ctrl+Alt+e</kbd> | Switch back to emacs mode (disabled since 1.24.4) | |
 | <kbd>Ctrl+f</kbd> | Move the cursor one character right, or accept the given suggestion if available | |
 | <kbd>Ctrl+b</kbd> | Move the cursor one character left | |
 | <kbd>Ctrl+k</kbd> | Delete line starting form current cursor position | |
