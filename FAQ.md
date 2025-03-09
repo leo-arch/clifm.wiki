@@ -15,6 +15,7 @@
 - [Opening applications](#large_blue_diamond-how-do-i-change-opening-applications)
 - [File/image previews](#large_blue_diamond-is-it-possible-to-preview-files)
 - [Color schemes](#large_blue_diamond-how-do-i-change-the-color-scheme)
+- [No colors](#large_blue_diamond-no-colors)
 - [Aliases](#large_blue_diamond-how-do-i-import-my-aliases)
 - [Keybindings for custom commands](#large_blue_diamond-keybindings-for-custom-commands)
 - [The shell](#large_blue_diamond-how-do-i-run-with-a-different-shell)
@@ -179,6 +180,17 @@ Enter `cs` (or `cs <TAB>`) to get a list of available color schemes.
 By default, **clifm** ships several themes, though more can be found in our [colors repository](https://github.com/leo-arch/clifm-colors).
 
 For more details and custom theming visit the [wiki](https://github.com/leo-arch/clifm/wiki/Customization#theming).
+
+---
+
+### :large_blue_diamond: No colors
+
+If the current terminal is not recognized, or it does not report color support, **clifm** will not use any color. To force the use of colors, set **$CLIFM_FORCE_COLOR** to the desired value (`8`, `16`, `256`, `truecolor` or `24bit`). For example, to force the use of a 256-color palette:
+
+```sh
+CLIFM_FORCE_COLOR=256 clifm 
+```
+**Note**: Prior to version 1.24.4, 8 colors are used, regardless of the value **$CLIFM_FORCE_COLOR** is set to.
 
 ---
 
