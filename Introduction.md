@@ -388,7 +388,7 @@ If not specified, the first workspace will be used. To start in a different work
 
 | Short | Long | Description |
 | --- | --- | --- |
-| `-a` | `--show-hidden` | Show hidden files |
+| `-a` | `--show-hidden[=VAL]` | Show hidden files. Since version 1.24.5, the following optional parameters are supported: `first`, `last`, `true`, and `false`. If no value is specified, this option defaults to `true`. |
 | `-A` | `--no-hidden` | Do not show hidden files |
 | `-b` | `--bookmarks-file=FILE` | Specify an alternative [bookmarks file](https://github.com/leo-arch/clifm/wiki/Specifics#bookmarks-file) |
 | `-c` | `--config-file=FILE` | Specify an alternative [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
@@ -2313,7 +2313,7 @@ keymap="us.clifm.kbd"
 ```
 **Note**: For more information about this issue, consult [this article](https://www.emacswiki.org/emacs/MetaKeyProblems) from the `EmacsWiki` \
 **Note 2**: **Clifm** provides a copy of [us.clifm.kbd](https://github.com/leo-arch/clifm/blob/master/misc/freebsd/us.clifm.kbd). For other keymaps, you need to manually create the keymap file as described here. \
-**Note 3**: If you prefer not to go through all this hassle, you can use <kbd>Esc</kbd> instead of <kbd>Alt</kbd>, for example, <kbd>Esc-.</kbd> instead of <kbd>Alt+.</kbd> to toggle hidden files on-off.
+**Note 3**: If you prefer not to go through all this hassle, you can use <kbd>Esc</kbd> instead of <kbd>Alt</kbd>, for example, <kbd>Esc+.</kbd> instead of <kbd>Alt+.</kbd> to toggle hidden files on/off.
 
 * On _OpenBSD_:
 1) Copy `/etc/examples/wsconsctl.conf` to `/etc` (if it does not already exist)
