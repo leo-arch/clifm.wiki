@@ -388,7 +388,7 @@ If not specified, the first workspace will be used. To start in a different work
 
 | Short | Long | Description |
 | --- | --- | --- |
-| `-a` | `--show-hidden[=VAL]` | Show hidden files. Since version 1.24.5, the following optional parameters are supported: `first`, `last`, `true`, and `false`. If no value is specified, this option defaults to `true`. |
+| `-a` | `--show-hidden[=VAL]` | Show hidden files. Since version 1.24.5, this option accepts optional parameters: `first`, `last`, `true`, and `false`. If no value is specified, it defaults to `true`. |
 | `-A` | `--no-hidden` | Do not show hidden files |
 | `-b` | `--bookmarks-file=FILE` | Specify an alternative [bookmarks file](https://github.com/leo-arch/clifm/wiki/Specifics#bookmarks-file) |
 | `-c` | `--config-file=FILE` | Specify an alternative [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) |
