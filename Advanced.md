@@ -918,7 +918,7 @@ Via the `--stat` and `--stat-full` command line switches, **clifm** works like t
 clifm --stat ~/Downloads
 ```
 
-or, if you prefer the full stat mode (symlinks are always dereferenced and directories size is computed recursively):
+or, if you prefer the full stat mode (symlinks are always dereferenced and directory sizes are computed recursively):
 
 ```sh
 clifm --stat-full ~/Downloads

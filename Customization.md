@@ -795,7 +795,7 @@ A prompt code (for the regular, right, and warning prompts) is built following a
 | `\T` | The time, in 12-hour HH:MM:SS format |
 | `\@` | The time, in 12-hour am/pm format |
 | `\A` | The time, in 24-hour HH:MM format |
-| `\w` | The full current working directory, with **$HOME** abbreviated with a tilde (`~`) |
+| `\w` | The full current directory, with **$HOME** abbreviated with a tilde (`~`) |
 | `\W` | The basename of the current working directory, with **$HOME** abbreviated with a tilde |
 | `\p` | A mix of the two above, it abbreviates the current working directory only if longer than 40 characters. To change this value set the **CLIFM_PROMPT_P_MAX_PATH** environment variable to a value greater than zero. |
 | `\f` | Abbreviate every path component but the last to a single character. To change the number of displayed characters per path component, set the **CLIFM_PROMPT_F_DIR_LEN** environment variable to a value greater than zero (defaults to 1). To keep some path components unshortened, set the **CLIFM_PROMPT_F_FULL_LEN_DIRS** to a value greater than zero (defaults to 1). |

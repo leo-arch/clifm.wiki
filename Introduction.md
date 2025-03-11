@@ -356,11 +356,11 @@ The following commands/keybindings are also available:
 | `cmd<TAB>` | Get the list of available commands together with a brief description (since version 1.9.2) |
 | `help TOPIC` | Get help for a given topic. Type `help <TAB>` to get a list of available help topics |
 | CMD `-h` / `--help` | Access the help section for the command `CMD` |
-| <kbd>F1</kbd> | Access the manpage (the full description/help is here) |
+| <kbd>F1</kbd> | Access the manpage (the complete description/help is here) |
 | <kbd>F2</kbd> | Jump to the **COMMANDS** section in the manpage |
 | <kbd>F3</kbd> | Jump to the **KEYBOARD SHORTCUTS** section |
 
-A convenient way of getting full information about **clifm** commands is via the `ih` action, bound by default to the interactive help plugin ([ihelp.sh](https://github.com/leo-arch/clifm/blob/master/plugins/ihelp.sh)).
+A convenient way of getting comprehensive information about **clifm** commands is via the `ih` action, bound by default to the interactive help plugin ([ihelp.sh](https://github.com/leo-arch/clifm/blob/master/plugins/ihelp.sh)).
 
 Type `ih` to run the plugin (it depends on [FZF](https://github.com/junegunn/fzf)) and select the command you want to obtain information about.
 
@@ -431,7 +431,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--data-dir=DIR` | Load data files, such as plugins, color schemes, and default configuration files, from `DIR`. Usually, this directory is `/usr/local/share` or `/usr/share` |
 | | `--desktop-notifications[=STYLE]` | Set the [desktop notifications](https://github.com/leo-arch/clifm/wiki/Specifics#desktop-notifications) style. Supported values: `kitty`, `system` or `false` (prior to version 1.23.4, this option takes no value and defaults to `system`). |
 | | `--disk-usage` | Show disk usage for the filesystem the current directory belongs to (in the form `FREE/TOTAL (FREE_PERCENTAGE) FS_TYPE DEV_NAME`) |
-| | `--full-dir-size` | If running in long view mode, print the size of directories _and their contents_ |
+| | `--full-dir-size` | Display recursive directory sizes (long view only) |
 | | `--fuzzy-algo` | Fuzzy matching algorithm: either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Defaults to `2` |
 | | `--fuzzy-matching` | Enable fuzzy matching for filename/path completions and suggestions |
 | | `--fzfpreview-hidden` | Enable [file previews for tab completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) with the preview window hidden (toggle it via <kbd>Alt+p</kbd>) |
@@ -446,10 +446,9 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--lscolors` | Read file colors from **LS_COLORS** (or the BSD-style **LSCOLORS**). Consult the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#color-support) for more information. |
 | | `--max-dirhist` | Maximum number of visited directories to remember |
 | | `--max-files=NUM` | List only up to _NUM_ files |
-| | `--max-path=NUM` | Set the maximum number of characters after which the current directory in the prompt line will be abbreviated to the directory base name (if `\z` is used in the prompt) |
 | | `--mimelist-file=FILE` | Set FILE as [Lira's](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) configuration file. |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media) |
-| | `--no-apparent-size` | Print file sizes as _used blocks_ instead of used bytes (apparent size) |
+| | `--no-apparent-size` | Display physical file sizes instead of logical sizes (apparent size) |
 | | `--no-bold` | Disable bold colors (applies to all color schemes) |
 | | `--no-cd-auto` | By default, **clifm** changes directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or filename (e.g. `12` instead of `cd 12`). This option forces the use of `cd` |
 | | `--no-classify` | Do not append file type indicators<sup>1</sup> |
@@ -457,9 +456,9 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-color` | Disable colors<sup>1</sup> |
 | | `--no-columns` | Disable columned file listing |
 | | `--no-dir-jumper` | Disable the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function |
-| | `--no-file-cap` | Do not check for files capabilities when listing files |
+| | `--no-file-cap` | Do not check for file capabilities when listing files |
 | | `--no-file-ext` | Do not check files extension when listing files |
-| | `--no-files-counter` | Disable the [files counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
+| | `--no-files-counter` | Disable the [file counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process; counting files in directories is expensive |
 | | `--no-follow-symlinks` | Do not follow symlinks when listing files (symbolic links to directories will be listed as regular files). This option overrides both `-L,--follow-symlinks-long` and `--color-links-as-target`. |
 | | `--no-fzfpreview` | Disable [file previews for tab completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) |
 | | `--no-highlight` | Disable [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting) |
@@ -485,7 +484,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--readonly` | Run in [read-only mode](https://github.com/leo-arch/clifm/wiki/Specifics#read-only-mode) |
 | | `--report-cwd`  | (since 1.23.11) Report the current directory to the underliying terminal (via the OSC-7 escape sequence, not supported by all terminals) |
 | | `--rl-vi-mode` | Set readline to `vi` editing mode (defaults to `emacs` editing mode) |
-| | `--secure-cmds` | Filter commands sent to the OS to minimize the danger of command injection when running in untrusted environments. Consult the [secure commands section](https://github.com/leo-arch/clifm/wiki/Specifics#b-secure-commands)
+| | `--secure-cmds` | Sanitize commands sent to the OS to minimize the danger of command injection when running in untrusted environments. Consult the [secure commands section](https://github.com/leo-arch/clifm/wiki/Specifics#b-secure-commands)
 | | `--secure-env` | Run **clifm** in a secure environment (regular mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
 | | `--secure-env-full` | Run **clifm** in a secure environment (full mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment) |
 | | `--sel-file=FILE` | Set FILE as custom [selections file](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) (since version 1.9.1) |
@@ -500,7 +499,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--time-style=STYLE` | Date/time style used in long view. See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
 | | `--trash-as-rm` | The `r` command executes `trash` instead of `rm` to prevent accidental deletions |
 | | `--virtual-dir=DIR` | Use `DIR` as **clifm**'s [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) |
-| | `--virtual-dir-full-paths` | Print filenames in [virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) as full paths instead of just base names |
+| | `--virtual-dir-full-paths` | Print filenames in [virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) as absolute paths instead of just basenames |
 | | `--vt100` | Run in [VT100 mode](https://github.com/leo-arch/clifm/wiki/Extra#clifm-running-on-a-dec-vt100-terminal-1978) |
 
 <sup>1</sup> When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
@@ -565,7 +564,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `fc` | | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt+g</kbd> | [Here](#fc) |
 | `ff` |  `dirs-first` | _[on, off, status]_ | Toggle list directories first on/off | `ff on` - <kbd>Alt+g</kbd> | [Here](#ff-dirs-first) |
 | `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter) |
-| `fz` | | _[on, off]_ | Toggle full directory size on/off (only for long view mode) | `fz on` | [Here](#fz) |
+| `fz` | | _[on, off]_ | Toggle recursive directory sizes on/off (only for long view mode) | `fz on` | [Here](#fz) |
 | `hf, hh` |  `hidden` | _[on, off, first, last, status]_ | Toggle hidden files on/off | `hh` - <kbd>Alt+.</kbd> | [Here](#hf-hh-hidden) |
 | | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons) |
@@ -1315,7 +1314,7 @@ For more information about filtering files consult the [file filters section](ht
 
 Arguments: **[on, off]**
 
-Toggle full directory size on/off (long view mode only)
+Toggle recursive directory sizes on/off (long view mode only)
 
 ---
 
@@ -1978,9 +1977,9 @@ Consult the [prompt section](https://github.com/leo-arch/clifm/wiki/Customizatio
 
 ---
 
-#### **q, quit, exit, Q**
+#### **q, quit, exit**
 
-Gracefully quit **clifm**. Use `Q` to gracefully quit and enable the CD on quit functionality (write last visited directory to `$XDG_CONFIG/clifm/.last` to be later read by a shell function. See the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) section).
+Gracefully quit **clifm**.
 
 ---
 

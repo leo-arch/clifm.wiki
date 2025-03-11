@@ -172,7 +172,7 @@ The following is the list of options provided by the configuration file:
 
 | Option | Default value | Description |
 | --- | --- | --- |
-| `ApparentSize` | _true_ | Print file sizes as used bytes (apparent size), instead of used blocks (actual disk usage). |
+| `ApparentSize` | _true_ | Display logical file sizes (apparent size) instead of physical sizes (actual disk usage). |
 | `Autocd` | _true_ | If set to _true_, a command name that is the name of a directory is executed as if it were the argument to the [`cd` command](https://github.com/leo-arch/clifm/wiki/Introduction#cd): `DIR` works just like `cd DIR`. |
 | `AutoLs` | _true_ | List files automatically after changing the current directory |
 | `AutoOpen` | _true_ | If set to _true_, a command name that is the name of a file is executed as if it were the argument to the [`open` command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open): `FILE` works just like `open FILE`. |
@@ -194,7 +194,7 @@ The following is the list of options provided by the configuration file:
 | `ExternalCommands` | _true_ | Should **clifm** be allowed to run external, shell commands? |
 | `FilesCounter` | _true_ | The amount of files contained by a directory is informed next to the directory name (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). However, this feature might slow things down when, for example, listing files on a remote server. The files counter can be disabled here, via the `--no-files-counter` option, or using the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc) while in the program itself. The `Classify` option must be set to `true`. |
 | `Filter` | _unset_ | Use a regular expression to [filter filenames](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files. |
-| `FullDirSize` | _false_ | When running in long view mode, print the size of directories and their contents. |
+| `FullDirSize` | _false_ | Display recursive directory sizes (long view only). |
 | `FuzzyMatching` | _true_ | Enable fuzzy matching for filename/path completions and suggestions. |
 | `FuzzyAlgorithm` | _2_ | Either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Bear in mind, however, that `2` will falback to `1` if the qeury string contains no Unicode characters. |
 | `FzfPreview` | _true_ | Enable file previews for tab completion ([fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun). Set to `hidden` to start with the preview window hidden (toggle it via <kbd>Alt+p</kbd>). |
@@ -383,7 +383,7 @@ The information stored in the database, always per directory, is:
 **b)** `Number of visits` \
 **c)** `Date of first visit` (seconds since the Unix epoch) \
 **d)** `Date of the last visit` \
-**e)** `The full path to each visited directory`
+**e)** `The absolute path to each visited directory`
 
 With this information it is possible to build a ranking of directories to offer the user the most accurate matches for each query string. The matching algorithm takes into account mainly two factors: frequency and recency - which is why this kind of algorithm is often called a `frecency` algorithm (see the note 2 below).
 
@@ -1065,7 +1065,7 @@ autocmd TARGET cmd,cmd,cmd
 | `cs` | Color scheme | `cs=nord` |
 | `fc` | Files counter | `fc=0` |
 | `ft` | Files filter | `ft=.*\.pdf$` |
-| `fz` | Full directory size | `fz=1` |
+| `fz` | Recursive directory size | `fz=1` |
 | `hf`\|`hh` | Hidden files | `hf=0` |
 | `lm` | Light mode | `lm=1` |
 | `lv`\|`ll` | Long/detail view | `lv=1` |
@@ -1368,7 +1368,7 @@ When running in disk usage analyzer mode (`-t, --disk-usage-analyzer` or <kbd>Al
 
 The total size of the current directory, plus the name and size of the largest file, will be printed after the list of files.
 
-Sizes are apparent sizes by default (can be changed via `--no-apparent-size`) and calculated using powers of 1024. To use powers of 1000 instead use the `--si` switch.
+Sizes are apparent sizes by default (can be changed using `--physical-size`) and calculated using powers of 1024. To use powers of 1000 instead use the `--si` switch.
 
 It could be a good idea to run with the `--disk-usage` command line switch to keep in sight free/total size of the current files system as well.
 
@@ -1427,7 +1427,7 @@ Programs inherit the environment from the parent process. However, if this inher
 
 The `secure-environment` function forces **clifm** to run on such a sanitized environment.
 
-There are two secure-environment modes, the regular, and the full one. To enable the regular mode, run **clifm** with the `--secure-env` command line option. Otherwise, enable the full mode using `--secure-env-full`.
+There are two secure-environment modes: regular and full. To enable the regular mode, run **clifm** with the `--secure-env` command line option. Otherwise, enable the full mode using `--secure-env-full`.
 
 **a)** `Regular`: in this mode, the inherited environment is cleared, though a few variables are preserved to keep **clifm** running as stable as possible. These preserved variables are: **TERM**, **DISPLAY**, **LANG**, **TZ**, and, if fzf tab completion mode is enabled, **FZF_DEFAULT_OPTS**.
 
