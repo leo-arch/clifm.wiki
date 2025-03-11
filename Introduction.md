@@ -564,7 +564,6 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | `f` - <kbd>Shift+Right</kbd> or <kbd>Alt+k</kbd> | [Here](#f-forth) |
 | `fc` | | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt+g</kbd> | [Here](#fc) |
 | `ff` |  `dirs-first` | _[on, off, status]_ | Toggle list directories first on/off | `ff on` - <kbd>Alt+g</kbd> | [Here](#ff-dirs-first) |
-| `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman | `fs` | [Here](#fs) |
 | `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter) |
 | `fz` | | _[on, off]_ | Toggle full directory size on/off (only for long view mode) | `fz on` | [Here](#fz) |
 | `hf, hh` |  `hidden` | _[on, off, first, last, status]_ | Toggle hidden files on/off | `hh` - <kbd>Alt+.</kbd> | [Here](#hf-hh-hidden) |
@@ -1278,12 +1277,6 @@ By default, **clifm** prints the amount of files contained by listed directories
 Arguments: **[on, off, status]**
 
 Toggle list directories first on/off.
-
----
-
-#### **fs**
-
-Print an extract from 'What is Free Software?', written by Richard Stallman.
 
 ---
 
