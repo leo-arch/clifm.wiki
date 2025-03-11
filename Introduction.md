@@ -567,7 +567,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `fs` | | | Print an extract from 'What is Free Software?', written by Richard Stallman | `fs` | [Here](#fs) |
 | `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter) |
 | `fz` | | _[on, off]_ | Toggle full directory size on/off (only for long view mode) | `fz on` | [Here](#fz) |
-| `hf, hh` |  `hidden` | _[on, off, status]_ | Toggle hidden files on/off | `hh` - <kbd>Alt+.</kbd> | [Here](#hf-hh-hidden) |
+| `hf, hh` |  `hidden` | _[on, off, first, last, status]_ | Toggle hidden files on/off | `hh` - <kbd>Alt+.</kbd> | [Here](#hf-hh-hidden) |
 | | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history) |
 | | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons) |
 | `j`, `jc`, `jl`, `jp`, `je` | | | Directory jumper | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-je) |
@@ -1328,9 +1328,17 @@ Toggle full directory size on/off (long view mode only)
 
 #### **hf, hh, hidden**
 
-Arguments: **[on, off, status]**
+Arguments: **[on, off, first, last, status]**
 
-Toggle hidden files on/off.
+With no argument, this command toggles hidden files on/off.
+
+| Argument | Description |
+| --- | --- |
+| `on` | Display hidden files (files starting with a dot (`.`)). Files are sorted according to the current sort method (consult the [sort command](#st-sort) for more information). |
+| `off` | Do not display hidden files |
+| `first` | Display hidden files _before_ non-hidden files |
+| `last` | Display hidden files _after_ non-hidden files |
+| `status` | Print the current hidden file display setting |
 
 ---
 
