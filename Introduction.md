@@ -1334,7 +1334,7 @@ With no argument, this command toggles the display of hidden files (filenames st
 
 | Argument | Description |
 | --- | --- |
-| `on` | Display hidden files (sorted according to the current [sort method](#st-sort). |
+| `on` | Display hidden files (sorted according to the current [sort method](#st-sort)). |
 | `off` | Do not display hidden files |
 | `first` | Display hidden files _before_ non-hidden files |
 | `last` | Display hidden files _after_ non-hidden files |
