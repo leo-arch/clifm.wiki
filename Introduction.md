@@ -1330,11 +1330,11 @@ Toggle full directory size on/off (long view mode only)
 
 Arguments: **[on, off, first, last, status]**
 
-With no argument, this command toggles hidden files on/off.
+With no argument, this command toggles the display of hidden files (filenames starting with a dot) on/off.
 
 | Argument | Description |
 | --- | --- |
-| `on` | Display hidden files (files starting with a dot (`.`)). Files are sorted according to the current sort method (consult the [sort command](#st-sort) for more information). |
+| `on` | Display hidden files (sorted according to the current [sort method](#st-sort). |
 | `off` | Do not display hidden files |
 | `first` | Display hidden files _before_ non-hidden files |
 | `last` | Display hidden files _after_ non-hidden files |
