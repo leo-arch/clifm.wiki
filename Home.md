@@ -28,6 +28,7 @@
   - [Getting help](https://github.com/leo-arch/clifm/wiki/Introduction#getting-help)
   - [Configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file)
   - [Command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options)
+  - [Command line expansions](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-expansions)
   - [Commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary)
   - [Keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings)
   - [Common operations](https://github.com/leo-arch/clifm/wiki/Common-Operations)
