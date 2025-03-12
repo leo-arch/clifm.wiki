@@ -521,7 +521,7 @@ If not specified, the first workspace will be used. To start in a different work
 
 ## Command line expansions
 
-When operating on the command line, the following clifm-specific expansions are supported:
+In addition to the standard shell expansions, such as variables,<sup>1</sup> [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases), wildcards, braces, tilde, and command substitution, **clifm** offers a unique set of expansions, including:
 
 | Identifier | Brief description | Example | Full information |
 | --- |  --- | --- | --- |
@@ -533,13 +533,13 @@ When operating on the command line, the following clifm-specific expansions are 
 | `=` | This prefix is used to filter files according to their type. Type `=<TAB>` to get the list of available file types in the current directory. Also, type `=x<TAB>` to get the list of executable files in the current directory. | `r =D =F =L` will remove all empty directories, empty regular files, and broken symbolic links in the current directory. | [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#5-filter-expressions) (includes the list of [available file type characters](https://github.com/leo-arch/clifm/wiki/Advanced#available-file-type-characters)) |
 | `@` | This prefix is used to filter files according to their MIME type. Type `@<TAB>` to  get the list of MIME types available in the current directory. | `br @image` will bulk rename all files in the current directory whose MIME type includes the word `image`. | [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#5-filter-expressions) |
 | `,` | A single comma expands to the pinned directory. | `c =o ,` will copy all other-writable files in the current directory to the pinned directory. | [Pin a directory](https://github.com/leo-arch/clifm/wiki/Introduction#pin) | 
+| regex | Regular expressions expand to all matching filenames | `br ^doc.*` will bulk rename all filenames starting with `doc`. | [Wildcards and regex](https://github.com/leo-arch/clifm/wiki/Advanced#wildcards-and-regex) |
 | Fastback | Quickly change to any parent directory using a series of dots. | `...` or `......`. | [Fastback](https://github.com/leo-arch/clifm/wiki/Introduction#fastback) |
 
 > [!TIP]
 > Needless to say, combinations are possible. For example, the command `c sel b:work @image =L 1-3 ,` will copy all selected files, the bookmark named `work`, all images, broken symbolic links in the current directory, and files with ELNs 1 through 3 to the pinned directory.
 
-> [!NOTE]
-> Common shell expansions, such as [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) and [glob/regex patterns](https://github.com/leo-arch/clifm/wiki/Advanced#wildcards-and-regex), are also supported. For example, `t *.png` (glob) will move all PNG files to the trash, while `br ^doc.*` (regex) will bulk rename all filenames starting with `doc`.
+<sup>1</sup> While environment variables are supported by default, the use of user defined variables needs to be enabled first using the `--int-var` command line switch.
 
 ---
 
