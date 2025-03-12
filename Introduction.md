@@ -4,7 +4,7 @@
 * [What is **clifm**?](#what-is-clifm)
 * [Supported platforms](#supported-platforms)
 * [Is it for me?](#is-clifm-for-me)
-* [Main design and goals](#main-design-and-goals)
+* [Main design and goals](#main-design-and-goals)ex
 * [Dependencies](#runtime-dependencies)
 * [Installation](#installation)
 * [Getting help](#grey_question-getting-help)
@@ -523,7 +523,7 @@ If not specified, the first workspace will be used. To start in a different work
 
 When operating on the command line, the following expansions are supported:
 
-| Term | Brief description | Full information |
+| Identifier | Brief description | Full information |
 | --- |  --- | --- |
 | ELNs | A number representing the Entry List Number of a listed file is expanded to the corresponding filename. You can type ELN<TAB> to convert the ELN into the corresponding filename. Refer to the [ELNs](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) section for more information. |
 | `s:` | This prefix expands to all selected files (as absolute paths). To get the list of selected files type `s:<TAB>`. The `sel`  keyword can be used as well, but, unlike `s:`, it can only be used after the first word, i.e., as a command parameter. | Consult the [File Selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#2-operating-on-selected-files) page for more information. |
