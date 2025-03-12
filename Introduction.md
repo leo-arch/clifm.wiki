@@ -4,7 +4,7 @@
 * [What is **clifm**?](#what-is-clifm)
 * [Supported platforms](#supported-platforms)
 * [Is it for me?](#is-clifm-for-me)
-* [Main design and goals](#main-design-and-goals)ex
+* [Main design and goals](#main-design-and-goals)
 * [Dependencies](#runtime-dependencies)
 * [Installation](#installation)
 * [Getting help](#grey_question-getting-help)
@@ -525,9 +525,9 @@ When operating on the command line, the following expansions are supported:
 
 | Identifier | Brief description | Full information |
 | --- |  --- | --- |
-| ELNs | A number representing the Entry List Number of a listed file is expanded to the corresponding filename. You can type ELN<TAB> to convert the ELN into the corresponding filename. | Refer to the [ELNs](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) section for more information. |
+| ELNs | A number representing the Entry List Number of a listed file is expanded to the corresponding filename. You can type ELN<TAB> to convert the ELN into the corresponding filename. | See the [ELNs](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) section for more information. |
 | `s:` | This prefix expands to all selected files (as absolute paths). To get the list of selected files type `s:<TAB>`. The `sel`  keyword can be used as well, but, unlike `s:`, it can only be used after the first word, i.e., as a command parameter. | Consult the [File Selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#2-operating-on-selected-files) page for more information. |
-| `b:` | This prefix expands to all bookmarked files (as absolute paths). Enter `b:` followed by a bookmark name to expand to the absolute path referred to by that bookmark. To get the list of available bookmarks, type `b:<TAB>`. | Consult the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#operating-on-specific-bookmarks) section for further details. |
+| `b:` | This prefix expands to all bookmarked files (as absolute paths). Enter `b:` followed by a bookmark name to expand to the absolute path referred to by that bookmark. To get the list of available bookmarks, type `b:<TAB>`. | See the [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#operating-on-specific-bookmarks) section for further details. |
 | `t:` | This prefix is used to access tagged files. Type `t:<TAB>` to get the list of available tags. Type `t:TAG<TAB>` to get the list of files tagged as TAG. `t:TAG` is expanded to all files tagged as TAG (as absolute paths). | Refer to the [File tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#4-operating-on-tagged-files) section for more details. |
 | `=` | This prefix is used to filter files according to their type. For example, `s =f` will select all regular files in  the current directory. Type `=<TAB>` to get the list of available file types in the current directory. | Consult the [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#5-filter-expressions) section for further information (including available file type characters). |
 | `@` | This prefix is used to filter files according to their MIME type. For example, `s @image` will select of files in the current directory whose MIME type includes the word `image`. Type `@<TAB>` to  get the list of MIME types available in the current directory. | Refer to the [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#5-filter-expressions) section for a detailed description. |
