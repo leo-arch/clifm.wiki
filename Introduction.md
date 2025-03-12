@@ -521,16 +521,20 @@ If not specified, the first workspace will be used. To start in a different work
 
 ## Command line expansions
 
-When operating on the command line, the following expansions are supported:
+When operating on the command line, the following clifm-specific expansions are supported:
 
-| Identifier | Brief description | Full information |
-| --- |  --- | --- |
-| ELNs | A number representing the Entry List Number of a listed file is expanded to the corresponding filename. You can type `ELN<TAB>` to convert the ELN into the corresponding filename. | [Entry List Numbers](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) |
-| `s:` | This prefix expands to all selected files (as absolute paths). To get the list of selected files type `s:<TAB>`. The `sel`  keyword can be used as well, but, unlike `s:`, it can only be used after the first word, i.e., as a command parameter. | [File selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#2-operating-on-selected-files) |
-| `b:` | This prefix expands to all bookmarked files (as absolute paths). Enter `b:` followed by a bookmark name to expand to the absolute path referred to by that bookmark. To get the list of available bookmarks, type `b:<TAB>`. | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#operating-on-specific-bookmarks) |
-| `t:` | This prefix is used to access tagged files. Type `t:<TAB>` to get the list of available tags. Type `t:TAG<TAB>` to get the list of files tagged as TAG. `t:TAG` expands to all files tagged as TAG (as absolute paths). | [File tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#4-operating-on-tagged-files) |
-| `=` | This prefix is used to filter files according to their type. For example, `s =f` will select all regular files in  the current directory. Type `=<TAB>` to get the list of available file types in the current directory. | [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#5-filter-expressions) |
-| `@` | This prefix is used to filter files according to their MIME type. For example, `s @image` will select of files in the current directory whose MIME type includes the word `image`. Type `@<TAB>` to  get the list of MIME types available in the current directory. | [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#5-filter-expressions) |
+| Identifier | Brief description | Example | Full information |
+| --- |  --- | --- | --- |
+| ELNs | A number representing the Entry List Number of a listed file is expanded to its corresponding filename. You can type `ELN<TAB>` to convert the ELN into the filename. ELN ranges are also supported. | `t 1-3` will move the files with ELNs 1 through 3 to the trash. | [Entry List Numbers](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) |
+| Aliases | An alias name expands to its associated command. | | [Aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) |
+| `s:` | This prefix expands to all selected files (as absolute paths). To get the list of selected files type `s:<TAB>`. The `sel`  keyword can be used as well, but, unlike `s:`, it can only be used after the first word, i.e., as a command parameter. | `c sel` (or `c  s:`) will copy all selected files to the current directory. | [File selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#2-operating-on-selected-files) |
+| `b:` | This prefix expands to all bookmarked files (as absolute paths). Enter `b:` followed by a bookmark name to expand to the absolute path referred to by that bookmark. To get the list of available bookmarks, type `b:<TAB>`. | `p b:work` will print the file properties of the bookmark named `work`. | [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#operating-on-specific-bookmarks) |
+| `t:` | This prefix is used to access tagged files. Type `t:<TAB>` to get the list of available tags. Type `t:TAG<TAB>` to get the list of files tagged as TAG. `t:TAG` expands to all files tagged as TAG (as absolute paths). | `r t:old` will remove all files tagged as `old`. | [File tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#4-operating-on-tagged-files) |
+| `w:` | This prefix expands to a specific workspace (as absolute path) | `c sel w:3` will copy all selected files to the third workspace. | [Workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#the-w-construct) |
+| `=` | This prefix is used to filter files according to their type. Type `=<TAB>` to get the list of available file types in the current directory. | `s =f` will select all regular files in the current directory. | [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#5-filter-expressions) |
+| `@` | This prefix is used to filter files according to their MIME type. Type `@<TAB>` to  get the list of MIME types available in the current directory. | `br @image` will bulk rename all files in the current directory whose MIME type includes the word `image`. | [File filters](https://github.com/leo-arch/clifm/wiki/Advanced#5-filter-expressions) |
+| `,` | A single comma expands to the pinned directory. | `c =o ,` will copy all other-writable files in the current directory to the pinned directory. | [Pin a directory](https://github.com/leo-arch/clifm/wiki/Introduction#pin) | 
+| Fastback | Quickly change to any parent directory using a series of dots. | `...` or `......`. | [Fastback](https://github.com/leo-arch/clifm/wiki/Introduction#fastback) |
 
 ---
 
