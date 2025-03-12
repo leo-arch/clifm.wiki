@@ -540,9 +540,11 @@ In addition to the standard shell expansions, such as variables,<sup>1</sup> [al
 > Needless to say, combinations are possible. For example, the command `c sel b:work @image =L 1-3 ,` will copy all selected files, the bookmark named `work`, all images, broken symbolic links in the current directory, and files with ELNs 1 through 3 to the pinned directory.
 
 > [!NOTE]
-> Alongside these expansions, **clifm** also supports [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions), [keyboard shortcuts](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings), [syntax highligting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting), [autosuggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), history, and highly customizable and modern [command prompts](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt).
+> Alongside these expansions, **clifm** also supports [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) (including deep fzf integration, [file previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview), and [image previews](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev)), [keyboard shortcuts](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings), [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting), [autosuggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), history, [file-management specific commands](#commands-short-summary), [workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces), [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm), [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins), and highly customizable and modern [command prompts](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt), to name just a few, to further improve the command line workflow.<sup>2</sup>
 
 <sup>1</sup> While environment variables are supported by default, the use of user defined variables needs to be enabled first using the `--int-var` command line switch.
+
+<sup>2</sup> For a more comprehensive list of features, please refer to the [Features section](https://github.com/leo-arch/clifm?tab=readme-ov-file#heavy_check_mark-features).
 
 ---
 
