@@ -625,7 +625,7 @@ By default, timestamps in long view are printed as follows:
 
 | Format | Description
 | --- | --- |
-| `+%b %e %H:%M` | Less than 6 moths: abbreviated month name, day of the month (decimal number), plus hours and minutes |
+| `+%b %e %H:%M` | Less than 6 months: abbreviated month name, day of the month (decimal number), plus hours and minutes |
 | `+%b %e  %Y` | Older: abbreviated month name, day of the month (decimal number), and year (four digits) |
 
 To set a custom time style you can use (in this order of precedence):
