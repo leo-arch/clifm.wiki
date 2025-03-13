@@ -453,7 +453,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--no-bold` | Disable bold colors (applies to all color schemes). |
 | | `--no-cd-auto` | By default, **clifm** changes directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or filename (e.g. `12` instead of `cd 12`). This option forces the use of `cd`. |
 | | `--no-classify` | Do not append file type indicators.<sup>1</sup> |
-| | `--no-clear-screen` | Do not clear the screen before listing directories. |
+| | `--no-clear-screen` | Do not clear the screen before listing files. |
 | | `--no-color` | Disable colors.<sup>1</sup> |
 | | `--no-columns` | Disable columned file listing (use a single column). |
 | | `--no-dir-jumper` | Disable the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function. |
@@ -499,9 +499,10 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--stdtab` | Use the standard mode (readline) for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). |
 | | `--time-style=STYLE` | Date/time style used in long view. See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
 | | `--trash-as-rm` | Make the `r` to trash files instead of removing them. |
+| | `--unicode` | Unicode decorations are used if Unicode support is detected. Use this option to force Unicode decorations. |
 | | `--virtual-dir=DIR` | Use `DIR` as **clifm**'s [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories). |
 | | `--virtual-dir-full-paths` | Print filenames in [virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) as absolute paths instead of just basenames. |
-| | `--vt100` | Run in [VT100 mode](https://github.com/leo-arch/clifm/wiki/Extra#clifm-running-on-a-dec-vt100-terminal-1978). |
+| | `--vt100` | Run in [VT100 compatibility mode](https://github.com/leo-arch/clifm/wiki/Extra#clifm-running-on-a-dec-vt100-terminal-1978). |
 
 <sup>1</sup> When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
 
