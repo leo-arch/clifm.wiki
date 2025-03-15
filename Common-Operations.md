@@ -559,7 +559,7 @@ By default, **clifm** lists only filenames. To toggle detail or long view mode p
 
 Available fields are:
 1. Filename
-2. Files counter (for directories)
+2. File counter (for directories)
 3. File inode
 4. File allocated blocks (since 1.17.10)
 5. Number of hard links (since 1.17.3)
@@ -570,7 +570,7 @@ Available fields are:
 
 <sup>1</sup> To set a custom time format see the [Time style](#time-styles) section below.
 
-Exception made of the name field, which is always displayed, the remaining fields can be toggled on/off and sorted anyway you like using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), or `--prop-fields=FORMAT` in the command line. This option takes a string of at most 9 characters specifying fields to be displayed and the displaying order. These characters are:
+Exception made of the filename field, which is always displayed, the remaining fields can be toggled on/off and sorted anyway you like using the `PropFields` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), or `--prop-fields=FORMAT` in the command line. This option takes a string of at most 9 characters specifying fields to be displayed and the displaying order. These characters are:
 
 | Character | Description |
 | --- | --- |
@@ -625,7 +625,7 @@ By default, timestamps in long view are printed as follows:
 
 | Format | Description
 | --- | --- |
-| `+%b %e %H:%M` | Less than 6 moths: abbreviated month name, day of the month (decimal number), plus hours and minutes |
+| `+%b %e %H:%M` | Less than 6 months: abbreviated month name, day of the month (decimal number), plus hours and minutes |
 | `+%b %e  %Y` | Older: abbreviated month name, day of the month (decimal number), and year (four digits) |
 
 To set a custom time style you can use (in this order of precedence):
@@ -660,13 +660,13 @@ p5 10
 
 to get information about those files whose ELNs are 5 and 10. The output format is based on the output of the [stat(1)](https://www.man7.org/linux/man-pages/man1/stat.1.html) shell command, but, again, it is completely independent from it.
 
-In the case of directories, you can use the `pp` command to include the total directory size as well (gathered via **du**(1)). Example:
+In the case of directories, you can use the `pp` command to include the total directory size as well. For example:
 
 ```sh
 pp5
 ```
 
-Note that, unlike `p`, `pp` always follows symlinks.
+Note that, unlike `p`, `pp` always follows symbolic links.
 
 **Note**: An exclamation mark (`!`) before sizes means that an error occurred while reading a subdirectory (for example, due to insufficient permissions), so sizes may not be accurate.
 
