@@ -581,7 +581,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 |  `c`, `m`, `r`, `md` | | | Copy, move/rename, delete files, and create directories respectively | `m 34 2` (move the file whose ELN is `34` to the directory whose ELN is `2`) | [Here](#c-m-md-r) |
 | | `colors` | | Print the list of currently used color codes | `colors` | [Here](#colors) |
 | `cd` | | _[ELN/DIR]_ | Change directory to _ELN/DIR_ | `cd 2` or `cd mydir` | [Here](#cd) |
-| `cl` | `columns` | _[on, off]_ | Toggle columns on/off | `cl off` | [Here](#cl-columns) |
+| `cl` | `columns` | _[on, off]_ | Toggle columned file listing | `cl off` | [Here](#cl-columns) |
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
 | | `config` | _[edit [APP]] [dump] [reset] [reload]_ | Open/edit the main configuration file | `config edit` - <kbd>F10</kbd> | [Here](#config) |
 | `cs` | `colorschemes` | _[edit [APP]] [name] [preview] [check-ext] [COLORSCHEME]_ | List, set or edit color schemes | `cs nord` (change color scheme to `nord`) | [Here](#cs-colorschemes) |
