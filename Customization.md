@@ -74,7 +74,7 @@ Color is always disabled in any of these cases:
 2. If running with `--no-color`
 3. The terminfo database reports no color support for **TERM** (for example, `xterms`).<sup>1</sup>
 
-The amount of supported colors is taken from **TERM** (via the terminfo database). If **COLORTERM** is set to either `24bit` or `truecolor` then **clifm** assumes that true color (and thereby 256 colors) is supported.
+The number of supported colors is taken from **TERM** (via the terminfo database). If **COLORTERM** is set to either `24bit` or `truecolor` then **clifm** assumes that true color (and thereby 256 colors) is supported.
 
 <sup>1</sup> If your terminal does support colors, no matter what terminfo says, you can force the use of colors setting **CLIFM_FORCE_COLOR** to any value (or **CLICOLOR_FORCE** to any value). Note that if terminfo does not report color support, and you nonetheless set **CLIFM_FORCE_COLOR** or **CLICOLOR_FORCE**, **clifm** will run in 8 colors mode for maximum compatibility.
 
@@ -814,26 +814,26 @@ The following files statistics escape sequences are available as well:
 
 | Escape code | Description |
 | --- | --- |
-| `\D` | Amount of **sub-directories** in the current directory |
-| `\R` | Amount of **regular** files in the current directory |
-| `\X` | Amount of **executable** files in the current directory |
-| `\.` | Amount of **hidden** files in the current directory |
-| `\U` | Amount of **SUID** files in the current directory |
-| `\G` | Amount of **SGID** files in the current directory |
-| `\F` | Amount of **FIFO/pipe** files in the current directory |
-| `\K` | Amount of **socket** files in the current directory |
-| `\>` | Amount of **door** files in the current directory (Solaris only) |
-| `\B` | Amount of **block device** files in the current directory |
-| `\C` | Amount of **character device** files in the current directory |
-| `\x` | Amount of files with **capabilities** in the current directory |
-| `\L` | Amount of **symbolic links** in the current directory |
-| `\o` | Amount of **broken symbolic links** in the current directory |
-| `\M` | Amount of **multi-link** files in the current directory |
-| `\E` | Amount of files with **extended attributes** in the current directory |
-| `\O` | Amount of **other-writable** files in the current directory |
-| `\*` | Amount of files with the **sticky bit** set in the current directory |
-| `\?` | Amount of files of **unknown file type** in the current directory |
-| `\!` | Amount of **unstatable** files in the current directory |
+| `\D` | Number of **sub-directories** in the current directory |
+| `\R` | Number of **regular** files in the current directory |
+| `\X` | Number of **executable** files in the current directory |
+| `\.` | Number of **hidden** files in the current directory |
+| `\U` | Number of **SUID** files in the current directory |
+| `\G` | Number of **SGID** files in the current directory |
+| `\F` | Number of **FIFO/pipe** files in the current directory |
+| `\K` | Number of **socket** files in the current directory |
+| `\>` | Number of **door** files in the current directory (Solaris only) |
+| `\B` | Number of **block device** files in the current directory |
+| `\C` | Number of **character device** files in the current directory |
+| `\x` | Number of files with **capabilities** in the current directory |
+| `\L` | Number of **symbolic links** in the current directory |
+| `\o` | Number of **broken symbolic links** in the current directory |
+| `\M` | Number of **multi-link** files in the current directory |
+| `\E` | Number of files with **extended attributes** in the current directory |
+| `\O` | Number of **other-writable** files in the current directory |
+| `\*` | Number of files with the **sticky bit** set in the current directory |
+| `\?` | Number of files of **unknown file type** in the current directory |
+| `\!` | Number of **unstatable** files in the current directory |
 
 Escape codes for prompt notifications, mostly used for custom prompts which need to handle notifications themselves. In this case,
 `Notifications` should be set to `false` in the prompts file to prevent the automatic insertion of notifications at the left of the prompt (a few examples are given in the prompts file).
@@ -841,12 +841,12 @@ Escape codes for prompt notifications, mostly used for custom prompts which need
 | Escape code | Description |
 | --- | --- |
 | `\v` | (since 1.24.3) If running in vi editing mode, print `(ins)` or `(cmd)` if in insert or command mode respectively. |
-| `\*` | `*` + amount of selected files |
-| `\%` | `T` + amount of trashed files |
+| `\*` | `*` + number of selected files |
+| `\%` | `T` + number of trashed files |
 | `\#` | `R` if root user |
-| `\)` | `W` + amount of warning messages |
-| `\(` | `E` + amount of error messages |
-| `\=` | `N` + amount of notice messages |
+| `\)` | `W` + number of warning messages |
+| `\(` | `E` + number of error messages |
+| `\=` | `N` + number of notice messages |
 
 **Note**: Except for `\#`, nothing is printed if the number is zero (i.e. no selected, no trashed files, and so on).
 
@@ -1113,7 +1113,7 @@ The right prompt is just like the regular prompt, but printed on the right side 
 
 1. Right prompts only work with multiline regular prompts (in the case of a single line regular prompt, the right prompt is not printed).
 2. Multiple lines are not supported by right prompts (only the first line will be printed).
-3. If the decoded right prompt exceeds the amount of available terminal columns, the prompt is not printed.
+3. If the decoded right prompt exceeds the number of available terminal columns, the prompt is not printed.
 
 For a concrete usage example see the `info` prompt in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm).
 

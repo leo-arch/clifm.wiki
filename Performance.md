@@ -157,7 +157,7 @@ As you can see, **clifm** performs quite well on each of the testing fields, pos
 
 As you can see, **clifm** is by itself quite fast by default. But if speed is still an issue, it is possible to get some extra performance:
 
-**1. Disable the files counter**, used to print the amount of files contained by listed directories. Disabling this option produces a nice performance boost._<sup>1</sup>_
+**1. Disable the files counter**, used to print the number of files contained by listed directories. Disabling this option produces a nice performance boost._<sup>1</sup>_
 
 **2. Disable some features**: icons (if enabled), columns, sorted files, directories first, files capabilities check, files extension check, symlinks resolution, Unicode, colors, and, if already running without colors, file type indicators (classification):
 
@@ -167,7 +167,7 @@ clifm --no-colors --no-columns --no-classify --no-files-counter --no-unicode --n
 
 **3. Run in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode)**
 
-**4. Limit listed files**. Because listing lots of files could be expensive and time consuming, you can also try to limit the amount of files printed for each visited directory (see the [`mf` command](https://github.com/leo-arch/clifm/wiki/Introduction#mf)).
+**4. Limit listed files**. Because listing lots of files could be expensive and time consuming, you can also try to limit the number of files printed for each visited directory (see the [`mf` command](https://github.com/leo-arch/clifm/wiki/Introduction#mf)).
 
 **5. Run in [stealth mode](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode)**
 

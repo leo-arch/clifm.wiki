@@ -371,7 +371,7 @@ Type `ih` to run the plugin (it depends on [FZF](https://github.com/junegunn/fzf
 
 ![interface](https://i.postimg.cc/Y0kjMF3g/interface-description.png)
 
-**EDIT**: Messages, trash, and selected files indicators include now a counter indicating the amount of items of the corresponding function. For example, if you selected 13 files, you'll see `*13`, and if you trashed 3 files, you'll see `T3`. 
+**EDIT**: Messages, trash, and selected files indicators include now a counter indicating the number of items of the corresponding function. For example, if you selected 13 files, you'll see `*13`, and if you trashed 3 files, you'll see `T3`. 
 
 Though this is the default interface, it could be heavily customized. Consult the [customization page](https://github.com/leo-arch/clifm/wiki/Customization).
 
@@ -652,7 +652,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 ### Preliminary notes:
 
 #### ELN
-`ELN` stands for `Entry List Number`. For example: in the line `12 openbox` (when listing files), `12` is the ELN corresponding to the file named `openbox`. The slash followed by a number (`/xx`) after directories and symbolic links to directories (the files counter) indicates the amount of files contained by the corresponding directory, excluding self and parent directories (`.` and `..` respectively).
+`ELN` stands for `Entry List Number`. For example: in the line `12 openbox` (when listing files), `12` is the ELN corresponding to the file named `openbox`. The slash followed by a number (`/xx`) after directories and symbolic links to directories (the files counter) indicates the number of files contained by the corresponding directory, excluding self and parent directories (`.` and `..` respectively).
 
 #### ELN-filename conflict
 In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files, and one of them in named `2`, then **clifm** cannot know in advance if the command refers to the ELN `2` or to the file named `2`. In we want the ELN, we just write the ELN number, for example: `s2`. But if we want the filename, we need to escape the filename using the backlash character: `s \2`.
@@ -1297,7 +1297,7 @@ The `forth` command works just like the [back function](https://github.com/leo-a
 
 Arguments: **[on, off, status]**
 
-By default, **clifm** prints the amount of files contained by listed directories next to directory names. However, since this is an expensive feature, It might be desirable, for example, when listing files in a remote machine, to disable this feature. Use the `off` option to disable it. To permanently disable it, use the `FilesCounter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file).
+By default, **clifm** prints the number of files contained by listed directories next to directory names. However, since this is an expensive feature, It might be desirable, for example, when listing files in a remote machine, to disable this feature. Use the `off` option to disable it. To permanently disable it, use the `FilesCounter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file).
 
 ---
 
@@ -1953,7 +1953,7 @@ With no parameter, just run the pager (<kbd>Alt+0</kbd> is also available).
 
 If set to `on`, run the pager whenever the list of files does no fit on the screen.
 
-Set it to any positive integer greater than 1 to run the pager only when the amount of files in the current directory is greater than or equal to this value, say 1000. 1 amounts to `on` and 0 to `off`.
+Set it to any positive integer greater than 1 to run the pager only when the number of files in the current directory is greater than or equal to this value, say 1000. 1 amounts to `on` and 0 to `off`.
 
 Set to `once` to run the pager only once (overwriting whatever was its previous value).
 
@@ -2101,7 +2101,7 @@ To permanently set the sorting order use the `Sort` option in the [configuration
 
 #### stats
 
-Print statistics (such as amount of directories, executable files, SUID, SGID, other-writable files, etc) for files in the current directory.
+Print statistics (such as number of directories, executable files, SUID, SGID, other-writable files, etc) for files in the current directory.
 
 ---
 
