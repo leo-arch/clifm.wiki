@@ -449,7 +449,6 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--max-files=NUM` | List only up to `NUM` files. |
 | | `--mimelist-file=FILE` | Set `FILE` as [Lira's](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) configuration file. |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media). |
-| | `--no-apparent-size` | Display physical file sizes instead of logical sizes (apparent size). |
 | | `--no-bold` | Disable bold colors (applies to all color schemes). |
 | | `--no-cd-auto` | By default, **clifm** changes directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or filename (e.g. `12` instead of `cd 12`). This option forces the use of `cd`. |
 | | `--no-classify` | Do not append file type indicators.<sup>1</sup> |
@@ -477,7 +476,7 @@ If not specified, the first workspace will be used. To start in a different work
 | | `--open=FILE` | Run as a standalone [file opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener): open FILE and exit, where FILE could be a regular file or a directory, using either standard notation (`/dir/file`) or the URI file scheme (`file:///dir/file`), or a URL (`www.domain` or `https://domain`). |
 | | `--opener=APPLICATION` | File opener to use instead of [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener), **clifm**'s built-in opener. |
 | | `--pager-view=MODE` | How to list files in the pager. Possible values: `auto` (default), `long`, and `short`. |
-| | `--physical-size` | Same as `--no-apparent-size`. |
+| | `--physical-size` | Display physical file sizes (disk usage) instead of logical sizes (apparent size). |
 | | `--preview=FILE` | Run as a standalone file previewer: display a preview of FILE (via [shotgun](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun)) and exit. It can be used with `--shotgun-file` to set a custom configuration file for shotgun. |
 | | `--print-sel` | Always print the list of selected files after the current list of files. Since this list could be quite extensive, set a limit to it via the `MaxPrintSelfiles` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file). Defaults to `0` (never take more than half terminal height). Use `-1` to remove the limit, or any positive value. |
 | | `--prop-fields=FORMAT` | Set a custom format string for the long view. Consult the [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) section for information on how to construct this format string. |
