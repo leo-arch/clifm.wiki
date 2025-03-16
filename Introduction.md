@@ -2063,7 +2063,7 @@ Show the splash screen.
 
 Arguments: **[METHOD] [rev]**
 
-With no argument, print the current sorting order. Else, set sorting order to _METHOD_, where _METHOD_ is one of: 
+With no argument, print the current sort order. Else, set the sort order to _METHOD_, where _METHOD_ is one of: 
 
 | Number | Reference |
 | --- | --- |
@@ -2089,13 +2089,13 @@ Methods `10` and `11` sort by owner and group ID **names** _if using ID names in
 
 By default, files are sorted from less to more (e.g.: from `a` to `z` - if sorting by `name` or `version`). Use the `rev` option to invert this order. E.g.: `st rev` or `st atime rev`. Switch back to the previous ordering running `st rev` again.
 
-The <kbd>Alt+z</kbd> and <kbd>Alt+x</kbd> keybindings can be used to switch back and forth respectively between sorting orders.
+The <kbd>Alt+z</kbd> and <kbd>Alt+x</kbd> keybindings can be used to switch back and forth respectively between sort orders.
 
 **NOTE**: Only `none`, `name`, `version`, `extension`, `inode`, and `type` are supported in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode).
 
-To permanently set the sorting order use the `Sort` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
+To permanently set the sort order use the `Sort` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
 
-**TIP**: Take a look at the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) for extra sorting options (`PrioritySortChar` (since 1.23.3), `ShowHiddenFiles`, `ListDirsFirst`).
+**TIP**: Take a look at the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) for extra sort options (`PrioritySortChar` (since 1.23.3), `ShowHiddenFiles`, `ListDirsFirst`).
 
 ---
 

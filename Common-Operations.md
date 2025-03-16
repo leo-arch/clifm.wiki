@@ -861,7 +861,7 @@ A few important tips before starting:
 | `config` / <kbd>F10</kbd> | [Configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#files) | View and/or edit the main configuration file |
 | <kbd>Alt+Tab</kbd> | [Usage analyzer](https://github.com/leo-arch/clifm/wiki/Specifics#disk-usage-analyzer) | Toggle the disk usage analyzer mode |
 | `pf set test` | [Profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles) | Change to the profile named `test`. If the profile does not exist, it will be created |
-| `st size rev` | [Sort files](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort) | Sort the current list of files by size in reverse order. You can use <kbd>Alt+z</kbd> and <kbd>Alt+x</kbd> to quickly switch the sorting order | 
+| `st size rev` | [Sort files](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort) | Sort the current list of files by size in reverse order. You can use <kbd>Alt+z</kbd> and <kbd>Alt+x</kbd> to quickly switch the sort order | 
 | `actions` | [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) | List available actions/plugins |
 | `icons on` | [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) | Enable icons |
 | `q` | [Quit](https://github.com/leo-arch/clifm/wiki/Introduction#q-quit-exit-q) | I'm tired, quit |

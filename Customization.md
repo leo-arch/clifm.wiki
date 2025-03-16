@@ -1192,7 +1192,7 @@ Almost every aspect of the list of files can be customized to make this list loo
 | Count files in directories | _enabled_ | `--no-files-counter` | `FilesCounter` | `fc` | |
 | Directories first | _true_ | `-f`, `--no-dirs-first`, and `-F`, `--dirs-first` | `ListDirsFirst` | `ff`, `dirs-first` | <kbd>Alt+g</kbd> |
 | [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) | _disabled_ | `--icons` | `Icons` | `icons` | |
-| Sorting method | _name_ | `-z`, `--sort` | `Sort`, `SortReverse` | `st`, `sort` | <kbd>Alt+z</kbd>, <kbd>Alt+x</kbd> |
+| Sort method | _name_ | `-z`, `--sort` | `Sort`, `SortReverse` | `st`, `sort` | <kbd>Alt+z</kbd>, <kbd>Alt+x</kbd> |
 | Case (in)sensitive list | _Insensitive_ | `-i`, `--no-case-sensitive`, and `-I`, `--case-sensitive` | `CaseSensitiveList` | |
 | Hidden files | _Not shown_ | `-a`, `--no-hidden`, and `-A`, `--show-hidden` | `ShowHiddenFiles` | `hh`, `hidden` | <kbd>Alt+i</kbd>, <kbd>Alt+.</kbd> |
 | Long/detail view | _normal view_ | `-L`, `--long-view` | `LongView` | `ll` | <kbd>Alt+l</kbd>|
