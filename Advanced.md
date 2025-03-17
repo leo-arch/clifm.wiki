@@ -947,15 +947,15 @@ pp ~/Downloads
 
 ## Subshell notification
 
-Since **clifm** can spawn a subshell from within itself (via the `;` or `:` command), it is useful to add a prompt notice to let the user know that this shell has been spawned from **clifm**.
+Since **clifm** can spawn a subshell from within itself (via the `;` or `:` command prefix), it is useful to add a prompt notice to let the user know that this shell has been spawned from **clifm**.
 
-To achieve this source this file, `/usr/share/clifm/functions/subshell_notice.sh` from your shell configuration file (say `~/.bashrc`, `~/.zshrc`, etc) and then restart your shell:
+To achieve this, source this file: `/usr/share/clifm/functions/subshell_notice.sh` from your shell configuration file (say `~/.bashrc`, `~/.zshrc`, etc), and then restart your shell:
 
 ```sh
 source /usr/share/clifm/functions/subshell_notice.sh
 ```
 
-Of course, you can also copy the following line to your shell configuration file (after the `PS1` assignment line):
+You can also copy the following line to your shell configuration file (after the `PS1` assignment line):
 
 ```sh
 [ -n "$CLIFM" ] && PS1="$PS1"'(clifm) '
