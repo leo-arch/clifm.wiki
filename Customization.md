@@ -801,7 +801,7 @@ A prompt code (for the regular, right, and warning prompts) is built following a
 | `\f` | Abbreviate every path component but the last to a single character. To change the number of displayed characters per path component, set the **CLIFM_PROMPT_F_DIR_LEN** environment variable to a value greater than zero (defaults to 1). To keep some path components unshortened, set the **CLIFM_PROMPT_F_FULL_LEN_DIRS** to a value greater than zero (defaults to 1). |
 | `\z` | Exit code of the last executed command (colored according to `xs` (success) and `xf` (failure) codes in the `InterfaceColors` section in the color scheme file) |
 | `\b` | Execution time of the last command (in seconds). Use the **CLIFM_PROMPT_B_MIN** environment variable to print times only if bigger than the specified value (defaults to 0, i.e., print always), and the **CLIFM_PROMPT_B_PRECISION** variable to print only the specified value of decimal places (defaults to 2). |
-| `\g` | The current sort order name (since 1.24.6) |
+| `\g` | The current sort order (since 1.24.6) |
 | `\y` | Print an `A` if an [autocommand](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) was executed in the current directory |
 | `\i` | The value of **CLIFMLVL** (number of nested instances of **clifm**) |
 | `\I` | Same as `\i`, but formatted as `(n)` (nothing is printed if **CLIFMLVL** is 1) |
@@ -837,7 +837,7 @@ The following files statistics escape sequences are available as well:
 | `\?` | Number of files of **unknown file type** in the current directory |
 | `\!` | Number of **unstatable** files in the current directory |
 
-**(1)** This includes: regular files, sockets, FIFO/pipes, block devices, and character devices (in other words, non-directories and non-symlink files). 
+**(1)** This includes: regular files, sockets, FIFO/pipes, block devices, and character devices (in other words, non-directories and non-symlink files). Available since version 1.24.6.
 
 Escape codes for prompt notifications, mostly used for custom prompts which need to handle notifications themselves. In this case,
 `Notifications` should be set to `false` in the prompts file to prevent the automatic insertion of notifications at the left of the prompt (a few examples are given in the prompts file).
