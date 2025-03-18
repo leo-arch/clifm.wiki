@@ -817,6 +817,9 @@ The following files statistics escape sequences are available as well:
 | --- | --- |
 | `\D` | Number of **sub-directories** in the current directory |
 | `\R` | Number of **regular** files in the current directory |
+| `\L` | Number of **symbolic links** in the current directory |
+| `\o` | Number of **broken symbolic links** in the current directory |
+| `\Q` | Number of **regular** and **special** files **(1)** |
 | `\X` | Number of **executable** files in the current directory |
 | `\.` | Number of **hidden** files in the current directory |
 | `\U` | Number of **SUID** files in the current directory |
@@ -827,14 +830,14 @@ The following files statistics escape sequences are available as well:
 | `\B` | Number of **block device** files in the current directory |
 | `\C` | Number of **character device** files in the current directory |
 | `\x` | Number of files with **capabilities** in the current directory |
-| `\L` | Number of **symbolic links** in the current directory |
-| `\o` | Number of **broken symbolic links** in the current directory |
 | `\M` | Number of **multi-link** files in the current directory |
 | `\E` | Number of files with **extended attributes** in the current directory |
 | `\O` | Number of **other-writable** files in the current directory |
 | `\*` | Number of files with the **sticky bit** set in the current directory |
 | `\?` | Number of files of **unknown file type** in the current directory |
 | `\!` | Number of **unstatable** files in the current directory |
+
+**(1)** This includes: regular files, sockets, FIFO/pipes, block devices, and character devices (in other words, non-directories and non-symlink files). 
 
 Escape codes for prompt notifications, mostly used for custom prompts which need to handle notifications themselves. In this case,
 `Notifications` should be set to `false` in the prompts file to prevent the automatic insertion of notifications at the left of the prompt (a few examples are given in the prompts file).
