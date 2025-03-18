@@ -812,31 +812,31 @@ A prompt code (for the regular, right, and warning prompts) is built following a
 | `\[` | Begin a sequence of non-printing characters. This is mostly used to add color to the prompt line |
 | `\]` | End a sequence of non-printing characters |
 
-The following files statistics escape sequences are available as well:
+File statistics escape sequences for the current directory:
 
 | Escape code | Description |
 | --- | --- |
-| `\D` | Number of **sub-directories** in the current directory |
-| `\R` | Number of **regular** files in the current directory |
-| `\L` | Number of **symbolic links** in the current directory |
-| `\o` | Number of **broken symbolic links** in the current directory |
+| `\D` | Number of **sub-directories** |
+| `\R` | Number of **regular** files |
+| `\L` | Number of **symbolic links** |
+| `\o` | Number of **broken symbolic links** |
 | `\Q` | Number of **regular** and **special** files **(1)** |
-| `\X` | Number of **executable** files in the current directory |
-| `\.` | Number of **hidden** files in the current directory |
-| `\U` | Number of **SUID** files in the current directory |
-| `\G` | Number of **SGID** files in the current directory |
-| `\F` | Number of **FIFO/pipe** files in the current directory |
-| `\K` | Number of **socket** files in the current directory |
-| `\>` | Number of **door** files in the current directory (Solaris only) |
-| `\B` | Number of **block device** files in the current directory |
-| `\C` | Number of **character device** files in the current directory |
-| `\x` | Number of files with **capabilities** in the current directory |
-| `\M` | Number of **multi-link** files in the current directory |
-| `\E` | Number of files with **extended attributes** in the current directory |
-| `\O` | Number of **other-writable** files in the current directory |
-| `\*` | Number of files with the **sticky bit** set in the current directory |
-| `\?` | Number of files of **unknown file type** in the current directory |
-| `\!` | Number of **unstatable** files in the current directory |
+| `\X` | Number of **executable** files |
+| `\.` | Number of **hidden** files |
+| `\U` | Number of **SUID** files |
+| `\G` | Number of **SGID** files |
+| `\F` | Number of **FIFO/pipe** files |
+| `\K` | Number of **socket** files |
+| `\>` | Number of **door** files (Solaris only) |
+| `\B` | Number of **block device** files |
+| `\C` | Number of **character device** files |
+| `\x` | Number of files with **capabilities** |
+| `\M` | Number of **multi-link** files |
+| `\E` | Number of files with **extended attributes** |
+| `\O` | Number of **other-writable** files |
+| `\*` | Number of files with the **sticky bit** set |
+| `\?` | Number of files of **unknown file type** |
+| `\!` | Number of **unstatable** files |
 
 **(1)** This includes: regular files, sockets, FIFO/pipes, block devices, and character devices (in other words, non-directories and non-symlink files). Available since version 1.24.6.
 
