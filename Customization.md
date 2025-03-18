@@ -802,6 +802,7 @@ A prompt code (for the regular, right, and warning prompts) is built following a
 | `\z` | Exit code of the last executed command (colored according to `xs` (success) and `xf` (failure) codes in the `InterfaceColors` section in the color scheme file) |
 | `\b` | Execution time of the last command (in seconds). Use the **CLIFM_PROMPT_B_MIN** environment variable to print times only if bigger than the specified value (defaults to 0, i.e., print always), and the **CLIFM_PROMPT_B_PRECISION** variable to print only the specified value of decimal places (defaults to 2). |
 | `\g` | The current sort order (since 1.24.6) |
+| `\j` | Octal permissions of the current directory (since 1.24.6) |
 | `\y` | Print an `A` if an [autocommand](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) was executed in the current directory |
 | `\i` | The value of **CLIFMLVL** (number of nested instances of **clifm**) |
 | `\I` | Same as `\i`, but formatted as `(n)` (nothing is printed if **CLIFMLVL** is 1) |
