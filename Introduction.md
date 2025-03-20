@@ -31,7 +31,7 @@ This said, why is **clifm** different from any other file manager?
 
 Though there is no general agreement regarding the distinction between CLI and TUI interfaces,<sup>2</sup> we can stick to the following brief explanation in order to understand what **clifm** is.
 
-The difference between these two kinds of interfaces relies basically on the way the user interacts with the program, and ultimately, with the resources the program is able to handle (in our case, the files system): 
+The difference between these two kinds of interfaces relies basically on the way the user interacts with the program, and ultimately, with the resources the program is able to handle (in our case, the file system): 
 
 * A [TUI program](https://en.wikipedia.org/wiki/Text-based_user_interface) (_aka_ text-menu driven or curses-based interface) provides the user a semi-graphical interface (as described by the [Debian Wiki](https://wiki.debian.org/UserInterface?highlight=%28CategoryCommandLineInterface%29)). By means of this interface the user interacts with the program mainly via text menus (controlled usually via the arrow keys and the mouse) and keyboard shortcuts. [Midnight Commander](https://midnight-commander.org/), a Unix clone of the archetypal [Norton Commander](https://en.wikipedia.org/wiki/Norton_Commander), is one of the most iconic TUI programs.
 
@@ -86,7 +86,7 @@ Reasons to avoid **clifm**:
 
 Who is **clifm** aimed to then?
 
-* If your workflow is mainly based on the command line, then a command line file manager is naturally a coherent choice. There is no need to hide it: **clifm** is mainly aimed to advanced, power users, programmers, and system administrators who perform most (if not all) their work in the command line.
+* If your workflow is mainly based on the command line, then a command line file manager is naturally a coherent choice. There is no need to hide it: **clifm** is mainly aimed to advanced, power users, programmers, and system administrators who perform most (if not all) of their work in the command line.
 
 ---
 
@@ -100,7 +100,7 @@ Who is **clifm** aimed to then?
 
 * In a purely command line environment we can only type commands; and that's what we did. But in order to make our commands easy and fast we needed to implement really [short commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary), ideally one character long (most of them however supporting also a long alternative). Some [keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) ended up being useful too.
 
-* But typing could be cumbersome and tricky sometimes, specially when it comes to long filenames or paths. The same goes for numbers (or ELNs): is this number really the number of the file I want? To address this issue, we developed a [completion/expansion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) and Fish-like [autosuggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) system based on [readline(3)](https://linux.die.net/man/3/readline). And do not think we didn't try alternatives to readline ([editline](https://github.com/troglobit/editline), [linenoise](https://github.com/antirez/linenoise)). But for better or worse readline is the most complete line editing library out there, and since we rely 100% on the command line, we really need this powerful library.
+* But typing could be cumbersome and tricky sometimes, specially when it comes to long filenames or paths. The same goes for numbers (or ELNs): is this number really the number of the file I want? To address this issue, we developed a [completion/expansion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) and a Fish-like [autosuggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) system based on [readline(3)](https://linux.die.net/man/3/readline). And do not think we didn't try alternatives to readline ([editline](https://github.com/troglobit/editline), [linenoise](https://github.com/antirez/linenoise)). But for better or worse readline is the most complete line editing library out there, and since we rely 100% on the command line, we really need this powerful library.
 
 ### Goals
 
