@@ -416,7 +416,6 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | `-m` | `--dirhist-map` | Enable the directory history map. |
 | `-o` | `--autols` | `cd` lists files automatically (default). |
 | `-O` | `--no-autols` | `cd` does not list files automatically (just like the shell `cd` command). |
-| `-p` | `--path=DIR` | Use `DIR` as **clifm**'s starting path. **This option is deprecated**: use positional parameters instead. For example, `clifm /some/dir`. |
 | `-P` | `--profile=PROFILE` | Use (or create) `PROFILE` as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles). |
 | `-r` | `--no-refresh-on-emtpy-line` | Do not refresh the current list of files when pressing <kbd>Enter</kbd> on an empty line. |
 | `-s` | `--splash` | Enable the default splash screen. A custom splash screen can be set using the [profile file](https://github.com/leo-arch/clifm/wiki/Specifics#profile-file). |
