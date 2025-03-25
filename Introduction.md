@@ -381,11 +381,17 @@ Though this is the default interface, it could be heavily customized. Consult th
 
 ### Positional parameters
 
-If the first non-option parameter is a directory, **clifm** will start in this directory. For example, the command `clifm /etc` instructs **clifm** to start in the directory `/etc`.
+If you specify a directory as the first non-option parameter, **clifm** will start in that directory. Subsequent directory names are used to initialize subsequent workspaces. For example, the command `clifm /etc ~/Downloads` instructs **clifm** to start in the `/etc` directory (in the first workspace) and to set the second workspace to `~/Downloads`.
 
-If not specified, the first workspace will be used. To start in a different workspace, use the `-w` option. For instance: `clifm -w4 /etc`.
+If no workspace is specified, **clifm** will use the first workspace by default. To start in a specific workspace use the `-w` option followed by the workspace number. For instance, `clifm -w4 /etc ~/Downloads` will start **clifm** in the `/etc` directory within workspace 4, setting the workspace 5 to `~/Downloads`.
 
-**Note**: If compiled in POSIX mode, the below list of options does not apply. In this case, run `clifm -h` to get the actual list of command line options. (To make sure run `clifm -v`: if compiled in POSIX mode the version number is followed by "-POSIX").
+If no positional parameter is provided and the `-w` option is not used, **clifm** will start by default in the last visited directory (and in the last active workspace). You can disable this behavior by using the `--no-restore-last-path` option.
+
+> [!NOTE]
+> Prior to version 1.24.7, only a single positional parameter is supported.
+
+> [!IMPORTANT]
+> If compiled in POSIX mode, the below list of options does not apply. In this case, run `clifm -h` to get the actual list of command line options. (To make sure run `clifm -v`: if compiled in POSIX mode the version number is followed by "-POSIX").
 
 | Short | Long | Description |
 | --- | --- | --- |
