@@ -385,7 +385,7 @@ If you specify a directory as the first non-option parameter, **clifm** will sta
 
 If no workspace is specified, **clifm** will use the first workspace by default. To start in a specific workspace use the `-w` option followed by the workspace number. For instance, `clifm -w4 /etc ~/Downloads` will start **clifm** in the `/etc` directory within workspace 4, setting the workspace 5 to `~/Downloads`.
 
-If no positional parameter is provided and the `-w` option is not used, **clifm** will start by default in the last visited directory (and in the last active workspace). You can disable this behavior by using the `--no-restore-last-path` option.
+If no positional parameter is provided and the `-w` option is not used, **clifm** will start by default in the last visited directory (and in the last active workspace). You can disable this behavior by using the `--no-restore-last-path` option, in which case the current directory will be used as starting path and all workspaces will be unset.
 
 > [!NOTE]
 > Prior to version 1.24.7, only a single positional parameter is supported.
