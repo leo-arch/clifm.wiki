@@ -463,7 +463,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--no-dir-jumper` | Disable the [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm) function. |
 | | `--no-file-cap` | Do not check for file capabilities when listing files. |
 | | `--no-file-ext` | Do not check files extensions when listing files. |
-| | `--no-files-counter` | Disable the [file counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process: counting files in directories is expensive. |
+| | `--no-file-counter` | Disable the [file counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process: counting files in directories is expensive. |
 | | `--no-follow-symlinks` | Do not follow symlinks when listing files (symbolic links to directories will be listed as regular files). This option overrides both `-L,--follow-symlinks-long` and `--color-links-as-target`. |
 | | `--no-fzfpreview` | Disable [file previews for tab completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only). |
 | | `--no-highlight` | Disable [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting). |
