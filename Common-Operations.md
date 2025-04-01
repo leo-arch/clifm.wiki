@@ -178,7 +178,7 @@ The URI file scheme for local filesystems is also supported. For example, `file:
 | Symlink `FILE2` to `FILE1` | `l FILE1 FILE2` | |
 | Trash `FILE`(s) | `t FILE...` | |
 | List trashed files | `t` | |
-| Restore (undelete) trashed files | `u` |  <kbd>Ctrl+Alt+u</kbd> |
+| Restore trashed files to their original location | `u` |  <kbd>Ctrl+Alt+u</kbd> |
 | Empty the trash can | `t clear` | |
 | Remove `FILE` from trash | `t del` | |
 | Interactively change permissions of `FILE...` | `pc FILE...` |
@@ -217,15 +217,15 @@ The URI file scheme for local filesystems is also supported. For example, `file:
 ## Trashing files
 **Clifm** implements a built-in and [FreeDesktop compliant](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html) trash system.
 
-Only two commands are involved: [t (standing for `trash`)](https://github.com/leo-arch/clifm/wiki/Introduction#t-trash) and [u (standing for `undelete` or `untrash`)](https://github.com/leo-arch/clifm/wiki/Introduction#u-undel-untrash).
+Only two commands are involved: [t (standing for `trash`)](https://github.com/leo-arch/clifm/wiki/Introduction#t-trash) and [u (or `untrash`)](https://github.com/leo-arch/clifm/wiki/Introduction#u-untrash).
 
 | Action | Command |
 | --- | --- |
 | Trash `FILE`(s)<sup>1</sup> | `t FILE(s)`. E.g.: `t 1 file2 *.txt sel` |
 | List trashed files | `t` |
 | Permanently remove some trashed files<sup>2</sup> | `t del` | 
-| Restore (undelete) all trashed files | <kbd>Ctrl+Alt+u</kbd> |
-| Restore (undelete) some trashed files<sup>3</sup> | `u`
+| Restore all trashed files | <kbd>Ctrl+Alt+u</kbd> |
+| Restore some trashed files<sup>3</sup> | `u`
 | Empty the trash can | `t clear` or `t empty` |
 
 **<sup>1<sup>** The Trash directory is `$XDG_DATA_HOME/Trash`, falling back to `$HOME/.local/share/Trash`. To set an alternative trash directory use the `-T,--trash-dir` command line option. \
@@ -845,7 +845,7 @@ A few important tips before starting:
 | `t 12-18` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Send the files whose ELNs are `12` through `18` to the trash can |
 | `t del` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Select trashed files and remove them permanently. You can also use <kbd>TAB</kbd> (`t del <TAB>`) to get the complete list of trashed files, select a few, and then remove all of them from the trash can |
 | `t empty` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Empty the trash can |
-| `u` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Undelete trashed files (restore them to their original location). Hit <kbd>TAB</kbd> to get the list of trashed files: `u <TAB>` |
+| `u` | [Trashing files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | Restore trashed to their original location. Hit <kbd>TAB</kbd> to get the list of trashed files: `u <TAB>` |
 | `p4` | [File properties](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) | Print file properties of the file whose ELN is `4`. To include recursive directory sizes, use the `pp` command: `pp4` |
 | `oc file.txt` | [File ownership](https://github.com/leo-arch/clifm/wiki/Introduction#oc) | Interactively change ownership of `file.txt` |
 | `pc file.txt` | [File permissions](https://github.com/leo-arch/clifm/wiki/Introduction#pc) | Interactively change permissions of `file.txt`. To just change the executable bit of a file, you can use the [`te` command](https://github.com/leo-arch/clifm/wiki/Introduction#te): `te4`. |

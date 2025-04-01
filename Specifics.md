@@ -718,7 +718,7 @@ Tab completion is available for the following commands/cases:
 | Aliases | Via the [`alias` command](https://github.com/leo-arch/clifm/wiki/Introduction#alias) | :x: | :x: | 
 | Network resources | Via the [`net` command](https://github.com/leo-arch/clifm/wiki/Introduction#net) | :x: | :x: |
 | Remove from trash | Via the [`trash del` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | :heavy_check_mark: <sup>1</sup> | :x: |
-| Undelete trashed file | Via the [`undel` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | :heavy_check_mark: <sup>1</sup> | :x: |
+| Restore trashed files | Via the [`untrash` command](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) | :heavy_check_mark: <sup>1</sup> | :x: |
 
 <sup>1</sup> Press <kbd>TAB</kbd> to expand possible matches, then press <kbd>TAB</kbd> again over the desired entry to select it. Once desired entries are selected, press <kbd>Enter</kbd> or <kbd>Right</kbd>: selected entries will be inserted into the command line. The following keybindings are available:
 
@@ -1324,7 +1324,7 @@ When running in this mode, the prompt will let you know by printing `RO` at the 
 
 To enable the read-only mode run **clifm** with `--readonly` or set the `Readonly` option to `true` in the config file.
 
-<sup>1</sup> List of disabled commands: `ac`, `ad`, `bb`, `bl`/`bleach`, `br`/`bulk`, `c`, `dup`, `l`, `le`, `m`, `md`, `n`/`new`, `oc`, `paste`, `pc`, `r`, `rr`, `t`/`trash`, `tag`, `te`, `u`/`undel`/`untrash`, and `vv`, plus the shell commands `cp`, `rm`, `mv`, `ln`, `mkdir`, `rmdir`, `link`, and `unlink` (in BSD systems, GNU command names are included as well: `gcp`, `grm`, `gmv`, and so on).
+<sup>1</sup> List of disabled commands: `ac`, `ad`, `bb`, `bl`/`bleach`, `br`/`bulk`, `c`, `dup`, `l`, `le`, `m`, `md`, `n`/`new`, `oc`, `paste`, `pc`, `r`, `rr`, `t`/`trash`, `tag`, `te`, `u`/`untrash`, and `vv`, plus the shell commands `cp`, `rm`, `mv`, `ln`, `mkdir`, `rmdir`, `link`, and `unlink` (in BSD systems, GNU command names are included as well: `gcp`, `grm`, `gmv`, and so on).
 
 <sup>2</sup> Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
@@ -1490,7 +1490,7 @@ When security is at stake, securely deleting files is one of those things that a
 
 As Dave MkCay states: "When you delete a file with rm, the filesystem frees up the appropriate inode and adjusts the directory file. This marks the space on the hard drive that the file used to occupy as unused. Imagine you walk into a library and go through the card index, find a book’s catalog card, and rip it up. The book is still on the shelf. It’s just harder to find."<sup>1</sup>
 
-In very brief terms, this is why secure deletion is a real issue when it comes to security/privacy/anonimity: by normal means, the deleted file is still there, and as such, it can be recovered by means of specific procedures and commands, such as `undelete` and company.<sup>2</sup>
+In very brief terms, this is why secure deletion is a real issue when it comes to security/privacy/anonimity: by normal means, the deleted file is still there, and as such, it can be recovered by means of specific procedures and commands, such as `untrash` and company.<sup>2</sup>
 
 Now, why don't we provide a built-in mechanism to securely delete files?
 

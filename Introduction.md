@@ -642,7 +642,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `tag` | _[add, del, list, list-full, merge, new, rename, untag] [FILE]... [[:]TAG]_ | Main command of the files tagging system | `tag add file1 file2 :images` | [Here](#tag) |
 | `te` | | _FILE..._ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te) |
 | | `tips` | |  Print the list of **clifm** tips | `tips` | [Here](#tips) |
-| `u` | `undel`, `untrash` | _[*, a, all] [FILE(s)]_ | Restore (undelete/untrash) trashed files | `u *` - <kbd>Alt+u</kbd> | [Here](#u-undel-untrash) |
+| `u` | `untrash` | _[*, a, all] [FILE(s)]_ | Restore (untrash) trashed files to their original location | `u *` - <kbd>Alt+u</kbd> | [Here](#u-untrash) |
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
 | `vv` | | _FILE... DIR_ | Copy _FILE(s)_ to _DIR_ and bulk rename them at once | `vv sel mydir` | [Here](#vv) |
 | `ver` | `version` | | Show **clifm** version details | `ver` | [Here](#ver-version) |
@@ -752,7 +752,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [tag](#tag)
 * [te](#te)
 * [tips](#tips)
-* [u, undel, untrash](#u-undel-untrash)
+* [u, untrash](#u-untrash)
 * [unpin](#unpin)
 * [vv](#vv)
 * [ver](#ver-version)
@@ -2116,7 +2116,7 @@ Arguments: **[ELN/FILE ... n] [list] [clear, empty] [del [FILE ...]]**
 
 Move specified files to the trash can. E.g. `t file1 file2`.
 
-With no argument (or by passing the `list` subcommand), it prints the list of currently trashed files. The `clear` (or `empty`) subcommand removes all files from the trash can, while the `del` subcommand lists trashed files allowing you to remove one or more of them (tab completion is avaiable for the `del` parameters to list currently trashed files). To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/#u-undel-untrash--a-all-files).
+With no argument (or by passing the `list` subcommand), it prints the list of currently trashed files. The `clear` (or `empty`) subcommand removes all files from the trash can, while the `del` subcommand lists trashed files allowing you to remove one or more of them (tab completion is avaiable for the `del` parameters to list currently trashed files). To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/#u-untrash--a-all-files).
 
 The trash directory is `$XDG_DATA_HOME/Trash`, falling back to `$HOME/.local/share/Trash`. To set an alternative trash directory, use the `-T,--trash-dir` command line option.
 
@@ -2148,11 +2148,11 @@ Print the list of **clifm** tips
 
 ---
 
-#### **u, undel, untrash**
+#### **u, untrash**
 
 Arguments: **[*, a, all] [FILE ...]
 
-If filenames are passed as parameters (usually via tab completion), undelete these files, that is to say, restore them to their original location. Otherwise, this function prints a list of currently trashed files allowing the user to choose one or more of these files to be undeleted. You can also undelete all trashed files at once using the `*`, `a` or `all` parameter, for example: `u *`.
+If filenames are passed as parameters (usually via tab completion), restore them to their original location. Otherwise, this function prints a list of currently trashed files allowing the user to choose one or more of these files to be untrashed. You can also untrash all trashed files at once using the `*`, `a` or `all` parameter, for example: `u *`.
 
 ---
 
