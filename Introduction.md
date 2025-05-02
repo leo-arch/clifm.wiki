@@ -636,7 +636,6 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `rr` | | _[DIR] [:EDITOR]_ | Bulk remove files via a text editor | `rr mydir :vi` | [Here](#rr) | 
 | `s` | `sel` | _ELN/FILE... [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel) |
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt+s</kbd> | [Here](#sb-selbox) |
-| | `splash` | | Show the splash screen | `splash` | [Here](#splash) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt+[x/z]</kbd> | [Here](#st-sort) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
 | `t` | `trash` | _[ELN/FILE ... n] [list] [clear, empty] [del [FILE(s)]]_ | Move files to the trash can | `t34` | [Here](#t-trash) |
@@ -746,7 +745,6 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [rr](#rr)
 * [s, sel](#s-sel)
 * [sb, selbox](#sb-selbox)
-* [splash](#splash)
 * [st, sort](#st)
 * [stats](#stats)
 * [t, trash](#t-trash)
@@ -2056,12 +2054,6 @@ Consult the [selecting files](https://github.com/leo-arch/clifm/wiki/Common-Oper
 #### **sb, selbox**
 
 Show the elements currently contained in the Selection Box.
-
----
-
-#### **splash**
-
-Show the splash screen.
 
 ---
 
