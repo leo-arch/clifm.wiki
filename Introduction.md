@@ -603,7 +603,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `fz` | | _[on, off]_ | Toggle recursive directory sizes on/off (only for long view mode) | `fz on` | [Here](#fz) |
 | `hf, hh` |  `hidden` | _[on, off, first, last, status]_ | Toggle hidden files on/off | `hh` - <kbd>Alt+.</kbd> | [Here](#hf-hh-hidden) |
 | | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history) |
-| | `icons` | _[on, off]_ | Toggle icons on/off | | [Here](#icons) |
+| | `icons` | _[on, off]_ | Toggle icons | | [Here](#icons) |
 | `j`, `jc`, `jl`, `jp`, `je` | | | Directory jumper | `j ho sr` (jump to a directory in the jump database matching `ho` and `sr`) | [Here](#j-jc-jl-jp-je) |
 | `k` | | | Toggle follow-links (long view only) | | [Here](#k) |
 | `kk` | | | Toggle max-filename-len | | [Here](#kk) |
