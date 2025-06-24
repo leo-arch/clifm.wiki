@@ -249,7 +249,7 @@ The following is the list of options provided by the configuration file:
 | `SuggestFiletypeColor` | _false_ | It set to true, suggest filenames using the corresponding file type color (as specified in the color scheme file) instead of the default one (defined by the `sf` code in the color scheme file). See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page. |
 | `SuggestionStrategy` | _ehfj-ac_ | A list of checks to be performed when looking for possible suggestions. See the [suggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) page. |
 | `SyntaxHighlighting` | _true_ | Enable/disable [syntax highlighting](#syntax-highlighting). | 
-| `TabCompletionMode` | _unset_ | The method used to display possible completions. Available options: `standard`, `fzf`, `fnf`, and `smenu`. If unset, defaults to `fzf`, and, if the `fzf` binary is not found in **PATH**, it falls back to `standard`. Consult the [Tab completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). |
+| `TabCompletionMode` | _unset_ | The method used to display possible completions. Available options: `standard`, `fzf`, `fnf`, and `smenu`. If unset, it defaults to `fzf`, `fnf`, or `smenu` (in this order), and, if the corresponding binary is not found in **PATH**, it falls back to `standard`. Consult the [Tab completion section](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). |
 | `TerminalCmd` | _'xterm -e'_ | Only used when opening a directory via a new **clifm** instance (with the [`x` command](https://github.com/leo-arch/clifm/wiki/Introduction#x-x)), this option specifies the command to be used to launch a terminal emulator to run **clifm** on it. |
 | `TimeFollowsSort` | _true_ | If sorting files by time, use the same time files are sorted by for the time field in long view (disregarding the value set in `PropFields`). |
 | `TimestampMark` | _false_ | Append an `a`, `b`, `c`, or `m` to timestamps (long view only) to indicate the kind of timestamp, i.e.  access, birth, status change, or modification time respectively. If using relative times, uppercase letters are used instead. |
@@ -681,7 +681,7 @@ clifm --open https://some_domain
 
 ![fzftabcomp](https://i.postimg.cc/hv9yQkT6/fzf-tabcomp.png)
 
-By default, **clifm** uses the `fzf` mode if the `fzf` binary is found in **PATH**.<sup>1</sup> Otherwise, if neither `--fnftab` nor `--smenutab` are set, the standard mode (readline's built-in) is used. To force the use of the standard completion mode, run **clifm** with `--stdtab` or set `TabCompletionMode` to `standard` in the configuration file. Likewise, you can force the use of the fzf mode, even if `TabCompletionMode` is set to a different value, using the `--fzftab` command line switch.
+By default, **clifm** uses the `fzf`, `fnf`, or `smenu` mode (in this order) if the corresponding binary is found in **PATH**.<sup>1</sup> Otherwise, the standard mode (readline's built-in) is used. To force the use of a specific mode run **clifm** with `--stdtab`, `--fzftab`, `--fnftab`, or `--smenutab` (or set `TabCompletionMode` to the appropriate value in the configuration file).
 
 <sup>1</sup> You can get `fzf` from the [git repository](https://github.com/junegunn/fzf) or install it via your distribution's package manager.
 
