@@ -681,9 +681,10 @@ clifm --open https://some_domain
 
 ![fzftabcomp](https://i.postimg.cc/hv9yQkT6/fzf-tabcomp.png)
 
-By default, **clifm** uses the `fzf`, `fnf`, or `smenu` mode (in this order) if the corresponding binary is found in **PATH**.<sup>1</sup> Otherwise, the standard mode (readline's built-in) is used. To force the use of a specific mode run **clifm** with `--stdtab`, `--fzftab`, `--fnftab`, or `--smenutab` (or set `TabCompletionMode` to the appropriate value in the configuration file).
+By default, **clifm** uses the `fzf`, `fnf`, or `smenu` mode (in this order) if the corresponding binary is found in **PATH**.<sup>1</sup> Otherwise, the standard mode (readline's built-in) is used. To force the use of a specific mode run **clifm** with `--stdtab`, `--fzftab`, `--fnftab`, or `--smenutab`<sup>2</sup> (or set `TabCompletionMode` to the appropriate value in the configuration file).
 
-<sup>1</sup> You can get `fzf` from the [git repository](https://github.com/junegunn/fzf) or install it via your distribution's package manager.
+<sup>1</sup> You can get `fzf` from the [git repository](https://github.com/junegunn/fzf) or install it via your distribution's package manager.\
+<sup>2</sup> Since 1.26.1, these options are deprecated. Use `--tabmode` instead.
 
 ---
 
