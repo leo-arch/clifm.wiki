@@ -443,8 +443,8 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--fuzzy-algo` | Fuzzy matching algorithm: either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Defaults to `2`. |
 | | `--fuzzy-matching` | Enable fuzzy matching for filename/path completions and suggestions. |
 | | `--fzfpreview-hidden` | Enable [file previews for tab completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) with the preview window hidden (toggle it via <kbd>Alt+p</kbd>). |
-| | `--fzftab` | Use fzf for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) (default if `fzf` binary is found). | |
-| | `--fnftab` | Use fnf for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). | |
+| | `--fzftab` | Use fzf for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) (default if `fzf` binary is found). **Deprecated**: Use `--tabmode` instead. | |
+| | `--fnftab` | Use fnf for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). **Deprecated**: Use `--tabmode` instead. | |
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk). |
 | | `--icons-use-file-color` | Icon colors follow the corresponding file color (only if compiled with icons-in-terminal or nerd-fonts support). |
 | | `--int-vars` | Enable the use of internal variables. |
@@ -497,12 +497,13 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--share-selbox` | Make the [Selection Box](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) common to different profiles. |
 | | `--shotgun-file=FILE` | Set FILE as [shotgun's](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) configuration file. |
 | | `--si` | Calculate sizes as SI units (powers of 1000) instead of 1024. | 
-| | `--smenutab` | Use smenu for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). |
+| | `--smenutab` | Use smenu for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). **Deprecated**: Use `--tabmode` instead. |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order). |
 | | `--stat FILE...` | Run the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE(s) and exit. This must be the **last option** on the command line. |
 | | `--stat-full FILE...` | Run the [`pp` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE(s) and exit. This must be the **last option** on the command line. |
-| | `--stdtab` | Use the standard mode (readline) for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). |
+| | `--stdtab` | Use the standard mode (readline) for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). **Deprecated**: Use `--tabmode` instead. |
 | | `--time-style=STYLE` | Date/time style used in long view. See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
+| | `--tabmode=MODE` | (since 1.26.1) Set [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) mode. Supported values: `fzf`, `fnf`, `smenu`, `standard`. |
 | | `--trash-as-rm` | Make the `r` to trash files instead of removing them. |
 | | `--unicode` | Unicode decorations are used if Unicode support is detected. Use this option to force Unicode decorations. |
 | | `--virtual-dir=DIR` | Use `DIR` as **clifm**'s [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories). |
