@@ -238,7 +238,7 @@ Only two commands are involved: [t (standing for `trash`)](https://github.com/le
 
 ### 1. General concepts
 
-Three commands are used to control files selection: 
+Three commands are used to control file selections: 
 
 | Command | Description |
 | --- |--- |
@@ -249,7 +249,7 @@ Three commands are used to control files selection:
 The syntax of the `s` command is this:
 
 ```
-s, sel ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]
+s, sel FILE... [(!)PATTERN] [-(d|f|l|s|p|b|c)] [:PATH]
 ```
 
 If not in light mode,<sup>1</sup> once a file is selected, and if the file is in the current working directory, the corresponding filename will be marked with an asterisk (colored according to the value of `li` in the color scheme file - by default bold green), at the left of the filename (and at the right of its ELN).
@@ -294,7 +294,7 @@ or, to select all directories in `/etc`, except those ending with ".d":
 s !*.d -d :/etc
 ```
 
-Glob and regular expressions could be used together. For example:
+Glob and regular expressions can be used together. For example:
 
 ```sh
 s ^[r|R].*d$ /etc/*.conf
@@ -303,6 +303,8 @@ s ^[r|R].*d$ /etc/*.conf
 will select all files starting with either `r` or `R` and ending with `d` in the current working directory, plus all `.conf` files in the `/etc` directory. However, this use is discouraged if both patterns refer to the same directory, since the second one might override the result of the first one.
 
 It is important to note that glob expressions are evaluated before regular expressions, in such a way that any pattern that could be understood by both kinds of pattern matching mechanisms will be evaluated first according to the former, that is, as a glob expression. For example, `.*`, as regular expression, should match all files. However, since glob expressions are evaluated first, it will only match hidden files (files starting with a dot). To select all files using a glob expression, try `.* *`, or, with a regular expression: `^` or `(.*?)`. The keyboard shortcut <kbd>Alt+a</kbd> is also available to perform the same operation.
+
+To invert or toggle selections in the current directory, use the `--invert` option (or press <kbd>Shift+Tab</kbd>). Note that selected files not falling under the current directory are not affected. This option is available since version 1.26.4.
 
 The Selection Box is accessible to different instances of the program, provided they use the same profile (see the [profiles section](https://github.com/leo-arch/clifm/wiki/Specifics#profiles)). By default, indeed, each profile keeps a private Selection Box, being thus not accessible to other profiles. You can nonetheless modify this behavior via the `ShareSelbox` option in the configuration file. If the `ShareSelbox` option is enabled, selected files are stored in `~/.config/clifm/selbox.clifm`. Otherwise, the corresponding profiles directory is used instead: `~/.config/clifm/profiles/PROFILE/selbox.clifm` (this is the default).
 
