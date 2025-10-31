@@ -2265,10 +2265,7 @@ This function is only available for graphical environments.
 | <kbd>Alt+d</kbd> | Deselect all files | `deselect-all` |
 | <kbd>Alt+0</kbd> | Run MAS, the files pager, on the current directory | `run-pager` |
 | <kbd>Alt+p</kbd> | Change to the pinned directory | `pinned-dir` |
-| <kbd>Alt+1</kbd> | Switch to workspace 1 | `workspace1` |
-| <kbd>Alt+2</kbd> | Switch to workspace 2 | `workspace2` |
-| <kbd>Alt+3</kbd> | Switch to workspace 3 | `workspace3` |
-| <kbd>Alt+4</kbd> | Switch to workspace 4 | `workspace4` |
+| <kbd>Alt+[1-8]</kbd> | Switch to workspace 1-8 | `workspace[1-8]` |
 | <kbd>Alt+r</kbd> | Change to the root directory | `root-dir` |
 | <kbd>Alt+e</kbd>, <kbd>Home</kbd> | Change to the home directory | `home-dir` |
 | <kbd>Alt+u</kbd>, <kbd>Shift+Up</kbd> | Change to the parent directory | `parent-dir` |
