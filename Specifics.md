@@ -236,6 +236,7 @@ The following is the list of options provided by the configuration file:
 | `RestoreLastPath` | _false_ | If set to _true_, start **clifm** in the last visited directory (and in the last used workspace). This option is overridden by `StartingPath`. |
 | `RlEditMode` | _1_ | Set readline editing mode: `0` for `vi` and `1` for `emacs`. |
 | `rmForce` | _false_ | If set to _true_, do not ask for confirmation when removing files (`r` command only): **rm**(1) is invoked with the `-f` flag. |
+| `SafeFilenames` | _true_ | Warn about unsafe filenames when creating/renaming files (`n` and `m` commands respectively). |
 | `SearchStrategy` | _2_ | **Clifm** provides three search strategies: `0` = glob-only, `1` = regex-only, and `2` = glob-regex. This applies to the [quick search function](https://github.com/leo-arch/clifm/wiki/Introduction#pattern). |
 | `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
 | `ShowHiddenFiles` | _false_ | Show hidden files (filenames starting with a dot). Supported values: `true`, `false`, `first`, `last`. |
