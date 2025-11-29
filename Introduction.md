@@ -1710,7 +1710,7 @@ A filename (namely, any component of a path) is considered unsafe if:
 5. Is a reserved system/shell keyword (`~`, `.`, `..`)
 6. Contains leading or trailing whitespaces.
 7. Contains embedded control characters (`0x00-0x1f` in the ASCII table)
-8. Contains embedded shell meta-characters (`*?:[]\"<>|(){}&'!\;$`)
+8. Contains embedded shell meta-characters (``*?[]<>|(){}&=`^!\\;$``)
 9. It is too long (larger than **NAME_MAX**, usually 255 bytes)
 
 For more information about safe filenames consult https://dwheeler.com/essays/fixing-unix-linux-filenames.html.
