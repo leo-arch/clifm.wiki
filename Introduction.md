@@ -1701,21 +1701,32 @@ Note that template names are not limited to actual file extensions: you can name
 
 #### Safe filenames
 
-Filename validation is performed over new names before creation. In case of an unsafe name, the user is warned and asked for confirmation.
+Filename validation is performed on new filenames before creation/modification using a set of different checks. If a name fails any check, the user is warned and asked to confirm.
 
-A filename (namely, any component of a path) is considered unsafe if:
+Available checks:
 
 1. Starts with a dash (`-`): command option flags collision
 2. Is a reserved keyword/expression (internal): fastback (`...`), ELN/range (`12`, `1-45`), and MIME/file type expansion (`@query`, `=x`)
 5. Is a reserved system/shell keyword (`~`, `.`, `..`)
 6. Contains leading or trailing whitespaces.
 7. Contains embedded control characters (`0x00-0x1f` in the ASCII table)
-8. Contains embedded shell meta-characters (``*?[]<>|(){}&=`^!\\;$``)
-9. It is too long (larger than **NAME_MAX**, usually 255 bytes)
+8. Contains invalid UTF-8 bytes (`0xc0`, `0xc1`, `0xf5`-`0xff`)
+9. It is too long (larger than **NAME_MAX**, typically 255 bytes)
+10. Contains embedded shell meta-characters (``*?[]<>|(){}&=`^!\\;$``)
+11. Contains characters outside the Portable Character Set (see below)
+
+The set of checks to be performed is controlled by the `SafeFilenames` option in the configuration file (available since version 1.26.5). This option supports the following values:
+
+| Value | Description |
+| --- | --- |
+| `false` | No check is performed |
+| `basic` | Only basic checks (1-9 above) are performed (this is the default) |
+| `strict` | `basic` + disallow shell metacharacters (check 10) |
+| `posix` | `basic` + only characters in the Portable Character Set<sup>1</sup> are allowed (check 11) |
+
+<sup>1</sup> The POSIX Portable Character Set includes alphanumeric and a limited set of punctuation. See https://en.wikipedia.org/wiki/Portable_character_set
 
 For more information about safe filenames consult https://dwheeler.com/essays/fixing-unix-linux-filenames.html.
-
-You can disable this check by setting `SafeFilenames` to `false` in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) (since 1.26.5).
 
 ---
 
