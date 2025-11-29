@@ -1714,7 +1714,7 @@ A filename (namely, any component of a path) is considered unsafe if:
 
 For more information about safe filenames consult https://dwheeler.com/essays/fixing-unix-linux-filenames.html.
 
-You can disable this check by setting `SafeFilenames` to `false` in the configuration file (since 1.26.5).
+You can disable this check by setting `SafeFilenames` to `false` in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) (since 1.26.5).
 
 ---
 
