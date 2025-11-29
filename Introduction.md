@@ -1707,24 +1707,22 @@ Available checks:
 
 1. Starts with a dash (`-`): command option flags collision
 2. Is a reserved keyword/expression (internal): fastback (`...`), ELN/range (`12`, `1-45`), and MIME/file type expansion (`@query`, `=x`)
-5. Is a reserved system/shell keyword (`~`, `.`, `..`)
-6. Contains leading or trailing whitespaces.
-7. Contains embedded control characters (`0x00-0x1f` in the ASCII table)
-8. Contains invalid UTF-8 bytes (`0xc0`, `0xc1`, `0xf5`-`0xff`)
-9. It is too long (larger than **NAME_MAX**, typically 255 bytes)
-10. Contains embedded shell meta-characters (``*?[]<>|(){}&=`^!\\;$``)
-11. Contains characters outside the Portable Character Set (see below)
+3. Is a reserved system/shell keyword (`~`, `.`, `..`)
+4. Contains leading or trailing whitespaces.
+5. Contains embedded control characters (`0x00-0x1f` in the ASCII table)
+6. Contains invalid UTF-8 bytes (`0xc0`, `0xc1`, `0xf5`-`0xff`)
+7. It is too long (larger than **NAME_MAX**, typically 255 bytes)
+8. Contains embedded shell meta-characters (``*?[]<>|(){}&=`^!\\;$``)
+9. Contains characters outside the POSIX Portable Character Set (`a-zA-Z0-9._-`)
 
 The set of checks to be performed is controlled by the `SafeFilenames` option in the configuration file (available since version 1.26.5). This option supports the following values:
 
 | Value | Description |
 | --- | --- |
 | `false` | No check is performed |
-| `basic` | Only basic checks (1-9 above) are performed (this is the default) |
-| `strict` | `basic` + disallow shell metacharacters (check 10) |
-| `posix` | `basic` + only characters in the Portable Character Set<sup>1</sup> are allowed (check 11) |
-
-<sup>1</sup> The POSIX Portable Character Set includes alphanumeric and a limited set of punctuation. See https://en.wikipedia.org/wiki/Portable_character_set
+| `basic` | Only basic checks (1-7 above) are performed (this is the default) |
+| `strict` | `basic` + disallow shell metacharacters (check 8) |
+| `posix` | `basic` + only characters in the POSIX Portable Character Set are allowed (check 9) |
 
 For more information about safe filenames consult https://dwheeler.com/essays/fixing-unix-linux-filenames.html.
 
