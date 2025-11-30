@@ -1713,18 +1713,21 @@ Available checks:
 6. Contains invalid UTF-8 bytes (`0xc0`, `0xc1`, `0xf5`-`0xff`)
 7. It is too long (larger than **NAME_MAX**, typically 255 bytes)
 8. Contains embedded shell meta-characters (``*?[]<>|(){}&=`^!\\;$``)
-9. Contains characters outside the POSIX Portable Character Set (`a-zA-Z0-9._-`)
+9. Contains characters outside the [POSIX Portable Filename Character Set](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html#tag_03_281) (`a-zA-Z0-9._-`)
 
-The set of checks to be performed is controlled by the `SafeFilenames` option in the configuration file (available since version 1.26.5). This option supports the following values:
+The set of checks to be performed is controlled by the `SafeFilenames` option in the configuration file. This option supports the following values:
 
 | Value | Description |
 | --- | --- |
 | `false` | No check is performed |
 | `basic` | Only basic checks (1-7 above) are performed (this is the default) |
 | `strict` | `basic` + disallow shell metacharacters (check 8) |
-| `posix` | `basic` + only characters in the POSIX Portable Character Set are allowed (check 9) |
+| `posix` | `basic` + only characters in the POSIX Portable Filename Character Set are allowed (check 9) |
 
 For more information about safe filenames consult https://dwheeler.com/essays/fixing-unix-linux-filenames.html.
+
+> [!NOTE]
+> `SafeFilenames` is available since version 1.26.5. In older versions, checks 1-5, 7, and 8 are always executed.
 
 ---
 
