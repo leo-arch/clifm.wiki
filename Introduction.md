@@ -1707,11 +1707,11 @@ Available checks:
 
 1. Starts with a dash (`-`): command option flags collision
 2. Is a reserved keyword/expression (internal): fastback (`...`), ELN/range (`12`, `1-45`), and MIME/file type expansion (`@query`, `=x`)
-3. Is a reserved system/shell keyword (`~`, `.`, `..`)
-4. Contains leading or trailing whitespaces.
+3. Contains leading or trailing whitespaces
+4. Contains a leading tilde
 5. Contains embedded control characters (`0x00-0x1f` in the ASCII table)
 6. Contains invalid UTF-8 bytes (`0xc0`, `0xc1`, `0xf5`-`0xff`)
-7. It is too long (larger than **NAME_MAX**, typically 255 bytes)
+7. It is too long (longer than **NAME_MAX**, typically 255 bytes)
 8. Contains embedded shell meta-characters (``*?[]<>|(){}&=`^!\\;$``)
 9. Contains characters outside the [POSIX Portable Filename Character Set](https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html#tag_03_281) (`a-zA-Z0-9._-`)
 
@@ -1727,7 +1727,7 @@ The set of checks to be performed is controlled by the `SafeFilenames` option in
 For more information about safe filenames consult https://dwheeler.com/essays/fixing-unix-linux-filenames.html.
 
 > [!NOTE]
-> `SafeFilenames` is available since version 1.26.5. In older versions, checks 1-5, 7, and 8 are always executed.
+> `SafeFilenames` is available since version 1.26.5. In older versions, checks 1, 2, 5, 7-8 are always executed.
 
 ---
 
