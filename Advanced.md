@@ -203,6 +203,8 @@ Though it may be used as a standalone and general purpose file previewer (simila
 
 `Shotgun` is also used by the [`view` command](https://github.com/leo-arch/clifm/wiki/Introduction#view) to preview files in the current directory in full screen.
 
+To enable **image previews**, consult the [image previews](https://github.com/leo-arch/clifm/wiki/Advanced#d-getting-image-previews-with-the-shotgun) section below.
+
 Set the `FzfPreview` option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `false` (or run with `--no-fzfpreview`) to disable this feature.
 
 #### b. Configuration file
@@ -238,13 +240,13 @@ Consult [fzf(1)](https://www.mankier.com/1/fzf) for more information.
 <h4 align="center">Previewing images via the <i>clifmimg</i> plugin</h4>
 <p align="center"><img src="https://i.postimg.cc/vH9qnGJY/unicode.png"></p>
 
-By default, image previews are disabled. To enable them, run `view edit` (or press <kbd>F7</kbd>) to edit shotgun's configuration file and uncomment the `clifmimg` lines at the top of the file. For example:
+By default, image previews are disabled. To enable them, run `view edit` (or press <kbd>F7</kbd>) to edit shotgun's configuration file and **uncomment** the `clifmimg` lines at the top of the file. For example:
 
 ```sh
-^image/.*=~/.config/clifm/clifmimg image;
+^image/.*=~/.config/clifm/clifmimg image %f %u;
 ```
 
-For more information consult the [image previews](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug) section.
+For specific details consult the [image previews](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug) dedicated page.
 
 ### BFG - **Clifm**'s files previewer
 
