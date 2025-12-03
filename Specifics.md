@@ -96,14 +96,14 @@ When running a plugin (since `1.20.4`), the following environment variables are 
 | `CLIFM_BUS` | The path to a pipe by means of which plugins can talk to **clifm** (consult the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information) |
 | `CLIFM_COLOR_SCHEME` | Set to the name of the current color scheme. |
 | `CLIFM_COLORLESS` | Set to **1** if running without colors. Unset otherwise. |
-| `CLIFM_CUR_WS` | Set to the current workspace number |
+| `CLIFM_CUR_WS` | Set to the current workspace number. |
 | `CLIFM_DIRS_FIRST` | Set to **1** if `list-dirs-first` is enabled. Unset otherwise. |
 | `CLIFM_FILE_COUNTER` | Set to **1** if `files-counter` is enabled. Unset otherwise. |
 | `CLIFM_FILE_FILTER` | Set to the file filter string. Unset if no file filter is set. |
-| `CLIFM_FILTER_REVERSE` | Set to **1** if `filter-reverse` is set. Unset otherwise (or if no file filter is set) |
+| `CLIFM_FILTER_REVERSE` | Set to **1** if `filter-reverse` is set. Unset otherwise (or if no file filter is set). |
 | `CLIFM_FOLLOW_LINKS` | Set to **1** if `follow-symlinks` is enabled. Unset otherwise. |
 | `CLIFM_LIGHT_MODE` | Set to **1** if `light-mode` is enabled. Unset otherwise. |
-| `CLIFM_LINE` | When [running a plugin via a keybinding](https://github.com/leo-arch/clifm/wiki/Advanced#b-keybindings-for-plugins), this variable holds the content of the current line buffer (for a usage example see the [xclip.sh plugin](https://github.com/leo-arch/clifm/blob/master/plugins/xclip.sh)) |
+| `CLIFM_LINE` | When [running a plugin via a keybinding](https://github.com/leo-arch/clifm/wiki/Advanced#b-keybindings-for-plugins), this variable holds the content of the current line buffer (for a usage example see the [xclip.sh plugin](https://github.com/leo-arch/clifm/blob/master/plugins/xclip.sh)). |
 | `CLIFM_LONG_VIEW` | Set to **1** if `long-view` is enabled. Unset otherwise. |
 | `CLIFM_MAX_FILES` | Set to MAX_FILES if `max-files` is set. Unset otherwise. |
 | `CLIFM_ONLY_DIRS` | Set to **1** if `only-dirs` is enabled. Unset otherwise. |
