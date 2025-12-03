@@ -89,33 +89,33 @@ If `Notifications` is set to `false` for the current prompt (see the [prompt pag
 
 **Note**: Besides these environment variables, escape codes for state information are also available. See the prompt section referenced above.
 
-When running a plugin (since `1.20.4`), the following environment variables are set:
+When running a plugin (since `1.20.4`), the following environment variables are set (and immediately unset after the plugin's execution):
 
 | Variable name | Description |
 | --- | --- |
 | `CLIFM_BUS` | The path to a pipe by means of which plugins can talk to **clifm** (consult the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information) |
-| `CLIFM_COLOR_SCHEME` | Set to the name of the current color scheme |
-| `CLIFM_COLORLESS` | Set to `1` if running without colors |
+| `CLIFM_COLOR_SCHEME` | Set to the name of the current color scheme. |
+| `CLIFM_COLORLESS` | Set to `1` if running without colors. Unset otherwise. |
 | `CLIFM_CUR_WS` | Set to the current workspace number |
-| `CLIFM_DIRS_FIRST` | Set to **1** if `list-dirs-first` is enabled. Otherwise it is set to **0** |
-| `CLIFM_FILES_COUNTER` | Set to **1** if `files-counter` is enabled. Otherwise it is set to **0** |
-| `CLIFM_FILES_FILTER` | Set to the files filter string. Unset if no files filter is set |
-| `CLIFM_FILTER_REVERSE` | Set to **1** if `filter-reverse` is set or to **0** otherwise (unset if no files filter is set) |
-| `CLIFM_FOLLOW_LINKS` | Set to **1** if `follow-symlinks` is enabled. Otherwise it is set to **0** |
-| `CLIFM_LIGHT_MODE` | Set to **1** if `light-mode` is enabled. Otherwise it is set to **0** |
+| `CLIFM_DIRS_FIRST` | Set to **1** if `list-dirs-first` is enabled. Unset otherwise. |
+| `CLIFM_FILE_COUNTER` | Set to **1** if `files-counter` is enabled. Unset otherwise. |
+| `CLIFM_FILE_FILTER` | Set to the file filter string. Unset if no file filter is set. |
+| `CLIFM_FILTER_REVERSE` | Set to **1** if `filter-reverse` is set. Unset otherwise (or if no file filter is set) |
+| `CLIFM_FOLLOW_LINKS` | Set to **1** if `follow-symlinks` is enabled. Unset otherwise. |
+| `CLIFM_LIGHT_MODE` | Set to **1** if `light-mode` is enabled. Unset otherwise. |
 | `CLIFM_LINE` | When [running a plugin via a keybinding](https://github.com/leo-arch/clifm/wiki/Advanced#b-keybindings-for-plugins), this variable holds the content of the current line buffer (for a usage example see the [xclip.sh plugin](https://github.com/leo-arch/clifm/blob/master/plugins/xclip.sh)) |
-| `CLIFM_LONG_VIEW` | Set to **1** if `long-view` is enabled. Otherwise it is set to **0** |
+| `CLIFM_LONG_VIEW` | Set to **1** if `long-view` is enabled. Unset otherwise. |
 | `CLIFM_MAX_FILES` | Set to MAX_FILES if `max-files` is set. Unset otherwise. |
-| `CLIFM_ONLY_DIRS` | Set to **1** if `only-dirs` is enabled. Otherwise it is set to **0** |
-| `CLIFM_PLUGINS_HELPER` | Set to the path to the `plugins-helper` file |
-| `CLIFM_PROFILE` | Set to the name of the current profile |
-| `CLIFM_SEL_FILES` | Set to the number of currently selected files (unset if there are no selected files) |
-| `CLIFM_SELFILE` | The path to the current selections file |
-| `CLIFM_SHOW_HIDDEN` | Set to **1**-**3** if `show-hidden` is enabled (`true`, `first`, `last`, in this order). Otherwise it is set to **0** |
-| `CLIFM_SORT_REVERSE` | Set to **1** if `sort-reverse` is enabled. Otherwise it is set to **0** |
-| `CLIFM_SORT_STYLE` | Set to the current sort method |
-| `CLIFM_TRASH_FILES` | Set to the number of currently trashed files (unset if there are no trashed files) |
-| `CLIFM_TRUNCATE_NAMES` | Set to **1** if `truncate-names` is enabled. Otherwise it is set to **0** |
+| `CLIFM_ONLY_DIRS` | Set to **1** if `only-dirs` is enabled. Unset otherwise. |
+| `CLIFM_PLUGINS_HELPER` | Set to the path to the `plugins-helper` file. |
+| `CLIFM_PROFILE` | Set to the name of the current profile. |
+| `CLIFM_SEL_FILES` | Set to the number of currently selected files (unset if there are no selected files). |
+| `CLIFM_SELFILE` | The path to the current selections file. |
+| `CLIFM_SHOW_HIDDEN` | Set to **1**-**3** (`true`, `first`, and `last` respectively) if `show-hidden` is enabled. Unset otherwise. |
+| `CLIFM_SORT_REVERSE` | Set to **1** if `sort-reverse` is enabled. Unset otherwise. |
+| `CLIFM_SORT_STYLE` | Set to the current sort method. |
+| `CLIFM_TRASH_FILES` | Set to the number of currently trashed files (unset if there are no trashed files). |
+| `CLIFM_TRUNCATE_NAMES` | Set to **1** if `truncate-names` is enabled. Unset otherwise. |
 
 ---
 
