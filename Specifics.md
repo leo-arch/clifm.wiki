@@ -95,7 +95,7 @@ When running a plugin (since `1.20.4`), the following environment variables are 
 | --- | --- |
 | `CLIFM_BUS` | The path to a pipe by means of which plugins can talk to **clifm** (consult the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information) |
 | `CLIFM_COLOR_SCHEME` | Set to the name of the current color scheme. |
-| `CLIFM_COLORLESS` | Set to `1` if running without colors. Unset otherwise. |
+| `CLIFM_COLORLESS` | Set to **1** if running without colors. Unset otherwise. |
 | `CLIFM_CUR_WS` | Set to the current workspace number |
 | `CLIFM_DIRS_FIRST` | Set to **1** if `list-dirs-first` is enabled. Unset otherwise. |
 | `CLIFM_FILE_COUNTER` | Set to **1** if `files-counter` is enabled. Unset otherwise. |
