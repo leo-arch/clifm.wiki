@@ -82,6 +82,7 @@ If `Notifications` is set to `false` for the current prompt (see the [prompt pag
 | `CLIFM_STAT_ERROR_MSGS` | Current number of error messages |
 | `CLIFM_STAT_WARNING_MSGS` | Current number of warning messages |
 | `CLIFM_STAT_NOTICE_MSGS` | Current number of notice messages |
+| `CLIFM_STAT_AUTOCMD` | `1` if there is an autocommand for the current directory, `0` otherwise (since 1.26.5) |
 | `CLIFM_STAT_WS` | Current workspace number |
 | `CLIFM_STAT_EXIT` | Exit code of the last executed command |
 | `CLIFM_STAT_ROOT` | `1` if user is root (UID = 0), `0` otherwise |
