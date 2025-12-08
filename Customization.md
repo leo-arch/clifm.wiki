@@ -1093,7 +1093,7 @@ By default, **clifm** prints a few notification marks at the left of the prompt:
 
 <sup>1</sup> Consult the [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommand-notifications) section for details.
 
-If `Notifications` are disabled for the current prompt (see the prompts file), the above notifications are not printed. However, the corresponding values are [imported to the environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment), so that the user can build these notifications manually, for example, using a shell script via command substitution.
+If `Notifications` are disabled for the current prompt (see the prompts file), the above notifications are not printed. However, the corresponding values are [imported to the environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment), so that the user can build these notifications manually, for example, using a shell script via [command substitution](#c-prompt-modules-and-command-substitution).
 
 ### 5. The warning prompt
 
