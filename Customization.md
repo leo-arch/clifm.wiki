@@ -1086,9 +1086,14 @@ By default, **clifm** prints a few notification marks at the left of the prompt:
 | `*` | green | There are selected files |
 | `T` | yellow | There are trashed files |
 | `S` | blue | **Clifm** is running in stealth mode |
+| `A` | gray | There is an autocommand for the current directory<sup>1</sup> |
 | `E` | red | Error message |
 | `W` | yellow | Warning message |
 | `N` | green | A simple notice |
+
+<sup>1</sup> Consult the [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommand-notifications) section for details.
+
+If `Notifications` are disabled for the current prompt (see the prompts file), the above notifications are not printed. However, the corresponding values are [imported to the environment](https://github.com/leo-arch/clifm/wiki/Specifics#environment), so that the user can build these notifications manually, for example, using a shell script via command substitution.
 
 ### 5. The warning prompt
 
