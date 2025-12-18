@@ -321,7 +321,7 @@ Of course, you can always replace the `BFG` by the [shotgun](#shotgun).
 
 ## Git integration
 
-The `git_status.sh` plugin is not intended to be used as a normal plugin, that is, executed via an action name, but rather to be executed as a [prompt command](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Call the script as a prompt command as follows:
+The `git_status.sh` plugin is not intended to be used as a normal plugin, that is, executed via an action name, but rather to be executed as a [prompt command](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands). Add the following line to the main configuration file (run `config` and look for the PROMPT COMMANDS section):
 
 ```bash
 promptcmd /usr/share/clifm/plugins/git_status.sh
