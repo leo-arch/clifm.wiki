@@ -341,13 +341,32 @@ Whereas this plugin provides basic Git integration, it could be easily modified 
 
 Though **clifm** natively supports the use of icons, it is not enabled by default. However, enabling icons is just a few steps away. Both `icons-in-terminal` and `Nerdfonts`, just as `emoji-icons` (Unicode characters as icons) are supported.
 
-**1)** Get your icons set
+**1)** Get your icon set
 
-1.a) **emoji-icons**:
+1.a) **Nerdfonts**:
+
+* Install a patched [Nerdfont](https://www.nerdfonts.com) and set your terminal to use that font.
+
+> [!NOTE]
+> Prior to 1.26.6, you need to recompile **clifm** passing the `-D_NERD` option directly to the compiler (say `gcc` or `clang`),<sup>1</sup> or run `make` as follows:
+>
+>```sh
+>export CPPFLAGS="$CPPFLAGS -D_ICONS_EMOJI"
+>make
+>```
+
+1.b) **emoji-icons**:
 * If using some major desktop environment you are more likely ready to go, since desktop environments usually provide emoji fonts by default. If not, install the appropriate package: `noto-fonts-emoji` for Arch-based distributions, `fonts-noto-color-emoji` for Debian-based distros, and `google-noto-emoji-fonts`for those based on RedHat.
-* By default, **clifm** is compiled with support for `emoji-icons`, so that no further action is required: it should work out of the box. 
 
-1.b) **icons-in-terminal**: 
+> [!NOTE]
+> Since 1.26.6, you need to recompile **clifm** passing the `-D_ICONS_EMOJI` option directly to the compiler (say `gcc` or `clang`),<sup>1</sup> or run `make` as follows:
+>
+>```sh
+>export CPPFLAGS="$CPPFLAGS -D_ICONS_EMOJI"
+>make
+>```
+
+1.c) **icons-in-terminal**: 
 * Install [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) following the [official instructions](https://github.com/sebastiencs/icons-in-terminal#installation)
 * Recompile **clifm** passing `-D_ICONS_IN_TERMINAL` directly to the compiler (say `gcc` or `clang`),<sup>1</sup> or run `make` as follows:
 
@@ -357,21 +376,6 @@ make
 ```
 
 <sup>1</sup> Consult the [compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) page for more information.
-
-1.c) **Nerdfonts**:
-
-* [Download some patched Nerdfont](https://www.nerdfonts.com/)
-* Install it, normally copying the font file to `~/.fonts`, and then running `fc-cache -f ~/.fonts`. Restart your terminal emulator.
-* Change your terminal emulator's font to the patched Nerdfont. Some GUI menu should do the trick. If no GUI is available, you need to rely on the `.Xresources` file.
-* Clone this repository and recompile **clifm** passing the `-D_NERD` option directly to the compiler (say `gcc` or `clang`),<sup>1</sup> or run `make` as follows:<sup>2</sup>
-
-```sh
-export CPPFLAGS="$CPPFLAGS -D_NERD"
-make
-```
-<sup>1</sup> Consult the [compilation](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) page for more information.
-
-<sup>2</sup> For Arch Linux users, there's an AUR package ([clifm-nerd](https://aur.archlinux.org/packages/clifm-nerd)) already compiled with Nerdfonts support. 
 
 **2)** Once the icons are set, using any of the methods described above, run **clifm** with the `--icons` command line option, or, once in the program itself, enter `icons on`. \
 That's it.
