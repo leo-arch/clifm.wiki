@@ -348,10 +348,10 @@ Though **clifm** natively supports the use of icons, it is not enabled by defaul
 * Install a patched [Nerdfont](https://www.nerdfonts.com) and set your terminal to use that font.
 
 > [!NOTE]
-> Prior to 1.26.6, you need to [recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** passing the `-D_NERD` option directly to the compiler (say `gcc` or `clang`), or run `make` as follows:
+> Before version 1.26.6, you need to [recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** passing the `-D_NERD` option directly to the compiler (say `gcc` or `clang`), or run `make` as follows:
 >
 >```sh
->export CPPFLAGS="$CPPFLAGS -D_ICONS_EMOJI"
+>export CPPFLAGS="$CPPFLAGS -D_NERD"
 >make
 >```
 
@@ -364,7 +364,7 @@ export CPPFLAGS="$CPPFLAGS -D_ICONS_EMOJI"
 make
 ```
 > [!NOTE]
-> Prior to version 1.26.6, `emoji-icons` was the default icon set.
+> Before version 1.26.6, `emoji-icons` was the default icon set.
 
 1.c) **icons-in-terminal**: 
 * Install [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) following the [official instructions](https://github.com/sebastiencs/icons-in-terminal#installation)
