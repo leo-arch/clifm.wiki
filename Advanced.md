@@ -375,7 +375,7 @@ export CPPFLAGS="$CPPFLAGS -D_ICONS_IN_TERMINAL"
 make
 ```
 
-**2)** Once the icons are set, run **clifm** with the `--icons` command line option, or, once in the program itself, enter `icons on`. To enable icons permanently, set the `Icons` option to `true` in the main configuration file.
+**2)** Once the icons are set, run **clifm** with the `--icons` command line option, or, once in the program itself, enter `icons on`. To enable icons permanently, set the `Icons` option to `true` in the [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
 
 ### Customizing icons
 
