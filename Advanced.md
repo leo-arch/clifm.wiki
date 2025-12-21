@@ -356,15 +356,15 @@ Though **clifm** natively supports the use of icons, it is not enabled by defaul
 >```
 
 1.b) **emoji-icons**:
-* If using some major desktop environment you are more likely ready to go, since desktop environments usually provide emoji fonts by default. If not, install the appropriate package: `noto-fonts-emoji` for Arch-based distributions, `fonts-noto-color-emoji` for Debian-based distros, and `google-noto-emoji-fonts`for those based on RedHat.
+* Install a font providing emojis: `noto-fonts-emoji` for Arch-based distributions, `fonts-noto-color-emoji` for Debian-based distros, or `google-noto-emoji-fonts`for those based on RedHat.
+* [Recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** passing the `-D_ICONS_EMOJI` option directly to the compiler (say `gcc` or `clang`), or run `make` as follows:
 
+```sh
+export CPPFLAGS="$CPPFLAGS -D_ICONS_EMOJI"
+make
+```
 > [!NOTE]
-> Since 1.26.6, you need to [recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** passing the `-D_ICONS_EMOJI` option directly to the compiler (say `gcc` or `clang`), or run `make` as follows:
->
->```sh
->export CPPFLAGS="$CPPFLAGS -D_ICONS_EMOJI"
->make
->```
+> Prior to version 1.26.6, `emoji-icons` was the default icon set.
 
 1.c) **icons-in-terminal**: 
 * Install [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) following the [official instructions](https://github.com/sebastiencs/icons-in-terminal#installation)
