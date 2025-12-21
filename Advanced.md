@@ -339,7 +339,7 @@ Whereas this plugin provides basic Git integration, it could be easily modified 
 <h4 align="center">Clifm with <i>icons-in-terminal</i></h4>
 <p align="center"><img src="https://i.postimg.cc/66YnNsKY/clifm-icons.png"></p>
 
-Though **clifm** natively supports the use of icons, it is not enabled by default. However, enabling icons is just a few steps away. Both `icons-in-terminal` and `Nerdfonts`, just as `emoji-icons` (Unicode characters as icons) are supported.
+Although **clifm** supports icons, you need to enable them manually.
 
 **1)** Get your icon set
 
@@ -348,7 +348,7 @@ Though **clifm** natively supports the use of icons, it is not enabled by defaul
 * Install a patched [Nerdfont](https://www.nerdfonts.com) and set your terminal to use this font.
 
 > [!NOTE]
-> Before version 1.26.6, you need to [recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
+> Since version 1.26.6, `Nerdfonts` are the default icon set. If using any previous version, you need to [recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
 >
 >```sh
 >export CPPFLAGS="$CPPFLAGS -D_NERD"
@@ -356,7 +356,7 @@ Though **clifm** natively supports the use of icons, it is not enabled by defaul
 >```
 
 1.b) **emoji-icons**:
-* Install an emoji font: `noto-fonts-emoji` for Arch-based distributions, `fonts-noto-color-emoji` for Debian-based distros, or `google-noto-emoji-fonts`for those based on RedHat.
+* Install an emoji font (for example, `noto-fonts-emoji` for Arch-based distributions, `fonts-noto-color-emoji` for Debian-based distros, or `google-noto-emoji-fonts`for those based on RedHat).
 * [Recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
 
 ```sh
@@ -367,7 +367,7 @@ make
 > Before version 1.26.6, `emoji-icons` was the default icon set.
 
 1.c) **icons-in-terminal**: 
-* Install [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) following the [official instructions](https://github.com/sebastiencs/icons-in-terminal#installation)
+* Install [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) following the [official instructions](https://github.com/sebastiencs/icons-in-terminal#installation).
 * [Recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
 
 ```sh
@@ -375,7 +375,9 @@ export CPPFLAGS="$CPPFLAGS -D_ICONS_IN_TERMINAL"
 make
 ```
 
-**2)** Once the icons are set, run **clifm** with the `--icons` command line option, or, once in the program itself, enter `icons on`. To enable icons permanently, set the `Icons` option to `true` in the [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
+**2)** To use icons temporarily, run **clifm** with the `--icons` option, or, while in **clifm**, enter `icons on`.
+
+To enable icons permanently, edit the [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) and set the `Icons` option to `true`.
 
 ### Customizing icons
 
