@@ -345,10 +345,10 @@ Though **clifm** natively supports the use of icons, it is not enabled by defaul
 
 1.a) **Nerdfonts**:
 
-* Install a patched [Nerdfont](https://www.nerdfonts.com) and set your terminal to use that font.
+* Install a patched [Nerdfont](https://www.nerdfonts.com) and set your terminal to use this font.
 
 > [!NOTE]
-> Before version 1.26.6, you need to [recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** passing the `-D_NERD` option directly to the compiler (say `gcc` or `clang`), or run `make` as follows:
+> Before version 1.26.6, you need to [recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
 >
 >```sh
 >export CPPFLAGS="$CPPFLAGS -D_NERD"
@@ -356,8 +356,8 @@ Though **clifm** natively supports the use of icons, it is not enabled by defaul
 >```
 
 1.b) **emoji-icons**:
-* Install a font providing emojis: `noto-fonts-emoji` for Arch-based distributions, `fonts-noto-color-emoji` for Debian-based distros, or `google-noto-emoji-fonts`for those based on RedHat.
-* [Recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** passing the `-D_ICONS_EMOJI` option directly to the compiler (say `gcc` or `clang`), or run `make` as follows:
+* Install an emoji font: `noto-fonts-emoji` for Arch-based distributions, `fonts-noto-color-emoji` for Debian-based distros, or `google-noto-emoji-fonts`for those based on RedHat.
+* [Recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
 
 ```sh
 export CPPFLAGS="$CPPFLAGS -D_ICONS_EMOJI"
@@ -368,7 +368,7 @@ make
 
 1.c) **icons-in-terminal**: 
 * Install [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) following the [official instructions](https://github.com/sebastiencs/icons-in-terminal#installation)
-* [Recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** passing `-D_ICONS_IN_TERMINAL` directly to the compiler (say `gcc` or `clang`), or run `make` as follows:
+* [Recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
 
 ```sh
 export CPPFLAGS="$CPPFLAGS -D_ICONS_IN_TERMINAL"
