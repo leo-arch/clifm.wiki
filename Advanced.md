@@ -348,7 +348,7 @@ Although **clifm** supports icons, you need to enable them manually.
 * Install a patched [Nerdfont](https://www.nerdfonts.com) and set your terminal to use this font.
 
 > [!NOTE]
-> Since version 1.26.6, `Nerdfonts` are the default icon set. If using any previous version, you need to [recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
+> Since version 1.26.6, `Nerdfonts` is the default icon set. If using any previous version, you need to [recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
 >
 >```sh
 >export CPPFLAGS="$CPPFLAGS -D_NERD"
