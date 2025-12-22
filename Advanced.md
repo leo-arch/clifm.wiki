@@ -360,7 +360,7 @@ Although **clifm** supports icons, you need to enable them manually.
 * [Recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
 
 ```sh
-export CPPFLAGS="$CPPFLAGS -D_ICONS_EMOJI"
+export CPPFLAGS="$CPPFLAGS -DEMOJI_ICONS"
 make
 ```
 > [!NOTE]
