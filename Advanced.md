@@ -339,24 +339,24 @@ Whereas this plugin provides basic Git integration, it could be easily modified 
 <h4 align="center">Clifm with <i>icons-in-terminal</i></h4>
 <p align="center"><img src="https://i.postimg.cc/66YnNsKY/clifm-icons.png"></p>
 
-Although **clifm** supports icons, you need to enable them manually.
+To use icons temporarily, run **clifm** with the `--icons` option, or, while in **clifm**, enter `icons on`.
 
-**1)** Get your icon set
+To enable icons permanently, edit the [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) and set the `Icons` option to `true`.
 
-1.a) **Nerdfonts**:
-
-* Install a patched [Nerdfont](https://www.nerdfonts.com) and set your terminal to use this font.
+By default, Nerdfonts is used as icon set.
 
 > [!NOTE]
-> Since version 1.26.6, `Nerdfonts` is the default icon set. If using any previous version, you need to [recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
+> Before version 1.26.6, you need to [recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
 >
 >```sh
 >export CPPFLAGS="$CPPFLAGS -D_NERD"
 >make
 >```
 
-1.b) **emoji-icons**:
-* Install an emoji font (for example, `noto-fonts-emoji` for Arch-based distributions, `fonts-noto-color-emoji` for Debian-based distros, or `google-noto-emoji-fonts`for those based on RedHat).
+To use a different icon set, it is necessary to recompile:
+
+a) **emoji-icons**:
+* Install an emoji font.
 * [Recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
 
 ```sh
@@ -364,9 +364,9 @@ export CPPFLAGS="$CPPFLAGS -DEMOJI_ICONS"
 make
 ```
 > [!NOTE]
-> Before version 1.26.6, `emoji-icons` was the default icon set.
+> Before version 1.26.6, `emoji-icons` was the default icon set, so there is no need for recompilation.
 
-1.c) **icons-in-terminal**: 
+b) **icons-in-terminal**: 
 * Install [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) following the [official instructions](https://github.com/sebastiencs/icons-in-terminal#installation).
 * [Recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
 
@@ -375,24 +375,20 @@ export CPPFLAGS="$CPPFLAGS -D_ICONS_IN_TERMINAL"
 make
 ```
 
-**2)** To use icons temporarily, run **clifm** with the `--icons` option, or, while in **clifm**, enter `icons on`.
-
-To enable icons permanently, edit the [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) and set the `Icons` option to `true`.
-
 ### Customizing icons
 
 For the time being there is no option to customize icons. However, if you feel adventurous, you can edit the source code and [recompile the program](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation). Icons are defined in the [icons.h](https://github.com/leo-arch/clifm/blob/master/src/icons.h) header file in the form of constants taken from [icons-in-terminal.h](https://github.com/leo-arch/clifm/blob/master/src/icons-in-terminal.h) (provided by the [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) project), [icons-nerdfont.h](https://github.com/leo-arch/clifm/blob/master/src/icons-nerdfont.h), and [icons-emoji.h](https://github.com/leo-arch/clifm/blob/master/src/icons-emoji.h).
 
-Changing icons is done by replacing the appropriate value for each icon you want to change (codepoints for `nerdonts` and `icons-in-terminal`, for example, `\u1234`, or the actual emoji if using rather `emoji-icons`). For example, the `icons.h` file specifies that (when using `icons-in-terminal` icons) the icon for files ending with `.pdf` is `ICON_PDF`, whose value is set to `FA_FILE_PDF_O`, defined as `\ue27a` in `icons-in-terminal.h`. So, to change the icon for filenames ending with `.pdf` you only need to edit the value of `ICON_PDF` in `icons.h`. You can choose one of the following procedures:
+Changing icons is done by replacing the appropriate value for each icon you want to change. For example, the `icons.h` file specifies that (when using `icons-in-terminal` icons) the icon for files ending with `.pdf` is `ICON_PDF`, whose value is set to `FA_FILE_PDF_O`, defined as `\ue27a` in `icons-in-terminal.h`. So, to change the icon for filenames ending with `.pdf`, you only need to edit the value of `ICON_PDF` in `icons.h`. You can choose one of the following procedures:
 
-1) change the value of `ICON_PDF` to the Unicode code point you want, say `\u1234`:
+1) Change the value of `ICON_PDF` to the Unicode code point you want, say `\u1234`:
 ```c
 ICON_PDF = "\u1234";
 ```
 
 or, 
 
-2) directly assign this value to file extension itself:
+2) Directly assign this value to the corresponding file extension:
 ```c
 {"pdf", "\u1234", RED},
 ```
