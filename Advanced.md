@@ -343,7 +343,7 @@ To use icons temporarily, run **clifm** with the `--icons` option, or, while in 
 
 To enable icons permanently, edit the [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) and set the `Icons` option to `true`.
 
-By default, Nerdfonts is used as icon set.
+By default, [Nerdfonts](https://www.nerdfonts.com) is used as icon set.
 
 > [!NOTE]
 > Before version 1.26.6, you need to [recompile](https://github.com/leo-arch/clifm/blob/master/src/README.md#4-compilation) **clifm** as follows:
