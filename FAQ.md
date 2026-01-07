@@ -43,7 +43,7 @@ For more information see the [introductory section](https://github.com/leo-arch/
 
 **ELN**: It stands for `Entry List Number`. Each entry in the file list has its own number, which can be used as a _shortcut to corresponding file_. For example, to print file properties of the file whose ELN is `12` you can enter `p 12` (the actual filename will be suggested next to the ELN; press <kbd>Right</kbd> to accept the suggestion). In the same way, to change to a directory or to open a file (with the [default associated application](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener)) enter its ELN.
 
-**Files counter**: The amount of files contained by a given directory
+**File counter**: The amount of files contained by a given directory
 
 **Workspace indicator**: **Clifm** provides up to 8 workspaces, each with its own independent path. To switch workspaces use the [`ws` command](https://github.com/leo-arch/clifm/wiki/Introduction#ws). Example: `ws 2` (to switch to the second workspace). <kbd>Alt+[1-4]</kbd> is also available.
 
