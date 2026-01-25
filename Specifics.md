@@ -5,6 +5,7 @@
 * [Files](#files)
 * [_Kangaroo_, the directory jumper](#kangaroos-frecency-algorithm)
 * [_Lira_, the file opener](#file-opener)
+* [Handling MIME types](#a-note-about-mime-types)
 * [Tab completion](#tab-completion)
 * [_Gemini_, the auto-suggestions system](#auto-suggestions)
 * [Syntax-highlighting](#syntax-highlighting)
@@ -451,7 +452,7 @@ When running for the first time, or whenever the configuration file cannot be fo
 > [!NOTE]
 > Feature available only since version 1.23.6.
 
-File MIME types are determined using [`libmagic`](https://manned.org/libmagic.3) –the same library used by [**file**(1)](https://manned.org/file.1)–, which, though highly reliable, is not bullet-proof. Sometimes it fails, either because the appropriate MIME type is not in its database, or because the database is just wrong. In either case, you can map file extensions to MIME types using a specific file (by default, `~/.mime.types`). Associations found in this file take precedence over `libmagic`<sup>1</sup>
+File MIME types are determined using [`libmagic`](https://manned.org/libmagic.3) –the same library used by [**file**(1)](https://manned.org/file.1)–, which, though highly reliable, is not bullet-proof. Sometimes it fails, either because the appropriate MIME type is not in its database, or because the database is just wrong. In either case, you can map file extensions to MIME types using a specific file (by default, `~/.mime.types`). Associations found in this file take precedence over `libmagic`.<sup>1</sup>
 
 By way of example, `libmagic` knows nothing about [ILBM image files](https://en.wikipedia.org/wiki/ILBM), and returns `application/zip` for [OpenRaster images](https://en.wikipedia.org/wiki/OpenRaster). Create `~/.mime.types` with the following content:
 ```
@@ -467,6 +468,9 @@ If required, edit the [mimelist](https://github.com/leo-arch/clifm/blob/master/m
 <sup>2</sup> Take a look at [this issue in Ranger](https://github.com/ranger/ranger/issues/1804) for another concrete example.
 
 <sup>3</sup> In case of issues, bear in mind that the `.mime.types` file is read top to bottom, and that, in case of conflicts (mostly duplicate extensions), only the last entry is effective.
+
+> [!NOTE]
+> Since v1.27.2 a third layer is used to determine MIME types: if the type is not found in the `.mime.types` file and `libmagic` either fails or returns `application/octet-stream`, the Shared MIME-info database is consulted next via whichever tool is available first — [**mimetype**(1)](https://linux.die.net/man/1/mimetype) (`mimetype -b`) or [**xdg-mime**(1)](https://linux.die.net/man/1/xdg-mime) (`xdg-mime query filetype`).
 
 > [!WARNING]
 > Though sometimes convenient, determining file types by means of filename extensions alone is unreliable: a file, no matter its type, can bear any file extension, without restriction. Because of this, you might end up executing a command that was not intended due to wrong file identification. Be extra careful when doing this.
