@@ -463,17 +463,17 @@ Restart **clifm** and these MIME types will be immediately associated to all fil
 
 If required, edit the [mimelist](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm) and the [preview](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) files (`mm edit` and `view edit`, to specify how files are opened and previewed respectively), and add a new line handling the corresponding MIME types (say, `image/x-ilbm=APP` and `image/openraster=APP`).
 
-<sup>1</sup> To use a different file, set **$CLIFM_MIMETYPES_FILE** to the desired file, for example, `CLIFM_MIMETYPES_FILE=/etc/mime.types clifm`. For more information about this file consult https://en.wikipedia.org/wiki/Media_type#mime.types.
+<sup>1</sup> To use a different file, set **$CLIFM_MIMETYPES_FILE** to the desired file, for example, `CLIFM_MIMETYPES_FILE=/etc/mime.types clifm`. For more information about this file consult https://en.wikipedia.org/wiki/Media_type#mime.types. Since version 1.27.3, Shared MIME-info XML files are supported as well. For example: `CLIFM_MIMETYPES_FILE=/usr/share/mime/packages/freedesktop.org.xml clifm`. For more information about this file consult https://www.freedesktop.org/wiki/Specifications/shared-mime-info-spec/.
 
 <sup>2</sup> Take a look at [this issue in Ranger](https://github.com/ranger/ranger/issues/1804) for another concrete example.
 
 <sup>3</sup> In case of issues, bear in mind that the `.mime.types` file is read top to bottom, and that, in case of conflicts (mostly duplicate extensions), only the last entry is effective.
 
 > [!NOTE]
-> Since v1.27.2 a third layer is used to determine MIME types: if the type is not found in the `.mime.types` file and `libmagic` either fails or returns `application/octet-stream`, the Shared MIME-info database is consulted next via whichever tool is available first — [**mimetype**(1)](https://linux.die.net/man/1/mimetype) (`mimetype -b`) or [**xdg-mime**(1)](https://linux.die.net/man/1/xdg-mime) (`xdg-mime query filetype`).
+> Since version 1.27.2 a third layer is used to determine MIME types: if the type is not found in the `.mime.types` file and `libmagic` either fails or returns `application/octet-stream`, the Shared MIME-info database is consulted next via whichever tool is available first — [**mimetype**(1)](https://linux.die.net/man/1/mimetype) (`mimetype -b`) or [**xdg-mime**(1)](https://linux.die.net/man/1/xdg-mime) (`xdg-mime query filetype`).
 
 > [!WARNING]
-> Though sometimes convenient, determining file types by means of filename extensions alone is unreliable: a file, no matter its type, can bear any file extension, without restriction. Because of this, you might end up executing a command that was not intended due to wrong file identification. Be extra careful when doing this.
+> Although sometimes convenient, determining file types by means of filename extensions alone is unreliable: a file, no matter its type, can bear any file extension, without restriction. Because of this, you might end up executing a command that was not intended due to wrong file identification. Be extra careful when doing this.
 
 ### 1. Syntax
 
