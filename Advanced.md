@@ -101,7 +101,7 @@ This will produce the `kbgen` binary file necessary to run the plugin.
 
 **Clifm** provides 16 customizable keybindings for custom plugins. The procedure for setting a keybinding for a plugin is the following:
 
-**1)** Copy your plugin to the plugins directory (or use any of the plugins already in there)
+**1)** Copy your plugin to the plugins directory (or use any of the plugins already in there). Do not forget to make it executable (you can use the [`te` command](https://github.com/leo-arch/clifm/wiki/Introduction#te)).
 
 **2)** Link `pluginx` (where `x` is the plugin number [1-16]) to your plugin using the `actions edit` command. For example: 
 
