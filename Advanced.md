@@ -99,11 +99,11 @@ This will produce the `kbgen` binary file necessary to run the plugin.
 
 ### B. Keybindings for plugins
 
-**Clifm** provides four customizable keybindings for custom plugins. The procedure for setting a keybinding for a plugin is the following:
+**Clifm** provides 16 customizable keybindings for custom plugins. The procedure for setting a keybinding for a plugin is the following:
 
 **1)** Copy your plugin to the plugins directory (or use any of the plugins already in there)
 
-**2)** Link `pluginx` (where `x` is the plugin number [1-4]) to your plugin using the `actions edit` command. For example: 
+**2)** Link `pluginx` (where `x` is the plugin number [1-16]) to your plugin using the `actions edit` command. For example: 
 
 ```
 plugin1=myplugin.sh
@@ -112,10 +112,10 @@ plugin1=myplugin.sh
 3) Set a keybinding for `pluginx` using the `kb edit` command. For instance: 
 
 ```
-plugin1:\M-7
+plugin1:\C-o
 ```
 
-In this way, <kbd>Alt+7</kbd> will now execute `myplugin.sh`.
+In this way, <kbd>Ctrl+o</kbd> will now execute `myplugin.sh`.
 <br />
 
 ### C. Writing plugins
