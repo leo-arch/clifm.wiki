@@ -135,7 +135,7 @@ myfile # or just 12 (provided 12 is myfile's ELN)
 
 > [!NOTE]
 > Since version 1.27.5, multiple files can be opened at the same time. For example, `1-10` or `*.jpg`.
-> Bear in mind that files will only be opened provided they share the same opening application (you can check this using the `mm info` command). If the command refuses to open the files, you can specify the opening application by prepending/appending its name (e.g., `imv 1-10` or `1-10` imv).
+> Bear in mind that files will only be opened provided they share the same opening application (you can check this using the `mm info` command). If the command refuses to open the files, you can specify the opening application by prepending/appending its name (e.g., `imv 1-10` or `1-10 imv`).
 
 You can run `mm info` on any file to know what application would be used to open the file. Example output:
 
@@ -146,7 +146,7 @@ Associated application: ffplay [MIME]
 ```
 
 > [!NOTE]
-> `[MIME]` means here that the associated application has been selected matching the file's MIME type (instead of its filename).
+> `[MIME]` means here that the associated application has been selected matching the file's MIME type (instead of its filename, in which case `[FILENAME]` would be displayed).
 
 _Lira_ can be customized to use whatever application you prefer to open your files. For more information consult the [File opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) section.
 
@@ -190,12 +190,12 @@ The URI file scheme for local filesystems is also supported. For example, `file:
 | Interactively change ownership of `FILE...` | `oc FILE...` |
 | Duplicate `FILE(s)` | `d FILE...` | |
 | Archive/compress `FILE(s)` | `ac FILE...` | |
-| Dearchive/decompress `FILE` | `ad FILE` | |
+| Dearchive/decompress `FILE` | `ad FILE`<sup>5</sup> | |
 | Bulk rename `FILE(s)` | `br FILE...` | |
 | Toggle executable bit on `FILE...` | `te FILE...` | |
 | Export `FILE(s)` | `exp FILE...` | |
 | Select `FILE(s)` | `s FILE...` | |
-| Select all files in the current directory | `s * .*` | <kbd>Alt+a</kbd> |
+| Select all files in the current directory | `s * .*` / `s ^` | <kbd>Alt+a</kbd> |
 | Deselect all selected files | `ds *` | <kbd>Alt+d</kbd> |
 | Copy selected files to current directory | `c sel` | <kbd>Ctrl+Atl+v</kbd> |
 | Copy selected files to `DIR` | `c sel DIR` | | 
@@ -216,6 +216,8 @@ The URI file scheme for local filesystems is also supported. For example, `file:
 <sup>3</sup> For more information about these commands consult the corresponding [description page](https://github.com/leo-arch/clifm/wiki/Introduction#c-m-md-r).
 
 <sup>4</sup> `cr` is the invocation name (action name) of the [`cprm`](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) [plugin](https://github.com/leo-arch/clifm/wiki/Advanced#plugins). Enter `cr --help` for more information. Remote locations need to be configured first (`cr --edit`).
+
+<sup>5</sup> ZIP-base files, such as `.odt`, `.docx`, and `.epub`, are automatically decompressed by the `ad` command. Decompressed files are placed in the `FILE-extracted` directory in the current directory. For example, the contents of the ZIP-based file `myfile.docx` will be found in `./myfile.docx-extracted/`.
 
 ---
 
