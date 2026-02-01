@@ -8,6 +8,8 @@
 * [File previews](#files-preview)
 * [Git integration](#git-integration)
 * [Icons](#icons-smirk)
+* [Archives](#archives)
+* [Bulk operations](#bulk-operations)
 * [File filters](#files-filters)
 * [Virtual directories](#virtual-directories)
 * [Wildcards and REGEX](#wildcards-and-regex)
@@ -17,8 +19,6 @@
 * [File lister (ls-mode)](#files-lister-ls-mode)
 * [stat(1) replacement](#stat1-replacement)
 * [Subshell notification](#subshell-notification)
-* [Bulk operations](#bulk-operations)
-* [Archives](#archives)
 * [Send files to Android device](#send-files-to-android-device)
 * [cp/mv with a progress bar](#cpmv-with-a-progress-bar)
 
