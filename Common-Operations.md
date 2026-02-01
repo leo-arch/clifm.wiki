@@ -217,7 +217,7 @@ The URI file scheme for local filesystems is also supported. For example, `file:
 
 <sup>4</sup> `cr` is the invocation name (action name) of the [`cprm`](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) [plugin](https://github.com/leo-arch/clifm/wiki/Advanced#plugins). Enter `cr --help` for more information. Remote locations need to be configured first (`cr --edit`).
 
-<sup>5</sup> ZIP-base files, such as `.odt`, `.docx`, and `.epub`, are automatically decompressed by the `ad` command. Decompressed files are placed in the `FILE-extracted` directory in the current directory. For example, the contents of the ZIP-based file `myfile.docx` will be found in `./myfile.docx-extracted/`.
+<sup>5</sup> ZIP-base files, such as `.odt`, `.docx`, `.kra`, `.epub`, etc., are automatically decompressed by the `ad` command. Decompressed files are placed in the `FILE-extracted` directory in the current directory. For example, the contents of the ZIP-based file `myfile.docx` will be found in `./myfile.docx-extracted/`.
 
 ---
 
