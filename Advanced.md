@@ -1059,7 +1059,7 @@ The user will be presented with the following menu:
 
 Now select the desired operation. That's it.
 
-Notice that, in the case of ZIP-based files, such as `.odt`, `.docx`, `.apk`, and so on, **clifm** will attempt to dearchive them using either  **unzip**(1) or **7z** (in this order). If none is found, the operation is skipped. Files are extracted into a directoy named like the archive followed by `.extracted` in the current curectory. For example, the contents of the file named `document.odt`  will be extracted into the directory `document.odt.extracted`. This feature is available since version 1.26.4.
+Note that, in the case of ZIP-based files, such as `.odt`, `.docx`, `.apk`, `.epub`, and so on, **clifm** will attempt to dearchive them using either  **unzip**(1) or **7z** (in this order). If none is found, the operation is skipped. Files are extracted into a directoy named like the archive followed by the `-extracted` suffix in the current curectory. For example, the contents of the file named `document.odt`  will be extracted into the directory `document.odt-extracted`. This feature is available since version 1.26.4.
 
 ---
 
