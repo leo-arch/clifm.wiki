@@ -217,7 +217,7 @@ The URI file scheme for local filesystems is also supported. For example, `file:
 
 <sup>4</sup> `cr` is the invocation name (action name) of the [`cprm`](https://github.com/leo-arch/clifm/blob/master/plugins/cprm.sh) [plugin](https://github.com/leo-arch/clifm/wiki/Advanced#plugins). Enter `cr --help` for more information. Remote locations need to be configured first (`cr --edit`).
 
-<sup>5</sup> `ad` can also [decompress ZIP-based files](https://github.com/leo-arch/clifm/wiki/Advanced/_edit#2-dearchiving), such as `.odt`, `.docx`, `.kra`, `.epub`, etc.
+<sup>5</sup> `ad` can also [decompress ZIP-based files](https://github.com/leo-arch/clifm/wiki/Advanced/#2-dearchiving), such as `.odt`, `.docx`, `.kra`, `.epub`, etc.
 
 ---
 
