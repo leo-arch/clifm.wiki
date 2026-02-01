@@ -133,6 +133,10 @@ There are several ways to open files:
 myfile # or just 12 (provided 12 is myfile's ELN)
 ```
 
+> [!NOTE]
+> Since version 1.27.5, multiple files can be opened at the same time. For example, `1-10` or `*.jpg`.
+> Bear in mind that files will only be opened provided they share the same opening application (you can check this using the `mm info` command). If the command refuses to open the files, you can specify the opening application by prepending/appending its name (e.g., `imv 1-10` or `1-10` imv).
+
 You can run `mm info` on any file to know what application would be used to open the file. Example output:
 
 ```sh
@@ -141,7 +145,8 @@ MIME type: video/mp4
 Associated application: ffplay [MIME]
 ```
 
-**Note**: `[MIME]` means here that the associated application has been selected matching the file's MIME type (instead of its filename).
+> [!NOTE]
+> `[MIME]` means here that the associated application has been selected matching the file's MIME type (instead of its filename).
 
 _Lira_ can be customized to use whatever application you prefer to open your files. For more information consult the [File opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) section.
 
