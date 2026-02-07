@@ -62,7 +62,7 @@ By default, **clifm** ships several themes, though more can be found in our [col
 
 ### Color support
 
-If 256 colors support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file or the `--color-scheme` command line switch), **clifm** will attempt to load the 256 colors version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm). Otherwise, it falls back to the [16 colors version](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm).
+If 256 colors support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file or the `--color-scheme` command-line switch), **clifm** will attempt to load the 256 colors version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm). Otherwise, it falls back to the [16 colors version](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm).
 
 **LS_COLORS**, just as **LSCOLORS** (BSD style), is also supported. See the [LS_COLORS support](#ls_colors-support) section for more details.
 
@@ -178,7 +178,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `si` | Stealth mode indicator |
 | `li` | Selected files indicator |
 | `ti` | Trash indicator |
-| `tx` | Command line text (regular prompt) |
+| `tx` | Command-line text (regular prompt) |
 
 **Miscellaneous interface elements**
 | Code | Description |
@@ -200,7 +200,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 
 <sup>2</sup> If unset, the color of the current workspace will be used instead.
 
-<sup>3</sup> If running **clifm** with the `--eln-use-workspace-color` command line switch, the color of the current workspace will be used instead of this color.
+<sup>3</sup> If running **clifm** with the `--eln-use-workspace-color` command-line switch, the color of the current workspace will be used instead of this color.
 
 <sup>4</sup> See the configuration file for details about this option.
 
@@ -645,7 +645,7 @@ define MY_SPECIAL_COLOR=DarkTurquoise
 
 ### LS_COLORS support
 
-Besides **clifm**-specific themes, **LS_COLORS**, just as **LSCOLORS** (FreeBSD style), is also supported via the `--lscolors` command line switch. A few examples:
+Besides **clifm**-specific themes, **LS_COLORS**, just as **LSCOLORS** (FreeBSD style), is also supported via the `--lscolors` command-line switch. A few examples:
 
 1. Via [vivid](https://github.com/sharkdp/vivid)
 
@@ -725,7 +725,7 @@ Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/local/share
 
 #### Running colorless
 
-To run colorless use the `--no-color` command line option or set either `CLIFM_NO_COLOR` or `NO_COLOR` environment variables to any value. For more information about the no-color initiative see https://no-color.org/
+To run colorless use the `--no-color` command-line option or set either `CLIFM_NO_COLOR` or `NO_COLOR` environment variables to any value. For more information about the no-color initiative see https://no-color.org/
 
 For a full no-color experience recall to edit your prompt removing all color codes. **Clifm** includes a colorless prompt in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm) (see the [`prompt` command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt)).
 
@@ -1111,7 +1111,7 @@ The wrong command name check is omitted if the input string:
 
 The warning prompt could be customized by means of the same rules used by [the regular prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt). To use a custom warning prompt modify the `WarningPrompt` line in the prompts file.<sup>1</sup> It defaults to `\[\e[0;2;31m\](!) > `: the last line of the regular prompt will become "`(!) > `", printed in a dimmed red color, including the input string.
 
-To disable this feature use the `--no-warning-prompt` command line option or set the `WarningPrompt` option to `false` in prompts file. 
+To disable this feature use the `--no-warning-prompt` command-line option or set the `WarningPrompt` option to `false` in prompts file. 
 
 **NOTE**: Bear in mind that the warning prompt depends on the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), so that it will not be available if this system is disabled.
 
@@ -1190,7 +1190,7 @@ Since this is file manager, listing files is one of the most important aspects o
 
 Almost every aspect of the list of files can be customized to make this list look and behave as you want.
 
-| Feature | Default value | Command line option | Config file option | Command | Keybinding | 
+| Feature | Default value | Command-line option | Config file option | Command | Keybinding | 
 | --- | --- | --- | --- | -- | --- |
 | List mode | _Vertical list (ls-like)_ | `-H`, `--horizontal-list` | `ListingMode` | | |
 | Max filename length | _unset_ | | `MaxFilenameLen` | | | 
@@ -1207,7 +1207,7 @@ Almost every aspect of the list of files can be customized to make this list loo
 | Filter files | _No filter_ | | `Filter` | `ft`, `filter` | |
 | Max displayed files | _No limit_ | `--max-files` | `MaxFiles` | `mf` | |
 
-Refer to the following sections for more information about each of these options: [Command line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options), [Configuration file options](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), [Commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary), and [Keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings).
+Refer to the following sections for more information about each of these options: [Command-line options](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-options), [Configuration file options](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file), [Commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary), and [Keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings).
 
 #### Available list modes
 
@@ -1290,8 +1290,8 @@ Since version 1.24.3, the [Kitty Keyboard Protocol](https://sw.kovidgoyal.net/ki
 To enable the Kitty Keyboard Protocol, follow these steps:
 
 1. Download the [specially crafted keybindings configuration file](https://github.com/leo-arch/clifm/blob/master/misc/kitty/keybindings.clifm) designed to handle `CSI u` escape sequences.
-2. Configure **clifm** to use this new file instead of the default one (`~/.config/clifm/keybindings.clifm`) by using the `-k` command line switch. Alternatively, you can replace the default file with the new one.
-3. If your terminal is not already set up to send `CSI u` sequences, use the `--kitty-keys` command line switch.
+2. Configure **clifm** to use this new file instead of the default one (`~/.config/clifm/keybindings.clifm`) by using the `-k` command-line switch. Alternatively, you can replace the default file with the new one.
+3. If your terminal is not already set up to send `CSI u` sequences, use the `--kitty-keys` command-line switch.
 
 Summarizing, and once you have the replacement keybindings file in place, run the following command:
 

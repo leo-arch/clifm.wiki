@@ -181,7 +181,7 @@ clang ... -D_TOURBIN_QSORT -D_NO_GETTEXT -D_NO_ICONS ...
 
 For more information consult the [compiling features in/out](https://github.com/leo-arch/clifm/blob/master/src/README.md#compiling-features-inout) section.
 
-<sup>1</sup> Disable the files counter either via the `--no-files-counter` command line option, the `FilesCounter` option in the configuration file or the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc).
+<sup>1</sup> Disable the files counter either via the `--no-files-counter` command-line option, the `FilesCounter` option in the configuration file or the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc).
 
 ## Clifm and terminal emulators
 

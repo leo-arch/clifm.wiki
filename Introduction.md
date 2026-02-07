@@ -9,8 +9,8 @@
 * [Installation](#installation)
 * [Getting help](#grey_question-getting-help)
 * [Interface](#interface)
-* [Command line options](#command-line-options)
-* [Command line expansions](#command-line-expansions)
+* [Command-line options](#command-line-options)
+* [Command-line expansions](#command-line-expansions)
 * [Commands: Short summary](#commands-short-summary)
 * [Commands: Detailed description](#commands-detailed-description)
 * [Keybindings](#keybindings)
@@ -23,7 +23,7 @@ First and foremost, **_clifm_ is not a shell**, and should not be used as a shel
 
 This said, why is **clifm** different from any other file manager?
 
-| Command line interface (CLI) | Text-based user interface (TUI) |
+| Command-line interface (CLI) | Text-based user interface (TUI) |
 | --- | --- |
 ![CLI](https://i.postimg.cc/mgWChcgd/cli.png) | ![TUI](https://i.postimg.cc/fLy01m8b/tui.png) |
 
@@ -35,15 +35,15 @@ The difference between these two kinds of interfaces relies basically on the way
 
 * A [TUI program](https://en.wikipedia.org/wiki/Text-based_user_interface) (_aka_ text-menu driven or curses-based interface) provides the user a semi-graphical interface (as described by the [Debian Wiki](https://wiki.debian.org/UserInterface?highlight=%28CategoryCommandLineInterface%29)). By means of this interface the user interacts with the program mainly via text menus (controlled usually via the arrow keys and the mouse) and keyboard shortcuts. [Midnight Commander](https://midnight-commander.org/), a Unix clone of the archetypal [Norton Commander](https://en.wikipedia.org/wiki/Norton_Commander), is one of the most iconic TUI programs.
 
-* [CLI programs](https://en.wikipedia.org/wiki/Command-line_interface) use a command interpreter (or shell) to receive commands entered by the user and then execute the corresponding actions: the user-program interaction is made entirely via text. In other words, a CLI program is a [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop). The basic structure is always the same: **R**ead (user input via a command line), **E**valuate/Execute the command, **P**rint the results, **L**oop (start all over again).<sup>3</sup> Your everyday shell (say Bash, ZSH or Fish) is such a REPL or command line program.
+* [CLI programs](https://en.wikipedia.org/wiki/Command-line_interface) use a command interpreter (or shell) to receive commands entered by the user and then execute the corresponding actions: the user-program interaction is made entirely via text. In other words, a CLI program is a [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop). The basic structure is always the same: **R**ead (user input via a command line), **E**valuate/Execute the command, **P**rint the results, **L**oop (start all over again).<sup>3</sup> Your everyday shell (say Bash, ZSH or Fish) is such a REPL or command-line program.
 
-Now, whenever we think of terminal file managers, we just do not think of a command line interface, but rather of a TUI; and the reason is quite simple: because *in fact*, almost all, if not all, terminal file managers happen to be TUI programs. The Norton Command style is the _de facto_ standard for file-manager design in the Unix world.<sup>4</sup> But this does not imply at all that these notions are actually the same thing; terminal file managers are not necessarily TUI programs.
+Now, whenever we think of terminal file managers, we just do not think of a command-line interface, but rather of a TUI; and the reason is quite simple: because *in fact*, almost all, if not all, terminal file managers happen to be TUI programs. The Norton Command style is the _de facto_ standard for file-manager design in the Unix world.<sup>4</sup> But this does not imply at all that these notions are actually the same thing; terminal file managers are not necessarily TUI programs.
 
-The dominance of the Norton Commander style is not, in a strict sense, optimal, since it does not play well with the typical command-line workflow of Unix environments. This dominance is largely a result of historical precedence and a continuous incremental evolution grounded on this specific paradigm. There is definitely room for alternative paradigms. And **clifm**, with its shell-like commands and a purer command-line ethos, is one such alternative: a truly command line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks), [files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection), [tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files), [file filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters), [bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-operations), [directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-je), [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands), [auto-cd and auto-open](https://github.com/leo-arch/clifm/wiki/Introduction#filedir), [profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles), [workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces), [trash system](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files), [file opener](https://github.com/leo-arch/clifm/wiki/Common-Operations#opening-files), [git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration), [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins), and more.
+The dominance of the Norton Commander style is not, in a strict sense, optimal, since it does not play well with the typical command-line workflow of Unix environments. This dominance is largely a result of historical precedence and a continuous incremental evolution grounded on this specific paradigm. There is definitely room for alternative paradigms. And **clifm**, with its shell-like commands and a purer command-line ethos, is one such alternative: a truly command-line interface file manager that, as such, **never hides the command line**, but works along with it extending its capabilities: [bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks), [files selection](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection), [tags](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files), [file filters](https://github.com/leo-arch/clifm/wiki/Advanced#files-filters), [bulk rename](https://github.com/leo-arch/clifm/wiki/Advanced#bulk-operations), [directory jumper](https://github.com/leo-arch/clifm/wiki/Introduction#j-jc-jl-jp-je), [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands), [auto-cd and auto-open](https://github.com/leo-arch/clifm/wiki/Introduction#filedir), [profiles](https://github.com/leo-arch/clifm/wiki/Specifics#profiles), [workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces), [trash system](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files), [file opener](https://github.com/leo-arch/clifm/wiki/Common-Operations#opening-files), [git integration](https://github.com/leo-arch/clifm/wiki/Advanced#git-integration), [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins), and more.
 
 Briefly put, **clifm** feels less like a program running on top of the shell and more like this very shell put into file management mode: it is indeed a **full-featured CLI file manager for the terminal**.
 
-Why do we want a command line file manager? Kernighan and Pike stated once: "The power of a system comes more from the relationships among programs than from the programs themselves."<sup>5</sup> In other words, **the power of Unix comes not from the TUI, even less from the GUI, but from the shell, from the command line**. Therefore, a file manager entirely based on the command line is no doubt an advantageous way of managing files in a Unix environment.
+Why do we want a command-line file manager? Kernighan and Pike stated once: "The power of a system comes more from the relationships among programs than from the programs themselves."<sup>5</sup> In other words, **the power of Unix comes not from the TUI, even less from the GUI, but from the shell, from the command line**. Therefore, a file manager entirely based on the command line is no doubt an advantageous way of managing files in a Unix environment.
 
 This is our motto indeed: **Stick to the CLI!**
 
@@ -54,7 +54,7 @@ This is our motto indeed: **Stick to the CLI!**
 
 <sup>2</sup> Take a look at the [resources page](https://github.com/leo-arch/clifm/wiki/Resources#gui-tui-and-cli).
 
-<sup>3</sup> It is in this sense that Aanand Prasad _et al_ state that the metaphor ruling CLI programs is the **conversation**. See their excellent [Command Line Interface Guidelines](https://clig.dev).
+<sup>3</sup> It is in this sense that Aanand Prasad _et al_ state that the metaphor ruling CLI programs is the **conversation**. See their excellent [Command-Line-Interface Guidelines](https://clig.dev).
 
 <sup>4</sup> Some TUI file managers allow the user to invoke a built-in shell (or CLI) to run shell commands. However, precisely because it needs to be invoked first, the command line is here normally hidden. This is why a CLI workflow do not play well with TUI applications: the command line, if present at all, is there only indirectly, as a secondary feature. With **clifm**, by contrast, the command line is always already there. In [this link](https://github.com/leo-arch/clifm/wiki/Resources#nix-terminal-file-managers) you will find a list of sites reviewing some of the most popular file managers for the Unix terminal.
 
@@ -88,7 +88,7 @@ Reasons to avoid **clifm**:
 
 Who is **clifm** aimed to then?
 
-* If your workflow is mainly based on the command line, then a command line file manager is naturally a coherent choice. There is no need to hide it: **clifm** is mainly aimed to advanced, power users, programmers, and system administrators who perform most (if not all) of their work in the command line.
+* If your workflow is mainly based on the command line, then a command-line file manager is naturally a coherent choice. There is no need to hide it: **clifm** is mainly aimed to advanced, power users, programmers, and system administrators who perform most (if not all) of their work in the command line.
 
 ---
 
@@ -98,9 +98,9 @@ Who is **clifm** aimed to then?
 
 * The main key to **clifm**'s design is, as you can guess, the decision **not to rely on the TUI (curses-based interface)**. Do we avoid the TUI because it is bad? **not at all**. The TUI is in fact an amazing interface, and TUI file managers are just great. We decided to leave this interface aside mainly because of two reasons: 1) a non-TUI, purely CLI file manager simply deserves to exist, and 2) we just love the command line, as simple as that. After all, Unix and FLOSS is the land of freedom, and freedom implies choices, and choices imply alternatives.
 
-* So, without the TUI, the question is: how do we access files? The obvious answer is: "Like in the shell, via filenames." But there's still another option: numbers, that is to say, numbers corresponding to each listed filename: it is easier to type just `1` than an entire filename. This is what we call [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns), namely, `Entry List Number`. And thereby, the TUI was replaced by **a fully command line interface using both filenames and ELNs**.
+* So, without the TUI, the question is: how do we access files? The obvious answer is: "Like in the shell, via filenames." But there's still another option: numbers, that is to say, numbers corresponding to each listed filename: it is easier to type just `1` than an entire filename. This is what we call [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns), namely, `Entry List Number`. And thereby, the TUI was replaced by **a fully command-line interface using both filenames and ELNs**.
 
-* In a purely command line environment we can only type commands; and that's what we did. But in order to make our commands easy and fast we needed to implement really [short commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary), ideally one character long (most of them however supporting also a long alternative). Some [keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) ended up being useful too.
+* In a purely command-line environment we can only type commands; and that's what we did. But in order to make our commands easy and fast we needed to implement really [short commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary), ideally one character long (most of them however supporting also a long alternative). Some [keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) ended up being useful too.
 
 * But typing could be cumbersome and tricky sometimes, specially when it comes to long filenames or paths. The same goes for numbers (or ELNs): is this number really the number of the file I want? To address this issue, we developed a [completion/expansion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions) and a Fish-like [autosuggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions) system based on [readline(3)](https://linux.die.net/man/3/readline). And do not think we didn't try alternatives to readline ([editline](https://github.com/troglobit/editline), [linenoise](https://github.com/antirez/linenoise)). But for better or worse readline is the most complete line editing library out there, and since we rely 100% on the command line, we really need this powerful library.
 
@@ -379,7 +379,7 @@ Though this is the default interface, it could be heavily customized. Consult th
 
 ---
 
-## Command line options
+## Command-line options
 
 ### Positional parameters
 
@@ -393,7 +393,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 > Prior to version 1.24.7, only a single positional parameter is supported.
 
 > [!IMPORTANT]
-> If compiled in POSIX mode, the below list of options does not apply. In this case, run `clifm -h` to get the actual list of command line options. (To make sure run `clifm -v`: if compiled in POSIX mode the version number is followed by "-POSIX").
+> If compiled in POSIX mode, the below list of options does not apply. In this case, run `clifm -h` to get the actual list of command-line options. (To make sure run `clifm -v`: if compiled in POSIX mode the version number is followed by "-POSIX").
 
 | Short | Long | Description |
 | --- | --- | --- |
@@ -421,7 +421,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | `-P` | `--profile=PROFILE` | Use (or create) `PROFILE` as [profile](https://github.com/leo-arch/clifm/wiki/Specifics#profiles). |
 | `-r` | `--no-refresh-on-emtpy-line` | Do not refresh the current list of files when pressing <kbd>Enter</kbd> on an empty line. |
 | `-s` | `--splash` | Enable the default splash screen. A custom splash screen can be set using the [profile file](https://github.com/leo-arch/clifm/wiki/Specifics#profile-file). |
-| `-S` | `--stealth-mode` | [Leave no trace on the host system](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode). Nothing is read from any file nor any file is created: all settings are set to default values. However, most settings can be controlled using command line options and environment variables. |
+| `-S` | `--stealth-mode` | [Leave no trace on the host system](https://github.com/leo-arch/clifm/wiki/Specifics#stealth-mode). Nothing is read from any file nor any file is created: all settings are set to default values. However, most settings can be controlled using command-line options and environment variables. |
 | `-t` | `--disk-usage-analyzer` | Run in [disk usage analyzer mode](https://github.com/leo-arch/clifm/wiki/Specifics#disk-usage-analyzer). |
 | `-T` | `--trash-dir=DIR` | Use `DIR` as an alternative trash directory. |
 | `-v` | `--version` | Show version details and exit. |
@@ -526,7 +526,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 
 ---
 
-## Command line expansions
+## Command-line expansions
 
 In addition to the standard shell expansions, such as variables,<sup>1</sup> [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases), wildcards, braces, tilde, and command substitution, **clifm** offers a unique set of expansions, including:
 
@@ -547,9 +547,9 @@ In addition to the standard shell expansions, such as variables,<sup>1</sup> [al
 > Needless to say, combinations are possible. For example, the command `c sel b:work @image =L 1-3 ,` will copy all selected files, the bookmark named `work`, all images, broken symbolic links in the current directory, and files with ELNs 1 through 3 to the pinned directory.
 
 > [!NOTE]
-> Alongside these expansions, **clifm** also supports [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) (including deep fzf integration, [file previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview), and [image previews](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev)), [keyboard shortcuts](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings), [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting), [autosuggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), history, [file-management specific commands](#commands-short-summary), [workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces), [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm), [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins), and highly customizable and modern [command prompts](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt), to name just a few, to further improve the command line workflow.<sup>2</sup>
+> Alongside these expansions, **clifm** also supports [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) (including deep fzf integration, [file previews](https://github.com/leo-arch/clifm/wiki/Advanced#files-preview), and [image previews](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev)), [keyboard shortcuts](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings), [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting), [autosuggestions](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), history, [file-management specific commands](#commands-short-summary), [workspaces](https://github.com/leo-arch/clifm/wiki/Specifics#workspaces), [directory jumper](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm), [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins), and highly customizable and modern [command prompts](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt), to name just a few, to further improve the command-line workflow.<sup>2</sup>
 
-<sup>1</sup> While environment variables are supported by default, the use of user defined variables needs to be enabled first using the `--int-var` command line switch.
+<sup>1</sup> While environment variables are supported by default, the use of user defined variables needs to be enabled first using the `--int-var` command-line switch.
 
 <sup>2</sup> For a more comprehensive list of features, please refer to the [Features section](https://github.com/leo-arch/clifm?tab=readme-ov-file#heavy_check_mark-features).
 
@@ -633,7 +633,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `prompt` | _[set NAME, list, edit, reload, unset]_ | Temporarily change the current prompt | `prompt coolprompt` | [Here](#prompt) |
 | `q`, `Q`, | `quit`, `exit` | | Gracefully quit **clifm**. Use `Q` to enable the [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) functionality | `q` - <kbd>F12</kbd> | [Here](#q-quit-exit-q) |
 | `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` | `rf` - <kbd>Ctrl+r</kbd> | [Here](#rf-refresh) |
-| `rl` | `reload` | | Reload all settings, except those passed as command line arguments, from the configuration file | `rl` | [Here](#rl-reload) |
+| `rl` | `reload` | | Reload all settings, except those passed as command-line arguments, from the configuration file | `rl` | [Here](#rl-reload) |
 | `rr` | | _[DIR] [:EDITOR]_ | Bulk remove files via a text editor | `rr mydir :vi` | [Here](#rr) | 
 | `s` | `sel` | _ELN/FILE... [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel) |
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt+s</kbd> | [Here](#sb-selbox) |
@@ -664,7 +664,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files, and one of them in named `2`, then **clifm** cannot know in advance if the command refers to the ELN `2` or to the file named `2`. In we want the ELN, we just write the ELN number, for example: `s2`. But if we want the filename, we need to escape the filename using the backlash character: `s \2`.
 
 #### Fused parameters
-**Clifm** supports fused parameters for internal commands taking an ELN or range of ELNs as parameters. Much like short options for command line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char tab completion and auto-suggestions for ELNs will not be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a **clifm** command, escape the filename to prevent the split; for example: `s \o12`.
+**Clifm** supports fused parameters for internal commands taking an ELN or range of ELNs as parameters. Much like short options for command-line programs, you can drop or omit the space between internal commands and the corresponding ELN passed as argument. In general, you can write `CMDELN` instead of `CMD ELN`. For example: `o12` or `s1-5` instead of `o 12` and `s 1-5` respectively. Bear in mind, however, that in thus omitting the space char tab completion and auto-suggestions for ELNs will not be available. If there is a file named `o12` (more generally, CMDELN), and if you want to refer to this file instead of a **clifm** command, escape the filename to prevent the split; for example: `s \o12`.
 
 #### Commands history
 
@@ -1484,7 +1484,7 @@ b. (since version `1.17`) Edit the jump database (via either `je` or `j --edit`)
 
 #### **k**
 
-If running in long view, toggle follow-symbolic-links on/off (<kbd>Alt++</kbd> is also available). To run **clifm** with this option enabled from the start, use the `-L,--follow-symlinks-long` command line switch.
+If running in long view, toggle follow-symbolic-links on/off (<kbd>Alt++</kbd> is also available). To run **clifm** with this option enabled from the start, use the `-L,--follow-symlinks-long` command-line switch.
 
 ---
 
@@ -1909,7 +1909,7 @@ Note that, unlike `p`, `pp` always follows symlinks. In case of symbolic links t
 
 **The P Time Style**
 
-The time style used by the `p` command to display file time information can be customized via the the `--ptime-style` command line switch, the `PTimeStyle` option in the configuration file, and the **PTIME_STYLE** environment variable (in this order of precedence).
+The time style used by the `p` command to display file time information can be customized via the the `--ptime-style` command-line switch, the `PTimeStyle` option in the configuration file, and the **PTIME_STYLE** environment variable (in this order of precedence).
 
 Valid styles are: **default**, **iso**, **long-iso**, **full-iso**, **full-iso-nano**, and **+FORMAT** (FORMAT is interpreted like in [**strftime**(3)](https://linux.die.net/man/3/strftime)). Nano-second precision is available via the `%N` modifier (like in **date**(1)). If unset, it defaults to `+%Y-%m-%d %H:%M:%S.%N %z`.
 
@@ -1959,7 +1959,7 @@ Arguments: **[list] [set, add, del PROFILE] [rename PROFILE NEW_NAME]**
 
 With no arguments, prints the name of the currently used profile. Use the `list` option to list available profiles. To switch, add, delete or rename a profile, use the `set`, `add`, `del`, and `rename` options respectively.
 
-Bear in mind that, when switching profiles, command line arguments will be ignored.
+Bear in mind that, when switching profiles, command-line arguments will be ignored.
 
 ---
 
@@ -2041,7 +2041,7 @@ Refresh the screen, that is, reprint files in the current directory and update t
 
 #### **rl, reload**
 
-Reload all settings, except those passed as command line arguments, from the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file).
+Reload all settings, except those passed as command-line arguments, from the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file).
 
 ---
 
@@ -2127,7 +2127,7 @@ Move specified files to the trash can. E.g. `t file1 file2`.
 
 With no argument (or by passing the `list` subcommand), it prints the list of currently trashed files. The `clear` (or `empty`) subcommand removes all files from the trash can, while the `del` subcommand lists trashed files allowing you to remove one or more of them (tab completion is avaiable for the `del` parameters to list currently trashed files). To restore a trashed file, use the [u command](https://github.com/leo-arch/clifm/wiki/Introduction/#u-untrash--a-all-files).
 
-The trash directory is `$XDG_DATA_HOME/Trash`, falling back to `$HOME/.local/share/Trash`. To set an alternative trash directory, use the `-T,--trash-dir` command line option.
+The trash directory is `$XDG_DATA_HOME/Trash`, falling back to `$HOME/.local/share/Trash`. To set an alternative trash directory, use the `-T,--trash-dir` command-line option.
 
 Since this trash system follows the Freedesktop specification, it is able to handle files trashed by different Trash implementations.
 

@@ -193,7 +193,7 @@ rm "$CLIFM_SELFILE"
 
 #### a. Usage
 
-Executed via the `--preview` command line switch, `shotgun` generates a preview of any file passed as argument. For example:
+Executed via the `--preview` command-line switch, `shotgun` generates a preview of any file passed as argument. For example:
 
 ```sh
 clifm --preview myfile.txt
@@ -211,7 +211,7 @@ Set the `FzfPreview` option in the [main configuration file](https://github.com/
 
 Previewing applications (based on either MIME type or filename) are defined in a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`) using the same syntax used by [`Lira` (the builtin file opener)](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener). Run `view edit` (or press <kbd>F7</kbd>) to edit the configuration file.
 
-You can set an alternative configuration file via the `--shotgun-file` command line option.
+You can set an alternative configuration file via the `--shotgun-file` command-line option.
 
 #### c. Customization
 
@@ -462,7 +462,7 @@ test*
 
 ### 2. Directories filter
 
-Use the <kbd>Alt+,</kbd> keybinding to toggle `list-directories-only` on/off. The `--only-dirs` command line flag can be used as well. 
+Use the <kbd>Alt+,</kbd> keybinding to toggle `list-directories-only` on/off. The `--only-dirs` command-line flag can be used as well. 
 
 ### 3. Files filter (either by name or file type)
 
@@ -677,7 +677,7 @@ ls =x @pdf
 
 **Clifm** is able to read and list files from the standard input stream (**STDIN**). Each file in the list should be an absolute path, terminated with a new line character (`\n`) and stripped from extra characters not belonging to the path itself. The size of the input stream buffer is 262MiB (65536 paths, provided each path takes **PATH_MAX** bytes (4096 by default)).
 
-Each file passed via standard input is stored as a symbolic link pointing to the original file in a temporary directory (called here virtual directory) with read-only (0500) permissions. By default, the system temporary directory (usually `/tmp/clifm/USER/vdir.XXXXXX`, where XXXXXX is a random six digits string) is used. To specify a custom virtual directory use the `--virtual-dir` command line flag. This directory, and all its contents, will be deleted at program exit.
+Each file passed via standard input is stored as a symbolic link pointing to the original file in a temporary directory (called here virtual directory) with read-only (0500) permissions. By default, the system temporary directory (usually `/tmp/clifm/USER/vdir.XXXXXX`, where XXXXXX is a random six digits string) is used. To specify a custom virtual directory use the `--virtual-dir` command-line flag. This directory, and all its contents, will be deleted at program exit.
 
 The user can operate on these files as if they were any other regular file, since **all operations performed on these symbolic links** (provided the current working directory is the virtual directory where all these files are stored) **are performed on the target files and NOT on the symbolic links themselves**.
 
@@ -685,7 +685,7 @@ Once in the virtual directory, files are listed by default using only the base n
 
 Since this listing mode does not allow the user to get a clear idea of the actual location of each listed file, a keybinding (by default <kbd>Alt+w</kbd>) is available to toggle short (base names only) and long filenames: in this latter case, filenames are listed using the full path to the target file, replacing slashes by colons (`:`). For example, if the target file is `/home/user/Downloads/myfile.tar.gz`, it will be listed in the virtual directory as `home:user:Downloads:myfile.tar.gz`.
  
-If you prefer the long names approach, you can use the `--virtual-dir-full-paths` command line flag. 
+If you prefer the long names approach, you can use the `--virtual-dir-full-paths` command-line flag. 
 
 **Tip**: If filenames are too long, specially if using the long name mode, you can toggle max name length on/off pressing <kbd>Ctrl+Alt+l</kbd>.
 
@@ -813,7 +813,7 @@ A better, because native, alternative to this procedure is the use of **clifm**'
 
 This shell function allows your shell to cd to the last directory visited by **clifm** to keep directories in sync. The general procedure is as follows: run **clifm** and, after exit, read the `.last` file and cd to the path specified there.
 
-1) Customize the below function (you can find it in `/usr/share/clifm/functions/cd_on_quit.sh`) as you need:
+1) Customize the function below (you can find it in `/usr/share/clifm/functions/cd_on_quit.sh`) as you need:
 
 ```sh
 c() {
@@ -873,7 +873,7 @@ ls -ld $(file_picker.sh)
 
 ## File lister (ls-mode)
 
-**Clifm** can be used as a simple (**ls**(1)-like) file lister via the `--list-and-quit` command line option. For example:
+**Clifm** can be used as a simple (**ls**(1)-like) file lister via the `--list-and-quit` command-line option. For example:
 
 ```bash
 # Emulate ls(1)
@@ -907,13 +907,13 @@ lsc -al --prop-fields="plISm" /bin
 
 Consult the [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) section for more information.
 
-**Note**: Bear in mind that **clifm**'s command line switches are not the same as those used by **ls**(1) nor any other file lister. Run `clifm --help` for more information.
+**Note**: Bear in mind that **clifm**'s command-line switches are not the same as those used by **ls**(1) nor any other file lister. Run `clifm --help` for more information.
 
 ---
 
 ## stat(1) replacement
 
-Via the `--stat` and `--stat-full` command line switches, **clifm** works like the old **stat**(1) command: print information about the specified file and exit. Example:
+Via the `--stat` and `--stat-full` command-line switches, **clifm** works like the old **stat**(1) command: print information about the specified file and exit. Example:
 
 ```sh
 clifm --stat ~/Downloads
