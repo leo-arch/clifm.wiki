@@ -293,264 +293,94 @@ di=#4169e1
 
 A name is assigned to each color in the [256-color palette](https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit). The list of color names (as found in **vifm**(1)) is a as follows:
 
-| Color | Name |
-| --- | --- |
-| 0 | Black |
-| 1 | Red |
-| 2 | Green |
-| 3 | Yellow |
-| 4 | Blue |
-| 5 | Magenta |
-| 6 | Cyan |
-| 7 | White |
-| 8 | LightBlack |
-| 9 | LightRed |
-| 10 | LightGreen |
-| 11 | LightYellow |
-| 12 | LightBlue |
-| 13 | LightMagenta |
-| 14 | LightCyan |
-| 15 | LightWhite |
-| 16 | Grey0 |
-| 17 | NavyBlue |
-| 18 | DarkBlue |
-| 19 | Blue3 |
-| 20 | Blue3_2 |
-| 21 | Blue1 |
-| 22 | DarkGreen |
-| 23 | DeepSkyBlue4 |
-| 24 | DeepSkyBlue4_2 |
-| 25 | DeepSkyBlue4_3 |
-| 26 | DodgerBlue3 |
-| 27 | DodgerBlue2 |
-| 28 | Green4 |
-| 29 | SpringGreen4 |
-| 30 | Turquoise4 |
-| 31 | DeepSkyBlue3 |
-| 32 | DeepSkyBlue3_2 |
-| 33 | DodgerBlue1 |
-| 34 | Green3 |
-| 35 | SpringGreen3 |
-| 36 | DarkCyan |
-| 37 | LightSeaGreen |
-| 38 | DeepSkyBlue2 |
-| 39 | DeepSkyBlue1 |
-| 40 | Green3_2 |
-| 41 | SpringGreen3_2 |
-| 42 | SpringGreen2 |
-| 43 | Cyan3 |
-| 44 | DarkTurquoise |
-| 45 | Turquoise2 |
-| 46 | Green1 |
-| 47 | SpringGreen2_2 |
-| 48 | SpringGreen1 |
-| 49 | MediumSpringGreen |
-| 50 | Cyan2 |
-| 51 | Cyan1 |
-| 52 | DarkRed |
-| 53 | DeepPink4 |
-| 54 | Purple4 |
-| 55 | Purple4_2 |
-| 56 | Purple3 |
-| 57 | BlueViolet |
-| 58 | Orange4 |
-| 59 | Grey37 |
-| 60 | MediumPurple4 |
-| 61 | SlateBlue3 |
-| 62 | SlateBlue3_2 |
-| 63 | RoyalBlue1 |
-| 64 | Chartreuse4 |
-| 65 | DarkSeaGreen4 |
-| 66 | PaleTurquoise4 |
-| 67 | SteelBlue |
-| 68 | SteelBlue3 |
-| 69 | CornflowerBlue |
-| 70 | Chartreuse3 |
-| 71 | DarkSeaGreen4_2 |
-| 72 | CadetBlue |
-| 73 | CadetBlue_2 |
-| 74 | SkyBlue3 |
-| 75 | SteelBlue1 |
-| 76 | Chartreuse3_2 |
-| 77 | PaleGreen3 |
-| 78 | SeaGreen3 |
-| 79 | Aquamarine3 |
-| 80 | MediumTurquoise |
-| 81 | SteelBlue1_2 |
-| 82 | Chartreuse2 |
-| 83 | SeaGreen2 |
-| 84 | SeaGreen1 |
-| 85 | SeaGreen1_2 |
-| 86 | Aquamarine1 |
-| 87 | DarkSlateGray2 |
-| 88 | DarkRed_2 |
-| 89 | DeepPink4_2 |
-| 90 | DarkMagenta |
-| 91 | DarkMagenta_2 |
-| 92 | DarkViolet |
-| 93 | Purple |
-| 94 | Orange4_2 |
-| 95 | LightPink4 |
-| 96 | Plum4 |
-| 97 | MediumPurple3 |
-| 98 | MediumPurple3_2 |
-| 99 | SlateBlue1 |
-| 100 | Yellow4 |
-| 101 | Wheat4 |
-| 102 | Grey53 |
-| 103 | LightSlateGrey |
-| 104 | MediumPurple |
-| 105 | LightSlateBlue |
-| 106 | Yellow4_2 |
-| 107 | DarkOliveGreen3 |
-| 108 | DarkSeaGreen |
-| 109 | LightSkyBlue3 |
-| 110 | LightSkyBlue3_2 |
-| 111 | SkyBlue2 |
-| 112 | Chartreuse2_2 |
-| 113 | DarkOliveGreen3_2 |
-| 114 | PaleGreen3_2 |
-| 115 | DarkSeaGreen3 |
-| 116 | DarkSlateGray3 |
-| 117 | SkyBlue1 |
-| 118 | Chartreuse1 |
-| 119 | LightGreen_2 |
-| 120 | LightGreen_3 |
-| 121 | PaleGreen1 |
-| 122 | Aquamarine1_2 |
-| 123 | DarkSlateGray1 |
-| 124 | Red3 |
-| 125 | DeepPink4_3 |
-| 126 | MediumVioletRed |
-| 127 | Magenta3 |
-| 128 | DarkViolet_2 |
-| 129 | Purple_2 |
-| 130 | DarkOrange3 |
-| 131 | IndianRed |
-| 132 | HotPink3 |
-| 133 | MediumOrchid3 |
-| 134 | MediumOrchid |
-| 135 | MediumPurple2 |
-| 136 | DarkGoldenrod |
-| 137 | LightSalmon3 |
-| 138 | RosyBrown |
-| 139 | Grey63 |
-| 140 | MediumPurple2_2 |
-| 141 | MediumPurple1 |
-| 142 | Gold3 |
-| 143 | DarkKhaki |
-| 144 | NavajoWhite3 |
-| 145 | Grey69 |
-| 146 | LightSteelBlue3 |
-| 147 | LightSteelBlue |
-| 148 | Yellow3 |
-| 149 | DarkOliveGreen3_3 |
-| 150 | DarkSeaGreen3_2 |
-| 151 | DarkSeaGreen2 |
-| 152 | LightCyan3 |
-| 153 | LightSkyBlue1 |
-| 154 | GreenYellow |
-| 155 | DarkOliveGreen2 |
-| 156 | PaleGreen1_2 |
-| 157 | DarkSeaGreen2_2 |
-| 158 | DarkSeaGreen1 |
-| 159 | PaleTurquoise1 |
-| 160 | Red3_2 |
-| 161 | DeepPink3 |
-| 162 | DeepPink3_2 |
-| 163 | Magenta3_2 |
-| 164 | Magenta3_3 |
-| 165 | Magenta2 |
-| 166 | DarkOrange3_2 |
-| 167 | IndianRed_2 |
-| 168 | HotPink3_2 |
-| 169 | HotPink2 |
-| 170 | Orchid |
-| 171 | MediumOrchid1 |
-| 172 | Orange3 |
-| 173 | LightSalmon3_2 |
-| 174 | LightPink3 |
-| 175 | Pink3 |
-| 176 | Plum3 |
-| 177 | Violet |
-| 178 | Gold3_2 |
-| 179 | LightGoldenrod3 |
-| 180 | Tan |
-| 181 | MistyRose3 |
-| 182 | Thistle3 |
-| 183 | Plum2 |
-| 184 | Yellow3_2 |
-| 185 | Khaki3 |
-| 186 | LightGoldenrod2 |
-| 187 | LightYellow3 |
-| 188 | Grey84 |
-| 189 | LightSteelBlue1 |
-| 190 | Yellow2 |
-| 191 | DarkOliveGreen1 |
-| 192 | DarkOliveGreen1_2 |
-| 193 | DarkSeaGreen1_2 |
-| 194 | Honeydew2 |
-| 195 | LightCyan1 |
-| 196 | Red1 |
-| 197 | DeepPink2 |
-| 198 | DeepPink1 |
-| 199 | DeepPink1_2 |
-| 200 | Magenta2_2 |
-| 201 | Magenta1 |
-| 202 | OrangeRed1 |
-| 203 | IndianRed1 |
-| 204 | IndianRed1_2 |
-| 205 | HotPink |
-| 206 | HotPink_2 |
-| 207 | MediumOrchid1_2 |
-| 208 | DarkOrange |
-| 209 | Salmon1 |
-| 210 | LightCoral |
-| 211 | PaleVioletRed1 |
-| 212 | Orchid2 |
-| 213 | Orchid1 |
-| 214 | Orange1 |
-| 215 | SandyBrown |
-| 216 | LightSalmon1 |
-| 217 | LightPink1 |
-| 218 | Pink1 |
-| 219 | Plum1 |
-| 220 | Gold1 |
-| 221 | LightGoldenrod2_2 |
-| 222 | LightGoldenrod2_3 |
-| 223 | NavajoWhite1 |
-| 224 | MistyRose1 |
-| 225 | Thistle1 |
-| 226 | Yellow1 |
-| 227 | LightGoldenrod1 |
-| 228 | Khaki1 |
-| 229 | Wheat1 |
-| 230 | Cornsilk1 |
-| 231 | Grey100 |
-| 232 | Grey3 |
-| 233 | Grey7 |
-| 234 | Grey11 |
-| 235 | Grey15 |
-| 236 | Grey19 |
-| 237 | Grey23 |
-| 238 | Grey27 |
-| 239 | Grey30 |
-| 240 | Grey35 |
-| 241 | Grey39 |
-| 242 | Grey42 |
-| 243 | Grey46 |
-| 244 | Grey50 |
-| 245 | Grey54 |
-| 246 | Grey58 |
-| 247 | Grey62 |
-| 248 | Grey66 |
-| 249 | Grey70 |
-| 250 | Grey74 |
-| 251 | Grey78 |
-| 252 | Grey82 |
-| 253 | Grey85 |
-| 254 | Grey89 |
-| 255 | Grey93 |
+| Color | Name | Color | Name | Color | Name |
+| ---: | --- | ---: | --- | ---: | --- |
+| 0 | Black | 86 | Aquamarine1 | 172 | Orange3 |
+| 1 | Red | 87 | DarkSlateGray2 | 173 | LightSalmon3_2 |
+| 2 | Green | 88 | DarkRed_2 | 174 | LightPink3 |
+| 3 | Yellow | 89 | DeepPink4_2 | 175 | Pink3 |
+| 4 | Blue | 90 | DarkMagenta | 176 | Plum3 |
+| 5 | Magenta | 91 | DarkMagenta_2 | 177 | Violet |
+| 6 | Cyan | 92 | DarkViolet | 178 | Gold3_2 |
+| 7 | White | 93 | Purple | 179 | LightGoldenrod3 |
+| 8 | LightBlack | 94 | Orange4_2 | 180 | Tan |
+| 9 | LightRed | 95 | LightPink4 | 181 | MistyRose3 |
+| 10 | LightGreen | 96 | Plum4 | 182 | Thistle3 |
+| 11 | LightYellow | 97 | MediumPurple3 | 183 | Plum2 |
+| 12 | LightBlue | 98 | MediumPurple3_2 | 184 | Yellow3_2 |
+| 13 | LightMagenta | 99 | SlateBlue1 | 185 | Khaki3 |
+| 14 | LightCyan | 100 | Yellow4 | 186 | LightGoldenrod2 |
+| 15 | LightWhite | 101 | Wheat4 | 187 | LightYellow3 |
+| 16 | Grey0 | 102 | Grey53 | 188 | Grey84 |
+| 17 | NavyBlue | 103 | LightSlateGrey | 189 | LightSteelBlue1 |
+| 18 | DarkBlue | 104 | MediumPurple | 190 | Yellow2 |
+| 19 | Blue3 | 105 | LightSlateBlue | 191 | DarkOliveGreen1 |
+| 20 | Blue3_2 | 106 | Yellow4_2 | 192 | DarkOliveGreen1_2 |
+| 21 | Blue1 | 107 | DarkOliveGreen3 | 193 | DarkSeaGreen1_2 |
+| 22 | DarkGreen | 108 | DarkSeaGreen | 194 | Honeydew2 |
+| 23 | DeepSkyBlue4 | 109 | LightSkyBlue3 | 195 | LightCyan1 |
+| 24 | DeepSkyBlue4_2 | 110 | LightSkyBlue3_2 | 196 | Red1 |
+| 25 | DeepSkyBlue4_3 | 111 | SkyBlue2 | 197 | DeepPink2 |
+| 26 | DodgerBlue3 | 112 | Chartreuse2_2 | 198 | DeepPink1 |
+| 27 | DodgerBlue2 | 113 | DarkOliveGreen3_2 | 199 | DeepPink1_2 |
+| 28 | Green4 | 114 | PaleGreen3_2 | 200 | Magenta2_2 |
+| 29 | SpringGreen4 | 115 | DarkSeaGreen3 | 201 | Magenta1 |
+| 30 | Turquoise4 | 116 | DarkSlateGray3 | 202 | OrangeRed1 |
+| 31 | DeepSkyBlue3 | 117 | SkyBlue1 | 203 | IndianRed1 |
+| 32 | DeepSkyBlue3_2 | 118 | Chartreuse1 | 204 | IndianRed1_2 |
+| 33 | DodgerBlue1 | 119 | LightGreen_2 | 205 | HotPink |
+| 34 | Green3 | 120 | LightGreen_3 | 206 | HotPink_2 |
+| 35 | SpringGreen3 | 121 | PaleGreen1 | 207 | MediumOrchid1_2 |
+| 36 | DarkCyan | 122 | Aquamarine1_2 | 208 | DarkOrange |
+| 37 | LightSeaGreen | 123 | DarkSlateGray1 | 209 | Salmon1 |
+| 38 | DeepSkyBlue2 | 124 | Red3 | 210 | LightCoral |
+| 39 | DeepSkyBlue1 | 125 | DeepPink4_3 | 211 | PaleVioletRed1 |
+| 40 | Green3_2 | 126 | MediumVioletRed | 212 | Orchid2 |
+| 41 | SpringGreen3_2 | 127 | Magenta3 | 213 | Orchid1 |
+| 42 | SpringGreen2 | 128 | DarkViolet_2 | 214 | Orange1 |
+| 43 | Cyan3 | 129 | Purple_2 | 215 | SandyBrown |
+| 44 | DarkTurquoise | 130 | DarkOrange3 | 216 | LightSalmon1 |
+| 45 | Turquoise2 | 131 | IndianRed | 217 | LightPink1 |
+| 46 | Green1 | 132 | HotPink3 | 218 | Pink1 |
+| 47 | SpringGreen2_2 | 133 | MediumOrchid3 | 219 | Plum1 |
+| 48 | SpringGreen1 | 134 | MediumOrchid | 220 | Gold1 |
+| 49 | MediumSpringGreen | 135 | MediumPurple2 | 221 | LightGoldenrod2_2 |
+| 50 | Cyan2 | 136 | DarkGoldenrod | 222 | LightGoldenrod2_3 |
+| 51 | Cyan1 | 137 | LightSalmon3 | 223 | NavajoWhite1 |
+| 52 | DarkRed | 138 | RosyBrown | 224 | MistyRose1 |
+| 53 | DeepPink4 | 139 | Grey63 | 225 | Thistle1 |
+| 54 | Purple4 | 140 | MediumPurple2_2 | 226 | Yellow1 |
+| 55 | Purple4_2 | 141 | MediumPurple1 | 227 | LightGoldenrod1 |
+| 56 | Purple3 | 142 | Gold3 | 228 | Khaki1 |
+| 57 | BlueViolet | 143 | DarkKhaki | 229 | Wheat1 |
+| 58 | Orange4 | 144 | NavajoWhite3 | 230 | Cornsilk1 |
+| 59 | Grey37 | 145 | Grey69 | 231 | Grey100 |
+| 60 | MediumPurple4 | 146 | LightSteelBlue3 | 232 | Grey3 |
+| 61 | SlateBlue3 | 147 | LightSteelBlue | 233 | Grey7 |
+| 62 | SlateBlue3_2 | 148 | Yellow3 | 234 | Grey11 |
+| 63 | RoyalBlue1 | 149 | DarkOliveGreen3_3 | 235 | Grey15 |
+| 64 | Chartreuse4 | 150 | DarkSeaGreen3_2 | 236 | Grey19 |
+| 65 | DarkSeaGreen4 | 151 | DarkSeaGreen2 | 237 | Grey23 |
+| 66 | PaleTurquoise4 | 152 | LightCyan3 | 238 | Grey27 |
+| 67 | SteelBlue | 153 | LightSkyBlue1 | 239 | Grey30 |
+| 68 | SteelBlue3 | 154 | GreenYellow | 240 | Grey35 |
+| 69 | CornflowerBlue | 155 | DarkOliveGreen2 | 241 | Grey39 |
+| 70 | Chartreuse3 | 156 | PaleGreen1_2 | 242 | Grey42 |
+| 71 | DarkSeaGreen4_2 | 157 | DarkSeaGreen2_2 | 243 | Grey46 |
+| 72 | CadetBlue | 158 | DarkSeaGreen1 | 244 | Grey50 |
+| 73 | CadetBlue_2 | 159 | PaleTurquoise1 | 245 | Grey54 |
+| 74 | SkyBlue3 | 160 | Red3_2 | 246 | Grey58 |
+| 75 | SteelBlue1 | 161 | DeepPink3 | 247 | Grey62 |
+| 76 | Chartreuse3_2 | 162 | DeepPink3_2 | 248 | Grey66 |
+| 77 | PaleGreen3 | 163 | Magenta3_2 | 249 | Grey70 |
+| 78 | SeaGreen3 | 164 | Magenta3_3 | 250 | Grey74 |
+| 79 | Aquamarine3 | 165 | Magenta2 | 251 | Grey78 |
+| 80 | MediumTurquoise | 166 | DarkOrange3_2 | 252 | Grey82 |
+| 81 | SteelBlue1_2 | 167 | IndianRed_2 | 253 | Grey85 |
+| 82 | Chartreuse2 | 168 | HotPink3_2 | 254 | Grey89 |
+| 83 | SeaGreen2 | 169 | HotPink2 | 255 | Grey93 |
+| 84 | SeaGreen1 | 170 | Orchid |  |  |
+| 85 | SeaGreen1_2 | 171 | MediumOrchid1 |  |  |
 
 For example:
 
