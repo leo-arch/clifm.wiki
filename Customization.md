@@ -62,7 +62,7 @@ By default, **clifm** ships several themes, though more can be found in our [col
 
 ### Color support
 
-If 256 colors support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file or the `--color-scheme` command-line switch), **clifm** will attempt to load the 256 colors version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm). Otherwise, it falls back to the [16 colors version](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm).
+If 256-color support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file or the `--color-scheme` command-line switch), **clifm** will attempt to load the 256-color version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm). Otherwise, it falls back to the [16 colors version](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm).
 
 **LS_COLORS**, just as **LSCOLORS** (BSD style), is also supported. See the [LS_COLORS support](#ls_colors-support) section for more details.
 
@@ -291,7 +291,7 @@ di=#4169e1
 
 #### Xterm-like color names (256 colors)
 
-A name is assigned to each color in the [256 colors palette](https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit). The list of color names (as found in **vifm**(1)) is a as follows:
+A name is assigned to each color in the [256-color palette](https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit). The list of color names (as found in **vifm**(1)) is a as follows:
 
 | Color | Name |
 | --- | --- |
