@@ -233,13 +233,13 @@ ExtColors="*.conf=0"
 
 ### Supported colors
 
-8-16, 256, and 24-bit colors are supported. For example:
+8-16, 256, and 24-bit colors are supported. For example,
 
 ```sh
 fi=04;38;2;245;76;00;48;2;00;00;255
 ```
 
-will print regular files underlined and using a bold orange foreground color on a blue background.
+prints regular files underlined and using a bold orange foreground color on a blue background.
 
 **NOTE**: Bear in mind that a color scheme (or theme) does not need to specify colors for each code, but only for those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directories color to, say, red, and ELNs to bold magenta, you can create a color scheme file (named for example `red.clifm`) under the `colors` directory with the following content:
 
@@ -665,7 +665,7 @@ Escape codes for prompt notifications, mostly used for custom prompts which need
 
 #### b. Colors
 
-Colorization is made using either of the two following methods:
+Colorization is done using one of the following two methods:
 
 **1**) Bash-style ANSI escape codes. For example:
 
@@ -677,49 +677,49 @@ Or, for a 24-bit color:
 \[e[1;38;5;128;37;45m\]
 ```
 
-Note that `\[` and `\]` are used to indicate that the string is made of non-printing characters.
+Note that `\[` and `\]` are used to indicate that the string is composed of non-printing characters.
 
 **2**) (Since 1.21) Using the `%{COLOR}` syntax, where COLOR is:
 
- **a**) A color/attribute name.
+ **a**) A color or attribute name.
 
  **Color names**: `black`, `red`, `green`, `yellow`, `blue`, `magenta`, `cyan`, `white`
 
- To get the full-brightness variant of any of the above colors use the `br` prefix followed by the color name (e.g.: `brblue` or `brblack`). \
- Note that `brblack` has has higher brightness than `black` (close to gray).
+ To get the full-brightness variant of any of the above colors, use the `br` prefix before the color name (e.g., `brblue` or `brblack`). \
+ Note that `brblack` has brighter than `black` (close to gray).
 
- **Attribute names**: `bold`, `dim`, `italic`, `underline`, `reverse`, `strike`.
+ **Attribute names**: `bold`, `dim`, `italic`, `underline`, `reverse`, `strike` (and since 1.27.9, `overline`).
 
- To disable **a specific** attribute use the `no` prefix followed by the attribute name (e.g.: `nounderline` or `nobold`).
+ To disable **a specific** attribute, use the `no` prefix before the attribute name (e.g., `nounderline` or `nobold`).
 
- To disable **all** previous attributes use the `reset` keyword.
+ To disable **all** previous attributes, use the `reset` keyword.
 
 For example: 
 ```
 %{bold}%{underline}%{brred}text%{nounderline}text%{reset}
 ```
-prints `text` twice, first in a bold underlined bright red, and then in a bold bright red (no underline), disabling all attributes afterwards. 
+prints `text` twice, first in bold, underlined bright red, then in bold bright red (no underline), disabling all attributes. 
 
-Use the special `fgreset` and `bgreset` keywords to set the foreground and background color respectively to the default terminal value. For example:
+Use the special `fgreset` and `bgreset` keywords to set the foreground and background color respectively to the default terminal value. For example,
 
 ```
 %{k:red}%{blue}text%{bgreset}
 ```
 prints `text` in blue on a red background, and then resets the background color (keeping the foreground color). 
 
-**b**) A number in the range 0-255 (256-colors). E.g.:
+**b**) A number in the range 0-255 (256-colors). E.g.,
 
 ```
 %{196}
 ```
 
-**c**) A `#` followed by either a three or six digits hexadecimal number. E.g.:
+**c**) A `#` followed by three or six hexadecimal digits. E.g.,
 
 ```
 %{#ff0000}
 ```
 
-Attribute names can be used in all the three cases. E.g.:
+Attribute names can be used with any of the three cases. E.g.,
 
 ```
 %{bold}%{red}
@@ -727,7 +727,7 @@ Attribute names can be used in all the three cases. E.g.:
 %{reverse}%{#ff0000}
 ```
 
-A single attribute can also be added via a character prefix followed by a colon (`:`).
+A single attribute can also be added with a character prefix followed by a colon (`:`) and a color code.
 
 | Prefix | Description |
 | --- | --- |
@@ -741,6 +741,8 @@ A single attribute can also be added via a character prefix followed by a colon 
 | `K` | Set background color to terminal default |
 | `n` | Normal/reset (turn off all attributes) |
 | `N` | Set foreground color to terminal default |
+| `o` | Set overline (since 1.27.9) |
+| `O` | Disable overline (since 1.27.9) |
 | `r` | Set reverse |
 | `R` | Disable reverse |
 | `s` | Set strike |
@@ -754,7 +756,7 @@ For example:
 %{d:red} # for dimmed red
 %{u:#ff0000} # for underlined red
 ```
-To specify **two or more attributes** use the standalone attribute names. E.g.:
+To specify **two or more attributes**, use the standalone attribute names. E.g.,
 
 ```
 %{bold}%{u:green}
@@ -762,22 +764,22 @@ Or,
 %{bold}%{underline}%{green}
 ```
 
-To specify a **background color** (instead of foreground), use the `k:` prefix. E.g.:
+To specify a **background color** (instead of foreground), use the `k:` prefix. E.g.,
 
 ```
 %{u:red}%{k:blue}
 ```
-will print underlined red on a blue background.
+prints underlined red on a blue background.
 
-Writing a prefix in **uppercase** turns off _only_ the corresponding attribute (unlike `n`, which turns off _all_ attributes). For example:
+Writing a prefix in **uppercase** turns off _only_ the corresponding attribute (with the exception of `n`, which turns off _all_ attributes). For example,
 
 ```
 %{b:red}%{k:blue}text%{B:red}text
 ```
-will print `text` twice, first in bold red on a blue background, and then in red (no bold) keeping the blue background. \
-Note that `N` sets the _foreground_ color to the default terminal value, while `K` sets the _background_ color to the default terminal value.
+prints `text` twice, first in bold red on a blue background, and then in red (no bold) keeping the blue background. \
+Note that `N` restores the terminal default _foreground_ color, while `K` restores the terminal default _background_ color.
 
-By default, for example, **clifm**'s prompt line is this: 
+By default, for instance, **clifm**'s prompt line is this: 
 
 | Code string | Look |
 | --- | --- |
