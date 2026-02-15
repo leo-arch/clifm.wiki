@@ -205,7 +205,7 @@ The following is the list of options provided by the configuration file:
 | `IconsGap` | _1_ | Number of spaces between icons and filenames. Valid values: 0, 1, 2. |
 | `InformAutocmd` | _prompt_ | Inform about [autocommand options](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) set for the current directory. Available values: `none`, `mini`, `short`, `long`, `full`, and `prompt`. A more detailed description can be found in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) itself. |
 | `LightMode` | _false_ | Enable the light mode to get some extra performance. See the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section for details. |
-| `LinkCreationMode` | _literal_ | How should the [`l` command](https://github.com/leo-arch/clifm/wiki/Introduction#l-le) create symbolic links (possible values: `absolute`, `relative`, `literal`). |
+| `LinkCreationMode` | _relative_ | Symbolic link creation mode with the [`l` command](https://github.com/leo-arch/clifm/wiki/Introduction#l-le). Supported values: `absolute`, `relative`, `literal`. |
 | `ListDirsFirst` | _true_ | Whether to list directories first or not. |
 | `ListingMode` | _0_ | How should files be listed. This option accepts two values: `0` (vertically - `ls(1)`-like), and `1` (horizontally). |
 | `LongViewMode` | _false_ | List files properties next to filenames instead of just filenames. |
