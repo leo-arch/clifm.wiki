@@ -1528,6 +1528,9 @@ This command creates a symbolic link to `file.zst` named `link`. If the link nam
 
 By default, the link target is created literally (like `ln -s` would). The link creation mode can be set via the `LinkCreationMode` option in the configuration file. Available modes are: `absolute`, `relative` (like `ln -rs` would), and `literal` (default).
 
+> [!NOTE]
+> Since 1.27.9, the default creation mode is `relative`. This prevents breaking user expectations: in literal mode, `l file dir/link` creates `dir/link` as a broken symbolic link, since it literaly points to `file`, which does not exist (or is not the file the user intended). In relative mode, by contrast, the same command makes `dir/link` point to `../file`, which is most likely what the user wanted.
+
 To edit a symbolic link target use the `le` command as follows:
 
 ```sh
