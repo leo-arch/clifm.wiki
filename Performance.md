@@ -18,28 +18,27 @@ All the following tests were executed on exactly the same system using **clifm**
 
 ## a) Memory usage
 
-Data retrieved via `htop`
+Data retrieved with `htop` (resident memory in megabytes)
 
-| Application | Resident (3,549 files) | Resident (100,000 files) |
+| Application | Listing 100 files | Listing 100,000 files |
 | --- | --- | --- |
-| ranger | 43384k | 542M |
-| rnr | 71828k | --fails-- |
-| lf | 22608k | 103M |
-| xplr | 13484k | 149M |
-| yazi | 14504K | 45M |
-| mc | 12204k | 35M |
-| broot | 11960k | --fails-- |
-| vifm | 9816k | 101M |
-| clex | 7368k | 78M |
-| joshuto | 7512k | 38M |
-| fff | 6366k | 79M |
-| **clifm** | **6252k** | **24M** |
-| nnn | 4040k | 10M |
-| cfiles | 3796k | --fails-- |
+| ranger | 31.8 | 550 |
+| xplr | 9.7 | 137 |
+| lf | 13.1 | 118 |
+| clex | 4.7 | 79 |
+| fff | 4.3 | 79 |
+| yazi | 25.2 | 60 |
+| broot | 12 | --fails-- |
+| mc | 9.7 | 47 |
+| joshuto | 8.2 | 39 |
+| vifm | 9.4 | 37 |
+| **clifm** | **6.2** | **35** |
+| nnn | 3.8 | 11 |
+| cfiles | 3.6 | 7.5 |
 
 ## b) Disk usage
 
-Data retrieved via: `du`
+Data retrieved with `du`
 
 ### b.1) Binary size
 
@@ -62,7 +61,7 @@ Data retrieved via: `du`
 
 ### b.2) Package size
 
-Data retrieved via `pacman -Qi`
+Data retrieved with `pacman -Qi`
 
 | Package | Installed size | 
 | --- | --- |
@@ -85,7 +84,7 @@ Data retrieved via `pacman -Qi`
 
 ### c.1) SysCalls (listing 3,549 files)
 
-Data retrieved using `strace -c`
+Data retrieved with `strace -c`
 
 | Application | Syscalls |
 | --- | --- |
@@ -110,7 +109,7 @@ Data retrieved using `strace -c`
 
 ### c.2) Listing time:
 
-Data retrieved using **time**(1) with the `-p` option.
+Data retrieved with `/bin/time -p`.
 
 #### **clifm** vs [**eza**](https://github.com/eza-community/eza) (listing 100,000 files)
 
@@ -130,20 +129,18 @@ Data retrieved using **time**(1) with the `-p` option.
 
 ---
 
-As you can see, **clifm** performs quite well on each of the testing fields, positioning itself overall among the most performant terminal file managers for Unix systems.
-
 # 2) Optimization
 
 ## Getting some extra performance
 
 As you can see, **clifm** is by itself quite fast by default. But if speed is still an issue, it is possible to get some extra performance:
 
-**1. Disable the files counter**, used to print the number of files contained by listed directories. Disabling this option produces a nice performance boost._<sup>1</sup>_
+**1. Disable the file counter**, used to print the number of files contained by listed directories. Disabling this option produces a nice performance boost._<sup>1</sup>_
 
-**2. Disable some features**: icons (if enabled), columns, sorted files, directories first, files capabilities check, files extension check, symlinks resolution, Unicode, colors, and, if already running without colors, file type indicators (classification):
+**2. Disable some features**: icons (if enabled), columns, file sorting, directories first, file-capabilities check, file-extension check, symlinks resolution, Unicode, colors, and, if already running without colors, file-type indicators (classification):
 
 ```sh
-clifm --no-colors --no-columns --no-classify --no-files-counter --no-unicode --no-dirs-first --sort=0 --no-file-cap --no-file-ext --no-follow-symlink
+clifm --no-colors --no-columns --no-classify --no-file-counter --no-unicode --no-dirs-first --sort=none --no-file-cap --no-file-ext --no-follow-symlink
 ```
 
 **3. Run in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode)**
