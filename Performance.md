@@ -40,20 +40,19 @@ Data retrieved with `du`
 
 ### b.1) Binary size
 
-| Binary | Size |
+| Binary | Size (KiB) |
 | --- | --- |
-| /usr/bin/broot | 10316k |
-| /usr/bin/yazi | 8176K |
-| /usr/bin/xplr | 5044k |
-| /usr/bin/joshuto | 4420k |
-| /usr/bin/lf | 3864k |
-| /usr/bin/vifm | 1560k |
-| /usr/bin/mc | 1260k |
-| **/usr/bin/clifm** | **920k**<sup>1</sup> |
-| /usr/bin/pilot | 736k |
-| /usr/bin/clex | 420k |
-| /usr/bin/nnn | 120k |
-| /usr/bin/cfiles | 44k |
+| /usr/bin/broot | 11828 |
+| /usr/bin/yazi | 21844 |
+| /usr/bin/joshuto | 7280 |
+| /usr/bin/xplr | 5976 |
+| /usr/bin/lf | 5816 |
+| /usr/bin/vifm | 1816 |
+| **/usr/bin/clifm** | **1132**<sup>1</sup> |
+| /usr/bin/mc | 1016 |
+| /usr/bin/clex | 420 |
+| /usr/bin/nnn | 124 |
+| /usr/bin/cfiles | 44 |
 
 <sup>1</sup> If compressed via `upx(1)` we get a much smaller binary size: 404k.
 
@@ -63,18 +62,17 @@ Data retrieved with `pacman -Qi`
 
 | Package | Installed size | 
 | --- | --- |
-| broot | 10.71 MiB |
-| yazi | 7.99 MiB |
-| mc | 7.03 MiB |
-| joshuto | 4.68MiB |
-| lf | 4.30 MiB |
-| xplr | 5.21MiB |
-| vifm | 2.84 MiB |
-| ranger | 2.64 MiB |
-| **clifm** | **1.30 MiB** |
+| broot | 12.18 MiB |
+| yazi | 23.19 MiB |
+| mc | 7.07 MiB |
+| joshuto | 7.11 MiB |
+| lf | 5.72 MiB |
+| xplr | 6.13 MiB |
+| vifm | 3.23 MiB |
+| ranger | 2.61 MiB |
+| **clifm** | **1.49 MiB** |
 | clex | 439.20 KiB |
-| rnr | 633.29 KiB |
-| nnn | 346.41 KiB |
+| nnn | 363.87 KiB |
 | cfiles | 45.43 KiB |
 | fff | 45.39 KiB |
 
