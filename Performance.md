@@ -108,11 +108,49 @@ Data retrieved using `strace -c`
 
 <sup>1</sup> A third of these syscalls are used to check files for capabilities. If you don't need this check, you can run with `--no-file-cap` (note that on non-Linux systems this check is never performed).
 
-### c.2) Listing time: **clifm** vs **ls**(1) (listing 100,000 files)
+### c.2) Listing time:
+
+Data retrieved using **time**(1) with the `-p` option.
+
+#### 1. **clifm** vs **eza** (listing 100,000 files)
+
+#### a. Normal mode
+
+`clifm --list-and-quit`
+
+```
+real 0.95
+user 0.31
+sys 0.49
+```
+`eza`
+
+```
+real 1.06
+user 0.62
+sys 0.38
+```
+
+#### b. Long/detail mode
+
+`clifm --list-and-quit -l`
+
+```
+real 2.57
+user 0.82
+sys 0.89
+```
+`eza -l`
+
+```
+real 2.73
+user 1.48
+sys 1.41
+```
+
+#### 2. **clifm** vs **ls**(1) (listing 100,000 files)
 
 Note that the **clifm** commands below attempt to replicate the corresponding `ls` output, focusing only on listing speed (which is why we disable some **clifm**-specific features: config files (`-S`), external commands (`-x`), ELNs (`-e`), file capabilities and extension checks (`--no-file-cap`, `--no-file-ext`), and names truncation (`--no-truncate-names`)).
-
-These tests have been performed using **time**(1) with the `-p` option.
 
 #### a. Normal mode
 
@@ -132,7 +170,7 @@ sys 0.34
 ```
 #### b. Long/detail mode
 
-`clifm -LSxe --list-and-quit --no-file-cap --no-file-ext --no-truncate-names --no-color`:
+`clifm -lSxe --list-and-quit --no-file-cap --no-file-ext --no-truncate-names --no-color`:
 
 ```
 real 1.98
