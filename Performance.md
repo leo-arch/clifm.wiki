@@ -112,58 +112,21 @@ Data retrieved using `strace -c`
 
 Data retrieved using **time**(1) with the `-p` option.
 
-### 1. **clifm** vs **eza** (listing 100,000 files)
+#### **clifm** vs [**eza**](https://github.com/eza-community/eza) (listing 100,000 files)
 
 #### a. Normal mode
 
 | Command | Real time | User time | Sys time |
 | --- | --- | --- | --- |
-| `clifm --list-and-quit` | 0.95 | 0.31 | 0.49 |
+| `clifm --ls` | 0.95 | 0.31 | 0.49 |
 | `eza` | 1.06 | 0.62 | 0.38 |
 
 #### b. Long/detail mode
 
 | Command | Real time | User time | Sys time |
 | --- | --- | --- | --- |
-| `clifm --list-and-quit -l` | 2.57 | 0.82 | 0.89 |
+| `clifm --ls -l` | 2.57 | 0.82 | 0.89 |
 | `eza -l` | 2.73 | 1.48 | 1.41 |
-
-### 2. **clifm** vs **ls**(1) (listing 100,000 files)
-
-Note that the **clifm** commands below attempt to replicate the corresponding `ls` output, focusing only on listing speed (which is why we disable some **clifm**-specific features: config files (`-S`), external commands (`-x`), ELNs (`-e`), file capabilities and extension checks (`--no-file-cap`, `--no-file-ext`), and names truncation (`--no-truncate-names`)).
-
-#### a. Normal mode
-
-`clifm -Sxe --list-and-quit --no-file-cap --no-file-ext --no-truncate-names`:
-
-```
-real 0.94
-user 0.26
-sys 0.31
-```
-`ls --color=always`:
-
-```
-real 0.93
-user 0.36
-sys 0.34
-```
-#### b. Long/detail mode
-
-`clifm -lSxe --list-and-quit --no-file-cap --no-file-ext --no-truncate-names --no-color`:
-
-```
-real 1.98
-user 0.73
-sys 0.75
-```
-`ls -l`:
-
-```
-real 2.02
-user 0.67
-sys 0.83
-```
 
 ---
 
