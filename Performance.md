@@ -7,7 +7,7 @@
     - [Package size](#b2-package-size)
  - [Performance](#c-performance)
     - [System calls](#c1-syscalls-listing-3549-files)
-    - [Listing time](#c2-listing-time-clifm-vs-ls-listing-100000-files)
+    - [Listing time](#c2-listing-time)
 - [Optimization](#2-optimization)
   - [Getting some extra performance](#getting-some-extra-performance)
   - [Clifm and terminal emulators](#clifm-and-terminal-emulators)
