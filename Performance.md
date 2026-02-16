@@ -14,8 +14,6 @@
 
 # 1) Statistics
 
-All the following tests were executed on exactly the same system using **clifm** 1.14.
-
 ## a) Memory usage
 
 Data retrieved with `htop` (resident memory in megabytes)
