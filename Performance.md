@@ -89,7 +89,7 @@ Data retrieved with `strace -c`
 | lsd | 80,205 |
 | xplr | 34,274 |
 | fff | 13,092 |
-| **clifm** | **10,128**<sup>1</sup> |
+| **clifm** | **10,141**<sup>1</sup> |
 | ranger | 9,974 |
 | clex | 9,188 |
 | mc | 5,723 |
