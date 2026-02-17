@@ -196,6 +196,7 @@ The following is the list of options provided by the configuration file:
 | `ExternalCommands` | _true_ | Should **clifm** be allowed to run external, shell commands? |
 | `FileCounter` | _true_ | Display the number of files contained by a directory next to the directory name (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). However, this feature might slow things down when, for example, listing files on a remote server. The file counter can be disabled here, via the `--no-file-counter` option, or using the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc) while in the program itself. The `Classify` option must be set to `true`. |
 | `Filter` | _unset_ | Use a regular expression to [filter filenames](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files. |
+| `FollowSymlinks` | _true_ | Dereference symbolic links when listing files. |
 | `FullDirSize` | _false_ | Display recursive directory sizes (long view only). |
 | `FuzzyMatching` | _true_ | Enable fuzzy matching for filename/path completions and suggestions. |
 | `FuzzyAlgorithm` | _2_ | Either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Bear in mind, however, that `2` will falback to `1` if the qeury string contains no Unicode characters. |
