@@ -42,8 +42,8 @@ Data retrieved with `du`
 
 | Binary | Size (KiB) |
 | --- | --- |
-| /usr/bin/broot | 11828 |
 | /usr/bin/yazi | 21844 |
+| /usr/bin/broot | 11828 |
 | /usr/bin/joshuto | 7280 |
 | /usr/bin/xplr | 5976 |
 | /usr/bin/lf | 5816 |
@@ -78,30 +78,29 @@ Data retrieved with `pacman -Qi`
 
 ## c) Performance
 
-### c.1) SysCalls (listing 3,549 files)
+### c.1) SysCalls (listing 3,930 files)
 
 Data retrieved with `strace -c`
 
 | Application | Syscalls |
 | --- | --- |
-| cfiles | 113,079 |
-| joshuto | 90,592 |
-| lsd | 65,607 |
-| xplr | 30,955 |
-| rnr | 15,782 |
-| fff | 11,895 |
-| ranger | 10,461 |
-| **clifm** | **9,713**<sup>1</sup> |
-| mc | 9,194 |
-| clex | 8,403 |
-| exa | 5,645 |
-| broot | 5,088 |
-| nnn | 3,786 |
-| **clifm (light)** | **1,508** |
-| ls | 964 |
-| lf | 322 |
+| cfiles | 126,760 |
+| joshuto | 109,386 |
+| lsd | 80,205 |
+| xplr | 34,274 |
+| fff | 13,092 |
+| **clifm** | **10,128**<sup>1</sup> |
+| ranger | 9,974 |
+| clex | 9,188 |
+| mc | 5,723 |
+| eza | 5,594 |
+| broot | 5,208|
+| ls | 4,587 |
+| nnn | 4,143 |
+| **clifm (light)** | **2,269** |
+| lf | 422 |
 
-<sup>1</sup> A third of these syscalls are used to check files for capabilities. If you don't need this check, you can run with `--no-file-cap` (note that on non-Linux systems this check is never performed).
+<sup>1</sup> A third of these syscalls is used to check for file capabilities. If you don't need this check (most file managers have it disabled by default), you can run with `--no-file-cap` (note that on non-Linux systems this check is never performed). Without this check, the number of syscalls drops to **6,163**.
 
 ### c.2) Listing time:
 
