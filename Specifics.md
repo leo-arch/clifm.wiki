@@ -58,7 +58,7 @@ The following variables are read (if set) at initialization time:
 | `PTIME_STYLE` | If set from neither `--ptime-style` nor `PTimeStyle` (in the configuration file) use this time style for the `p/pp` command and the `--stat`/`--stat-full` command-line switches. See the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) for information about available styles. |
 | `CLIFM_COLUMNS` | Number of terminal columns |
 | `CLIFM_LINES` | Number of terminal lines |
-| `CLIFM_MIMETYPES_FILE` | (since 1.23.6) Set a custom [mimetypes file](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) instead of the default (`~/.mime.types`) |
+| `CLIFM_MIMETYPES_FILE` | (since 1.23.6) Set a custom [mimetypes file](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) instead of the default (`~/.config/clifm/mime.types` or `~/.mime.types`) |
 
 <sup>1</sup> Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
@@ -454,9 +454,9 @@ When running for the first time, or whenever the configuration file cannot be fo
 > [!NOTE]
 > Feature available only since version 1.23.6.
 
-File MIME types are determined using [`libmagic`](https://manned.org/libmagic.3) –the same library used by [**file**(1)](https://manned.org/file.1)–, which, though highly reliable, is not bullet-proof. Sometimes it fails, either because the appropriate MIME type is not in its database, or because the database is just wrong. In either case, you can map file extensions to MIME types using a specific file (by default, `~/.mime.types`). Associations found in this file take precedence over `libmagic`.<sup>1</sup>
+File MIME types are determined using [`libmagic`](https://manned.org/libmagic.3) –the same library used by [**file**(1)](https://manned.org/file.1)–, which, though highly reliable, is not bullet-proof. Sometimes it fails, either because the appropriate MIME type is not in its database, or because the database is just wrong. In either case, you can map file extensions to MIME types using a specific file: `~/config/clifm/mime.types` or `~/.mime.types`). Associations found in this file take precedence over `libmagic`.<sup>1</sup>
 
-By way of example, `libmagic` knows nothing about [ILBM image files](https://en.wikipedia.org/wiki/ILBM), and returns `application/zip` for [OpenRaster images](https://en.wikipedia.org/wiki/OpenRaster). Create `~/.mime.types` with the following content:
+By way of example, `libmagic` knows nothing about [ILBM image files](https://en.wikipedia.org/wiki/ILBM), and returns `application/zip` for [OpenRaster images](https://en.wikipedia.org/wiki/OpenRaster). Create `~/.config/clifm/mime.types` with the following content:
 ```
 image/x-ilbm      iff lbm
 image/openraster  ora
@@ -465,7 +465,7 @@ Restart **clifm** and these MIME types will be immediately associated to all fil
 
 If required, edit the [mimelist](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm) and the [preview](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) files (`mm edit` and `view edit`, to specify how files are opened and previewed respectively), and add a new line handling the corresponding MIME types (say, `image/x-ilbm=APP` and `image/openraster=APP`).
 
-<sup>1</sup> To use a different file, set **$CLIFM_MIMETYPES_FILE** to the desired file, for example, `CLIFM_MIMETYPES_FILE=/etc/mime.types clifm`. For more information about this file consult https://en.wikipedia.org/wiki/Media_type#mime.types. Since version 1.27.3, Shared MIME-info XML files are supported as well. For example: `CLIFM_MIMETYPES_FILE=/usr/share/mime/packages/freedesktop.org.xml clifm`. For more information about this file consult https://www.freedesktop.org/wiki/Specifications/shared-mime-info-spec/.
+<sup>1</sup> To use a different location, set **$CLIFM_MIMETYPES_FILE** to the desired file path: e.g., `CLIFM_MIMETYPES_FILE=/etc/mime.types clifm`. For more information about this file consult https://en.wikipedia.org/wiki/Media_type#mime.types. Since version 1.27.3, Shared MIME-info XML files are supported as well: e.g., `CLIFM_MIMETYPES_FILE=/usr/share/mime/packages/freedesktop.org.xml clifm`. For more information about this file consult https://www.freedesktop.org/wiki/Specifications/shared-mime-info-spec/.
 
 <sup>2</sup> Take a look at [this issue in Ranger](https://github.com/ranger/ranger/issues/1804) for another concrete example.
 
