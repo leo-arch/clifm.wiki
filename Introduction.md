@@ -414,7 +414,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | `-I` | `--case-sensitive` | Do not ignore case distinctions when listing files. |
 | `-k` | `--keybindings-file=FILE` | Specify an alternative [keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) file. |
 | `-l` | `--long-view` | Display extended file metadata ([long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)). |
-| `-L` | `--no-follow-symlinks` | Dot not follow symbolic links when listing files. This option overrides `--color-links-as-target` |
+| `-L` | `--no-follow-symlinks` | Dot not follow symbolic links when listing files. This option overrides `--colorize-symlinks-as-target` |
 | `-m` | `--dirhist-map` | Enable the directory history map. |
 | `-o` | `--autols` | `cd` lists files automatically (default). |
 | `-O` | `--no-autols` | `cd` does not list files automatically (just like the shell `cd` command). |
@@ -434,8 +434,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--case-sens-path-comp` | Do not ignore case when [completing filenames](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions). |
 | | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be later accessed by a [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit). |
 | | `--color-scheme=NAME` | Use [color scheme](https://github.com/leo-arch/clifm/wiki/Customization#colors) `NAME`. |
-| | `--color-links-as-target` | Colorize symbolic links using the color of the target file. |
-| | `--cwd-in-title` | Print the current directory in the terminal window title. |
+| | `--colorize-symlinks-as-target` | Colorize symbolic links using the color of the target file. |
 | | `--data-dir=DIR` | Load data files, such as plugins, color schemes, and default configuration files, from `DIR`. Usually, this directory is `/usr/local/share` or `/usr/share`. |
 | | `--desktop-notifications[=STYLE]` | Set the [desktop notifications](https://github.com/leo-arch/clifm/wiki/Specifics#desktop-notifications) style. Supported values: `kitty`, `system` or `false` (prior to version 1.23.4, this option takes no value and defaults to `system`). |
 | | `--disk-usage` | Show disk usage of the filesystem where the current directory resides, in the form `FREE/TOTAL (FREE %) TYPE DEVICE`. |
