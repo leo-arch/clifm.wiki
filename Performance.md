@@ -135,7 +135,7 @@ As you can see, **clifm** is by itself quite fast by default. But if speed is st
 **2. Disable some features**: icons (if enabled), columns, file sorting, directories first, file-capabilities check, file-extension check, symlinks resolution, Unicode, colors, and, if already running without colors, file-type indicators (classification):
 
 ```sh
-clifm --no-colors --no-columns --no-classify --no-file-counter --no-unicode --no-dirs-first --sort=none --no-file-cap --no-file-ext --no-follow-symlink
+clifm --no-colors --no-columns --no-classify --no-file-counter --no-unicode --no-dirs-first --sort=none --no-file-cap --no-file-ext --no-follow-symlinks
 ```
 
 **3. Run in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode)**

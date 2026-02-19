@@ -103,7 +103,7 @@ When running a plugin (since `1.20.4`), the following environment variables are 
 | `CLIFM_FILE_COUNTER` | Set to **1** if `files-counter` is enabled. Unset otherwise. |
 | `CLIFM_FILE_FILTER` | Set to the file filter string. Unset if no file filter is set. |
 | `CLIFM_FILTER_REVERSE` | Set to **1** if `filter-reverse` is set. Unset otherwise (or if no file filter is set). |
-| `CLIFM_FOLLOW_LINKS` | Set to **1** if `follow-symlinks` is enabled. Unset otherwise. |
+| `CLIFM_FOLLOW_LINKS` | Set to **1** if `follow-symbolic-links` is enabled. Unset otherwise. |
 | `CLIFM_LIGHT_MODE` | Set to **1** if `light-mode` is enabled. Unset otherwise. |
 | `CLIFM_LINE` | When [running a plugin via a keybinding](https://github.com/leo-arch/clifm/wiki/Advanced#b-keybindings-for-plugins), this variable holds the content of the current line buffer (for a usage example see the [xclip.sh plugin](https://github.com/leo-arch/clifm/blob/master/plugins/xclip.sh)). |
 | `CLIFM_LONG_VIEW` | Set to **1** if `long-view` is enabled. Unset otherwise. |

@@ -414,7 +414,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | `-I` | `--case-sensitive` | Do not ignore case distinctions when listing files. |
 | `-k` | `--keybindings-file=FILE` | Specify an alternative [keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) file. |
 | `-l` | `--long-view` | Display extended file metadata ([long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)). |
-| `-L` | `--follow-symlinks-long` | If running in long view, show information for the file a symbolic link references rather than the link itself. |
+| `-L` | `--no-follow-symlinks` | Dot not follow symbolic links when listing files. This option overrides `--color-links-as-target` |
 | `-m` | `--dirhist-map` | Enable the directory history map. |
 | `-o` | `--autols` | `cd` lists files automatically (default). |
 | `-O` | `--no-autols` | `cd` does not list files automatically (just like the shell `cd` command). |
@@ -465,7 +465,6 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--no-file-cap` | Do not check for file capabilities when listing files. |
 | | `--no-file-ext` | Do not check files extensions when listing files. |
 | | `--no-file-counter` | Disable the [file counter](https://github.com/leo-arch/clifm/wiki/Introduction#interface) for directories. This option is especially useful to speed up the listing process: counting files in directories is expensive. |
-| | `--no-follow-symlinks` | Do not follow symlinks when listing files (symbolic links to directories will be listed as regular files). This option overrides both `-L,--follow-symlinks-long` and `--color-links-as-target`. |
 | | `--no-fzfpreview` | Disable [file previews for tab completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only). |
 | | `--no-highlight` | Disable [syntax highlighting](https://github.com/leo-arch/clifm/wiki/Specifics#syntax-highlighting). |
 | | `--no-history` | Do not write commands to the history file. |
@@ -1484,7 +1483,7 @@ b. (since version `1.17`) Edit the jump database (via either `je` or `j --edit`)
 
 #### **k**
 
-If running in long view, toggle follow-symbolic-links on/off (<kbd>Alt++</kbd> is also available). To run **clifm** with this option enabled from the start, use the `-L,--follow-symlinks-long` command-line switch.
+Toggle follow-symbolic-links on/off (<kbd>Alt+Plus</kbd> is also available)..
 
 ---
 
