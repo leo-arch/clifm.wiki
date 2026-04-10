@@ -1536,6 +1536,8 @@ le mylink
 ```
 The user is prompted to enter a new link target using the current target as template.
 
+To create multiple symolic links at once, use the [`bl` command](https://github.com/leo-arch/clifm/wiki/Introduction#bl).
+
 ---
 
 #### **ll, lv**
