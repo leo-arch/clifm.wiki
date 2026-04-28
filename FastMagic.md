@@ -1,0 +1,132 @@
+# Moira: fast-magic MIME Type Assignment
+
+## Overview
+
+`Moira` identifies file formats through custom binary inspection and assigns MIME types to enable semantic routing in downstream systems (such as preview generation, file handling, and application dispatch). It not only outperforms `libmagic` in terms of speed and performance, but it is also capable of identifying many file types (legacy image formats, for example) not handled by `libmagic` itself. Note that, whenever `Moira` is unable to identify a file type, it falls back to `libmagic`, and if this latter fails too, **mimetype**(1) (which relies on the Shared MIME-info database) is consulted as a last resource.
+
+`Moira` is enabled by default. To disable it, set `FastMagic` to false in the main configuration file.
+
+**Note**: `Moira` is a greek term related to destiny. The `Moirai`, indeed, were three mythological godesses (Clotho, Lachesis, and Atropos) who weaved the destiniy of men. In this sense, `Moira`, by assigning a MIME type to a file, also defines the file's destiny: what to do with a file usually depends on its type.
+
+The remaining of this document outlines the principles guiding MIME type assignments.
+
+## Core Principle: Alignment-First Design
+
+**Before assigning a custom MIME type to an identified format, consult existing standards in this order:**
+
+1. **IANA Media Types Registry** (https://www.iana.org/assignments/media-types/)
+2. **file(1) magic database** and its MIME type assignments
+3. **Shared MIME-info database** (https://gitlab.freedesktop.org/xdg/shared-mime-info/)
+
+Use the first match found. Only create a custom type if none of these sources define one for the format.
+
+## MIME Type Categories
+
+### Officially Registered Types
+
+For formats with IANA-registered MIME types, use them exactly as registered:
+
+| Format | MIME Type | Source |
+|--------|-----------|--------|
+| GZIP | `application/gzip` | IANA |
+| ZIP | `application/zip` | IANA |
+| PDF | `application/pdf` | IANA |
+| MP4 Video | `video/mp4` | IANA |
+| JPEG Image | `image/jpeg` | IANA |
+
+### Unregistered But Widely Recognized Types
+
+For formats recognized by `file(1)` or Shared MIME-info but not IANA-registered, use the established type:
+
+| Format | MIME Type | Source |
+|--------|-----------|--------|
+| bzip2 | `application/x-bzip2` | file(1) |
+| XZ compressed | `application/x-xz` | file(1) |
+| 7-Zip | `application/x-7z-compressed` | Shared MIME-info |
+| FLAC Audio | `audio/x-flac` | Shared MIME-info |
+
+### Custom Types for Newly Identified Formats
+
+For formats identified by `fast-magic` but not found in any of the above sources, assign a custom type using the `x-` prefix following these guidelines:
+
+#### Type Hierarchy
+
+Choose the primary category based on the format's fundamental nature:
+
+- **`video/x-*`**: Video formats (containers, codecs, proprietary video)
+- **`audio/x-*`**: Audio formats (containers, codecs, proprietary audio)
+- **`image/x-*`**: Image formats (bitmaps, vectors, proprietary graphics)
+- **`text/x-*`**: Text-based formats (markup, code, documents)
+- **`application/x-*`**: Everything else (compressed archives, executables, data formats, mixed-media)
+
+#### Naming Convention
+
+Type names should be:
+- **Descriptive**: Clearly identify the format or source application
+- **Lowercase with hyphens**: Follow MIME type conventions
+- **Concise**: Avoid redundancy (e.g., use `video/x-bink` not `video/x-bink-video-format`)
+
+#### Examples
+
+| Format | Identification | MIME Type | Rationale |
+|--------|----------------|-----------|-----------|
+| 3D Movie Maker video | Proprietary video format from Microsoft | `video/x-3d-movie-maker` | Primary purpose is video; format is proprietary to a specific application |
+| Bink video | RAD Game Tools video codec | `video/x-bink` | Video container/codec; widely used in games |
+| Custom game data | Proprietary binary game asset format | `application/x-game-assets` | Mixed-media; not primarily video/audio/image |
+| Uncommon text markup | Domain-specific markup language | `text/x-mydsl` | Text-based; specific to a domain |
+
+## The `x-` Prefix Convention
+
+The `x-` prefix (per RFC 6838) indicates:
+
+- **Non-standard**: The type is not IANA-registered
+- **Real identification**: The format has been genuinely identified, not guessed
+- **Future-ready**: If the format gains adoption, this type is a natural candidate for standardization without renaming
+
+**Do not use `x-` as a catch-all for "unknown" formats.** Assign custom types only when you've positively identified the format through magic signatures or structural analysis.
+
+## Integration with Downstream Systems
+
+MIME types assigned by `fast-magic` are semantic labels designed for flexible routing. Consuming systems (like preview handlers) can:
+
+- Use regex patterns to group related types (`video/.*`)
+- Define fallback chains per type (`video/x-bink=ffmpeg;mplayer`)
+- Extend mappings without modifying `fast-magic`
+
+Example from clifm preview config:
+```
+video/.*=ffmpeg;mpv;mplayer
+audio/.*=ffmpeg;sox
+image/.*=convert;imagemagick
+```
+
+## Contributing New Format Identifications
+
+When submitting new magic signatures or formats to `fast-magic`:
+
+1. **Verify the format identification**: Ensure your magic signature correctly identifies the target format with minimal false positives
+2. **Research existing MIME types**: Check IANA, file(1), and Shared MIME-info before proposing a custom type
+3. **Follow the naming convention**: Use the appropriate category and describe the format clearly
+4. **Document your choice**: Include a comment explaining why you selected that specific MIME type
+5. **Consider alignment**: If your proposed type differs from `file(1)` or Shared MIME-info for the same format, discuss the rationale in your contribution
+
+## Future Standardization
+
+Custom `x-` prefixed types may eventually become standardized. If a format you've identified gains wider adoption:
+
+- The type remains stable (no renaming needed)
+- Consider submitting the format and proposed MIME type to the Shared MIME-info database
+- Document any standardization changes for users
+
+---
+
+## References
+
+- RFC 6838: Media Type Specifications and Registration Procedures
+- IANA Media Types Registry: https://www.iana.org/assignments/media-types/
+- file(1) Manual: https://man7.org/linux/man-pages/man1/file.1.html
+- Shared MIME-info Database: https://gitlab.freedesktop.org/xdg/shared-mime-info/
+
+---
+
+This is a **first sketch**—you'd want to refine it based on your actual `fast-magic` codebase, add any specific quirks or edge cases you've encountered, and potentially expand sections based on how developers actually use the module. Does this capture the philosophy you're working with?
