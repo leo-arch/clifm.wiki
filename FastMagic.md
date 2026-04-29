@@ -2,13 +2,19 @@
 
 ## Overview
 
-`Moira` identifies file formats through custom binary inspection and assigns MIME types to enable semantic routing in downstream systems (such as preview generation, file handling, and application dispatch). It not only outperforms `libmagic` in terms of speed and performance, but it is also capable of identifying many file types (legacy image formats, for example) not handled by `libmagic` itself. Note that, whenever `Moira` is unable to identify a file type, it falls back to `libmagic`, and if this latter fails too, **mimetype**(1) (which relies on the Shared MIME-info database) is consulted as a last resource.
+`Moira`<sup>1</sup> identifies file formats using fast, custom binary inspection and assigns MIME types so downstream systems (preview generation, file handling, and application dispatch) can route files correctly.
+
+Its primary goal is to speed up detection speed of many common file formats (PDF, PNG, MP4, etc). When Moira cannot identify a file type, it falls back to `libmagic`, which itself falls back to the Shared MIME-info database if necessary.<sup>2</sup>
+
+`Moira` often outperforms `libmagic` on speed and can also recognize additional, older formats (for example, legacy image files) that `libmagic` may miss — useful when previewing archival file collections.
 
 `Moira` is enabled by default. To disable it, set `FastMagic` to false in the main configuration file.
 
-**Note**: `Moira` is a greek term related to destiny. The `Moirai`, indeed, were three mythological godesses (Clotho, Lachesis, and Atropos) who weaved the destiniy of men. In this sense, `Moira`, by assigning a MIME type to a file, also defines the file's destiny: what to do with a file usually depends on its type.
+<sup>1</sup> The name `Moira` comes from the Greek word `moira`, related to destiny. In Greek mythology, the `Moirai` (Clotho, Lachesis, and Atropos) weave human fate. By assigning a MIME type, `Moira` likewise determines a file's “destiny” — for example, how it will be opened or how a preview will be generated.
 
-The remaining of this document outlines the principles guiding MIME type assignments.
+<sup>2</sup> The Shared MIME-info database is consulted via **mimetype**(1) or **xdg-mime**(1), in that order. If neither tool is available on the system, this check is skipped.
+
+The remainder of this document outlines the principles guiding MIME type assignments.
 
 ## Core Principle: Alignment-First Design
 
