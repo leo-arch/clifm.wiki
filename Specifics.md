@@ -466,7 +466,7 @@ Restart **clifm** and these MIME types will be immediately associated to all fil
 
 If required, edit the [mimelist](https://github.com/leo-arch/clifm/blob/master/misc/mimelist.clifm) and the [preview](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) files (`mm edit` and `view edit`, to specify how files are opened and previewed respectively), and add a new line handling the corresponding MIME types (say, `image/x-ilbm=APP` and `image/openraster=APP`).
 
-<sup>1</sup> Since version 1.27.15, [`Moira`](https://github.com/leo-arch/clifm/wiki/FastMagic) (a built-in fast MIME-type detector) is used by default before falling back to libmagic. To disable it, set `FastMagic` to `false` in the main configuration file. However, note that, whenever `Moira` is unable to identify a file, it falls back to `libmagic` anyway.
+<sup>1</sup> Since version 1.27.15, [`Moira`](https://github.com/leo-arch/clifm/wiki/FastMagic) (a built-in fast MIME-type detector) is used by default before falling back to `libmagic`. To disable it, set `FastMagic` to `false` in the main configuration file. However, note that, when `Moira` is unable to identify a file, it falls back to `libmagic` anyway, so that it is recommended to keep this feature enabled.
 
 <sup>2</sup> To use a different location, set **$CLIFM_MIMETYPES_FILE** to the desired file path: e.g., `CLIFM_MIMETYPES_FILE=/etc/mime.types clifm`. For more information about this file consult https://en.wikipedia.org/wiki/Media_type#mime.types. Since version 1.27.3, Shared MIME-info XML files are supported as well: e.g., `CLIFM_MIMETYPES_FILE=/usr/share/mime/packages/freedesktop.org.xml clifm`. For more information about this file consult https://www.freedesktop.org/wiki/Specifications/shared-mime-info-spec/.
 
