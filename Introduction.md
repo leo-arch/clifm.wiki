@@ -645,7 +645,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | | `unpin` | | Unpin pinned directory | `unpin` | [Here](#unpin) |
 | `vv` | | _FILE... DIR_ | Copy _FILE(s)_ to _DIR_ and bulk rename them at once | `vv sel mydir` | [Here](#vv) |
 | `ver` | `version` | | Show **clifm** version details | `ver` | [Here](#ver-version) |
-| | `view` | _[edit [APP] \| purge]_ | Preview files in the current directory in full screen | `view` | [Here](#view) |
+| | `view` | _[FILE... \| edit [APP] \| purge]_ | Preview files in full-screen mode | `view` | [Here](#view) |
 | `ws` | | _[NUM/NAME, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt+n</kbd>, where `n` is the workspace number | [Here](#ws) |
 | `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of **clifm** (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl+Alt+x</kbd> | [Here](#x-x) |
 
@@ -2202,11 +2202,13 @@ Show **clifm** version details.
 
 #### **view**
 
-Arguments: **[edit [APP] | purge]**
+Arguments: **[FILE... | edit [APP] | purge]**
 
-Preview files in the current directory in full screen. **fzf**(1) is required. <kbd>Alt+-</kbd> is also available.
+Preview files in full-screen mode (**fzf**(1) is required). <kbd>Alt+-</kbd> is also available (current directory only).
 
-Since version 1.8.1, this command allows files selection. Mark files with <kbd>TAB</kbd> and then press <kbd>Enter</kbd> or <kbd>Right</kbd> to confirm: marked files will be automatically sent to the Selection box.
+Whith no arguments, the current directory is assumed. Otherwise, only specified files are previewed: e.g., `view *.png` or `view sel`.
+
+Since version 1.8.1, this command allows file selection. Mark files with <kbd>TAB</kbd> and then press <kbd>Enter</kbd> or <kbd>Right</kbd> to confirm: marked files will be automatically sent to the Selection box.
 
 Run `view purge` to purge the thumbnails directory (`$XDG_CACHE_HOME/clifm/thumbnails`) of dangling thumbnails (since 1.22.12).<sup>1</sup>
 
