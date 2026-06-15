@@ -103,7 +103,8 @@ By default, and unlike the **ls**(1) shell command, **clifm** lists files automa
 | Go forward | `f` | <kbd>Shift+Right</kbd> / <kbd>Alt+k</kbd> | 
 | Switch workspaces | `ws[1-8]` | <kbd>Alt+[1-4]</kbd> |
 | Reprint files in current directory | `rf` / `.` | <kbd>Enter</kbd> / <kbd>Ctrl+r</kbd> |
-| Go to parent directory | `..` | <kbd>Shift+up</kbd> / <kbd>Alt+u</kbd> |
+| Change to the parent directory | `..` | <kbd>Shift+up</kbd> / <kbd>Alt+u</kbd> |
+| Change to any parent directory | `bd <TAB>` | |
 | Jump to /some/deep/directory<sup>2</sup> | `j so dir` |
 | Go up 2 directories<sup>3</sup> | `...` | |
 | Bookmarks<sup>2</sup> | `bm` | <kbd>Alt+b</kbd> |
