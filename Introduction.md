@@ -1143,13 +1143,26 @@ NOTE: This built-in bulk rename function will not deal with deletions, replaceme
 | `r` | `rm` (for files) and `rm -r` (for directories)<sup>1</sup> | The user is prompted for confirmation whenever the list of files contains: 1. at least one directory, 2. three or more files, 3. at least one non-explicitly-expanded ELN (e.g.: `r 12`). |
 | `md` | `mkdir -p` | |
 
+To use these commands without any of these arguments, or with any other argument you need, use the corresponding shell command. For instance, enter `cp -arf sel` instead of `c sel`. Of course, you can also write some [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) to use your preferred shell commands, for example, `c='cp -avp'`.
+
 By default, the `c`, `m`, and `r` commands execute **cp**(1), **mv**(1), and **rm**(1) respectively in interactive mode to prompt the user before operations. Since this might sometimes be intrusive, it is possible to turn interactivity off in two different ways:
 
 **a)** _For the current command only_: via the `-f, --force` switch. Example: `c -f sel`, `m -f sel`, or `r -f *`.
 
 **b)** _Permanently_. Use the `cpCmd`, `mvCmd`, and `rmForce` options in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to permanently set any of these commands to non-interactive mode.
 
-To use these commands without any of these arguments, or with any other argument you need, use the corresponding shell command. For instance, enter `cp -arf sel` instead of `c sel`. Of course, you can also write some [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) to use your preferred shell commands, for example, `c='cp -avp'`.
+If interactivity is enabled and the destination file exists, the user is prompted to choose how to proceed (`c` and `m` commands only). Available options are:
+
+| Option | Shortcut | Description |
+| --- | --- | --- |
+| `yes` | `y` | Overwrite the current file |
+| `no` | `n` | Do not overwrite (copy/move to a new unique name) |
+| `all` | `a` | Overwrite all existing files, including the current one |
+| `none` | `o` | Do not overwrite any existing file (copy/move with unique names) |
+| `skip` | `s` | Ignore the current file |
+| `quit` | `q` |Stop processing (skip all remaining files) |
+
+**Note**: `skip` is available since version 1.28.3. In previous versions, `no` and `none` skip/ignore the corresponding files.
 
 **Clifm** supports `advcp`, `wcp`, and `rsync` to copy files (they include a progress bar). To use them instead of `cp` set the corresponding option (`cpCmd`) in the configuration file. If `advcp` is selected, the command used is `advcp -giRp` (or `advcp -gRp` for non-interactive mode). If `rsync` is selected instead, the command used is `rsync -avP`. `wcp` takes no argument.\
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi` (`advmv -g` for non-interactive mode).
