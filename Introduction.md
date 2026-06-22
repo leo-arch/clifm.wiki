@@ -1156,14 +1156,16 @@ If interactivity is enabled and the destination file exists, the user is prompte
 | Option | Shortcut | Description |
 | --- | --- | --- |
 | `yes` | `y` | Overwrite the _current_ file |
-| `no` | `n` | Do not overwrite _the current_ file (copy/move to a new unique name) |
+| `no` | `n` | Do not overwrite the _current_ file<sup>1</sup> |
 | `all` | `a` | Overwrite _all remaining existing_ files, including the current one |
-| `none` | `o` | Do not overwrite _any remaining existing_ file (copy/move with unique names) |
+| `none` | `o` | Do not overwrite _remaining existing_ files, including the current one<sup>1</sup> |
 | `skip` | `s` | Skip the _current_ file |
 | `skipall` | `sa`/`k` | Skip _all remaining existing_ files, including the current one |
 | `quit` | `q` |Stop processing (skip all remaining files) |
 
-**Note**: `skip/`skipall` is available since version 1.28.3. In previous versions, `no` and `none` skip current/remaining files respectively.
+<sup>1</sup> Source files are copied/moved to unique destination names created by appending a dash (`-`) and a numeric suffix: e.g., a file named `foo` is copied/moved to `foo-1`, or `foo-2` if `foo-1` already exists.
+
+**Note**: `skip`/`skipall` is available since version 1.28.3. In previous versions, `no` and `none` skip current/remaining files respectively.
 
 **Clifm** supports `advcp`, `wcp`, and `rsync` to copy files (they include a progress bar). To use them instead of `cp` set the corresponding option (`cpCmd`) in the configuration file. If `advcp` is selected, the command used is `advcp -giRp` (or `advcp -gRp` for non-interactive mode). If `rsync` is selected instead, the command used is `rsync -avP`. `wcp` takes no argument.\
 `advmv` is also supported to move files (to add a progress bar to `mv`). Use the `mvCmd` option in the configuration file to choose this alternative implementation of `mv`. In this case, the command used is `advmv -gi` (`advmv -g` for non-interactive mode).
