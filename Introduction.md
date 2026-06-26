@@ -2275,7 +2275,7 @@ This function is only available for graphical environments.
 | <kbd>Ctrl+f</kbd> | Move the cursor one character right, or accept the given suggestion if available | |
 | <kbd>Ctrl+b</kbd> | Move the cursor one character left | |
 | <kbd>Ctrl+k</kbd> | Delete line starting form current cursor position | |
-| <kbd>Alt+c</kbd>, <kbd>Ctrl+u</kbd> | Delete the entire line | `clear-line` |
+| <kbd>Alt+c</kbd>, <kbd>Ctrl+u</kbd>, <kbd>Ctrl+c</kbd> | Delete the entire line | `clear-line` |
 | <kbd>Alt+q</kbd> | Delete the last word<sup>2</sup> | |
 | <kbd>Ctrl+y</kbd> | Copy the line buffer to the clipboard<sup>3</sup> | |
 | <kbd>Up</kbd>, <kbd>Ctrl+p</kbd> | Move to the previous entry in the commands history | |
