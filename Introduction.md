@@ -649,6 +649,25 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `ws` | | _[NUM/NAME, +, -]_ | Switch workspaces | `ws3` - <kbd>Alt+n</kbd>, where `n` is the workspace number | [Here](#ws) |
 | `x`, `X` | | _[DIR]_ | Open _DIR_, or the current directory if _DIR_ is not specified, in a new instance of **clifm** (as root if `X`, as unprivileged user if `x`) | `x` - <kbd>Ctrl+Alt+x</kbd> | [Here](#x-x) |
 
+**Z-commands** are built-in command aliases that provide easier and more consistent names for file-listing functions. This is the list of available aliases (you can also press <kbd>z<TAB></kbd> to generate this same list):
+
+| Alias | Aliases command | Description |
+| --- | --- | --- |
+| `zc` | `fc` | Toggle file-counter |
+| `zd` | `ff` | Toggle list-directories-first |
+| `zf` | `k` | Toggle follow-symlinks |
+| `zh` | `hf` | Toggle hidden-files |
+| `zi` | `icons` | Toggle icons |
+| `zn` | `kk` | Toggle max-filename-len |
+| `zo` | `od` | Toggle list-directories-only |
+| `zp` | `view` | Preview files in full-screen |
+| `zr` | `fz` | Toggle recursive-directory-size |
+| `zs` | `ci` | Toggle case-sensitive-sort |
+| `zv` | `sr` | Toggle sort-reverse |
+| `zx` | `ll` | Toggle long-view |
+| `zy` | `lm` | Toggle light-mode |
+| `zz` | `quit` | Exit |
+
 **NOTE**: Some shell builtin commands have been implemented to make them work in **clifm**: `pwd`, `export`, `unset`, and `umask`. For more information use the `--help` option with any of these commands.
 
 ## Commands: Detailed description
