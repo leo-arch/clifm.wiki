@@ -633,7 +633,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `rf` | `refresh` | | Refresh the screen, that is, reprint files in the current directory and update the prompt. If the `autocd` function is enabled, `rf` is equivalent to `.` | `rf` - <kbd>Ctrl+r</kbd> | [Here](#rf-refresh) |
 | `rl` | `reload` | | Reload all settings, except those passed as command-line arguments, from the configuration file | `rl` | [Here](#rl-reload) |
 | `rr` | | _[DIR] [:EDITOR]_ | Bulk remove files via a text editor | `rr mydir :vi` | [Here](#rr) | 
-| `s` | `sel` | _ELN/FILE... [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel) |
+| `s` | `sel` | _FILE... [-i/--invert] [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel) |
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt+s</kbd> | [Here](#sb-selbox) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt+[x/z]</kbd> | [Here](#st-sort) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
@@ -2101,7 +2101,7 @@ An alternative way of removing files in bulk is via the selection function: [sel
 
 #### **s, sel**
 
-Arguments: **ELN/FILE ... n [[!]PATTERN] [-filetype] [:PATH]**
+Arguments: **[-i/--invert] [FILE...] [[!]PATTERN] [-filetype] [:PATH]**
 
 Consult the [selecting files](https://github.com/leo-arch/clifm/wiki/Common-Operations#selection) section.
 
