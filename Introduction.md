@@ -453,14 +453,14 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--lscolors` | Read file colors from **LS_COLORS** (or the FreeBSD-style **LSCOLORS**). Consult the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#color-support) for more information. |
 | | `--max-dirhist` | Maximum number of visited directories to remember. |
 | | `--max-files=NUM` | List only up to `NUM` files. |
-| | `--mime-type FILE...` | (since 1.28.5) Print the MIME type of the specified files and exit. For information on how MIME types are detected, consult the [MIME types](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) section. |
+| | `--mime-type FILE...` | (since 1.28.5) Print the MIME type of the specified files and exit. For information on how MIME types are detected, consult the [MIME types](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) section.<sup>1</sup> |
 | | `--mimelist-file=FILE` | Set `FILE` as [Lira's](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) configuration file. |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media). |
 | | `--no-bold` | Disable bold colors. |
 | | `--no-cd-auto` | By default, **clifm** changes directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or filename (e.g. `12` instead of `cd 12`). This option forces the use of `cd`. |
-| | `--no-classify` | Do not append file type indicators.<sup>1</sup> |
+| | `--no-classify` | Do not append file type indicators.<sup>2</sup> |
 | | `--no-clear-screen` | Do not clear the screen before listing files. |
-| | `--no-color` | Disable colors.<sup>1</sup> |
+| | `--no-color` | Disable colors.<sup>2</sup> |
 | | `--no-columns` | Disable columned file listing (use a single column). |
 | | `--no-file-cap` | Do not check for file capabilities when listing files. |
 | | `--no-file-ext` | Do not check files extensions when listing files. |
@@ -509,7 +509,27 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--virtual-dir-full-paths` | Print filenames in [virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) as absolute paths instead of just basenames. |
 | | `--vt100` | Run in [VT100 compatibility mode](https://github.com/leo-arch/clifm/wiki/Extra#clifm-running-on-a-dec-vt100-terminal-1978). |
 
-<sup>1</sup> When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
+<sup>1</sup> Performance of our built-in MIME-type detection module against similar tools (test performed over 541 files using `time`):
+
+```sh
+$ clifm --mime-type ~/Downloads/*
+real	0m0.259s
+user	0m0.106s
+sys	0m0.142s
+
+$ file --mime-type ~/Downloads/*
+real	0m1.150s
+user	0m0.254s
+sys	0m0.837s
+
+$ mimetype ~/Downloads/*
+real	0m0.898s
+user	0m0.594s
+sys	0m0.203s
+```
+
+
+<sup>2</sup> When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
 
 | Indicator | File type |
 | --- | --- |
