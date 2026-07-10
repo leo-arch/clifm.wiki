@@ -453,6 +453,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--lscolors` | Read file colors from **LS_COLORS** (or the FreeBSD-style **LSCOLORS**). Consult the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#color-support) for more information. |
 | | `--max-dirhist` | Maximum number of visited directories to remember. |
 | | `--max-files=NUM` | List only up to `NUM` files. |
+| | `--mime-type FILE...` | (since 1.28.5) Print MIME type of files and exit. For information on how MIME types are detected consult the [MIME types](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) section. |
 | | `--mimelist-file=FILE` | Set `FILE` as [Lira's](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) configuration file. |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media). |
 | | `--no-bold` | Disable bold colors (applies to all color schemes). |
