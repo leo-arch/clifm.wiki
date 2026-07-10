@@ -1654,9 +1654,7 @@ This is `Lira`, **clifm**'s builtin file opener.
 
 Use the `open` subcommand to open _FILE_ with the default associated application. Note that, since `open` is the default action, it can be omitted: `mm FILE`. This command is the same as `open FILE` (or `o FILE` in its abbreviated form), or just `FILE` (if `auto-open` is enabled).
 
-The `info` subcommand displays metadata and application matches for the file FILE: its name and MIME type, the application chosen to open it, and the preview application. Each application line includes a tag showing whether the selection was made by the file name or by its MIME type. The output is intended to help users understand why a particular app was selected and to make it easy to verify or troubleshoot association rules.
-
-The `info` subcommand prints MIME information about _FILE_: its MIME type and, if any, the application associated to this filename or its MIME type.
+The `info` subcommand displays metadata and application matches for the file FILE: its name and MIME type, the application chosen to open it, and the preview application. Each application line includes a tag (`match: ...`) showing whether the selection was made by the file name or by its MIME type. A second tag (`source: ...`) displays the [source of the MIME type](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types). The output is intended to help users understand why a particular app was selected and to make it easy to verify or troubleshoot association rules.
 
 The `edit` subcommand allows you to edit and customize the MIME list file. For example, if a file has no default associated application, first get its MIME info (running `mm info FILE`), and then add a value for it to the MIME list file using the `edit` option (`mm edit` or <kbd>F6</kbd>). See the [file opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) section for information about the mimelist file syntax.
 
