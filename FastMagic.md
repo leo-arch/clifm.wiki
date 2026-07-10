@@ -10,6 +10,12 @@ Its primary goal is to speed up detection performance of many common file format
 
 `Moira` is enabled by default. To disable it, set `FastMagic` to false in the main configuration file.
 
+Since version 1.28.5, `Moira` can be used as a standalone file type identification tool using the `--mime-type` command-line switch. For example:
+
+```sh
+clifm --mime-type ~/Downloads/*
+```
+
 <sup>1</sup> The name `Moira` comes from the Greek word `moira`, related to destiny. In Greek mythology, the `Moirai` (Clotho, Lachesis, and Atropos) weave human fate. By assigning a MIME type, `Moira` likewise determines a file's “destiny” — for example, how it will be opened or how a preview will be generated.
 
 <sup>2</sup> The Shared MIME-info database is consulted via **mimetype**(1) or **xdg-mime**(1), in that order. If neither tool is available on the system, this check is skipped.
