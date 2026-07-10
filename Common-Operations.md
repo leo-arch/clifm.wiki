@@ -257,7 +257,7 @@ Three commands are used to control file selections:
 The syntax of the `s` command is this:
 
 ```
-s, sel FILE... [(!)PATTERN] [-(d|f|l|s|p|b|c)] [:PATH]
+s, sel FILE... [(!)PATTERN] [-(d|f|l|s|p|b|c|r|R)] [:PATH]
 ```
 
 If not in light mode,<sup>1</sup> once a file is selected, and if the file is in the current working directory, the corresponding filename will be marked with an asterisk (colored according to the value of `li` in the color scheme file - by default bold green), at the left of the filename (and at the right of its ELN).
@@ -270,6 +270,16 @@ The `s` command allows you to send one or multiple elements (either files or dir
 s 1 4-10 ^r file* filename /path/to/filename
 ```
 
+To perform a recursive selection, use the `-r` parameter as follows:
+
+```sh
+s *.pdf -r
+```
+
+To start the selection from a specific directory, specify it as a second parameter: `s *.pdf -r dir/` (if no directory is specified, the current directory is assumed). Also, to use a regular expression instead of wildcards, use the `-R` parameter (e.g., `s ^d.*s$ -R`). 
+
+Caveats: bear in mind that when using recursive selection, file-type specification and inverse selection is not supported. Also, only a single pattern is allowed.
+
 Just as in the search function, it is also possible to further filter the list of matches indicating the desired file type. For instance, 
 
 ```sh
@@ -281,19 +291,19 @@ will select all directories in the current working directory. For available file
 By default, the selection function operates on the current working directory. To select files in any other directory use the `:PATH` expression. For example, to select all regular files with a `.conf` extension in the `/etc` directory, the command would be:
 
 ```sh
-s .*\.conf$ -r :/etc
+s .*\.conf$ -f :/etc
 ```
 
 or using wildcards:
 
 ```sh
-s *.conf -r :/etc
+s *.conf -f :/etc
 ```
 
 Just as in the case of the search function, inverse matching is supported for patterns, either wildcards or regular expressions. To invert or reverse the meaning and action of a pattern, prepend an exclamation mark (`!`). E.g., to select all non-hidden regular files in the `Documents` directory, issue this command:
 
 ```sh
-s !^\. -r :Documents
+s !^\. -f :Documents
 ```
 
 or, to select all directories in `/etc`, except those ending with ".d":
