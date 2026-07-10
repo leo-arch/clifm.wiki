@@ -492,7 +492,7 @@ The list of files tagged as `work` will be displayed via FZF. Now mark the two f
 Files searching is performed in **clifm** using the slash character (`/`). The general usage of the search function is as follows:
 
 ```sh
-/PATTERN [-filetype] [-x] [DIR]
+/PATTERN [-filetype] [-r] [DIR]
 ```
 
 Type `/` followed by a glob or regular (or extended regular) expression, and **clifm** will list all matches in the current working directory. For example, both
@@ -558,7 +558,7 @@ The quick search function also supports invert search: prepend the exclamation m
 
 will match all directories in `/etc` **NOT** ending with `s`, just as `/!D*` will match all files in the current directory **NOT** starting with `D`.
 
-To perform a *recursive search* use the `-x` parameter, and, optionally, a search path (`DIR`). The search will be performed using **find**(1) as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory.
+To perform a **recursive search** use the `-r` parameter, and, optionally, a starting path (`DIR`). The search will be performed using **find**(1) as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory.
 Otherwise, the search starts in `DIR`.
 
 <sup>1</sup> **Clifm** provides three search strategies: glob-only, regex-only, and glob-regex (default). Set the desired search strategy via the `SearchStrategy` option in the configuration file.
