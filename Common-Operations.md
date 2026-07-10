@@ -270,7 +270,7 @@ The `s` command allows you to send one or multiple elements (either files or dir
 s 1 4-10 ^r file* filename /path/to/filename
 ```
 
-To perform a recursive selection, use the `-r` parameter as follows:
+To perform a **recursive selection**, use the `-r` parameter as follows:
 
 ```sh
 s *.pdf -r
