@@ -438,7 +438,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--data-dir=DIR` | Load data files, such as plugins, color schemes, and default configuration files, from `DIR`. Usually, this directory is `/usr/local/share` or `/usr/share`. |
 | | `--desktop-notifications[=STYLE]` | Set the [desktop notifications](https://github.com/leo-arch/clifm/wiki/Specifics#desktop-notifications) style. Supported values: `kitty`, `system` or `false` (prior to version 1.23.4, this option takes no value and defaults to `system`). |
 | | `--disk-usage` | Show disk usage of the filesystem where the current directory resides, in the form `FREE/TOTAL (FREE %) TYPE DEVICE`. |
-| | `--full-dir-size` | Display recursive directory sizes (long view only). |
+| | `--full-dir-size` | Display recursive directory sizes ([long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) only). |
 | | `--fuzzy-algo` | Fuzzy matching algorithm: either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Defaults to `2`. |
 | | `--fuzzy-matching` | Enable fuzzy matching for filename/path completions and suggestions. |
 | | `--fzfpreview-hidden` | Enable [file previews for tab completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) with the preview window hidden (toggle it via <kbd>Alt+p</kbd>). |
