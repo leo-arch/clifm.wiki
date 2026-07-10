@@ -4,7 +4,7 @@
 
 `Moira`<sup>1</sup> identifies file formats using fast, custom binary inspection and assigns MIME types so downstream systems (preview generation, file handling, and application dispatch) can route files correctly.
 
-Its primary goal is to speed up detection speed of many common file formats (PDF, PNG, MP4, etc). When Moira cannot identify a file type, it falls back to `libmagic`, which itself falls back to the Shared MIME-info database if necessary.<sup>2</sup>
+Its primary goal is to speed up detection performance of many common file formats (PDF, PNG, MP4, etc). When `Moira` cannot identify a file type, it falls back to `libmagic`, which itself falls back to the Shared MIME-info database if necessary.<sup>2</sup>
 
 `Moira` often outperforms `libmagic` on speed and can also recognize additional, older formats (for example, legacy image files) that `libmagic` may miss — useful when previewing archival file collections.
 
@@ -110,11 +110,12 @@ image/.*=convert;imagemagick
 
 When submitting new magic signatures or formats to `fast-magic`:
 
-1. **Verify the format identification**: Ensure your magic signature correctly identifies the target format with minimal false positives
-2. **Research existing MIME types**: Check IANA, file(1), and Shared MIME-info before proposing a custom type
-3. **Follow the naming convention**: Use the appropriate category and describe the format clearly
-4. **Document your choice**: Include a comment explaining why you selected that specific MIME type
-5. **Consider alignment**: If your proposed type differs from `file(1)` or Shared MIME-info for the same format, discuss the rationale in your contribution
+1. **Check it is not already implemented**: Verify the [source code](https://github.com/leo-arch/clifm/blob/master/src/fast_magic.c) and make sure the new format/signature is actually missing
+2. **Verify the format identification**: Ensure your magic signature correctly identifies the target format with minimal false positives
+3. **Research existing MIME types**: Check IANA, file(1), and Shared MIME-info before proposing a custom type
+4. **Follow the naming convention**: Use the appropriate category and describe the format clearly
+5. **Document your choice**: Include a comment explaining why you selected that specific MIME type
+6. **Consider alignment**: If your proposed type differs from `file(1)` or Shared MIME-info for the same format, discuss the rationale in your contribution
 
 ## Future Standardization
 
@@ -133,6 +134,3 @@ Custom `x-` prefixed types may eventually become standardized. If a format you'v
 - file(1) Manual: https://man7.org/linux/man-pages/man1/file.1.html
 - Shared MIME-info Database: https://gitlab.freedesktop.org/xdg/shared-mime-info/
 
----
-
-This is a **first sketch**—you'd want to refine it based on your actual `fast-magic` codebase, add any specific quirks or edge cases you've encountered, and potentially expand sections based on how developers actually use the module. Does this capture the philosophy you're working with?
