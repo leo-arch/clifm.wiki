@@ -1158,9 +1158,9 @@ NOTE: This built-in bulk rename function will not deal with deletions, replaceme
 
 | Internal command | Shell command | Observations |
 | --- | --- | --- |
-| `c` | `cp -iRp` | When using the `sel` keyword and no destiny is provided, `c` will copy selected files to the current directory. |
+| `c` | `cp -iRp` | When using the `sel` keyword and no destiny is provided (`c sel`), `c` will copy selected files to the current directory. |
 | `m` | `mv -i` | When using the `sel` keyword and no destiny is provided, `m` will move selected files to the current directory (i.e. `m sel` amounts to `m sel .`). Otherwise, whenever `sel` is not used, but just a source filename (and no destiny is provided), the `m` command behaves much like the [imv(1)](https://manpages.debian.org/bullseye/renameutils/imv.1.en.html) shell command (from the `renameutils` package), providing an interactive renaming function: it prompts the user to enter a new name using the source filename as base, so that it does not need to be typed twice. [Filename validation](https://github.com/leo-arch/clifm/wiki/Introduction#safe-filenames) is performed for new filenames. |
-| `r` | `rm` (for files) and `rm -r` (for directories)<sup>1</sup> | The user is prompted for confirmation whenever the list of files contains: 1. at least one directory, 2. three or more files, 3. at least one non-explicitly-expanded ELN (e.g.: `r 12`). |
+| `r` | `rm` (for files) and `rm -r` (for directories)<sup>1</sup> | Unless turned off (see below), the user is always prompted for confirmation. |
 | `md` | `mkdir -p` | |
 
 To use these commands without any of these arguments, or with any other argument you need, use the corresponding shell command. For instance, enter `cp -arf sel` instead of `c sel`. Of course, you can also write some [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases) to use your preferred shell commands, for example, `c='cp -avp'`.
