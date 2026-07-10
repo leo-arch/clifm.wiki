@@ -454,20 +454,22 @@ When running for the first time, or whenever the configuration file cannot be fo
 
 File MIME types are determined using 4 different sources, in this precedence order:
 
-1. The mime.types file (available since 1.23.6)
-2. Moira (since 1.27.15)
-3. Libmagic
-4. Shared MIME-info database (since 1.27.2)
+1. The `mime.types` file (available since 1.23.6)
+2. `Moira` (since 1.27.15)
+3. `Libmagic`
+4. `Shared MIME-info` database (since 1.27.2)
 
 The first step returning a valid MIME type is used.
 
-The `mime.types` file is used to map file extensions to MIME types using a specific file: `~/config/clifm/mime.types`, `~/.mime.types`, or any other file set via the **CLIFM_MIMETYPES_FILE** environment variable (e.g., `CLIFM_MIMETYPES_FILE=/etc/mime.types clifm`). If none of these files is found, this step is skipped.<sup>1</sup> Since version 1.27.3, Shared MIME-info XML files are supported as well: e.g., `CLIFM_MIMETYPES_FILE=/usr/share/mime/packages/freedesktop.org.xml clifm`.<sup>2</sup> In case of issues, bear in mind that the `mime.types` file is read top to bottom, and that, in case of conflicts (mostly duplicate extensions), only the last entry is effective.
+1. The `mime.types` file is used to map file extensions to MIME types using a specific file: `~/config/clifm/mime.types`, `~/.mime.types`, or any other file set via the **CLIFM_MIMETYPES_FILE** environment variable (e.g., `CLIFM_MIMETYPES_FILE=/etc/mime.types clifm`). If none of these files is found, this step is skipped.<sup>1</sup>
+Since version 1.27.3, Shared MIME-info XML files are supported as well: e.g., `CLIFM_MIMETYPES_FILE=/usr/share/mime/packages/freedesktop.org.xml clifm`.<sup>2</sup>
+In case of issues, bear in mind that the `mime.types` file is read top to bottom, and that, in case of conflicts (mostly duplicate extensions), only the last entry is effective.
 
-[Moira](https://github.com/leo-arch/clifm/wiki/FastMagic), or simply fast-magic, is **clifm**'s built-in file-type detection function. It is enabled by default, but can be disabled by setting `FastMagic` to `false` in the main configuration file. However, note that, when `Moira` is unable to identify a file, it falls back to `libmagic` anyway, so that it is recommended to keep this feature enabled.
+2. [`Moira`](https://github.com/leo-arch/clifm/wiki/FastMagic), or simply fast-magic, is **clifm**'s built-in file-type detection function. It is enabled by default, but can be disabled by setting `FastMagic` to `false` in the main configuration file. However, note that, when `Moira` is unable to identify a file, it falls back to `libmagic` anyway, so that it is recommended to keep this feature enabled.
 
-`Libmagic` is the same library used by the [**file**(1)](https://manned.org/file.1) tool. It will fall back to the Shared MIME-info database when the returned MIME type is application/octet-stream (a more or less generic name used for unknown types).
+3. `Libmagic` is the same library used by the [**file**(1)](https://manned.org/file.1) tool. It will fall back to the Shared MIME-info database when the returned MIME type is application/octet-stream (a more or less generic name used for unknown types).
 
-The `Shared MIME-info database` is consulted via either [**mimetype**(1)](https://linux.die.net/man/1/mimetype) or [**xdg-mime**(1)](https://linux.die.net/man/1/xdg-mime), in this precedence order. More specifically, the commands used are: `mimetype -b` and `xdg-mime query filetype`. If none of these tools is found, this step is skipped.
+4. The `Shared MIME-info` database is consulted via either [**mimetype**(1)](https://linux.die.net/man/1/mimetype) or [**xdg-mime**(1)](https://linux.die.net/man/1/xdg-mime), in this precedence order. More specifically, the commands used are: `mimetype -b` and `xdg-mime query filetype`. If none of these tools is found, this step is skipped.
 
 <sup>1</sup> For more information about this file consult https://en.wikipedia.org/wiki/Media_type#mime.types.
 
