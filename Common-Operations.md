@@ -278,7 +278,7 @@ s *.pdf -r
 
 To start the selection from a specific directory, specify it as a second parameter: `s *.pdf -r dir/` (if no directory is specified, the current directory is assumed). Also, to use a regular expression instead of wildcards, use the `-R` parameter (e.g., `s ^d.*s$ -R`). 
 
-Caveats: bear in mind that when using recursive selection, file-type specification and inverse selection is not supported. Also, only a single pattern is allowed.
+Caveats: Bear in mind that when using recursive selection, file-type specification and inverse selection is not supported. Also, only a single pattern is allowed.
 
 Just as in the search function, it is also possible to further filter the list of matches indicating the desired file type. For instance, 
 
