@@ -597,7 +597,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `exp` | | _[FILE...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl+Alt+e</kbd> | [Here](#exp) |
 | `ext` | | _[on, off, status]_ | Toggle external commands on/off | `ext off` | [Here](#ext) |
 | `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | `f` - <kbd>Shift+Right</kbd> or <kbd>Alt+k</kbd> | [Here](#f-forth) |
-| `fc` | | _[on, off, status]_ | Toggle the files counter on/off | `fc off` - <kbd>Alt+g</kbd> | [Here](#fc) |
+| `fc` | | _[on, off, status]_ | Toggle the file counter on/off | `fc off` - <kbd>Alt+g</kbd> | [Here](#fc) |
 | `ff` |  `dirs-first` | _[on, off, status]_ | Toggle list directories first on/off | `ff on` - <kbd>Alt+g</kbd> | [Here](#ff-dirs-first) |
 | `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter) |
 | `fz` | | _[on, off]_ | Toggle recursive directory sizes on/off (only for long view mode) | `fz on` | [Here](#fz) |
@@ -676,7 +676,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 ### Preliminary notes:
 
 #### ELN
-`ELN` stands for `Entry List Number`. For example: in the line `12 openbox` (when listing files), `12` is the ELN corresponding to the file named `openbox`. The slash followed by a number (`/xx`) after directories and symbolic links to directories (the files counter) indicates the number of files contained by the corresponding directory, excluding self and parent directories (`.` and `..` respectively).
+`ELN` stands for `Entry List Number`. For example: in the line `12 openbox` (when listing files), `12` is the ELN corresponding to the file named `openbox`. The slash followed by a number (`/xx`) after directories and symbolic links to directories (the file counter) indicates the number of files contained by the corresponding directory, excluding self and parent directories (`.` and `..` respectively).
 
 #### ELN-filename conflict
 In case of ELN-filename conflict the backslash can be used to prevent ELN expansion. For example, if we have at least two files, and one of them in named `2`, then **clifm** cannot know in advance if the command refers to the ELN `2` or to the file named `2`. In we want the ELN, we just write the ELN number, for example: `s2`. But if we want the filename, we need to escape the filename using the backlash character: `s \2`.
