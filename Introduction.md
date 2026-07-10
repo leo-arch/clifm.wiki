@@ -503,7 +503,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--stdtab` | Use the standard mode (readline) for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). **Deprecated**: Use `--tabmode=standard` instead. |
 | | `--time-style=STYLE` | Date/time style used in long view. See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
 | | `--tabmode=MODE` | (since 1.26.1) Set [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) mode. Supported values: `fzf`, `fnf`, `smenu`, `standard`. |
-| | `--trash-as-rm` | Make the `r` to trash files instead of removing them. |
+| | `--trash-as-rm` | Make the `r` command [trash files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) instead of removing them. |
 | | `--unicode` | By default, Unicode decorations are used if Unicode support is detected. Use this option to force Unicode decorations even if no support is detected. |
 | | `--virtual-dir=DIR` | Use `DIR` as **clifm**'s [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories). |
 | | `--virtual-dir-full-paths` | Print filenames in [virtual directories](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories) as absolute paths instead of just basenames. |
