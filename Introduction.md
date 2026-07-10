@@ -456,7 +456,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--mime-type FILE...` | (since 1.28.5) Print the MIME type of the specified files and exit. For information on how MIME types are detected, consult the [MIME types](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) section. |
 | | `--mimelist-file=FILE` | Set `FILE` as [Lira's](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) configuration file. |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media). |
-| | `--no-bold` | Disable bold colors (applies to all color schemes). |
+| | `--no-bold` | Disable bold colors. |
 | | `--no-cd-auto` | By default, **clifm** changes directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or filename (e.g. `12` instead of `cd 12`). This option forces the use of `cd`. |
 | | `--no-classify` | Do not append file type indicators.<sup>1</sup> |
 | | `--no-clear-screen` | Do not clear the screen before listing files. |
@@ -478,7 +478,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--no-warning-prompt` | Disable the [warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) (used to highlight invalid command names). |
 | | `--no-welcome-message` | Disable the welcome message. |
 | | `--only-dirs` | List only directories and symbolic links to directories. |
-| | `--open=FILE` | Run as a standalone [file opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener): open FILE and exit, where FILE could be a regular file or a directory, using either standard notation (`/dir/file`) or the URI file scheme (`file:///dir/file`), or a URL (`www.domain` or `https://domain`). |
+| | `--open=FILE` | Run as a standalone [file opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener): open FILE and exit, where FILE could be a regular file or a directory, using either standard notation (`/dir/file`), the URI file scheme (`file:///dir/file`), or a URL (`www.domain` or `https://domain`). |
 | | `--opener=APPLICATION` | File opener to use instead of [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener), **clifm**'s built-in opener. |
 | | `--pager-view=MODE` | How to list files in the pager. Possible values: `auto` (default), `long`, and `short`. |
 | | `--physical-size` | Display physical file sizes (disk usage) instead of logical sizes (apparent size). |
