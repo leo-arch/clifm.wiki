@@ -2,7 +2,7 @@
 
 ## Overview
 
-`Moira`<sup>1</sup> identifies file formats using fast, custom binary inspection and assigns MIME types so downstream systems (preview generation, file handling, and application dispatch) can route files correctly.
+`Moira`<sup>1</sup> (also known as `fast-magic`) identifies file formats using fast, custom binary inspection and assigns MIME types so downstream systems (preview generation, file handling, and application dispatch) can route files correctly.
 
 Its primary goal is to speed up detection [performance](#benchmarking-moira) of many common file formats (PDF, PNG, MP4, etc). When `Moira` cannot identify a file type, it falls back to `libmagic` (the same library used by the **file**(1) tool), which itself falls back to the Shared MIME-info database if necessary.<sup>2</sup>
 
