@@ -4,7 +4,7 @@
 
 `Moira`<sup>1</sup> identifies file formats using fast, custom binary inspection and assigns MIME types so downstream systems (preview generation, file handling, and application dispatch) can route files correctly.
 
-Its primary goal is to speed up detection performance of many common file formats (PDF, PNG, MP4, etc). When `Moira` cannot identify a file type, it falls back to `libmagic`, which itself falls back to the Shared MIME-info database if necessary.<sup>2</sup>
+Its primary goal is to speed up detection performance (see the benchmark below) of many common file formats (PDF, PNG, MP4, etc). When `Moira` cannot identify a file type, it falls back to `libmagic` (the same library used by the **file**(1) tool), which itself falls back to the Shared MIME-info database if necessary.<sup>2</sup>
 
 `Moira` often outperforms `libmagic` on speed and can also recognize additional, older formats (for example, legacy image files) that `libmagic` may miss — useful when previewing archival file collections.
 
@@ -14,6 +14,25 @@ Since version 1.28.5, `Moira` can be used as a standalone file type identificati
 
 ```sh
 clifm --mime-type ~/Downloads/*
+```
+
+Performance of `Moira` compared to similar tools (test performed over 541 files using `time`)
+
+```sh
+$ clifm --mime-type ~/Downloads/*
+real	0m0.259s
+user	0m0.106s
+sys	0m0.142s
+
+$ file --mime-type ~/Downloads/*
+real	0m1.150s
+user	0m0.254s
+sys	0m0.837s
+
+$ mimetype ~/Downloads/*
+real	0m0.898s
+user	0m0.594s
+sys	0m0.203s
 ```
 
 <sup>1</sup> The name `Moira` comes from the Greek word `moira`, related to destiny. In Greek mythology, the `Moirai` (Clotho, Lachesis, and Atropos) weave human fate. By assigning a MIME type, `Moira` likewise determines a file's “destiny” — for example, how it will be opened or how a preview will be generated.
