@@ -8,7 +8,7 @@ Its primary goal is to speed up detection [performance](#benchmarking-moira) of 
 
 `Moira` often outperforms `libmagic` on speed and can also recognize additional, older formats (for example, legacy image files) that `libmagic` may miss — useful when previewing archival file collections.
 
-`Moira` is enabled by default. To disable it, set `FastMagic` to false in the main configuration file.
+`Moira` is enabled by default. To disable it, set `FastMagic` to false in the [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
 
 Since version 1.28.5, `Moira` can be used as a standalone file type identification tool using the `--mime-type` command-line switch. For example:
 
