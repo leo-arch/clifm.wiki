@@ -13,7 +13,7 @@ Its primary goal is to speed up detection [performance](#benchmarking-moira) of 
 Since version 1.28.5, `Moira` can be used as a standalone file type identification tool using the `--mime-type` command-line switch. For example:
 
 ```sh
-clifm --mime-type ~/Downloads/*
+clifm --mime-type ~/Downloads/old_image.ilbm
 ```
 
 <sup>1</sup> The name `Moira` comes from the Greek word `moira`, related to destiny. In Greek mythology, the `Moirai` (Clotho, Lachesis, and Atropos) weave human fate. By assigning a MIME type, `Moira` likewise determines a file's “destiny” — for example, how it will be opened or how a preview will be generated.
