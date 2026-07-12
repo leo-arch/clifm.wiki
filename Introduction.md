@@ -438,7 +438,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--data-dir=DIR` | Load data files, such as plugins, color schemes, and default configuration files, from `DIR`. Usually, this directory is `/usr/local/share` or `/usr/share`. |
 | | `--desktop-notifications[=STYLE]` | Set the [desktop notifications](https://github.com/leo-arch/clifm/wiki/Specifics#desktop-notifications) style. Supported values: `kitty`, `system` or `false` (prior to version 1.23.4, this option takes no value and defaults to `system`). |
 | | `--disk-usage` | Show disk usage of the filesystem where the current directory resides, in the form `FREE/TOTAL (FREE %) TYPE DEVICE`. |
-| | `--full-dir-size` | Display recursive directory sizes ([long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) only). |
+| | `--full-dir-size` | Display recursive directory sizes ([long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)/`--stat` only). |
 | | `--fuzzy-algo` | Fuzzy matching algorithm: either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Defaults to `2`. |
 | | `--fuzzy-matching` | Enable fuzzy matching for filename/path completions and suggestions. |
 | | `--fzfpreview-hidden` | Enable [file previews for tab completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) with the preview window hidden (toggle it via <kbd>Alt+p</kbd>). |
@@ -453,7 +453,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--lscolors` | Read file colors from **LS_COLORS** (or the FreeBSD-style **LSCOLORS**). Consult the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#color-support) for more information. |
 | | `--max-dirhist` | Maximum number of visited directories to remember. |
 | | `--max-files=NUM` | List only up to `NUM` files. |
-| | `--mime-type FILE...` | (since 1.28.5) Print the MIME type of the specified files and exit. For information on how MIME types are detected, consult the [MIME types](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) section. |
+| | `--mime-type FILE...` | (since 1.28.5) Print the MIME type of the specified files and exit. This must be the **last option** in the command line. For information on how MIME types are detected, consult the [MIME types](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) section. |
 | | `--mimelist-file=FILE` | Set `FILE` as [Lira's](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) configuration file. |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media). |
 | | `--no-bold` | Disable bold colors. |
@@ -499,8 +499,8 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--si` | Calculate sizes as SI units (powers of 1000) instead of 1024. | 
 | | `--smenutab` | Use smenu for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). **Deprecated**: Use `--tabmode=smenu` instead. |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order). |
-| | `--stat FILE...` | Run the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE(s) and exit. This must be the **last option** on the command line. |
-| | `--stat-full FILE...` | Run the [`pp` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE(s) and exit. This must be the **last option** on the command line. |
+| | `--stat FILE...` | Run the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE(s) and exit. This must be the **last option** in the command line. |
+| | `--stat-full FILE...` | Short for `--dereference --full-dir-size --stat`. |
 | | `--stdtab` | Use the standard mode (readline) for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). **Deprecated**: Use `--tabmode=standard` instead. |
 | | `--time-style=STYLE` | Date/time style used in long view. See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
 | | `--tabmode=MODE` | (since 1.26.1) Set [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) mode. Supported values: `fzf`, `fnf`, `smenu`, `standard`. |
