@@ -207,6 +207,8 @@ To enable **image previews**, consult the [image previews](https://github.com/le
 
 Set the `FzfPreview` option in the [main configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file) to `false` (or run with `--no-fzfpreview`) to disable this feature.
 
+Finally, and since previewing large files can be problematic, specially in terms of performance, it is possible to set a size-limit to the previewer using the `PreviewMaxSize` option in the [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc). For example, `PreviewMaxSize=100M` will prevent files bigger than 100Mb from being previewed.
+
 #### b. Configuration file
 
 Previewing applications (based on either MIME type or filename) are defined in a [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/preview.clifm) (`$XDG_CONFIG_HOME/clifm/profiles/PROFILE/preview.clifm`) using the same syntax used by [`Lira` (the builtin file opener)](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener). Run `view edit` (or press <kbd>F7</kbd>) to edit the configuration file.
