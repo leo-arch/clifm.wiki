@@ -414,7 +414,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | `-I` | `--case-sensitive` | Do not ignore case distinctions when listing files. |
 | `-k` | `--keybindings-file=FILE` | Specify an alternative [keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) file. |
 | `-l` | `--long-view` | Display extended file metadata ([long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)). |
-| `-L` | `--dereference` | Follow symbolic links when listing files. |
+| `-L` | `--dereference` | Follow symbolic links when listing files.<sup>1</sup> |
 | `-m` | `--dirhist-map` | Enable the directory history map. |
 | `-o` | `--autols` | `cd` lists files automatically (default). |
 | `-O` | `--no-autols` | `cd` does not list files automatically (just like the shell `cd` command). |
@@ -458,9 +458,9 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media). |
 | | `--no-bold` | Disable bold colors. |
 | | `--no-cd-auto` | By default, **clifm** changes directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or filename (e.g. `12` instead of `cd 12`). This option forces the use of `cd`. |
-| | `--no-classify` | Do not append file type indicators.<sup>1</sup> |
+| | `--no-classify` | Do not append file type indicators.<sup>2</sup> |
 | | `--no-clear-screen` | Do not clear the screen before listing files. |
-| | `--no-color` | Disable colors.<sup>1</sup> |
+| | `--no-color` | Disable colors.<sup>2</sup> |
 | | `--no-columns` | Disable columned file listing (use a single column). |
 | | `--no-dereference` | Do not follow symbolic links when listing files. This option overrides `--colorize-symlinks-as-target`. |
 | | `--no-file-cap` | Do not check for file capabilities when listing files. |
@@ -511,7 +511,9 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--vt100` | Run in [VT100 compatibility mode](https://github.com/leo-arch/clifm/wiki/Extra#clifm-running-on-a-dec-vt100-terminal-1978). |
 
 
-<sup>1</sup> When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
+<sup>1</sup> Before version 1.28.6, `-L` had the opposite function: do not follow symbolic links. It was changed to keep consistency with other tools. For the same reason, `--no-dereference` was added. 
+
+<sup>2</sup> When colors are disabled, the following file type indicators (if `classify` is enabled, which is the default) are used:
 
 | Indicator | File type |
 | --- | --- |
