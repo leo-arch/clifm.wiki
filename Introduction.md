@@ -1100,21 +1100,22 @@ Take a look also at the [fastback function](https://github.com/leo-arch/clifm/wi
 
 Arguments: **FILE...**
 
-Create symbolic links (in the current directory) for each specified file. Examples:
+Create symbolic links for each specified file (the user is prompted to enter a destination directory - tab completion is available).
 
-Create symbolic links, in the current directory, for all files starting with `file`
+For example, to create symbolic links in the directory `dir` for all PNG files in the current directory:
 
-```
-bl file*
+```sh
+bl *.png
+# Enter 'dir' in the prompt
 ```
 
-Create symbolic links in the directory `dir` for all .png files
-
-```
-s *.png
-cd dir
-bl sel
-```
+> [!NOTE]
+> Before 1.28.7, no prompt was provided, so that to create symbolic links in a directory other than the current one, the workaround was this:
+>```sh
+>s *.png
+>cd dir
+>bl sel
+>```
 
 ---
 
