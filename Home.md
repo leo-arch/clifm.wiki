@@ -88,7 +88,7 @@
   - [Customization](https://github.com/leo-arch/clifm/wiki/Customization)
     - [Interface colors](https://github.com/leo-arch/clifm/wiki/Customization#colors)
     - [The prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-prompt)
-    - [File list](https://github.com/leo-arch/clifm/wiki/Customization#files-listing)
+    - [The file list](https://github.com/leo-arch/clifm/wiki/Customization#file-listing)
     - [Icons](https://github.com/leo-arch/clifm/wiki/Advanced#customizing-icons)
     - [Custom commands](https://github.com/leo-arch/clifm/wiki/Customization#custom-commands)
     - [Keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings)
