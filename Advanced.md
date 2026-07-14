@@ -16,7 +16,7 @@
 * [Multiple instances](#multiple-instances)
 * [CD on quit](#cd-on-quit)
 * [File picker](#file-picker)
-* [File lister (ls-mode)](#files-lister-ls-mode)
+* [File lister (ls-mode)](#file-lister-ls-mode)
 * [stat(1) replacement](#stat1-replacement)
 * [Subshell notification](#subshell-notification)
 * [Send files to Android device](#send-files-to-android-device)
