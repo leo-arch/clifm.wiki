@@ -8,7 +8,7 @@
   - [FZF window](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion)
   - [A modern look](#unicode)
 * [Custom commands](#custom-commands)
-* [File listing](#files-listing)
+* [File listing](#file-listing)
 * [Keybindings](#keybindings)
 * [Aliases](#aliases)
 * [Profile and prompt commands](#profile-and-prompt-commands)
