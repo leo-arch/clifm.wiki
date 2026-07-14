@@ -98,7 +98,7 @@
   - [Plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins)
   - [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit)
   - [File picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker)
-  - [File lister (ls-mode)](https://github.com/leo-arch/clifm/wiki/Advanced#files-lister-ls-mode)
+  - [File lister (ls-mode)](https://github.com/leo-arch/clifm/wiki/Advanced#file-lister-ls-mode)
   - [Subshell notification](https://github.com/leo-arch/clifm/wiki/Advanced#subshell-notification)
 
 - [Performance](https://github.com/leo-arch/clifm/wiki/Performance)
