@@ -1002,18 +1002,18 @@ Almost every aspect of the list of files can be customized to make this list loo
 
 | Feature | Default value | Command-line option | Config file option | Command | Keybinding | 
 | --- | --- | --- | --- | -- | --- |
-| List mode | _Vertical list (ls-like)_ | `-H`, `--horizontal-list` | `ListingMode` | | |
+| List mode | _Vertical list (ls-like)_ | `-H,--horizontal-list` | `ListingMode` | | |
 | Max filename length | _unset_ | | `MaxFilenameLen` | | | 
 | Display ELNs | _true_ | `--no-eln` | | | |
 | Columns | _enabled_ | `--no-columns` | | `cl`, `columns` | |
-| [Colors](#colors) | _enabled_ | `--no-colors` | `ColorScheme` | `cs`, `colorscheme` | |
-| Count files in directories | _enabled_ | `--no-files-counter` | `FilesCounter` | `fc` | |
-| Directories first | _true_ | `-f`, `--no-dirs-first`, and `-F`, `--dirs-first` | `ListDirsFirst` | `ff`, `dirs-first` | <kbd>Alt+g</kbd> |
+| [Colors](#colors) | _enabled_ | `--no-colors`, `--color-scheme` | `ColorScheme` | `cs`, `colorscheme` | |
+| Count files in directories | _enabled_ | `--no-file-counter` | `FileCounter` | `fc` | |
+| Directories first | _true_ | `-f,--dirs-first` and `-F,--no-dirs-first` | `ListDirsFirst` | `ff`, `dirs-first` | <kbd>Alt+g</kbd> |
 | [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) | _disabled_ | `--icons` | `Icons` | `icons` | |
 | Sort method | _name_ | `-z`, `--sort` | `Sort`, `SortReverse` | `st`, `sort` | <kbd>Alt+z</kbd>, <kbd>Alt+x</kbd> |
-| Case (in)sensitive list | _Insensitive_ | `-i`, `--no-case-sensitive`, and `-I`, `--case-sensitive` | `CaseSensitiveList` | |
-| Hidden files | _Not shown_ | `-a`, `--no-hidden`, and `-A`, `--show-hidden` | `ShowHiddenFiles` | `hh`, `hidden` | <kbd>Alt+i</kbd>, <kbd>Alt+.</kbd> |
-| Long/detail view | _normal view_ | `-L`, `--long-view` | `LongView` | `ll` | <kbd>Alt+l</kbd>|
+| Case (in)sensitive list | _Insensitive_ | `-i,--no-case-sensitive` and `-I,--case-sensitive` | `CaseSensitiveList` | |
+| Hidden files | _Not shown_ | `-a,--no-hidden`, and `-A,--show-hidden` | `ShowHiddenFiles` | `hh`, `hidden` | <kbd>Alt+i</kbd>, <kbd>Alt+.</kbd> |
+| Long/detail view | _normal view_ | `-l,--long-view` | `LongView` | `ll` | <kbd>Alt+l</kbd>|
 | Filter files | _No filter_ | | `Filter` | `ft`, `filter` | |
 | Max displayed files | _No limit_ | `--max-files` | `MaxFiles` | `mf` | |
 
