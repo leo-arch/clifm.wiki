@@ -879,15 +879,15 @@ ls -ld $(file_picker.sh)
 
 ```bash
 # Emulate ls(1)
-clifm --list-and-quit --no-clear-screen --no-eln --no-classify --no-files-counter /bin
+clifm --list-and-quit --no-clear-screen --no-eln --no-classify --no-file-counter /bin
 # or (a bit shorter version)
-clifm --ls --no-clear-screen -e --no-classify --no-files-counter /bin
+clifm --ls --no-clear-screen -e --no-classify --no-file-counter /bin
 ```
 
 To simplify this long command, write an alias in the corresponding shell configuration file (say `~/.bashrc`):
 
 ```bash
-alias lsc='clifm --ls --no-clear-screen -e --no-classify --no-files-counter'
+alias lsc='clifm --ls --no-clear-screen -e --no-classify --no-file-counter'
 ```
 Now run your alias as any other command (adding some extra options if needed):
 
