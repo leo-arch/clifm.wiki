@@ -1060,9 +1060,10 @@ The user will be presented with the following menu:
 Select the desired operation.
 
 > [!NOTE]
-> Mounted archives are automatically unmounted at program exit (since 1.28.8).
-> To manually unmount an archive, use **umount**(8) over the mountpoint.
-> Mountpoints are created under `$TMPDIR/clifm-$USER/mnt/`.
+> Mounted archives are automatically unmounted at program exit (since 1.28.8). \
+> To manually unmount an archive, use **umount**(8) over the mountpoint. \
+> Mountpoints are created under `$TMPDIR/clifm-$USER/mnt/` (before 1.28.8: `~/.config/clifm/profiles/PROFILE/mounts`). \
+> To quickly change to the mountpoints directory, enter `mnt:` (since 1.28.8).
 
 > [!NOTE]
 > Note that, in the case of **ZIP-based** files, such as `.odt`, `.docx`, `.apk`, `.epub`, and so on, **clifm** will attempt to dearchive them using either  **unzip**(1) or **7z** (in this order). If none is found, the operation is skipped. Files are extracted into a directoy named like the archive followed by the `-extracted` suffix in the current curectory. For example, the contents of the file named `document.odt`  will be extracted into the directory `document.odt-extracted`. This feature is available since version 1.26.4.
