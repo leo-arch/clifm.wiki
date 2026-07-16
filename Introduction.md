@@ -545,7 +545,7 @@ In addition to the standard shell expansions, such as variables,<sup>1</sup> [al
 | `,` | A single comma expands to the pinned directory. | `c =o ,` will copy all other-writable files in the current directory to the pinned directory. | [Pin a directory](https://github.com/leo-arch/clifm/wiki/Introduction#pin) | 
 | regex | Regular expressions expand to all matching filenames | `br ^doc.*` will bulk rename all filenames starting with `doc`. | [Wildcards and regex](https://github.com/leo-arch/clifm/wiki/Advanced#wildcards-and-regex) |
 | Fastback | Quickly change to any parent directory using a series of dots. | `...` or `......`. | [Fastback](https://github.com/leo-arch/clifm/wiki/Introduction#fastback) |
-| `mnt:` | Expands to the directory used to mount archives (ZIP, ISO, etc) | `cd mnt:` | [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives) |
+| `mnt:` | (since 1.28.8) Expands to the directory used to mount archives (ZIP, ISO, etc) | `cd mnt:` | [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives) |
 
 > [!TIP]
 > Needless to say, combinations are possible. For example, the command `c sel b:work @image =L 1-3 ,` will copy all selected files, the bookmark named `work`, all images, broken symbolic links in the current directory, and files with ELNs 1 through 3 to the pinned directory.
