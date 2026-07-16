@@ -1015,11 +1015,9 @@ By invoking some external tools, **clifm** provides archiving and compression su
 | --- | --- |
 | `zstd` | Everything related to Zstandard |
 | `mkisofs` (provided by cdrtools) | Create an ISO 9660 file |
-| `7z` (provided by `p7zip`) and `mount` <sup>1</sup> | Operate on ISO 9660 files | 
+| `7z` (provided by `p7zip`) | Operate on ISO 9660 files | 
 | [archivemount](https://github.com/cybernoid/archivemount) | Mount archives |
 | `atool` | Extraction/decompression, listing, and repacking archives |
-
-<sup>1</sup> Mounting ISO files is restricted to Linux only
 
 The commands used to manage archives are `ac` and `ad`, the former for compression/archiving and the latter for decompression/dearchiving.
 
@@ -1043,7 +1041,7 @@ or
 ac FILE(s)
 ```
 
-2) The user will be asked for the archiving/compression type, which must be indicated via the file extension. For example: `filename.xz`. If not extension is provided `.tar.gz` is used instead.
+2) The user will be asked for the archiving/compression type, which must be indicated via the file extension. For example: `filename.xz`. If no extension is provided `.tar.gz` is used instead.
 
 ### 2. Dearchiving
 
@@ -1059,7 +1057,12 @@ The user will be presented with the following menu:
 [e]xtract [E]xtract-to-dir [l]ist [m]ount [r]epack [q]uit
 ```
 
-Now select the desired operation. That's it.
+Select the desired operation.
+
+> [!NOTE]
+> Mounted archives are automatically unmounted at program exit (since 1.28.8).
+> To manually unmount an archive, use **umount**(8) over the mountpoint.
+> Mountpoints are created under `$TMPDIR/clifm-$USER/mnt/`.
 
 > [!NOTE]
 > Note that, in the case of **ZIP-based** files, such as `.odt`, `.docx`, `.apk`, `.epub`, and so on, **clifm** will attempt to dearchive them using either  **unzip**(1) or **7z** (in this order). If none is found, the operation is skipped. Files are extracted into a directoy named like the archive followed by the `-extracted` suffix in the current curectory. For example, the contents of the file named `document.odt`  will be extracted into the directory `document.odt-extracted`. This feature is available since version 1.26.4.
