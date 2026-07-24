@@ -195,7 +195,7 @@ Install the following build dependencies using the package manager provided by y
 | `gettext`, `readline7`, `readline7_devel`, `file_devel` | _Haiku_ | Base | |
 |  `libcap`, `libacl`, `readline`, `file` | _Termux_ | Base | |
 |  `gcc-g++`, `git`, `make`, `file-devel`, `gettext-devel`, `libreadline-devel`, `file-devel` | _Cygwin_ | Compilation/Base | For MinGW specific instructions see [this issue](https://github.com/leo-arch/clifm/issues/162) |
-| `MacPorts`, `gmake`, `gettext`, `readline`, `libmagic` | _MacOS_ | Compilation/Base | |
+| `MacPorts`, `gmake`, `gettext`, `readline`, `libmagic` | _macOS_ | Compilation/Base | |
 | `atool`, `archivemount`, `p7zip`, `cdrtools` / `cdrkit` | | Optional | [Archiving and compression support](https://github.com/leo-arch/clifm/wiki/Advanced#archives) |
 | [icons-in-terminal](https://github.com/sebastiencs/icons-in-terminal) / [Nerd Fonts](https://www.nerdfonts.com/) | | Optional | [Icons support](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) |
 | [fzf](https://github.com/junegunn/fzf) / [smenu](https://github.com/p-gen/smenu) / [fnf](https://github.com/leo-arch/fnf) | | Optional | [Alternative modes for tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). FZF is used by several [plugins](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) |
@@ -304,7 +304,7 @@ To uninstall the package run
 make -f misc/haiku/Makefile uninstall
 ```
 
-#### :small_blue_diamond: f. MacOS
+#### :small_blue_diamond: f. macOS
 
 If you experience any problem with [homebrew](https://formulae.brew.sh/formula/clifm), there are a few altenative methods:
 

@@ -1412,7 +1412,7 @@ If set to `system`, notifications are displayed using one of the following comma
 | OS | Command |
 | --- | --- |
 | `Linux/BSD` | `notify-send -u "TYPE" "TITLE" "MSG"` |
-| `MacOS` |  `osascript -e 'display notification "MSG" subtitle "TYPE" with title "TITLE"'`
+| `macOS` |  `osascript -e 'display notification "MSG" subtitle "TYPE" with title "TITLE"'`
 | `Haiku` | `notify --type "TYPE" --title "TITLE" "MSG"` |
 
 **Note**: It is the notification daemon itself who takes care of actually printing notifications on your screen. For troubleshoting, consult your daemon's documentation.
