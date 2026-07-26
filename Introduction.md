@@ -397,6 +397,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 
 | Short | Long | Description |
 | --- | --- | --- |
+| `-1` | `--oneline` | List one file per line (before 1.28.9, this option was named `--no-columns`). |
 | `-a` | `--show-hidden[=VAL]` | Show hidden files. Since version 1.24.5, this option accepts the following optional parameters: `first`, `last`, `true`, and `false`. If no value is specified, it defaults to `true`. |
 | `-A` | `--no-hidden` | Do not show hidden files (same as `--show-hidden=false`). |
 | `-b` | `--bookmarks-file=FILE` | Specify an alternative [bookmarks file](https://github.com/leo-arch/clifm/wiki/Specifics#bookmarks-file). |
@@ -461,7 +462,6 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--no-classify` | Do not append file type indicators.<sup>2</sup> |
 | | `--no-clear-screen` | Do not clear the screen before listing files. |
 | | `--no-color` | Disable colors.<sup>2</sup> |
-| | `--no-columns` | Disable columned file listing (use a single column). |
 | | `--no-dereference` | Do not follow symbolic links when listing files. This option overrides `--colorize-symlinks-as-target`. |
 | | `--no-file-cap` | Do not check for file capabilities when listing files. |
 | | `--no-file-ext` | Do not check files extensions when listing files. |
