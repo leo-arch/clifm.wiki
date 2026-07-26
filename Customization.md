@@ -1004,9 +1004,9 @@ Almost every aspect of the list of files can be customized to make this list loo
 | --- | --- | --- | --- | -- | --- |
 | List mode | _Vertical list (ls-like)_ | `-H,--horizontal-list` | `ListingMode` | | |
 | Max filename length | _unset_ | | `MaxFilenameLen` | | | 
-| Display ELNs | _true_ | `--no-eln` | | | |
-| Columns | _enabled_ | `--no-columns` | | `cl`, `columns` | |
-| [Colors](#colors) | _enabled_ | `--no-colors`, `--color-scheme` | `ColorScheme` | `cs`, `colorscheme` | |
+| Display ELNs | _true_ | `-e,--no-eln` | | | |
+| Columns | _enabled_ | `-1,--oneline` | | `cl`, `columns` | |
+| [Colors](#colors) | _enabled_ | `--no-color`, `--color-scheme` | `ColorScheme` | `cs`, `colorscheme` | |
 | Count files in directories | _enabled_ | `--no-file-counter` | `FileCounter` | `fc` | |
 | Directories first | _true_ | `-f,--dirs-first` and `-F,--no-dirs-first` | `ListDirsFirst` | `ff`, `dirs-first` | <kbd>Alt+g</kbd> |
 | [Icons](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk) | _disabled_ | `--icons` | `Icons` | `icons` | |
