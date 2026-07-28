@@ -2113,12 +2113,16 @@ Show the elements currently contained in the Selection Box.
 
 Arguments: **[first, last, asfiles]**
 
-Specify how to sort directories:
-`first`: List dirs before files.
-`last`: List dirs after files.
-`asfiles`: No distinction is made between dirs and non-dir files.
+Specify how to sort directories. Supported values are:
 
-If no argument is provided, the command will cycle through available options.
+`first`: List directories before files.\
+`last`: List directories after files.\
+`asfiles`: No distinction is made between directories and non-directory files.
+
+If no argument is provided, the command will cycle through the three options.
+
+> [!NOTE]
+> This command is available since version 1.28.10. In previous versions, the command is `ff`/`dirs-first`, and no argument is taken: it just toggles directories-first on/off.
 
 ---
 
