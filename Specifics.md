@@ -96,7 +96,7 @@ When running a plugin (since `1.20.4`), the following environment variables are 
 | Variable name | Description |
 | --- | --- |
 | `CLIFM_BUS` | The path to a pipe by means of which plugins can talk to **clifm** (consult the [plugins section](https://github.com/leo-arch/clifm/wiki/Advanced#plugins) for more information) |
-| `CLIFM_TMP_DIR` | (since 1.28.10) Set to **clifm**'s temporary directory (usually `/tmp/clifm-user`) |
+| `CLIFM_TMP_DIR` | (since 1.28.10) Set to **clifm**'s temporary directory (usually `/tmp/clifm-$USER`) |
 | `CLIFM_COLOR_SCHEME` | Set to the name of the current color scheme. |
 | `CLIFM_COLORLESS` | Set to **1** if running without colors. Unset otherwise. |
 | `CLIFM_CUR_WS` | Set to the current workspace number. |
