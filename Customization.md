@@ -57,12 +57,12 @@ By default, **clifm** ships several themes, though more can be found in our [col
 
 ## Colors
 <p align="center"><img src="https://i.postimg.cc/cJFVstNj/colors.png"></p>
-<h4 align="center">Default colors used by CliFM</h4>
+<h4 align="center">Default colors used by Clifm</h4>
 <br />
 
 ### Color support
 
-If 256-color support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file or the `--color-scheme` command-line switch), **clifm** will attempt to load the 256-color version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm). Otherwise, it falls back to the [16 colors version](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm).
+If 256-color support is detected for the current terminal (see below), and not set in any other way (either via the `ColorScheme` option in the configuration file, or the `--color-scheme` command-line switch), **clifm** will attempt to load the 256-color version of the default color scheme: [default-256](https://github.com/leo-arch/clifm/blob/master/misc/colors/default-256.clifm). Otherwise, it falls back to the [16-color version](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm).
 
 **LS_COLORS**, just as **LSCOLORS** (BSD style), is also supported. See the [LS_COLORS support](#ls_colors-support) section for more details.
 
@@ -74,13 +74,13 @@ Color is always disabled in any of these cases:
 2. If running with `--no-color`
 3. The terminfo database reports no color support for **TERM** (for example, `xterms`).<sup>1</sup>
 
-The number of supported colors is taken from **TERM** (via the terminfo database). If **COLORTERM** is set to either `24bit` or `truecolor` then **clifm** assumes that true color (and thereby 256 colors) is supported.
+The number of supported colors is taken from **TERM** (via the terminfo database). If **COLORTERM** is set to either `24bit` or `truecolor`, then **clifm** assumes that true color (and thereby 256 colors) is supported.
 
-<sup>1</sup> If your terminal does support colors, no matter what terminfo says, you can force the use of colors setting **CLIFM_FORCE_COLOR** to any value (or **CLICOLOR_FORCE** to any value). Note that if terminfo does not report color support, and you nonetheless set **CLIFM_FORCE_COLOR** or **CLICOLOR_FORCE**, **clifm** will run in 8 colors mode for maximum compatibility.
+<sup>1</sup> If your terminal does support colors, no matter what terminfo says, you can force the use of colors setting **CLIFM_FORCE_COLOR** to any value (or **CLICOLOR_FORCE** to any value). Note that if terminfo does not report color support, and you nonetheless set **CLIFM_FORCE_COLOR** or **CLICOLOR_FORCE**, **clifm** will run in 16-color mode for maximum compatibility.
 
 ### Setting colors
 
-Colors and interface elements are specified in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm) and can be modified as you wish using the below codes (see the [`colors` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes)).
+Colors and interface elements are specified in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm) and can be customized using the below codes (see the [`colors` command](https://github.com/leo-arch/clifm/wiki/Introduction#cs-colorschemes)).
 
 Colors are defined using the same format used by [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the **LS_COLORS** environment variable, namely, a colon separated list of codes with this general format: `name=value`, where `name` refers to an interface element and `value` to the color to be used by this element.
 
@@ -116,7 +116,7 @@ The following codes are used for different elements of [**clifm**'s interface](h
 
 <sup>1</sup> (since 1.23.9) If unset, the corresponding file type color is used and an exclamation mark is printed before the filename in the file list (provided icons are disabled -otherwise the lock icon is used- and **clifm** is not running in light mode -in light mode access checks are not performed). The color used for the exclamation mark is `xf` (see below).
 
-**NOTE**: [LSCOLORS Generator](https://geoff.greer.fm/lscolors/) provides a nice and graphical way of constructing a LS_COLORS line.
+**NOTE**: [LSCOLORS Generator](https://geoff.greer.fm/lscolors/) provides a nice and graphical way of building an **LS_COLORS** line.
 
 **Syntax highlighting**
 | Code | Description |
