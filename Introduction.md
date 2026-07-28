@@ -405,8 +405,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | `-D` | `--config-dir=DIR` | Use `DIR` as an alternative configuration directory. If configuration files do not already exist, they will be created anew in `DIR`. |
 | `-e` | `--no-eln` | Do not print [ELNs](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns). |
 | `-E` | `--eln-use-workspace-color` | ELNs use the current workspace color. |
-| `-f` | `--dirs-first` | List directories first (default). |
-| `-F` | `--no-dirs-first` | Do not list directories first. |
+| `-f` | `--sort-dirs=MODE` | Sort directories according to `MODE`: `first` (before files), `last` (after files), or `asfiles` (no distinction is made between dirs and non-dir files). **Note**: This option is available since version 1.28.10. In previous versions, `-f,--dirs-first` and `-F,--no-dirs-first` were available. |
 | `-g` | `--pager` | Enable [Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager), the file list pager. |
 | `-G` | `--no-pager` | Disable the [pager](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager) (default). |
 | `-h` | `--help` | Print a help summary and exit (for the complete help consult the manpage). |
