@@ -602,7 +602,6 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `ext` | | _[on, off, status]_ | Toggle external commands on/off | `ext off` | [Here](#ext) |
 | `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | `f` - <kbd>Shift+Right</kbd> or <kbd>Alt+k</kbd> | [Here](#f-forth) |
 | `fc` | | _[on, off, status]_ | Toggle the file counter on/off | `fc off` - <kbd>Alt+g</kbd> | [Here](#fc) |
-| `ff` |  `dirs-first` | _[on, off, status]_ | Toggle list directories first on/off | `ff on` - <kbd>Alt+g</kbd> | [Here](#ff-dirs-first) |
 | `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter) |
 | `fz` | | _[on, off]_ | Toggle recursive directory sizes on/off (only for long view mode) | `fz on` | [Here](#fz) |
 | `hf, hh` |  `hidden` | _[on, off, first, last, status]_ | Toggle hidden files on/off | `hh` - <kbd>Alt+.</kbd> | [Here](#hf-hh-hidden) |
@@ -640,6 +639,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `rr` | | _[DIR] [:EDITOR]_ | Bulk remove files via a text editor | `rr mydir :vi` | [Here](#rr) | 
 | `s` | `sel` | _FILE... [-i/--invert] [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel) |
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt+s</kbd> | [Here](#sb-selbox) |
+| `sd` |  `sort-dirs` | _[first, last, asfiles]_ | Specify how to sort directories | `sd last` - <kbd>Alt+g</kbd> | [Here](#sd-sort-dirs) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt+[x/z]</kbd> | [Here](#st-sort) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
 | `t` | `trash` | _[ELN/FILE ... n] [list] [clear, empty] [del [FILE(s)]]_ | Move files to the trash can | `t34` | [Here](#t-trash) |
@@ -730,7 +730,7 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [ext](#ext)
 * [f, forth](#f-forth)
 * [fc](#fc)
-* [ff, dirs-first](#ff-dirs-first)
+* [sd, sort-dirs](#sd-sort-dirs)
 * [fs](#fs)
 * [ft, filter](#ft-filter)
 * [fz](#fz)
@@ -1342,14 +1342,6 @@ The `forth` command works just like the [back function](https://github.com/leo-a
 Arguments: **[on, off, status]**
 
 By default, **clifm** prints the number of files contained by listed directories next to directory names. However, since this is an expensive feature, It might be desirable, for example, when listing files in a remote machine, to disable this feature. Use the `off` option to disable it. To permanently disable it, use the `FilesCounter` option in the [configuration file](https://github.com/leo-arch/clifm/wiki/Specifics#configuration-file).
-
----
-
-#### **ff, dirs-first**
-
-Arguments: **[on, off, status]**
-
-Toggle list directories first on/off.
 
 ---
 
@@ -2114,6 +2106,19 @@ Consult the [selecting files](https://github.com/leo-arch/clifm/wiki/Common-Oper
 #### **sb, selbox**
 
 Show the elements currently contained in the Selection Box.
+
+---
+
+#### **sd, sort-dirs**
+
+Arguments: **[first, last, asfiles]**
+
+Specify how to sort directories:
+`first`: List dirs before files.
+`last`: List dirs after files.
+`asfiles`: No distinction is made between dirs and non-dir files.
+
+If no argument is provided, the command will cycle through available options.
 
 ---
 
