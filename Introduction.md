@@ -433,7 +433,8 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--case-sens-dirjump` | Do not ignore case when querying the [jump database](https://github.com/leo-arch/clifm/wiki/Specifics#kangaroos-frecency-algorithm). |
 | | `--case-sens-path-comp` | Do not ignore case when [completing filenames](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-and-completions). |
 | | `--cd-on-quit` | Write last visited path to `$XDG_CONFIG_HOME/clifm/.last` to be later accessed by a [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit). |
-| | `--color-scheme=NAME` | Use [color scheme](https://github.com/leo-arch/clifm/wiki/Customization#colors) `NAME`. |
+| | `--color[=WHEN]` | When to colorize output (`auto`, `always`, `never`). If WHEN is omitted, `auto` is assumed. In `auto` mode, **clifm** emits color codes only when standard output is connected to a terminal. This option is available since 1.28.11 (in previous versions, only `--no-color`, now deprecated, was available)<sup>2</sup>. |
+| | `--color-scheme=NAME` | Use the [color scheme](https://github.com/leo-arch/clifm/wiki/Customization#colors) named `NAME`. |
 | | `--colorize-symlinks-as-target` | Colorize symbolic links using the color of the target file. |
 | | `--data-dir=DIR` | Load data files, such as plugins, color schemes, and default configuration files, from `DIR`. Usually, this directory is `/usr/local/share` or `/usr/share`. |
 | | `--desktop-notifications[=STYLE]` | Set the [desktop notifications](https://github.com/leo-arch/clifm/wiki/Specifics#desktop-notifications) style. Supported values: `kitty`, `system` or `false` (prior to version 1.23.4, this option takes no value and defaults to `system`). |
@@ -460,7 +461,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--no-cd-auto` | By default, **clifm** changes directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or filename (e.g. `12` instead of `cd 12`). This option forces the use of `cd`. |
 | | `--no-classify` | Do not append file type indicators.<sup>2</sup> |
 | | `--no-clear-screen` | Do not clear the screen before listing files. |
-| | `--no-color` | Disable colors.<sup>2</sup> |
+| | `--no-color` | **Deprecated** since 1.28.11. Use `--color=never` instead. |
 | | `--no-dereference` | Do not follow symbolic links when listing files. This option overrides `--colorize-symlinks-as-target`. |
 | | `--no-file-cap` | Do not check for file capabilities when listing files. |
 | | `--no-file-ext` | Do not check files extensions when listing files. |
