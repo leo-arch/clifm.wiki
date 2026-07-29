@@ -453,7 +453,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--lscolors` | Read file colors from **LS_COLORS** (or the FreeBSD-style **LSCOLORS**). Consult the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#color-support) for more information. |
 | | `--max-dirhist` | Maximum number of visited directories to remember. |
 | | `--max-files=NUM` | List only up to `NUM` files. |
-| | `--mime-type FILE...` | (since 1.28.5) Print the MIME type of the specified files and exit. This must be the **last option** in the command line. For information on how MIME types are detected, consult the [MIME types](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) section. |
+| | `--mime-type FILE...` | (since 1.28.5) Print the MIME type of the specified files and exit. For information on how MIME types are detected, consult the [MIME types](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) section. |
 | | `--mimelist-file=FILE` | Set `FILE` as [Lira's](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) configuration file. |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media). |
 | | `--no-bold` | Disable bold colors. |
@@ -478,7 +478,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--no-warning-prompt` | Disable the [warning prompt](https://github.com/leo-arch/clifm/wiki/Customization#the-warning-prompt) (used to highlight invalid command names). |
 | | `--no-welcome-message` | Disable the welcome message. |
 | | `--only-dirs` | List only directories and symbolic links to directories. |
-| | `--open=FILE` | Run as a standalone [file opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener): open FILE and exit, where FILE could be a regular file or a directory, using either standard notation (`/dir/file`), the URI file scheme (`file:///dir/file`), or a URL (`www.domain` or `https://domain`). |
+| | `--open=FILE` | Run as a standalone [file opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener): open FILE and exit, where FILE can be a regular file or a directory, using either standard notation (`/dir/file`), the URI file scheme (`file:///dir/file`), or an URL (`www.domain` or `https://domain`). |
 | | `--opener=APPLICATION` | File opener to use instead of [Lira](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener), **clifm**'s built-in opener. |
 | | `--pager-view=MODE` | How to list files in the pager. Possible values: `auto` (default), `long`, and `short`. |
 | | `--physical-size` | Display physical file sizes (disk usage) instead of logical sizes (apparent size). |
@@ -498,8 +498,8 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--si` | Calculate sizes as SI units (powers of 1000) instead of 1024. | 
 | | `--smenutab` | Use smenu for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). **Deprecated**: Use `--tabmode=smenu` instead. |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order). |
-| | `--stat FILE...` | Run the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE(s) and exit. This must be the **last option** in the command line. |
-| | `--stat-full FILE...` | Short for `--dereference --full-dir-size --stat`. |
+| | `--stat FILE...` | Run the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE(s) and exit. |
+| | `--stat-full FILE...` | Short for `--stat --dereference --full-dir-size`. |
 | | `--stdtab` | Use the standard mode (readline) for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). **Deprecated**: Use `--tabmode=standard` instead. |
 | | `--time-style=STYLE` | Date/time style used in long view. See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
 | | `--tabmode=MODE` | (since 1.26.1) Set [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) mode. Supported values: `fzf`, `fnf`, `smenu`, `standard`. |
