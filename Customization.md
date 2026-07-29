@@ -68,15 +68,19 @@ If 256-color support is detected for the current terminal (see below), and not s
 
 ### Color detection
 
-Color is always disabled in any of these cases:
+Color is disabled in any of these cases:
 
-1. Either **NO_COLOR** or **CLIFM_NO_COLOR** is set (to any value)
-2. If running with `--no-color`
-3. The terminfo database reports no color support for **TERM** (for example, `xterms`).<sup>1</sup>
+1. Either **NO_COLOR** or **CLIFM_NO_COLOR** is set (to any value), or **CLICOLOR** is set to `0`.
+2. The terminfo database reports no color support for **TERM** (for example, `xterms`).
+3. If running with `--color=never` (`--no-color` before version 1.28.11).
 
-The number of supported colors is taken from **TERM** (via the terminfo database). If **COLORTERM** is set to either `24bit` or `truecolor`, then **clifm** assumes that true color (and thereby 256 colors) is supported.
+You can still force the use of color as follows:
 
-<sup>1</sup> If your terminal does support colors, no matter what terminfo says, you can force the use of colors setting **CLIFM_FORCE_COLOR** to any value (or **CLICOLOR_FORCE** to any value). Note that if terminfo does not report color support, and you nonetheless set **CLIFM_FORCE_COLOR** or **CLICOLOR_FORCE**, **clifm** will run in 16-color mode for maximum compatibility.
+1. Set **CLICOLOR_FORCE** to any value (if **NO_COLOR** is unset).
+2. Set **CLIFM_FORCE_COLOR** to any of these values: `8`, `16`, `256`, `24bit`, `truecolor`.
+3. Run with `--color=always`.
+
+The number of supported colors is taken from **TERM** (via the terminfo database). If **COLORTERM** is set to either `24bit` or `truecolor`, then **clifm** assumes that true color (and thereby 256 colors) is supported. Also, you can specify the number of colors to be used via **CLIFM_FORCE_COLOR** (see above).
 
 ### Setting colors
 
