@@ -78,7 +78,7 @@ You can still force the use of color as follows:
 
 1. Set **CLICOLOR_FORCE** to any value (if **NO_COLOR** is unset).
 2. Set **CLIFM_FORCE_COLOR** to any of these values: `8`, `16`, `256`, `24bit`, `truecolor`.
-3. Run with `--color=always`.
+3. Run with `--color=always` (since 1.28.11).
 
 The number of supported colors is taken from **TERM** (via the terminfo database). If **COLORTERM** is set to either `24bit` or `truecolor`, then **clifm** assumes that true color (and thereby 256 colors) is supported. Also, you can specify the number of colors to be used via **CLIFM_FORCE_COLOR** (see above).
 
