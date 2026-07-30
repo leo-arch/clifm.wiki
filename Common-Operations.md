@@ -140,13 +140,14 @@ myfile # or just 12 (provided 12 is myfile's ELN)
 You can run `mm info` on any file to know what application would be used to open the file. Example output:
 
 ```sh
-Name: video.mp4
+Name:       video.mp4 (source: fast-magic)
 MIME type: video/mp4
-Associated application: ffplay [MIME]
+Open:       ffplay (match: MIME type)
 ```
 
 > [!NOTE]
-> `[MIME]` means here that the associated application has been selected matching the file's MIME type (instead of its filename, in which case `[FILENAME]` would be displayed).
+> `(source: fast-magic)` means that the source of this specific MIME type is `fast-magic`. For more information about how MIME types are identified, consult the [MIME types section](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types).\
+> `(match: MIME type)` means that the associated application has been selected matching the file's MIME type (instead of its filename, in which case `(match: Name)` would be displayed).
 
 _Lira_ can be customized to use whatever application you prefer to open your files. For more information consult the [File opener](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) section.
 
