@@ -356,7 +356,7 @@ The following commands/keybindings are also available:
 | Command / Keybinding | Action |
 | --- | --- |
 | `?` / `help` | Print some basic usage examples |
-| `cmd<TAB>` | Get the list of available commands together with a brief description (since version 1.9.2) |
+| `cmd<TAB>` | Get the list of available commands together with a brief description |
 | `help TOPIC` | Get help for a given topic. Type `help <TAB>` to get a list of available help topics |
 | CMD `-h` / `--help` | Access the help section for the command `CMD` |
 | <kbd>F1</kbd> | Access the manpage (the complete description/help is here) |
@@ -446,13 +446,13 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--icons` | Enable [icons](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk). |
 | | `--icons-use-file-color` | Icon colors follow the corresponding file color (only if compiled with icons-in-terminal or nerd-fonts support). |
 | | `--int-vars` | Enable the use of internal variables. |
-| | `--kitty-keys` | (since 1.24.3) Ask the terminal to use the Kitty Keyboard Protocol. For  more information consult the [Kitty Keyboard Protocol](https://github.com/leo-arch/clifm/wiki/Customization#kitty-keyboard-protocol-support) section. |
+| | `--kitty-keys` | (Since 1.24.3) Ask the terminal to use the Kitty Keyboard Protocol. For  more information consult the [Kitty Keyboard Protocol](https://github.com/leo-arch/clifm/wiki/Customization#kitty-keyboard-protocol-support) section. |
 | | `--list-and-quit` | List files and quit. For example: `clifm --list-and-quit /media`. |
 | | `--ls` | Short for `--list-and-quit`. |
 | | `--lscolors` | Read file colors from **LS_COLORS** (or the FreeBSD-style **LSCOLORS**). Consult the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#color-support) for more information. |
 | | `--max-dirhist` | Maximum number of visited directories to remember. |
 | | `--max-files=NUM` | List only up to `NUM` files. |
-| | `--mime-type FILE...` | (since 1.28.5) Print the MIME type of the specified files and exit. For information on how MIME types are detected, consult the [MIME types](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) section. |
+| | `--mime-type FILE...` | (Since 1.28.5) Print the MIME type of the specified files and exit. For information on how MIME types are detected, consult the [MIME types](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) section. |
 | | `--mimelist-file=FILE` | Set `FILE` as [Lira's](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) configuration file. |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media). |
 | | `--no-bold` | Disable bold colors. |
@@ -485,7 +485,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--prop-fields=FORMAT` | Set a custom format string for the long view. Consult the [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) section for information on how to construct this format string. |
 | | `--ptime-style=STYLE` | Date/time style used by the `p/pp` command. See the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) for information about available styles. |
 | | `--readonly` | Run in [read-only mode](https://github.com/leo-arch/clifm/wiki/Specifics#read-only-mode). |
-| | `--report-cwd`  | (since 1.23.11) Report the current directory to the underliying terminal (via the OSC-7 escape sequence, not supported by all terminals). |
+| | `--report-cwd`  | (Since 1.23.11) Report the current directory to the underliying terminal (via the OSC-7 escape sequence, not supported by all terminals). |
 | | `--rl-vi-mode` | Set readline to `vi` editing mode (defaults to `emacs` editing mode). |
 | | `--secure-cmds` | Sanitize commands sent to the OS to minimize the danger of command injection when running in untrusted environments. Consult the [secure commands section](https://github.com/leo-arch/clifm/wiki/Specifics#b-secure-commands). |
 | | `--secure-env` | Run **clifm** in a secure environment (regular mode). Consult the [secure environment section](https://github.com/leo-arch/clifm/wiki/Specifics#a-secure-environment). |
@@ -498,7 +498,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--stat FILE...` | Run the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE(s) and exit. |
 | | `--stat-full FILE...` | Short for `--stat --dereference --total-size`. |
 | | `--time-style=STYLE` | Date/time style used in long view. See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
-| | `--tabmode=MODE` | (since 1.26.1) Set [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) mode. Supported values: `fzf`, `fnf`, `smenu`, `standard`. Deprecated flags: `--fzftab`, `--fnftab`, `--smenutab`, and `--stdtab`. |
+| | `--tabmode=MODE` | (Since 1.26.1) Set [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) mode. Supported values: `fzf`, `fnf`, `smenu`, `standard`. Deprecated flags: `--fzftab`, `--fnftab`, `--smenutab`, and `--stdtab`. |
 | | `--trash-as-rm` | Make the `r` command [trash files](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) instead of removing them. |
 | | `--unicode` | By default, Unicode decorations are used if Unicode support is detected. Use this option to force Unicode decorations even if no support is detected. |
 | | `--virtual-dir=DIR` | Use `DIR` as **clifm**'s [virtual directory](https://github.com/leo-arch/clifm/wiki/Advanced#virtual-directories). |
@@ -540,7 +540,7 @@ In addition to the standard shell expansions, such as variables,<sup>1</sup> [al
 | `,` | A single comma expands to the pinned directory. | `c =o ,` will copy all other-writable files in the current directory to the pinned directory. | [Pin a directory](https://github.com/leo-arch/clifm/wiki/Introduction#pin) | 
 | regex | Regular expressions expand to all matching filenames | `br ^doc.*` will bulk rename all filenames starting with `doc`. | [Wildcards and regex](https://github.com/leo-arch/clifm/wiki/Advanced#wildcards-and-regex) |
 | Fastback | Quickly change to any parent directory using a series of dots. | `...` or `......`. | [Fastback](https://github.com/leo-arch/clifm/wiki/Introduction#fastback) |
-| `mnt:` | (since 1.28.8) Expands to the directory used to mount archives (ZIP, ISO, etc) | `cd mnt:` | [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives) |
+| `mnt:` | (Since 1.28.8) Expands to the directory used to mount archives (ZIP, ISO, etc) | `cd mnt:` | [Archiving](https://github.com/leo-arch/clifm/wiki/Advanced#archives) |
 
 > [!TIP]
 > Needless to say, combinations are possible. For example, the command `c sel b:work @image =L 1-3 ,` will copy all selected files, the bookmark named `work`, all images, broken symbolic links in the current directory, and files with ELNs 1 through 3 to the pinned directory.
@@ -1514,7 +1514,7 @@ To prevent a directory from being added to the jump database (including the dire
 To mark a directory as permament (indefinitely keep it in the database), follow any of these procedures:
 
 a. Bookmark it.\
-b. (since version `1.17`) Edit the jump database (via either `je` or `j --edit`) and prepend a plus sign (`+`) to the corresponding entry. Example:
+b. (Since version `1.17`) Edit the jump database (via either `je` or `j --edit`) and prepend a plus sign (`+`) to the corresponding entry. Example:
 
 ```sh
 4690:1660605257:1707070662:/home/user
@@ -2298,8 +2298,7 @@ This function is only available for graphical environments.
 | --- | --- | --- |
 | <kbd>Ctrl+a</kbd>, <kbd>Home</kbd> | Move the cursor to the beginning of the line | |
 | <kbd>Ctrl+e</kbd>, <kbd>End</kbd> | Move the cursor to the end of the line | |
-| <kbd>Ctrl+Alt+j</kbd> | Switch to the vi editing mode (since 1.24.4 this keybinding toggles the vi mode and <kbd>Ctrl+Alt+e</kbd> is unset) | `toggle-vi-mode` (since 1.24.4) |
-| <kbd>Ctrl+Alt+e</kbd> | Switch back to emacs mode (disabled since 1.24.4) | |
+| <kbd>Ctrl+Alt+j</kbd> | Toggle the vi editing mode |
 | <kbd>Ctrl+f</kbd> | Move the cursor one character right, or accept the given suggestion if available | |
 | <kbd>Ctrl+b</kbd> | Move the cursor one character left | |
 | <kbd>Ctrl+k</kbd> | Delete line starting form current cursor position | |
