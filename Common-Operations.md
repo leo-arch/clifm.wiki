@@ -386,13 +386,15 @@ ls -l sel
 ```
 to print the properties of _all_ selected files
 
-**Note**: If there is a file named `sel` in the current directory, use `./sel` to distinguish it from the `sel` keyword. For example, enter `p ./sel` to tell **clifm** that you want to get the properties of the file named `sel` rather than the properties of the currently selected files.
+> [!TIP]
+> The `s:` construct can also be used in place of `sel`. For example, `r s:`, to remove all selected files.
 
-The `s:` construct can also be used in place of `sel`. For example, `r s:` to remove all selected files.
+> [!NOTE]
+> If there is a file named `sel` in the current directory, use `./sel` to distinguish it from the `sel` keyword. For example, enter `p ./sel` to tell **clifm** that you want to get the properties of the file named `sel` rather than the properties of the currently selected files.
 
 #### 2.1 Operating on _specific_ selected files
 
-If using tab completion in fzf mode, you can operate _specific_ selected files as follows: 
+If using tab completion in fzf mode, you can operate on _specific_ selected files as follows: 
 
 ```sh
 CMD sel<TAB>
@@ -412,36 +414,15 @@ s:<TAB>
 
 The list of selected files will be displayed. Choose one or more of them (use <kbd>TAB</kbd> to mark entries) to operate only on those specific files. For example, to print the file properties of some specific selected files: `p sel<TAB>`, select the files you want via <kbd>TAB</kbd>, press <kbd>Enter</kbd> or <kbd>Right</kbd> (marked files will be inserted into the command line), and the press <kbd>Enter</kbd> to run the command, as usual.
 
-The [fzfsel plugin](https://github.com/leo-arch/clifm/blob/master/plugins/fzfsel.sh) (invoked via the `*` action name) can be used as well:
-
-```sh
-* ls -l
-```
-
-The user will be prompted to mark some selected files (you need to install `FZF` first), which then will be passed as parameters to the corresponding command, in this case `ls -l`.
-
-If you need to specify a specific position for marked selected files in your command, use the `%f` placeholder as follows:
-
-```sh
-* cp %f /misc/docs
-```
-
-Marked selected files will be inserted in the place of `%f`. If `%f` is not specified, marked files will be inserted at the end of your command.
-
 #### 2.2 Deselecting files
-There are several ways of deselecting files, all of them involving the `ds` command:
 
-**a**. Enter `ds`: you'll be prompted to select files to be deselected. To deselect all selected files at once, enter `ds *` or press <kbd>Alt+d</kbd>.
+The `ds` command is used to deselect files.
 
-**b**. Type `ds <TAB>`: if running in FZF mode, you'll see the list of currently selected files. Mark (using the <kbd>TAB</kbd> key) those files to be deselected and then press <kbd>Enter</kbd>.
+Enter `ds`: you'll be prompted to select files to be deselected.
 
-**c**. Via the `fzfdesel` plugin, bound by default to the `**` action. To invoke this plugin, enter `**`. Here you can fuzzy search/filter  selected files and easily mark those you want for deselection. You can mark individual files, all of them, just as invert the current selection. Once done, press <kbd>Enter</kbd>.
+To deselect all files at once, enter `ds *` or press <kbd>Alt+d</kbd>.
 
-**NOTE**: Given the flexibility of `fzfdesel`, you might want to replace the `ds` command by this plugin. To do so, edit the configuration file (<kbd>F10</kbd> or `edit`) and create the corresponding alias:
-
-```sh
-ds='**'
-```
+Also, you can use tab completion by just typing `ds <TAB>`: you'll see the list of currently selected files. Mark (using the <kbd>TAB</kbd> key) those files to be deselected, and then press <kbd>Enter</kbd>.
 
 ---
 
