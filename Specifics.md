@@ -199,7 +199,6 @@ The following is the list of options provided by the configuration file:
 | `FileCounter` | _true_ | Display the number of files contained by a directory next to the directory name (see the [interface section](https://github.com/leo-arch/clifm/wiki/Introduction#interface)). However, this feature might slow things down when, for example, listing files on a remote server. The file counter can be disabled here, via the `--no-file-counter` option, or using the [`fc` command](https://github.com/leo-arch/clifm/wiki/Introduction#fc) while in the program itself. The `Classify` option must be set to `true`. |
 | `Filter` | _unset_ | Use a regular expression to [filter filenames](https://github.com/leo-arch/clifm/wiki/Advanced#file-filters) when listing files. Example: `!.*~$` to exclude backup files (ending with ~), or `^\.` to list only hidden files. |
 | `FollowSymlinks` | _true_ | Dereference symbolic links when listing files. |
-| `FullDirSize` | _false_ | Display recursive directory sizes (long view only). |
 | `FuzzyMatching` | _true_ | Enable fuzzy matching for filename/path completions and suggestions. |
 | `FuzzyAlgorithm` | _2_ | Either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Bear in mind, however, that `2` will falback to `1` if the qeury string contains no Unicode characters. |
 | `FzfPreview` | _true_ | Enable file previews for tab completion ([fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#expansions-completions-and-suggestions) only) via [`shotgun`](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun). Set to `hidden` to start with the preview window hidden (toggle it via <kbd>Alt+p</kbd>). |
@@ -262,6 +261,7 @@ The following is the list of options provided by the configuration file:
 | `TimestampMark` | _false_ | Append an `a`, `b`, `c`, or `m` to timestamps (long view only) to indicate the kind of timestamp, i.e.  access, birth, status change, or modification time respectively. If using relative times, uppercase letters are used instead. |
 | `TimeStyle` | `%b %e %H:%M` for recent files (< 6 months), or `%b %e  %Y` | Style used to print times/dates in long view mode. See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
 | `Tips` | _true_ | Print a usage tip at startup. |
+| `TotalSize` | _false_ | Display recursive directory sizes (long view only). Note: Before 1.28.11, this option was named `FullDirSize`. |
 | `TrashAsRm` | _false_ | If set to _true_, the [`r` command](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) executes `trash` (see the [Trashing files page](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files)) instead of the `rm` shell command to prevent accidental deletions. |
 | `TrashForce` | _false_ | If set to _true_, do not ask for confirmation when trashing files. |
 | `TruncateNames` | _true_ | Truncate filenames longer than `MaxFilenameLen`. |
