@@ -240,7 +240,8 @@ Only two commands are involved: [t (standing for `trash`)](https://github.com/le
 **<sup>2<sup>** The user will be presented with a screen to chose files to be removed from the trash can. Tab completion is also available: `t del <TAB>` \
 **<sup>3<sup>** The user will be presented with a screen to chose files to be restored to their original location. Tab completion is also available: `u <TAB>`
 
-**NOTE**: In order to prevent accidental deletions, the [remove command (r)](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) could be instructed to always trash files instead of simply remove them. To achieve this use the `--trash-as-rm` command line option or the `TrashAsRm` option in the configuration file.
+> [!NOTE]
+> In order to prevent accidental deletions, the [remove command (`r`)](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) can be instructed to always trash files instead of removing them. To achieve this use the `--trash-as-rm` command line option or the `TrashAsRm` option in the configuration file.
 
 ## Selection
 
@@ -260,9 +261,9 @@ The syntax of the `s` command is this:
 s, sel FILE... [(!)PATTERN] [-(d|f|l|s|p|b|c|r|R)] [:PATH]
 ```
 
-If not in light mode,<sup>1</sup> once a file is selected, and if the file is in the current working directory, the corresponding filename will be marked with an asterisk (colored according to the value of `li` in the color scheme file - by default bold green), at the left of the filename (and at the right of its ELN).
+Once a file is selected, and provided it is located in the current directory, the corresponding filename will be marked with an asterisk (colored according to the value of `li` in the color scheme file - by default bold green), at the left of the filename (and at the right of its ELN).<sup>1</sup>
 
-<sup>1</sup> _Selected files are tracked via device and inode numbers, obtained via a call to **stat**(2). But since in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) all calls to this function are avoided for performance reasons, tracking selected files is not possible_.
+<sup>1</sup> _Selected files are tracked using device and inode numbers, obtained via **stat**(2). But since in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) all calls to this function are avoided for performance reasons, tracking selected files is not possible_.
 
 The `s` command allows you to send one or multiple elements (either files or directories) to the `Selection Box`. `sel` accepts individual elements, range of elements, say 1-6, filenames and paths, just as wildcards (globbing) and regular expressions. Example:
 
