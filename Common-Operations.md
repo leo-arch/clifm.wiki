@@ -260,13 +260,13 @@ Three commands are used to control file selections:
 The `s` command is used to select files (send them to the `Selection Box`). \
 The syntax of this command is as follows:
 
-```
+```sh
 s, sel FILE... [(!)PATTERN] [-(d|f|l|s|p|b|c|r|R)] [:PATH]
 ```
 
 In its most basic form, selection is performed by simply specifying the desired files:
 
-```
+```sh
 s file1 file2
 ```
 
@@ -276,6 +276,10 @@ s file1 file2
 s 1 4-10 ^r file* filename /path/to/filename
 ```
 
+To deselect files, use the [`ds` command](#22-deselecting-files).
+
+To list currently selected files, use the [`sb` command](https://github.com/leo-arch/clifm/wiki/Introduction#sb-selbox) (or press <kbd>Alt+s</kbd>).
+
 > [!NOTE]
 > Once a file is selected, and provided it is located in the current directory, the corresponding filename will be marked with an asterisk (colored according to the value of `li` in the color scheme file - by default bold green), at the left of the filename (and at the right of its ELN).
 >
@@ -284,13 +288,18 @@ s 1 4-10 ^r file* filename /path/to/filename
 > [!TIP]
 > Glob and regular expressions can be used together. For example:
 >
->```sh
->s ^[r|R].*d$ /etc/*.conf
->```
+> ```sh
+> s ^[r|R].*d$ /etc/*.conf
+> ```
 >
->will select all files starting with either `r` or `R` and ending with `d` in the current working directory, plus all `.conf` files in the `/etc` >directory. However, this use is discouraged if both patterns refer to the same directory, since the second one might override the result of the >first one.
+> will select all files starting with either `r` or `R` and ending with `d` in the current working directory, plus all `.conf` files in the `/etc` directory. However, this use is discouraged if both patterns refer to the same directory, since the second one might override the result of the first one.
 >
 > It is important to note that **glob expressions are evaluated before regular expressions**, in such a way that any pattern that could be understood by both kinds of pattern matching mechanisms will be evaluated first according to the former, that is, as a glob expression. For example, `.*`, as regular expression, should match all files. However, since glob expressions are evaluated first, it will only match hidden files (files starting with a dot). To select all files using a glob expression, try `.* *`, or, with a regular expression: `^` or `(.*?)`. The keyboard shortcut <kbd>Alt+a</kbd> is also available to perform the same operation.
+
+> [!TIP]
+> The Selection Box is accessible to different instances of the program, provided they run under the same profile (see the [profiles section](https://github.com/leo-arch/clifm/wiki/Specifics#profiles)). By default, indeed, each profile keeps a **private** Selection Box, being thus not accessible to other profiles.
+>
+> You can nonetheless modify this behavior using the `ShareSelbox` option in the configuration file (or the `--share-selbox` command-line switch). If `ShareSelbox` is enabled, selected files are stored in `~/.config/clifm/selbox.clifm`. Otherwise, the corresponding profiles directory is used instead: `~/.config/clifm/profiles/PROFILE/selbox.clifm` (this is the default).
 
 #### Further filtering the selection
 
@@ -300,7 +309,14 @@ Selections can be further filtered by indicating the desired file type. For inst
 s ^ -d
 ```
 
-will select all **directories** (`-d`) in the current directory
+will select all **directories** (`-d`) in the current directory, just as
+
+```sh
+s ^ -l :~
+```
+
+will select all symbolic links in the home directory.
+
 
 > [!NOTE]
 > For available file-type filters consult the [search section](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching).
@@ -351,12 +367,7 @@ s *.pdf -r
 To start the selection from a specific directory, specify it as a second parameter: `s *.pdf -r dir/` (if no directory is specified, the current directory is assumed). Also, to use a regular expression instead of wildcards, use the `-R` parameter (e.g., `s ^d.*s$ -R`). 
 
 > [!NOTE]
-> Bear in mind that when using recursive selection, file-type specification and inverse selection is not supported. Also, only a single pattern is allowed.
-
-> [!TIP]
-> The Selection Box is accessible to different instances of the program, provided they use the same profile (see the [profiles section](https://github.com/leo-arch/clifm/wiki/Specifics#profiles)). By default, indeed, each profile keeps a private Selection Box, being thus not accessible to other profiles. You can nonetheless modify this behavior via the `ShareSelbox` option in the configuration file. If the `ShareSelbox` option is enabled, selected files are stored in `~/.config/clifm/selbox.clifm`. Otherwise, the corresponding profiles directory is used instead: `~/.config/clifm/profiles/PROFILE/selbox.clifm` (this is the default).
-
-Use the `sb` command (or <kbd>Alt+s</kbd>) to show the entries currently contained in the `Selection Box`.
+> Bear in mind that when using recursive selection, file-type filtering and inverse selection is not supported. Also, only a single pattern is allowed.
 
 ### 2. Operating on selected files
 <p align="center"><img src="https://i.postimg.cc/TwdZxYb1/sel.gif"></p>
@@ -381,7 +392,7 @@ The `s:` construct can also be used in place of `sel`. For example, `r s:` to re
 
 #### 2.1 Operating on _specific_ selected files
 
-If using tab completion in fzf mode, you can operate only on _some_ selected files as follows: 
+If using tab completion in fzf mode, you can operate _specific_ selected files as follows: 
 
 ```sh
 CMD sel<TAB>
@@ -393,7 +404,7 @@ The `s:` construct can be used as well. For example,
 CMD s:<TAB>
 ```
 
-Unlike `sel`, however, this construct can be used as first word (i.e. it does not need to be preceded by a command). For example, to list all selected files type
+Unlike the `sel` keyword, however, this construct can be used as first word (i.e. it does not need to be preceded by a command). For example, to list all selected files type
 
 ```
 s:<TAB>
