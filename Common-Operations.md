@@ -387,7 +387,12 @@ ls -l sel
 to print the properties of _all_ selected files
 
 > [!TIP]
-> The `s:` construct can also be used in place of `sel`. For example, `r s:`, to remove all selected files.
+> The `s:` construct can also be used in place of `sel`. For example, `r s:`, to remove all selected files.\
+> Unlike the `sel` keyword, however, this construct can be used as first word (i.e., it does not need to be preceded by a command). For example, to list all selected files type
+>
+>```sh
+>s:<TAB>
+>```
 
 > [!NOTE]
 > If there is a file named `sel` in the current directory, use `./sel` to distinguish it from the `sel` keyword. For example, enter `p ./sel` to tell **clifm** that you want to get the properties of the file named `sel` rather than the properties of the currently selected files.
@@ -398,18 +403,6 @@ If using tab completion in fzf mode, you can operate on _specific_ selected file
 
 ```sh
 CMD sel<TAB>
-```
-
-The `s:` construct can be used as well. For example,
-
-```sh
-CMD s:<TAB>
-```
-
-Unlike the `sel` keyword, however, this construct can be used as first word (i.e. it does not need to be preceded by a command). For example, to list all selected files type
-
-```
-s:<TAB>
 ```
 
 The list of selected files will be displayed. Choose one or more of them (use <kbd>TAB</kbd> to mark entries) to operate only on those specific files. For example, to print the file properties of some specific selected files: `p sel<TAB>`, select the files you want via <kbd>TAB</kbd>, press <kbd>Enter</kbd> or <kbd>Right</kbd> (marked files will be inserted into the command line), and the press <kbd>Enter</kbd> to run the command, as usual.
