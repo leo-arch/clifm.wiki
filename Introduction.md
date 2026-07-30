@@ -593,7 +593,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `cs` | `colorschemes` | _[edit [APP]] [name] [preview] [check-ext] [COLORSCHEME]_ | List, set or edit color schemes | `cs nord` (change color scheme to `nord`) | [Here](#cs-colorschemes) |
 | `d` | `dup` | _FILE..._ | Duplicate files | `d file1 file2` | [Here](#d-dup) |
 | `dh` | | _[STRING] [PATH] [!ELN]_ | Access the directory history list | `dh <TAB>` | [Here](#dh) |
-| `ds` | `desel` | _[*, a, all] [FILE ...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt+d</kbd> | [Here](#ds-desel) |
+| `ds` | `desel` | _[*, a, all] [FILE...]_ | Deselect one or more selected files | `ds *` - <kbd>Alt+d</kbd> | [Here](#ds-desel) |
 | `exp` | | _[FILE...]_ | Export _FILE(s)_ to a temporary file | `exp sel` - <kbd>Ctrl+Alt+e</kbd> | [Here](#exp) |
 | `ext` | | _[on, off, status]_ | Toggle external commands on/off | `ext off` | [Here](#ext) |
 | `f` |  `forth`  | _[h, hist] [clear] [!ELN]_ | Move forward in the directory history list | `f` - <kbd>Shift+Right</kbd> or <kbd>Alt+k</kbd> | [Here](#f-forth) |
@@ -1295,17 +1295,17 @@ Finally, if an absolute path is passed as first parameter, `dh` works just as th
 
 #### **ds, desel**
 
-Arguments: **[*, a, all] [FILE ...]**
+Arguments: **[*, a, all] [FILE...]**
 
 Deselect one or more selected files.
 
-If no parameter is provided, the user is prompted to either mark entries to be deselected or to edit the selections file via a text editor to manually deselect files.
+If no parameter is provided, the user is prompted to either mark entries to be deselected or to edit the selections file via a text editor (to manually deselect files).
 
-Use `*`, `a` or `all` to the function to deselect all selected files at once. E.g.: `ds *`.
+Use `*`, `a` or `all` to deselect all files at once. E.g., `ds *`.
 
-You can also pass the filename(s) (or ELNs) to be deselected as a parameter. For example: `ds myfile 24`.
+You can also directly pass the files to be deselected as a parameters. For example, `ds myfile 24`.
 
-Tab completion is available for this command.
+Tab completion is available for this command. Type `ds <TAB>`, select the files to be deselected (with the <kbd>Tab</key>), and then press <kbd>Enter</kbd>.
 
 ---
 
