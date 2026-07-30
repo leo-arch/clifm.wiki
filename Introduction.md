@@ -1305,7 +1305,7 @@ Use `*`, `a` or `all` to deselect all files at once. E.g., `ds *`.
 
 You can also directly pass the files to be deselected as a parameters. For example, `ds myfile 24`.
 
-Tab completion is available for this command. Type `ds <TAB>`, select the files to be deselected (with the <kbd>Tab</key>), and then press <kbd>Enter</kbd>.
+Tab completion is available for this command. Type `ds <TAB>`, select the files to be deselected (with the <kbd>Tab</kbd> key), and then press <kbd>Enter</kbd>.
 
 ---
 
