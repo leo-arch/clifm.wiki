@@ -21,11 +21,11 @@ The expression `ELN` is crucial for **clifm**.<sup>1</sup> It stands for `Entry 
 
 <p align="center"><img src="https://i.postimg.cc/zfZrsrpH/elns.png" /></p>
 
-we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its filename or its ELN: `Documents` or just `5`. Tab completion is available to automatically expand a given ELN into its corresponding filename (minimizing thus the chances of inadvertently operating on the wrong file(s)).
+we see that the ELN corresponding to the `Documents` directory is `5`. So, we can change to this directory either using its filename or its ELN: `Documents` or just `5`. Tab completion is available to automatically expand a given ELN into its corresponding filename (minimizing thus the chances of inadvertently operating on the wrong file).
 
 Entering `Documents` is thus equivalent to entering just `5`: both will `cd` to the `Documents` directory.
 
-Of course, any file operation (be it internal or external) could be used instead. For example:
+Of course, any file operation (be it internal or external) can be used instead. For example:
 
 ```sh
 s5
@@ -39,14 +39,14 @@ to remove the directory
 
 **NOTE**: In the case of internal commands, ELNs could be written **fused** to the command name, as in this case (`s5` indeed is equivalent to `s 5`). However, this does not apply to external commands.
 
-or, using now a shell, external command:
+or, using now a shell command:
 
 ```sh
 diff 5 6
 ```
-to compare two files, in this case `Documents` and `Downloads` directories.
+to compare two files, in this case the `Documents` and `Downloads` directories.
 
-**ELN ranges** are also understood:
+**ELN ranges** are also supported:
 
 ```sh
 s 1-5 9-12
@@ -60,17 +60,16 @@ file 3-7
 
 to run **file**(1) over files from 3 through 7.
 
-The second field of the range can be omitted (since version 1.15.11), in which case the ELN of the last listed filename is assumed. For example, provided there are 100 listed files, `s1-` will select all files (this command is equivalent to `s1-100` or `s *`).
+The second field of the range can be omitted (since version 1.15.11), in which case the ELN of the last listed filename is assumed. For example, provided there are 100 listed files, `s25-` will select files from 25 through 100 (this command is equivalent to `s25-100`).
 
-
-Since ranges, just as ELNs, could be a bit tricky, tab completion is available to make sure that this particular range actually includes the desired filenames.
+Since ranges, just as ELNs, can be a bit tricky, tab completion is available to make sure that this particular range actually includes the desired filenames (e.g., `s 1-7`<TAB>). Bear in mind that tab completion does not work for fused parameters.
 
 <sup>1</sup> As far as I know, the first file manager to implement this notion of `ELN` (though not called as such), was [nffm](https://github.com/mariostg/nffm). The project is sadly no longer maintained.
 
 ---
 
 ### Completions and suggestions
-For filenames and ELNs, and ELN ranges **tab completion** is available. The procedure is as straightforward as well known:
+For filenames, ELNs, and ELN ranges, **tab completion** is available. The procedure is as straightforward as well known:
 
 `5` -> <kbd>TAB</kbd> -> `Documents`
 
