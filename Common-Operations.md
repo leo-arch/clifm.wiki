@@ -234,11 +234,11 @@ Only two commands are involved: [t (standing for `trash`)](https://github.com/le
 | Permanently remove some trashed files<sup>2</sup> | `t del` | 
 | Restore all trashed files | <kbd>Ctrl+Alt+u</kbd> |
 | Restore some trashed files<sup>3</sup> | `u`
-| Empty the trash can | `t clear` or `t empty` |
+| Empty the trash can | `t empty` |
 
 **<sup>1<sup>** The Trash directory is `$XDG_DATA_HOME/Trash`, falling back to `$HOME/.local/share/Trash`. To set an alternative trash directory use the `-T,--trash-dir` command line option. \
-**<sup>2<sup>** The user will be presented with a screen to chose files to be removed from the trash can. Tab completion is also available: `t del` <kbd>TAB</kbd> \
-**<sup>3<sup>** The user will be presented with a screen to chose files to be restored to their original location. Tab completion is also available: `u` <kbd>TAB</kbd>
+**<sup>2<sup>** The user will be presented with a screen to chose files to be removed from the trash can. Tab completion is also available: `t del <TAB>` \
+**<sup>3<sup>** The user will be presented with a screen to chose files to be restored to their original location. Tab completion is also available: `u <TAB>`
 
 **NOTE**: In order to prevent accidental deletions, the [remove command (r)](https://github.com/leo-arch/clifm/wiki/Introduction#c-l-e-edit-m-md-r) could be instructed to always trash files instead of simply remove them. To achieve this use the `--trash-as-rm` command line option or the `TrashAsRm` option in the configuration file.
 
