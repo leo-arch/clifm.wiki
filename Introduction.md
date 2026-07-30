@@ -439,7 +439,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--data-dir=DIR` | Load data files, such as plugins, color schemes, and default configuration files, from `DIR`. Usually, this directory is `/usr/local/share` or `/usr/share`. |
 | | `--desktop-notifications[=STYLE]` | Set the [desktop notifications](https://github.com/leo-arch/clifm/wiki/Specifics#desktop-notifications) style. Supported values: `kitty`, `system` or `false` (prior to version 1.23.4, this option takes no value and defaults to `system`). |
 | | `--disk-usage` | Show disk usage of the filesystem where the current directory resides, in the form `FREE/TOTAL (FREE %) TYPE DEVICE`. |
-| | `--full-dir-size` | Display recursive directory sizes ([long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)/`--stat` only). |
+| | `--total-size` | Display recursive directory sizes ([long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)/`--stat` only). Before 1.28.11, this option was named `--full-dir-size`. |
 | | `--fuzzy-algo` | Fuzzy matching algorithm: either `1` (faster, but not Unicode aware) or `2` (slower, Unicode aware). Defaults to `2`. |
 | | `--fuzzy-matching` | Enable fuzzy matching for filename/path completions and suggestions. |
 | | `--fzfpreview-hidden` | Enable [file previews for tab completion](https://github.com/leo-arch/clifm/wiki/Advanced#shotgun) (fzf mode only) with the preview window hidden (toggle it via <kbd>Alt+p</kbd>). |
@@ -500,7 +500,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--smenutab` | Use smenu for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). **Deprecated**: Use `--tabmode=smenu` instead. |
 | | `--sort-reverse` | Sort in reverse order, for example: z-a instead of a-z (being this latter the default order). |
 | | `--stat FILE...` | Run the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop) on FILE(s) and exit. |
-| | `--stat-full FILE...` | Short for `--stat --dereference --full-dir-size`. |
+| | `--stat-full FILE...` | Short for `--stat --dereference --total-size`. |
 | | `--stdtab` | Use the standard mode (readline) for [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion). **Deprecated**: Use `--tabmode=standard` instead. |
 | | `--time-style=STYLE` | Date/time style used in long view. See [Time styles](https://github.com/leo-arch/clifm/wiki/Common-Operations#time-styles) for more information. |
 | | `--tabmode=MODE` | (since 1.26.1) Set [tab completion](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) mode. Supported values: `fzf`, `fnf`, `smenu`, `standard`. |

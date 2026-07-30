@@ -1388,7 +1388,7 @@ Leave `inotiofywait` running and then launch **clifm** as usual (in stealth mode
 
 ## Disk usage analyzer
 
-When running in disk usage analyzer mode (`-t, --disk-usage-analyzer` or <kbd>Alt+Tab</kbd> / <kbd>Ctrl+Alt+i</kbd>) **clifm** allows you to navigate the files system having file sizes for each entry in the current directory in view: here you can operate on files as usual, for example, removing unneeded/old large files. It is equivalent to `--long-view --sort=size --full-dir-size --no-dirs-first`.
+When running in disk usage analyzer mode (`-t, --disk-usage-analyzer` or <kbd>Alt+Tab</kbd> / <kbd>Ctrl+Alt+i</kbd>) **clifm** allows you to navigate the files system having file sizes for each entry in the current directory in view: here you can operate on files as usual, for example, removing unneeded/old large files. It is equivalent to `--long-view --sort=size --total-size --group-dirs=false`.
 
 The total size of the current directory, plus the name and size of the largest file, will be printed after the list of files.
 
