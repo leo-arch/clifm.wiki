@@ -19,6 +19,7 @@
 [Command-line expansions](https://github.com/leo-arch/clifm/wiki/Introduction#command-line-expansions) \
 [Commands](https://github.com/leo-arch/clifm/wiki/Introduction#commands-short-summary) \
 [Keybindings](https://github.com/leo-arch/clifm/wiki/Introduction#keybindings) \
+[Basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples) \
 [FAQ](https://github.com/leo-arch/clifm/wiki/FAQ)
 
 ---
@@ -34,8 +35,7 @@
 [Bookmarks](https://github.com/leo-arch/clifm/wiki/Common-Operations#bookmarks) \
 [Trash](https://github.com/leo-arch/clifm/wiki/Common-Operations#trashing-files) \
 [Archives](https://github.com/leo-arch/clifm/wiki/Advanced#archives) \
-[File details/Long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details) \
-[Basic usage examples](https://github.com/leo-arch/clifm/wiki/Common-Operations#basic-usage-examples)
+[File details/Long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)
 
 ---
 ## **Clifm** specifics
