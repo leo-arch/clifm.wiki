@@ -459,7 +459,6 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--no-cd-auto` | By default, **clifm** changes directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or filename (e.g. `12` instead of `cd 12`). This option forces the use of `cd`. |
 | | `--no-classify` | Do not append file type indicators.<sup>2</sup> |
 | | `--no-clear-screen` | Do not clear the screen before listing files. |
-| | `--no-color` | **Deprecated** since 1.28.11. Use `--color=never` instead. |
 | | `--no-dereference` | Do not follow symbolic links when listing files. This option overrides `--colorize-symlinks-as-target`. |
 | | `--no-file-cap` | Do not check for file capabilities when listing files. |
 | | `--no-file-ext` | Do not check files extensions when listing files. |
