@@ -568,25 +568,25 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 
 | Short format | Long format | Options | Short description | Example | Full description |
 | --- | --- | --- | --- | --- | --- |
-| `...` | | | This is the fastback function, which allows you to quickly change to any parent directory | `... > ~/Dowloads` | [Here](#fastback) |
-| | | _FILE/DIR_ | Open _FILE_ or change to _DIR_. Auto-open (`ao`) and autocd (`acd`) must be set to on (default) | `/media` or `12` (provided `12` is a valid ELN) | [Here](#filedir) |
+| `...` | | | Change to any parent directory | `... > ~/Dowloads` | [Here](#fastback) |
+| | | _FILE/DIR_ | Open _FILE_ or change to _DIR_. Auto-open (`ao`) and autocd (`acd`) must be set to on (default) | `/media` or `12` (provided `12` is a valid [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns)) | [Here](#filedir) |
 | `/` | | _PATTERN [-filetype] [-x] [DIR]_ | Search for files | `/*.png` | [Here](#pattern) |
 | `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell | `;chmod 644 file` | [Here](#cmd-cmd) |
-| `ac`, `ad` | | _ELN/FILE..._ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl+Alt+a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad) |
+| `ac`, `ad` | | _FILE..._ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl+Alt+a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad) |
 | `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | `acd off` | [Here](#acd-autocd) |
 | | `actions` | _[list] [edit [APP]]_ | List actions or edit the actions file | `actions edit` | [Here](#actions) |
 | | `alias` | _[import FILE] [list] [NAME]_ | Print, list, or import aliases from FILE | `alias import ~/.bashrc` | [Here](#alias) |
 | `ao` | `auto-open` | _[on, off, status]_ | Toggle auto-open on/off | `ao off` | [Here](#ao-auto-open) |
 | | `auto` | _[list] [unset] [OPTION=VALUE],..._ | Set a temporary autocommand for the current directory | `auto lv=1,cs=nord` | [Here](#auto) |
 | `b` | `back` | _[h, hist] [clear] [!ELN]_ | Go back to the previously visited directory | `b` - <kbd>Shift+Left</kbd> or <kbd>Alt+j</kbd> | [Here](#b-back) |
-| `bb` | `bleach` | _ELN/FILE..._ | Rename filenames using only ASCII characters | `bb Downloads/*` | [Here](#bb-bleach) |
+| `bb` | `bleach` | _FILE..._ | Rename filenames using only ASCII characters | `bb Downloads/*` | [Here](#bb-bleach) |
 | `bd` | | _NAME_ | Change to parent directory matching _NAME_ | `bd git` | [Here](#bd) |
 | `bl` | | _ELN/FILE..._ | Create symbolic links (in the current directory) for each specified file | `bl file file2 dir/ 23` | [Here](#bl) |
 | `bm` | `bookmarks` | _[a, add PATH] [d, del] [edit] [NAME]_ | Manage bookmarks | `bm mybookmark` - <kbd>Alt+b</kbd> | [Here](#bm-bookmarks) |
-| `br` | `bulk` | _ELN/FILE... [:EDITOR]_ | Bulk rename files | `br sel` | [Here](#br-bulk) |
+| `br` | `bulk` | _FILE... [:EDITOR]_ | Bulk rename files | `br sel` | [Here](#br-bulk) |
 |  `c`, `m`, `r`, `md` | | | Copy, move/rename, delete files, and create directories respectively | `m 34 2` (move the file whose ELN is `34` to the directory whose ELN is `2`) | [Here](#c-m-md-r) |
 | | `colors` | | Print the list of currently used color codes | `colors` | [Here](#colors) |
-| `cd` | | _[ELN/DIR]_ | Change directory to _ELN/DIR_ | `cd 2` or `cd mydir` | [Here](#cd) |
+| `cd` | | _[DIR]_ | Change directory to _ELN/DIR_ | `cd 2` or `cd mydir` | [Here](#cd) |
 | `cl` | `columns` | _[on, off]_ | Toggle columned file listing | `cl off` | [Here](#cl-columns) |
 | `cmd` | `commands` | | Jump to the COMMANDS section in the manpage | `cmd` | [Here](#cmd-commands) |
 | | `config` | _[edit [APP]] [dump] [reset] [reload]_ | Open/edit the main configuration file | `config edit` - <kbd>F10</kbd> | [Here](#config) |
@@ -619,10 +619,10 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `msg` | `messages` | _[clear]_ | List or clear program messages | `msg clear` - <kbd>Alt+t</kbd> | [Here](#msg-messages) |
 | `n` | `new` | _[FILE DIR/]_ | Create new files and/or directories | `n file` or `n dir/` - <kbd>Alt+n</kbd> | [Here](#n-new) |
 | | `net` | _[NAME] [list] [edit [APP]] [m, mount NAME] [u, unmount NAME]_ | Manage remote filesystems | `net mount smb_work` | [Here](#net) |
-| `o` | `open` | _ELN/FILE [APPLICATION]_ | Open _FILE_ | `o5` | [Here](#o-open) |
+| `o` | `open` | _FILE [APPLICATION]_ | Open _FILE_ | `o5` | [Here](#o-open) |
 | `oc` | | _FILE..._ | Interactively change files ownership | `oc file.txt` | [Here](#oc) |
 | | `opener` | _[default] [APPLICATION]_ | Set opener to _APPLICATION_ (or `Lira` if set to `default`) | `opener xdg-open` | [Here](#opener) |
-| `ow` | | _ELN/FILE [APPLICATION]_ | Open _FILE_ with selected application | `ow 5` | [Here](#ow)
+| `ow` | | _FILE [APPLICATION]_ | Open _FILE_ with selected application | `ow 5` | [Here](#ow)
 | `p` | `prop` | _FILE..._ | Print file properties for _FILE_ | `p34` or `p34-36 40` | [Here](#p-prop) |
 | | `path`, `cwd` | | Print the current working directory. | `cwd` | [Here](#path-cwd) |
 | `pc` | | _FILE..._ | Interactively change files permissions | `pc file.txt` | [Here](#pc) |
@@ -638,7 +638,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt+s</kbd> | [Here](#sb-selbox) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt+[x/z]</kbd> | [Here](#st-sort) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
-| `t` | `trash` | _[ELN/FILE ... n] [list] [clear, empty] [del [FILE(s)]]_ | Move files to the trash can | `t34` | [Here](#t-trash) |
+| `t` | `trash` | _[FILE...] [list] [clear, empty] [del [FILE(s)]]_ | Move files to the trash can | `t34` | [Here](#t-trash) |
 | | `tag` | _[add, del, list, list-full, merge, new, rename, untag] [FILE]... [[:]TAG]_ | Main command of the files tagging system | `tag add file1 file2 :images` | [Here](#tag) |
 | `te` | | _FILE..._ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te) |
 | | `tips` | |  Print the list of **clifm** tips | `tips` | [Here](#tips) |
