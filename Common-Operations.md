@@ -252,7 +252,7 @@ Three commands are used to control file selections:
 | Command | Description |
 | --- |--- |
 | `s` / `sel` | Select files |
-| `ds` / `desel` | Deselect files (see the [deselecting files](#22-deselecting-files) section below) |
+| `ds` / `desel` | Deselect files (see the [command description](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel)) |
 `sb` / `selbox` | List selected files |
 
 #### Selecting files
@@ -276,7 +276,7 @@ s file1 file2
 s 1 4-10 ^r file* filename /path/to/filename
 ```
 
-To deselect files, use the [`ds` command](#22-deselecting-files).
+To deselect files, use the [`ds` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel).
 
 To list currently selected files, use the [`sb` command](https://github.com/leo-arch/clifm/wiki/Introduction#sb-selbox) (or press <kbd>Alt+s</kbd>).
 
@@ -413,16 +413,6 @@ s:<TAB>
 ```
 
 The list of selected files will be displayed. Choose one or more of them (use <kbd>TAB</kbd> to mark entries) to operate only on those specific files. For example, to print the file properties of some specific selected files: `p sel<TAB>`, select the files you want via <kbd>TAB</kbd>, press <kbd>Enter</kbd> or <kbd>Right</kbd> (marked files will be inserted into the command line), and the press <kbd>Enter</kbd> to run the command, as usual.
-
-#### 2.2 Deselecting files
-
-The `ds` command is used to deselect files.
-
-Enter `ds`: you'll be prompted to select files to be deselected.
-
-To deselect all files at once, enter `ds *` or press <kbd>Alt+d</kbd>.
-
-Also, you can use tab completion by just typing `ds <TAB>`: you'll see the list of currently selected files. Mark (using the <kbd>TAB</kbd> key) those files to be deselected, and then press <kbd>Enter</kbd>.
 
 ---
 
