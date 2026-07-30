@@ -91,7 +91,7 @@ For more information about the suggestions system, consult the [suggestions page
 
 ## Navigation
 
-By default, and unlike the **ls**(1) shell command, **clifm** lists files automatically for each entered directory (a feature know as `autols`). To disable this function, run **clifm** with the `-o, --no-autols` option or set `AutoLs` to `false` in the configuration file (<kbd>F10</kbd>).<sup>1</sup>
+By default, and unlike the **ls**(1) shell command, **clifm** lists files automatically for each entered directory (a feature know as `autols`). To disable this function, run **clifm** with the `-O,--no-autols` option or set `AutoLs` to `false` in the configuration file (<kbd>F10</kbd>).<sup>1</sup>
 
 | Action | Command | Keybinding
 |---|---|---|
