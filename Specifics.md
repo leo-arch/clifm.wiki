@@ -100,7 +100,7 @@ When running a plugin (since `1.20.4`), the following environment variables are 
 | `CLIFM_COLOR_SCHEME` | Set to the name of the current color scheme. |
 | `CLIFM_COLORLESS` | Set to **1** if running without colors. Unset otherwise. |
 | `CLIFM_CUR_WS` | Set to the current workspace number. |
-| `CLIFM_DIRS_FIRST` | Set to **1** if `sort-dirs` is set to `first`. Unset otherwise. |
+| `CLIFM_DIRS_FIRST` | Set to **1** if `group-dirs` is set to `first`. Unset otherwise. |
 | `CLIFM_FILE_COUNTER` | Set to **1** if `files-counter` is enabled. Unset otherwise. |
 | `CLIFM_FILE_FILTER` | Set to the file filter string. Unset if no file filter is set. |
 | `CLIFM_FILTER_REVERSE` | Set to **1** if `filter-reverse` is set. Unset otherwise (or if no file filter is set). |

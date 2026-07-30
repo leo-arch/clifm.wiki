@@ -405,7 +405,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | `-D` | `--config-dir=DIR` | Use `DIR` as an alternative configuration directory. If configuration files do not already exist, they will be created anew in `DIR`. |
 | `-e` | `--no-eln` | Do not print [ELNs](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns). |
 | `-E` | `--eln-use-workspace-color` | ELNs use the current workspace color. |
-| `-f` | `--sort-dirs=MODE` | Sort directories according to `MODE`: `first` (before files), `last` (after files), or `asfiles` (no distinction is made between dirs and non-dir files). **Note**: This option is available since version 1.28.10. In previous versions, `-f,--dirs-first` and `-F,--no-dirs-first` were available. |
+| `-f` | `--group-dirs=MODE` | Group directories according to `MODE`: `first` (before files), `last` (after files), or `false` (do not group directories at all). **Note**: This option is available since version 1.28.11. In previous versions, `-f,--dirs-first` and `-F,--no-dirs-first` were available. |
 | `-g` | `--pager` | Enable [Mas](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager), the file list pager. |
 | `-G` | `--no-pager` | Disable the [pager](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager) (default). |
 | `-h` | `--help` | Print a help summary and exit (for the complete help consult the manpage). |
@@ -640,7 +640,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `rr` | | _[DIR] [:EDITOR]_ | Bulk remove files via a text editor | `rr mydir :vi` | [Here](#rr) | 
 | `s` | `sel` | _FILE... [-i/--invert] [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel) |
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt+s</kbd> | [Here](#sb-selbox) |
-| `sd` |  `sort-dirs` | _[first, last, asfiles]_ | Specify how to sort directories | `sd last` - <kbd>Alt+g</kbd> | [Here](#sd-sort-dirs) |
+| `gd` |  `group-dirs` | _[first, last, false]_ | Specify how to group directories | `gd last` - <kbd>Alt+g</kbd> | [Here](#gd-group-dirs) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt+[x/z]</kbd> | [Here](#st-sort) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
 | `t` | `trash` | _[ELN/FILE ... n] [list] [clear, empty] [del [FILE(s)]]_ | Move files to the trash can | `t34` | [Here](#t-trash) |
@@ -731,10 +731,10 @@ Just like most shells out there, **clifm** keeps a record, not only of [visited 
 * [ext](#ext)
 * [f, forth](#f-forth)
 * [fc](#fc)
-* [sd, sort-dirs](#sd-sort-dirs)
 * [fs](#fs)
 * [ft, filter](#ft-filter)
 * [fz](#fz)
+* [gd, group-dirs](#gd-group-dirs)
 * [hf, hh, hidden](#hf-hh-hidden)
 * [history](#history)
 * [icons](#icons)
@@ -1382,6 +1382,23 @@ For more information about filtering files consult the [file filters section](ht
 Arguments: **[on, off]**
 
 Toggle recursive directory sizes on/off (long view mode only)
+
+---
+
+#### **gd, group-dirs**
+
+Arguments: **[first, last, false]**
+
+Specify how to group directories. Supported values are:
+
+`first`: Group directories before files.\
+`last`: Group directories after files.\
+`false`: Do not group directories at all.
+
+If no argument is provided, the command will cycle through the three options.
+
+> [!NOTE]
+> This command is available since version 1.28.11. In previous versions, the command is `ff`/`dirs-first`, and no argument is taken: it just toggles directories-first on/off.
 
 ---
 
@@ -2107,23 +2124,6 @@ Consult the [selecting files](https://github.com/leo-arch/clifm/wiki/Common-Oper
 #### **sb, selbox**
 
 Show the elements currently contained in the Selection Box.
-
----
-
-#### **sd, sort-dirs**
-
-Arguments: **[first, last, asfiles]**
-
-Specify how to sort directories. Supported values are:
-
-`first`: List directories before files.\
-`last`: List directories after files.\
-`asfiles`: No distinction is made between directories and non-directory files.
-
-If no argument is provided, the command will cycle through the three options.
-
-> [!NOTE]
-> This command is available since version 1.28.10. In previous versions, the command is `ff`/`dirs-first`, and no argument is taken: it just toggles directories-first on/off.
 
 ---
 
