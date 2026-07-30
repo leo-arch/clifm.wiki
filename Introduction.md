@@ -605,6 +605,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `fc` | | _[on, off, status]_ | Toggle the file counter on/off | `fc off` - <kbd>Alt+g</kbd> | [Here](#fc) |
 | `ft` | `filter` | _[unset] [[!]REGEX,=FILE-TYPE-CHAR]_ | Filter the current list of files | `ft .*\.` (list _only_ hidden files) or `ft !.*\.` (_exclude_ hidden files) | [Here](#ft-filter) |
 | `fz` | | _[on, off]_ | Toggle recursive directory sizes on/off (only for long view mode) | `fz on` | [Here](#fz) |
+| `gd` |  `group-dirs` | _[first, last, false]_ | Specify how to group directories | `gd last` - <kbd>Alt+g</kbd> | [Here](#gd-group-dirs) |
 | `hf, hh` |  `hidden` | _[on, off, first, last, status]_ | Toggle hidden files on/off | `hh` - <kbd>Alt+.</kbd> | [Here](#hf-hh-hidden) |
 | | `history` | _[edit] [clear] [-n] [on, off, status, show-time]_ | List, edit or clear the commands history list | `history -10 show-time` (list last 10 entries, with timestamps) | [Here](#history) |
 | | `icons` | _[on, off]_ | Toggle icons | | [Here](#icons) |
@@ -640,7 +641,6 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `rr` | | _[DIR] [:EDITOR]_ | Bulk remove files via a text editor | `rr mydir :vi` | [Here](#rr) | 
 | `s` | `sel` | _FILE... [-i/--invert] [[!]PATTERN] [-filetype] [:PATH]_ | Select files | `s *.png` | [Here](#s-sel) |
 | `sb` | `selbox` | | Show the elements currently contained in the Selection Box | `sb` - <kbd>Alt+s</kbd> | [Here](#sb-selbox) |
-| `gd` |  `group-dirs` | _[first, last, false]_ | Specify how to group directories | `gd last` - <kbd>Alt+g</kbd> | [Here](#gd-group-dirs) |
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt+[x/z]</kbd> | [Here](#st-sort) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
 | `t` | `trash` | _[ELN/FILE ... n] [list] [clear, empty] [del [FILE(s)]]_ | Move files to the trash can | `t34` | [Here](#t-trash) |
