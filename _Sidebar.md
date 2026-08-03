@@ -81,8 +81,8 @@
 [Customization](https://github.com/leo-arch/clifm/wiki/Customization) \
 [Custom MIME types](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) \
 [CD on quit](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) \
-[Files picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker) \
-[Files lister (ls-mode)](https://github.com/leo-arch/clifm/wiki/Advanced#files-lister-ls-mode) \
+[File picker](https://github.com/leo-arch/clifm/wiki/Advanced#file-picker) \
+[File lister (ls-mode)](https://github.com/leo-arch/clifm/wiki/Advanced#file-lister-ls-mode) \
 [stat(1) replacement](https://github.com/leo-arch/clifm/wiki/Advanced/#stat1-replacement) \
 [Subshell notification](https://github.com/leo-arch/clifm/wiki/Advanced#subshell-notification)
 
