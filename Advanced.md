@@ -895,11 +895,14 @@ Now run your alias as any other command (adding some extra options if needed):
 lsc --icons /bin
 ```
 
-or, to list files properties (long view) and hidden files:
+or, to view file metadata (long view) and hidden files:
 
 ```sh
 lsc -al /bin
 ```
+
+> [!NOTE]
+> Unlike **ls**(1), **clifm** does not list files passed via the command line, but only files in the **directory** specified as the first non-option parameter.
 
 To customize information displayed in long view, use the `--prop-fields` switch. For example, to display exactly the same fields displayed by **ls**(1) by default (permissions, links, user/group ID names, size in bytes, and modification time):
 
@@ -909,13 +912,14 @@ lsc -al --prop-fields="plISm" /bin
 
 Consult the [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) section for more information.
 
-**Note**: Bear in mind that **clifm**'s command-line switches are not the same as those used by **ls**(1) nor any other file lister. Run `clifm --help` for more information.
+> [!NOTE]
+> Bear in mind that **clifm**'s command-line switches are not the same as those used by **ls**(1) nor any other file lister. Run `clifm --help` for more information.
 
 ---
 
 ## stat(1) replacement
 
-Via the `--stat` and `--stat-full` command-line switches, **clifm** works like the old **stat**(1) command: print information about the specified file and exit. Example:
+Via the `--stat` command-line switch, **clifm** works like the old **stat**(1) command: print information about the specified file and exit. Example:
 
 ```sh
 clifm --stat ~/Downloads
@@ -926,10 +930,13 @@ or, if you prefer the full stat mode (symlinks are always dereferenced and direc
 ```sh
 clifm --stat-full ~/Downloads
 ```
+> [!TIP]
+> `--stat-full` is equivalent to `--stat --dereference --total-size`.
 
-Note: While `--stat` runs internally the [`p` command](), `--stat-full` runs rather the [`pp` command]().
+> [!NOTE]
+> While `--stat` runs internally the [`p` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop), `--stat-full` runs rather the [`pp` command](https://github.com/leo-arch/clifm/wiki/Introduction#p-prop).
 
-You might want to create a shell alias for these commands. For instance
+You may want to create a shell alias for these commands. For instance
 
 ```sh
 alias p="clifm --stat"
