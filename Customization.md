@@ -190,8 +190,9 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `df` | Default color<sup>1</sup> |
 | `dl` | Dividing line<sup>2</sup> |
 | `el` | ELNs<sup>3</sup> |
-| `fc` | Files counter |
+| `fc` | File counter |
 | `lc` | Symbolic link indicator (only for `ColorLinksAsTarget`)<sup>4</sup> |
+| `dm` | Mountpoint indicator (since 1.28.13) |
 | `mi` | Miscellaneous indicators (disk usage, sort method, bulk rename, jump database list, and others) |
 | `ts` | Matching prefix for tab completed possible entries
 | `tt` | Tilde character (`~`) for truncated filenames |
