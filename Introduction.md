@@ -453,7 +453,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--mime-type FILE...` | (Since 1.28.5) Print the MIME type of the specified files and exit. For information on how MIME types are detected, consult the [MIME types](https://github.com/leo-arch/clifm/wiki/Specifics#a-note-about-mime-types) section. |
 | | `--mimelist-file=FILE` | Set `FILE` as [Lira's](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) configuration file. |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media). |
-| | `--mounts` | (Since 1.28.13) Prepend indicator (`+`) to directories that are mountpoints. Tip: the `p/pp` command identifies mounted device for these directories in the form **DIR/ -> DEVNAME [FSYPE]**. The color used for this indicator is defined by the **dm** [color code](https://github.com/leo-arch/clifm/wiki/Customization#colors). |
+| | `--mounts` | (Since 1.28.13) Prepend indicator (`+`) to directories that are mountpoints. Tip: the `p/pp` command identifies mounted device for these directories in the form **DIR/ -> DEVNAME [FSYPE]**. The color used for this indicator is defined by the **dm** [color code](https://github.com/leo-arch/clifm/wiki/Customization#colors). N.B.: Linux bind mounts are not supported. |
 | | `--no-bold` | Disable bold colors. |
 | | `--no-cd-auto` | By default, **clifm** changes directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or filename (e.g. `12` instead of `cd 12`). This option forces the use of `cd`. |
 | | `--no-classify` | Do not append file type indicators.<sup>2</sup> |
