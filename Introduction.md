@@ -192,7 +192,7 @@ Install the following build dependencies using the package manager provided by y
 | `gettext`, `readline`, `file` | _NetBSD_ | Base | |
 | `gettext-runtime`, `readline`, `libmagic` | _OpenBSD_ | Base | |
 | `readline`, `magic` | _Solaris/Illumos_ | Base | Both Solaris 10 and Openindiana ship an outdated version of readline, which migh cause some issues with the prompt. Consult the [troubleshooting section](https://github.com/leo-arch/clifm/wiki/Troubleshooting#warning-prompt). |
-| `gettext`, `readline7`, `readline7_devel`, `file_devel` | _Haiku_ | Base | |
+| `gettext_libintl_devel`, `readline_devel`, `file_devel` | _Haiku_ | Base | |
 |  `libcap`, `libacl`, `readline`, `file` | _Termux_ | Base | |
 |  `gcc-g++`, `git`, `make`, `file-devel`, `gettext-devel`, `libreadline-devel`, `file-devel` | _Cygwin_ | Compilation/Base | For MinGW specific instructions see [this issue](https://github.com/leo-arch/clifm/issues/162) |
 | `MacPorts`, `gmake`, `gettext`, `readline`, `libmagic` | _macOS_ | Compilation/Base | |
