@@ -516,7 +516,7 @@ You can also set colors using the following environment variables:
 | `CLIFM_SIZE_SHADES` | Color shades for file sizes |
 | `LS_COLORS` | To be used with `--lscolors` (see [LS_COLORS support](#ls_colors-support)) |
 
-For example, to temporarily set directories color to white run **clifm** as follows:
+For example, to temporarily set the color of directories to white, run **clifm** as follows:
 
 ```sh
 CLIFM_FILE_COLORS="di=01;37:ed=02;37:nd=04;37" CLIFM_IFACE_COLORS="fc=02;37" clifm
@@ -524,7 +524,7 @@ CLIFM_FILE_COLORS="di=01;37:ed=02;37:nd=04;37" CLIFM_IFACE_COLORS="fc=02;37" cli
 
 ### Terminal color capabilities
 
-To test your terminal color capabilities use the [colors script](https://github.com/leo-arch/clifm/blob/master/plugins/colors.sh) (in the plugins directory). You can also run [msgcat(1)](https://www.man7.org/linux/man-pages/man1/msgcat.1.html) as follows:
+To test your terminal color capabilities, use the [colors script](https://github.com/leo-arch/clifm/blob/master/plugins/colors.sh) (in the plugins directory). You can also run [msgcat(1)](https://www.man7.org/linux/man-pages/man1/msgcat.1.html) as follows:
 
 ```sh
 msgcat --color=test
@@ -538,21 +538,25 @@ The OpenBSD console, for example, sets `TERM` to `vt220` by default, which, acco
 
 ---
 
-To see a preview of the current color scheme use the `cs preview` command.
+To see a preview of the current color scheme, use the `cs preview` command.
 
-By default, **clifm** ships several themes. Some extra themes however are provided by the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository (for Archlinux users, the package is available on the [AUR](https://aur.archlinux.org/packages/clifm-colors-git)).
+> [!NOTE]
+> Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/share/clifm/colors`). To create your own modified and custom versions, copy them to `$XDG_CONFIG_HOME/clifm/colors` and edit them to your liking (or create new ones if you like, in which case you can submit your cool theme to the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository).
 
-Color schemes are installed in `DATADIR/clifm/colors` (usually `/usr/local/share/clifm/colors`). To create your own modified and custom versions copy them to `$XDG_CONFIG_HOME/clifm/colors` and edit them to your liking (or create new ones if you like, in which case you can submit your cool theme to the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository).
+> [!TIP]
+> By default, **clifm** ships several themes. Some extra themes are provided by the [clifm-colors](https://github.com/leo-arch/clifm-colors) repository (for Archlinux users, the package is available on the [AUR](https://aur.archlinux.org/packages/clifm-colors-git)).
 
 ![colors](https://i.postimg.cc/HkRYTN4X/colors.gif)
 
 #### Running colorless
 
-To run colorless use the `--no-color` command-line option or set either `CLIFM_NO_COLOR` or `NO_COLOR` environment variables to any value. For more information about the no-color initiative see https://no-color.org/
+To run colorless use the `--color=never`<sup>1</sup> command-line option or set either `CLIFM_NO_COLOR` or `NO_COLOR` environment variables to any value. For more information about the no-color initiative see https://no-color.org/
+
+<sup>1</sup> Before 1.28.12 this option was named `--no-color`.
 
 For a full no-color experience recall to edit your prompt removing all color codes. **Clifm** includes a colorless prompt in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm) (see the [`prompt` command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt)).
 
-When running colorless this way, no ANSI escape code is used (exception made of suggestions, which are dimmed by default). For a customizable colorless theme, i.e., to use other non-color attributes like bold, italic, and so on, you can tinker with the [`nocolor` theme](https://github.com/leo-arch/clifm/blob/master/misc/colors/nocolor.clifm).
+When running colorless, no ANSI escape code is used (exception made of suggestions, which are dimmed by default). For a customizable colorless theme, i.e., to use other non-color attributes like bold, italic, and so on, you can tinker with the [`nocolor` theme](https://github.com/leo-arch/clifm/blob/master/misc/colors/nocolor.clifm).
 
 ---
 
@@ -865,7 +869,8 @@ In this case, the octal code is: `256 234 356`. So, to insert this Unicode chara
 Prompt="... \256\234\356 ..."
 ```
 
-**Note**: Make sure you have installed a font able to display Unicode characters.
+> [!NOTE]
+> Make sure you have installed a font able to display Unicode characters.
 
 A few examples:
 
@@ -970,7 +975,7 @@ If you don't want to cover the whole line, specify two or more characters, in wh
 
 To use an empty line, set `DividingLine` to `"0"` (as a character, not as a number).
 
-Finally, if this value is not set (or set to an empty string), a special line drawn with box-drawing characters will be used (bow-drawing characters are not supported by all terminal emulators).
+Finally, if this value is not set (or set to an empty string), a special line drawn with box-drawing characters will be used (these characters are not supported by all terminal emulators).
 
 The color of this line is set via the `dl` color code in the [color scheme file](https://github.com/leo-arch/clifm/blob/master/misc/colors/default.clifm). Consult the [colors section](https://github.com/leo-arch/clifm/wiki/Customization#colors) for more information.
 
