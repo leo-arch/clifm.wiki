@@ -118,9 +118,10 @@ The following codes are used for different elements of [**clifm**'s interface](h
 | `tw` | Sticky and other writable directory |
 | `uf` | Inaccessible files (**stat**(2) error) |
 
-<sup>1</sup> (since 1.23.9) If unset, the corresponding file type color is used and an exclamation mark is printed before the filename in the file list (provided icons are disabled -otherwise the lock icon is used- and **clifm** is not running in light mode -in light mode access checks are not performed). The color used for the exclamation mark is `xf` (see below).
+<sup>1</sup> (Since 1.23.9) If unset, the corresponding file type color is used and an exclamation mark is printed before the filename in the file list (provided icons are disabled -otherwise the lock icon is used- and **clifm** is not running in light mode -in light mode access checks are not performed). The color used for the exclamation mark is `xf` (see below).
 
-**NOTE**: [LSCOLORS Generator](https://geoff.greer.fm/lscolors/) provides a nice and graphical way of building an **LS_COLORS** line.
+> [!TIP]
+> [LSCOLORS Generator](https://geoff.greer.fm/lscolors/) provides a nice and graphical way of building an **LS_COLORS** line.
 
 **Syntax highlighting**
 | Code | Description |
@@ -228,13 +229,15 @@ Color codes can be used for file extensions as well (regular files only) using t
 *.c=1;32
 ```
 
-**Note**: Non-accessible (non-readable by the current user), executable (including SUID and SGID) files, and files with capabilities take precedence over file extensions. For example, the file `file.mp3`, if executable, will be printed using the color code associated to executable files (`ex`) even if there is a color code associated to `.mp3` files.
+> [!NOTE]
+> Non-accessible (non-readable by the current user), executable (including SUID and SGID) files, and files with capabilities take precedence over file extensions. For example, the file `file.mp3`, if executable, will be printed using the color code associated to executable files (`ex`) even if there is a color code associated to `.mp3` files.
 
-**Note 2**: In case `ExtColors` is not found in the color scheme file, or it is set to the empty string, **clifm** will fallback to the default colors (as defined in `default` and `default-256` color schemes). To completely disable colors for file extensions you need to set at least one value. For example:
-
-```sh
-ExtColors="*.conf=0"
-```
+> [!NOTE]
+> In case `ExtColors` is not found in the color scheme file, or it is set to the empty string, **clifm** will fallback to the default colors (as defined in `default` and `default-256` color schemes). To completely disable colors for file extensions you need to set at least one value. For example:
+>
+>```sh
+>ExtColors="*.conf=0"
+>```
 
 ### Supported colors
 
@@ -246,20 +249,21 @@ fi=04;38;2;245;76;00;48;2;00;00;255
 
 prints regular files underlined and using a bold orange foreground color on a blue background.
 
-**NOTE**: Bear in mind that a color scheme (or theme) does not need to specify colors for each code, but only for those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directories color to, say, red, and ELNs to bold magenta, you can create a color scheme file (named for example `red.clifm`) under the `colors` directory with the following content:
+> [!TIP]
+> Bear in mind that a color scheme (or theme) does not need to specify colors for each code, but only for those that differ from the defaults (as defined in the `default` color scheme). If you just want to change directories color to, say, red, and ELNs to bold magenta, you can create a color scheme file (named for example `red.clifm`) under the `colors` directory with the following content:
+>
+>```sh
+>FiletypeColors="di=01;31;ed=02;31"
+>InterfaceColors="el=01;35"
+>```
+>
+> Only `di`, `ed`, and `el` are defined. Undefined codes will be set to the default values. The same goes for the prompt (both regular and warning prompt), and FZF options.
 
-```sh
-FiletypeColors="di=01;31;ed=02;31"
-InterfaceColors="el=01;35"
-```
-
-Only `di`, `ed`, and `el` are defined. Undefined codes will be set to the default values. The same goes for the prompt (both regular and warning prompt), and FZF options.
-
-For 256 colors, Xterm-like color names can be used as well. In the case of 24-bit colors, (both the [RGB](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) and the [HEX](https://en.wikipedia.org/wiki/Web_colors) format are supported).
+For 256 colors, [Xterm-like color names](#xterm-like-color-names-256-colors) can be used as well. In the case of 24-bit colors, (both the [RGB](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#rgb-colors) and the [HEX](https://en.wikipedia.org/wiki/Web_colors) format are supported).
 
 ### 256-colors
 
-Though ANSI escape sequences can be used to specify 8-bit colors (aka 256-colors), the following short syntax can be used as well: `@NUM[-[1-9]]`, where `1-9` is a display attribute (only one attribute is allowed):
+Alhough ANSI escape sequences can be used to specify 8-bit colors (_aka_ 256-colors), the following short syntax can be used as well: `@NUM[-[1-9]]`, where `1-9` is a display attribute (only one attribute is allowed):
 
 | Number | Name |
 | --- | --- |
@@ -423,7 +427,8 @@ For example:
 | `226-2` | Dimmed yellow (8-bit colors notation) |
 | `#ffaff00-4` | Underlined orange (24-bit colors notation) |
 
-**Note**: For `DateShades` to work, the `dd` color code (solid color for dates) must be unset (default). In the same way, for `SizeShades` to work, the `dz` color code (solid color for sizes) must be unset (default).
+> [!NOTE]
+> For `DateShades` to work, the `dd` color code (solid color for dates) must be unset (default). In the same way, for `SizeShades` to work, the `dz` color code (solid color for sizes) must be unset (default).
 
 Default values are:
 
@@ -439,6 +444,11 @@ SizeShades="2,197-2,79,77,228,215,203" (256 colors)
 
 Up to 128 custom color variables can be used via the `define` keyword to make it easier to build and read theme files.<sup>1</sup> Example:
 
+> [!NOTE]
+> Color variables can be used for `FiletypeColors`, `InterfaceColors`, `ExtColors`, and `DirIconColor`. `Prompt` and `WarningPromptStr` lines use full ANSI escape sequences instead.
+
+Example:
+
 ```
 define RED=00;31
 define MY_SPECIAL_COLOR=04;38;2;255;255;0;48;2;0;14;191
@@ -453,8 +463,6 @@ InterfaceColors="el=MY_SPECIAL_COLOR:"
 define RED=MediumVioletRed
 define MY_SPECIAL_COLOR=DarkTurquoise
 ```
-
-<sup>1</sup> This only applies to `FiletypeColors`, `InterfaceColors`, `ExtColors`, and `DirIconColor`. `Prompt` and `WarningPromptStr` lines use full ANSI escape sequences instead.
 
 ### LS_COLORS support
 
@@ -492,7 +500,8 @@ The `--lscolors` option can be used together with `--color-scheme`: while the fo
 LS_COLORS=$(vivid generate nord) clifm --lscolors --color-scheme=nord
 ```
 
-**Note**: Bear in mind that clifm-specific colors (like empty directories or inaccessible files) will be disabled. Note also that colors for specific filenames, as defined in **LS_COLORS**, are not supported (only file extensions are supported). Consult [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the [GNU guideline](https://www.gnu.org/software/coreutils/manual/html_node/dircolors-invocation.html#dircolors-invocation) for more information about **LS_COLORS**, or the [FreeBSD **ls**(1) manpage](https://man.freebsd.org/cgi/man.cgi?query=ls&sektion=1&manpath=FreeBSD+5.0-RELEASE) regarding **LSCOLORS**.
+> [!NOTE]
+> Bear in mind that clifm-specific colors (like empty directories or inaccessible files) will be disabled. Note also that colors for specific filenames, as defined in **LS_COLORS**, are not supported (only file extensions are supported). Consult [**dircolors**(1)](https://www.man7.org/linux/man-pages/man1/dircolors.1.html) and the [GNU guideline](https://www.gnu.org/software/coreutils/manual/html_node/dircolors-invocation.html#dircolors-invocation) for more information about **LS_COLORS**, or the [FreeBSD **ls**(1) manpage](https://man.freebsd.org/cgi/man.cgi?query=ls&sektion=1&manpath=FreeBSD+5.0-RELEASE) regarding **LSCOLORS**.
 
 ### Environment
 
@@ -523,7 +532,8 @@ msgcat --color=test
 
 For further information about terminals and color support visit https://gist.github.com/XVilka/8346728.
 
-**NOTE**: It might happen that, for some reason, you need to force **clifm** to use colors despite the value of the `TERM` variable.
+> [!TIP]
+> It may happen that, for some reason, you need to force **clifm** to use colors despite the value of the `TERM` variable.
 The OpenBSD console, for example, sets `TERM` to `vt220` by default, which, according to the `terminfo` database, does not support color. However, the OpenBSD console does actually support colors. In this case, you can set the `CLIFM_FORCE_COLOR` to either `true` or `1` to use color even if the value of `TERM` says otherwise.
 
 ---
@@ -582,7 +592,8 @@ To permanently set a given prompt, set `Prompt` in the color scheme file (via `c
 Prompt="security-scanner"
 ```
 
-**Note**: The remaining prompt lines, if any, should be commented out to avoid overriding the values defined in the prompts file.
+> [!NOTE]
+> The remaining prompt lines, if any, should be commented out to avoid overriding the values defined in the prompts file.
 
 ### 2. The prompt code
 
@@ -666,7 +677,8 @@ Escape codes for prompt notifications, mostly used for custom prompts which need
 | `\(` | `E` + number of error messages |
 | `\=` | `N` + number of notice messages |
 
-**Note**: Except for `\#`, nothing is printed if the number is zero (i.e. no selected, no trashed files, and so on).
+> [!NOTE]
+> Except for `\#`, nothing is printed if the number is zero (i.e. no selected, no trashed files, and so on).
 
 #### b. Colors
 
@@ -867,7 +879,8 @@ A few examples:
 
 The code for each of these prompts can be found in the [prompts file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm). To try them out you can use the [prompt command](https://github.com/leo-arch/clifm/wiki/Introduction#prompt), for example, `prompt Stain`.
 
-**Note**: Some of these prompts require a patched [Nerdfont](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk).
+> [!NOTE]
+> Some of these prompts require a patched [Nerdfont](https://github.com/leo-arch/clifm/wiki/Advanced#icons-smirk).
 
 ### A simple use case for the files statistics escape codes
 
@@ -885,11 +898,13 @@ By adding this code to our prompt line, we get something like this:
 
 This tells us that in the current directory we have 24 SUID files (printed in bold red), 2 SGID files (bold yellow), no world-writable file, and 2389 executable files.
 
-**NOTE**: A predefined prompt with this files scanner integrated can be found in the [prompts.clifm file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm).
-
-**NOTE 2**: Most of the information these escape codes rely on depends on **stat**(3). Now, since **stat**(3) is not used when running in **light mode** (for performance reasons), this information will not be available in light mode either.
-
 <sup>1</sup> See our [resources page](https://github.com/leo-arch/clifm/wiki/Resources#file-system-security).
+
+> [!TIP]
+> A predefined prompt with this file scanner integrated can be found in the [prompts.clifm file](https://github.com/leo-arch/clifm/blob/master/misc/prompts.clifm).
+
+> [!NOTE]
+> Most of the information these escape codes rely on depends on **stat**(3). Now, since **stat**(3) is not used when running in **light mode** (for performance reasons), this information will not be available in light mode either.
 
 ### 4. Prompt notifications
 
@@ -928,7 +943,8 @@ The warning prompt could be customized by means of the same rules used by [the r
 
 To disable this feature use the `--no-warning-prompt` command-line option or set the `WarningPrompt` option to `false` in prompts file. 
 
-**NOTE**: Bear in mind that the warning prompt depends on the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), so that it will not be available if this system is disabled.
+> [!NOTE]
+> Bear in mind that the warning prompt depends on the [suggestions system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions), so that it will not be available if this system is disabled.
 
 ### 6. The right prompt
 
@@ -991,9 +1007,11 @@ Prompt="curves"
 
 3. If `FzfPreview` is enabled, remove the `--no-unicode` option from `FfzTabOptions` (bottom of the color scheme file) to tell fzf to draw the preview window using Unicode characters.
 
-**Note**: Here we are using tab completion in [fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) with [file previews](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion-with-file-previews) enabled and [image preview](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug) support.
+> [!NOTE]
+> Here we are using tab completion in [fzf mode](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion) with [file previews](https://github.com/leo-arch/clifm/wiki/Specifics#tab-completion-with-file-previews) enabled and [image preview](https://github.com/leo-arch/clifm/tree/master/misc/tools/imgprev#image-previews-via-ueberzug) support.
 
-**Note 2**: To add icons, please consult the [icons section](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk).
+> [!NOTE]
+> To add icons, please consult the [icons section](https://github.com/leo-arch/clifm/wiki/Advanced/#icons-smirk).
 
 ---
 
