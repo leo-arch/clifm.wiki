@@ -1697,7 +1697,7 @@ Filenames ending with a slash (`/`) are created as directories, otherwise, as em
 n myfile mydir/
 ```
 
-Parent directories are created automatically if they do not exist. For instance, if you run `n dir/file` on an empty directory, the directory `dir` is created before creating the regular file `file`. 
+**Parent directories are created automatically if they do not exist**. For instance, if you run `n dir/file` on an empty directory, the directory `dir` is created before creating the regular file `file`. 
 
 If no filename is specified (same a <kbd>Alt+n</kbd>), the user is prompted to enter one.
 
@@ -1890,11 +1890,19 @@ If the device data is unknown, as it often happens when it comes to removable de
 
 #### **o, open**
 
-Arguments: **ELN/FILE [APPLICATION]**
+Arguments: **FILE [APPLICATION]**
 
-Open _FILE_, which can be either a directory, in which case it works just like the cd command, a regular file, or a symbolic link to either of the two. For example: `o 12` (or just `o12`), `o filename`, `o /path/to/filename`.
+Open _FILE_ with the default associated application.
 
-By default, the open function will open files with the default application associated to them via `Lira`, the builtin file opener (see the [mime command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime)). However, if you want to open a file with a different application, use the [ow command](#ow-elnfilename-application), or add the application name as second parameter, e.g. `o 12 leafpad`.
+_FILE_ can be either a directory (in which case `o` works just like the `cd` command), a regular file, or a symbolic link to either of the two. For example: `o 12` (or simply `o12`), `o filename`, `o /path/to/filename`.
+
+> [!TIP]
+> If `AutoOpen` is enabled (default), the command name (either `o` or `open`) can be omitted, in such a way that running `FILE` is equivalent to `o file`.
+
+By default, files are opened with the default application associated to them via `Lira`, the builtin file opener (see the [mime command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime) for more information). However, if you want to open a file with a different application, use the [ow command](#ow-elnfilename-application), or add the application name as second parameter, e.g. `o 12 leafpad`.
+
+> [!TIP]
+> To verify what application would be used to open a specific file, use the [`mm info` command](https://github.com/leo-arch/clifm/wiki/Introduction#mm-mime) on the corresponding file.
 
 If you want to run the program in the background, add the ampersand character, as usual: `o 12 &`, `o 12&`, `o12&`, or (if auto-open es enabled) just `12&`.
 
