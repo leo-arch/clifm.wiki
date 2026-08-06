@@ -1691,36 +1691,39 @@ Arguments: **[FILE[@TEMPLATE], DIR/]...**
 
 Create new files and/or directories.
 
-Filenames ending with a slash (`/`) will be created as directories, otherwise, as empty regular files. For example, let's create a regular file named `myfile` and a directory named `my dir`:
+Filenames ending with a slash (`/`) are created as directories, otherwise, as empty regular files. For example, let's create a regular file named `myfile` and a directory named `my dir`:
 
 ```sh
 n myfile mydir/
 ```
 
-Parent directories are created automatically if they do not exist. For instance, if you run `n dir/file` on an empty directory, the directory `dir` will be created before creating the regular file `file`. 
+Parent directories are created automatically if they do not exist. For instance, if you run `n dir/file` on an empty directory, the directory `dir` is created before creating the regular file `file`. 
 
-If no filename is specified (same a <kbd>Alt+n</kbd>), the user will be prompted to enter one.
+If no filename is specified (same a <kbd>Alt+n</kbd>), the user is prompted to enter one.
 
 #### File templates
 
-Available since version `1.22.10`.
+> [!NOTE]
+> This feature is available since version `1.22.10`.
 
 #### 1. Automatic templates
 
-New regular files will be created from a template file if:
+New regular files are created from a template file if:
 
-a. The file to be created has a filename extension (e.g., `file.html`).
-b. A file named like this extension, here `html`, exists in the templates directory.<sup>1</sup>
+**a**. The file to be created has a filename extension (e.g., `file.html`).\
+**b**. A file named like this extension, here `html`, exists in the templates directory.
 
-If both conditions are met, running `n file.html` will create a new file named `file.html` which is a copy of the `html` file in the templates directory.
+> [!NOTE]
+> The templates directory is **$CLIFM_TEMPLATES_DIR**, **$XDG_TEMPLATES_DIR**, or `~/Templates`, in this precedence order.
+
+If both conditions are met, running `n file.html` creates a new file named `file.html`, which is a copy of the `html` file in the templates directory.
 
 #### 2. Explicit templates
 
-If a filename is followed by the expression`@TEMPLATE`, where TEMPLATE is any regular file found in the templates directory<sup>1</sup>, the file will be created as a copy of the corresponding file template. E.g.: `n file.sh@my_script.sh`.
+If a filename is followed by the expression `@TEMPLATE`, where TEMPLATE is any regular file found in the templates directory, the file is created as a copy of the corresponding file template. E.g., the command `n file.sh@my_script.sh`, creates the file `file.sh` as a copy of the file `my_script.sh` in the templates directory.
 
-Tab completion is available for explicit templates: `n file@<TAB>`.
-
-<sup>1</sup> The templates directory is **$CLIFM_TEMPLATES_DIR**, **$XDG_TEMPLATES_DIR**, or `~/Templates`, in this precedence order.
+> [!TIP]
+> Tab completion is available for explicit templates: `n file@<TAB>`.
 
 By way of example:
 
@@ -1743,9 +1746,10 @@ Or, using now an explicit template:
 n file.sh@sh
 ```
 
-If the command is successful, `file.sh` will be created as a copy of `~/Templates/sh`.
+If the command is successful, `file.sh` is created as a copy of `~/Templates/sh`.
 
-Note that template names are not limited to actual file extensions: you can name your templates whatever you like (with any content you want) provided new files are created using the template name as extension. E.g.: `n file.my_super_cool_template`. In this way, you can use as many templates as you wish.
+> [!TIP]
+> Note that template names are not limited to actual file extensions: you can name your templates whatever you like (with any content you want) provided new files are created using the template name as extension. E.g., `n file.my_super_cool_template`. In this way, you can use as many templates as you wish.
 
 #### Safe filenames
 
