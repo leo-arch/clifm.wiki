@@ -446,7 +446,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--int-vars` | Enable the use of internal variables. |
 | | `--kitty-keys` | (Since 1.24.3) Ask the terminal to use the Kitty Keyboard Protocol. For  more information consult the [Kitty Keyboard Protocol](https://github.com/leo-arch/clifm/wiki/Customization#kitty-keyboard-protocol-support) section. |
 | | `--list-and-quit` | List files and quit. For example: `clifm --list-and-quit /media`. |
-| | `--ls` | Short for `--list-and-quit`. |
+| | `--ls` | Same as `--list-and-quit`. Since 1.28.14, this option implies: `--no-clear-screen`, `--no-eln`, `--no-classify`, and `--names-last`. |
 | | `--lscolors` | Read file colors from **LS_COLORS** (or the FreeBSD-style **LSCOLORS**). Consult the [Colors section](https://github.com/leo-arch/clifm/wiki/Customization#color-support) for more information. |
 | | `--max-dirhist` | Maximum number of visited directories to remember. |
 | | `--max-files=NUM` | List only up to `NUM` files. |
