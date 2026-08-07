@@ -454,6 +454,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | | `--mimelist-file=FILE` | Set `FILE` as [Lira's](https://github.com/leo-arch/clifm/wiki/Specifics#file-opener) configuration file. |
 | | `--mnt-udisks2` | Use `udisks2` instead of `udevil` (default) for the [`media` command](https://github.com/leo-arch/clifm/wiki/Introduction#media). |
 | | `--mounts` | (Since 1.28.13) Prepend indicator (`+`) to directories that are mountpoints. Tip: the `p/pp` command identifies mounted device for these directories in the form **DIR/ -> DEVNAME [FSTYPE]**. The color used for this indicator is defined by the **dm** [color code](https://github.com/leo-arch/clifm/wiki/Customization#colors). N.B.: Linux bind mounts are not supported. |
+| | `--names-last` | (Since 1.28.14) Print filenames after metadata instead of before (long view). |
 | | `--no-bold` | Disable bold colors. |
 | | `--no-cd-auto` | By default, **clifm** changes directories by just specifying the corresponding [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns) or filename (e.g. `12` instead of `cd 12`). This option forces the use of `cd`. |
 | | `--no-classify` | Do not append file type indicators.<sup>2</sup> |
