@@ -875,21 +875,19 @@ ls -ld $(file_picker.sh)
 
 ## File lister (ls-mode)
 
-**Clifm** can be used as a simple (**ls**(1)-like) file lister via the `--list-and-quit` command-line option. For example:
+**Clifm** can be used as a simple file lister via the `--list-and-quit` command-line option. For example:
 
 ```bash
-# Emulate ls(1)
-clifm --list-and-quit --no-clear-screen --no-eln --no-classify --no-file-counter /bin
-# or (a bit shorter version)
-clifm --ls --no-clear-screen -e --no-classify --no-file-counter /bin
+# Use an ls-like style
+clifm --list-and-quit --no-clear-screen --no-eln --no-classify /bin
 ```
 
 To simplify this long command, write an alias in the corresponding shell configuration file (say `~/.bashrc`):
 
 ```bash
-alias lsc='clifm --ls --no-clear-screen -e --no-classify --no-file-counter'
+alias lsc='clifm --list-and-quit --no-clear-screen -no-eln --no-classify'
 ```
-Now run your alias as any other command (adding some extra options if needed):
+Now run your alias as any other command (adding extra options as required):
 
 ```sh
 lsc --icons /bin
@@ -901,10 +899,7 @@ or, to view file metadata (long view) and hidden files:
 lsc -al /bin
 ```
 
-> [!NOTE]
-> Unlike **ls**(1), **clifm** does not list files passed via the command line, but only files in the **directory** specified as the first non-option parameter.
-
-To customize information displayed in long view, use the `--prop-fields` switch. For example, to display exactly the same fields displayed by **ls**(1) by default (permissions, links, user/group ID names, size in bytes, and modification time):
+To customize the information displayed in long view, use the `--prop-fields` switch. For example, to display exactly the same fields displayed by **ls**(1) by default (permissions, links, user/group ID names, size in bytes, and modification time):
 
 ```sh
 lsc -al --prop-fields="plISm" /bin
@@ -912,8 +907,12 @@ lsc -al --prop-fields="plISm" /bin
 
 Consult the [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) section for more information.
 
-> [!NOTE]
-> Bear in mind that **clifm**'s command-line switches are not the same as those used by **ls**(1) nor any other file lister. Run `clifm --help` for more information.
+> [!TIP]
+> Since version 1.28.14, the option `--ls` works the same as `--list-and-quit`, but in a more ls-like style. It implies: `--no-clear-screen`, `--no-eln`, `--no-classify`, and `--names-last`.
+
+> [!IMPORTANT]
+> Unlike **ls**(1), **clifm** does not list files passed via the command line, but only files in the **directory** specified as the first non-option parameter.
+> Also, bear in mind that **clifm**'s command-line switches are not the same as those used by **ls**(1) nor any other file lister. Run `clifm --help` for more information.
 
 ---
 
