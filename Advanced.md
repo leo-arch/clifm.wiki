@@ -908,7 +908,7 @@ lsc -al --prop-fields="plISm" /bin
 Consult the [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) section for more information.
 
 > [!TIP]
-> Since version 1.28.14, the option `--ls` works the same as `--list-and-quit`, but in a more ls-like style. It implies: `--no-clear-screen`, `--no-eln`, `--no-classify`, and `--names-last`.
+> Since version 1.28.15, the option `--ls` works the same as `--list-and-quit`, but in a more ls-like style. It implies: `--no-clear-screen`, `--no-eln`, `--no-classify`, `--show-hidden=false`, `--group-dirs=false`, `--sort=name`, `--no-dereference`, and `--names-last`.
 
 > [!IMPORTANT]
 > Unlike **ls**(1), **clifm** does not list files passed via the command line, but only files in the **directory** specified as the first non-option parameter.
