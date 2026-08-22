@@ -2145,33 +2145,36 @@ With no argument, print the current sort order. Else, set the sort order to _MET
 | --- | --- |
 | 0 | `none` |
 | 1 | `name` |
-| 2 | `size` |
-| 3 | `atime` |
-| 4 | `btime` |
-| 5 | `ctime` |
-| 6 | `mtime` |
-| 7 | `version` |
-| 8 | `extension` |
-| 9 | `inode` |
-| 10 | `owner` |
-| 11 | `group` |
-| 12 | `blocks` (since `1.17.11`) |
-| 13 | `links` (since `1.17.11`) |
-| 14 | `type` (since `1.20.1`) |
+| 2 | `iname` (case-insensitive) (since 1.28.16) |
+| 3 | `size` |
+| 4 | `atime` |
+| 5 | `btime` |
+| 6 | `ctime` |
+| 8 | `mtime` |
+| 9 | `version` |
+| 9 | `iversion` (case-insensitive) (since 1.28.16) |
+| 10 | `extension` |
+| 11 | `iextension` (case-insensitive) (since 1.28.16) |
+| 12 | `inode` |
+| 13 | `owner` |
+| 14 | `group` |
+| 15 | `blocks` (since `1.17.11`) |
+| 16 | `links` (since `1.17.11`) |
+| 17 | `type` (since `1.20.1`) |
 
-Both numbers and names are allowed. Example: `st 2` or `st size`.
+Both numbers and names are allowed. Example: `st 3` or `st size`.
 
-Methods `10` and `11` sort by owner and group ID **names** _if using ID names in long-view_ (see the `PropFields` option in the configuration file). Otherwise, ID **numbers** are used.
+Methods `13` and `14` sort by owner and group ID **names** _if using ID names in long-view_ (see the `PropFields` option in the configuration file). Otherwise, ID **numbers** are used.
 
 By default, files are sorted from less to more (e.g.: from `a` to `z` - if sorting by `name` or `version`). Use the `rev` option to invert this order. E.g.: `st rev` or `st atime rev`. Switch back to the previous ordering running `st rev` again.
 
 The <kbd>Alt+z</kbd> and <kbd>Alt+x</kbd> keybindings can be used to switch back and forth respectively between sort orders.
 
-**NOTE**: Only `none`, `name`, `version`, `extension`, `inode`, and `type` are supported in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode).
+**NOTE**: Only `none`, `name`, `iname`, `version`, `iversion`, `extension`, `iextension`, `inode`, and `type` are supported in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode).
 
 To permanently set the sort order use the `Sort` option in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc).
 
-**TIP**: Take a look at the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) for extra sort options (`PrioritySortChar` (since 1.23.3), `ShowHiddenFiles`, `ListDirsFirst`).
+**TIP**: Take a look at the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) for extra sort options (`PrioritySortChar` (since 1.23.3), `ShowHiddenFiles`, and `GroupDirs`).
 
 ---
 
