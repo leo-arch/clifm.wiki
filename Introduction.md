@@ -410,7 +410,7 @@ If no positional parameter is provided and the `-w` option is not used, **clifm*
 | `-G` | `--no-pager` | Disable the [pager](https://github.com/leo-arch/clifm/wiki/Introduction#pg-pager) (default). |
 | `-h` | `--help` | Print a help summary and exit (for the complete help consult the manpage). |
 | `-H` | `--horizontal-list` | List files horizontally instead of vertically. |
-| `-i` | `--ignore-case` | Ignore case distinctions in filenames and paths (default). **Note**: Before 1.28.12 this option was named `--no-case-sensitive`. |
+| `-i` | `--ignore-case` | Ignore case distinctions in names (default). For the file list, use `--sort` instead. **Note**: Before 1.28.12 this option was named `--no-case-sensitive`. |
 | `-I` | `--no-ignore-case` | Do not ignore case distinctions. **Note**: Before 1.28.12 this option was named `--case-sensitive`. |
 | `-k` | `--keybindings-file=FILE` | Specify an alternative [keybindings](https://github.com/leo-arch/clifm/wiki/Customization#keybindings) file. |
 | `-l` | `--long-view` | Display extended file metadata next to filenames ([long view](https://github.com/leo-arch/clifm/wiki/Common-Operations#file-details)). |
