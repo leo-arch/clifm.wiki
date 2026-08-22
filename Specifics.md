@@ -180,7 +180,6 @@ The following is the list of options provided by the configuration file:
 | `AutoLs` | _true_ | List files automatically after changing the current directory |
 | `AutoOpen` | _true_ | If set to _true_, a command name that is the name of a file is executed as if it were the argument to the [`open` command](https://github.com/leo-arch/clifm/wiki/Introduction#o-open): `FILE` works just like `open FILE`. |
 | `AutoSuggestions` | _false_ | If set to _true_, enable the [auto-suggestion system](https://github.com/leo-arch/clifm/wiki/Specifics#auto-suggestions). See also the `SuggestFiletypeColor` and `SuggestionStrategy` options. |
-| `IgnoreCase` | _true_ | Ignore case distinctions for filenames and paths. **Note**: Before 1.28.12, this option was named `CaseSensitiveList`. |
 | `CdOnQuit` | _false_ | Write the last visited directory to `$XDG_CONFIG_HOME/clifm/.last` to be later accessed by the corresponding [shell function](https://github.com/leo-arch/clifm/wiki/Advanced#cd-on-quit) at program exit. |
 | `Classify` | _true_ | If running with colors, append directory indicator and file counter to directories. If running without [colors](https://github.com/leo-arch/clifm/wiki/Customization#color-support), append file type indicator at the end of filenames._<sup>1</sup>_ Bear in mind that when running in light mode the check for executable files will not be performed, and thereby no indicator will be added to executable files. Note: Setting this option to `false` disables the file counter as well. |
 | `ClearScreen` | _true_ | Clear the screen before listing files. Possible values: `true`, `false`, and `internal` (restrict this behavior to internal commands only: shell commands will not clear the screen). Note that, if set to `internal`, the current list of files will not be refreshed even if an external command creates, removes, or renames a file in the current directory. |
@@ -202,6 +201,7 @@ The following is the list of options provided by the configuration file:
 | `Histignore` | _^[q,Q]$\|^quit$\|^exit$\|^ .*\|^#.*\|^[0-9]+$\|^\\.+$_ | A regular expression to exclude command lines from the commands history list. The default value excludes: 1. exit commands (`q`, `Q`, `exit`, `quit`), 2. commands starting with a space character, 3. commented lines, 4. single numbers (ELNs), and 5. commands consisting only of dots (`.`, `..`, and backdir expressions (three or more consecutive dots). |
 | `Icons` | _false_ | Enable/disable icons. |
 | `IconsGap` | _1_ | Number of spaces between icons and filenames. Valid values: 0, 1, 2. |
+| `IgnoreCase` | _true_ | Ignore case distinctions in names (for the file list, use `Sort` instead). **Note**: Before 1.28.12, this option was named `CaseSensitiveList`. |
 | `InformAutocmd` | _prompt_ | Inform about [autocommand options](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands) set for the current directory. Available values: `none`, `mini`, `short`, `long`, `full`, and `prompt`. A more detailed description can be found in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc) itself. |
 | `LightMode` | _false_ | Enable the light mode to get some extra performance. See the [speed and performance](https://github.com/leo-arch/clifm/wiki/Specifics#speed-and-performance) section for details. |
 | `LinkCreationMode` | _relative_ | Symbolic link creation mode for the [`l` command](https://github.com/leo-arch/clifm/wiki/Introduction#l-le). Supported values: `absolute`, `relative`, `literal`. |
@@ -238,12 +238,12 @@ The following is the list of options provided by the configuration file:
 | `RlEditMode` | _1_ | Set readline editing mode: `0` for `vi` and `1` for `emacs`. |
 | `rmForce` | _false_ | If set to _true_, do not ask for confirmation when removing files (`r` command only): **rm**(1) is invoked with the `-f` flag. |
 | `SafeFilenames` | _true_ | Warn about [unsafe filenames](https://github.com/leo-arch/clifm/wiki/Introduction#safe-filenames) when creating/renaming files (`n` and `m` commands respectively). Since version 1.24.5. |
-| `SearchStrategy` | _2_ | **Clifm** provides three search strategies: `0` = glob-only, `1` = regex-only, and `2` = glob-regex. This applies to the [quick search function](https://github.com/leo-arch/clifm/wiki/Introduction#pattern). |
+| `SearchStrategy` | _glob_ | Default pattern matching method used when [searching for files](https://github.com/leo-arch/clifm/wiki/Introduction#pattern): `glob` or `regex`. |
 | `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
 | `ShowHiddenFiles` | _false_ | Show hidden files (filenames starting with a dot). Supported values: `true`, `false`, `first`, `last`. |
 | `SkipNonAlnumPrefix` | _true_ | When sorting files (either by `version` or `name`) skip non-alphanumeric characters. For example, `__gfile` is sorted as `gfile`, and thereby after `ffile`. This also impacts on hidden files: if set to false, `.hidden` will be listed before `afile`; otherwise, after `gfile`. |
 | `SortDirs` | _first_ | Specify how to sort directories. Supported values: `first` (before files), `last` (after files), `asfiles` (no distinction is made between dirs and non-dir files). Note: This option is available since 1.28.10 (for previous versions, the boolean option `ListDirsFirst` was available). |
-| `Sort` | _version_ | Choose the [sort method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort). |
+| `Sort` | _iversion_ | Choose the [sort method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort). |
 | `SortReverse` | _false_ | Sort in reverse order (you can also use the `--sort-reverse` command-line option or the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort)). |
 | `SplashScreen` | _false_ | Print **clifm**'s logo screen at startup. |
 | `StartingPath` | Current working directory | Specify **clifm**'s starting path. This option overrides `RestoreLastPath`. |
