@@ -124,34 +124,33 @@ When running a plugin (since `1.20.4`), the following environment variables are 
 
 ## Files
 
-### New extension for configuration files
-
-Up to version 1.6, most config files (exception made of `clifmrc`, the main configuration file) used the `.cfm` file extension. However, in order to avoid conflicts with [ColdFusion Markup Language](https://en.wikipedia.org/wiki/ColdFusion_Markup_Language) files, which uses the same file extension, we moved to a different and unused file extension: `.clifm`.<sup>1</sup>
-
-<sup>1</sup> For more details see [this issue](https://github.com/leo-arch/clifm/issues/146).
-
-#### Automatic transition (recommended)
-
-Those already using previous versions of **clifm** will be asked, after installing and running the latest version for the first time, whether they want to automatically rename their configuration files using the new file extension. Files will only be renamed, so that nothing will be lost and the transition should be as smooth as possible.
-
-**Note**: In case some keyboard bindings do not work, restart **clifm**.
-
-#### Manual transition
-
-In case you wish to perform the transition manually instead, follow these steps:
-
-1. Run **clifm**, and after being asked whether to automatically rename configuration files, press `n`. **Clifm** will then start as usual, using the new configuration files. Old configuration files will be kept, but will not be read.
-2. cd to the appropriate directories (those containing `.cfm` files, i.e, `clifm`, `clifm/colors`, and `/clifm/profiles`)
-3. Bulk rename old `.cfm` files as `.clifm` files (new config files will be replaced by the old ones, but using now the new names): 
-```sh
-br *.cfm
-```
-
-or, file by file:
-```sh
-m FILE.cfm FILE.clifm
-```
-4. Restart **clifm**
+> [!IMPORTANT]
+> #### New extension for configuration files
+>
+> Up to version 1.6, most config files (exception made of `clifmrc`, the main configuration file) used the `.cfm` file extension. However, in order to avoid conflicts with [ColdFusion Markup Language](https://en.wikipedia.org/wiki/ColdFusion_Markup_Language) files, which uses the same file extension, we transitioned to a different file extension: `.clifm`. For more details see [this issue](https://github.com/leo-arch/clifm/issues/146).
+>
+> #### Automatic transition (recommended)
+>
+>Those already using previous versions of **clifm** will be asked, after installing and running the latest version for the first time, whether they want to automatically rename their configuration files using the new file extension. Files will only be renamed, so that nothing will be lost and the transition should be as smooth as possible.
+>
+> **Note**: In case some keyboard bindings do not work, restart **clifm**.
+>
+> #### Manual transition
+>
+> In case you wish to perform the transition manually instead, follow these steps:
+>
+> 1. Run **clifm**, and after being asked whether to automatically rename configuration files, press `n`. **Clifm** will then start as usual, using the new configuration files. Old configuration files will be kept, but will not be read.
+> 2. cd to the appropriate directories (those containing `.cfm` files, i.e, `clifm`, `clifm/colors`, and `/clifm/profiles`)
+> 3. Bulk rename old `.cfm` files as `.clifm` files (new config files will be replaced by the old ones, but using now the new names): 
+> ```sh
+> br *.cfm
+> ```
+>
+> or, file by file:
+> ```sh
+> m FILE.cfm FILE.clifm
+> ```
+> 4. Restart **clifm**
 
 ---
 
@@ -165,7 +164,7 @@ The [main configuration file](https://github.com/leo-arch/clifm/blob/master/misc
 
 If **$XDG_CONFIG_HOME** is not set, `$HOME/.config` is used instead. If running with secure-environment (via either `--secure-cmds`, `--secure-env`, or `--secure-env-full`) no environment variable is read, so that the home directory is taken from the password database (via **getpwuid**(3)).
 
-**PROFILE** is by default `default` (unless set via the `-P`,`--profile` command-line switch).
+**PROFILE** is by default `default` (unless otherwise specified with the `-P`/`--profile` command-line switch).
 
 In this file you can permanently set up **clifm** options, define [aliases](https://github.com/leo-arch/clifm/wiki/Customization#aliases), [prompt commands](https://github.com/leo-arch/clifm/wiki/Customization#profile-and-prompt-commands), and [autocommands](https://github.com/leo-arch/clifm/wiki/Specifics#autocommands).
 
@@ -225,7 +224,7 @@ The following is the list of options provided by the configuration file:
 | `PreviewMaxSize` | _unset_ | Do not preview files larger than this value. Supported size units: `K`, `M`, `G`, `T` (e.g. `100M`). Supported size range: 1K-2047G. Set to -1 (or empty) to disable this feature (no limit). |
 | `PrintDirCmds` | _false_ |  Print the list of commands executed in the current directory (the list is reset after changing the directory). |
 | `PrintSelfiles` | _false_ | If set to _true_, always print the list of selected files. Since this list could become quite extensive, you can limit the number of printed entries using the `MaxPrintSelfiles` option (`-1` = no limit, `0` = auto (never print more than half terminal height), or any custom value). |
-| `PrioritySortChar` | _unset_ | (Since 1.23.3) Sort filenames starting with `PrioritySortChar` first. Leave empty to unset. Supported values: ASCII characters from SPACE to TILDE (do not quote the value). TIP: A common value for this option is underscore (`_`). |
+| `PrioritySortChar` | _unset_ | (Since 1.23.3) Sort filenames starting with any character in the `PrioritySortChar` string first. Leave empty to unset. Supported values: ASCII characters from SPACE to TILDE. TIP: A common value for this option is underscore (`_`). Multiple characters are allowed (e.g., `PrioritySortChar=".-#"`). |
 | `PrivateWorkspaceSettings` | _false_ | If set to `true`, settings changed in the current workspace (only via the command line or keyboard shortcuts) are kept private to that workspace and made persistent (for the current session only), even when switching workspaces. See the [workspaces section](https://github.com/leo-arch/clifm/wiki/Specifics#workspace-settings) for more information. |
 | `PropFields` | `xfpIms` | Customize fields displayed in long view. See the [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) section for more information. |
 | `PropFieldsGap` | `1` | Single or double space between fields in long view. See [File details](https://github.com/leo-arch/clifm/wiki/Common-Operations#longdetail-view-mode) for more information. |
@@ -237,12 +236,12 @@ The following is the list of options provided by the configuration file:
 | `RestoreLastPath` | _false_ | If set to _true_, start **clifm** in the last visited directory (and in the last used workspace). This option is overridden by `StartingPath`. |
 | `RlEditMode` | _1_ | Set readline editing mode: `0` for `vi` and `1` for `emacs`. |
 | `rmForce` | _false_ | If set to _true_, do not ask for confirmation when removing files (`r` command only): **rm**(1) is invoked with the `-f` flag. |
-| `SafeFilenames` | _true_ | Warn about [unsafe filenames](https://github.com/leo-arch/clifm/wiki/Introduction#safe-filenames) when creating/renaming files (`n` and `m` commands respectively). Since version 1.24.5. |
+| `SafeFilenames` | _basic_ | (Since version 1.24.5) Warn about unsafe filenames when creating/renaming files (`n` and `m` commands respectively). Supported values: `false`, `basic`, `strict`, and `posix`. Consult the [Safe filenames](https://github.com/leo-arch/clifm/wiki/Introduction#safe-filenames) section for more information.|
 | `SearchStrategy` | _glob_ | Default pattern matching method used when [searching for files](https://github.com/leo-arch/clifm/wiki/Introduction#pattern): `glob` or `regex`. |
-| `ShareSelbox` | _false_ | Should the Selection Box be shared among different profiles? |
+| `ShareSelbox` | _false_ | Make the Selection Box common to different profiles. |
 | `ShowHiddenFiles` | _false_ | Show hidden files (filenames starting with a dot). Supported values: `true`, `false`, `first`, `last`. |
 | `SkipNonAlnumPrefix` | _true_ | When sorting files (either by `version` or `name`) skip non-alphanumeric characters. For example, `__gfile` is sorted as `gfile`, and thereby after `ffile`. This also impacts on hidden files: if set to false, `.hidden` will be listed before `afile`; otherwise, after `gfile`. |
-| `SortDirs` | _first_ | Specify how to sort directories. Supported values: `first` (before files), `last` (after files), `asfiles` (no distinction is made between dirs and non-dir files). Note: This option is available since 1.28.10 (for previous versions, the boolean option `ListDirsFirst` was available). |
+| `SortDirs` | _first_ | Specify how to sort directories. Supported values: `first` (before files), `last` (after files), `false` (no distinction is made between dirs and non-dir files). Note: This option is available since 1.28.10 (for previous versions, the boolean option `ListDirsFirst` was available). |
 | `Sort` | _iversion_ | Choose the [sort method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort). |
 | `SortReverse` | _false_ | Sort in reverse order (you can also use the `--sort-reverse` command-line option or the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort)). |
 | `SplashScreen` | _false_ | Print **clifm**'s logo screen at startup. |
@@ -265,7 +264,7 @@ The following is the list of options provided by the configuration file:
 | `TruncateNames` | _true_ | Truncate filenames longer than `MaxFilenameLen`. |
 | `Umask` | Value inherited from the shell | Set the file mode creation mask (`077` is recommended). This option is ignored in [secure mode](https://github.com/leo-arch/clifm/wiki/Specifics#security). |
 | `WelcomeMessage` | _true_ | Print a welcome message at program startup. |
-| `WelcomeMessageStr` | _unset_ | Set a custom welcome message, for example, some inspirational phrase like `"Do not forget to feed the dogs!"`. Colors are available via escape codes. E.g.: `"\e[34mThey're hungry!\e[0m"`. An ending new line character will be appended automatically. |
+| `WelcomeMessageStr` | _unset_ | Set a custom welcome message, for example, some inspirational phrase like `"Do not forget to feed the dogs!"`. Colors are available using escape codes. E.g., `"\e[34mThey're hungry!\e[0m"`. An ending new line character will be appended automatically. |
 | `WorkspaceNames` | _unset_ | A comma separated list of workspace names in the form `NUM=NAME`. Example: `"1=Main,2=Extra,3=GIT"`. If unset, workspaces are unnamed. |
 
 **<sup>1</sup>** List of file type indicators:
