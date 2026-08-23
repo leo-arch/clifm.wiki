@@ -570,7 +570,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | --- | --- | --- | --- | --- | --- |
 | `...` | | | Change to any parent directory | `... > ~/Dowloads` | [Here](#fastback) |
 | | | _FILE/DIR_ | Open _FILE_ or change to _DIR_. Auto-open (`ao`) and autocd (`acd`) must be set to on (default) | `/media` or `12` (provided `12` is a valid [ELN](https://github.com/leo-arch/clifm/wiki/Common-Operations#elns)) | [Here](#filedir) |
-| `/` | | _PATTERN [-filetype] [-x] [DIR]_ | Search for files | `/*.png` | [Here](#pattern) |
+| `/` | | _PATTERN [-filetype] [-r] [DIR]_ | Search for files | `/*.png` | [Here](#pattern) |
 | `;`, `:` | | _[CMD]_ | Run _CMD_ via the system shell. If no _CMD_, just spawn a new system shell | `;chmod 644 file` | [Here](#cmd-cmd) |
 | `ac`, `ad` | | _FILE..._ | Archive/compress (`ac`) or dearchive/decompress (`ad`) files | `ac sel` (archive/compress selected files - <kbd>Ctrl+Alt+a</kbd>) or `ad myfile.tar.gz` (decompress/dearchive this file)  | [Here](#ac-ad) |
 | `acd` | `autocd` | _[on, off, status]_ | Toggle autocd on/off | `acd off` | [Here](#acd-autocd) |
@@ -796,59 +796,92 @@ If the **autocd** and **auto-open** functions are enabled, which is the default,
 
 #### /_PATTERN_
 
-Arguments: **[-filetype] [-x] [DIR]**
+Arguments: **[-filetype] [-r] [DIR]**
 
-This is the **quick search** function. Type `/` followed by a search pattern and **clifm** will list all matches in the current working directory (or in _DIR_, if specified).
-
-Three search strategies are available: `glob-only`, `regex-only`, and `glob-regex` (default). The first evaluates search patterns only as glob expressions (e.g. `/*.pdf`), the second only as regular expressions (e.g. `/.*\.pdf$`), and the third first as glob and, if no matches are found, as regular expressions. This behavior can be customized in the [configuration file](https://github.com/leo-arch/clifm/blob/master/misc/clifmrc), via the `SearchStrategy` option.
-
-Expressions containing no pattern metacharacter are automatically replaced by `/.*EXP.*`. For example `/test` becomes `/.*test.*` (or `/*test*` if the search strategy is `glob-only`).
-
-**Note**: If no parameter is provided (see below), but only a glob pattern (wildrcards) this pattern can be expanded into the corresponding matches via the TAB key. For example, if you want to list all C files in the current directory:
+This is the quick search function. Type `/` followed by a pattern, to list all filenames matching that pattern in the current directory (or in _DIR_ if specified). For example, the command
 
 ```sh
-/*.c<TAB>
+/*.pdf
 ```
-
-To search for files in any directory other than the current one, specify the directory name as a further parameter. This parameter (_DIR_) could be an absolute path, a relative path, or an ELN. For example, enter
+lists all PDF files in the current directory, while
 
 ```sh
-/^A 7
+/*.pdf ~/Downloads
 ```
+lists all PDF file in the `~/Downloads` directory.
 
-to search for all files starting with `A` in the directory whose ELN is `7`.
+> [!TIP]
+> By default, the pattern is resolved using the pattern matching method specified by the `SearchStrategy` option in the configuration file (defaults to `glob`). To force the use of a specific method for the current search, use the `gl:` (for glob) or `re:` (for regex) prefixes. For example, the command
+> ```sh
+> /re:.*.pdf$
+> ```
+> forces the use of regex for the current search.\
+> Note that these prefixes are available since version 1.28.16.
+
+> [!TIP]
+> If no further parameter is provided, but only a glob pattern (wildcards), you can expand the pattern into the corresponding           matches by hitting the <kbd>Tab</kbd> key. For example, to list all C files in the current directory: `/*.c<TAB>`.
+
+> [!TIP]
+> You can list previously used search patterns using the <kbd>Tab</kbd> key: `/*<TAB>`.
+
+> [!NOTE]
+> Expressions containing no pattern metacharacter are automatically transformed into a glob/regular expression  (depending  on the pattern matching method currently used). For example, `/test` becomes `*test*` (if using glob), or `/.*test.*` (if using regex).
+
+**1. Starting directory**
+
+To search for files in any directory other than the current directory, specify the directory name as a further parameter (DIR). For example, the command
+```sh
+/A* /media
+```
+searches for all files starting with `A` in the directory `/media`.
+
+**2. File type filter**
 
 The result of the search could be further filtered by specifying a filter type: 
 
 | Filter | Target |
 | --- | --- |
-|`-d` | Directory |
-|`-r` | Regular file |
-|`-l` | Symbolic link |
-|`-s` | Socket |
-|`-f` | FIFO/pipe |
-|`-b` | Block device |
-|`-c` | Character device | 
+`-b` | Block device |
+`-c` | Character device |
+`-d` | Directory |
+`-f` | Regular file |
+`-l` | Symbolic link |
+`-p` | FIFO/pipe |
+`-s` | Socket |
+`-O` | Door (Solaris) |
+`-P` | Port (Solaris) |
 
 For example, 
 
 ```sh
 /[.-].*d$ -d Documents/
 ```
-will list all _directories_ containing a dot or a dash and ending with `d` in the directory named `Documents`.
+will list all **directories** containing a dot or a dash and ending with `d` in the directory named `Documents`.
 
-**Invert match**
+**3. Invert matching**
 
-The quick search function also supports invert match, in which case only _non-matching_ entries will be displayed: prepend the exclamation mark (`!`) to negate a given search pattern. For example:
+Prepend  the  pattern with an exclamation mark (`!`) to invert its meaning. For example, the command
 
 ```sh
-!.*s$ -d /etc
+/!*s -d /etc
 ```
-will match all directories in `/etc` **not** ending with `s`, just as `!D*` will match all files in the current directory **not** starting with `D`.
+will match all directories in `/etc` **not** ending with `s`, just as `/!D*` will match all files in the current directory **not** starting with `D`.
 
-**Recursive search**
+**4. Recursive search**
 
-To perform a recursive search use the `-x` parameter, and, optionally, a search path (_DIR_). The search will be performed using **find**(1) as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory.
+To perform a recursive search, use the `-r` parameter, and, optionally, a starting path (DIR) (note that file type filters are not allowed in this mode). For example, the command
+
+```sh
+/*.conf -r /etc
+```
+recusively lists all files ending with `.conf` starting in the directory `/etc`. 
+
+The search is performed using **find**(1) as follows: `find STARTING_DIR MODE PATTERN`, where MODE is one of:
+
+**-name**: if using `glob` and `IgnoreCase` is set to false\
+**-iname**: if using `glob` and `IgnoreCase` is set to true\
+**-regex**: if using `regex` and `IgnoreCase` is set to false\
+**-iregex**: if using `regex` and `IgnoreCase` is set to true
 
 ---
 
