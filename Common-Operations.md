@@ -494,48 +494,43 @@ The list of files tagged as `work` will be displayed via FZF. Now mark the two f
 
 <p align="center"><img src="https://i.postimg.cc/KYFW7vJf/search.gif"></p>
 
-Files searching is performed in **clifm** using the slash character (`/`). The general usage of the search function is as follows:
+File searching is performed using the slash character (`/`). The general use of the search function is as follows:
 
 ```sh
-/PATTERN [-filetype] [-r] [DIR]
+/[gl:|re:][!]PATTERN [-filetype] [-r] [DIR]
 ```
 
-Type `/` followed by a glob or regular (or extended regular) expression, and **clifm** will list all matches in the current working directory. For example, both
+Type `/` followed by a pattern to get the list of filenames matching that pattern. For example,
 
 ```sh
 /*.pdf
 ```
 
-and
-```sh
-/.*\.pdf$
-```
+lists PDF files in the current directory.
 
-will list all PDF files in the current directory, the former using wildcards, and the latter a regular expression.
+> [!NOTE]
+> Expressions containing no pattern metacharacter are automatically transformed into a regular expression. For example, `/test` becomes `/*test*`.
 
-Bear in mind that search patterns (if containing metacharacters) are evaluated first as glob expressions, and then, if no matches are found, as regular expressions.
+> [!TIP]
+> By default, patterns are interpreted according to the value of the `MatchingStyle` option in the configuration file. To force the use of a different matching-pattern style for the current command, use any of the available style prefixes: `gl:` (for glob) and `re:` for regex. For example, to search for JPG files using regex:
+>
+>```sh
+>/re:.*\.jpg$
+>```
 
-Expressions containing no pattern metacharacter are automatically transformed into a regular expression: `/.*EXP.*`. For example, `/test` becomes `/.*test.*`.<sup>1</sup>
-
-By default, regular expressions (and thereby expressions containing no metacharacter) are case insensitive (glob expressions, by contrast, are always case sensitive). However, you can enable case sensitive search via the `CaseSensitiveSearch` option in the configuration file. 
-
-To search for files in any directory other than the current one, specify the directory name as a further argument. This argument (DIR) could be an absolute path, a relative path, or an ELN. For example, 
-
-```sh
-/^A 7
-```
-
-will search for all files starting with 'A' in the directory corresponding to the ELN 7, while
+To search for files in a directory other than the current one, specify the directory name as a further argument (DIR). For example, 
 
 ```sh
-/*.conf /etc
+/A* Documents/
 ```
 
-will list all `.conf` files in the directory `/etc`. 
+searches for all files starting with 'A' in the directory `Documents`.
 
-The result of the search could be further filtered by specifying a filter type:
+### Filetype filters
 
-| Filter | Meaning |
+The result of the search can be further filtered by specifying a filetype filter:
+
+| Filter | Description |
 | --- | --- |
 | `-d` | directory |
 | `-f` | regular file |
@@ -547,28 +542,34 @@ The result of the search could be further filtered by specifying a filter type:
 | `-O` | door (Solaris) |
 | `-P` | port (Solaris) |
 
-For example:
+For example,
 
 ```sh
-/[.-].*d$ -d Documents/
+/re:[.-].*d$ -d Downloads/
 ```
 
-will list all directories containing a dot or a dash and ending with `d` in the directory named `Documents`.
+lists all **directories** containing a dot or a dash and ending with `d` in the directory `Downloads`.
 
-The quick search function also supports invert search: prepend the exclamation mark (`!`) to negate a given search pattern. For example:
+### Invert matching
+
+To invert the meaning and action of a pattern, prepend the pattern by an exclamation mark (`!`). For example:
 
 ```sh
 /!.*s$ -d /etc
 ```
 
-will match all directories in `/etc` **NOT** ending with `s`, just as `/!D*` will match all files in the current directory **NOT** starting with `D`.
+matches all directories in `/etc` **NOT** ending with `s`, just as `/!D*` matches all files in the current directory **NOT** starting with `D`.
 
-To perform a **recursive search** use the `-r` parameter, and, optionally, a starting path (`DIR`). The search will be performed using **find**(1) as follows: `find DIR -name PATTERN`. If no search path is provided, the search is executed starting in the current directory.
-Otherwise, the search starts in `DIR`.
+### Recursive search
 
-<sup>1</sup> **Clifm** provides three search strategies: glob-only, regex-only, and glob-regex (default). Set the desired search strategy via the `SearchStrategy` option in the configuration file.
+To perform a **recursive search**, use the `-r` parameter, and, optionally, a starting path (`DIR`).
 
-### Search patterns history
+> [!NOTE]
+> In this mode, filetype filters and pattern negation are not available.
+
+The search is performed using **find**(1) as follows: `find DIR -name PATTERN`. If no starting directory is provided, the search is executed starting from the current directory. Otherwise, the search starts from `DIR`.
+
+### Search pattern history
 
 Type `/*<TAB>` to list previously used search patterns.
 
