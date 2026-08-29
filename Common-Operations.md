@@ -261,7 +261,7 @@ The `s` command is used to select files (send them to the `Selection Box`). \
 The syntax of this command is as follows:
 
 ```sh
-s, sel FILE... [(!)PATTERN] [-(d|f|l|s|p|b|c|r|R)] [:PATH]
+s, sel FILE... [gl:|re:][!][PATTERN] [-(d|f|l|s|p|b|c|r)] [:PATH]
 ```
 
 In its most basic form, selection is performed by simply specifying the desired files:
@@ -273,7 +273,7 @@ s file1 file2
 `s` accepts not only individual files, but also ranges of files, just as wildcards and regular expressions. For example:
 
 ```sh
-s 1 4-10 ^r file* filename /path/to/filename
+s 1 4-10 file* re:^r.* filename /path/to/filename
 ```
 
 To deselect files, use the [`ds` command](https://github.com/leo-arch/clifm/wiki/Introduction#ds-desel).
@@ -286,15 +286,14 @@ To list currently selected files, use the [`sb` command](https://github.com/leo-
 > Bear in mind that selected files are tracked using device and inode numbers, obtained via **stat**(2). But since in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) all calls to this function are avoided for performance reasons, tracking selected files is not possible_.
 
 > [!TIP]
-> Glob and regular expressions can be used together. For example:
+> By default, patterns are interpreted according to the value of the `MatchingStyle` option in the configuration file (by default, `glob`). To force the use of a different pattern-matching style, use ony of the available style prefixes: `gl:` (for glob) and `re:` (for regex). For example, the command
 >
 > ```sh
-> s ^[r|R].*d$ /etc/*.conf
+> s re:^[r|R].*d$ /etc/*.conf
 > ```
 >
-> will select all files starting with either `r` or `R` and ending with `d` in the current working directory, plus all `.conf` files in the `/etc` directory. However, this use is discouraged if both patterns refer to the same directory, since the second one might override the result of the first one.
+> selects all files starting with either `r` or `R` and ending with `d` in the current directory, plus all `.conf` files in the `/etc` directory.
 >
-> It is important to note that **glob expressions are evaluated before regular expressions**, in such a way that any pattern that could be understood by both kinds of pattern matching mechanisms will be evaluated first according to the former, that is, as a glob expression. For example, `.*`, as regular expression, should match all files. However, since glob expressions are evaluated first, it will only match hidden files (files starting with a dot). To select all files using a glob expression, try `.* *`, or, with a regular expression: `^` or `(.*?)`. The keyboard shortcut <kbd>Alt+a</kbd> is also available to perform the same operation.
 
 > [!TIP]
 > The Selection Box is accessible to different instances of the program, provided they run under the same profile (see the [profiles section](https://github.com/leo-arch/clifm/wiki/Specifics#profiles)). By default, indeed, each profile keeps a **private** Selection Box, being thus not accessible to other profiles.
@@ -306,16 +305,16 @@ To list currently selected files, use the [`sb` command](https://github.com/leo-
 Selections can be further filtered by indicating the desired file type. For instance, 
 
 ```sh
-s ^ -d
+s * -d
 ```
 
-will select all **directories** (`-d`) in the current directory, just as
+selects all **directories** (`-d`) in the current directory, just as
 
 ```sh
-s ^ -l :~
+s * -l :~
 ```
 
-will select all symbolic links in the home directory.
+selects all symbolic links in the home directory.
 
 
 > [!NOTE]
@@ -337,10 +336,10 @@ s /etc/*.conf -f
 
 #### Inverse matching
 
-Inverse matching is supported for patterns, either wildcards or regular expressions. To invert or reverse the meaning and action of a pattern, prepend an exclamation mark (`!`). E.g., to select all non-hidden regular files in the `Documents` directory, issue this command:
+To invert the meaning and action of a pattern, prepend the pattern by an exclamation mark (`!`). E.g., to select all non-hidden regular files in the `Documents` directory, issue this command:
 
 ```sh
-s !^\. -f :Documents
+s re:!^\. -f :Documents
 ```
 
 or, to select all directories in `/etc`, except those ending with ".d":
@@ -351,7 +350,7 @@ s !*.d -d :/etc
 
 #### Toggling the selection
 
-To invert or toggle selections **in the current directory**, use the `-i/--invert` option (or press <kbd>Shift+Tab</kbd>).
+To toggle selections **in the current directory**, use the `-i/--invert` option (or press <kbd>Shift+Tab</kbd>).
 
 > [!NOTE]
 > Selected files not falling under the current directory are not affected. This option is available since version 1.26.4 (and `-i` since 1.28.5).
@@ -364,7 +363,7 @@ To perform a **recursive selection**, use the `-r` parameter as follows:
 s *.pdf -r
 ```
 
-To start the selection from a specific directory, specify it as a second parameter: `s *.pdf -r dir/` (if no directory is specified, the current directory is assumed). Also, to use a regular expression instead of wildcards, use the `-R` parameter (e.g., `s ^d.*s$ -R`). 
+To start the selection from a specific directory, specify it as a second parameter: `s *.pdf -r dir/` (if no directory is specified, the current directory is assumed). Also, to use a regular expression instead of wildcards, use the `re:` prefix accordingly (e.g., `s re:^d.*s$ -r`). 
 
 > [!NOTE]
 > Bear in mind that when using recursive selection, file-type filtering and inverse selection is not supported. Also, only a single pattern is allowed.
