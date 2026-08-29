@@ -281,9 +281,9 @@ To deselect files, use the [`ds` command](https://github.com/leo-arch/clifm/wiki
 To list currently selected files, use the [`sb` command](https://github.com/leo-arch/clifm/wiki/Introduction#sb-selbox) (or press <kbd>Alt+s</kbd>).
 
 > [!NOTE]
-> Once a file is selected, and provided it is located in the current directory, the corresponding filename will be marked with an asterisk (colored according to the value of `li` in the color scheme file - by default bold green), at the left of the filename (and at the right of its ELN).
+> Once a file is selected, and provided it is located in the current directory, the corresponding filename will be highlighterd (with a mark colored according to the value of `li` in the color scheme file - by default bold green), at the left of the filename (and at the right of its ELN).
 >
-> Bear in mind that selected files are tracked using device and inode numbers, obtained via **stat**(2). But since in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) all calls to this function are avoided for performance reasons, tracking selected files is not possible_.
+> Bear in mind that selected files are tracked using device and inode numbers, obtained via **stat**(2). But since in [light mode](https://github.com/leo-arch/clifm/wiki/Specifics#light-mode) all calls to this function are avoided for performance reasons, tracking selected files is not possible.
 
 > [!TIP]
 > By default, patterns are interpreted according to the value of the `MatchingStyle` option in the configuration file (by default, `glob`). To force the use of a different pattern-matching style, use ony of the available style prefixes: `gl:` (for glob) and `re:` (for regex). For example, the command
