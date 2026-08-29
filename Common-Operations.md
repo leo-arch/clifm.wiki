@@ -322,13 +322,13 @@ selects all symbolic links in the home directory.
 
 #### Specifying the starting directory
 
-By default, the selection function operates on the current directory. To select files in any other directory, use the `:PATH` expression. For example, to select all regular files with a `.conf` extension in the `/etc` directory, the command would be:
+By default, the selection function operates on the current directory. To select files in any other directory, use the `:PATH` parameter. For example, to select all regular files with a `.conf` extension in the `/etc` directory:
 
 ```sh
 s *.conf -f :/etc
 ```
 
-Of course, the same can be done as follows:
+Of course, the same can be achieved as follows:
 
 ```sh
 s /etc/*.conf -f
