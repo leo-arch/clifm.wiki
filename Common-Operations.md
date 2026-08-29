@@ -314,11 +314,11 @@ selects all **directories** (`-d`) in the current directory, just as
 s * -l :~
 ```
 
-selects all symbolic links in the home directory.
+selects all **symbolic links** in the home directory.
 
 
 > [!NOTE]
-> For available file-type filters consult the [search section](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching).
+> For available filetype filters, consult the [search section](https://github.com/leo-arch/clifm/wiki/Common-Operations#searching).
 
 #### Specifying the starting directory
 
