@@ -639,7 +639,7 @@ Help for all internal commands can be accessed via the `-h` or `--help` options.
 | `st` | `sort` | _[METHOD] [rev]_ | Set sort method to _METHOD_ | `st size` - <kbd>Alt+[x/z]</kbd> | [Here](#st-sort) |
 | | `stats` | | Print statistics for files in the current directory | `stats` | [Here](#stats) |
 | `t` | `trash` | _[FILE...] [list] [clear, empty] [del [FILE(s)]]_ | Move files to the trash can | `t34` | [Here](#t-trash) |
-| | `tag` | _[add, del, list, list-full, merge, new, rename, untag] [FILE]... [[:]TAG]_ | Main command of the files tagging system | `tag add file1 file2 :images` | [Here](#tag) |
+| | `tag` | _[add, del, list, list-full, merge, new, purge, rename, untag] [FILE]... [[:]TAG]_ | Main command of the files tagging system | `tag add file1 file2 :images` | [Here](#tag) |
 | `te` | | _FILE..._ | Toggle executable bit on _FILE(s)_ | `te45` | [Here](#te) |
 | | `tips` | |  Print the list of **clifm** tips | `tips` | [Here](#tips) |
 | `u` | `untrash` | _[*, a, all] [FILE(s)]_ | Restore (untrash) trashed files to their original location | `u *` - <kbd>Alt+u</kbd> | [Here](#u-untrash) |
