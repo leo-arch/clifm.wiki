@@ -2235,7 +2235,7 @@ For a more detailed explanation see the [Trashing files](https://github.com/leo-
 
 #### **tag**
 
-Arguments: **[add, del, list, list-full, new, merge, rename, untag] [FILE]... [[:]TAG]**
+Arguments: **[add, del, list, list-full, new, merge, purge, rename, untag] [FILE]... [[:]TAG]**
 
 `tag` is the main `Etiqueta` command, **clifm**'s built-in files tagging system. For a complete desciption of this command see the [Tagging files](https://github.com/leo-arch/clifm/wiki/Common-Operations#tagging-files) section.
 
