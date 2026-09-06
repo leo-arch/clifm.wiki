@@ -425,10 +425,11 @@ Every time a new tag is created, a new directory named as the tag itself is crea
 `tag` is the main `Etiqueta` command and is used to handle file tags. Its syntax is as follows:
 
 ```
-tag [add, del, list, list-full, merge, new, rename, untag] [FILE]... [[:]TAG]
+tag [add, del, list, list-full, merge, new, purge, rename, untag] [FILE]... [[:]TAG]
 ```
 
-**NOTE**: the `:TAG` notation is used for commands taking both file and tag names, for example, `tag add FILES(s) :TAG ...`, to tag files, and `tag untag :TAG file1 file2`, to untag files. Otherwise, `TAG` is used (without the leading colon). For example: `tag new docs`, to create a new tag named `docs`, or `tag del png`, to delete the tag named `png`.
+> [!NOTE]
+> The `:TAG` notation is used for commands taking both file and tag names, for example, `tag add FILES(s) :TAG ...`, to tag files, and `tag untag :TAG file1 file2`, to untag files. Otherwise, `TAG` is used (without the leading colon). For example: `tag new docs`, to create a new tag named `docs`, or `tag del png`, to delete the tag named `png`.
 
 Both short and long formats can be used:
 
@@ -439,6 +440,7 @@ Both short and long formats can be used:
 | `tl` | `tag list` | List tags or tagged files |
 | `tm` | `tag rename` | Rename tag |
 | `tn` | `tag new` | Create new tag(s) |
+| `tp` | `tag purge` | Remove invalid entries (since version 1.28.19) |
 | `tu` | `tag untag` | Untag file(s) |
 | `ty` | `tag merge` | Merge two tags |
 
@@ -457,6 +459,8 @@ Both short and long formats can be used:
 | `ty png images` | `tag merge png images` | Merge the tag `png` into `images`<sup>3</sup> |
 | `td images` | `tag del images` | Remove the tag `images` (untag all files tagged as `images` and remove the tag itself) |
 | `tu :work file1 image.png dir2` | `tag untag :work file1 image.png dir2` | Untag a few files from the `work` tag<sup>4</sup> |
+| `tp` | `tag purge` | Purge all tags from invalid entries |
+| `tp docs work` | `tag purge docs work` | Purge the tags `docs` and `work` from invalid entries |
 
 <sup>1</sup> Tags are created if they do not exist. \
 <sup>2</sup> Since `add` is the default action, it can be omitted: `tag *.png :images :png`. \
