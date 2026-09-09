@@ -2356,10 +2356,10 @@ This function is only available for graphical environments.
 | <kbd>Ctrl+y</kbd> | Copy the line buffer to the clipboard<sup>3</sup> | |
 | <kbd>Up</kbd>, <kbd>Ctrl+p</kbd> | Move to the previous entry in the commands history | |
 | <kbd>Down</kbd>, <kbd>Ctrl+n</kbd> | Move to the next entry in the commands history | |
-| <kbd>Right</kbd>, <kbd>Ctrl+f</kbd> | Accept the entire suggestion | |
-| <kbd>Alt+Right</kbd>, <kbd>Alt+f</kbd> | Accept the first suggested word only | |
+| <kbd>Right</kbd>, <kbd>Ctrl+f</kbd> | Accept the entire suggestion | `accept-suggestion` |
+| <kbd>Alt+Right</kbd>, <kbd>Alt+f</kbd> | Accept the first suggested word only | `accept-suggested-word` |
 | <kbd>Alt+n</kbd> | Create new file or directory | `create-file` |
-| <kbd>Alt+g</kbd> | Toggle list-directories-first | `dirs-first` |
+| <kbd>Alt+g</kbd> | Toggle group-dirs | `group-dirs` |
 | <kbd>Alt+,</kbd> | Toggle list-only-directories | `only-dirs` |
 | <kbd>Alt+l</kbd> | Toggle long-view-mode | `toggle-long` |
 | <kbd>Alt+i</kbd>, <kbd>Alt+.</kbd> | Toggle hidden files | `toggle-hidden` |
