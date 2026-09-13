@@ -769,6 +769,9 @@ alias vtd='cd $CLIFM_VIRTUAL_DIR'
 
 Wildcards and regular expressions are understood by all **clifm** internal commands, though they are mostly useful for searching and selecting files.
 
+> [!NOTE]
+> Since 1.28.18, the `gl:` and `re:` prefixes are used to specify whether to interpret the current expression as regex or as glob. For example, `p gl:*.doc`, or `p re:.*\.doc$`. If no prefix is used, **clifm** will expand the expression using the style specified by the `MatchingStyle` option in the configuration file (which defaults to `glob`). In this case, `p *.doc` and `p gl:*.doc` are expanded in the same way.
+
 You can certainly do something like this:
 
 ```sh
@@ -788,12 +791,12 @@ However, the true power of glob and regular expressions is manifested by the [se
 or (using now a regular expression)
 
 ```sh
-/.*png$
+/re:.*\.png$
 ```
 to list all files in the current directory ending with `.png`. Another example:
 
 ```sh
-s .*\.[ch]
+s re:.*\.[ch]$
 ```
 to select all C source (`.c`) and header (`.h`) files in the current directory.
 
