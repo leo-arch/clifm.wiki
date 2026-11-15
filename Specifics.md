@@ -241,7 +241,7 @@ The following is the list of options provided by the configuration file:
 | `ShareSelbox` | _false_ | Make the Selection Box common to different profiles. |
 | `ShowHiddenFiles` | _false_ | Show hidden files (filenames starting with a dot). Supported values: `true`, `false`, `first`, `last`. |
 | `SkipNonAlnumPrefix` | _true_ | When sorting files (either by `version` or `name`) skip non-alphanumeric characters. For example, `__gfile` is sorted as `gfile`, and thereby after `ffile`. This also impacts on hidden files: if set to false, `.hidden` will be listed before `afile`; otherwise, after `gfile`. |
-| `SortDirs` | _first_ | Specify how to sort directories. Supported values: `first` (before files), `last` (after files), `false` (no distinction is made between dirs and non-dir files). Note: This option is available since 1.28.10 (for previous versions, the boolean option `ListDirsFirst` was available). |
+| `GroupDirs` | _first_ | Specify how to sort directories. Supported values: `first` (before files), `last` (after files), `false` (no distinction is made between dirs and non-dir files). Note: This option is available since 1.28.10 (for previous versions, the boolean option `ListDirsFirst` was available). |
 | `Sort` | _iversion_ | Choose the [sort method](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort). |
 | `SortReverse` | _false_ | Sort in reverse order (you can also use the `--sort-reverse` command-line option or the [`st` command](https://github.com/leo-arch/clifm/wiki/Introduction#st-sort)). |
 | `SplashScreen` | _false_ | Print **clifm**'s logo screen at startup. |
